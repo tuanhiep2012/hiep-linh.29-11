@@ -83,6 +83,13 @@
 13. **Hội thoại:** hộp thoại ở đáy, chữ hiện dần, J/Enter/Space/chạm để sang câu, nút BỎ QUA (Esc). Game dừng khi đang thoại. Có thoại mở đầu (lần đầu chơi), trước trận đầu gấu và khi thu phục (chỉ lần đầu), câu nhắc lên sân thượng, giữa trận Long. Dữ liệu: `pre`/`post` trong `CLASSES`, `LONG.mid`, `STORY`.
 14. **Nhạc nền 8-bit** (`MUSIC`): 3 bài `hub`, `battle`, `boss`, phát bằng bộ hẹn giờ WebAudio. Nút ♪ trên HUD, phím N, dòng "Nhạc nền" ở màn tiêu đề; lưu ở localStorage `truongloan_music`.
 15. **Đấu tập lại:** lớp đã thu phục (và Long) vẫn vào đánh lại được để lấy kinh nghiệm, không có thoại.
+17. **Tướng đi lại trong trường** (`HANG`, `CHAT`, `spawnRoamers`, `stepRoamers`):
+    - Tướng phe mình không nằm trong 3 tướng đi theo thì tự đi dạo giữa 2–3 nơi quen theo tính cách (Tuấn sút bóng ở cột bóng rổ, Cường và Tùng ở căng tin, Bảo/Sơn tập võ, Vy nhảy, Đại sau nhà xe…). Lại gần thì hiện tên.
+    - Bấm J (hoặc chạm dòng nhắc) khi đứng gần tướng (cả tướng đang đi theo): menu NÓI CHUYỆN / RỦ ĐI CÙNG hoặc CHO ĐI DẠO / ĐẤU TẬP (`npcMenu`). Rủ đi cùng = đưa lên đầu `save.team`.
+    - **Thân thiết** 5 tim (`save.bond`): +1 khi nói chuyện (1 lần mỗi "ngày", ngày tăng sau mỗi trận, `save.day`), khi thắng đấu tập, khi cùng thắng trận. 3 tim: nói chuyện lần sau mở đoạn quá khứ (`CHAT[id].past`). 5 tim: +15% máu và sức đánh (`battleStats`).
+    - **Đầu gấu chưa thu phục** (lớp đang mở) đi dạo kèm 2 đàn em, buông câu khích khi lại gần. Bấm J: NÓI CHUYỆN hoặc GÂY SỰ (vào trận lớp đó).
+    - **Đánh lén**: đứng gần đầu gấu địch (<5) khoảng 1,5 giây là có thể bị đánh lén, tối đa 1 lần giữa 2 trận (`save.ambushDay`). Trận ngay tại sân (`startHubFight('ambush')`, `hubFight = true`): đầu gấu + 6 đàn em vs Phong + 3 tướng đi theo, có đám đông đứng xem. Thắng: +40 kinh nghiệm, trận chính lớp đó bớt 30% đàn em (`save.weak`). Thua: không mất gì.
+    - **Đấu tập** tại sân (`startHubFight('spar')`): Phong tay đôi với tướng đó. Thắng +30 kinh nghiệm cho cả hai và +1 tim, thua +10.
 16. Lưu tiến độ thêm: `seen` (đã xem thoại nào), `wins`, `losses`, `best`. `READY_GRADE = 13`.
 
 ## Việc còn lại
