@@ -1,11 +1,68 @@
-// TRƯỜNG LOẠN — Bước 1: đi lại, đánh nhau, 1 đợt địch.
+// TRƯỜNG LOẠN — Bước 2: trường 3D đi lại tự do, gây sự từng lớp, thu phục, tay sai.
 import * as THREE from 'three';
 
 const V3 = THREE.Vector3;
 const $ = (id) => document.getElementById(id);
 const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const BOUNDS = { x0: -17, x1: 17, z0: -10.5, z1: 9.5 };
+const pick = (a) => a[Math.random() * a.length | 0];
+
+// ---------- Dữ liệu trường ----------
+const CLASSES = [
+  { id: '10A1', grade: 10, name: 'Chuyên Toán', boss: 'Minh "Máy Tính"', color: 0x2d6cdf, hair: 0x111111, style: 'fast', desc: 'Đánh nhanh, combo dài' },
+  { id: '10A4', grade: 10, name: 'Đội bóng', boss: 'Tuấn "Sút"', color: 0x2fa04a, hair: 0x5a3a1a, style: 'kick', desc: 'Đá mạnh, tầm xa' },
+  { id: '10A7', grade: 10, name: 'Dân nhảy', boss: 'Vy "Gió"', color: 0xd94fa0, hair: 0x2a1a3a, style: 'dodge', desc: 'Né giỏi, khó đánh trúng', female: true },
+  { id: '11A2', grade: 11, name: 'Quậy nhất trường', boss: 'Hùng "Sẹo"', color: 0x8a2020, hair: 0xd9b43a, style: 'kick', desc: 'Hay cầm gậy' },
+  { id: '11A5', grade: 11, name: 'Võ thuật', boss: 'Bảo "Võ Đường"', color: 0xe0e0e0, hair: 0x111111, style: 'fast', desc: 'Đỡ đòn giỏi' },
+  { id: '11A8', grade: 11, name: 'Đánh hội đồng', boss: 'Cường "Bầy Đàn"', color: 0x9a8a2a, hair: 0x111111, style: 'fast', desc: 'Đông người' },
+  { id: '12A1', grade: 12, name: 'Lớp trưởng mafia', boss: 'Khánh "Lớp Trưởng"', color: 0x3a3a7a, hair: 0x111111, style: 'fast', desc: 'Điều binh khiển tướng' },
+  { id: '12A3', grade: 12, name: 'Đô vật', boss: 'Sơn "Núi"', color: 0x8a5a2a, hair: 0x111111, style: 'kick', desc: 'To khỏe, quật ngã' },
+  { id: '12A6', grade: 12, name: 'Lão làng', boss: 'Đại "Lưu Ban"', color: 0x555555, hair: 0x777777, style: 'dodge', desc: 'Lưu ban 2 năm' },
+];
+const READY_GRADE = 10; // khối đã làm xong nội dung ở bước này
+const STYLE = {
+  fast: { hp: 150, speed: 4.2, atks: ['b_jab'], chain: 2, cd: [.8, 1.3], mem: { hp: 38, speed: 3.8, atks: ['e_jab'] } },
+  kick: { hp: 170, speed: 3.7, atks: ['b_kick', 'b_jab'], chain: 0, cd: [.9, 1.5], mem: { hp: 42, speed: 3.4, atks: ['e_kick', 'e_jab'] } },
+  dodge: { hp: 130, speed: 4.8, atks: ['b_jab', 'b_kick'], chain: 0, dodge: .5, cd: [.8, 1.3], mem: { hp: 34, speed: 4.2, atks: ['e_jab'], dodge: .15 } },
+};
+const SKINS = [0xe8b98f, 0xd9a77c, 0xc9976c];
+const HAIRS = [0x111111, 0x111111, 0x3a2a1a, 0xd9b43a, 0xa8452a];
+const BAND = 0xc8141d; // khăn đỏ = người phe mình
+const LOOK_PLAYER = { shirt: 0xf2f2f2, jacket: 0x1b1b24, pants: 0x1b1b24, skin: 0xe8b98f, hair: 0x111111, band: BAND };
+const STARTERS = [
+  { id: 'tung', name: 'Tùng Béo', desc: 'Bạn mới quen · To khỏe, đấm nặng',
+    look: { shirt: 0xf2f2f2, jacket: 0x6b4a2a, pants: 0x22252e, skin: 0xd9a77c, hair: 0x111111, scale: 1.18, band: BAND },
+    stats: { hp: 110, speed: 3.6, atks: ['b_heavy'], cd: [1.1, 1.8] } },
+  { id: 'khoa', name: 'Khoa Kính', desc: 'Bạn mới quen · Nhanh, đấm liên hoàn',
+    look: { shirt: 0xf2f2f2, jacket: 0x2a4a3a, pants: 0x22252e, skin: 0xe8b98f, hair: 0x3a2a1a, glasses: true, band: BAND },
+    stats: { hp: 80, speed: 4.4, atks: ['b_jab'], chain: 1, cd: [.9, 1.5] } },
+];
+const memberLook = (c) => ({ shirt: 0xeeeeee, jacket: c.color, pants: 0x22252e, skin: pick(SKINS), hair: pick(HAIRS) });
+const bossLook = (c) => ({ shirt: 0xeeeeee, jacket: c.color, pants: 0x18181c, skin: SKINS[1], hair: c.hair, scale: 1.12, longHair: c.female });
+const factionLook = () => ({ shirt: 0xeeeeee, jacket: 0x1b1b24, pants: 0x1b1b24, skin: pick(SKINS), hair: pick(HAIRS), band: BAND });
+
+// ---------- Lưu tiến độ ----------
+const SAVE_KEY = 'truongloan_v1';
+let save = { won: [], team: ['tung', 'khoa'] };
+try {
+  const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+  if (s && Array.isArray(s.won)) save = { won: s.won.filter((id) => CLASSES.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [] };
+} catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
+const isWon = (c) => save.won.includes(c.id);
+const gradeDone = (g) => CLASSES.filter((c) => c.grade === g).every(isWon);
+function classState(c) {
+  if (isWon(c)) return 'won';
+  if (c.grade === 10 || gradeDone(c.grade - 1)) return c.grade <= READY_GRADE ? 'open' : 'soon';
+  return 'lock';
+}
+function roster() {
+  return [...STARTERS, ...CLASSES.filter(isWon).map((c) => {
+    const s = STYLE[c.style];
+    return { id: c.id, name: c.boss, desc: `${c.id} · ${c.desc}`, look: { ...bossLook(c), band: BAND },
+      stats: { hp: Math.round(s.hp * .7), speed: s.speed, atks: s.atks, chain: s.chain, dodge: s.dodge, cd: [.9, 1.6] } };
+  })];
+}
 
 // ---------- Renderer (độ phân giải thấp → pixel) ----------
 const canvas = $('c');
@@ -13,121 +70,154 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPrefer
 renderer.setPixelRatio(1);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9cc3e0);
-scene.fog = new THREE.Fog(0x9cc3e0, 28, 60);
+scene.fog = new THREE.Fog(0x9cc3e0, 30, 70);
 const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
-
 function resize() {
-  const w = innerWidth, h = innerHeight;
-  const s = Math.max(2, Math.round(h / 270));
+  const w = innerWidth, h = innerHeight, s = Math.max(2, Math.round(h / 270));
   renderer.setSize(Math.ceil(w / s), Math.ceil(h / s), false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
 resize();
-
 scene.add(new THREE.HemisphereLight(0xffffff, 0x665544, 1.1));
 const sun = new THREE.DirectionalLight(0xfff0dd, 1.8);
 sun.position.set(8, 20, 10);
 scene.add(sun);
 
-// ---------- Texture pixel tự vẽ ----------
 function pixTex(w, h, draw, rep = [1, 1]) {
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c);
   t.magFilter = t.minFilter = THREE.NearestFilter;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(rep[0], rep[1]);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+function textTex(text, bg, fg, w = 96, h = 24) {
+  return pixTex(w, h, (g) => {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.fillStyle = fg; g.font = `bold ${h - 6}px monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, w / 2, h / 2 + 1);
+  });
+}
 const lam = (o) => new THREE.MeshLambertMaterial(typeof o === 'number' ? { color: o } : o);
-function box(w, h, d, mat, x = 0, y = 0, z = 0, parent = scene) {
+function box(w, h, d, mat, x, y, z, parent) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof mat === 'number' ? lam(mat) : mat);
-  m.position.set(x, y, z);
-  parent.add(m);
+  m.position.set(x, y, z); parent.add(m);
+  return m;
+}
+function plane(w, h, tex, x, y, z, parent) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+  m.position.set(x, y, z); parent.add(m);
   return m;
 }
 
-// ---------- Sân trường ----------
-const colliders = []; // {x,z,r}
-function buildSchool() {
+// ---------- Hai "thế giới": sân trường và phòng học ----------
+const HUB = { group: new THREE.Group(), colliders: [], bounds: { x0: -21, x1: 21, z0: -21, z1: 19.5 }, doors: [] };
+const ARENA = { group: new THREE.Group(), colliders: [], bounds: { x0: -8.6, x1: 8.6, z0: -5.4, z1: 5.6 } };
+scene.add(HUB.group, ARENA.group);
+let W = HUB;
+
+function buildHub() {
+  const G = HUB.group;
   const tiles = pixTex(32, 32, (g, w, h) => {
     g.fillStyle = '#a9a39a'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 140; i++) {
-      g.fillStyle = Math.random() < .5 ? '#9d978e' : '#b4aea4';
-      g.fillRect(Math.random() * w | 0, Math.random() * h | 0, 1, 1);
-    }
+    for (let i = 0; i < 140; i++) { g.fillStyle = Math.random() < .5 ? '#9d978e' : '#b4aea4'; g.fillRect(Math.random() * w | 0, Math.random() * h | 0, 1, 1); }
     g.fillStyle = '#8a857d'; g.fillRect(0, 0, w, 1); g.fillRect(0, 0, 1, h);
-  }, [20, 16]);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 34), lam({ map: tiles }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, 1);
-  scene.add(ground);
-  const grass = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), lam(0x5f8a3c));
-  grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02;
-  scene.add(grass);
+  }, [23, 22]);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(46, 44), lam({ map: tiles }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -1); G.add(ground);
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), lam(0x5f8a3c));
+  grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02; G.add(grass);
 
-  // Toà nhà chính
   const facade = pixTex(64, 16, (g, w, h) => {
     g.fillStyle = '#e8d9a8'; g.fillRect(0, 0, w, h);
     g.fillStyle = '#c9b98a'; g.fillRect(0, 7, w, 1); g.fillRect(0, 15, w, 1);
-    for (let x = 1; x < w; x += 4) for (const y of [2, 10]) {
-      g.fillStyle = '#3b5c7a'; g.fillRect(x, y, 2, 3);
-      g.fillStyle = '#7fa6c4'; g.fillRect(x, y, 1, 1);
-    }
-  }, [1, 1]);
-  const bmat = [lam(0xd8c896), lam(0xd8c896), lam(0x8a3b2a), lam(0x8a3b2a), lam({ map: facade }), lam(0xd8c896)];
-  box(40, 8, 6, bmat, 0, 4, -15);
-  box(41, 0.6, 7, 0x8a3b2a, 0, 8.3, -15);
-  box(4, 3, 0.3, 0x5a3a22, 0, 1.5, -11.9);           // cửa chính
-  box(8, 1, 0.2, 0xb3121b, 0, 6.6, -11.85);          // biển trường
-  const sign = pixTex(64, 8, (g) => {
-    g.fillStyle = '#b3121b'; g.fillRect(0, 0, 64, 8);
-    g.fillStyle = '#ffdf3a'; g.font = 'bold 7px monospace'; g.textBaseline = 'top';
-    g.fillText('THPT HAC LONG', 4, 0);
+    for (let x = 1; x < w; x += 4) { g.fillStyle = '#3b5c7a'; g.fillRect(x, 10, 2, 3); g.fillStyle = '#7fa6c4'; g.fillRect(x, 10, 1, 1); }
   });
-  const sm = new THREE.Mesh(new THREE.PlaneGeometry(7.8, 0.95), new THREE.MeshBasicMaterial({ map: sign }));
-  sm.position.set(0, 6.6, -11.74); scene.add(sm);
-
-  // Tường rào + cổng
-  for (const s of [-1, 1]) box(0.6, 1.6, 26, 0xcfc6b8, s * 19.5, 0.8, 0);
-  box(15, 1.6, 0.6, 0xcfc6b8, -12, 0.8, 13.5);
-  box(15, 1.6, 0.6, 0xcfc6b8, 12, 0.8, 13.5);
-  for (const s of [-1, 1]) box(1, 1.9, 1, 0x9d958a, s * 4.5, 0.95, 13.5);
-
-  // Cột cờ
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 8, 6), lam(0xdddddd));
-  pole.position.set(-8, 4, -6.5); scene.add(pole);
-  box(1.6, 1, 0.05, 0xda251d, -7.15, 7.3, -6.5);
-  box(0.35, 0.35, 0.07, 0xffde00, -7.15, 7.3, -6.5);
-  box(1.4, 0.4, 1.4, 0x9d958a, -8, 0.2, -6.5);
-  colliders.push({ x: -8, z: -6.5, r: 0.9 });
-
-  // Cây
-  for (const [x, z] of [[13, -7], [15, 6], [-14.5, 5], [-15, -4]]) {
-    box(0.6, 2.4, 0.6, 0x6b4a2b, x, 1.2, z);
-    box(2.6, 1.6, 2.6, 0x3f7a2f, x, 3, z);
-    box(1.8, 1.2, 1.8, 0x4f9038, x, 4.3, z);
-    colliders.push({ x, z, r: 0.7 });
+  const wall = lam(0xd8c896), roof = lam(0x8a3b2a);
+  // khối 10 bên trái, khối 11 phía trước, khối 12 bên phải — mặt tiền quay vào sân
+  for (const [grade, x, z, ry] of [[10, -25, 0, Math.PI / 2], [11, 0, -25, 0], [12, 25, 0, -Math.PI / 2]]) {
+    const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = ry; G.add(b);
+    box(34, 8, 6, [wall, wall, roof, roof, lam({ map: facade }), wall], 0, 4, 0, b);
+    box(35, .6, 7, roof, 0, 8.3, 0, b);
+    plane(7, 1.4, textTex('KHỐI ' + grade, '#b3121b', '#ffdf3a', 96, 20), 0, 6.6, 3.02, b);
+    b.updateMatrixWorld(true);
+    CLASSES.filter((c) => c.grade === grade).forEach((c, i) => {
+      const lx = (i - 1) * 10;
+      const door = box(2.4, 3.2, .25, lam(c.color), lx, 1.6, 3, b);
+      plane(2.6, .7, textTex(c.id, '#222', '#fff', 64, 18), lx, 3.75, 3.02, b);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(.9, 1.2, 16),
+        new THREE.MeshBasicMaterial({ color: 0xffdf3a, transparent: true, opacity: .8, side: THREE.DoubleSide }));
+      ring.rotation.x = -Math.PI / 2; ring.position.set(lx, .04, 4.8); b.add(ring);
+      const pos = new V3(lx, 0, 4.8).applyMatrix4(b.matrixWorld);
+      HUB.doors.push({ cls: c, pos, ring, door, face: ry, out: new V3(Math.sin(ry), 0, Math.cos(ry)) });
+    });
   }
-  // Ghế đá
-  for (const [x, z] of [[5, -8.5], [-4, 8.5], [9, 3]]) {
-    box(2.4, 0.2, 0.7, 0x8f8f8f, x, 0.55, z);
-    for (const s of [-1, 1]) box(0.3, 0.45, 0.6, 0x7a7a7a, x + s * 0.9, 0.23, z);
-    colliders.push({ x: x - 0.7, z, r: 0.55 }, { x: x + 0.7, z, r: 0.55 });
+  // cổng + tường phía nam
+  box(17, 1.6, .6, 0xcfc6b8, -13, .8, 21, G); box(17, 1.6, .6, 0xcfc6b8, 13, .8, 21, G);
+  for (const s of [-1, 1]) box(1, 1.9, 1, 0x9d958a, s * 4.5, .95, 21, G);
+  // cột cờ, cây, ghế đá
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.08, .1, 8, 6), lam(0xdddddd));
+  pole.position.set(-6, 4, -12); G.add(pole);
+  box(1.6, 1, .05, 0xda251d, -5.15, 7.3, -12, G); box(.35, .35, .07, 0xffde00, -5.15, 7.3, -12, G);
+  box(1.4, .4, 1.4, 0x9d958a, -6, .2, -12, G);
+  HUB.colliders.push({ x: -6, z: -12, r: .9 });
+  for (const [x, z] of [[-17, -17], [17, -17], [-17, 15], [17, 15], [8, 8]]) {
+    box(.6, 2.4, .6, 0x6b4a2b, x, 1.2, z, G); box(2.6, 1.6, 2.6, 0x3f7a2f, x, 3, z, G); box(1.8, 1.2, 1.8, 0x4f9038, x, 4.3, z, G);
+    HUB.colliders.push({ x, z, r: .7 });
+  }
+  for (const [x, z] of [[-8, 6], [4, -6], [10, 14]]) {
+    box(2.4, .2, .7, 0x8f8f8f, x, .55, z, G);
+    for (const s of [-1, 1]) box(.3, .45, .6, 0x7a7a7a, x + s * .9, .23, z, G);
+    HUB.colliders.push({ x: x - .7, z, r: .55 }, { x: x + .7, z, r: .55 });
   }
 }
-buildSchool();
 
-// ---------- Âm thanh (tạo bằng code) ----------
+let boardTex, boardCtx;
+function buildArena() {
+  const G = ARENA.group;
+  const wood = pixTex(16, 16, (g) => {
+    g.fillStyle = '#9a6b3f'; g.fillRect(0, 0, 16, 16);
+    g.fillStyle = '#8a5d35'; for (let y = 0; y < 16; y += 4) g.fillRect(0, y, 16, 1);
+    g.fillStyle = '#7d522e'; g.fillRect(5, 1, 1, 3); g.fillRect(11, 5, 1, 3); g.fillRect(3, 9, 1, 3); g.fillRect(13, 13, 1, 3);
+  }, [11, 8]);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(22, 15), lam({ map: wood }));
+  floor.rotation.x = -Math.PI / 2; floor.position.z = -.3; G.add(floor);
+  const out = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), lam(0x777770));
+  out.rotation.x = -Math.PI / 2; out.position.y = -.02; G.add(out);
+  box(22.8, 4.5, .4, 0xb9d3b0, 0, 2.25, -7, G);
+  for (const s of [-1, 1]) box(.4, 4.5, 14, 0xb9d3b0, s * 11.2, 2.25, -.3, G);
+  for (const z of [-3.5, 1.5]) box(.1, 1.6, 2.4, 0x9fd0ef, 10.95, 2.5, z, G);
+  box(7.4, 2.4, .1, 0x5a3a22, 0, 2.4, -6.78, G);
+  const c = document.createElement('canvas'); c.width = 96; c.height = 32;
+  boardCtx = c.getContext('2d');
+  boardTex = new THREE.CanvasTexture(c); boardTex.magFilter = boardTex.minFilter = THREE.NearestFilter; boardTex.colorSpace = THREE.SRGBColorSpace;
+  plane(7, 2.1, boardTex, 0, 2.4, -6.72, G);
+  const desk = (x, z) => {
+    box(1.4, .1, .8, 0xb07a44, x, .75, z, G);
+    for (const [dx, dz] of [[-.6, -.3], [.6, -.3], [-.6, .3], [.6, .3]]) box(.08, .72, .08, 0x666666, x + dx, .36, z + dz, G);
+    box(.6, .5, .6, 0x8a5a2a, x, .25, z + .8, G);
+    ARENA.colliders.push({ x, z: z + .2, r: .8 });
+  };
+  for (const [x, z] of [[-8, -4], [-8, -1], [-8, 2.5], [8, -4], [8, -1], [8, 2.5], [-4, -5.4], [4, -5.4]]) desk(x, z);
+}
+function setBoard(text) {
+  boardCtx.fillStyle = '#1f3b2a'; boardCtx.fillRect(0, 0, 96, 32);
+  boardCtx.fillStyle = '#e8f0e0'; boardCtx.font = 'bold 14px monospace'; boardCtx.textAlign = 'center'; boardCtx.textBaseline = 'middle';
+  boardCtx.fillText(text, 48, 17);
+  boardTex.needsUpdate = true;
+}
+buildHub();
+buildArena();
+
+// ---------- Âm thanh ----------
 let ac = null, noiseBuf = null;
 function initAudio() {
   if (ac) return;
   try {
     ac = new (window.AudioContext || window.webkitAudioContext)();
-    noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.25, ac.sampleRate);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * .25, ac.sampleRate);
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   } catch (e) { ac = null; }
@@ -135,155 +225,137 @@ function initAudio() {
 function sfx(type) {
   if (!ac) return;
   const t = ac.currentTime;
-  const env = (node, v, dur) => {
-    const g = ac.createGain();
-    g.gain.setValueAtTime(v, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    node.connect(g).connect(ac.destination);
-  };
-  if (type === 'hit' || type === 'heavy') {
-    const heavy = type === 'heavy';
-    const n = ac.createBufferSource(); n.buffer = noiseBuf;
-    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = heavy ? 900 : 1800;
-    n.connect(f); env(f, heavy ? 0.7 : 0.45, heavy ? 0.2 : 0.1); n.start(t); n.stop(t + 0.25);
-    const o = ac.createOscillator(); o.type = 'sine';
-    o.frequency.setValueAtTime(heavy ? 130 : 200, t);
-    o.frequency.exponentialRampToValueAtTime(40, t + 0.14);
-    env(o, 0.8, 0.16); o.start(t); o.stop(t + 0.18);
-  } else if (type === 'block') {
-    const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = 880;
-    env(o, 0.15, 0.06); o.start(t); o.stop(t + 0.08);
-  } else if (type === 'swing') {
-    const n = ac.createBufferSource(); n.buffer = noiseBuf;
-    const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2500;
-    n.connect(f); env(f, 0.12, 0.08); n.start(t); n.stop(t + 0.1);
-  } else if (type === 'special') {
-    const o = ac.createOscillator(); o.type = 'sawtooth';
-    o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(660, t + 0.35);
-    env(o, 0.25, 0.4); o.start(t); o.stop(t + 0.42);
-  }
+  const env = (node, v, dur) => { const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); node.connect(g).connect(ac.destination); };
+  const noise = (kind, freq, v, dur) => { const n = ac.createBufferSource(); n.buffer = noiseBuf; const f = ac.createBiquadFilter(); f.type = kind; f.frequency.value = freq; n.connect(f); env(f, v, dur); n.start(t); n.stop(t + .25); };
+  const tone = (wave, f0, f1, v, dur) => { const o = ac.createOscillator(); o.type = wave; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); env(o, v, dur); o.start(t); o.stop(t + dur + .02); };
+  if (type === 'hit') { noise('lowpass', 1800, .45, .1); tone('sine', 200, 40, .8, .14); }
+  else if (type === 'heavy') { noise('lowpass', 900, .7, .2); tone('sine', 130, 40, .8, .16); }
+  else if (type === 'block') tone('square', 880, 860, .15, .06);
+  else if (type === 'swing') noise('bandpass', 2500, .12, .08);
+  else if (type === 'special') tone('sawtooth', 110, 660, .25, .4);
+  else if (type === 'win') tone('square', 330, 660, .15, .3);
 }
 
 // ---------- Nhân vật khối vuông ----------
-function makeChar(look) {
+function makeChar(look, parent) {
   const mats = [];
   const M = (c) => { const m = lam(c); mats.push(m); return m; };
   const g = new THREE.Group();
-  const body = new THREE.Group(); body.position.y = 0.95; g.add(body);
-  const torso = box(0.72, 0.8, 0.42, M(look.shirt), 0, 0.42, 0, body);
-  if (look.jacket) {
-    for (const s of [-1, 1]) box(0.24, 0.82, 0.44, M(look.jacket), s * 0.25, 0.42, 0, body);
-  }
-  const head = new THREE.Group(); head.position.y = 0.85; body.add(head);
-  box(0.46, 0.46, 0.46, M(look.skin), 0, 0.23, 0, head);
-  box(0.5, 0.16, 0.5, M(look.hair), 0, 0.5, -0.02, head);
-  box(0.5, 0.3, 0.12, M(look.hair), 0, 0.35, -0.21, head);
-  for (const s of [-1, 1]) box(0.07, 0.07, 0.02, M(0x111111), s * 0.11, 0.26, 0.235, head);
-  if (look.band) box(0.52, 0.08, 0.52, M(look.band), 0, 0.4, 0, head);
+  const body = new THREE.Group(); body.position.y = .95; g.add(body);
+  box(.72, .8, .42, M(look.shirt), 0, .42, 0, body);
+  if (look.jacket) for (const s of [-1, 1]) box(.24, .82, .44, M(look.jacket), s * .25, .42, 0, body);
+  const head = new THREE.Group(); head.position.y = .85; body.add(head);
+  box(.46, .46, .46, M(look.skin), 0, .23, 0, head);
+  box(.5, .16, .5, M(look.hair), 0, .5, -.02, head);
+  box(.5, .3, .12, M(look.hair), 0, .35, -.21, head);
+  if (look.longHair) box(.5, .7, .14, M(look.hair), 0, .05, -.24, head);
+  for (const s of [-1, 1]) box(.07, .07, .02, M(0x111111), s * .11, .26, .235, head);
+  if (look.glasses) box(.42, .06, .02, M(0x111111), 0, .29, .245, head);
+  if (look.band) box(.52, .08, .52, M(look.band), 0, .4, 0, head);
   const limb = (x, y, len, w, col, end, endCol) => {
     const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p);
     box(w, len, w, M(col), 0, -len / 2, 0, p);
-    box(w + 0.02, end, w + 0.04, M(endCol), 0, -len - end / 2 + 0.02, end === 0.14 ? 0.05 : 0, p);
+    box(w + .02, end, w + .04, M(endCol), 0, -len - end / 2 + .02, end === .14 ? .05 : 0, p);
     return p;
   };
-  const armL = limb(-0.48, 0.78, 0.6, 0.2, look.jacket || look.shirt, 0.16, look.skin);
-  const armR = limb(0.48, 0.78, 0.6, 0.2, look.jacket || look.shirt, 0.16, look.skin);
-  const legL = limb(-0.18, 0.02, 0.83, 0.26, look.pants, 0.14, 0x1a1a1a);
-  const legR = limb(0.18, 0.02, 0.83, 0.26, look.pants, 0.14, 0x1a1a1a);
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.55, 10),
-    new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.35, depthWrite: false }));
+  const sleeve = look.jacket || look.shirt;
+  const armL = limb(-.48, .78, .6, .2, sleeve, .16, look.skin);
+  const armR = limb(.48, .78, .6, .2, sleeve, .16, look.skin);
+  const legL = limb(-.18, .02, .83, .26, look.pants, .14, 0x1a1a1a);
+  const legR = limb(.18, .02, .83, .26, look.pants, .14, 0x1a1a1a);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(.55, 10),
+    new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .35, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2;
-  scene.add(shadow);
   g.scale.setScalar(look.scale || 1);
-  scene.add(g);
-  return { g, body, head, armL, armR, legL, legR, mats, shadow, torso };
+  parent.add(g, shadow);
+  return { g, body, armL, armR, legL, legR, mats, shadow };
 }
 
 // ---------- Đòn đánh ----------
-// start = thời gian vung, active = lúc trúng, rec = hồi chiêu
 const ATK = {
   p1: { dmg: 7, start: .07, active: .08, rec: .16, range: 1.45, kb: 2.5, stun: .32, pose: 'jabR', next: true, lunge: 2 },
   p2: { dmg: 7, start: .07, active: .08, rec: .18, range: 1.45, kb: 2.5, stun: .32, pose: 'jabL', next: true, lunge: 2 },
   p3: { dmg: 13, start: .13, active: .1, rec: .32, range: 1.7, kb: 8, stun: .5, pose: 'upper', knock: true, lunge: 4, heavy: true },
   kick: { dmg: 11, start: .15, active: .1, rec: .3, range: 1.9, kb: 6, stun: .45, pose: 'kick', lunge: 3, heavy: true },
   spin: { dmg: 22, start: .12, active: .45, rec: .3, range: 3.2, kb: 11, stun: .8, pose: 'spin', aoe: true, knock: true, heavy: true, unblock: true },
-  e_jab: { dmg: 8, start: .42, active: .1, rec: .45, range: 1.45, kb: 3, stun: .35, pose: 'jabR', lunge: 2.5 },
-  e_heavy: { dmg: 16, start: .65, active: .12, rec: .6, range: 1.85, kb: 8, stun: .5, pose: 'upper', knock: true, lunge: 4, heavy: true },
+  e_jab: { dmg: 7, start: .42, active: .1, rec: .45, range: 1.45, kb: 3, stun: .35, pose: 'jabR', lunge: 2.5 },
+  e_kick: { dmg: 9, start: .48, active: .1, rec: .5, range: 1.9, kb: 5, stun: .4, pose: 'kick', lunge: 2.5 },
+  b_jab: { dmg: 8, start: .22, active: .08, rec: .28, range: 1.5, kb: 3, stun: .32, pose: 'jabR', lunge: 2.5 },
+  b_kick: { dmg: 14, start: .38, active: .1, rec: .45, range: 2.1, kb: 7, stun: .5, pose: 'kick', knock: true, heavy: true, lunge: 3.5 },
+  b_heavy: { dmg: 13, start: .4, active: .1, rec: .45, range: 1.8, kb: 7, stun: .45, pose: 'upper', knock: true, heavy: true, lunge: 3 },
 };
 const POPS = ['BỐP!', 'BỤP!', 'CHÁT!', 'HỰ!'];
 
 const fighters = [];
-let freeze = 0, shake = 0, combo = 0, comboT = 0, bestCombo = 0;
+let player = null, freeze = 0, shake = 0, combo = 0, comboT = 0, bestCombo = 0, atkSeq = 0;
 
 class Fighter {
   constructor(o) {
-    Object.assign(this, { team: o.team, hp: o.hp, maxHp: o.hp, speed: o.speed, ai: o.ai, kind: o.kind || '' });
-    this.p = makeChar(o.look);
-    this.g = this.p.g;
-    this.pos = this.g.position;
-    this.pos.set(o.x, 0, o.z);
-    this.vel = new V3();
-    this.face = o.face || 0;
+    this.team = o.team; this.hp = this.maxHp = o.hp; this.speed = o.speed;
+    this.atks = o.atks || ['e_jab']; this.chain = o.chain || 0; this.dodgeCh = o.dodge || 0; this.cdR = o.cd || [1, 2];
+    this.boss = !!o.boss; this.poise = !!o.boss; this.name = o.name || ''; this.isPlayer = !!o.isPlayer; this.slot = o.slot || 0;
+    this.p = makeChar(o.look, W.group);
+    this.g = this.p.g; this.pos = this.g.position; this.pos.set(o.x, 0, o.z);
+    this.vel = new V3(); this.face = o.face || 0;
     this.state = 'idle'; this.t = 0; this.anim = Math.random() * 10;
-    this.radius = 0.45 * (o.look.scale || 1);
-    this.flash = 0; this.inv = 0; this.dodgeCd = 0; this.atkCd = rand(.5, 1.5);
+    this.radius = .45 * (o.look.scale || 1);
+    this.flash = 0; this.inv = 0; this.dodgeCd = 0; this.atkCd = rand(.5, 1.5); this.chainLeft = 0;
     this.rage = 0; this.hitSet = new Set(); this.dead = false; this.gone = 0;
     this.strafe = Math.random() < .5 ? 1 : -1;
-    if (this.team === 1) this.makeBar();
+    if (this.team === 1 && !this.boss) this.makeBar(0xff3a2a);
+    else if (this.team === 0 && !this.isPlayer && W === ARENA) this.makeBar(0x3cd65a);
     fighters.push(this);
   }
-  makeBar() {
+  makeBar(color) {
     const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, .12), new THREE.MeshBasicMaterial({ color: 0x220000 }));
-    const fg = new THREE.Mesh(new THREE.PlaneGeometry(1, .12), new THREE.MeshBasicMaterial({ color: 0xff3a2a }));
+    const fg = new THREE.Mesh(new THREE.PlaneGeometry(1, .12), new THREE.MeshBasicMaterial({ color }));
     fg.position.z = .01;
     this.bar = new THREE.Group(); this.bar.add(bg, fg); this.barFg = fg;
-    scene.add(this.bar);
+    W.group.add(this.bar);
   }
   get alive() { return !this.dead; }
-  get busy() { return !['idle', 'walk', 'block'].includes(this.state); }
   fwd() { return new V3(Math.sin(this.face), 0, Math.cos(this.face)); }
   faceTo(v) { this.face = Math.atan2(v.x, v.z); }
-  faceToward(other) { this.faceTo(other.pos.clone().sub(this.pos)); }
+  faceToward(o) { this.faceTo(o.pos.clone().sub(this.pos)); }
   turnToward(v, dt, rate = 14) {
-    const a = Math.atan2(v.x, v.z);
-    let d = a - this.face;
+    let d = Math.atan2(v.x, v.z) - this.face;
     d = Math.atan2(Math.sin(d), Math.cos(d));
     this.face += d * Math.min(1, rate * dt);
   }
+  set(s) { this.state = s; this.t = 0; }
   startAttack(name) {
     this.state = 'attack'; this.atkName = name; this.atk = ATK[name]; this.t = 0;
+    this.atkId = ++atkSeq; this.alt = !this.alt;
     this.hitSet.clear(); this.swung = false;
     if (name === 'spin') { this.inv = .6; sfx('special'); }
   }
-  set(state) { this.state = state; this.t = 0; }
 
   takeHit(a, from) {
     if (this.dead || this.inv > 0 || this.state === 'down') return false;
-    const toFrom = from.pos.clone().sub(this.pos).normalize();
-    const facing = this.fwd().dot(toFrom) > 0.2;
-    const at = this.pos.clone(); at.y = 1.7 * (this.g.scale.x);
+    const toFrom = from.pos.clone().sub(this.pos).setY(0).normalize();
+    const facing = this.fwd().dot(toFrom) > .2;
+    const at = this.pos.clone(); at.y = 1.7 * this.g.scale.x;
     if (this.state === 'block' && facing && !a.unblock) {
-      this.hp -= Math.ceil(a.dmg * .15);
+      this.hp = Math.max(1, this.hp - Math.ceil(a.dmg * .15));
       this.vel.copy(toFrom).multiplyScalar(-a.kb * .5);
-      sfx('block'); popup(at, 'ĐỠ!', 'blk');
-      freeze = Math.max(freeze, .03);
-      if (this.hp <= 0) this.hp = 1;
+      sfx('block'); popup(at, 'ĐỠ!', 'blk'); freeze = Math.max(freeze, .03);
       return true;
     }
     this.hp -= a.dmg;
     this.flash = .14;
-    this.vel.copy(toFrom).multiplyScalar(-a.kb);
+    this.vel.copy(toFrom).multiplyScalar(-a.kb * (this.poise ? .5 : 1));
     this.faceTo(toFrom);
-    if (this.hp <= 0 || a.knock) { this.hp = Math.max(0, this.hp); this.set('down'); }
-    else { this.set('hit'); this.stun = a.stun; }
-    freeze = Math.max(freeze, a.heavy ? .09 : .055);
-    shake = Math.max(shake, a.heavy ? .35 : .15);
+    let knock = a.knock, stun = a.stun;
+    if (this.poise && !a.unblock) { knock = false; stun *= .5; }
+    if (this.hp <= 0 || knock) { this.hp = Math.max(0, this.hp); this.set('down'); }
+    else { this.set('hit'); this.stun = stun; this.chainLeft = 0; }
+    if (from.isPlayer || this.isPlayer) { freeze = Math.max(freeze, a.heavy ? .09 : .055); shake = Math.max(shake, a.heavy ? .35 : .15); }
     sfx(a.heavy ? 'heavy' : 'hit');
-    if (from === player) {
+    if (from.isPlayer) {
       combo++; comboT = 1.6; bestCombo = Math.max(bestCombo, combo);
       if (from.atkName !== 'spin') from.rage = Math.min(100, from.rage + a.dmg * 1.1);
-      popup(at, a.heavy ? (a.knock ? 'RẦM!' : 'BỐP!') : POPS[Math.random() * POPS.length | 0], a.heavy ? 'big' : '');
-    } else {
+      popup(at, a.heavy ? (a.knock ? 'RẦM!' : 'BỐP!') : pick(POPS), a.heavy ? 'big' : '');
+    } else if (this.isPlayer) {
       popup(at, '-' + a.dmg, 'dmg');
       this.rage = Math.min(100, this.rage + a.dmg * .6);
     }
@@ -293,11 +365,11 @@ class Fighter {
   doHits() {
     const a = this.atk, f = this.fwd();
     for (const o of fighters) {
-      if (o.team === this.team || o.dead || this.hitSet.has(o)) continue;
+      if (o.team === this.team || o.team === 2 || o.dead || this.hitSet.has(o)) continue;
       const d = o.pos.clone().sub(this.pos); d.y = 0;
       const dist = d.length();
       if (dist > a.range * this.g.scale.x + o.radius) continue;
-      if (!a.aoe && dist > 0.01 && f.dot(d.normalize()) < 0.35) continue;
+      if (!a.aoe && dist > .01 && f.dot(d.normalize()) < .35) continue;
       if (o.takeHit(a, this)) this.hitSet.add(o);
     }
   }
@@ -313,75 +385,59 @@ class Fighter {
         else this.vel.multiplyScalar(decay);
         if (this.t >= a.start && !this.swung) { this.swung = true; sfx('swing'); }
         if (this.t >= a.start && this.t <= a.start + a.active) {
-          if (a.aoe) this.hitSet.clear(), this.spinTick = (this.spinTick || 0) + dt;
+          if (a.aoe) { this.hitSet.clear(); this.spinTick = (this.spinTick || 0) + dt; this.face += dt * 22; }
           if (!a.aoe || this.spinTick > .14) { this.spinTick = 0; this.doHits(); }
-          if (a.aoe) this.face += dt * 22;
         }
-        if (this.t >= a.start + a.active + a.rec) this.set('idle');
+        if (this.t >= a.start + a.active + a.rec) {
+          if (this.chainLeft > 0) { this.chainLeft--; this.startAttack(this.atkName); }
+          else this.set('idle');
+        }
         break;
       }
-      case 'hit':
-        this.vel.multiplyScalar(decay);
-        if (this.t >= this.stun) this.set('idle');
-        break;
+      case 'hit': this.vel.multiplyScalar(decay); if (this.t >= this.stun) this.set('idle'); break;
       case 'down':
         this.vel.multiplyScalar(Math.exp(-5 * dt));
         if (this.hp <= 0) { if (!this.dead) { this.dead = true; onDeath(this); } }
         else if (this.t > 1.3) { this.set('getup'); this.inv = .5; }
         break;
-      case 'getup':
-        if (this.t > .35) this.set('idle');
-        break;
-      case 'dodge':
-        this.vel.multiplyScalar(Math.exp(-6 * dt));
-        if (this.t > .32) this.set('idle');
-        break;
-      case 'block':
-        this.vel.multiplyScalar(decay);
-        break;
+      case 'getup': if (this.t > .35) this.set('idle'); break;
+      case 'dodge': this.vel.multiplyScalar(Math.exp(-6 * dt)); if (this.t > .32) this.set('idle'); break;
+      case 'block': this.vel.multiplyScalar(decay); break;
     }
     this.pos.addScaledVector(this.vel, dt);
-    // va chạm
-    for (const c of colliders) {
+    for (const c of W.colliders) {
       const dx = this.pos.x - c.x, dz = this.pos.z - c.z, d = Math.hypot(dx, dz), m = c.r + this.radius;
       if (d < m && d > 1e-4) { this.pos.x = c.x + dx / d * m; this.pos.z = c.z + dz / d * m; }
     }
-    this.pos.x = clamp(this.pos.x, BOUNDS.x0, BOUNDS.x1);
-    this.pos.z = clamp(this.pos.z, BOUNDS.z0, BOUNDS.z1);
+    const B = W.bounds;
+    this.pos.x = clamp(this.pos.x, B.x0, B.x1); this.pos.z = clamp(this.pos.z, B.z0, B.z1);
     this.pose(dt);
   }
 
   pose(dt) {
     const P = this.p, s = this.state, t = this.t;
-    // mục tiêu góc: [armL.x, armR.x, legL.x, legR.x, body.x, armL.z, armR.z, bodyY]
-    let aL = -0.9, aR = -0.7, lL = 0, lR = 0, bx = 0.08, zL = 0.15, zR = -0.15, by = 0.95, rate = 18;
-    const bob = Math.sin(this.anim * 4) * 0.03;
+    let aL = -.9, aR = -.7, lL = 0, lR = 0, bx = .08, zL = .15, zR = -.15, by = .95, rate = 18;
+    const calm = W === HUB; // ngoài sân thì đi đứng bình thường, không thủ thế
+    if (calm) { aL = aR = 0; zL = .08; zR = -.08; bx = 0; }
     if (s === 'walk') {
-      const sp = this.vel.length(), k = Math.sin(this.anim * (6 + sp * 1.4)) * Math.min(1, sp / 4) * 0.8;
-      lL = k; lR = -k; aL = -0.8 - k * .4; aR = -0.6 + k * .4; bx = 0.08 + sp * 0.015;
-    } else if (s === 'block') {
-      aL = aR = -2.3; zL = 0.55; zR = -0.55; bx = 0.15;
-    } else if (s === 'attack') {
+      const sp = this.vel.length(), k = Math.sin(this.anim * (6 + sp * 1.4)) * Math.min(1, sp / 4) * .8;
+      lL = k; lR = -k;
+      if (calm) { aL = k * .8; aR = -k * .8; } else { aL = -.8 - k * .4; aR = -.6 + k * .4; bx = .08 + sp * .015; }
+    } else if (s === 'block') { aL = aR = -2.3; zL = .55; zR = -.55; bx = .15; }
+    else if (s === 'attack') {
       const a = this.atk, wind = t < a.start, act = t < a.start + a.active + .06;
+      const pz = a.pose === 'jabR' && this.alt ? 'jabL' : a.pose;
       rate = 40;
-      switch (a.pose) {
-        case 'jabR': aR = wind ? 0.5 : act ? -1.6 : -0.9; bx = act && !wind ? 0.25 : 0.1; break;
-        case 'jabL': aL = wind ? 0.5 : act ? -1.6 : -0.9; bx = act && !wind ? 0.25 : 0.1; break;
-        case 'upper': aR = wind ? 0.9 : act ? -2.8 : -1.2; bx = wind ? -0.1 : 0.3; lL = wind ? 0.3 : -0.3; break;
-        case 'kick': lR = wind ? 0.5 : act ? -1.5 : -0.4; bx = wind ? 0 : -0.25; aL = -1.2; aR = -0.3; break;
-        case 'spin': zL = 1.5; zR = -1.5; aL = aR = 0; lL = .3; lR = -.3; break;
-      }
-    } else if (s === 'hit') {
-      bx = -0.35; aL = aR = 0.3; rate = 30;
-    } else if (s === 'down') {
-      bx = -1.5; by = 0.3; aL = aR = -2.8; lL = lR = 0.1; rate = 12;
-    } else if (s === 'getup') {
-      bx = -0.4; by = 0.7;
-    } else if (s === 'dodge') {
-      bx = 0.6; by = 0.6; lL = -1; lR = 0.6; aL = aR = 0.6; rate = 30;
-    } else {
-      bx += bob;
-    }
+      if (pz === 'jabR') { aR = wind ? .5 : act ? -1.6 : -.9; bx = act && !wind ? .25 : .1; }
+      else if (pz === 'jabL') { aL = wind ? .5 : act ? -1.6 : -.9; bx = act && !wind ? .25 : .1; }
+      else if (pz === 'upper') { aR = wind ? .9 : act ? -2.8 : -1.2; bx = wind ? -.1 : .3; lL = wind ? .3 : -.3; }
+      else if (pz === 'kick') { lR = wind ? .5 : act ? -1.5 : -.4; bx = wind ? 0 : -.25; aL = -1.2; aR = -.3; }
+      else if (pz === 'spin') { zL = 1.5; zR = -1.5; aL = aR = 0; lL = .3; lR = -.3; }
+    } else if (s === 'hit') { bx = -.35; aL = aR = .3; rate = 30; }
+    else if (s === 'down') { bx = -1.5; by = .3; aL = aR = -2.8; lL = lR = .1; rate = 12; }
+    else if (s === 'getup') { bx = -.4; by = .7; }
+    else if (s === 'dodge') { bx = .6; by = .6; lL = -1; lR = .6; aL = aR = .6; rate = 30; }
+    else if (!calm) bx += Math.sin(this.anim * 4) * .03;
     const k = 1 - Math.exp(-rate * dt);
     const L = (o, key, v) => { o[key] += (v - o[key]) * k; };
     L(P.armL.rotation, 'x', aL); L(P.armR.rotation, 'x', aR);
@@ -389,49 +445,41 @@ class Fighter {
     L(P.legL.rotation, 'x', lL); L(P.legR.rotation, 'x', lR);
     L(P.body.rotation, 'x', bx); L(P.body.position, 'y', by);
     this.g.rotation.y = this.face;
-    P.shadow.position.set(this.pos.x, 0.02, this.pos.z);
-    P.shadow.visible = !this.dead || this.gone < 1;
-    // màu nháy: đỏ khi trúng đòn, vàng khi địch chuẩn bị đánh (để người chơi đỡ/né)
+    P.shadow.position.set(this.pos.x, .02, this.pos.z);
     let er = 0, eg = 0, eb = 0;
-    if (this.flash > 0) { er = 0.9; eg = 0.1; eb = 0.1; }
-    else if (this.team === 1 && s === 'attack' && t < this.atk.start) { const w = 0.5 + 0.5 * Math.sin(t * 40); er = .6 * w; eg = .45 * w; }
-    else if (this.inv > 0 && this === player && s !== 'attack') { er = eg = eb = 0.25; }
-    for (const m of P.mats) m.emissive.setRGB(er, eg, eb);
+    if (this.flash > 0) { er = .9; eg = .1; eb = .1; }
+    else if (this.team === 1 && s === 'attack' && t < this.atk.start) { const w = .5 + .5 * Math.sin(t * 40); er = .6 * w; eg = .45 * w; }
+    else if (this.inv > 0 && this.isPlayer && s !== 'attack') { er = eg = eb = .25; }
+    if (er !== this.lastE || eg !== this.lastG) { this.lastE = er; this.lastG = eg; for (const m of P.mats) m.emissive.setRGB(er, eg, eb); }
     if (this.bar) {
       this.bar.visible = !this.dead;
       this.bar.position.set(this.pos.x, 2.35 * this.g.scale.x, this.pos.z);
       this.bar.quaternion.copy(camera.quaternion);
       const r = Math.max(0, this.hp / this.maxHp);
-      this.barFg.scale.x = Math.max(0.001, r); this.barFg.position.x = (r - 1) / 2;
+      this.barFg.scale.x = Math.max(.001, r); this.barFg.position.x = (r - 1) / 2;
     }
   }
 
   remove() {
-    scene.remove(this.g, this.p.shadow);
-    if (this.bar) scene.remove(this.bar);
+    for (const o of [this.g, this.p.shadow, this.bar]) {
+      if (!o) continue;
+      if (o.parent) o.parent.remove(o);
+      o.traverse((m) => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); });
+    }
   }
 }
+function clearFighters() { for (const f of fighters) f.remove(); fighters.length = 0; }
 
-// ---------- Người chơi ----------
-const LOOK_PLAYER = { shirt: 0xf2f2f2, jacket: 0x1b1b24, pants: 0x1b1b24, skin: 0xe8b98f, hair: 0x111111, band: 0xc8141d };
-const LOOK_THUG = [
-  { shirt: 0xdedede, jacket: 0x3a3a3a, pants: 0x2a2a2a, skin: 0xd9a77c, hair: 0xd9b43a },
-  { shirt: 0x7a1f1f, pants: 0x2a2a35, skin: 0xd9a77c, hair: 0x111111 },
-  { shirt: 0xdedede, jacket: 0x2d3a5a, pants: 0x2d3a5a, skin: 0xc9976c, hair: 0xa8452a },
-];
-const LOOK_BIG = { shirt: 0x5b4a2a, jacket: 0x222222, pants: 0x222222, skin: 0xc9976c, hair: 0x111111, scale: 1.28 };
-
-let player;
+// ---------- Nhập liệu ----------
 const keys = {}, pressed = {};
 const touch = { mx: 0, mz: 0, block: false, run: false };
 addEventListener('keydown', (e) => {
-  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
-  if (!e.repeat) pressed[e.code] = true;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) e.preventDefault();
+  if (!e.repeat) { pressed[e.code] = true; onKeyUI(e.code); }
   keys[e.code] = true;
 });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-
 function readInput() {
   let mx = touch.mx, mz = touch.mz;
   if (keys.KeyA || keys.ArrowLeft) mx -= 1;
@@ -440,134 +488,171 @@ function readInput() {
   if (keys.KeyS || keys.ArrowDown) mz += 1;
   const any = (...c) => c.some((k) => pressed[k]);
   const r = {
-    mx, mz,
-    run: keys.ShiftLeft || keys.ShiftRight || touch.run,
+    mx, mz, run: keys.ShiftLeft || keys.ShiftRight || touch.run,
     punch: any('KeyJ', 'KeyZ', 't_punch'), kick: any('KeyK', 'KeyX', 't_kick'),
     dodge: any('Space', 't_dodge'), special: any('KeyU', 'KeyV', 't_special'),
+    interact: any('KeyJ', 'KeyE', 'Enter', 't_punch'),
     block: keys.KeyL || keys.KeyC || touch.block,
   };
   for (const k in pressed) delete pressed[k];
   return r;
 }
 
-function nearestEnemy(from, maxD = 4) {
+function nearestFoe(f, maxD = 1e9) {
   let best = null, bd = maxD;
   for (const o of fighters) {
-    if (o.team === from.team || o.dead) continue;
-    const d = o.pos.distanceTo(from.pos);
+    if (o.team === f.team || o.team === 2 || o.dead || o.state === 'down') continue;
+    const d = o.pos.distanceTo(f.pos);
     if (d < bd) { bd = d; best = o; }
   }
   return best;
 }
 
-function controlPlayer(p, dt) {
-  const inp = readInput();
+function moveFree(p, inp, dt) {
+  const mv = new V3(inp.mx, 0, inp.mz);
+  if (mv.lengthSq() > 1) mv.normalize();
+  if (mv.lengthSq() > .02) {
+    if (p.state !== 'walk') p.set('walk');
+    p.vel.copy(mv).multiplyScalar(p.speed * (inp.run ? 1.6 : 1));
+    p.turnToward(mv, dt);
+  } else {
+    if (p.state !== 'idle') p.set('idle');
+    p.vel.multiplyScalar(Math.exp(-20 * dt));
+  }
+}
+
+function controlPlayer(p, dt, inp) {
   if (inp.punch) p.buf = { k: 'punch', t: .4 };
   else if (inp.kick) p.buf = { k: 'kick', t: .4 };
   else if (inp.dodge) p.buf = { k: 'dodge', t: .25 };
   else if (inp.special) p.buf = { k: 'special', t: .3 };
   if (p.buf && (p.buf.t -= dt) <= 0) p.buf = null;
-
   const mv = new V3(inp.mx, 0, inp.mz);
   if (mv.lengthSq() > 1) mv.normalize();
-  const moving = mv.lengthSq() > 0.02;
+  const moving = mv.lengthSq() > .02;
   const free = ['idle', 'walk', 'block'].includes(p.state);
   const chainable = p.state === 'attack' && p.atk.next && p.t >= p.atk.start + p.atk.active;
-
   if (p.buf && (free || chainable)) {
     const k = p.buf.k;
-    const aim = () => { const e = nearestEnemy(p, 3.5); if (e) p.faceToward(e); else if (moving) p.faceTo(mv); };
-    if (k === 'punch') {
-      const next = chainable ? (p.atkName === 'p1' ? 'p2' : 'p3') : 'p1';
-      aim(); p.startAttack(next); p.buf = null;
-    } else if (k === 'kick') {
-      aim(); p.startAttack('kick'); p.buf = null;
-    } else if (k === 'dodge' && p.dodgeCd <= 0) {
+    const aim = () => { const e = nearestFoe(p, 3.5); if (e) p.faceToward(e); else if (moving) p.faceTo(mv); };
+    if (k === 'punch') { aim(); p.startAttack(chainable ? (p.atkName === 'p1' ? 'p2' : 'p3') : 'p1'); p.buf = null; }
+    else if (k === 'kick') { aim(); p.startAttack('kick'); p.buf = null; }
+    else if (k === 'dodge' && p.dodgeCd <= 0) {
       const dir = moving ? mv.clone().normalize() : p.fwd().negate();
       p.set('dodge'); p.vel.copy(dir).multiplyScalar(13); p.inv = .35; p.dodgeCd = .55;
       if (moving) p.faceTo(dir);
       p.buf = null;
     } else if (k === 'special' && p.rage >= 100) {
-      p.rage = 0; p.startAttack('spin'); p.buf = null;
-      shake = .5; banner('CUỒNG PHONG CƯỚC!', 1.2);
+      p.rage = 0; p.startAttack('spin'); p.buf = null; shake = .5; banner('CUỒNG PHONG CƯỚC!', 1.2);
     }
   }
   if (['idle', 'walk', 'block'].includes(p.state)) {
     if (inp.block) {
       if (p.state !== 'block') p.set('block');
       p.vel.multiplyScalar(.5);
-      const e = nearestEnemy(p, 5); if (e) p.turnToward(e.pos.clone().sub(p.pos), dt, 10);
-    } else if (moving) {
-      if (p.state !== 'walk') p.set('walk');
-      p.vel.copy(mv).multiplyScalar(p.speed * (inp.run ? 1.6 : 1));
-      p.turnToward(mv, dt);
-    } else {
-      if (p.state !== 'idle') p.set('idle');
-      p.vel.multiplyScalar(Math.exp(-20 * dt));
-    }
+      const e = nearestFoe(p, 5); if (e) p.turnToward(e.pos.clone().sub(p.pos), dt, 10);
+    } else moveFree(p, inp, dt);
   }
 }
 
-// ---------- AI địch ----------
-function controlEnemy(e, dt, aggressive) {
-  if (!['idle', 'walk'].includes(e.state) || !player.alive) {
-    if (!player.alive && !e.busy) { e.set('idle'); e.vel.set(0, 0, 0); }
+// ---------- AI (địch và tay sai) ----------
+const SLOTS = [[-1.5, 1.3], [1.5, 1.3], [0, 2.4]];
+function follow(f, dt) {
+  const s = SLOTS[f.slot % 3];
+  const to = new V3(player.pos.x + s[0] - f.pos.x, 0, player.pos.z + s[1] - f.pos.z);
+  const d = to.length();
+  if (d > .5) {
+    if (f.state !== 'walk') f.set('walk');
+    f.vel.copy(to.normalize()).multiplyScalar(f.speed * (d > 3 ? 1.8 : 1.1));
+    f.turnToward(f.vel, dt);
+  } else {
+    if (f.state !== 'idle') f.set('idle');
+    f.vel.multiplyScalar(Math.exp(-15 * dt));
+    f.turnToward(player.fwd(), dt, 4);
+  }
+}
+function assignTargets() {
+  const ens = [];
+  for (const f of fighters) {
+    if (f.dead || f.team === 2 || f.isPlayer) continue;
+    f.target = nearestFoe(f);
+    if (f.team === 0) f.aggr = true;
+    else if (f.target) ens.push(f);
+  }
+  ens.sort((a, b) => a.pos.distanceTo(a.target.pos) - b.pos.distanceTo(b.target.pos));
+  const cnt = new Map();
+  for (const e of ens) {
+    const n = cnt.get(e.target) || 0;
+    e.aggr = e.boss || n < 2;
+    if (!e.boss) cnt.set(e.target, n + 1);
+  }
+}
+function controlAI(f, dt) {
+  if (!['idle', 'walk'].includes(f.state)) return;
+  const tgt = f.target;
+  if (!tgt) {
+    if (f.team === 0 && player.alive) follow(f, dt);
+    else { if (f.state !== 'idle') f.set('idle'); f.vel.multiplyScalar(Math.exp(-15 * dt)); }
     return;
   }
-  const to = player.pos.clone().sub(e.pos); to.y = 0;
-  const d = to.length();
-  const dir = to.clone().normalize();
-  const reach = ATK[e.kind === 'big' ? 'e_heavy' : 'e_jab'].range * e.g.scale.x + player.radius - 0.15;
-  let want = new V3();
-  if (aggressive) {
-    if (d < reach && e.atkCd <= 0) {
-      e.faceToward(player);
-      e.startAttack(e.kind === 'big' ? 'e_heavy' : 'e_jab');
-      e.atkCd = rand(1.0, 2.0) + (e.kind === 'big' ? .6 : 0);
+  if (f.dodgeCh && f.dodgeCd <= 0) {
+    for (const o of fighters) {
+      if (o.team === f.team || o.team === 2 || o.dead || o.state !== 'attack' || o.t > o.atk.start || o.atkId === f.seenAtk) continue;
+      if (o.pos.distanceTo(f.pos) > o.atk.range + 1.2) continue;
+      f.seenAtk = o.atkId;
+      if (Math.random() < f.dodgeCh) {
+        const away = f.pos.clone().sub(o.pos).setY(0).normalize();
+        const dir = new V3(-away.z, 0, away.x).multiplyScalar(Math.random() < .5 ? 1 : -1).addScaledVector(away, .5).normalize();
+        f.set('dodge'); f.vel.copy(dir).multiplyScalar(11); f.inv = .3; f.dodgeCd = .8;
+        popup(f.pos.clone().setY(2), 'NÉ!', 'blk');
+        return;
+      }
+    }
+  }
+  const to = tgt.pos.clone().sub(f.pos); to.y = 0;
+  const d = to.length(), dir = to.clone().normalize();
+  if (!f.nextAtk) f.nextAtk = pick(f.atks);
+  const reach = ATK[f.nextAtk].range * f.g.scale.x + tgt.radius - .15;
+  const want = new V3();
+  if (f.aggr) {
+    if (d < reach && f.atkCd <= 0) {
+      f.faceToward(tgt); f.chainLeft = f.chain; f.startAttack(f.nextAtk); f.nextAtk = null;
+      f.atkCd = rand(f.cdR[0], f.cdR[1]);
       return;
     }
-    if (d > reach * 0.85) want.copy(dir);
+    if (d > reach * .85) want.copy(dir);
   } else {
-    // vây quanh, giữ khoảng cách
-    const side = new V3(-dir.z, 0, dir.x).multiplyScalar(e.strafe * .6);
-    if (d < 3.5) want.copy(dir).negate(); else if (d > 5) want.copy(dir);
-    want.add(side);
-    if (Math.random() < dt * .3) e.strafe *= -1;
+    want.copy(new V3(-dir.z, 0, dir.x).multiplyScalar(f.strafe * .6));
+    if (d < 3.5) want.sub(dir); else if (d > 5) want.add(dir);
+    if (Math.random() < dt * .3) f.strafe *= -1;
   }
-  // tách nhau ra
   for (const o of fighters) {
-    if (o === e || o.dead || o.team !== e.team) continue;
-    const dd = e.pos.clone().sub(o.pos); dd.y = 0;
+    if (o === f || o.dead || o.team !== f.team) continue;
+    const dd = f.pos.clone().sub(o.pos); dd.y = 0;
     const l = dd.length();
     if (l < 1.3 && l > 1e-3) want.addScaledVector(dd.normalize(), (1.3 - l) * 1.5);
   }
-  if (want.lengthSq() > 0.04) {
+  if (want.lengthSq() > .04) {
     if (want.lengthSq() > 1) want.normalize();
-    if (e.state !== 'walk') e.set('walk');
-    e.vel.copy(want).multiplyScalar(e.speed);
+    if (f.state !== 'walk') f.set('walk');
+    f.vel.copy(want).multiplyScalar(f.speed);
   } else {
-    if (e.state !== 'idle') e.set('idle');
-    e.vel.multiplyScalar(Math.exp(-15 * dt));
+    if (f.state !== 'idle') f.set('idle');
+    f.vel.multiplyScalar(Math.exp(-15 * dt));
   }
-  e.turnToward(to, dt, 8);
+  f.turnToward(to, dt, 8);
 }
-
-// ---------- Đợt địch ----------
-let spawnQueue = [], killed = 0, total = 0, winQueued = false;
-function spawnEnemy(kind) {
-  const fromGate = Math.random() < .6;
-  const x = fromGate ? rand(-3, 3) : rand(-1.5, 1.5);
-  const z = fromGate ? 9.5 : -10.5;
-  const big = kind === 'big';
-  new Fighter({
-    team: 1, kind, x, z, face: fromGate ? Math.PI : 0,
-    hp: big ? 90 : 40, speed: big ? 2.6 : 3.4,
-    look: big ? LOOK_BIG : LOOK_THUG[Math.random() * LOOK_THUG.length | 0],
-  });
-}
-function onDeath(f) {
-  if (f === player) { setTimeout(() => endGame(false), 1200); return; }
-  killed++;
+function separate() {
+  for (let i = 0; i < fighters.length; i++) for (let j = i + 1; j < fighters.length; j++) {
+    const a = fighters[i], b = fighters[j];
+    if (a.dead || b.dead || a.state === 'down' || b.state === 'down') continue;
+    const dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z, d = Math.hypot(dx, dz), m = a.radius + b.radius;
+    if (d < m && d > 1e-4) {
+      const push = (m - d) / 2;
+      a.pos.x -= dx / d * push; a.pos.z -= dz / d * push;
+      b.pos.x += dx / d * push; b.pos.z += dz / d * push;
+    }
+  }
 }
 
 // ---------- Hiệu ứng chữ ----------
@@ -584,151 +669,286 @@ function popup(pos, text, cls) {
   setTimeout(() => el.remove(), 650);
 }
 let bannerT = 0;
-function banner(text, dur = 2) {
-  const b = $('banner');
-  b.textContent = text; b.classList.add('show'); bannerT = dur;
+function banner(text, dur = 2) { const b = $('banner'); b.textContent = text; b.classList.add('show'); bannerT = dur; }
+
+// ---------- Chế độ chơi ----------
+let mode = 'title', battle = null, nearDoor = null, lastDoor = null;
+const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+function setHud(m) {
+  show('hud', !!m); $('hud').dataset.mode = m || 'hub';
+  show('touch', !!m && isTouch);
+}
+const PLAYER_OPTS = { team: 0, isPlayer: true, hp: 100, speed: 5, look: LOOK_PLAYER, name: 'Phong' };
+
+function enterHub() {
+  W = HUB; HUB.group.visible = true; ARENA.group.visible = false;
+  clearFighters(); popsEl.innerHTML = ''; freeze = shake = 0;
+  const start = lastDoor ? lastDoor.pos.clone().addScaledVector(lastDoor.out, 2) : new V3(0, 0, 12);
+  const face = lastDoor ? lastDoor.face : Math.PI;
+  player = new Fighter({ ...PLAYER_OPTS, x: start.x, z: start.z, face });
+  const ros = roster();
+  save.team = save.team.filter((id) => ros.some((r) => r.id === id)).slice(0, 3);
+  save.team.forEach((id, i) => {
+    const r = ros.find((x) => x.id === id);
+    new Fighter({ team: 0, name: r.name, look: r.look, ...r.stats, slot: i, x: start.x + SLOTS[i][0], z: start.z + SLOTS[i][1], face });
+  });
+  for (const d of HUB.doors) {
+    const st = classState(d.cls);
+    const side = new V3(d.out.z, 0, -d.out.x);
+    for (const s of [-1, 1]) {
+      const p = d.pos.clone().addScaledVector(side, s * 2.2).addScaledVector(d.out, -.6);
+      new Fighter({ team: 2, hp: 1, speed: 0, x: p.x, z: p.z, face: d.face, look: st === 'won' ? factionLook() : memberLook(d.cls) });
+    }
+    d.ring.material.color.setHex({ won: 0x3cd65a, open: 0xffdf3a, soon: 0xff8a3a, lock: 0xdd3333 }[st]);
+    d.door.material.color.setHex(st === 'lock' || st === 'soon' ? 0x555555 : d.cls.color);
+  }
+  $('pheCount').textContent = `${save.won.length}/9`;
 }
 
-// ---------- Vòng lặp game ----------
-let mode = 'title';
-function resetGame() {
-  for (const f of fighters) f.remove();
-  fighters.length = 0;
-  popsEl.innerHTML = '';
-  combo = 0; comboT = 0; bestCombo = 0; killed = 0; winQueued = false; freeze = 0; shake = 0;
-  player = new Fighter({ team: 0, x: 0, z: 2, face: Math.PI, hp: 100, speed: 5, look: LOOK_PLAYER });
-  spawnQueue = ['thug', 'thug', 'big', 'thug', 'thug', 'big'];
-  total = spawnQueue.length;
-  for (let i = 0; i < 3; i++) spawnEnemy(spawnQueue.shift());
+function doorPrompt(d) {
+  const c = d.cls, st = classState(c);
+  if (st === 'won') return [`${c.id} đã theo phe mình ✓`, true];
+  if (st === 'open') return [`[J] Gây sự với ${c.id} – ${c.name}`, false];
+  if (st === 'soon') return [`🔒 Khối ${c.grade} sẽ mở ở bước sau`, true];
+  return [`🔒 Hạ hết khối ${c.grade - 1} trước`, true];
+}
+function stepHub(dt) {
+  const inp = readInput();
+  moveFree(player, inp, dt);
+  for (const f of fighters) if (f.team === 0 && !f.isPlayer) follow(f, dt);
+  for (const f of fighters) f.update(dt);
+  separate();
+  nearDoor = null;
+  const pulse = .55 + .3 * Math.sin(performance.now() / 250);
+  for (const d of HUB.doors) {
+    d.ring.material.opacity = pulse;
+    if (player.pos.distanceTo(d.pos) < 2) nearDoor = d;
+  }
+  const pr = $('prompt');
+  if (nearDoor) {
+    const [text, lock] = doorPrompt(nearDoor);
+    pr.textContent = text; pr.classList.toggle('lock', lock); show('prompt', true);
+    if (inp.interact) tryDoor(nearDoor);
+  } else show('prompt', false);
+  $('hpFill').style.width = '100%';
+}
+function tryDoor(d) {
+  if (classState(d.cls) === 'open') openSelect(d);
+  else banner(doorPrompt(d)[0], 1.6);
 }
 
-function endGame(win) {
-  if (mode !== 'play') return;
-  mode = 'end';
-  $('hud').classList.add('hidden');
-  $('touch').classList.add('hidden');
-  $('end').classList.remove('hidden');
-  $('endTitle').textContent = win ? 'THẮNG!' : 'THUA RỒI…';
-  $('endText').textContent = win
-    ? `Hạ ${killed}/${total} tên · Combo cao nhất: ${bestCombo}. Bước 1 hoàn thành — màn đầy đủ sẽ có trùm Hùng "Sẹo".`
-    : `Hạ được ${killed}/${total} tên. Đàn anh vẫn còn đứng đó… Đứng dậy đi Phong!`;
+// --- Chọn tay sai ---
+let selSet = [];
+function openSelect(d) {
+  mode = 'select'; lastDoor = d; setHud(null);
+  const c = d.cls;
+  $('selTitle').textContent = `GÂY SỰ VỚI ${c.id}`;
+  $('selInfo').textContent = `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}.`;
+  const ros = roster();
+  selSet = save.team.filter((id) => ros.some((r) => r.id === id)).slice(0, 3);
+  const list = $('roster'); list.innerHTML = '';
+  for (const r of ros) {
+    const b = document.createElement('button');
+    b.className = 'card' + (selSet.includes(r.id) ? ' on' : '');
+    const nm = document.createElement('b'); nm.textContent = r.name;
+    const ds = document.createElement('small'); ds.textContent = r.desc;
+    b.append(nm, ds);
+    b.onclick = () => {
+      if (selSet.includes(r.id)) selSet = selSet.filter((x) => x !== r.id);
+      else if (selSet.length < 3) selSet.push(r.id);
+      else { banner('Tối đa 3 tay sai', 1); return; }
+      b.classList.toggle('on', selSet.includes(r.id));
+    };
+    list.appendChild(b);
+  }
+  show('teamSel', true);
+}
+$('selGo').onclick = () => { save.team = selSet.slice(); persist(); show('teamSel', false); startBattle(lastDoor.cls); };
+$('selBack').onclick = () => { show('teamSel', false); mode = 'hub'; setHud('hub'); };
+
+// --- Trận đánh trong lớp ---
+function spawnMember() {
+  const c = battle.cls, st = STYLE[c.style].mem, side = Math.random() < .5 ? -1 : 1;
+  new Fighter({ team: 1, x: side * rand(4.5, 6.5), z: -4.6, hp: st.hp, speed: st.speed, atks: st.atks, dodge: st.dodge, cd: [1, 2], look: memberLook(c) });
+}
+function startBattle(c) {
+  W = ARENA; HUB.group.visible = false; ARENA.group.visible = true;
+  clearFighters(); popsEl.innerHTML = '';
+  setBoard(c.id);
+  combo = comboT = bestCombo = 0; freeze = shake = 0;
+  player = new Fighter({ ...PLAYER_OPTS, x: 0, z: 3.8, face: Math.PI });
+  const ros = roster();
+  save.team.forEach((id, i) => {
+    const r = ros.find((x) => x.id === id);
+    if (r) new Fighter({ team: 0, name: r.name, look: r.look, ...r.stats, slot: i, x: SLOTS[i][0], z: 3.8 + SLOTS[i][1] * .6, face: Math.PI });
+  });
+  battle = { cls: c, queue: 6, bossF: null, over: false };
+  for (let i = 0; i < 3; i++) { spawnMember(); battle.queue--; }
+  mode = 'battle'; setHud('battle'); show('bossBar', false);
+  banner(`Gây sự với ${c.id}! Hạ đàn em để lôi ${c.boss} ra!`, 2.5);
+}
+function onDeath(f) {
+  if (!battle || battle.over || mode !== 'battle') return;
+  if (f.isPlayer) { battle.over = true; setTimeout(() => finishBattle(false), 1300); return; }
+  if (f.team === 1 && f.boss) { battle.over = true; banner(`${f.name} chịu thua!`, 2); sfx('win'); setTimeout(() => finishBattle(true), 1800); }
+}
+function finishBattle(win) {
+  if (mode !== 'battle') return;
+  mode = 'end'; setHud(null);
+  const c = battle.cls;
+  $('endTitle').textContent = win ? 'THU PHỤC!' : 'THUA RỒI…';
+  if (win) {
+    if (!save.won.includes(c.id)) save.won.push(c.id);
+    let t = `Lớp ${c.id} (${c.name}) đã về phe bạn! ${c.boss} gia nhập — giờ có thể chọn làm tay sai. Combo cao nhất: ${bestCombo}.`;
+    if (gradeDone(c.grade)) t += ` Cả khối ${c.grade} đã về tay bạn!` + (c.grade >= READY_GRADE ? ` Khối ${c.grade + 1} sẽ mở ở bước sau.` : '');
+    $('endText').textContent = t;
+    persist();
+  } else {
+    $('endText').textContent = `Bị ${c.id} đánh bật ra. Rút về sân trường, gom quân rồi quay lại!`;
+  }
+  show('end', true);
+}
+$('endBtn').onclick = () => { show('end', false); enterHub(); mode = 'hub'; setHud('hub'); };
+
+function stepBattle(dt) {
+  shake = Math.max(0, shake - dt * 1.5);
+  if (freeze > 0) { freeze -= dt; return; }
+  if (comboT > 0 && (comboT -= dt) <= 0) combo = 0;
+  const inp = readInput();
+  if (player.alive) controlPlayer(player, dt, inp);
+  assignTargets();
+  for (const f of fighters) if (!f.isPlayer && !f.dead && f.team !== 2) controlAI(f, dt);
+  for (const f of fighters) f.update(dt);
+  separate();
+  for (const f of fighters.slice()) if (f.dead && f.team === 1 && !f.boss) {
+    f.gone += dt;
+    if (f.gone > 1.5) f.g.visible = Math.floor(f.gone * 12) % 2 === 0;
+    if (f.gone > 2.3) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
+  }
+  const alive = fighters.filter((f) => f.team === 1 && !f.dead).length;
+  if (!battle.over) {
+    if (battle.queue > 0 && alive < 3) { spawnMember(); battle.queue--; }
+    else if (battle.queue === 0 && alive === 0 && !battle.bossF) {
+      const c = battle.cls, st = STYLE[c.style];
+      battle.bossF = new Fighter({ team: 1, boss: true, name: c.boss, x: 0, z: -4.8, hp: st.hp, speed: st.speed, atks: st.atks, chain: st.chain, dodge: st.dodge, cd: st.cd, look: bossLook(c) });
+      banner(`Đầu gấu ${c.boss} xuất hiện!`, 2); shake = .4;
+      show('bossBar', true); $('bossName').textContent = `${c.boss} · ${c.id}`;
+    }
+  }
+  $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
+  $('rageFill').style.width = player.rage + '%';
+  $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
+  $('enemyCount').textContent = battle.bossF ? 'ĐẦU GẤU!' : `ĐÀN EM: ${alive + battle.queue}`;
+  $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
+  if (battle.bossF) $('bossFill').style.width = Math.max(0, battle.bossF.hp / battle.bossF.maxHp * 100) + '%';
 }
 
-function startGame() {
+// --- Bản đồ phe ---
+function openBoard() {
+  if (mode !== 'hub') return;
+  mode = 'board'; setHud(null);
+  $('boardSub').textContent = `Đã thu phục ${save.won.length}/9 lớp · Trùm trường: Long "Hắc Long" (sân thượng)`;
+  const grid = $('boardGrid'); grid.innerHTML = '';
+  for (const g of [10, 11, 12]) {
+    const col = document.createElement('div'); col.className = 'col';
+    const h = document.createElement('h3'); h.textContent = 'KHỐI ' + g; col.appendChild(h);
+    for (const c of CLASSES.filter((x) => x.grade === g)) {
+      const st = classState(c);
+      const el = document.createElement('div'); el.className = 'cls ' + st;
+      const b = document.createElement('b'); b.textContent = `${c.id} · ${c.name}`;
+      const sm = document.createElement('div'); sm.textContent = `${c.boss} — ${c.desc}`;
+      const s = document.createElement('span'); s.className = 'st';
+      s.textContent = { won: '✓ Đã thu phục', open: '⚔ Có thể gây sự', soon: '⏳ Mở ở bước sau', lock: '🔒 Khoá' }[st];
+      el.append(b, sm, s); col.appendChild(el);
+    }
+    grid.appendChild(col);
+  }
+  show('board', true);
+}
+function closeBoard() { if (mode !== 'board') return; show('board', false); mode = 'hub'; setHud('hub'); }
+$('pheBtn').onclick = openBoard;
+$('boardClose').onclick = closeBoard;
+$('prompt').onclick = () => { if (mode === 'hub' && nearDoor) tryDoor(nearDoor); };
+function onKeyUI(code) {
+  if (code === 'KeyM' || code === 'Tab') { if (mode === 'hub') openBoard(); else if (mode === 'board') closeBoard(); }
+  else if (code === 'Escape') { if (mode === 'board') closeBoard(); else if (mode === 'select') $('selBack').onclick(); }
+  else if (code === 'Enter' && mode === 'title') $('startBtn').onclick();
+}
+
+// --- Màn hình tiêu đề ---
+if (save.won.length) { $('startBtn').textContent = `TIẾP TỤC (${save.won.length}/9 LỚP)`; show('resetBtn', true); }
+let resetArm = false;
+$('resetBtn').onclick = () => {
+  if (!resetArm) { resetArm = true; $('resetBtn').textContent = 'Bấm lần nữa để xoá tiến độ'; return; }
+  save = { won: [], team: ['tung', 'khoa'] }; persist(); lastDoor = null;
+  $('startBtn').textContent = 'VÀO TRƯỜNG'; show('resetBtn', false); enterHub();
+};
+$('startBtn').onclick = () => {
   initAudio(); if (ac && ac.state === 'suspended') ac.resume();
-  resetGame();
-  mode = 'play';
-  $('title').classList.add('hidden'); $('end').classList.add('hidden');
-  $('hud').classList.remove('hidden');
-  if (isTouch) $('touch').classList.remove('hidden');
-  banner('Đàn anh khối 11 chặn đường! Hạ hết bọn chúng!', 2.5);
-}
-$('startBtn').onclick = startGame;
-$('againBtn').onclick = startGame;
-addEventListener('keydown', (e) => { if (e.code === 'Enter' && mode !== 'play') startGame(); });
+  show('title', false); mode = 'hub'; setHud('hub');
+  for (const k in pressed) delete pressed[k];
+  banner(save.won.length ? 'Tiếp tục thống nhất Hắc Long!' : 'Khối 10 ở dãy nhà bên trái — tới cửa lớp để gây sự!', 3);
+};
 
-const camPos = new V3(0, 9, 14), camLook = new V3();
+// ---------- Camera + vòng lặp ----------
+const camPos = new V3(0, 9, 22), camLook = new V3(0, 1, 12);
 function updateCamera(dt) {
-  const target = player ? player.pos : new V3();
-  const want = new V3(target.x * .85, 8.5, target.z + 10.5);
-  camPos.lerp(want, 1 - Math.exp(-5 * dt));
-  camLook.lerp(new V3(target.x * .9, 1, target.z), 1 - Math.exp(-6 * dt));
+  const tp = player.pos;
+  const far = W === HUB; // ngoài sân: camera cao, xa hơn để thấy các dãy nhà
+  camPos.lerp(new V3(tp.x * .85, far ? 12 : 8.5, tp.z + (far ? 14 : 10.5)), 1 - Math.exp(-5 * dt));
+  camLook.lerp(new V3(tp.x * .9, 1, tp.z), 1 - Math.exp(-6 * dt));
   camera.position.copy(camPos);
   if (shake > 0) camera.position.add(new V3(rand(-1, 1), rand(-1, 1), 0).multiplyScalar(shake * .35));
   camera.lookAt(camLook);
 }
-
-function updateHud() {
-  $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
-  $('rageFill').style.width = player.rage + '%';
-  $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
-  $('enemyCount').textContent = `ĐỊCH: ${total - killed}`;
-  $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
-}
-
-function step(dt) {
-  if (bannerT > 0 && (bannerT -= dt) <= 0) $('banner').classList.remove('show');
-  shake = Math.max(0, shake - dt * 1.5);
-  if (freeze > 0) { freeze -= dt; return; }   // khựng hình khi trúng đòn
-  if (comboT > 0 && (comboT -= dt) <= 0) combo = 0;
-
-  if (player.alive) controlPlayer(player, dt);
-  const enemies = fighters.filter((f) => f.team === 1 && !f.dead)
-    .sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos));
-  enemies.forEach((e, i) => controlEnemy(e, dt, i < 2));
-  for (const f of fighters) f.update(dt);
-  // người không đè lên nhau
-  for (let i = 0; i < fighters.length; i++) for (let j = i + 1; j < fighters.length; j++) {
-    const a = fighters[i], b = fighters[j];
-    if (a.dead || b.dead || a.state === 'down' || b.state === 'down') continue;
-    const dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z, d = Math.hypot(dx, dz), m = a.radius + b.radius;
-    if (d < m && d > 1e-4) {
-      const push = (m - d) / 2;
-      a.pos.x -= dx / d * push; a.pos.z -= dz / d * push;
-      b.pos.x += dx / d * push; b.pos.z += dz / d * push;
-    }
-  }
-  // xác mờ dần rồi biến mất
-  for (const f of fighters.slice()) if (f.dead && f !== player) {
-    f.gone += dt;
-    if (f.gone > 1.5) { f.g.visible = Math.floor(f.gone * 12) % 2 === 0; }
-    if (f.gone > 2.3) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
-  }
-  // gọi thêm quân
-  if (spawnQueue.length && enemies.length < 3) spawnEnemy(spawnQueue.shift());
-  if (!spawnQueue.length && killed >= total && player.alive && !winQueued) { winQueued = true; setTimeout(() => endGame(true), 900); }
-  updateHud();
-}
-
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(.05, (now - last) / 1000);
   last = now;
-  if (mode === 'play') step(dt);
-  else if (player) { for (const f of fighters) f.pose(dt); shake = 0; }
+  if (bannerT > 0 && (bannerT -= dt) <= 0) $('banner').classList.remove('show');
+  if (mode === 'hub') stepHub(dt);
+  else if (mode === 'battle') stepBattle(dt);
+  else for (const f of fighters) f.pose(dt);
   updateCamera(dt);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
 
-// ---------- Điều khiển cảm ứng ----------
-const isTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+// ---------- Cảm ứng ----------
 (function setupTouch() {
   const zone = $('stickZone'), base = $('stickBase'), knob = $('stickKnob');
   let sid = null, cx = 0, cy = 0;
+  const move = (e) => {
+    if (e.pointerId !== sid) return;
+    let dx = e.clientX - cx, dy = e.clientY - cy;
+    const l = Math.hypot(dx, dy), R = 55;
+    touch.run = l > R * 1.3;
+    if (l > R) { dx = dx / l * R; dy = dy / l * R; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    touch.mx = dx / R; touch.mz = dy / R;
+  };
   zone.addEventListener('pointerdown', (e) => {
     sid = e.pointerId; zone.setPointerCapture(sid);
     const r = base.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2;
     move(e);
   });
-  const move = (e) => {
-    if (e.pointerId !== sid) return;
-    let dx = e.clientX - cx, dy = e.clientY - cy;
-    const l = Math.hypot(dx, dy), R = 55;
-    if (l > R) { dx = dx / l * R; dy = dy / l * R; }
-    knob.style.transform = `translate(${dx}px,${dy}px)`;
-    touch.mx = dx / R; touch.mz = dy / R; touch.run = l > R * 1.3;
-  };
-  const up = (e) => {
-    if (e.pointerId !== sid) return;
-    sid = null; touch.mx = touch.mz = 0; touch.run = false; knob.style.transform = '';
-  };
+  const up = (e) => { if (e.pointerId !== sid) return; sid = null; touch.mx = touch.mz = 0; touch.run = false; knob.style.transform = ''; };
   zone.addEventListener('pointermove', move);
   zone.addEventListener('pointerup', up);
   zone.addEventListener('pointercancel', up);
   for (const b of document.querySelectorAll('#btns .b')) {
     const k = b.dataset.k;
-    b.addEventListener('pointerdown', (e) => {
-      e.preventDefault(); b.classList.add('on');
-      if (k === 'block') touch.block = true; else pressed['t_' + k] = true;
-    });
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); if (k === 'block') touch.block = true; else pressed['t_' + k] = true; });
     const off = () => { b.classList.remove('on'); if (k === 'block') touch.block = false; };
     b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
   }
   document.addEventListener('contextmenu', (e) => e.preventDefault());
 })();
 
-// Màn hình tiêu đề: cho người chơi đứng sẵn trên sân
-player = new Fighter({ team: 0, x: 0, z: 2, face: 0, hp: 100, speed: 5, look: LOOK_PLAYER });
+enterHub();
 requestAnimationFrame(frame);
-window.__game = { get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; } };
+window.__game = {
+  get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; },
+  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, tryDoor,
+};

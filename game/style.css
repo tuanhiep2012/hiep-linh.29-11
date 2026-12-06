@@ -58,3 +58,35 @@ button{font-family:inherit;cursor:pointer}
 .bl{right:10px;bottom:96px;background:rgba(40,90,180,.55)}
 .dg{right:96px;bottom:84px;background:rgba(60,60,60,.6)}
 .sp{right:172px;bottom:40px;background:rgba(30,160,200,.55);font-size:12px}
+
+/* --- Bước 2: sân trường, chọn đội, bản đồ phe --- */
+#hud[data-mode=hub] .battleOnly,#hud[data-mode=battle] .hubOnly{display:none!important}
+#pheBtn{position:absolute;right:14px;top:12px;pointer-events:auto;font-weight:900;font-size:16px;padding:8px 14px;
+  background:#b3121b;color:#fff;border:3px solid #fff;box-shadow:3px 3px 0 #000}
+#prompt{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);pointer-events:auto;font-weight:900;
+  font-size:clamp(15px,3.4vw,20px);padding:10px 18px;background:rgba(0,0,0,.75);color:#ffdf3a;border:3px solid #ffdf3a;
+  box-shadow:3px 3px 0 #000;max-width:90vw}
+#prompt.lock{color:#f88;border-color:#f88}
+#bossBar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(460px,70vw)}
+#bossName{font-weight:900;font-size:16px;color:#ff6b5a;text-shadow:2px 2px 0 #000;text-align:center}
+#bossBar .bar{height:16px}
+#bossFill{background:linear-gradient(#f66,#b11)}
+.screen h2{font-size:clamp(24px,5vw,40px);color:#ffdf3a;text-shadow:3px 3px 0 #b3121b,5px 5px 0 #000}
+.screen .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.screen button.ghost{background:#333}
+.screen button.link{background:none;border:0;box-shadow:none;font-size:14px;color:#aaa;text-decoration:underline;padding:4px}
+#roster{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:720px}
+.card{width:150px;padding:10px;background:#222;border:3px solid #555;color:#fff;text-align:left;font-family:inherit;
+  box-shadow:3px 3px 0 #000;min-height:84px}
+.card b{display:block;color:#ffdf3a;font-size:15px}
+.card small{color:#bbb;font-size:13px;line-height:1.3;display:block;margin-top:4px}
+.card.on{border-color:#ffdf3a;background:#4a1a1d}
+#boardGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(760px,94vw)}
+.col h3{font-size:16px;margin-bottom:6px;color:#fff}
+.cls{padding:8px;margin-bottom:8px;border:3px solid #555;background:#1e1e1e;text-align:left;font-size:13px;line-height:1.35}
+.cls b{font-size:15px}
+.cls.won{border-color:#3cd65a;background:#16301b}
+.cls.open{border-color:#ffdf3a}
+.cls.lock{opacity:.5}
+.cls .st{display:block;font-weight:900;margin-top:2px}
+@media(max-height:520px){.screen{justify-content:flex-start;overflow-y:auto;gap:8px}.card{width:130px;min-height:0;padding:6px}}
