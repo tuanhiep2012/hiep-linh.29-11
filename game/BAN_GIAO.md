@@ -46,7 +46,7 @@
    - **3 hạng nhân vật**, sức mạnh (máu × sức đánh) so với lính ≈ 1 : 4 : 12:
      - Lính / đàn em: `SOLDIER`, `MEMBER` (máu 38, sức đánh 8).
      - Phó tướng: `ltStats` = máu ×2.5, sức đánh ×1.6 so với lính cùng phe (đã điều chỉnh theo kiểu đánh của lớp).
-     - Tướng: chỉ số gốc × `TUONG` (máu ×1.6, sức đánh ×1.25). Đầu gấu địch nhân thêm hệ số khối; tướng phe mình nhân theo cấp (`battleStats`). **Phong giữ nguyên** chỉ số cũ.
+     - Tướng: chỉ số gốc × `TUONG` (máu ×1.6, sức đánh ×1.25). Đầu gấu địch nhân thêm hệ số khối; tướng phe mình nhân theo cấp (`battleStats`). **Phong cũng ở hạng tướng** (máu ×1.6, sức đánh ×1.25) và vẫn tăng theo cấp.
    - Phe mình: mỗi lớp thu phục (kể cả Long) cho **2 phó tướng** (`ltPool`), tự đi theo, không cần chọn. Vào trận ra 2 phó tướng, mỗi lần gọi (Q) ra thêm 2 (`LT_CALL`) cùng 6 lính và 1 tướng.
    - Nhìn ra hạng: thanh máu trên đầu dài theo hạng (lính 0.7, phó tướng 1.1, tướng 1.6); tướng và phó tướng có nhãn tên (chữ HTML trong `#tags`): tướng ta vàng, tướng địch đỏ cam, phó tướng chữ nhỏ.
 7. **Khối 10:**

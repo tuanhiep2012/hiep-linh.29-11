@@ -133,7 +133,7 @@ function heroStats(id) {
   for (const k of STAT_KEYS) st[k] = h.base[k] + h.grow[k] * L;
   return st;
 }
-const battleStats = (id) => { const st = heroStats(id); if (id !== 'phong') { st.hp *= TUONG.hp; st.atk *= TUONG.atk; } return st; }; // Phong giữ nguyên
+const battleStats = (id) => { const st = heroStats(id); st.hp *= TUONG.hp; st.atk *= TUONG.atk; return st; }; // mọi tướng, kể cả Phong, vẫn mạnh thêm theo cấp
 const heroOpts = (id) => { const h = HEROES[id], o = { team: 0, hero: true, name: h.name, look: h.look, st: battleStats(id), weaponDur: 99, cd: [.9, 1.6] }; for (const k of SKILL_KEYS) o[k] = h[k]; return o; };
 const scaleSt = (st, m) => { const o = { ...st }; for (const k of ['hp', 'atk', 'def']) o[k] *= m; return o; };
 const soldierStats = () => scaleSt(SOLDIER, 1 + (lvOf('phong') - 1) * .04);
