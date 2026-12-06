@@ -1656,7 +1656,8 @@ function startBattle(c) {
   mode = 'battle'; setHud('battle'); show('bossBar', false);
   const early = c === LONG || STYLE[c.style].cmd; // lớp trưởng và trùm trường ra mặt ngay từ đầu
   if (early) spawnBoss(c, 0, -10);
-  for (let i = 0; i < battle.maxAlive; i++) { spawnMember(); battle.queue--; }
+  for (let i = 0; i < Math.min(battle.maxAlive, battle.queue); i++) spawnMember();
+  battle.queue = Math.max(0, battle.queue - battle.maxAlive); // lớp ít đàn em hơn sức chứa sân thì không được trừ xuống âm
   banner(`${c === LONG ? 'SÂN THƯỢNG' : c.id}: ${c.tip}`, 3.5);
   if (early) bossIntro(c);
 }
@@ -1862,9 +1863,9 @@ function stepBattle(dt) {
       battle.lt = true; spawnLt(battle.cls, 0); spawnLt(battle.cls, 1);
       banner(`2 phó tướng ${battle.cls === LONG ? 'Hắc Long Hội' : battle.cls.id} xông ra!`, 1.8); shake = .3;
     }
-    battle.stallT = battle.queue === 0 && !battle.bossF ? (battle.stallT || 0) + dt : 0;
+    battle.stallT = battle.queue <= 0 && !battle.bossF ? (battle.stallT || 0) + dt : 0;
     if (battle.queue > 0 && alive < battle.maxAlive) { spawnMember(); battle.queue--; }
-    else if (battle.queue === 0 && !battle.bossF && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
+    else if (battle.queue <= 0 && !battle.bossF && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
       if (alive) { // chống kẹt: vài đàn em trốn mãi không hạ được thì cho bỏ chạy luôn
         for (const f of fighters.slice()) if (f.team === 1 && !f.dead) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
         popup(player.pos.clone().setY(2.6), 'ĐÀN EM BỎ CHẠY!', 'big');

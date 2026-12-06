@@ -94,7 +94,7 @@
 
 22. **Bảng xếp hạng đầu gấu** (`RANK_ORDER`, `rankList`, `phongRank`, `openRank`, màn `#rank`): 10 đầu gấu xếp cố định từ mạnh nhất (Long, Đại, Sơn, Khánh, Hùng, Cường, Bảo, Tuấn, Minh, Vy). Phong đứng ngay trên đầu gấu mạnh nhất mình đã thu phục, chưa thắng ai thì đứng cuối (hạng 11). 11A8 phản bội thì Phong tụt hạng lại. Xem ở bảng tin gỗ ngoài sân (x 4,5, z 11, cạnh chỗ xuất phát, lại gần bấm J) hoặc nút XẾP HẠNG trong bản đồ phe. Leo hạng thì màn kết thúc trận báo "Phong leo lên hạng n toàn trường!".
 
-23. **Chống kẹt trước khi boss ra** (`battle.stallT`): hết hàng đợi đàn em mà còn ≤3 tên và 10 giây không hạ được ai (trốn sau bàn ghế, ngoài màn hình) thì chúng bỏ chạy hẳn và đầu gấu ra luôn. Người dùng báo "đánh xong lớp đầu không thấy boss"; bot chưa tái hiện được, đây là cách chữa theo nguyên nhân khả dĩ nhất.
+23. **Chống kẹt trước khi boss ra** (`battle.stallT`): hết hàng đợi đàn em mà còn ≤3 tên và 10 giây không hạ được ai (trốn sau bàn ghế, ngoài màn hình) thì chúng bỏ chạy hẳn và đầu gấu ra luôn. Lỗi thật người dùng gặp ("đánh xong lớp đầu không thấy boss", HUD "ĐÀN EM: -1"): khi tổng đàn em ít hơn số được đứng trên sân (thường do bị bớt 30% sau khi thắng đánh lén), `startBattle` trừ `queue` xuống âm nên điều kiện `queue === 0` không bao giờ đúng. Đã sửa: không trừ quá 0, và điều kiện gọi boss dùng `queue <= 0`.
 
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
