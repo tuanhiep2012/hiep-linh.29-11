@@ -91,3 +91,11 @@ button{font-family:inherit;cursor:pointer}
 .cls .st{display:block;font-weight:900;margin-top:2px}
 @media(max-height:520px){.screen{justify-content:flex-start;overflow-y:auto;gap:8px}.card{width:130px;min-height:0;padding:6px}}
 .row.sold{align-items:center;font-weight:900;font-size:17px}.row.sold button{padding:6px 18px;font-size:22px}
+.sta{height:7px}.sta i{background:#fc3}
+.card{width:178px}.card .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px 8px;font-size:12px;margin-top:6px;color:#eee}
+.card.me{border-color:#3cd65a;cursor:default}
+.screen .card{letter-spacing:0;padding:10px;background:#222;font-size:14px;width:190px;text-align:left;box-shadow:3px 3px 0 #000;border:3px solid #555}
+.screen .card.on{background:#4a1a1d;border-color:#ffdf3a}
+.screen .card.me{background:#16301b;border-color:#3cd65a}
+.screen .card:active{transform:none}
+.screen .card{display:flex;flex-direction:column;justify-content:flex-start}.card .stats span{white-space:nowrap;font-size:11.5px}

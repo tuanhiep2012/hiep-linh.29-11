@@ -20,33 +20,45 @@ const CLASSES = [
   { id: '12A6', grade: 12, name: 'Lão làng', boss: 'Đại "Lưu Ban"', color: 0x555555, hair: 0x777777, style: 'dodge', desc: 'Lưu ban 2 năm' },
 ];
 const READY_GRADE = 10; // khối đã làm xong nội dung ở bước này
+// 6 chỉ số: Máu, Sức đánh, Phòng thủ, Tốc độ, Thể lực, Khí phách
+const STAT_KEYS = ['hp', 'atk', 'def', 'spd', 'sta', 'spi'];
+const STAT_NAMES = { hp: 'Máu', atk: 'Sức đánh', def: 'Phòng thủ', spd: 'Tốc độ', sta: 'Thể lực', spi: 'Khí phách' };
+const GROW = { hp: 9, atk: .9, def: .8, spd: .3, sta: .7, spi: .7 };
 const STYLE = {
-  fast: { hp: 210, speed: 4.4, atks: ['b_jab'], chain: 2, cd: [.7, 1.1], mem: { hp: 48, speed: 4, atks: ['e_jab'] } },
-  kick: { hp: 240, speed: 3.9, atks: ['b_kick', 'b_jab'], chain: 0, cd: [.8, 1.3], mem: { hp: 54, speed: 3.6, atks: ['e_kick', 'e_jab'] } },
-  dodge: { hp: 185, speed: 5, atks: ['b_jab', 'b_kick'], chain: 0, dodge: .5, cd: [.7, 1.1], mem: { hp: 44, speed: 4.4, atks: ['e_jab'], dodge: .2 } },
+  fast: { base: { hp: 130, atk: 10, def: 8, spd: 13, sta: 11, spi: 10 }, atks: ['b_jab'], chain: 2, skill: 'Đấm liên hoàn 3 phát', mem: { atks: ['e_jab'] } },
+  kick: { base: { hp: 145, atk: 14, def: 9, spd: 9, sta: 9, spi: 11 }, atks: ['b_kick', 'b_jab'], chain: 0, skill: 'Cú sút hất ngã, tầm xa', mem: { atks: ['e_kick', 'e_jab'] } },
+  dodge: { base: { hp: 115, atk: 10, def: 6, spd: 14, sta: 14, spi: 10 }, atks: ['b_jab', 'b_kick'], chain: 0, dodge: .5, skill: 'Né 50% đòn đánh', mem: { atks: ['e_jab'], dodge: .2 } },
 };
+const MEMBER = { hp: 45, atk: 9, def: 6, spd: 10, sta: 8, spi: 7 };   // đàn em phe địch
+const SOLDIER = { hp: 45, atk: 9, def: 6, spd: 10, sta: 8, spi: 9 };  // lính phe mình (giống nhau)
 const SKINS = [0xe8b98f, 0xd9a77c, 0xc9976c];
 const HAIRS = [0x111111, 0x111111, 0x3a2a1a, 0xd9b43a, 0xa8452a];
 const BAND = 0xc8141d; // khăn đỏ = người phe mình
 const LOOK_PLAYER = { shirt: 0xf2f2f2, jacket: 0x1b1b24, pants: 0x1b1b24, skin: 0xe8b98f, hair: 0x111111, band: BAND };
-const STARTERS = [
-  { id: 'tung', name: 'Tùng Béo', desc: 'Bạn mới quen · To khỏe, đấm nặng',
-    look: { shirt: 0xf2f2f2, jacket: 0x6b4a2a, pants: 0x22252e, skin: 0xd9a77c, hair: 0x111111, scale: 1.18, band: BAND },
-    stats: { hp: 110, speed: 3.6, atks: ['b_heavy'], cd: [1.1, 1.8] } },
-  { id: 'khoa', name: 'Khoa Kính', desc: 'Bạn mới quen · Nhanh, đấm liên hoàn',
-    look: { shirt: 0xf2f2f2, jacket: 0x2a4a3a, pants: 0x22252e, skin: 0xe8b98f, hair: 0x3a2a1a, glasses: true, band: BAND },
-    stats: { hp: 80, speed: 4.4, atks: ['b_jab'], chain: 1, cd: [.9, 1.5] } },
-];
 const memberLook = (c) => ({ shirt: 0xeeeeee, jacket: c.color, pants: 0x22252e, skin: pick(SKINS), hair: pick(HAIRS) });
 const bossLook = (c) => ({ shirt: 0xeeeeee, jacket: c.color, pants: 0x18181c, skin: SKINS[1], hair: c.hair, scale: 1.12, longHair: c.female });
 const factionLook = () => ({ shirt: 0xeeeeee, jacket: 0x1b1b24, pants: 0x1b1b24, skin: pick(SKINS), hair: pick(HAIRS), band: BAND });
+const HEROES = {
+  phong: { name: 'Phong', desc: 'Nhân vật chính', look: LOOK_PLAYER, skill: 'Combo 3 đòn · Cuồng Phong Cước',
+    base: { hp: 100, atk: 10, def: 8, spd: 12, sta: 10, spi: 12 }, grow: { hp: 8, atk: 1, def: .8, spd: .3, sta: .8, spi: .8 } },
+  tung: { name: 'Tùng Béo', desc: 'Bạn mới quen', atks: ['b_heavy'], skill: 'Đấm nặng, hất ngã',
+    look: { shirt: 0xf2f2f2, jacket: 0x6b4a2a, pants: 0x22252e, skin: 0xd9a77c, hair: 0x111111, scale: 1.18, band: BAND },
+    base: { hp: 125, atk: 12, def: 11, spd: 7, sta: 8, spi: 9 }, grow: { hp: 11, atk: 1.1, def: 1.1, spd: .2, sta: .6, spi: .5 } },
+  khoa: { name: 'Khoa Kính', desc: 'Bạn mới quen', atks: ['b_jab'], chain: 1, skill: 'Đấm liên hoàn 2 phát',
+    look: { shirt: 0xf2f2f2, jacket: 0x2a4a3a, pants: 0x22252e, skin: 0xe8b98f, hair: 0x3a2a1a, glasses: true, band: BAND },
+    base: { hp: 80, atk: 8, def: 6, spd: 12, sta: 11, spi: 8 }, grow: { hp: 6, atk: .8, def: .5, spd: .4, sta: .9, spi: .6 } },
+};
+for (const c of CLASSES) {
+  const s = STYLE[c.style];
+  HEROES[c.id] = { name: c.boss, desc: `${c.id} · ${c.name}`, look: { ...bossLook(c), band: BAND }, base: s.base, grow: GROW, atks: s.atks, chain: s.chain, dodge: s.dodge, skill: s.skill };
+}
 
-// ---------- Lưu tiến độ ----------
+// ---------- Lưu tiến độ + cấp độ ----------
 const SAVE_KEY = 'truongloan_v1';
-let save = { won: [], team: ['tung', 'khoa'], sold: 6 };
+let save = { won: [], team: ['tung', 'khoa'], sold: 6, lv: {} };
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && Array.isArray(s.won)) save = { won: s.won.filter((id) => CLASSES.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [], sold: Number.isFinite(s.sold) ? s.sold : 6 };
+  if (s && Array.isArray(s.won)) save = { won: s.won.filter((id) => CLASSES.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [], sold: 6, lv: s.lv && typeof s.lv === 'object' ? s.lv : {} };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
 const isWon = (c) => save.won.includes(c.id);
@@ -57,13 +69,25 @@ function classState(c) {
   return 'lock';
 }
 const soldierPool = () => save.won.length * 4;
-function roster() {
-  return [...STARTERS, ...CLASSES.filter(isWon).map((c) => {
-    const s = STYLE[c.style];
-    return { id: c.id, name: c.boss, desc: `${c.id} · ${c.desc}`, look: { ...bossLook(c), band: BAND },
-      stats: { hp: Math.round(s.hp * .7), speed: s.speed, atks: s.atks, chain: s.chain, dodge: s.dodge, cd: [.9, 1.6] } };
-  })];
+const roster = () => ['tung', 'khoa', ...CLASSES.filter(isWon).map((c) => c.id)];
+const lvOf = (id) => (save.lv[id] && save.lv[id].lv) || 1;
+const xpOf = (id) => (save.lv[id] && save.lv[id].xp) || 0;
+const xpNeed = (lv) => 60 + lv * 40;
+function giveXp(id, xp) {
+  const e = save.lv[id] || (save.lv[id] = { lv: 1, xp: 0 });
+  e.xp += xp; let up = false;
+  while (e.xp >= xpNeed(e.lv)) { e.xp -= xpNeed(e.lv); e.lv++; up = true; }
+  return up;
 }
+function heroStats(id) {
+  const h = HEROES[id], L = lvOf(id) - 1, st = {};
+  for (const k of STAT_KEYS) st[k] = h.base[k] + h.grow[k] * L;
+  return st;
+}
+const heroOpts = (id) => { const h = HEROES[id]; return { team: 0, hero: true, name: h.name, look: h.look, st: heroStats(id), atks: h.atks, chain: h.chain, dodge: h.dodge, cd: [.9, 1.6] }; };
+const scaleSt = (st, m) => { const o = { ...st }; for (const k of ['hp', 'atk', 'def']) o[k] *= m; return o; };
+const soldierStats = () => scaleSt(SOLDIER, 1 + (lvOf('phong') - 1) * .04);
+const gradeMul = (g) => 1 + (g - 10) * .2;
 
 // ---------- Renderer (độ phân giải thấp → pixel) ----------
 const canvas = $('c');
@@ -72,7 +96,7 @@ renderer.setPixelRatio(1);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9cc3e0);
 scene.fog = new THREE.Fog(0x9cc3e0, 30, 70);
-const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 200);
 function resize() {
   const w = innerWidth, h = innerHeight, s = Math.max(2, Math.round(h / 270));
   renderer.setSize(Math.ceil(w / s), Math.ceil(h / s), false);
@@ -292,8 +316,11 @@ let player = null, freeze = 0, shake = 0, combo = 0, comboT = 0, bestCombo = 0, 
 
 class Fighter {
   constructor(o) {
-    this.team = o.team; this.hp = this.maxHp = o.hp; this.speed = o.speed;
-    this.atks = o.atks || ['e_jab']; this.chain = o.chain || 0; this.dodgeCh = o.dodge || 0; this.cdR = o.cd || [1, 2];
+    const st = this.st = o.st;
+    this.team = o.team; this.hp = this.maxHp = Math.round(st.hp); this.speed = 2 + st.spd * .25;
+    this.atks = o.atks || ['e_jab']; this.chain = o.chain || 0; this.dodgeCh = o.dodge || 0;
+    this.cdR = (o.cd || [1, 2]).map((v) => v * 10 / st.spd);
+    this.staMax = this.stam = 40 + st.sta * 6; this.hero = !!o.hero;
     this.boss = !!o.boss; this.poise = !!o.boss; this.name = o.name || ''; this.isPlayer = !!o.isPlayer; this.slot = o.slot || 0;
     this.p = makeChar(o.look, W.group);
     this.g = this.p.g; this.pos = this.g.position; this.pos.set(o.x, 0, o.z);
@@ -336,13 +363,20 @@ class Fighter {
     const toFrom = from.pos.clone().sub(this.pos).setY(0).normalize();
     const facing = this.fwd().dot(toFrom) > .2;
     const at = this.pos.clone(); at.y = 1.7 * this.g.scale.x;
-    if (this.state === 'block' && facing && !a.unblock) {
-      this.hp = Math.max(1, this.hp - Math.ceil(a.dmg * .15));
+    const dmg = Math.max(1, Math.round(a.dmg * from.st.atk / 10 * 18 / (10 + this.st.def)));
+    let guard = this.state === 'block' && facing && !a.unblock;
+    if (guard && this.isPlayer) {
+      const cost = 6 + dmg;
+      if (this.stam >= cost) this.stam -= cost;
+      else { guard = false; this.stam = 0; popup(at, 'VỠ THẾ!', 'big'); }
+    }
+    if (guard) {
+      this.hp = Math.max(1, this.hp - Math.ceil(dmg * .15));
       this.vel.copy(toFrom).multiplyScalar(-a.kb * .5);
       sfx('block'); popup(at, 'ĐỠ!', 'blk'); freeze = Math.max(freeze, .03);
       return true;
     }
-    this.hp -= a.dmg;
+    this.hp -= dmg;
     this.flash = .14;
     this.vel.copy(toFrom).multiplyScalar(-a.kb * (this.poise ? .5 : 1));
     this.faceTo(toFrom);
@@ -354,25 +388,29 @@ class Fighter {
     sfx(a.heavy ? 'heavy' : 'hit');
     if (from.isPlayer) {
       combo++; comboT = 1.6; bestCombo = Math.max(bestCombo, combo);
-      if (from.atkName !== 'spin') from.rage = Math.min(100, from.rage + a.dmg * 1.1);
+      if (from.atkName !== 'spin') from.rage = Math.min(100, from.rage + dmg * 1.1 * from.st.spi / 10);
       popup(at, a.heavy ? (a.knock ? 'RẦM!' : 'BỐP!') : pick(POPS), a.heavy ? 'big' : '');
     } else if (this.isPlayer) {
-      popup(at, '-' + a.dmg, 'dmg');
-      this.rage = Math.min(100, this.rage + a.dmg * .6);
+      popup(at, '-' + dmg, 'dmg');
+      this.rage = Math.min(100, this.rage + dmg * .6 * this.st.spi / 10);
     }
     return true;
   }
 
   doHits() {
     const a = this.atk, f = this.fwd();
+    if (!a.aoe && this.hitSet.size) return; // đòn thường chỉ trúng 1 người
+    let best = null, bd = 1e9;
     for (const o of fighters) {
       if (o.team === this.team || o.team === 2 || o.dead || this.hitSet.has(o)) continue;
       const d = o.pos.clone().sub(this.pos); d.y = 0;
       const dist = d.length();
       if (dist > a.range * this.g.scale.x + o.radius) continue;
       if (!a.aoe && dist > .01 && f.dot(d.normalize()) < .35) continue;
-      if (o.takeHit(a, this)) this.hitSet.add(o);
+      if (a.aoe) { if (o.takeHit(a, this)) this.hitSet.add(o); }
+      else if (dist < bd) { bd = dist; best = o; }
     }
+    if (best && best.takeHit(a, this)) this.hitSet.add(best);
   }
 
   update(dt) {
@@ -523,6 +561,9 @@ function moveFree(p, inp, dt) {
 }
 
 function controlPlayer(p, dt, inp) {
+  if (inp.run && p.state === 'walk' && p.stam > 0) p.stam = Math.max(0, p.stam - 18 * dt);
+  else if (p.state !== 'block') p.stam = Math.min(p.staMax, p.stam + 22 * dt);
+  if (p.stam < 1) inp.run = false;
   if (inp.punch) p.buf = { k: 'punch', t: .4 };
   else if (inp.kick) p.buf = { k: 'kick', t: .4 };
   else if (inp.dodge) p.buf = { k: 'dodge', t: .25 };
@@ -538,7 +579,8 @@ function controlPlayer(p, dt, inp) {
     const aim = () => { const e = nearestFoe(p, 3.5); if (e) p.faceToward(e); else if (moving) p.faceTo(mv); };
     if (k === 'punch') { aim(); p.startAttack(chainable ? (p.atkName === 'p1' ? 'p2' : 'p3') : 'p1'); p.buf = null; }
     else if (k === 'kick') { aim(); p.startAttack('kick'); p.buf = null; }
-    else if (k === 'dodge' && p.dodgeCd <= 0) {
+    else if (k === 'dodge' && p.dodgeCd <= 0 && p.stam >= 20) {
+      p.stam -= 20;
       const dir = moving ? mv.clone().normalize() : p.fwd().negate();
       p.set('dodge'); p.vel.copy(dir).multiplyScalar(13); p.inv = .35; p.dodgeCd = .55;
       if (moving) p.faceTo(dir);
@@ -601,6 +643,17 @@ function controlAI(f, dt) {
     else { if (f.state !== 'idle') f.set('idle'); f.vel.multiplyScalar(Math.exp(-15 * dt)); }
     return;
   }
+  if (!f.boss && !f.hero && f.hp < f.maxHp * .35 && !f.fearChk) {
+    f.fearChk = true;
+    if (Math.random() < clamp((12 - f.st.spi) / 12, 0, .7)) { f.fleeT = 1.8; popup(f.pos.clone().setY(2), 'SỢ!', 'blk'); }
+  }
+  if (f.fleeT > 0) {
+    f.fleeT -= dt;
+    const away = f.pos.clone().sub(tgt.pos).setY(0).normalize();
+    if (f.state !== 'walk') f.set('walk');
+    f.vel.copy(away).multiplyScalar(f.speed * 1.1); f.turnToward(away, dt);
+    return;
+  }
   if (f.dodgeCh && f.dodgeCd <= 0) {
     for (const o of fighters) {
       if (o.team === f.team || o.team === 2 || o.dead || o.state !== 'attack' || o.t > o.atk.start || o.atkId === f.seenAtk) continue;
@@ -609,7 +662,7 @@ function controlAI(f, dt) {
       if (Math.random() < f.dodgeCh) {
         const away = f.pos.clone().sub(o.pos).setY(0).normalize();
         const dir = new V3(-away.z, 0, away.x).multiplyScalar(Math.random() < .5 ? 1 : -1).addScaledVector(away, .5).normalize();
-        f.set('dodge'); f.vel.copy(dir).multiplyScalar(11); f.inv = .3; f.dodgeCd = .8;
+        f.set('dodge'); f.vel.copy(dir).multiplyScalar(11); f.inv = .3; f.dodgeCd = .8 * 10 / f.st.sta;
         popup(f.pos.clone().setY(2), 'NÉ!', 'blk');
         return;
       }
@@ -685,26 +738,24 @@ function setHud(m) {
   show('hud', !!m); $('hud').dataset.mode = m || 'hub';
   show('touch', !!m && isTouch);
 }
-const PLAYER_OPTS = { team: 0, isPlayer: true, hp: 100, speed: 5, look: LOOK_PLAYER, name: 'Phong' };
+const playerOpts = () => ({ ...heroOpts('phong'), isPlayer: true });
 
 function enterHub() {
   W = HUB; HUB.group.visible = true; ARENA.group.visible = false;
   clearFighters(); popsEl.innerHTML = ''; freeze = shake = 0;
   const start = lastDoor ? lastDoor.pos.clone().addScaledVector(lastDoor.out, 2) : new V3(0, 0, 12);
   const face = lastDoor ? lastDoor.face : Math.PI;
-  player = new Fighter({ ...PLAYER_OPTS, x: start.x, z: start.z, face });
+  player = new Fighter({ ...playerOpts(), x: start.x, z: start.z, face });
   const ros = roster();
-  save.team = save.team.filter((id) => ros.some((r) => r.id === id)).slice(0, 3);
-  save.team.forEach((id, i) => {
-    const r = ros.find((x) => x.id === id);
-    new Fighter({ team: 0, name: r.name, look: r.look, ...r.stats, slot: i, x: start.x + SLOTS[i][0], z: start.z + SLOTS[i][1], face });
-  });
+  save.team = save.team.filter((id) => ros.includes(id)).slice(0, 3);
+  save.team.forEach((id, i) => new Fighter({ ...heroOpts(id), slot: i, x: start.x + SLOTS[i][0], z: start.z + SLOTS[i][1], face }));
+  $('pname').textContent = `PHONG · CẤP ${lvOf('phong')}`;
   for (const d of HUB.doors) {
     const st = classState(d.cls);
     const side = new V3(d.out.z, 0, -d.out.x);
     for (const s of [-1, 1]) {
       const p = d.pos.clone().addScaledVector(side, s * 2.2).addScaledVector(d.out, -.6);
-      new Fighter({ team: 2, hp: 1, speed: 0, x: p.x, z: p.z, face: d.face, look: st === 'won' ? factionLook() : memberLook(d.cls) });
+      new Fighter({ team: 2, st: MEMBER, x: p.x, z: p.z, face: d.face, look: st === 'won' ? factionLook() : memberLook(d.cls) });
     }
     d.ring.material.color.setHex({ won: 0x3cd65a, open: 0xffdf3a, soon: 0xff8a3a, lock: 0xdd3333 }[st]);
     d.door.material.color.setHex(st === 'lock' || st === 'soon' ? 0x555555 : d.cls.color);
@@ -746,25 +797,34 @@ function tryDoor(d) {
 
 // --- Chọn tay sai ---
 let selSet = [];
+function heroCard(id) {
+  const h = HEROES[id], st = heroStats(id), b = document.createElement('button');
+  b.className = 'card';
+  const nm = document.createElement('b'); nm.textContent = `${h.name} · Cấp ${lvOf(id)}`;
+  const ds = document.createElement('small'); ds.textContent = `${h.desc} — ${h.skill}`;
+  const tb = document.createElement('div'); tb.className = 'stats';
+  for (const k of STAT_KEYS) { const r = document.createElement('span'); r.textContent = `${STAT_NAMES[k]} ${Math.round(st[k])}`; tb.appendChild(r); }
+  const xp = document.createElement('small'); xp.textContent = `Kinh nghiệm ${xpOf(id)}/${xpNeed(lvOf(id))}`;
+  b.append(nm, ds, tb, xp);
+  return b;
+}
 function openSelect(d) {
   mode = 'select'; lastDoor = d; setHud(null);
   const c = d.cls;
   $('selTitle').textContent = `GÂY SỰ VỚI ${c.id}`;
   $('selInfo').textContent = `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}.`;
   const ros = roster();
-  selSet = save.team.filter((id) => ros.some((r) => r.id === id)).slice(0, 3);
+  selSet = save.team.filter((id) => ros.includes(id)).slice(0, 3);
   const list = $('roster'); list.innerHTML = '';
-  for (const r of ros) {
-    const b = document.createElement('button');
-    b.className = 'card' + (selSet.includes(r.id) ? ' on' : '');
-    const nm = document.createElement('b'); nm.textContent = r.name;
-    const ds = document.createElement('small'); ds.textContent = r.desc;
-    b.append(nm, ds);
+  const me = heroCard('phong'); me.classList.add('me'); me.disabled = true; list.appendChild(me);
+  for (const id of ros) {
+    const b = heroCard(id);
+    b.classList.toggle('on', selSet.includes(id));
     b.onclick = () => {
-      if (selSet.includes(r.id)) selSet = selSet.filter((x) => x !== r.id);
-      else if (selSet.length < 3) selSet.push(r.id);
-      else { banner('Tối đa 3 tay sai', 1); return; }
-      b.classList.toggle('on', selSet.includes(r.id));
+      if (selSet.includes(id)) selSet = selSet.filter((x) => x !== id);
+      else if (selSet.length < 3) selSet.push(id);
+      else { banner('Tối đa 3 tướng', 1); return; }
+      b.classList.toggle('on', selSet.includes(id));
     };
     list.appendChild(b);
   }
@@ -775,7 +835,8 @@ function openSelect(d) {
 let selSold = 0;
 function renderSold() {
   const max = Math.min(soldierPool(), 6);
-  $('solTxt').textContent = max ? `Lính mang theo: ${selSold}/${max}` : 'Chưa có lính — thu phục lớp để có lính';
+  const ss = soldierStats();
+  $('solTxt').textContent = max ? `Lính mang theo: ${selSold}/${max} · mỗi lính Máu ${Math.round(ss.hp)}, Sức đánh ${Math.round(ss.atk)}` : 'Chưa có lính — thu phục lớp để có lính';
   show('solMinus', max > 0); show('solPlus', max > 0);
 }
 $('solMinus').onclick = () => { selSold = Math.max(0, selSold - 1); renderSold(); };
@@ -785,26 +846,21 @@ $('selBack').onclick = () => { show('teamSel', false); mode = 'hub'; setHud('hub
 
 // --- Trận đánh trong lớp ---
 function spawnMember() {
-  const c = battle.cls, st = STYLE[c.style].mem, side = Math.random() < .5 ? -1 : 1;
-  new Fighter({ team: 1, x: side * rand(4.5, 6.5), z: -4.6, hp: st.hp, speed: st.speed, atks: st.atks, dodge: st.dodge, cd: [1, 2], look: memberLook(c) });
+  const c = battle.cls, m = STYLE[c.style].mem, side = Math.random() < .5 ? -1 : 1;
+  new Fighter({ team: 1, x: side * rand(4.5, 6.5), z: -4.6, st: scaleSt(MEMBER, gradeMul(c.grade)), atks: m.atks, dodge: m.dodge, cd: [1, 2], look: memberLook(c) });
 }
 function startBattle(c) {
   W = ARENA; HUB.group.visible = false; ARENA.group.visible = true;
   clearFighters(); popsEl.innerHTML = '';
   setBoard(c.id);
   combo = comboT = bestCombo = 0; freeze = shake = 0;
-  player = new Fighter({ ...PLAYER_OPTS, x: 0, z: 3.8, face: Math.PI });
-  const ros = roster();
-  save.team.forEach((id, i) => {
-    const r = ros.find((x) => x.id === id);
-    if (r) new Fighter({ team: 0, name: r.name, look: r.look, ...r.stats, slot: i, x: SLOTS[i][0], z: 3.8 + SLOTS[i][1] * .6, face: Math.PI });
-  });
+  player = new Fighter({ ...playerOpts(), x: 0, z: 3.8, face: Math.PI });
+  save.team.forEach((id, i) => { if (HEROES[id]) new Fighter({ ...heroOpts(id), slot: i, x: SLOTS[i][0], z: 3.8 + SLOTS[i][1] * .6, face: Math.PI }); });
   const nSold = Math.min(save.sold, soldierPool(), 6);
   for (let i = 0; i < nSold; i++) {
-    const sc = CLASSES.find((x) => x.id === save.won[i % save.won.length]), m = STYLE[sc.style].mem;
     const o = slotOff(3 + i);
-    new Fighter({ team: 0, hp: Math.round(m.hp * .75), speed: m.speed, atks: m.atks, dodge: m.dodge, cd: [1.3, 2.3], slot: 3 + i,
-      x: o[0], z: Math.min(5.5, 3.8 + o[1] * .5), face: Math.PI, look: { ...memberLook(sc), band: BAND } });
+    new Fighter({ team: 0, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + i,
+      x: o[0], z: Math.min(5.5, 3.8 + o[1] * .5), face: Math.PI, look: factionLook() });
   }
   const army = save.team.length + nSold;
   battle = { cls: c, queue: 7 + Math.round(army * 1.5), maxAlive: 3 + Math.ceil(army / 2), bossF: null, over: false };
@@ -831,6 +887,10 @@ function finishBattle(win) {
   } else {
     $('endText').textContent = `Bị ${c.id} đánh bật ra. Rút về sân trường, gom quân rồi quay lại!`;
   }
+  const gain = win ? 60 + (c.grade - 10) * 20 : 20, ups = [];
+  for (const id of ['phong', ...save.team]) if (HEROES[id] && giveXp(id, gain)) ups.push(`${HEROES[id].name} lên cấp ${lvOf(id)}!`);
+  persist();
+  $('endText').textContent += ` +${gain} kinh nghiệm cho Phong và các tướng.` + (ups.length ? ' ' + ups.join(' ') : '');
   show('end', true);
 }
 $('endBtn').onclick = () => { show('end', false); enterHub(); mode = 'hub'; setHud('hub'); };
@@ -854,8 +914,9 @@ function stepBattle(dt) {
   if (!battle.over) {
     if (battle.queue > 0 && alive < battle.maxAlive) { spawnMember(); battle.queue--; }
     else if (battle.queue === 0 && alive === 0 && !battle.bossF) {
-      const c = battle.cls, st = STYLE[c.style];
-      battle.bossF = new Fighter({ team: 1, boss: true, name: c.boss, x: 0, z: -4.8, hp: st.hp, speed: st.speed, atks: st.atks, chain: st.chain, dodge: st.dodge, cd: st.cd, look: bossLook(c) });
+      const c = battle.cls, s = STYLE[c.style], g = gradeMul(c.grade);
+      const bst = { ...s.base, hp: s.base.hp * 1.6 * g, atk: s.base.atk * 1.15 * g, def: s.base.def * 1.1 * g };
+      battle.bossF = new Fighter({ team: 1, boss: true, name: c.boss, x: 0, z: -4.8, st: bst, atks: s.atks, chain: s.chain, dodge: s.dodge, cd: [.7, 1.1], look: bossLook(c) });
       spawnMember(); spawnMember(); // 2 vệ sĩ
       banner(`Đầu gấu ${c.boss} xuất hiện cùng vệ sĩ!`, 2); shake = .4;
       show('bossBar', true); $('bossName').textContent = `${c.boss} · ${c.id}`;
@@ -863,6 +924,7 @@ function stepBattle(dt) {
   }
   $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
   $('rageFill').style.width = player.rage + '%';
+  $('staFill').style.width = (player.stam / player.staMax * 100) + '%';
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
   $('enemyCount').textContent = battle.bossF ? `ĐẦU GẤU + ${Math.max(0, alive - 1)} VỆ SĨ` : `ĐÀN EM: ${alive + battle.queue}`;
   $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
@@ -906,7 +968,7 @@ if (save.won.length) { $('startBtn').textContent = `TIẾP TỤC (${save.won.len
 let resetArm = false;
 $('resetBtn').onclick = () => {
   if (!resetArm) { resetArm = true; $('resetBtn').textContent = 'Bấm lần nữa để xoá tiến độ'; return; }
-  save = { won: [], team: ['tung', 'khoa'], sold: 6 }; persist(); lastDoor = null;
+  save = { won: [], team: ['tung', 'khoa'], sold: 6, lv: {} }; persist(); lastDoor = null;
   $('startBtn').textContent = 'VÀO TRƯỜNG'; show('resetBtn', false); enterHub();
 };
 $('startBtn').onclick = () => {
@@ -921,7 +983,7 @@ const camPos = new V3(0, 9, 22), camLook = new V3(0, 1, 12);
 function updateCamera(dt) {
   const tp = player.pos;
   const far = W === HUB; // ngoài sân: camera cao, xa hơn để thấy các dãy nhà
-  camPos.lerp(new V3(tp.x * .85, far ? 12 : 8.5, tp.z + (far ? 14 : 10.5)), 1 - Math.exp(-5 * dt));
+  camPos.lerp(new V3(tp.x * .85, far ? 13.5 : 10, tp.z + (far ? 16 : 12.5)), 1 - Math.exp(-5 * dt));
   camLook.lerp(new V3(tp.x * .9, 1, tp.z), 1 - Math.exp(-6 * dt));
   camera.position.copy(camPos);
   if (shake > 0) camera.position.add(new V3(rand(-1, 1), rand(-1, 1), 0).multiplyScalar(shake * .35));
