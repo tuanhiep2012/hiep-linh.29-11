@@ -550,7 +550,8 @@ const WEAPONS = {
   xo: { name: 'Xô', dur: 3, atk: 'w_xo', throwDmg: 10, brk: 'BẸP XÔ!' },
 };
 const WEAPONS_ON = false; // tạm tắt vũ khí, chỉ dùng nắm đấm
-const MAX_BRING = 16;      // số lính mang theo tối đa
+const START_FIELD = 10;    // số lính ra sân lúc vào trận
+const CALL_SIZE = 6;       // mỗi lần gọi dự bị
 const items = [], shots = [];
 function weaponMesh(type) {
   const g = new THREE.Group();
@@ -1210,19 +1211,19 @@ function openSelect(d) {
     };
     list.appendChild(b);
   }
-  selSold = Math.min(soldierPool(), MAX_BRING); // mặc định mang tối đa
+  selSold = soldierPool(); // mặc định mang hết số lính đã thu phục
   renderSold();
   show('teamSel', true);
 }
 let selSold = 0;
 function renderSold() {
-  const max = Math.min(soldierPool(), MAX_BRING);
+  const max = soldierPool();
   const ss = soldierStats();
   $('solTxt').textContent = max ? `Lính mang theo: ${selSold}/${max} · mỗi lính Máu ${Math.round(ss.hp)}, Sức đánh ${Math.round(ss.atk)}` : 'Chưa có lính — thu phục lớp để có lính';
   show('solMinus', max > 0); show('solPlus', max > 0);
 }
 $('solMinus').onclick = () => { selSold = Math.max(0, selSold - 1); renderSold(); };
-$('solPlus').onclick = () => { selSold = Math.min(Math.min(soldierPool(), MAX_BRING), selSold + 1); renderSold(); };
+$('solPlus').onclick = () => { selSold = Math.min(soldierPool(), selSold + 1); renderSold(); };
 $('selGo').onclick = () => { save.team = selSet.slice(); save.sold = selSold; persist(); show('teamSel', false); startBattle(lastDoor.cls); };
 $('selBack').onclick = () => { show('teamSel', false); mode = 'hub'; setHud('hub'); };
 
@@ -1246,8 +1247,7 @@ function callReserves() {
   if (!battle.reserve) { banner('Hết quân dự bị!', 1); return; }
   if (battle.callCd > 0) { banner(`Chờ ${Math.ceil(battle.callCd)} giây nữa mới gọi được`, 1); return; }
   const alive = fighters.filter((f) => f.team === 0 && !f.hero && !f.isPlayer && !f.dead).length;
-  const n = Math.min(battle.reserve, battle.fieldMax - alive, 4);
-  if (n <= 0) { banner('Quân trên sân vẫn đủ', 1); return; }
+  const n = Math.min(battle.reserve, CALL_SIZE);
   for (let i = 0; i < n; i++) spawnSoldier(alive + i, true);
   battle.reserve -= n; battle.callCd = 6;
   banner(`Gọi thêm ${n} đàn em!`, 1.4);
@@ -1270,13 +1270,13 @@ function startBattle(c) {
   player = new Fighter({ ...playerOpts(), x: 0, z: 3.8, face: Math.PI });
   save.team.forEach((id, i) => { if (HEROES[id]) new Fighter({ ...heroOpts(id), slot: i, x: SLOTS[i][0], z: 3.8 + SLOTS[i][1] * .6, face: Math.PI }); });
   const extra = save.team.some((id) => HEROES[id] && HEROES[id].swarm) ? 2 : 0;
-  const nSold = Math.min(save.sold, soldierPool(), MAX_BRING) + extra;
-  const field = Math.min(nSold, 6 + extra); // trên sân cùng lúc; còn lại là quân dự bị
+  const nSold = Math.min(save.sold, soldierPool()) + extra;
+  const field = Math.min(nSold, START_FIELD + extra); // ra sân lúc đầu; còn lại là quân dự bị, gọi bằng Q
   for (let i = 0; i < field; i++) spawnSoldier(i, false);
   const army = save.team.length + nSold;
   const sw = !!STYLE[c.style].swarm;
   battle = { cls: c, queue: Math.round((7 + army * 1.2) * (sw ? 1.6 : 1) * (c === LONG ? .8 : 1)), maxAlive: 3 + Math.ceil((save.team.length + field) / 2) + (sw ? 2 : 0),
-    bossF: null, over: false, calls: 0, reserve: nSold - field, fieldMax: field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: !isWon(c) };
+    bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: !isWon(c) };
   mode = 'battle'; setHud('battle'); show('bossBar', false);
   const early = c === LONG || STYLE[c.style].cmd; // lớp trưởng và trùm trường ra mặt ngay từ đầu
   if (early) spawnBoss(c, 0, -5);

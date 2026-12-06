@@ -36,8 +36,8 @@
    - **Lính giống nhau hết** (bộ `SOLDIER`), mạnh thêm 4% mỗi cấp của Phong.
 5. **Chọn đội:** thẻ nhân vật hiện cấp, kỹ năng và 6 chỉ số. Chọn tối đa 3 tướng. Khởi đầu có Tùng Béo và Khoa Kính.
 6. **Lính và quân dự bị:**
-   - Mang tối đa 16 lính (`MAX_BRING`). Trên sân cùng lúc 6 lính, hoặc 8 nếu có Cường "Bầy Đàn" đi cùng.
-   - Bấm **Q** hoặc nút GỌI để gọi thêm tối đa 4 lính dự bị, mỗi 6 giây một lần.
+   - Mang được toàn bộ số lính đã thu phục (4 lính mỗi lớp). Vào trận ra sân 10 lính (`START_FIELD`), hoặc 12 nếu có Cường "Bầy Đàn" đi cùng; còn lại là dự bị.
+   - Bấm **Q** hoặc nút GỌI để gọi 6 lính dự bị mỗi lần (`CALL_SIZE`), cách nhau 6 giây.
    - Số địch tăng theo quy mô quân mình mang vào.
 7. **Khối 10:**
    - 10A1 Minh "Máy Tính": đấm liên hoàn.
