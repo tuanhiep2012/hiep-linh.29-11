@@ -1,0 +1,60 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff;
+  font-family:"Courier New",ui-monospace,monospace;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100vw;height:100vh;image-rendering:pixelated;image-rendering:crisp-edges}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;background:rgba(10,8,12,.72);text-align:center;padding:20px;z-index:20}
+.screen h1{font-size:clamp(36px,9vw,84px);letter-spacing:4px;color:#ffdf3a;
+  text-shadow:4px 4px 0 #b3121b,8px 8px 0 #000;font-weight:900}
+.sub{color:#ccc;font-size:16px}
+.story{max-width:520px;font-size:16px;line-height:1.5;color:#eee}
+.keys{font-size:14px;line-height:1.8;color:#ddd;background:rgba(0,0,0,.4);padding:10px 16px;border:2px solid #444}
+.keys b{color:#ffdf3a}
+button{font-family:inherit;cursor:pointer}
+.screen button{font-size:22px;font-weight:900;padding:12px 34px;background:#b3121b;color:#fff;
+  border:3px solid #fff;box-shadow:5px 5px 0 #000;letter-spacing:2px}
+.screen button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+.bars{position:absolute;left:14px;top:12px;width:min(300px,46vw)}
+.name{font-weight:900;font-size:16px;color:#ffdf3a;text-shadow:2px 2px 0 #000}
+.bar{height:14px;border:2px solid #000;background:#311;margin-top:4px;box-shadow:2px 2px 0 #000}
+.bar i{display:block;height:100%;width:100%;transition:width .12s}
+.hp i{background:linear-gradient(#5f5,#1a1)}
+.rage{height:9px}
+.rage i{background:#3cf;width:0}
+.ragehint{font-size:12px;color:#3cf;font-weight:900;text-shadow:1px 1px 0 #000;margin-top:3px;visibility:hidden;animation:blink .5s infinite alternate}
+@keyframes blink{to{opacity:.3}}
+#enemyCount{position:absolute;right:14px;top:12px;font-weight:900;font-size:16px;text-shadow:2px 2px 0 #000}
+#combo{position:absolute;right:16px;top:40%;font-size:34px;font-weight:900;color:#ffdf3a;
+  text-shadow:3px 3px 0 #b3121b,5px 5px 0 #000;transform:rotate(-6deg)}
+#combo small{display:block;font-size:16px;color:#fff}
+#banner{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:clamp(18px,4vw,30px);font-weight:900;
+  text-shadow:3px 3px 0 #000;opacity:0;transition:opacity .3s;padding:0 16px}
+#banner.show{opacity:1}
+
+#pops{position:fixed;inset:0;pointer-events:none;z-index:11;overflow:hidden}
+.pop{position:absolute;font-weight:900;font-size:26px;color:#fff;transform:translate(-50%,-50%);
+  text-shadow:3px 3px 0 #000,-1px -1px 0 #000;animation:pop .6s ease-out forwards;white-space:nowrap}
+.pop.big{font-size:36px;color:#ffdf3a}
+.pop.blk{font-size:18px;color:#8cf}
+.pop.dmg{color:#f55}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4)}20%{transform:translate(-50%,-50%) scale(1.25)}
+  100%{transform:translate(-50%,-140%) scale(1);opacity:0}}
+
+#touch{position:fixed;inset:0;z-index:12;pointer-events:none}
+#stickZone{position:absolute;left:0;bottom:0;width:45%;height:60%;pointer-events:auto}
+#stickBase{position:absolute;left:30px;bottom:30px;width:130px;height:130px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:3px solid rgba(255,255,255,.35)}
+#stickKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;
+  background:rgba(255,255,255,.45)}
+#btns{position:absolute;right:14px;bottom:20px;width:230px;height:200px;pointer-events:none}
+.b{position:absolute;width:74px;height:74px;border-radius:50%;border:3px solid rgba(255,255,255,.6);
+  background:rgba(179,18,27,.55);color:#fff;font-weight:900;font-size:14px;pointer-events:auto;touch-action:none}
+.b.on{background:rgba(255,223,58,.7);color:#000}
+.pu{right:0;bottom:0;width:86px;height:86px;font-size:16px}
+.kk{right:94px;bottom:0}
+.bl{right:10px;bottom:96px;background:rgba(40,90,180,.55)}
+.dg{right:96px;bottom:84px;background:rgba(60,60,60,.6)}
+.sp{right:172px;bottom:40px;background:rgba(30,160,200,.55);font-size:12px}

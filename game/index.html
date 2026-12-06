@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Trường Loạn – Bước 1</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="bars">
+    <div class="name">PHONG</div>
+    <div class="bar hp"><i id="hpFill"></i></div>
+    <div class="bar rage"><i id="rageFill"></i></div>
+    <div class="ragehint" id="rageHint">CHIÊU SẴN SÀNG! (U)</div>
+  </div>
+  <div id="enemyCount"></div>
+  <div id="combo"></div>
+  <div id="banner"></div>
+</div>
+<div id="pops"></div>
+
+<div id="title" class="screen">
+  <h1>TRƯỜNG LOẠN</h1>
+  <p class="sub">Bước 1 · Bản chơi thử</p>
+  <p class="story">Ngày đầu chuyển về THPT Hắc Long, Phong bị đám đàn anh chặn ngay giữa sân trường.</p>
+  <div class="keys">
+    <div><b>WASD / Mũi tên</b> Di chuyển · <b>Shift</b> Chạy</div>
+    <div><b>J</b> Đấm (bấm liên tiếp = combo) · <b>K</b> Đá</div>
+    <div><b>L</b> Giữ để đỡ · <b>Space</b> Né · <b>U</b> Chiêu đặc biệt</div>
+  </div>
+  <button id="startBtn">VÀO TRẬN</button>
+</div>
+<div id="end" class="screen hidden">
+  <h1 id="endTitle"></h1>
+  <p id="endText"></p>
+  <button id="againBtn">CHƠI LẠI</button>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
+  <div id="btns">
+    <button data-k="special" class="b sp">CHIÊU</button>
+    <button data-k="dodge" class="b dg">NÉ</button>
+    <button data-k="block" class="b bl">ĐỠ</button>
+    <button data-k="kick" class="b kk">ĐÁ</button>
+    <button data-k="punch" class="b pu">ĐẤM</button>
+  </div>
+</div>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
