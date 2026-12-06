@@ -1759,6 +1759,7 @@ function longPhase2() { // Long đuổi hết, chỉ còn tay đôi
 function onDeath(f) {
   if (!battle || battle.over || mode !== 'battle') return;
   if (battle.duel && battle.duel.foe === f) endDuel(true);
+  if (f.team === 1) battle.stallT = 0; // vừa hạ được một tên
   if (f.isPlayer) { battle.over = true; setTimeout(() => finishBattle(false), 1300); return; }
   if (f.team === 1 && f.boss) {
     battle.over = true; banner(`${f.name} chịu thua!`, 2); sfx('win');
@@ -1861,8 +1862,13 @@ function stepBattle(dt) {
       battle.lt = true; spawnLt(battle.cls, 0); spawnLt(battle.cls, 1);
       banner(`2 phó tướng ${battle.cls === LONG ? 'Hắc Long Hội' : battle.cls.id} xông ra!`, 1.8); shake = .3;
     }
+    battle.stallT = battle.queue === 0 && !battle.bossF ? (battle.stallT || 0) + dt : 0;
     if (battle.queue > 0 && alive < battle.maxAlive) { spawnMember(); battle.queue--; }
-    else if (battle.queue === 0 && alive === 0 && !battle.bossF) {
+    else if (battle.queue === 0 && !battle.bossF && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
+      if (alive) { // chống kẹt: vài đàn em trốn mãi không hạ được thì cho bỏ chạy luôn
+        for (const f of fighters.slice()) if (f.team === 1 && !f.dead) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
+        popup(player.pos.clone().setY(2.6), 'ĐÀN EM BỎ CHẠY!', 'big');
+      }
       const c = battle.cls;
       spawnBoss(c, 0, -9.5);
       for (let i = 0; i < 4; i++) spawnMember(); // 4 vệ sĩ
