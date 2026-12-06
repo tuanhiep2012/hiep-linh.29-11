@@ -37,8 +37,12 @@
 5. **Chọn đội:** thẻ nhân vật hiện cấp, kỹ năng và 6 chỉ số. Chọn tối đa 3 tướng. Khởi đầu có Tùng Béo và Khoa Kính.
 6. **Lính và quân dự bị:**
    - Mang được toàn bộ số lính đã thu phục (4 lính mỗi lớp). Vào trận ra sân 10 lính (`START_FIELD`), hoặc 12 nếu có Cường "Bầy Đàn" đi cùng; còn lại là dự bị.
-   - Bấm **Q** hoặc nút GỌI để gọi 6 lính dự bị mỗi lần (`CALL_SIZE`), cách nhau 6 giây.
-   - Số địch tăng theo quy mô quân mình mang vào.
+   - Chọn tướng không giới hạn: 3 tướng đầu (theo thứ tự bấm) ra sân, còn lại là tướng dự bị (thẻ ghi RA SÂN / DỰ BỊ n). Ngoài sân trường chỉ 3 tướng đầu đi theo.
+   - Bấm **Q** hoặc nút GỌI: mỗi lần ra 6 lính dự bị (`CALL_SIZE`) kèm 1 tướng dự bị, cách nhau 6 giây.
+   - Tổng số người trên sân cùng lúc (cả hai phe) tối đa 80 (`MAX_ON_FIELD`). Đủ chỗ thì quân gọi thêm phải chờ.
+   - Phòng học và sân thượng to gấp đôi (sàn 44×30, `HX`, `ZB`). Quân dự bị chạy vào từ cửa bên trái / chòi cầu thang (`DOOR_IN`). Trận càng đông camera càng lùi xa.
+   - Số địch tăng theo quy mô quân mình mang vào: tổng đàn em = (10 + số quân × 1.5); số địch trên sân cùng lúc ≈ 5 + 1.1 × quân mình đang đứng (`enemyCap`).
+   - Giữa trận (khi còn một nửa đàn em) có **2 phó tướng** ra mặt (`spawnLt`): thanh máu cam, cùng ngón đòn với đầu gấu, không biết sợ. Đầu gấu ra cùng 4 vệ sĩ.
 7. **Khối 10:**
    - 10A1 Minh "Máy Tính": đấm liên hoàn.
    - 10A4 Tuấn "Sút": đá hất ngã.
