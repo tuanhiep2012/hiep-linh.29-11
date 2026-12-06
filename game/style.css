@@ -90,3 +90,4 @@ button{font-family:inherit;cursor:pointer}
 .cls.lock{opacity:.5}
 .cls .st{display:block;font-weight:900;margin-top:2px}
 @media(max-height:520px){.screen{justify-content:flex-start;overflow-y:auto;gap:8px}.card{width:130px;min-height:0;padding:6px}}
+.row.sold{align-items:center;font-weight:900;font-size:17px}.row.sold button{padding:6px 18px;font-size:22px}

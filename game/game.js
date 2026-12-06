@@ -21,9 +21,9 @@ const CLASSES = [
 ];
 const READY_GRADE = 10; // khối đã làm xong nội dung ở bước này
 const STYLE = {
-  fast: { hp: 150, speed: 4.2, atks: ['b_jab'], chain: 2, cd: [.8, 1.3], mem: { hp: 38, speed: 3.8, atks: ['e_jab'] } },
-  kick: { hp: 170, speed: 3.7, atks: ['b_kick', 'b_jab'], chain: 0, cd: [.9, 1.5], mem: { hp: 42, speed: 3.4, atks: ['e_kick', 'e_jab'] } },
-  dodge: { hp: 130, speed: 4.8, atks: ['b_jab', 'b_kick'], chain: 0, dodge: .5, cd: [.8, 1.3], mem: { hp: 34, speed: 4.2, atks: ['e_jab'], dodge: .15 } },
+  fast: { hp: 210, speed: 4.4, atks: ['b_jab'], chain: 2, cd: [.7, 1.1], mem: { hp: 48, speed: 4, atks: ['e_jab'] } },
+  kick: { hp: 240, speed: 3.9, atks: ['b_kick', 'b_jab'], chain: 0, cd: [.8, 1.3], mem: { hp: 54, speed: 3.6, atks: ['e_kick', 'e_jab'] } },
+  dodge: { hp: 185, speed: 5, atks: ['b_jab', 'b_kick'], chain: 0, dodge: .5, cd: [.7, 1.1], mem: { hp: 44, speed: 4.4, atks: ['e_jab'], dodge: .2 } },
 };
 const SKINS = [0xe8b98f, 0xd9a77c, 0xc9976c];
 const HAIRS = [0x111111, 0x111111, 0x3a2a1a, 0xd9b43a, 0xa8452a];
@@ -43,10 +43,10 @@ const factionLook = () => ({ shirt: 0xeeeeee, jacket: 0x1b1b24, pants: 0x1b1b24,
 
 // ---------- Lưu tiến độ ----------
 const SAVE_KEY = 'truongloan_v1';
-let save = { won: [], team: ['tung', 'khoa'] };
+let save = { won: [], team: ['tung', 'khoa'], sold: 6 };
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (s && Array.isArray(s.won)) save = { won: s.won.filter((id) => CLASSES.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [] };
+  if (s && Array.isArray(s.won)) save = { won: s.won.filter((id) => CLASSES.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [], sold: Number.isFinite(s.sold) ? s.sold : 6 };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
 const isWon = (c) => save.won.includes(c.id);
@@ -56,6 +56,7 @@ function classState(c) {
   if (c.grade === 10 || gradeDone(c.grade - 1)) return c.grade <= READY_GRADE ? 'open' : 'soon';
   return 'lock';
 }
+const soldierPool = () => save.won.length * 4;
 function roster() {
   return [...STARTERS, ...CLASSES.filter(isWon).map((c) => {
     const s = STYLE[c.style];
@@ -278,10 +279,10 @@ const ATK = {
   p3: { dmg: 13, start: .13, active: .1, rec: .32, range: 1.7, kb: 8, stun: .5, pose: 'upper', knock: true, lunge: 4, heavy: true },
   kick: { dmg: 11, start: .15, active: .1, rec: .3, range: 1.9, kb: 6, stun: .45, pose: 'kick', lunge: 3, heavy: true },
   spin: { dmg: 22, start: .12, active: .45, rec: .3, range: 3.2, kb: 11, stun: .8, pose: 'spin', aoe: true, knock: true, heavy: true, unblock: true },
-  e_jab: { dmg: 7, start: .42, active: .1, rec: .45, range: 1.45, kb: 3, stun: .35, pose: 'jabR', lunge: 2.5 },
-  e_kick: { dmg: 9, start: .48, active: .1, rec: .5, range: 1.9, kb: 5, stun: .4, pose: 'kick', lunge: 2.5 },
-  b_jab: { dmg: 8, start: .22, active: .08, rec: .28, range: 1.5, kb: 3, stun: .32, pose: 'jabR', lunge: 2.5 },
-  b_kick: { dmg: 14, start: .38, active: .1, rec: .45, range: 2.1, kb: 7, stun: .5, pose: 'kick', knock: true, heavy: true, lunge: 3.5 },
+  e_jab: { dmg: 9, start: .34, active: .1, rec: .45, range: 1.45, kb: 3, stun: .35, pose: 'jabR', lunge: 2.5 },
+  e_kick: { dmg: 12, start: .4, active: .1, rec: .5, range: 1.9, kb: 5, stun: .4, pose: 'kick', lunge: 2.5 },
+  b_jab: { dmg: 10, start: .22, active: .08, rec: .28, range: 1.5, kb: 3, stun: .32, pose: 'jabR', lunge: 2.5 },
+  b_kick: { dmg: 17, start: .36, active: .1, rec: .45, range: 2.1, kb: 7, stun: .5, pose: 'kick', knock: true, heavy: true, lunge: 3.5 },
   b_heavy: { dmg: 13, start: .4, active: .1, rec: .45, range: 1.8, kb: 7, stun: .45, pose: 'upper', knock: true, heavy: true, lunge: 3 },
 };
 const POPS = ['BỐP!', 'BỤP!', 'CHÁT!', 'HỰ!'];
@@ -557,8 +558,9 @@ function controlPlayer(p, dt, inp) {
 
 // ---------- AI (địch và tay sai) ----------
 const SLOTS = [[-1.5, 1.3], [1.5, 1.3], [0, 2.4]];
+const slotOff = (i) => i < 3 ? SLOTS[i] : [((i - 3) % 4 - 1.5) * 1.3, 3.4 + Math.floor((i - 3) / 4) * 1.1];
 function follow(f, dt) {
-  const s = SLOTS[f.slot % 3];
+  const s = slotOff(f.slot);
   const to = new V3(player.pos.x + s[0] - f.pos.x, 0, player.pos.z + s[1] - f.pos.z);
   const d = to.length();
   if (d > .5) {
@@ -583,11 +585,15 @@ function assignTargets() {
   const cnt = new Map();
   for (const e of ens) {
     const n = cnt.get(e.target) || 0;
-    e.aggr = e.boss || n < 2;
+    e.aggr = e.boss || n < 3;
     if (!e.boss) cnt.set(e.target, n + 1);
   }
 }
 function controlAI(f, dt) {
+  if (f.boss && !f.enraged && f.hp < f.maxHp * .5) {
+    f.enraged = true; f.cdR = f.cdR.map((v) => v * .55); f.speed *= 1.2; f.flash = .3;
+    banner(`${f.name} nổi điên!`, 1.6); shake = .35;
+  }
   if (!['idle', 'walk'].includes(f.state)) return;
   const tgt = f.target;
   if (!tgt) {
@@ -703,7 +709,7 @@ function enterHub() {
     d.ring.material.color.setHex({ won: 0x3cd65a, open: 0xffdf3a, soon: 0xff8a3a, lock: 0xdd3333 }[st]);
     d.door.material.color.setHex(st === 'lock' || st === 'soon' ? 0x555555 : d.cls.color);
   }
-  $('pheCount').textContent = `${save.won.length}/9`;
+  $('pheCount').textContent = `${save.won.length}/9 · LÍNH ${soldierPool()}`;
 }
 
 function doorPrompt(d) {
@@ -762,9 +768,19 @@ function openSelect(d) {
     };
     list.appendChild(b);
   }
+  selSold = Math.min(soldierPool(), 6); // mặc định mang tối đa
+  renderSold();
   show('teamSel', true);
 }
-$('selGo').onclick = () => { save.team = selSet.slice(); persist(); show('teamSel', false); startBattle(lastDoor.cls); };
+let selSold = 0;
+function renderSold() {
+  const max = Math.min(soldierPool(), 6);
+  $('solTxt').textContent = max ? `Lính mang theo: ${selSold}/${max}` : 'Chưa có lính — thu phục lớp để có lính';
+  show('solMinus', max > 0); show('solPlus', max > 0);
+}
+$('solMinus').onclick = () => { selSold = Math.max(0, selSold - 1); renderSold(); };
+$('solPlus').onclick = () => { selSold = Math.min(Math.min(soldierPool(), 6), selSold + 1); renderSold(); };
+$('selGo').onclick = () => { save.team = selSet.slice(); save.sold = selSold; persist(); show('teamSel', false); startBattle(lastDoor.cls); };
 $('selBack').onclick = () => { show('teamSel', false); mode = 'hub'; setHud('hub'); };
 
 // --- Trận đánh trong lớp ---
@@ -783,8 +799,16 @@ function startBattle(c) {
     const r = ros.find((x) => x.id === id);
     if (r) new Fighter({ team: 0, name: r.name, look: r.look, ...r.stats, slot: i, x: SLOTS[i][0], z: 3.8 + SLOTS[i][1] * .6, face: Math.PI });
   });
-  battle = { cls: c, queue: 6, bossF: null, over: false };
-  for (let i = 0; i < 3; i++) { spawnMember(); battle.queue--; }
+  const nSold = Math.min(save.sold, soldierPool(), 6);
+  for (let i = 0; i < nSold; i++) {
+    const sc = CLASSES.find((x) => x.id === save.won[i % save.won.length]), m = STYLE[sc.style].mem;
+    const o = slotOff(3 + i);
+    new Fighter({ team: 0, hp: Math.round(m.hp * .75), speed: m.speed, atks: m.atks, dodge: m.dodge, cd: [1.3, 2.3], slot: 3 + i,
+      x: o[0], z: Math.min(5.5, 3.8 + o[1] * .5), face: Math.PI, look: { ...memberLook(sc), band: BAND } });
+  }
+  const army = save.team.length + nSold;
+  battle = { cls: c, queue: 7 + Math.round(army * 1.5), maxAlive: 3 + Math.ceil(army / 2), bossF: null, over: false };
+  for (let i = 0; i < battle.maxAlive; i++) { spawnMember(); battle.queue--; }
   mode = 'battle'; setHud('battle'); show('bossBar', false);
   banner(`Gây sự với ${c.id}! Hạ đàn em để lôi ${c.boss} ra!`, 2.5);
 }
@@ -800,7 +824,7 @@ function finishBattle(win) {
   $('endTitle').textContent = win ? 'THU PHỤC!' : 'THUA RỒI…';
   if (win) {
     if (!save.won.includes(c.id)) save.won.push(c.id);
-    let t = `Lớp ${c.id} (${c.name}) đã về phe bạn! ${c.boss} gia nhập — giờ có thể chọn làm tay sai. Combo cao nhất: ${bestCombo}.`;
+    let t = `Lớp ${c.id} (${c.name}) đã về phe bạn! ${c.boss} gia nhập làm tướng, cùng 4 lính mới. Combo cao nhất: ${bestCombo}.`;
     if (gradeDone(c.grade)) t += ` Cả khối ${c.grade} đã về tay bạn!` + (c.grade >= READY_GRADE ? ` Khối ${c.grade + 1} sẽ mở ở bước sau.` : '');
     $('endText').textContent = t;
     persist();
@@ -828,18 +852,19 @@ function stepBattle(dt) {
   }
   const alive = fighters.filter((f) => f.team === 1 && !f.dead).length;
   if (!battle.over) {
-    if (battle.queue > 0 && alive < 3) { spawnMember(); battle.queue--; }
+    if (battle.queue > 0 && alive < battle.maxAlive) { spawnMember(); battle.queue--; }
     else if (battle.queue === 0 && alive === 0 && !battle.bossF) {
       const c = battle.cls, st = STYLE[c.style];
       battle.bossF = new Fighter({ team: 1, boss: true, name: c.boss, x: 0, z: -4.8, hp: st.hp, speed: st.speed, atks: st.atks, chain: st.chain, dodge: st.dodge, cd: st.cd, look: bossLook(c) });
-      banner(`Đầu gấu ${c.boss} xuất hiện!`, 2); shake = .4;
+      spawnMember(); spawnMember(); // 2 vệ sĩ
+      banner(`Đầu gấu ${c.boss} xuất hiện cùng vệ sĩ!`, 2); shake = .4;
       show('bossBar', true); $('bossName').textContent = `${c.boss} · ${c.id}`;
     }
   }
   $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
   $('rageFill').style.width = player.rage + '%';
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
-  $('enemyCount').textContent = battle.bossF ? 'ĐẦU GẤU!' : `ĐÀN EM: ${alive + battle.queue}`;
+  $('enemyCount').textContent = battle.bossF ? `ĐẦU GẤU + ${Math.max(0, alive - 1)} VỆ SĨ` : `ĐÀN EM: ${alive + battle.queue}`;
   $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
   if (battle.bossF) $('bossFill').style.width = Math.max(0, battle.bossF.hp / battle.bossF.maxHp * 100) + '%';
 }
@@ -881,7 +906,7 @@ if (save.won.length) { $('startBtn').textContent = `TIẾP TỤC (${save.won.len
 let resetArm = false;
 $('resetBtn').onclick = () => {
   if (!resetArm) { resetArm = true; $('resetBtn').textContent = 'Bấm lần nữa để xoá tiến độ'; return; }
-  save = { won: [], team: ['tung', 'khoa'] }; persist(); lastDoor = null;
+  save = { won: [], team: ['tung', 'khoa'], sold: 6 }; persist(); lastDoor = null;
   $('startBtn').textContent = 'VÀO TRƯỜNG'; show('resetBtn', false); enterHub();
 };
 $('startBtn').onclick = () => {
