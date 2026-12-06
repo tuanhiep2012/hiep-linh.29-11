@@ -17,6 +17,7 @@
     <div class="bar sta battleOnly"><i id="staFill"></i></div>
     <div class="bar rage battleOnly"><i id="rageFill"></i></div>
     <div class="ragehint battleOnly" id="rageHint">CHIÊU SẴN SÀNG! (U)</div>
+    <div class="ragehint battleOnly duelhint" id="duelHint">THÁCH TAY ĐÔI! (T)</div>
     <div class="weap battleOnly" id="weap"></div>
   </div>
   <div id="enemyCount" class="battleOnly"></div>
@@ -35,15 +36,16 @@
   <button id="talkSkip">BỎ QUA »</button>
 </div>
 <div id="pops"></div>
+<div id="intro" class="hidden"><div class="stripe"><b id="introName"></b><span id="introSub"></span></div></div>
 
 <div id="title" class="screen">
   <h1>TRƯỜNG LOẠN</h1>
-  <p class="sub">Thống nhất Hắc Long · Bước 4</p>
+  <p class="sub">Thống nhất Hắc Long · Bước 5</p>
   <p class="story">Phong chuyển về THPT Hắc Long, nơi 9 lớp chia bè kéo cánh. Hạ đầu gấu từng lớp để cả lớp theo mình, gom quân rồi thống nhất cả trường.</p>
   <div class="keys">
     <div><b>WASD / Mũi tên</b> Di chuyển · <b>Shift</b> Chạy · <b>M</b> Bản đồ phe</div>
     <div><b>J</b> Đấm / Gây sự ở cửa lớp · <b>K</b> Đá · <b>Q</b> Gọi thêm đàn em</div>
-    <div><b>L</b> Giữ để đỡ · <b>Space</b> Né · <b>U</b> Chiêu đặc biệt · <b>N</b> Bật/tắt nhạc</div>
+    <div><b>L</b> Giữ để đỡ · <b>Space</b> Né · <b>U</b> Chiêu đặc biệt · <b>T</b> Thách tay đôi · <b>N</b> Nhạc</div>
   </div>
   <button id="startBtn">VÀO TRƯỜNG</button>
   <button id="musTitle" class="link">Nhạc nền: BẬT</button>
@@ -82,6 +84,7 @@
   <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
   <div id="btns">
     <button data-k="call" class="b cl">GỌI</button>
+    <button data-k="duel" class="b du">THÁCH</button>
     <button data-k="special" class="b sp">CHIÊU</button>
     <button data-k="dodge" class="b dg">NÉ</button>
     <button data-k="block" class="b bl">ĐỠ</button>

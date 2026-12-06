@@ -1,9 +1,9 @@
-# Trường Loạn – Ghi chú bàn giao (cập nhật sau bước 4)
+# Trường Loạn – Ghi chú bàn giao (cập nhật sau bước 5)
 
 ## Bối cảnh
 - Game đánh nhau học đường, cùng thể loại với Crows / High & Low. Tên, nhân vật và cốt truyện đều là sáng tác riêng, không dùng nội dung của 2 tác phẩm đó.
 - Chạy trên web, 3D khối vuông hiển thị pixel kiểu PS1, dùng Three.js (bản 0.187, để sẵn trong `game/lib/`). Chơi được bằng bàn phím và cảm ứng.
-- Code nằm trong thư mục `game/` của repo thiệp cưới `hiep-linh.29-11`. Bước 1–3 ở nhánh `ccr-cd63f52c-v3hz8r`; **bước 4 ở nhánh `ccr-40c5ef99-jeuce8`** (tách từ nhánh trên). Không đụng vào thiệp hay nhánh `main`.
+- Code nằm trong thư mục `game/` của repo thiệp cưới `hiep-linh.29-11`. Bước 1–3 ở nhánh `ccr-cd63f52c-v3hz8r`; bước 4 ở nhánh `ccr-40c5ef99-jeuce8`; **bước 5 ở nhánh `ccr-9b45b44b-e9dbqd`** (tách từ nhánh bước 4). Không đụng vào thiệp hay nhánh `main`.
 - Bản chơi thử (artifact riêng tư): https://claude.ai/artifact/HQjQmohNgYPNwUEG6oxF9E
   - slug `84e27616-87c0-4120-95cc-6c9880aeaead`
   - Đăng lại bằng `publish_files` (mặc định chỉ thay các file được liệt kê); gửi kèm `base_version` lấy bằng `get_artifact`.
@@ -82,6 +82,16 @@
     - **Đánh lén**: đứng gần đầu gấu địch (<5) khoảng 1,5 giây là có thể bị đánh lén, tối đa 1 lần giữa 2 trận (`save.ambushDay`). Trận ngay tại sân (`startHubFight('ambush')`, `hubFight = true`): đầu gấu + 6 đàn em vs Phong + 3 tướng đi theo, có đám đông đứng xem. Thắng: +40 kinh nghiệm, trận chính lớp đó bớt 30% đàn em (`save.weak`). Thua: không mất gì.
     - **Đấu tập** tại sân (`startHubFight('spar')`): Phong tay đôi với tướng đó. Thắng +30 kinh nghiệm cho cả hai và +1 tim, thua +10.
 
+18. **Màn ra mặt của đầu gấu** (`bossIntro`, `endIntro`, `#intro`): mỗi khi đầu gấu xuất hiện (cả Khánh/Long ra mặt từ đầu trận), game dừng ~1,7 giây (`mode = 'intro'`), dải màu chéo màn hình mang màu lớp, tên to và biệt hiệu (`epi` trong `CLASSES`/`LONG`). Xong mới vào thoại `pre` (chỉ lần đầu).
+19. **Thoại giữa trận** (`BARK`, `Fighter.say`): bong bóng chữ trên đầu ~2,2 giây, tối đa 3 cái (`bubN`), không dừng game. Có khi: tướng ta/đầu gấu ra đòn nặng, sắp gục (<30% máu), quân dự bị vừa gọi vào, và ngẫu nhiên mỗi 2–3 giây (`battle.barkT` trong `stepDuels`).
+20. **Tay đôi giữa trận lớn:**
+    - Phong đứng gần (<4) đầu gấu hoặc phó tướng địch, bấm **T** / nút THÁCH (`duelFoe`, `startDuel`): vòng vàng bán kính 4,5, hai người bị giữ trong vòng, những người khác lùi ra hò hét (`cheer`, bong bóng `cheer0/1`), địch thôi ra quân, không gọi được dự bị, người ngoài không đánh trúng được người trong vòng (lọc ở `doHits`). Mỗi trận 2 lần; không thách được Long và trong trận ngoài sân.
+    - Thắng phó tướng: đàn em trong bán kính 10 "SỢ!" bỏ chạy 2,5 giây. Thắng đầu gấu: thắng trận như thường. Thua = máu Phong tụt còn nửa so với lúc thách (không chết trong tay đôi), trận tiếp tục.
+    - Tướng ta tự tay đôi với phó tướng địch (`battle.mini`, `duelWith`): mỗi 8–12 giây xét, vòng xanh nhỏ đi theo hai người, xung quanh vẫn đánh, tối đa 15 giây.
+21. **Phản bội và phục kích:**
+    - Vừa xong khối 11 (bấm VỀ SÂN TRƯỜNG, chưa thắng lớp khối 12 nào, `save.seen.betray`): thoại `BETRAY.hub`, 11A8 bị bỏ khỏi `save.won` (mất Cường, 4 lính, 2 phó tướng), `save.betray = 1`, khối 12 khoá. Cửa 11A8 vòng hồng. Trận đánh lại (`battle.traitor`): đàn em ×1,3, 35% là quân khối 12 trợ chiến, Cường ×1,2; thoại `BETRAY.pre/post`. Thắng thì Cường quay về, xoá `save.betray`.
+    - Long phục kích ở nhà xe (x 12–19, z 15–19) khi đã thu phục ≥6 lớp và chưa thắng Long, 1 lần (`save.seen.longAmb`): thoại `LONG_AMB.pre`, `startHubFight('long')` — 10 Hắc Long Hội + 2 hộ pháp vây Phong và 3 tướng đi theo, Long đứng xem (`battle.watcher`, buông câu `LONG_AMB.watch`). Hạ hết là thắng: thoại `LONG_AMB.post`, +100 kinh nghiệm. Thua không mất gì.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
@@ -92,22 +102,14 @@
 - `controlPlayer`, `controlAI` (né, đỡ, sợ, đánh), `assignTargets`.
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
-## Việc còn lại (đã thống nhất thiết kế, CHƯA làm)
-Người dùng chọn làm các mục 1, 2, 4, 6 trong danh sách đề xuất "giống truyện và phim hơn":
-1. **Màn ra mặt của đầu gấu:** khi đầu gấu xuất hiện (cả Khánh/Long ra mặt từ đầu trận), hình dừng 1–2 giây, khung tên to kiểu poster có vệt màu chéo màn hình, ví dụ "ĐẠI 'LƯU BAN' – 12A6 – LÃO LÀNG LƯU BAN 2 NĂM". Làm trước khi hiện thoại `pre`.
-2. **Thoại giữa trận:** bong bóng chữ nhỏ trên đầu người nói, khoảng 2 giây, tối đa 2–3 bong bóng cùng lúc, không dừng game. Ví dụ tướng ta "Để thằng này cho tao!", địch "Đừng để nó qua!", lính sắp gục "Anh Phong…!". Mỗi loại khoảng 5 câu, hiện ngẫu nhiên (khi ra đòn mạnh, sắp gục, được gọi vào sân…). Có thể dùng lại cách định vị nhãn `#tags` / `makeLabel`.
-4. **Đấu tay đôi giữa trận lớn:** chọn "Cả hai":
-   - Phong đứng gần đầu gấu hoặc phó tướng địch, bấm nút THÁCH (phím T, thêm nút cảm ứng): hiện vòng tròn, hai phe lùi ra đứng hò hét, chỉ còn 2 người đánh. Thắng phó tướng: nó gục, đàn em xung quanh run sợ (SỢ). Thắng đầu gấu: thắng trận luôn. Thua: Phong mất nửa máu, trận tiếp tục. Mỗi trận thách được 2 lần.
-   - Tướng phe mình cũng thỉnh thoảng tự tay đôi với phó tướng địch (vòng tròn nhỏ, xung quanh vẫn đánh).
-6. **Phản bội và phục kích:**
-   - **Cường 11A8 phản bội** ngay khi vừa thu phục xong khối 11: thoại (Cường theo số đông, bị khối 12 dụ dỗ), 11A8 thành địch lại (mất tướng Cường, 4 lính và 2 phó tướng của lớp đó), khối 12 khoá cho tới khi đánh lại 11A8. Trận lại mạnh hơn, có thêm quân khối 12 trợ chiến. Thắng: Cường hối lỗi quay về (thoại). Cần cờ lưu kiểu `save.seen.betray` / trạng thái lớp "phản".
-   - **Long phục kích ở nhà xe** (1 lần duy nhất): khi Phong đi ngang nhà xe (khoảng x 12–19, z 15–19) sau khi đã thu phục 6 lớp. Hắc Long Hội 10 tên + 2 hộ pháp vây Phong và 3 tướng đi theo, không gọi được lính. Long đứng xem từ xa (không đánh), nói vài câu. Thắng: thưởng kinh nghiệm lớn, thoại Long bắt đầu chú ý tới Phong. Dùng lại `startHubFight` (thêm kiểu mới).
+## Việc còn lại
+- Mục 1, 2, 4, 6 (giống truyện và phim hơn) đã làm xong ở bước 5 (mục 18–21 ở trên).
 - Sau đó: cân bằng độ khó; hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không.
 - Vũ khí vẫn tắt (`WEAPONS_ON = false`).
 - Các đề xuất khác chưa chọn: tình anh em mở chiêu riêng (đã có phần thân thiết), thế lực trường khác (màn 2), mưa ở trận cuối, thầy giám thị đi tuần, bảng xếp hạng đầu gấu.
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.
-- `window.__game` có thêm `talkNext(skip)` (qua thoại) và `npcMenu(fighter)` (mở menu tướng). Trong `page.evaluate` nhớ truyền tham số.
+- `window.__game` có thêm `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`. Trong `page.evaluate` nhớ truyền tham số.
 - Dùng `__game.doors` và `__game.tryDoor(d)` để vào lớp, đặt sẵn tiến độ bằng localStorage `truongloan_v1`, cho bot bấm J/K/Q để đánh.
 - Bot không biết đỡ hay né, nên tỉ lệ thắng của bot thấp hơn người chơi thật.
