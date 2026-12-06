@@ -1,9 +1,9 @@
-# Trường Loạn – Ghi chú bàn giao (cập nhật sau bước 3)
+# Trường Loạn – Ghi chú bàn giao (cập nhật sau bước 4)
 
 ## Bối cảnh
 - Game đánh nhau học đường, cùng thể loại với Crows / High & Low. Tên, nhân vật và cốt truyện đều là sáng tác riêng, không dùng nội dung của 2 tác phẩm đó.
 - Chạy trên web, 3D khối vuông hiển thị pixel kiểu PS1, dùng Three.js (bản 0.187, để sẵn trong `game/lib/`). Chơi được bằng bàn phím và cảm ứng.
-- Code nằm trong thư mục `game/` của repo thiệp cưới `hiep-linh.29-11`, trên nhánh **`ccr-cd63f52c-v3hz8r`**. Không đụng vào thiệp hay nhánh `main`.
+- Code nằm trong thư mục `game/` của repo thiệp cưới `hiep-linh.29-11`. Bước 1–3 ở nhánh `ccr-cd63f52c-v3hz8r`; **bước 4 ở nhánh `ccr-40c5ef99-jeuce8`** (tách từ nhánh trên). Không đụng vào thiệp hay nhánh `main`.
 - Bản chơi thử (artifact riêng tư): https://claude.ai/artifact/HQjQmohNgYPNwUEG6oxF9E
   - slug `84e27616-87c0-4120-95cc-6c9880aeaead`
   - Đăng lại bằng `publish_files` (mặc định chỉ thay các file được liệt kê); gửi kèm `base_version` lấy bằng `get_artifact`.
@@ -61,15 +61,24 @@
 - `controlPlayer`, `controlAI` (né, đỡ, sợ, đánh), `assignTargets`.
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
-## Việc còn lại: bước 4 (đã thống nhất)
-- **Khối 12** (đang dùng tạm style cũ, cần cơ chế riêng):
-  - 12A1 Khánh "Lớp Trưởng": điều binh khiển tướng.
-  - 12A3 Sơn "Núi": đô vật, to khỏe, quật ngã.
-  - 12A6 Đại "Lưu Ban": lão làng, lưu ban 2 năm.
-- **Trùm trường Long "Hắc Long" trên sân thượng:** mở sau khi thu phục đủ 9 lớp. Cần cảnh sân thượng và màn kết thúc "Thống nhất Hắc Long".
-- **Hội thoại cốt truyện:** đầu game, trước trận đầu gấu, sau khi thu phục.
-- **Nhạc nền retro** tạo bằng code.
-- Sau đó: đổi `READY_GRADE` thành 12, cân bằng độ khó, rồi hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không.
+11. **Khối 12 (bước 4):**
+    - 12A1 Khánh "Lớp Trưởng" (`command`): ra mặt ngay từ đầu, núp sau khi còn ≥2 đàn em. Vòng sáng bán kính 5: lính trong vòng +30% sức đánh (`buff`). Mỗi 8 giây hô "DỒN NÓ!": 3 giây cả đám lao vào Phong. Hạ Khánh là thắng, đàn em bỏ chạy.
+    - 12A3 Sơn "Núi" (`grapple`, to 1.4): đòn `b_grab` tóm-quật, không đỡ được, chỉ né được. Giáp cứng (`armor`): đòn nhẹ không làm khựng, chỉ đòn nặng (đá, đấm thứ 3, chiêu nộ) mới làm khựng.
+    - 12A6 Đại "Lưu Ban" (`vet`): đỡ 45%, đỡ xong phản đòn ngay (`counter`, `b_counter`). Ném phấn (`chalk`, `b_chalk`) mỗi 6–9 giây, trúng Phong thì trắng màn hình ~1 giây. Càng ít máu ra đòn càng nhanh.
+    - Thu phục rồi thì các tướng này giữ nguyên cơ chế khi đi cùng phe mình.
+12. **Trùm Long "Hắc Long" (`LONG`, id `HL`, grade 13):** cửa đen "SÂN THƯỢNG" ở góc phải dãy khối 11, mở khi đủ 9 lớp. Cảnh riêng `ROOF` (sàn bê tông, lan can, bồn nước, chòi cầu thang, cờ Hắc Long, trời chiều).
+    - Giai đoạn 1: Long + Hắc Long Hội (áo đen). Long dùng đấm/đá/quật, đỡ + phản đòn, ném phấn.
+    - Dưới 50% máu: thoại, đuổi hết mọi người, **tay đôi**; Long bật giáp cứng; Phong được hồi lên 70% máu và đầy nộ.
+    - Thắng lần đầu: thoại, màn "THỐNG NHẤT HẮC LONG" có tổng kết (cấp, số trận thắng/thua, combo cao nhất, danh sách tướng). Long gia nhập làm tướng.
+13. **Hội thoại:** hộp thoại ở đáy, chữ hiện dần, J/Enter/Space/chạm để sang câu, nút BỎ QUA (Esc). Game dừng khi đang thoại. Có thoại mở đầu (lần đầu chơi), trước trận đầu gấu và khi thu phục (chỉ lần đầu), câu nhắc lên sân thượng, giữa trận Long. Dữ liệu: `pre`/`post` trong `CLASSES`, `LONG.mid`, `STORY`.
+14. **Nhạc nền 8-bit** (`MUSIC`): 3 bài `hub`, `battle`, `boss`, phát bằng bộ hẹn giờ WebAudio. Nút ♪ trên HUD, phím N, dòng "Nhạc nền" ở màn tiêu đề; lưu ở localStorage `truongloan_music`.
+15. **Đấu tập lại:** lớp đã thu phục (và Long) vẫn vào đánh lại được để lấy kinh nghiệm, không có thoại.
+16. Lưu tiến độ thêm: `seen` (đã xem thoại nào), `wins`, `losses`, `best`. `READY_GRADE = 13`.
+
+## Việc còn lại
+- Cân bằng độ khó khối 12 và Long khi người dùng chơi thử.
+- Hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không.
+- Vũ khí vẫn tắt (`WEAPONS_ON = false`).
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.

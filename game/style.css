@@ -118,3 +118,19 @@ button{font-family:inherit;cursor:pointer}
 .cl{right:172px;bottom:122px;background:rgba(40,150,60,.6);font-size:12px}
 #btns{height:240px}
 .weap{white-space:nowrap}
+
+/* bước 4: hộp thoại, nhạc, bụi phấn, kết thúc */
+#musBtn{position:absolute;right:14px;top:54px;pointer-events:auto;font-weight:900;font-size:13px;padding:5px 10px;
+  background:rgba(0,0,0,.55);color:#ffdf3a;border:2px solid #ffdf3a;font-family:inherit}
+#blind{position:fixed;inset:0;background:radial-gradient(#fff 30%,#e8e8e0);opacity:0;pointer-events:none;z-index:15}
+#talk{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(720px,94vw);z-index:20;pointer-events:auto;
+  background:rgba(12,12,22,.94);border:3px solid #ffdf3a;box-shadow:5px 5px 0 #000;padding:12px 16px 10px;cursor:pointer;user-select:none}
+#talkName{display:inline-block;font-weight:900;font-size:17px;background:#000;padding:2px 10px;margin:-26px 0 6px -6px;border:2px solid currentColor}
+#talkText{font-size:18px;line-height:1.45;color:#fff;min-height:52px;margin:0}
+#talkText.nar{color:#ccc;font-style:italic}
+#talkHint{font-size:12px;color:#ffdf3a;text-align:right;animation:blink .5s infinite alternate}
+#talkSkip{position:absolute;right:8px;top:-34px;font-weight:900;font-size:13px;padding:5px 10px;background:#333;color:#fff;border:2px solid #000;font-family:inherit}
+#endText{white-space:pre-line}
+#end.finale h1{color:#ff4a3a;text-shadow:3px 3px 0 #000,6px 6px 0 #ffdf3a}
+.cls.boss{grid-column:1/-1;border-color:#8a1010;background:#2a0d0d}
+.cls.boss.open{border-color:#ff4a3a}
