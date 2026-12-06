@@ -1325,7 +1325,7 @@ function startBattle(c) {
   for (let i = 0; i < Math.min(LT_CALL, ltRes.length); i++) { const id = ltRes.shift(); spawnLt(ALL.find((c) => c.id === id), i, true, false); }
   const army = save.team.length * 3 + nSold + ltPool().length * 1.5; // tướng ≈ 3 lính, phó tướng ≈ 1,5 (theo số người địch cần để cân)
   const sw = !!STYLE[c.style].swarm;
-  const queue = Math.round((10 + army * 1.5) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1));
+  const queue = Math.round((5 + army * .75) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1)); // tổng đàn em địch (đã giảm một nửa)
   battle = { cls: c, queue, q0: queue, maxAlive: 0, sw, lt: false, heroRes: save.team.slice(3).filter((id) => HEROES[id]), heroSlot: 3, ltRes, ltSlot: LT_CALL,
     bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: !isWon(c) };
   enemyCap();

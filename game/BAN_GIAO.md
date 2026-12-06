@@ -41,7 +41,7 @@
    - Bấm **Q** hoặc nút GỌI: mỗi lần ra 6 lính dự bị (`CALL_SIZE`) kèm 1 tướng dự bị, cách nhau 6 giây.
    - Tổng số người trên sân cùng lúc (cả hai phe) tối đa 80 (`MAX_ON_FIELD`). Đủ chỗ thì quân gọi thêm phải chờ.
    - Phòng học và sân thượng to gấp đôi (sàn 44×30, `HX`, `ZB`). Quân dự bị chạy vào từ cửa bên trái / chòi cầu thang (`DOOR_IN`). Trận càng đông camera càng lùi xa.
-   - Số địch tăng theo quy mô quân mình mang vào: tổng đàn em = (10 + số quân × 1.5); số địch trên sân cùng lúc ≈ 5 + 1.1 × quân mình đang đứng (`enemyCap`).
+   - Số địch tăng theo quy mô quân mình mang vào: tổng đàn em = (5 + số quân × 0.75), trong đó số quân = tướng × 3 + lính + phó tướng × 1.5; số địch trên sân cùng lúc ≈ 5 + 1.1 × quân mình đang đứng (`enemyCap`).
    - Giữa trận (khi còn một nửa đàn em) có **2 phó tướng** địch ra mặt (`spawnLt`), cùng ngón đòn với đầu gấu, không biết sợ. Đầu gấu ra cùng 4 vệ sĩ.
    - **3 hạng nhân vật**, sức mạnh (máu × sức đánh) so với lính ≈ 1 : 4 : 12:
      - Lính / đàn em: `SOLDIER`, `MEMBER` (máu 38, sức đánh 8).
