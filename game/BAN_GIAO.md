@@ -92,6 +92,8 @@
     - Vừa xong khối 11 (bấm VỀ SÂN TRƯỜNG, chưa thắng lớp khối 12 nào, `save.seen.betray`): thoại `BETRAY.hub`, 11A8 bị bỏ khỏi `save.won` (mất Cường, 4 lính, 2 phó tướng), `save.betray = 1`, khối 12 khoá. Cửa 11A8 vòng hồng. Trận đánh lại (`battle.traitor`): đàn em ×1,3, 35% là quân khối 12 trợ chiến, Cường ×1,2; thoại `BETRAY.pre/post`. Thắng thì Cường quay về, xoá `save.betray`.
     - Long phục kích ở nhà xe (x 12–19, z 15–19) khi đã thu phục ≥6 lớp và chưa thắng Long, 1 lần (`save.seen.longAmb`): thoại `LONG_AMB.pre`, `startHubFight('long')` — 10 Hắc Long Hội + 2 hộ pháp vây Phong và 3 tướng đi theo, Long đứng xem (`battle.watcher`, buông câu `LONG_AMB.watch`). Hạ hết là thắng: thoại `LONG_AMB.post`, +100 kinh nghiệm. Thua không mất gì.
 
+22. **Bảng xếp hạng đầu gấu** (`RANK_ORDER`, `rankList`, `phongRank`, `openRank`, màn `#rank`): 10 đầu gấu xếp cố định từ mạnh nhất (Long, Đại, Sơn, Khánh, Hùng, Cường, Bảo, Tuấn, Minh, Vy). Phong đứng ngay trên đầu gấu mạnh nhất mình đã thu phục, chưa thắng ai thì đứng cuối (hạng 11). 11A8 phản bội thì Phong tụt hạng lại. Xem ở bảng tin gỗ ngoài sân (x 4,5, z 11, cạnh chỗ xuất phát, lại gần bấm J) hoặc nút XẾP HẠNG trong bản đồ phe. Leo hạng thì màn kết thúc trận báo "Phong leo lên hạng n toàn trường!".
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
@@ -106,7 +108,7 @@
 - Mục 1, 2, 4, 6 (giống truyện và phim hơn) đã làm xong ở bước 5 (mục 18–21 ở trên).
 - Sau đó: cân bằng độ khó; hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không.
 - Vũ khí vẫn tắt (`WEAPONS_ON = false`).
-- Các đề xuất khác chưa chọn: tình anh em mở chiêu riêng (đã có phần thân thiết), thế lực trường khác (màn 2), mưa ở trận cuối, thầy giám thị đi tuần, bảng xếp hạng đầu gấu.
+- Các đề xuất khác chưa chọn: tình anh em mở chiêu riêng (đã có phần thân thiết), thế lực trường khác (màn 2), mưa ở trận cuối, thầy giám thị đi tuần.
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.

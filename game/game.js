@@ -45,6 +45,10 @@ const LONG = { id: 'HL', grade: 13, name: 'Sân thượng', boss: 'Long "Hắc L
   mid: [['b', 'Lũ vô dụng… CÚT HẾT! Tao với mày, tay đôi!'], ['tung', 'Phong! Bọn tao bị đẩy xuống cầu thang rồi!'], ['phong', 'Không sao. Đứng dưới chờ tôi.']],
   post: [['b', '…Ba năm giữ sân thượng, chưa ai làm tao ngã.'], ['phong', 'Giờ có rồi. Xuống sân đi — cả trường đang chờ.'], ['b', 'Hắc Long… từ nay theo mày, Phong.']] };
 const ALL = [...CLASSES, LONG];
+// bảng xếp hạng đầu gấu: mạnh nhất trước. Phong đứng ngay trên đầu gấu mạnh nhất mình đã hạ
+const RANK_ORDER = ['HL', '12A6', '12A3', '12A1', '11A2', '11A8', '11A5', '10A4', '10A1', '10A7'];
+function rankList() { const L = RANK_ORDER.slice(), i = L.findIndex((id) => save.won.includes(id)); L.splice(i < 0 ? L.length : i, 0, 'phong'); return L; }
+const phongRank = () => rankList().indexOf('phong') + 1;
 // 11A8 phản bội khi vừa xong khối 11 · Long phục kích ở nhà xe
 const BETRAY = {
   hub: [['nar', 'Vừa thu phục xong khối 11, sân trường bỗng ồn ào. Cả bầy 11A8 kéo nhau ra đứng sau lưng… đám khối 12.'],
@@ -348,6 +352,12 @@ function hubDetails(G) {
   for (const [x, z] of [[-9, -17], [9, -17], [-3, 18], [3, 18]]) {
     box(.5, .7, .5, 0x2f8a3a, x, .35, z, G); box(.56, .06, .56, 0x1f5a2a, x, .72, z, G); C.push({ x, z, r: .35 });
   }
+  // bảng tin xếp hạng (lại gần bấm J)
+  for (const s of [-1, 1]) box(.15, 2.3, .15, 0x6b4a2b, 4.5 + s * 1.4, 1.15, 11, G);
+  box(3, 1.6, .12, 0x7a5a3a, 4.5, 1.85, 11, G);
+  plane(2.7, .42, textTex('XẾP HẠNG ĐẦU GẤU', '#b3121b', '#fff', 128, 20), 4.5, 2.42, 11.07, G);
+  for (let i = 0; i < 6; i++) box(.75, .4, .02, i ? 0xf2eedd : 0xffdf3a, 3.6 + (i % 3) * .9, 1.92 - Math.floor(i / 3) * .52, 11.07, G);
+  C.push({ x: 3.6, z: 11, r: .6 }, { x: 5.4, z: 11, r: .6 });
   for (const [x, z] of [[-17, -17], [17, -17], [-17, 15], [17, 15], [8, 8]]) { box(2, .3, 2, 0x9d958a, x, .15, z, G); box(1.7, .32, 1.7, 0x4a3a2a, x, .17, z, G); }
 }
 
@@ -1457,7 +1467,7 @@ function stepHub(dt) {
   if (mode !== 'hub') return; // vừa bị đánh lén
   for (const f of fighters) f.update(dt);
   separate();
-  nearDoor = null; nearNpc = null;
+  nearDoor = null; nearNpc = null; nearRank = player.pos.distanceTo(RANK_AT) < 1.7;
   const pulse = .55 + .3 * Math.sin(performance.now() / 250);
   for (const d of HUB.doors) {
     d.ring.material.opacity = pulse;
@@ -1468,7 +1478,10 @@ function stepHub(dt) {
     let bd = 1.9;
     for (const f of fighters) if (f.heroId && !f.isPlayer && (f.npc || f.team === 0)) { const d = f.pos.distanceTo(player.pos); if (d < bd) { bd = d; nearNpc = f; } }
   }
-  if (nearDoor) {
+  if (nearRank && !nearDoor) {
+    pr.textContent = `[J] Bảng xếp hạng đầu gấu · Phong hạng ${phongRank()}/${RANK_ORDER.length + 1}`; pr.classList.remove('lock'); show('prompt', true);
+    if (inp.interact) openRank();
+  } else if (nearDoor) {
     const [text, lock] = doorPrompt(nearDoor);
     pr.textContent = text; pr.classList.toggle('lock', lock); show('prompt', true);
     if (inp.interact) tryDoor(nearDoor);
@@ -1480,6 +1493,29 @@ function stepHub(dt) {
   } else show('prompt', false);
   $('hpFill').style.width = '100%';
 }
+const RANK_AT = new V3(4.5, 0, 12.2);
+let nearRank = false;
+function openRank() {
+  show('board', false); mode = 'rank'; setHud(null);
+  const L = rankList(), list = $('rankList'); list.innerHTML = '';
+  $('rankSub').textContent = `Phong đang xếp hạng ${phongRank()}/${L.length} toàn trường — hạ đầu gấu xếp trên để leo hạng`;
+  L.forEach((id, i) => {
+    const c = ALL.find((x) => x.id === id), el = document.createElement('div');
+    const st = c ? (save.betray && id === '11A8' ? 'traitor' : classState(c)) : 'me';
+    el.className = 'rk ' + st + (i ? '' : ' top');
+    const n = document.createElement('b'); n.className = 'n'; n.textContent = '#' + (i + 1);
+    const t = document.createElement('div'), nm = document.createElement('b'), sm = document.createElement('small');
+    if (c) {
+      nm.textContent = `${c.boss} · ${c === LONG ? 'Sân thượng' : c.id}`;
+      sm.textContent = `${c.desc} — ` + { won: '✓ Đã thua Phong, giờ là tướng phe mình', open: '⚔ Có thể gây sự', soon: '⏳ Chưa mở', lock: '🔒 Chưa gặp', traitor: '⚠ Phản bội, đang chờ đánh lại' }[st];
+    } else { nm.textContent = `Phong · Cấp ${lvOf('phong')}`; sm.textContent = `Ma mới · Thắng ${save.wins} trận · Combo cao nhất ${save.best}` + (i ? '' : ' · TRÙM TRƯỜNG'); }
+    t.append(nm, sm); el.append(n, t); list.appendChild(el);
+  });
+  show('rank', true);
+}
+function closeRank() { if (mode !== 'rank') return; show('rank', false); mode = 'hub'; setHud('hub'); }
+$('rankClose').onclick = closeRank;
+$('rankBtn').onclick = () => { if (mode === 'board') openRank(); };
 function tryDoor(d) {
   if (['open', 'won'].includes(classState(d.cls))) openSelect(d);
   else banner(doorPrompt(d)[0], 1.6);
@@ -1735,7 +1771,7 @@ function finishBattle(win) {
   if (mode !== 'battle') return;
   if (battle.hub) { finishHubFight(win); return; }
   mode = 'end'; setHud(null); save.day++; clearRings(); battle.duel = battle.mini = null;
-  const c = battle.cls, first = win && !isWon(c);
+  const c = battle.cls, first = win && !isWon(c), rank0 = phongRank();
   if (first && battle.traitor) save.betray = 0;
   if (win) for (const id of save.team) if (HEROES[id]) addBond(id, false); // cùng thắng trận: +1 tim
   if (first) delete save.weak[c.id];
@@ -1758,6 +1794,7 @@ function finishBattle(win) {
     t += ` Combo cao nhất: ${bestCombo}.`;
     if (first && c.grade < 13 && gradeDone(c.grade)) t += c.grade === 12 ? ' Cả trường đã về tay bạn — cửa SÂN THƯỢNG đã mở!' : ` Cả khối ${c.grade} đã về tay bạn! Khối ${c.grade + 1} đã mở.`;
   } else t = c === LONG ? 'Long đá bạn văng khỏi sân thượng. Lên cấp, gom quân rồi quay lại!' : `Bị ${c.id} đánh bật ra. Rút về sân trường, gom quân rồi quay lại!`;
+  if (phongRank() < rank0) t += ` Phong leo lên hạng ${phongRank()} toàn trường!`;
   $('endText').textContent = t + ` +${gain} kinh nghiệm cho Phong và các tướng.` + (ups.length ? ' ' + ups.join(' ') : '');
   show('end', true);
 }
@@ -1873,12 +1910,12 @@ function openBoard() {
 function closeBoard() { if (mode !== 'board') return; show('board', false); mode = 'hub'; setHud('hub'); }
 $('pheBtn').onclick = openBoard;
 $('boardClose').onclick = closeBoard;
-$('prompt').onclick = () => { if (mode !== 'hub') return; if (nearDoor) tryDoor(nearDoor); else if (nearNpc) npcMenu(nearNpc); };
+$('prompt').onclick = () => { if (mode !== 'hub') return; if (nearRank && !nearDoor) openRank(); else if (nearDoor) tryDoor(nearDoor); else if (nearNpc) npcMenu(nearNpc); };
 function onKeyUI(code) {
   if (mode === 'talk') { if (['KeyJ', 'KeyE', 'Enter', 'Space', 'KeyZ'].includes(code)) talkNext(); else if (code === 'Escape') talkNext(true); return; }
   if (code === 'KeyN') { initAudio(); setMusic(!musicOn); return; }
   if (code === 'KeyM' || code === 'Tab') { if (mode === 'hub') openBoard(); else if (mode === 'board') closeBoard(); }
-  else if (code === 'Escape') { if (mode === 'menu') closeMenu(); else if (mode === 'board') closeBoard(); else if (mode === 'select') $('selBack').onclick(); }
+  else if (code === 'Escape') { if (mode === 'rank') closeRank(); else if (mode === 'menu') closeMenu(); else if (mode === 'board') closeBoard(); else if (mode === 'select') $('selBack').onclick(); }
   else if (code === 'Enter' && mode === 'title') $('startBtn').onclick();
 }
 
@@ -1964,5 +2001,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = {
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; },
-  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, tryDoor, talkNext, npcMenu, startHubFight, startDuel, duelFoe,
+  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, tryDoor, talkNext, npcMenu, openRank, rankList, startHubFight, startDuel, duelFoe,
 };
