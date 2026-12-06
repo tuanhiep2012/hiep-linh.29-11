@@ -99,3 +99,18 @@ button{font-family:inherit;cursor:pointer}
 .screen .card.me{background:#16301b;border-color:#3cd65a}
 .screen .card:active{transform:none}
 .screen .card{display:flex;flex-direction:column;justify-content:flex-start}.card .stats span{white-space:nowrap;font-size:11.5px}
+/* Màn hình cuộn được trên điện thoại, nút hành động luôn hiện */
+.screen{overflow-y:auto;justify-content:flex-start;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.screen>:first-child{margin-top:auto}
+.screen>:last-child{margin-bottom:auto}
+#teamSel>.row:last-child{position:sticky;bottom:-20px;margin-bottom:-20px;padding:12px 0 18px;width:calc(100% + 40px);
+  background:rgba(10,8,12,.95);border-top:2px solid #444;z-index:2}
+.row.sold{flex-wrap:nowrap}
+@media(max-width:600px){
+  #roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .screen .card{width:auto;padding:7px;font-size:12px}
+  .card b{font-size:13px}.card small{font-size:11px}
+  .card .stats{grid-template-columns:1fr;font-size:11px}
+  .screen h2{font-size:24px}
+  .row.sold{font-size:13px;gap:8px}.row.sold span{flex:1;text-align:center}
+}

@@ -155,10 +155,13 @@ function buildHub() {
   const grass = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), lam(0x5f8a3c));
   grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02; G.add(grass);
 
-  const facade = pixTex(64, 16, (g, w, h) => {
+  const facade = pixTex(64, 24, (g, w, h) => { // 3 tầng
     g.fillStyle = '#e8d9a8'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#c9b98a'; g.fillRect(0, 7, w, 1); g.fillRect(0, 15, w, 1);
-    for (let x = 1; x < w; x += 4) { g.fillStyle = '#3b5c7a'; g.fillRect(x, 10, 2, 3); g.fillStyle = '#7fa6c4'; g.fillRect(x, 10, 1, 1); }
+    g.fillStyle = '#c9b98a'; for (const y of [7, 15, 23]) g.fillRect(0, y, w, 1);
+    for (const y of [2, 10, 18]) for (let x = 2; x < w - 2; x += 5) {
+      if (y === 18 && [13, 32, 51].some((d) => Math.abs(x + 1 - d) < 4)) continue; // chừa chỗ cửa lớp
+      g.fillStyle = '#3b5c7a'; g.fillRect(x, y, 3, 3); g.fillStyle = '#7fa6c4'; g.fillRect(x, y, 1, 1);
+    }
   });
   const wall = lam(0xd8c896), roof = lam(0x8a3b2a);
   // khối 10 bên trái, khối 11 phía trước, khối 12 bên phải — mặt tiền quay vào sân
@@ -166,12 +169,19 @@ function buildHub() {
     const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = ry; G.add(b);
     box(34, 8, 6, [wall, wall, roof, roof, lam({ map: facade }), wall], 0, 4, 0, b);
     box(35, .6, 7, roof, 0, 8.3, 0, b);
-    plane(7, 1.4, textTex('KHỐI ' + grade, '#b3121b', '#ffdf3a', 96, 20), 0, 6.6, 3.02, b);
+    plane(8, 1.5, textTex('KHỐI ' + grade, '#b3121b', '#ffdf3a', 96, 20), 0, 9.4, 3.2, b); // biển trên mái
+    for (const s2 of [-1, 1]) box(.2, 1.2, .2, 0x666666, s2 * 3.6, 8.9, 3.1, b);
+    for (const y of [8 / 3, 16 / 3]) { // hành lang + lan can tầng 2, 3
+      box(34, .18, 1.5, 0xcfc2a0, 0, y, 3.75, b);
+      box(34, .55, .1, 0xe8e0c8, 0, y + .36, 4.45, b);
+    }
+    for (const px of [-16.5, -5, 5, 16.5]) box(.3, 8, .3, 0xcfc2a0, px, 4, 4.4, b);
+    if (grade === 11) plane(18, .5, textTex('TIÊN HỌC LỄ · HẬU HỌC VĂN', '#b3121b', '#ffdf3a', 256, 14), 0, 16 / 3 + .36, 4.51, b);
     b.updateMatrixWorld(true);
     CLASSES.filter((c) => c.grade === grade).forEach((c, i) => {
       const lx = (i - 1) * 10;
-      const door = box(2.4, 3.2, .25, lam(c.color), lx, 1.6, 3, b);
-      plane(2.6, .7, textTex(c.id, '#222', '#fff', 64, 18), lx, 3.75, 3.02, b);
+      const door = box(2, 2.3, .25, lam(c.color), lx, 1.15, 3.02, b);
+      plane(2.4, .5, textTex(c.id, '#222', '#fff', 64, 14), lx, 8 / 3 + .36, 4.51, b);
       const ring = new THREE.Mesh(new THREE.RingGeometry(.9, 1.2, 16),
         new THREE.MeshBasicMaterial({ color: 0xffdf3a, transparent: true, opacity: .8, side: THREE.DoubleSide }));
       ring.rotation.x = -Math.PI / 2; ring.position.set(lx, .04, 4.8); b.add(ring);
@@ -197,6 +207,44 @@ function buildHub() {
     for (const s of [-1, 1]) box(.3, .45, .6, 0x7a7a7a, x + s * .9, .23, z, G);
     HUB.colliders.push({ x: x - .7, z, r: .55 }, { x: x + .7, z, r: .55 });
   }
+  hubDetails(G);
+}
+function hubDetails(G) {
+  const C = HUB.colliders;
+  // nhà xe + xe đạp
+  box(8, .15, 3, 0x6a8a6a, 15.5, 2.4, 18.3, G);
+  for (const x of [11.7, 19.3]) for (const z of [17, 19.6]) box(.15, 2.4, .15, 0x555555, x, 1.2, z, G);
+  const wheel = new THREE.CylinderGeometry(.3, .3, .06, 10);
+  for (let i = 0; i < 6; i++) {
+    const x = 12.4 + i * 1.2;
+    box(.06, .35, 1.1, [0xc8141d, 0x2d6cdf, 0x222222][i % 3], x, .55, 18.4, G);
+    box(.3, .06, .3, 0x111111, x, .78, 18.1, G);
+    for (const dz of [-.5, .5]) { const w = new THREE.Mesh(wheel, lam(0x222222)); w.rotation.z = Math.PI / 2; w.position.set(x, .3, 18.4 + dz); G.add(w); }
+  }
+  for (let x = 12.5; x <= 18.5; x += 2) C.push({ x, z: 18.4, r: 1 });
+  // căng tin
+  box(6, 2.6, 3, 0xe9e2cf, -12, 1.3, 18.6, G);
+  box(6.4, .15, 1.4, 0xc8141d, -12, 2.5, 16.6, G);
+  box(5, 1, .4, 0xb07a44, -12, .5, 17, G);
+  plane(4, .7, textTex('CĂNG TIN', '#b3121b', '#fff', 96, 18), -12, 2.1, 17.12, G);
+  for (const x of [-14, -12, -10]) box(.5, .3, .4, pick([0xffcc33, 0x66bb66, 0xff7744]), x, 1.15, 17, G);
+  C.push({ x: -14, z: 17.6, r: 1.4 }, { x: -12, z: 17.6, r: 1.4 }, { x: -10, z: 17.6, r: 1.4 });
+  // cột bóng rổ
+  box(.2, 3.4, .2, 0x666666, 16, 1.7, -3, G);
+  box(.1, 1, 1.4, 0xffffff, 15.85, 3.4, -3, G);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(.3, .04, 4, 10), lam(0xff6a00));
+  rim.rotation.x = Math.PI / 2; rim.position.set(15.45, 3.05, -3); G.add(rim);
+  C.push({ x: 16, z: -3, r: .4 });
+  // trống trường
+  box(1.2, .9, .9, 0x6b4a2b, 6, .45, -17.5, G);
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, .8, 12), lam(0xb3121b));
+  drum.rotation.z = Math.PI / 2; drum.position.set(6, 1.45, -17.5); G.add(drum);
+  C.push({ x: 6, z: -17.5, r: .8 });
+  // thùng rác, bồn cây
+  for (const [x, z] of [[-9, -17], [9, -17], [-3, 18], [3, 18]]) {
+    box(.5, .7, .5, 0x2f8a3a, x, .35, z, G); box(.56, .06, .56, 0x1f5a2a, x, .72, z, G); C.push({ x, z, r: .35 });
+  }
+  for (const [x, z] of [[-17, -17], [17, -17], [-17, 15], [17, 15], [8, 8]]) { box(2, .3, 2, 0x9d958a, x, .15, z, G); box(1.7, .32, 1.7, 0x4a3a2a, x, .17, z, G); }
 }
 
 let boardTex, boardCtx;
@@ -225,7 +273,24 @@ function buildArena() {
     box(.6, .5, .6, 0x8a5a2a, x, .25, z + .8, G);
     ARENA.colliders.push({ x, z: z + .2, r: .8 });
   };
-  for (const [x, z] of [[-8, -4], [-8, -1], [-8, 2.5], [8, -4], [8, -1], [8, 2.5], [-4, -5.4], [4, -5.4]]) desk(x, z);
+  for (const [x, z] of [[-8, -4], [-8, -1], [-8, 2.5], [8, -4], [8, -1], [8, 2.5]]) desk(x, z);
+  for (const [x, z] of [[-8, -4], [8, -1], [-8, 2.5]]) box(.5, .4, .25, pick([0x2d6cdf, 0xc8141d, 0x333333]), x + .3, 1, z, G); // cặp sách
+  // bục giảng + bàn giáo viên
+  box(9, .25, 1.8, 0x7a5232, 0, .12, -6, G);
+  box(1.8, .8, .9, 0x6b4a2b, 4, .65, -6.1, G); box(.7, .9, .6, 0x6b4a2b, 4, .45, -5.3, G);
+  ARENA.colliders.push({ x: 4, z: -5.8, r: 1 }, { x: 3.2, z: -5.8, r: .7 });
+  plane(8, .55, textTex('DẠY TỐT · HỌC TỐT', '#b3121b', '#ffdf3a', 160, 14), 0, 4.05, -6.78, G);
+  // đồng hồ, bảng tin, cửa ra vào, cửa sổ trái, quạt, thùng rác, chổi
+  const clk = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, .08, 12), lam(0xffffff));
+  clk.rotation.x = Math.PI / 2; clk.position.set(-6.5, 3.4, -6.75); G.add(clk);
+  box(.04, .25, .02, 0x111111, -6.5, 3.48, -6.7, G); box(.18, .04, .02, 0x111111, -6.42, 3.4, -6.7, G);
+  box(2.4, 1.4, .06, 0xc49a5a, 6.8, 2.6, -6.77, G);
+  for (const [dx, dy, col] of [[-.6, .3, 0xffffff], [.2, .35, 0xffee88], [.7, -.2, 0xaaddff], [-.3, -.3, 0xffffff]]) box(.5, .45, .02, col, 6.8 + dx, 2.6 + dy, -6.73, G);
+  box(.1, 2.6, 1.4, 0x6b4a2b, -10.95, 1.3, -4.5, G);
+  for (const z of [-.5, 3]) box(.1, 1.6, 2.2, 0x9fd0ef, -10.95, 2.5, z, G);
+  box(.3, .5, .5, 0x444444, 10.8, 3.6, -5.5, G);
+  box(.45, .6, .45, 0x2f8a3a, -9.8, .3, 5, G);
+  box(.06, 1.4, .06, 0xb08a44, -10.6, .75, 5.6, G);
 }
 function setBoard(text) {
   boardCtx.fillStyle = '#1f3b2a'; boardCtx.fillRect(0, 0, 96, 32);
