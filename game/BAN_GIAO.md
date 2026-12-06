@@ -96,6 +96,14 @@
 
 23. **Chống kẹt trước khi boss ra** (`battle.stallT`): hết hàng đợi đàn em mà còn ≤3 tên và 10 giây không hạ được ai (trốn sau bàn ghế, ngoài màn hình) thì chúng bỏ chạy hẳn và đầu gấu ra luôn. Lỗi thật người dùng gặp ("đánh xong lớp đầu không thấy boss", HUD "ĐÀN EM: -1"): khi tổng đàn em ít hơn số được đứng trên sân (thường do bị bớt 30% sau khi thắng đánh lén), `startBattle` trừ `queue` xuống âm nên điều kiện `queue === 0` không bao giờ đúng. Đã sửa: không trừ quá 0, và điều kiện gọi boss dùng `queue <= 0`.
 
+24. **Danh tiếng** (`save.fame`, `TITLES`, `titleOf`, `fameChange`): danh hiệu Ma mới → Kẻ gây sự (40) → Hung thần khối 10 (120) → Cơn bão Hắc Long (250) → Kẻ đứng đầu Hắc Long (450) → Huyền thoại cả phố (700). Hiện ở HUD ngoài sân (`#fameTxt`) và dòng của Phong trong bảng xếp hạng. Cộng/trừ: thu phục lớp +30 (+10 mỗi khối trên 10; Long +100), đánh lại +5, thua −10, giữ luật cả trận +5, thắng tay đôi +10 (phó tướng) / +20 (đầu gấu), thua tay đôi −5, thắng đánh lén +15, phá vòng vây Long +40, nhiệm vụ +15, thách đấu +20 / thua −5. Trong trận cộng dồn vào `battle.fameD`, tính khi kết thúc.
+    - **Kẻ thách đấu ở cổng** (`RIVALS`, `save.rival`, `rivalCls`): từ 40 danh tiếng, mỗi "ngày" 50% có học sinh trường khác (Bến Sông, Kỹ Thuật, Thiết Lĩnh, Cầu Sắt) đứng ở cổng (z 18,3). Bấm J: thoại rồi `startHubFight('rival')`, tay đôi với đầu gấu hạng tướng, mạnh theo danh tiếng.
+25. **Luật ngầm** (`STORY.rules` nói ở trận đầu, `save.seen.rules`):
+    - Phong đánh kẻ đang bỏ chạy (`fleeT > 0`): chữ "HÈN!", −8 danh tiếng mỗi tên (`battle.shame`), tướng đi cùng chê.
+    - Địch chơi bẩn: ném phấn trúng phe mình, đánh lén, Hắc Long Hội vây, đàn em nhảy vào tay đôi (50% mỗi lần thách, sau 4–8 giây, chữ "CHƠI BẨN!") → `fury()`: "PHẪN NỘ", phe mình +20% sức đánh 8 giây (`battle.furyT`).
+26. **Nhiệm vụ riêng của 12 tướng** (`QUEST`, `canQuest`): thân 3 tim và đã nghe chuyện quá khứ thì menu tướng có "GIÚP ĐỠ ❗" (dòng nhắc cũng báo "có chuyện nhờ"). Thoại `ask` → `startHubFight('quest')` tại `QUEST[id].at`: Phong + tướng đó vs 6 tên + 1 đầu sỏ (hạng phó tướng). Hạ hết: thoại `done`, `save.quest[id]`, +1 tim, +40 kinh nghiệm. Mở **chiêu riêng** (`sig`, ATK `sig_aoe/sig_smash/sig_rush/sig_kick/sig_grab`): tướng tự dùng khi ở gần địch, 11–14 giây một lần, hiện tên chiêu.
+27. **Thua thật một lần trước Long** (`LONG.lose`, `battle.scripted`, `save.seen.roofLoss`): lần đầu lên sân thượng, ở giai đoạn tay đôi khi Long còn <25% máu thì Long tung "HẮC LONG PHÁ THIÊN", Phong gục, thoại rồi thua (màn "GỤC NGÃ…"). Hùng, Tuấn, Khánh bỏ phe (`save.left`, hàm `active`: mất tướng, lính, phó tướng của họ), cửa sân thượng khoá. Về sân có thoại `STORY.afterLoss`. Họ vẫn đi dạo (nhãn xám); NÓI CHUYỆN (`LEFT[id].talk`) rồi thắng ĐẤU TẬP (GỌI VỀ) để họ quay lại. Đủ cả thì mở lại sân thượng, đánh như thường.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
@@ -114,6 +122,6 @@
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.
-- `window.__game` có thêm `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`. Trong `page.evaluate` nhớ truyền tham số.
+- `window.__game` có thêm `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
 - Dùng `__game.doors` và `__game.tryDoor(d)` để vào lớp, đặt sẵn tiến độ bằng localStorage `truongloan_v1`, cho bot bấm J/K/Q để đánh.
 - Bot không biết đỡ hay né, nên tỉ lệ thắng của bot thấp hơn người chơi thật.
