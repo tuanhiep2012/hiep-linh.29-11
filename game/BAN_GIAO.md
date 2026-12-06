@@ -42,7 +42,13 @@
    - Tổng số người trên sân cùng lúc (cả hai phe) tối đa 80 (`MAX_ON_FIELD`). Đủ chỗ thì quân gọi thêm phải chờ.
    - Phòng học và sân thượng to gấp đôi (sàn 44×30, `HX`, `ZB`). Quân dự bị chạy vào từ cửa bên trái / chòi cầu thang (`DOOR_IN`). Trận càng đông camera càng lùi xa.
    - Số địch tăng theo quy mô quân mình mang vào: tổng đàn em = (10 + số quân × 1.5); số địch trên sân cùng lúc ≈ 5 + 1.1 × quân mình đang đứng (`enemyCap`).
-   - Giữa trận (khi còn một nửa đàn em) có **2 phó tướng** ra mặt (`spawnLt`): thanh máu cam, cùng ngón đòn với đầu gấu, không biết sợ. Đầu gấu ra cùng 4 vệ sĩ.
+   - Giữa trận (khi còn một nửa đàn em) có **2 phó tướng** địch ra mặt (`spawnLt`), cùng ngón đòn với đầu gấu, không biết sợ. Đầu gấu ra cùng 4 vệ sĩ.
+   - **3 hạng nhân vật**, sức mạnh (máu × sức đánh) so với lính ≈ 1 : 4 : 12:
+     - Lính / đàn em: `SOLDIER`, `MEMBER` (máu 38, sức đánh 8).
+     - Phó tướng: `ltStats` = máu ×2.5, sức đánh ×1.6 so với lính cùng phe (đã điều chỉnh theo kiểu đánh của lớp).
+     - Tướng: chỉ số gốc × `TUONG` (máu ×1.6, sức đánh ×1.25). Đầu gấu địch nhân thêm hệ số khối; tướng phe mình nhân theo cấp (`battleStats`). **Phong giữ nguyên** chỉ số cũ.
+   - Phe mình: mỗi lớp thu phục (kể cả Long) cho **2 phó tướng** (`ltPool`), tự đi theo, không cần chọn. Vào trận ra 2 phó tướng, mỗi lần gọi (Q) ra thêm 2 (`LT_CALL`) cùng 6 lính và 1 tướng.
+   - Nhìn ra hạng: thanh máu trên đầu dài theo hạng (lính 0.7, phó tướng 1.1, tướng 1.6); tướng và phó tướng có nhãn tên (chữ HTML trong `#tags`): tướng ta vàng, tướng địch đỏ cam, phó tướng chữ nhỏ.
 7. **Khối 10:**
    - 10A1 Minh "Máy Tính": đấm liên hoàn.
    - 10A4 Tuấn "Sút": đá hất ngã.

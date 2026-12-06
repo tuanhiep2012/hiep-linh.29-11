@@ -69,8 +69,12 @@ const STYLE = {
   vet: { base: { hp: 150, atk: 13, def: 12, spd: 12, sta: 13, spi: 14 }, atks: ['b_jab', 'b_kick'], chain: 1, block: .45, counter: true, chalk: true, skill: 'Đỡ rồi phản đòn, ném phấn', mem: { atks: ['e_jab', 'e_kick'], block: .2 } },
   long: { base: { hp: 190, atk: 15, def: 13, spd: 12, sta: 14, spi: 16 }, atks: ['b_jab', 'b_kick', 'b_grab'], chain: 1, block: .3, counter: true, chalk: true, skill: 'Trùm trường: quật, phản đòn, ném phấn', mem: { atks: ['e_jab', 'e_kick'], dodge: .15, block: .15 } },
 };
-const MEMBER = { hp: 45, atk: 9, def: 6, spd: 10, sta: 8, spi: 7 };   // đàn em phe địch
-const SOLDIER = { hp: 45, atk: 9, def: 6, spd: 10, sta: 8, spi: 9 };  // lính phe mình (giống nhau)
+const MEMBER = { hp: 38, atk: 8, def: 6, spd: 10, sta: 8, spi: 7 };   // đàn em phe địch
+const SOLDIER = { hp: 38, atk: 8, def: 6, spd: 10, sta: 8, spi: 9 };  // lính phe mình (giống nhau)
+// 3 hạng nhân vật, sức mạnh (máu × sức đánh) so với lính ≈ 1 : 4 : 12
+// phó tướng: máu ×2.5, sức đánh ×1.6 so với lính cùng phe · tướng: chỉ số gốc × TUONG (đầu gấu địch nhân thêm hệ số khối)
+const TUONG = { hp: 1.6, atk: 1.25 };
+const ltStats = (base, ref) => ({ ...base, hp: ref.hp * 2.5 * base.hp / 150, atk: ref.atk * 1.6 * base.atk / 12.5, def: ref.def * 1.4 * base.def / 10 });
 const SKINS = [0xe8b98f, 0xd9a77c, 0xc9976c];
 const HAIRS = [0x111111, 0x111111, 0x3a2a1a, 0xd9b43a, 0xa8452a];
 const BAND = 0xc8141d; // khăn đỏ = người phe mình
@@ -129,7 +133,8 @@ function heroStats(id) {
   for (const k of STAT_KEYS) st[k] = h.base[k] + h.grow[k] * L;
   return st;
 }
-const heroOpts = (id) => { const h = HEROES[id], o = { team: 0, hero: true, name: h.name, look: h.look, st: heroStats(id), weaponDur: 99, cd: [.9, 1.6] }; for (const k of SKILL_KEYS) o[k] = h[k]; return o; };
+const battleStats = (id) => { const st = heroStats(id); if (id !== 'phong') { st.hp *= TUONG.hp; st.atk *= TUONG.atk; } return st; }; // Phong giữ nguyên
+const heroOpts = (id) => { const h = HEROES[id], o = { team: 0, hero: true, name: h.name, look: h.look, st: battleStats(id), weaponDur: 99, cd: [.9, 1.6] }; for (const k of SKILL_KEYS) o[k] = h[k]; return o; };
 const scaleSt = (st, m) => { const o = { ...st }; for (const k of ['hp', 'atk', 'def']) o[k] *= m; return o; };
 const soldierStats = () => scaleSt(SOLDIER, 1 + (lvOf('phong') - 1) * .04);
 const gradeMul = (g) => 1 + (g - 10) * .2;
@@ -608,6 +613,7 @@ function stepShots(dt) {
 }
 
 const fighters = [];
+const tagsEl = document.createElement('div'); tagsEl.id = 'tags'; document.body.appendChild(tagsEl);
 let player = null, freeze = 0, shake = 0, combo = 0, comboT = 0, bestCombo = 0, atkSeq = 0;
 
 class Fighter {
@@ -628,8 +634,11 @@ class Fighter {
     this.rage = 0; this.hitSet = new Set(); this.dead = false; this.gone = 0;
     this.strafe = Math.random() < .5 ? 1 : -1;
     this.lt = !!o.lt;
-    if (this.team === 1 && !this.boss) this.makeBar(o.lt ? 0xffa02a : 0xff3a2a);
-    else if (this.team === 0 && !this.isPlayer && W !== HUB) this.makeBar(0x3cd65a);
+    if (W !== HUB && !this.isPlayer && this.team !== 2) { // thanh máu dài theo hạng, tướng và phó tướng có nhãn tên
+      const tier = this.boss || this.hero ? 2 : this.lt ? 1 : 0;
+      this.makeBar(this.team ? 0xff3a2a : 0x3cd65a, [.7, 1.1, 1.6][tier]);
+      if (tier) { this.makeLabel(o.name, tier === 2 ? (this.team ? '#ff7a5a' : '#ffdf3a') : (this.team ? '#ffc2b0' : '#c4f5cf')); if (tier === 1) this.label.classList.add('lt'); }
+    }
     if (this.cmd && W !== HUB) { // vòng sáng chỉ huy
       this.aura = new THREE.Mesh(new THREE.RingGeometry(4.7, 5, 40), new THREE.MeshBasicMaterial({ color: this.team ? 0xff4a3a : 0x3cd65a, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false }));
       this.aura.rotation.x = -Math.PI / 2; W.group.add(this.aura);
@@ -637,12 +646,16 @@ class Fighter {
     this.weapon = null; if (o.weapon) this.giveWeapon(o.weapon, o.weaponDur);
     fighters.push(this);
   }
-  makeBar(color) {
-    const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, .12), new THREE.MeshBasicMaterial({ color: 0x220000 }));
-    const fg = new THREE.Mesh(new THREE.PlaneGeometry(1, .12), new THREE.MeshBasicMaterial({ color }));
+  makeBar(color, w = 1) {
+    const bg = new THREE.Mesh(new THREE.PlaneGeometry(w, .12), new THREE.MeshBasicMaterial({ color: 0x220000 }));
+    const fg = new THREE.Mesh(new THREE.PlaneGeometry(w, .12), new THREE.MeshBasicMaterial({ color }));
     fg.position.z = .01;
-    this.bar = new THREE.Group(); this.bar.add(bg, fg); this.barFg = fg;
+    this.bar = new THREE.Group(); this.bar.add(bg, fg); this.barFg = fg; this.barW = w;
     W.group.add(this.bar);
+  }
+  makeLabel(text, color) { // nhãn chữ HTML nổi trên đầu (đọc rõ hơn chữ trong cảnh pixel)
+    const el = this.label = document.createElement('div'); el.className = 'tag'; el.textContent = text; el.style.color = color;
+    tagsEl.appendChild(el);
   }
   giveWeapon(type, dur) {
     if (!WEAPONS_ON) return;
@@ -825,12 +838,19 @@ class Fighter {
       this.bar.position.set(this.pos.x, 2.35 * this.g.scale.x, this.pos.z);
       this.bar.quaternion.copy(camera.quaternion);
       const r = Math.max(0, this.hp / this.maxHp);
-      this.barFg.scale.x = Math.max(.001, r); this.barFg.position.x = (r - 1) / 2;
+      this.barFg.scale.x = Math.max(.001, r); this.barFg.position.x = (r - 1) * this.barW / 2;
+    }
+    if (this.label) {
+      const v = this.bar.position.clone(); v.y += .25; v.project(camera);
+      const on = !this.dead && v.z < 1;
+      this.label.style.display = on ? '' : 'none';
+      if (on) this.label.style.transform = `translate(${((v.x + 1) / 2 * innerWidth) | 0}px,${((1 - v.y) / 2 * innerHeight) | 0}px) translate(-50%,-100%)`;
     }
     if (this.aura) { this.aura.visible = !this.dead; this.aura.position.set(this.pos.x, .03, this.pos.z); }
   }
 
   remove() {
+    if (this.label) this.label.remove();
     for (const o of [this.g, this.p.shadow, this.bar, this.aura]) {
       if (!o) continue;
       if (o.parent) o.parent.remove(o);
@@ -1187,7 +1207,7 @@ function tryDoor(d) {
 // --- Chọn tay sai ---
 let selSet = [];
 function heroCard(id) {
-  const h = HEROES[id], st = heroStats(id), b = document.createElement('button');
+  const h = HEROES[id], st = battleStats(id), b = document.createElement('button');
   b.className = 'card';
   const nm = document.createElement('b'); nm.textContent = `${h.name} · Cấp ${lvOf(id)}`;
   const ds = document.createElement('small'); ds.textContent = `${h.desc} — ${h.skill}`;
@@ -1225,7 +1245,8 @@ let selSold = 0;
 function renderSold() {
   const max = soldierPool();
   const ss = soldierStats();
-  $('solTxt').textContent = max ? `Lính mang theo: ${selSold}/${max} · mỗi lính Máu ${Math.round(ss.hp)}, Sức đánh ${Math.round(ss.atk)}` : 'Chưa có lính — thu phục lớp để có lính';
+  const lt = ltStats(STYLE.fast.base, ss), nl = ltPool().length;
+  $('solTxt').textContent = max ? `Lính mang theo: ${selSold}/${max} (Máu ${Math.round(ss.hp)}, Sức đánh ${Math.round(ss.atk)}) · Phó tướng: ${nl} (Máu ~${Math.round(lt.hp)}, Sức đánh ~${Math.round(lt.atk)})` : 'Chưa có lính — thu phục lớp để có lính';
   show('solMinus', max > 0); show('solPlus', max > 0);
 }
 $('solMinus').onclick = () => { selSold = Math.max(0, selSold - 1); renderSold(); };
@@ -1251,16 +1272,21 @@ function spawnSoldier(i, fromDoor) {
     x: fromDoor ? DOOR_IN[0] + rand(-.8, .8) : o[0], z: fromDoor ? DOOR_IN[1] + rand(-.8, .8) : Math.min(11.5, 8 + o[1] * .5) });
 }
 const onField = () => fighters.filter((f) => !f.dead && f.team !== 2).length;
-function spawnLt(c, i) { // phó tướng: mạnh hơn đàn em, cùng ngón đòn với đầu gấu
-  const s = STYLE[c.style], g = gradeMul(c.grade);
-  const o = { team: 1, lt: true, name: 'Phó tướng', x: (i ? 1 : -1) * rand(6, 12), z: rand(-11, -9), st: { ...s.base, hp: s.base.hp * .7 * g, atk: s.base.atk * g, def: s.base.def * g },
-    cd: [.9, 1.5], look: { ...bossLook(c), scale: 1.05, hair: pick(HAIRS) } };
-  for (const k of SKILL_KEYS) if (k !== 'cmd') o[k] = s[k];
+// phó tướng: ~4 lính, cùng ngón đòn với đầu gấu lớp đó. Phe địch: 2 tên giữa trận. Phe mình: mỗi lớp thu phục cho 2 phó tướng
+function spawnLt(c, i, ally, fromDoor) {
+  const s = STYLE[c.style];
+  const o = { team: ally ? 0 : 1, lt: true, name: c === LONG ? 'Hộ pháp Hắc Long' : `Phó tướng ${c.id}`, cd: [.9, 1.5],
+    st: ltStats(s.base, ally ? soldierStats() : scaleSt(MEMBER, gradeMul(c.grade))), look: { ...bossLook(c), scale: 1.05, hair: pick(HAIRS), band: ally ? BAND : undefined } };
+  for (const k of SKILL_KEYS) if (k !== 'cmd' && k !== 'swarm') o[k] = s[k];
   if (c === LONG) o.armor = false;
+  if (ally) { o.slot = 3 + (i % 12); o.face = Math.PI; o.x = fromDoor ? DOOR_IN[0] + rand(-.8, .8) : (i % 2 ? 1 : -1) * (3 + i), o.z = fromDoor ? DOOR_IN[1] + rand(-.8, .8) : 10.5; }
+  else { o.x = (i ? 1 : -1) * rand(6, 12); o.z = rand(-11, -9); }
   new Fighter(o);
 }
+const ltPool = () => ALL.filter(isWon).flatMap((c) => [c.id, c.id]);
+const LT_CALL = 2; // phó tướng ra sân lúc đầu và mỗi lần gọi
 function callReserves() {
-  if (!battle.reserve && !battle.heroRes.length) { banner('Hết quân dự bị!', 1); return; }
+  if (!battle.reserve && !battle.heroRes.length && !battle.ltRes.length) { banner('Hết quân dự bị!', 1); return; }
   if (battle.callCd > 0) { banner(`Chờ ${Math.ceil(battle.callCd)} giây nữa mới gọi được`, 1); return; }
   const room = MAX_ON_FIELD - onField();
   const n = Math.min(battle.reserve, CALL_SIZE, room), h = battle.heroRes.length && room > n ? battle.heroRes.shift() : null;
@@ -1268,11 +1294,14 @@ function callReserves() {
   const alive = fighters.filter((f) => f.team === 0 && !f.hero && !f.isPlayer && !f.dead).length;
   for (let i = 0; i < n; i++) spawnSoldier(alive + i, true);
   if (h) new Fighter({ ...heroOpts(h), slot: battle.heroSlot++, x: DOOR_IN[0], z: DOOR_IN[1], face: Math.PI });
+  const l = Math.min(LT_CALL, battle.ltRes.length, room - n - (h ? 1 : 0));
+  for (let i = 0; i < l; i++) { const id = battle.ltRes.shift(); spawnLt(ALL.find((c) => c.id === id), battle.ltSlot++, true, true); }
   battle.reserve -= n; battle.callCd = 6;
-  banner((n ? `Gọi thêm ${n} đàn em` : 'Gọi') + (h ? (n ? ' + tướng ' : ' tướng ') + HEROES[h].name : '') + '!', 1.6);
+  const parts = [n && `${n} lính`, l && `${l} phó tướng`, h && `tướng ${HEROES[h].name}`].filter(Boolean);
+  banner(parts.length ? `Gọi thêm ${parts.join(' + ')}!` : 'Sân đã chật, chờ có chỗ trống', 1.6);
 }
 function spawnBoss(c, x, z) {
-  const s = STYLE[c.style], g = gradeMul(c.grade), bm = c.bossMul || { hp: 1.6, atk: 1.15 };
+  const s = STYLE[c.style], g = gradeMul(c.grade), bm = c.bossMul || TUONG;
   const bst = { ...s.base, hp: s.base.hp * bm.hp * g, atk: s.base.atk * bm.atk * g, def: s.base.def * 1.1 * g };
   const o = { team: 1, boss: true, name: c.boss, x, z, st: bst, weaponDur: 99, cd: [.7, 1.1], look: bossLook(c) };
   for (const k of SKILL_KEYS) o[k] = s[k];
@@ -1292,10 +1321,12 @@ function startBattle(c) {
   const nSold = Math.min(save.sold, soldierPool()) + extra;
   const field = Math.min(nSold, START_FIELD + extra); // ra sân lúc đầu; còn lại là quân dự bị, gọi bằng Q
   for (let i = 0; i < field; i++) spawnSoldier(i, false);
-  const army = save.team.length + nSold;
+  const ltRes = ltPool();
+  for (let i = 0; i < Math.min(LT_CALL, ltRes.length); i++) { const id = ltRes.shift(); spawnLt(ALL.find((c) => c.id === id), i, true, false); }
+  const army = save.team.length * 3 + nSold + ltPool().length * 1.5; // tướng ≈ 3 lính, phó tướng ≈ 1,5 (theo số người địch cần để cân)
   const sw = !!STYLE[c.style].swarm;
   const queue = Math.round((10 + army * 1.5) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1));
-  battle = { cls: c, queue, q0: queue, maxAlive: 0, sw, lt: false, heroRes: save.team.slice(3).filter((id) => HEROES[id]), heroSlot: 3,
+  battle = { cls: c, queue, q0: queue, maxAlive: 0, sw, lt: false, heroRes: save.team.slice(3).filter((id) => HEROES[id]), heroSlot: 3, ltRes, ltSlot: LT_CALL,
     bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: !isWon(c) };
   enemyCap();
   mode = 'battle'; setHud('battle'); show('bossBar', false);
@@ -1312,7 +1343,7 @@ function enemyCap() { // phe địch đông tương xứng với quân mình, t�
 function longPhase2() { // Long đuổi hết, chỉ còn tay đôi
   const bf = battle.bossF;
   for (const f of fighters.slice()) if (f !== bf && !f.isPlayer) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
-  battle.phase = 2; battle.queue = 0; battle.reserve = 0; battle.heroRes = [];
+  battle.phase = 2; battle.queue = 0; battle.reserve = 0; battle.heroRes = []; battle.ltRes = [];
   bf.armor = true; bf.pos.set(0, 0, -3); bf.set('idle'); bf.vel.set(0, 0, 0);
   player.pos.set(0, 0, 3); player.set('idle'); player.hp = Math.max(player.hp, Math.round(player.maxHp * .7)); player.rage = 100;
   shake = .6; banner('TAY ĐÔI!', 2);
@@ -1412,7 +1443,7 @@ function stepBattle(dt) {
   $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
   $('rageFill').style.width = player.rage + '%';
   $('staFill').style.width = (player.stam / player.staMax * 100) + '%';
-  $('weap').textContent = battle.reserve || battle.heroRes.length ? `Dự bị: ${battle.reserve} lính · ${battle.heroRes.length} tướng · Q (GỌI) để gọi thêm` + (battle.callCd > 0 ? ` – chờ ${Math.ceil(battle.callCd)}s` : '') : '';
+  $('weap').textContent = battle.reserve || battle.heroRes.length || battle.ltRes.length ? `Dự bị: ${battle.reserve} lính · ${battle.ltRes.length} phó tướng · ${battle.heroRes.length} tướng · Q (GỌI)` + (battle.callCd > 0 ? ` – chờ ${Math.ceil(battle.callCd)}s` : '') : '';
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
   $('enemyCount').textContent = battle.phase === 2 ? 'TAY ĐÔI' : battle.bossF ? `${battle.cls === LONG ? 'TRÙM' : 'ĐẦU GẤU'} + ${Math.max(0, alive - 1 + battle.queue)} ĐÀN EM` : `ĐÀN EM: ${alive + battle.queue}`;
   $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
