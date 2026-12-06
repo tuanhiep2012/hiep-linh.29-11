@@ -9,17 +9,17 @@ const pick = (a) => a[Math.random() * a.length | 0];
 
 // ---------- Dữ liệu trường ----------
 const CLASSES = [
-  { id: '10A1', grade: 10, name: 'Chuyên Toán', boss: 'Minh "Máy Tính"', color: 0x2d6cdf, hair: 0x111111, style: 'fast', desc: 'Đánh nhanh, combo dài' },
-  { id: '10A4', grade: 10, name: 'Đội bóng', boss: 'Tuấn "Sút"', color: 0x2fa04a, hair: 0x5a3a1a, style: 'kick', desc: 'Đá mạnh, tầm xa' },
-  { id: '10A7', grade: 10, name: 'Dân nhảy', boss: 'Vy "Gió"', color: 0xd94fa0, hair: 0x2a1a3a, style: 'dodge', desc: 'Né giỏi, khó đánh trúng', female: true },
-  { id: '11A2', grade: 11, name: 'Quậy nhất trường', boss: 'Hùng "Sẹo"', color: 0x8a2020, hair: 0xd9b43a, style: 'kick', desc: 'Hay cầm gậy' },
-  { id: '11A5', grade: 11, name: 'Võ thuật', boss: 'Bảo "Võ Đường"', color: 0xe0e0e0, hair: 0x111111, style: 'fast', desc: 'Đỡ đòn giỏi' },
-  { id: '11A8', grade: 11, name: 'Đánh hội đồng', boss: 'Cường "Bầy Đàn"', color: 0x9a8a2a, hair: 0x111111, style: 'fast', desc: 'Đông người' },
-  { id: '12A1', grade: 12, name: 'Lớp trưởng mafia', boss: 'Khánh "Lớp Trưởng"', color: 0x3a3a7a, hair: 0x111111, style: 'fast', desc: 'Điều binh khiển tướng' },
-  { id: '12A3', grade: 12, name: 'Đô vật', boss: 'Sơn "Núi"', color: 0x8a5a2a, hair: 0x111111, style: 'kick', desc: 'To khỏe, quật ngã' },
-  { id: '12A6', grade: 12, name: 'Lão làng', boss: 'Đại "Lưu Ban"', color: 0x555555, hair: 0x777777, style: 'dodge', desc: 'Lưu ban 2 năm' },
+  { id: '10A1', grade: 10, name: 'Chuyên Toán', boss: 'Minh "Máy Tính"', color: 0x2d6cdf, hair: 0x111111, style: 'fast', desc: 'Đánh nhanh, combo dài', tip: 'Đấm liên hoàn — giữ L để đỡ rồi phản đòn' },
+  { id: '10A4', grade: 10, name: 'Đội bóng', boss: 'Tuấn "Sút"', color: 0x2fa04a, hair: 0x5a3a1a, style: 'kick', desc: 'Đá mạnh, tầm xa', tip: 'Cú sút hất ngã — bấm Space để né sang bên' },
+  { id: '10A7', grade: 10, name: 'Dân nhảy', boss: 'Vy "Gió"', color: 0xd94fa0, hair: 0x2a1a3a, style: 'dodge', desc: 'Né giỏi, khó đánh trúng', female: true, tip: 'Né giỏi — đánh ngay sau khi nó vừa ra đòn' },
+  { id: '11A2', grade: 11, name: 'Quậy nhất trường', boss: 'Hùng "Sẹo"', color: 0x8a2020, hair: 0xd9b43a, style: 'bat', desc: 'Cầm gậy, đòn nặng', tip: 'Cả lớp cầm gậy — nhặt ghế, gậy trong lớp để đánh lại' },
+  { id: '11A5', grade: 11, name: 'Võ thuật', boss: 'Bảo "Võ Đường"', color: 0xe0e0e0, hair: 0x111111, style: 'guard', desc: 'Đỡ đòn giỏi', tip: 'Đỡ giỏi — dùng ĐÁ (K) hoặc đòn đấm thứ 3 để phá thế' },
+  { id: '11A8', grade: 11, name: 'Đánh hội đồng', boss: 'Cường "Bầy Đàn"', color: 0x9a8a2a, hair: 0x111111, style: 'swarm', desc: 'Rất đông, gọi tiếp viện', tip: 'Rất đông, còn gọi thêm người — mang nhiều lính, để dành chiêu nộ' },
+  { id: '12A1', grade: 12, name: 'Lớp trưởng mafia', boss: 'Khánh "Lớp Trưởng"', color: 0x3a3a7a, hair: 0x111111, style: 'fast', desc: 'Điều binh khiển tướng', tip: '' },
+  { id: '12A3', grade: 12, name: 'Đô vật', boss: 'Sơn "Núi"', color: 0x8a5a2a, hair: 0x111111, style: 'kick', desc: 'To khỏe, quật ngã', tip: '' },
+  { id: '12A6', grade: 12, name: 'Lão làng', boss: 'Đại "Lưu Ban"', color: 0x555555, hair: 0x777777, style: 'dodge', desc: 'Lưu ban 2 năm', tip: '' },
 ];
-const READY_GRADE = 10; // khối đã làm xong nội dung ở bước này
+const READY_GRADE = 11; // khối đã làm xong nội dung ở bước này
 // 6 chỉ số: Máu, Sức đánh, Phòng thủ, Tốc độ, Thể lực, Khí phách
 const STAT_KEYS = ['hp', 'atk', 'def', 'spd', 'sta', 'spi'];
 const STAT_NAMES = { hp: 'Máu', atk: 'Sức đánh', def: 'Phòng thủ', spd: 'Tốc độ', sta: 'Thể lực', spi: 'Khí phách' };
@@ -28,6 +28,9 @@ const STYLE = {
   fast: { base: { hp: 130, atk: 10, def: 8, spd: 13, sta: 11, spi: 10 }, atks: ['b_jab'], chain: 2, skill: 'Đấm liên hoàn 3 phát', mem: { atks: ['e_jab'] } },
   kick: { base: { hp: 145, atk: 14, def: 9, spd: 9, sta: 9, spi: 11 }, atks: ['b_kick', 'b_jab'], chain: 0, skill: 'Cú sút hất ngã, tầm xa', mem: { atks: ['e_kick', 'e_jab'] } },
   dodge: { base: { hp: 115, atk: 10, def: 6, spd: 14, sta: 14, spi: 10 }, atks: ['b_jab', 'b_kick'], chain: 0, dodge: .5, skill: 'Né 50% đòn đánh', mem: { atks: ['e_jab'], dodge: .2 } },
+  bat: { base: { hp: 160, atk: 13, def: 10, spd: 10, sta: 10, spi: 13 }, atks: ['b_jab', 'b_kick'], chain: 0, weapon: 'gay', skill: 'Cầm gậy, đòn nặng', mem: { atks: ['e_jab'], weapon: .5 } },
+  guard: { base: { hp: 150, atk: 11, def: 14, spd: 11, sta: 12, spi: 12 }, atks: ['b_jab', 'b_kick'], chain: 1, block: .6, skill: 'Đỡ 60% đòn thường', mem: { atks: ['e_jab', 'e_kick'], block: .3 } },
+  swarm: { base: { hp: 170, atk: 12, def: 9, spd: 10, sta: 10, spi: 14 }, atks: ['b_heavy', 'b_jab'], chain: 0, swarm: true, skill: 'Gọi tiếp viện (+2 lính khi đi cùng)', mem: { atks: ['e_jab'], hp: .75 } },
 };
 const MEMBER = { hp: 45, atk: 9, def: 6, spd: 10, sta: 8, spi: 7 };   // đàn em phe địch
 const SOLDIER = { hp: 45, atk: 9, def: 6, spd: 10, sta: 8, spi: 9 };  // lính phe mình (giống nhau)
@@ -50,7 +53,7 @@ const HEROES = {
 };
 for (const c of CLASSES) {
   const s = STYLE[c.style];
-  HEROES[c.id] = { name: c.boss, desc: `${c.id} · ${c.name}`, look: { ...bossLook(c), band: BAND }, base: s.base, grow: GROW, atks: s.atks, chain: s.chain, dodge: s.dodge, skill: s.skill };
+  HEROES[c.id] = { name: c.boss, desc: `${c.id} · ${c.name}`, look: { ...bossLook(c), band: BAND }, base: s.base, grow: GROW, atks: s.atks, chain: s.chain, dodge: s.dodge, block: s.block, weapon: s.weapon, swarm: s.swarm, skill: s.skill };
 }
 
 // ---------- Lưu tiến độ + cấp độ ----------
@@ -84,7 +87,7 @@ function heroStats(id) {
   for (const k of STAT_KEYS) st[k] = h.base[k] + h.grow[k] * L;
   return st;
 }
-const heroOpts = (id) => { const h = HEROES[id]; return { team: 0, hero: true, name: h.name, look: h.look, st: heroStats(id), atks: h.atks, chain: h.chain, dodge: h.dodge, cd: [.9, 1.6] }; };
+const heroOpts = (id) => { const h = HEROES[id]; return { team: 0, hero: true, name: h.name, look: h.look, st: heroStats(id), atks: h.atks, chain: h.chain, dodge: h.dodge, block: h.block, weapon: h.weapon, weaponDur: 99, cd: [.9, 1.6] }; };
 const scaleSt = (st, m) => { const o = { ...st }; for (const k of ['hp', 'atk', 'def']) o[k] *= m; return o; };
 const soldierStats = () => scaleSt(SOLDIER, 1 + (lvOf('phong') - 1) * .04);
 const gradeMul = (g) => 1 + (g - 10) * .2;
@@ -373,8 +376,67 @@ const ATK = {
   b_jab: { dmg: 10, start: .22, active: .08, rec: .28, range: 1.5, kb: 3, stun: .32, pose: 'jabR', lunge: 2.5 },
   b_kick: { dmg: 17, start: .36, active: .1, rec: .45, range: 2.1, kb: 7, stun: .5, pose: 'kick', knock: true, heavy: true, lunge: 3.5 },
   b_heavy: { dmg: 13, start: .4, active: .1, rec: .45, range: 1.8, kb: 7, stun: .45, pose: 'upper', knock: true, heavy: true, lunge: 3 },
+  w_gay: { dmg: 15, start: .16, active: .1, rec: .3, range: 2.1, kb: 6, stun: .5, pose: 'swing', heavy: true, lunge: 3 },
+  w_ghe: { dmg: 22, start: .3, active: .12, rec: .45, range: 1.9, kb: 9, stun: .6, pose: 'overhead', knock: true, heavy: true, lunge: 3 },
+  w_xo: { dmg: 11, start: .14, active: .1, rec: .3, range: 1.8, kb: 4, stun: .9, pose: 'swing', heavy: true, lunge: 2.5 },
+  throw: { dmg: 0, start: .08, active: .05, rec: .25, range: 0, kb: 0, stun: 0, pose: 'swing', nohit: true },
 };
 const POPS = ['BỐP!', 'BỤP!', 'CHÁT!', 'HỰ!'];
+
+// ---------- Vũ khí nhặt được ----------
+const WEAPONS = {
+  gay: { name: 'Gậy', dur: 6, atk: 'w_gay', throwDmg: 14, brk: 'GÃY GẬY!' },
+  ghe: { name: 'Ghế', dur: 3, atk: 'w_ghe', throwDmg: 20, brk: 'VỠ GHẾ!' },
+  xo: { name: 'Xô', dur: 3, atk: 'w_xo', throwDmg: 10, brk: 'BẸP XÔ!' },
+};
+const items = [], shots = [];
+function weaponMesh(type) {
+  const g = new THREE.Group();
+  if (type === 'gay') box(.09, 1, .09, 0x8a5a2a, 0, 0, 0, g);
+  else if (type === 'ghe') {
+    box(.5, .06, .5, 0x8a5a2a, 0, 0, 0, g); box(.5, .45, .06, 0x8a5a2a, 0, .24, -.22, g);
+    for (const [x, z] of [[-.2, -.2], [.2, -.2], [-.2, .2], [.2, .2]]) box(.05, .4, .05, 0x666666, x, -.2, z, g);
+  } else {
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(.22, .17, .38, 8), lam(0x2a7ad9)); g.add(c);
+  }
+  return g;
+}
+function placeItem(type, x, z, dur) {
+  const m = weaponMesh(type), B = ARENA.bounds;
+  m.position.set(clamp(x, B.x0, B.x1), type === 'ghe' ? .42 : .15, clamp(z, B.z0, B.z1));
+  m.rotation.set(type === 'gay' ? Math.PI / 2 : 0, Math.random() * 6, 0);
+  ARENA.group.add(m);
+  items.push({ type, dur: dur ?? WEAPONS[type].dur, mesh: m });
+}
+function clearItems() { for (const it of [...items, ...shots]) if (it.mesh.parent) it.mesh.parent.remove(it.mesh); items.length = 0; shots.length = 0; }
+function spawnItems() {
+  const types = ['ghe', 'gay', pick(['xo', 'gay', 'ghe'])];
+  [[-5, 1.5], [5, 2], [rand(-2, 2), -3]].forEach(([x, z], i) => placeItem(types[i], x + rand(-1, 1), z + rand(-.8, .8)));
+}
+const nearItem = (p) => items.find((it) => Math.hypot(it.mesh.position.x - p.pos.x, it.mesh.position.z - p.pos.z) < 1.15);
+function throwWeapon(p) {
+  const w = p.weapon; p.weapon = null; w.mesh.parent.remove(w.mesh);
+  const dir = p.fwd();
+  w.mesh.position.set(p.pos.x + dir.x * .8, 1.2, p.pos.z + dir.z * .8);
+  ARENA.group.add(w.mesh);
+  shots.push({ type: w.type, dur: w.dur - 1, mesh: w.mesh, vel: dir.multiplyScalar(14), owner: p, dist: 0 });
+  p.startAttack('throw');
+}
+function stepShots(dt) {
+  for (const s of shots.slice()) {
+    s.mesh.position.addScaledVector(s.vel, dt); s.mesh.rotation.x += dt * 14; s.dist += 14 * dt;
+    let hit = null;
+    for (const o of fighters) {
+      if (o.team === s.owner.team || o.team === 2 || o.dead) continue;
+      if (Math.hypot(o.pos.x - s.mesh.position.x, o.pos.z - s.mesh.position.z) < o.radius + .4) { hit = o; break; }
+    }
+    const B = W.bounds, mp = s.mesh.position;
+    if (!hit && s.dist < 10 && mp.x > B.x0 - .5 && mp.x < B.x1 + .5 && mp.z > B.z0 - .5 && mp.z < B.z1 + .5) continue;
+    if (hit) hit.takeHit({ dmg: WEAPONS[s.type].throwDmg, kb: 7, stun: .6, heavy: true, knock: s.type === 'ghe' }, s.owner);
+    shots.splice(shots.indexOf(s), 1); s.mesh.parent.remove(s.mesh);
+    if (s.dur > 0) placeItem(s.type, mp.x, mp.z, s.dur); else popup(mp.clone(), WEAPONS[s.type].brk, 'big');
+  }
+}
 
 const fighters = [];
 let player = null, freeze = 0, shake = 0, combo = 0, comboT = 0, bestCombo = 0, atkSeq = 0;
@@ -385,7 +447,7 @@ class Fighter {
     this.team = o.team; this.hp = this.maxHp = Math.round(st.hp); this.speed = 2 + st.spd * .25;
     this.atks = o.atks || ['e_jab']; this.chain = o.chain || 0; this.dodgeCh = o.dodge || 0;
     this.cdR = (o.cd || [1, 2]).map((v) => v * 10 / st.spd);
-    this.staMax = this.stam = 40 + st.sta * 6; this.hero = !!o.hero;
+    this.staMax = this.stam = 40 + st.sta * 6; this.hero = !!o.hero; this.blockCh = o.block || 0;
     this.boss = !!o.boss; this.poise = !!o.boss; this.name = o.name || ''; this.isPlayer = !!o.isPlayer; this.slot = o.slot || 0;
     this.p = makeChar(o.look, W.group);
     this.g = this.p.g; this.pos = this.g.position; this.pos.set(o.x, 0, o.z);
@@ -397,6 +459,7 @@ class Fighter {
     this.strafe = Math.random() < .5 ? 1 : -1;
     if (this.team === 1 && !this.boss) this.makeBar(0xff3a2a);
     else if (this.team === 0 && !this.isPlayer && W === ARENA) this.makeBar(0x3cd65a);
+    this.weapon = null; if (o.weapon) this.giveWeapon(o.weapon, o.weaponDur);
     fighters.push(this);
   }
   makeBar(color) {
@@ -405,6 +468,23 @@ class Fighter {
     fg.position.z = .01;
     this.bar = new THREE.Group(); this.bar.add(bg, fg); this.barFg = fg;
     W.group.add(this.bar);
+  }
+  giveWeapon(type, dur) {
+    this.dropWeapon(true);
+    const m = weaponMesh(type);
+    m.position.set(0, type === 'gay' ? -1.05 : -.8, type === 'gay' ? 0 : .15);
+    this.p.armR.add(m);
+    this.weapon = { type, dur: dur ?? WEAPONS[type].dur, mesh: m };
+  }
+  dropWeapon(silent) {
+    const w = this.weapon; if (!w) return;
+    w.mesh.parent.remove(w.mesh); this.weapon = null;
+    if (!silent && W === ARENA) placeItem(w.type, this.pos.x + rand(-.6, .6), this.pos.z + rand(-.6, .6), Math.min(w.dur, WEAPONS[w.type].dur));
+  }
+  useWeapon() {
+    const w = this.weapon; if (!w || --w.dur > 0) return;
+    w.mesh.parent.remove(w.mesh); this.weapon = null;
+    popup(this.pos.clone().setY(2.3), WEAPONS[w.type].brk, 'big');
   }
   get alive() { return !this.dead; }
   fwd() { return new V3(Math.sin(this.face), 0, Math.cos(this.face)); }
@@ -435,6 +515,7 @@ class Fighter {
       if (this.stam >= cost) this.stam -= cost;
       else { guard = false; this.stam = 0; popup(at, 'VỠ THẾ!', 'big'); }
     }
+    if (guard && !this.isPlayer && a.heavy) { guard = false; popup(at, 'PHÁ THẾ!', 'big'); }
     if (guard) {
       this.hp = Math.max(1, this.hp - Math.ceil(dmg * .15));
       this.vel.copy(toFrom).multiplyScalar(-a.kb * .5);
@@ -447,7 +528,7 @@ class Fighter {
     this.faceTo(toFrom);
     let knock = a.knock, stun = a.stun;
     if (this.poise && !a.unblock) { knock = false; stun *= .5; }
-    if (this.hp <= 0 || knock) { this.hp = Math.max(0, this.hp); this.set('down'); }
+    if (this.hp <= 0 || knock) { this.hp = Math.max(0, this.hp); this.set('down'); this.dropWeapon(); }
     else { this.set('hit'); this.stun = stun; this.chainLeft = 0; }
     if (from.isPlayer || this.isPlayer) { freeze = Math.max(freeze, a.heavy ? .09 : .055); shake = Math.max(shake, a.heavy ? .35 : .15); }
     sfx(a.heavy ? 'heavy' : 'hit');
@@ -464,7 +545,7 @@ class Fighter {
 
   doHits() {
     const a = this.atk, f = this.fwd();
-    if (!a.aoe && this.hitSet.size) return; // đòn thường chỉ trúng 1 người
+    if (a.nohit || (!a.aoe && this.hitSet.size)) return; // đòn thường chỉ trúng 1 người
     let best = null, bd = 1e9;
     for (const o of fighters) {
       if (o.team === this.team || o.team === 2 || o.dead || this.hitSet.has(o)) continue;
@@ -475,7 +556,7 @@ class Fighter {
       if (a.aoe) { if (o.takeHit(a, this)) this.hitSet.add(o); }
       else if (dist < bd) { bd = dist; best = o; }
     }
-    if (best && best.takeHit(a, this)) this.hitSet.add(best);
+    if (best && best.takeHit(a, this)) { this.hitSet.add(best); if (this.atkName.startsWith('w_')) this.useWeapon(); }
   }
 
   update(dt) {
@@ -506,7 +587,7 @@ class Fighter {
         break;
       case 'getup': if (this.t > .35) this.set('idle'); break;
       case 'dodge': this.vel.multiplyScalar(Math.exp(-6 * dt)); if (this.t > .32) this.set('idle'); break;
-      case 'block': this.vel.multiplyScalar(decay); break;
+      case 'block': this.vel.multiplyScalar(decay); if (!this.isPlayer && this.t > (this.blockT || .6)) this.set('idle'); break;
     }
     this.pos.addScaledVector(this.vel, dt);
     for (const c of W.colliders) {
@@ -537,11 +618,14 @@ class Fighter {
       else if (pz === 'upper') { aR = wind ? .9 : act ? -2.8 : -1.2; bx = wind ? -.1 : .3; lL = wind ? .3 : -.3; }
       else if (pz === 'kick') { lR = wind ? .5 : act ? -1.5 : -.4; bx = wind ? 0 : -.25; aL = -1.2; aR = -.3; }
       else if (pz === 'spin') { zL = 1.5; zR = -1.5; aL = aR = 0; lL = .3; lR = -.3; }
+      else if (pz === 'swing') { aR = wind ? 1.2 : act ? -1.7 : -.8; zR = wind ? -.6 : .2; bx = act && !wind ? .3 : -.05; }
+      else if (pz === 'overhead') { aL = aR = wind ? -3 : act ? -1.3 : -1; bx = wind ? -.2 : .35; }
     } else if (s === 'hit') { bx = -.35; aL = aR = .3; rate = 30; }
     else if (s === 'down') { bx = -1.5; by = .3; aL = aR = -2.8; lL = lR = .1; rate = 12; }
     else if (s === 'getup') { bx = -.4; by = .7; }
     else if (s === 'dodge') { bx = .6; by = .6; lL = -1; lR = .6; aL = aR = .6; rate = 30; }
     else if (!calm) bx += Math.sin(this.anim * 4) * .03;
+    if (this.weapon && (s === 'idle' || s === 'walk') && !calm) { aR = -.5; if (this.weapon.type === 'ghe') aL = aR = -1.4; }
     const k = 1 - Math.exp(-rate * dt);
     const L = (o, key, v) => { o[key] += (v - o[key]) * k; };
     L(P.armL.rotation, 'x', aL); L(P.armR.rotation, 'x', aR);
@@ -642,8 +726,16 @@ function controlPlayer(p, dt, inp) {
   if (p.buf && (free || chainable)) {
     const k = p.buf.k;
     const aim = () => { const e = nearestFoe(p, 3.5); if (e) p.faceToward(e); else if (moving) p.faceTo(mv); };
-    if (k === 'punch') { aim(); p.startAttack(chainable ? (p.atkName === 'p1' ? 'p2' : 'p3') : 'p1'); p.buf = null; }
-    else if (k === 'kick') { aim(); p.startAttack('kick'); p.buf = null; }
+    if (k === 'punch') {
+      const it = !p.weapon && free ? nearItem(p) : null;
+      if (it) {
+        items.splice(items.indexOf(it), 1); it.mesh.parent.remove(it.mesh);
+        p.giveWeapon(it.type, it.dur); popup(p.pos.clone().setY(2.3), 'NHẶT ' + WEAPONS[it.type].name.toUpperCase(), 'blk');
+      } else if (p.weapon) { if (free) { aim(); p.startAttack(WEAPONS[p.weapon.type].atk); } else return; }
+      else { aim(); p.startAttack(chainable ? (p.atkName === 'p1' ? 'p2' : 'p3') : 'p1'); }
+      p.buf = null;
+    }
+    else if (k === 'kick') { aim(); if (p.weapon) throwWeapon(p); else p.startAttack('kick'); p.buf = null; }
     else if (k === 'dodge' && p.dodgeCd <= 0 && p.stam >= 20) {
       p.stam -= 20;
       const dir = moving ? mv.clone().normalize() : p.fwd().negate();
@@ -719,11 +811,12 @@ function controlAI(f, dt) {
     f.vel.copy(away).multiplyScalar(f.speed * 1.1); f.turnToward(away, dt);
     return;
   }
-  if (f.dodgeCh && f.dodgeCd <= 0) {
+  if ((f.dodgeCh || f.blockCh) && f.dodgeCd <= 0) {
     for (const o of fighters) {
       if (o.team === f.team || o.team === 2 || o.dead || o.state !== 'attack' || o.t > o.atk.start || o.atkId === f.seenAtk) continue;
       if (o.pos.distanceTo(f.pos) > o.atk.range + 1.2) continue;
       f.seenAtk = o.atkId;
+      if (f.blockCh && !f.weapon && Math.random() < f.blockCh) { f.faceToward(o); f.set('block'); f.blockT = .7; return; }
       if (Math.random() < f.dodgeCh) {
         const away = f.pos.clone().sub(o.pos).setY(0).normalize();
         const dir = new V3(-away.z, 0, away.x).multiplyScalar(Math.random() < .5 ? 1 : -1).addScaledVector(away, .5).normalize();
@@ -735,7 +828,7 @@ function controlAI(f, dt) {
   }
   const to = tgt.pos.clone().sub(f.pos); to.y = 0;
   const d = to.length(), dir = to.clone().normalize();
-  if (!f.nextAtk) f.nextAtk = pick(f.atks);
+  if (!f.nextAtk || (f.nextAtk.startsWith('w_') && !f.weapon)) f.nextAtk = f.weapon ? WEAPONS[f.weapon.type].atk : pick(f.atks);
   const reach = ATK[f.nextAtk].range * f.g.scale.x + tgt.radius - .15;
   const want = new V3();
   if (f.aggr) {
@@ -877,7 +970,7 @@ function openSelect(d) {
   mode = 'select'; lastDoor = d; setHud(null);
   const c = d.cls;
   $('selTitle').textContent = `GÂY SỰ VỚI ${c.id}`;
-  $('selInfo').textContent = `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}.`;
+  $('selInfo').textContent = `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}. Mẹo: ${c.tip}.`;
   const ros = roster();
   selSet = save.team.filter((id) => ros.includes(id)).slice(0, 3);
   const list = $('roster'); list.innerHTML = '';
@@ -912,26 +1005,29 @@ $('selBack').onclick = () => { show('teamSel', false); mode = 'hub'; setHud('hub
 // --- Trận đánh trong lớp ---
 function spawnMember() {
   const c = battle.cls, m = STYLE[c.style].mem, side = Math.random() < .5 ? -1 : 1;
-  new Fighter({ team: 1, x: side * rand(4.5, 6.5), z: -4.6, st: scaleSt(MEMBER, gradeMul(c.grade)), atks: m.atks, dodge: m.dodge, cd: [1, 2], look: memberLook(c) });
+  new Fighter({ team: 1, x: side * rand(4.5, 6.5), z: -4.6, st: scaleSt(MEMBER, gradeMul(c.grade) * (m.hp || 1)), atks: m.atks, dodge: m.dodge, block: m.block,
+    weapon: m.weapon && Math.random() < m.weapon ? 'gay' : null, cd: [1, 2], look: memberLook(c) });
 }
 function startBattle(c) {
   W = ARENA; HUB.group.visible = false; ARENA.group.visible = true;
   clearFighters(); popsEl.innerHTML = '';
   setBoard(c.id);
+  clearItems(); spawnItems();
   combo = comboT = bestCombo = 0; freeze = shake = 0;
   player = new Fighter({ ...playerOpts(), x: 0, z: 3.8, face: Math.PI });
   save.team.forEach((id, i) => { if (HEROES[id]) new Fighter({ ...heroOpts(id), slot: i, x: SLOTS[i][0], z: 3.8 + SLOTS[i][1] * .6, face: Math.PI }); });
-  const nSold = Math.min(save.sold, soldierPool(), 6);
+  const nSold = Math.min(save.sold, soldierPool(), 6) + (save.team.some((id) => HEROES[id] && HEROES[id].swarm) ? 2 : 0);
   for (let i = 0; i < nSold; i++) {
     const o = slotOff(3 + i);
     new Fighter({ team: 0, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + i,
       x: o[0], z: Math.min(5.5, 3.8 + o[1] * .5), face: Math.PI, look: factionLook() });
   }
   const army = save.team.length + nSold;
-  battle = { cls: c, queue: 7 + Math.round(army * 1.5), maxAlive: 3 + Math.ceil(army / 2), bossF: null, over: false };
+  const sw = !!STYLE[c.style].swarm;
+  battle = { cls: c, queue: Math.round((7 + army * 1.5) * (sw ? 1.6 : 1)), maxAlive: 3 + Math.ceil(army / 2) + (sw ? 2 : 0), bossF: null, over: false, calls: 0 };
   for (let i = 0; i < battle.maxAlive; i++) { spawnMember(); battle.queue--; }
   mode = 'battle'; setHud('battle'); show('bossBar', false);
-  banner(`Gây sự với ${c.id}! Hạ đàn em để lôi ${c.boss} ra!`, 2.5);
+  banner(`${c.id}: ${c.tip}`, 3.5);
 }
 function onDeath(f) {
   if (!battle || battle.over || mode !== 'battle') return;
@@ -970,6 +1066,13 @@ function stepBattle(dt) {
   for (const f of fighters) if (!f.isPlayer && !f.dead && f.team !== 2) controlAI(f, dt);
   for (const f of fighters) f.update(dt);
   separate();
+  stepShots(dt);
+  const bf = battle.bossF;
+  if (bf && !battle.over && STYLE[battle.cls.style].swarm && battle.calls < 2 && bf.hp < bf.maxHp * (1 - (battle.calls + 1) / 3)) {
+    battle.calls++;
+    for (let i = 0; i < 3; i++) spawnMember();
+    banner(`${bf.name} gọi thêm người!`, 1.6); shake = .3;
+  }
   for (const f of fighters.slice()) if (f.dead && f.team === 1 && !f.boss) {
     f.gone += dt;
     if (f.gone > 1.5) f.g.visible = Math.floor(f.gone * 12) % 2 === 0;
@@ -981,7 +1084,7 @@ function stepBattle(dt) {
     else if (battle.queue === 0 && alive === 0 && !battle.bossF) {
       const c = battle.cls, s = STYLE[c.style], g = gradeMul(c.grade);
       const bst = { ...s.base, hp: s.base.hp * 1.6 * g, atk: s.base.atk * 1.15 * g, def: s.base.def * 1.1 * g };
-      battle.bossF = new Fighter({ team: 1, boss: true, name: c.boss, x: 0, z: -4.8, st: bst, atks: s.atks, chain: s.chain, dodge: s.dodge, cd: [.7, 1.1], look: bossLook(c) });
+      battle.bossF = new Fighter({ team: 1, boss: true, name: c.boss, x: 0, z: -4.8, st: bst, atks: s.atks, chain: s.chain, dodge: s.dodge, block: s.block, weapon: s.weapon, weaponDur: 99, cd: [.7, 1.1], look: bossLook(c) });
       spawnMember(); spawnMember(); // 2 vệ sĩ
       banner(`Đầu gấu ${c.boss} xuất hiện cùng vệ sĩ!`, 2); shake = .4;
       show('bossBar', true); $('bossName').textContent = `${c.boss} · ${c.id}`;
@@ -990,6 +1093,8 @@ function stepBattle(dt) {
   $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
   $('rageFill').style.width = player.rage + '%';
   $('staFill').style.width = (player.stam / player.staMax * 100) + '%';
+  const ni = !player.weapon && nearItem(player);
+  $('weap').textContent = player.weapon ? `Đang cầm: ${WEAPONS[player.weapon.type].name} (${player.weapon.dur}) · K để ném` : ni ? `Bấm J để nhặt ${WEAPONS[ni.type].name.toLowerCase()}` : '';
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
   $('enemyCount').textContent = battle.bossF ? `ĐẦU GẤU + ${Math.max(0, alive - 1)} VỆ SĨ` : `ĐÀN EM: ${alive + battle.queue}`;
   $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
