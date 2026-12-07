@@ -176,3 +176,5 @@ button{font-family:inherit;cursor:pointer}
 #mor .mb{width:min(110px,18vw);height:9px;background:#2a0a0a;border:2px solid #000}
 #mor .mb i{display:block;height:100%;background:#3cd65a;transition:width .3s}
 #mor .mb.foe{transform:scaleX(-1)}#mor .mb.foe i{background:#ff3a2a}
+
+#tutSkip{position:absolute;right:12px;top:64px;z-index:30;pointer-events:auto;font:700 13px monospace;background:#222c;color:#ffdf3a;border:2px solid #ffdf3a;padding:6px 10px;cursor:pointer}
