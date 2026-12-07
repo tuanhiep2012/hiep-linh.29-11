@@ -164,3 +164,9 @@ button{font-family:inherit;cursor:pointer}
 .rk.open{border-color:#ff8a3a}
 .rk.traitor{border-color:#ff3a9a}
 .rk.lock,.rk.soon{opacity:.55}
+
+/* sĩ khí hai phe */
+#mor{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:5px;align-items:center;font-size:11px;font-weight:900;text-shadow:1px 1px 0 #000}
+#mor .mb{width:min(110px,18vw);height:9px;background:#2a0a0a;border:2px solid #000}
+#mor .mb i{display:block;height:100%;background:#3cd65a;transition:width .3s}
+#mor .mb.foe{transform:scaleX(-1)}#mor .mb.foe i{background:#ff3a2a}

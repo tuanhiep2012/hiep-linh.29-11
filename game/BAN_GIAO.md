@@ -102,7 +102,12 @@
     - Phong đánh kẻ đang bỏ chạy (`fleeT > 0`): chữ "HÈN!", −8 danh tiếng mỗi tên (`battle.shame`), tướng đi cùng chê.
     - Địch chơi bẩn: ném phấn trúng phe mình, đánh lén, Hắc Long Hội vây, đàn em nhảy vào tay đôi (50% mỗi lần thách, sau 4–8 giây, chữ "CHƠI BẨN!") → `fury()`: "PHẪN NỘ", phe mình +20% sức đánh 8 giây (`battle.furyT`).
 26. **Nhiệm vụ riêng của 12 tướng** (`QUEST`, `canQuest`): thân 3 tim và đã nghe chuyện quá khứ thì menu tướng có "GIÚP ĐỠ ❗" (dòng nhắc cũng báo "có chuyện nhờ"). Thoại `ask` → `startHubFight('quest')` tại `QUEST[id].at`: Phong + tướng đó vs 6 tên + 1 đầu sỏ (hạng phó tướng). Hạ hết: thoại `done`, `save.quest[id]`, +1 tim, +40 kinh nghiệm. Mở **chiêu riêng** (`sig`, ATK `sig_aoe/sig_smash/sig_rush/sig_kick/sig_grab`): tướng tự dùng khi ở gần địch, 11–14 giây một lần, hiện tên chiêu.
-27. **Thua thật một lần trước Long** (`LONG.lose`, `battle.scripted`, `save.seen.roofLoss`): lần đầu lên sân thượng, ở giai đoạn tay đôi khi Long còn <25% máu thì Long tung "HẮC LONG PHÁ THIÊN", Phong gục, thoại rồi thua (màn "GỤC NGÃ…"). Hùng, Tuấn, Khánh bỏ phe (`save.left`, hàm `active`: mất tướng, lính, phó tướng của họ), cửa sân thượng khoá. Về sân có thoại `STORY.afterLoss`. Họ vẫn đi dạo (nhãn xám); NÓI CHUYỆN (`LEFT[id].talk`) rồi thắng ĐẤU TẬP (GỌI VỀ) để họ quay lại. Đủ cả thì mở lại sân thượng, đánh như thường.
+27. **(ĐÃ BỎ theo yêu cầu) Thua thật một lần trước Long.** Đoạn kích hoạt trong `stepBattle` đã xoá; khi tải bản lưu `save.left` luôn về `[]` (tướng bỏ phe được trả lại). Phần code còn lại (`LONG.lose`, `LEFT`, `STORY.afterLoss`, menu tướng bỏ phe, `battle.scripted`) không còn chạy tới, có thể xoá khi dọn code.
+28. **Trận quy mô lớn hay hơn** (chỉ trận chính, không áp dụng trận nhỏ ngoài sân):
+    - **Sĩ khí** (`battle.mor = [ta, địch]`, `morale()`, thanh `#mor` giữa trên cùng): hạ đàn em −2,5, hạ phó tướng/tướng −15, thắng tay đôi −20 cho địch (thua −15 cho ta), chiêu nộ −6 cho địch, tạt sườn −10 cho ta, phẫn nộ +10, viện binh +25; tự hồi 0,8/giây. ≥80: lính +10% sức đánh, <30: −15%. Về 0 thì **tan vỡ**: địch bỏ chạy 4 giây và hàng đợi bớt 20% (đánh kẻ đang tan vỡ không bị tính HÈN, cờ `routed`); ta thì lính nao núng chạy 2 giây. Sau đó sĩ khí đặt lại 45.
+    - **Mở trận** (`battle.openT = 2,8`): hai phe đứng yên nhìn nhau, mỗi bên 2 người hô (`BARK.open0/open1`), rồi "XÔNG LÊN!!!" và cả sân lao vào nhanh hơn 1,6 giây (`chargeT`).
+    - **Sự kiện:** tạt sườn (50% số trận, chung kết luôn có) khi đàn em chờ còn ≤60%: 5 tên vào từ cửa sau (x 18, z 10); viện binh 4 lính khi sĩ khí ta <35 (1 lần); hạ người có tên thì **quay chậm** 0,7 giây (`slowT`); người bị hất ngã trúng bàn thì **bàn ghế đổ** (`ARENA.desks`, `knockDesk`, `resetDesks`).
+    - **Trận chung kết giữa sân** (`FINAL`, `FINAL_AT`, `FINAL_DOOR`, `save.final`, `finalRing`): đủ 9 lớp thì Hắc Long Hội đứng giữ vòng đỏ giữa sân (0; 1,5), sân thượng khoá tới khi thắng. Đánh ngay trên sân (`hubFight = true`, khung x −15..15, z −9..13), đàn em ×1,5, quân dự bị vào từ cổng. Còn 60% thì Thiết Lĩnh tạt sườn từ cổng (10 tên + Đội trưởng Thiết Lĩnh). Cuối cùng là Hổ "Tả Hộ Pháp" (kiểu `long`) + 4 vệ sĩ. Thắng: `save.final = 1`, mở sân thượng. `STORY.roof` đã viết lại cho trận chung kết.
 
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
@@ -115,7 +120,7 @@
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
 ## Việc còn lại
-- Bước 5 đã xong mục 18–27. Bản chơi thử đã cập nhật tới commit "Danh tiếng và kẻ thách đấu ở cổng, luật ngầm, nhiệm vụ riêng 12 tướng…".
+- Bước 5 đã xong mục 18–28 (mục 27 đã bỏ). Bản chơi thử đã cập nhật tới commit "Danh tiếng và kẻ thách đấu ở cổng, luật ngầm, nhiệm vụ riêng 12 tướng…".
 - Chưa kiểm chứng: tướng tự tay đôi với phó tướng (ngẫu nhiên, bot chưa gặp), 11 nhiệm vụ riêng ngoài nhiệm vụ của Tuấn, dòng danh hiệu ở HUD trên điện thoại. Chưa cân bằng độ khó cho phần mới.
 - Hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không. Vũ khí vẫn tắt (`WEAPONS_ON = false`).
 
@@ -140,6 +145,6 @@ Chưa làm gì. Người dùng chọn xong thì chốt thiết kế chi tiết v
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.
-- `window.__game` có thêm `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
+- `window.__game` có thêm `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`, `desks`. Trong `page.evaluate` nhớ truyền tham số.
 - Dùng `__game.doors` và `__game.tryDoor(d)` để vào lớp, đặt sẵn tiến độ bằng localStorage `truongloan_v1`, cho bot bấm J/K/Q để đánh.
 - Bot không biết đỡ hay né, nên tỉ lệ thắng của bot thấp hơn người chơi thật.
