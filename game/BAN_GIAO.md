@@ -236,6 +236,12 @@
    - AI: lính có `f.sq`, `allyTargets` tìm tướng của đội (`lead`), ưu tiên mục tiêu của tướng, bám quanh tướng (follow theo tướng); tướng gục/chết → cả đội `shaken` (chùn lại, chữ NAO NÚNG), tướng dậy thì hết.
    - Trường ngoài thua chạy: +2 hàng binh vào cận vệ Phong.
 
+56. **Bỏ tiền khỏi quân đội, dự bị tự vào, Q thành hô lệnh** (user: trường học không nuôi/chiêu mộ lính bằng tiền; không muốn bấm Q gọi dự bị):
+   - Bỏ chiêu mộ bằng quỹ và quỹ nuôi quân. `sqDaily()` (trong `afterMain`, mỗi ngày): lớp trung thành ≥60 có 1 bạn xin vào đội (tới mức tối đa), <20 thì 1 người bỏ đội (tối thiểu còn 1); cận vệ 11A9 cứ ngày chẵn +1. `sqAsk(id)` – cửa lớp → ĐỘI QUÂN → RỦ BẠN CÙNG LỚP: mỗi ngày 1 lần, tỉ lệ 30% + 12%/tim tình cảm (+15% nếu trung thành ≥80). `save.sqAsk`.
+   - Bỏ `callReserves`. `onDeath` của người mình (trận lớn) đẩy vào `battle.subs`; `subStep(dt)`: sau 3 giây (tướng 2,5; có khu Nhà xe ×0,6) lính dự bị (`battle.resQ`) / phó tướng / tướng dự bị tự chạy vào từ `DOOR_IN`; tướng dự bị kéo theo tối đa 3 lính đội mình.
+   - Q / nút LỆNH (điện thoại): `cycleOrder()` đổi `battle.order` vòng tròn XÔNG LÊN → GIỮ HÀNG → DỒN ĐẦU GẤU. Trong `allyTargets`: giữ hàng = chỉ đánh địch trong 5,5m quanh Phong; dồn đầu gấu = ưu tiên mạnh đầu gấu/phó tướng, mỗi tên tối đa 9 người. Dòng `#weap` hiện lệnh hiện tại + số dự bị.
+   - Sửa chữ: mẹo trận, hướng dẫn tập, màn chọn quân, khu Nhà xe ("dự bị vào thay người nhanh hơn").
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
