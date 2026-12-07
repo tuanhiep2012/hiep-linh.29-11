@@ -189,7 +189,7 @@ for (const c of ALL) {
 // ---------- Lưu tiến độ + cấp độ ----------
 const SAVE_KEY = 'truongloan_v1';
 const freshStu = () => ({ prot: [], scared: [], bully: null, job: null, escort: null, forceDay: -1 });
-const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1 }, met: {}, vl: {}, tax: 1, order: {}, orderDay: {}, rebel: {}, rebelPlan: {}, relief: {}, rule: null, councilNext: -1, vasInit: 0, squads: null, sqAsk: {}, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1 }, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
+const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1 }, met: {}, vl: {}, tax: 1, order: {}, orderDay: {}, rebel: {}, rebelPlan: {}, relief: {}, rule: null, councilNext: -1, vasInit: 0, squads: null, sqAsk: {}, slot: 0, chat: {}, favor: {}, fhelp: null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1 }, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
 let save = freshSave();
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -202,7 +202,7 @@ try {
     posts: obj(s.posts), homeLv: +s.homeLv || 0, skills: obj(s.skills), rageMove: s.rageMove || 'spin',
     zones: obj(s.zones), zonePaid: obj(s.zonePaid), power: obj(s.power), vassal: obj(s.vassal), ally: s.ally && typeof s.ally === 'object' ? s.ally : null, treeDay: s.treeDay ?? -1, rageNext: +s.rageNext || 0,
     recruit: obj(s.recruit), truce: obj(s.truce), tribute: obj(s.tribute), mole: s.mole && typeof s.mole === 'object' ? s.mole : null, moleDone: +s.moleDone || 0,
-    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1, ...obj(s.bao) }, met: obj(s.met), vl: obj(s.vl), tax: s.tax ?? 1, order: obj(s.order), orderDay: obj(s.orderDay), rebel: obj(s.rebel), rebelPlan: obj(s.rebelPlan), relief: obj(s.relief), rule: s.rule && typeof s.rule === 'object' ? s.rule : null, councilNext: s.councilNext ?? -1, vasInit: +s.vasInit || 0, squads: s.squads && typeof s.squads === 'object' ? s.squads : null, sqAsk: obj(s.sqAsk), inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1, ...obj(s.inv) }, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
+    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1, ...obj(s.bao) }, met: obj(s.met), vl: obj(s.vl), tax: s.tax ?? 1, order: obj(s.order), orderDay: obj(s.orderDay), rebel: obj(s.rebel), rebelPlan: obj(s.rebelPlan), relief: obj(s.relief), rule: s.rule && typeof s.rule === 'object' ? s.rule : null, councilNext: s.councilNext ?? -1, vasInit: +s.vasInit || 0, squads: s.squads && typeof s.squads === 'object' ? s.squads : null, sqAsk: obj(s.sqAsk), slot: +s.slot || 0, chat: obj(s.chat), favor: obj(s.favor), fhelp: s.fhelp && typeof s.fhelp === 'object' ? s.fhelp : null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1, ...obj(s.inv) }, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
 const isWon = (c) => save.won.includes(c.id);
@@ -318,20 +318,44 @@ const loyalTxt = (id) => `Trung thành ${loyalOf(id)} (${loyalTier(id)[1]})`;
 const loyalMul = (id) => loyalOf(id) >= 80 ? 1.5 : loyalOf(id) < 40 ? .5 : 1;
 function addLoyal(id, d) { if (!CLASSES.some((c) => c.id === id)) return; save.loyal[id] = clamp(loyalOf(id) + d, 0, 100); }
 const touchCls = (id) => { save.touch[id] = 1; };
+// ---------- Thời gian: mỗi ngày 4 buổi, thứ trong tuần ----------
+const BUOI = ['ĐẦU GIỜ', 'RA CHƠI', 'CHIỀU', 'TAN HỌC'], THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+const SKY_T = [0xa8d4f0, 0x9cc3e0, 0xb4c0d4, 0xe3a06a];
+const wd = () => save.day % 7, timeTxt = () => `${THU[wd()]}${wd() === 6 ? ' (nghỉ)' : ''} · ${BUOI[save.slot || 0]} · ngày ${save.day + 1}`;
+let dayNote = '';
+function passSlot(n = 1) { // tốn 1 buổi: trận lớn, đánh ngoài sân, ngồi học… hết TAN HỌC thì sang ngày mới
+  for (let i = 0; i < n; i++) {
+    save.slot = (save.slot || 0) + 1;
+    if (wd() === 5 && save.slot === 2) save.slot = 3; // thứ 7 học nửa buổi
+    if (save.slot > 3) { save.slot = 0; save.day++; dayNote += dayTick(); }
+  }
+}
+function takeDay() { const t = dayNote; dayNote = ''; return t; }
+function dayTick() { // đầu ngày mới: thương binh, phe phái, học sinh, đội quân
+  for (const L of [save.hurt, save.hurtLt]) { for (const e of L) e.left -= wd() === 6 ? 2 : 1; L.splice(0, L.length, ...L.filter((e) => e.left > 0)); }
+  for (const id in sqs()) for (const x of save.squads[id]) if (x.h > 0) x.h = Math.max(0, x.h - (wd() === 6 ? 2 : 1)); // chủ nhật nghỉ: hồi nhanh
+  let t = ` 🌅 SANG ${THU[wd()].toUpperCase()}${wd() === 0 ? ' – chào cờ đầu tuần' : wd() === 6 ? ' – nghỉ học, thương binh hồi nhanh' : ''}.`;
+  t += sqDaily() + stuTick() + factionTick() + fhelpTick();
+  return t;
+}
+function timeHud() { const b = $('timeBtn'); if (b) b.textContent = `🕒 ${timeTxt()}`; }
+function timeMenu() {
+  const last = (save.slot || 0) === 3;
+  menuOpen(timeTxt().toUpperCase(), 'Mỗi ngày 4 buổi: đầu giờ, ra chơi, chiều, tan học (thứ 7 học nửa ngày, chủ nhật nghỉ). Trận lớn hay đánh nhau ngoài sân tốn 1 buổi; đi lại trong sân không tốn. Hết tan học là sang ngày mới.',
+    [[last ? 'VỀ NHÀ NGỦ (sang ngày mới)' : `NGỒI HỌC CHO HẾT BUỔI (→ ${BUOI[Math.min(3, (save.slot || 0) + (wd() === 5 && save.slot === 1 ? 2 : 1))]})`, () => { passSlot(); persist(); const t = takeDay();
+      if (t) menuOpen('NGÀY MỚI', t.trim(), [['ĐI TIẾP', () => enterHub()]]); else { enterHub(); banner(`🕒 ${timeTxt()}`, 1.8); } }], ['THÔI', () => {}, true]]);
+}
 function afterMain(win) { // sau mỗi trận lớn: lính/phó tướng bị thương, lòng trung thành
   const days = save.build.clinic ? 1 : 2, before = {};
   for (const c of CLASSES.filter(active)) before[c.id] = loyalOf(c.id);
-  for (const L of [save.hurt, save.hurtLt]) { for (const e of L) e.left--; L.splice(0, L.length, ...L.filter((e) => e.left > 0)); }
-  for (const id in sqs()) for (const x of save.squads[id]) if (x.h > 0) x.h--;
   let t = '';
   const ysm = postOf('ys') ? .5 : 1, downS = battle.downS || []; let sd = 0;
   for (const x of downS) if (Math.random() < (win ? .5 : 1) * ysm) { x.h = days; sd++; } // gục trong trận: có thể nằm y tế, không mất lính
   for (const x of battle.usedS || []) if (!downS.includes(x)) x.x++; // sống sót: thêm kinh nghiệm
   const lp = ltPool(), ld = (battle.ltDown || []).slice(0, Math.min(Math.ceil((battle.ltDown || []).length * (win ? .5 : 1) * ysm), Math.floor(lp.length / 2)));
   for (const id of ld) save.hurtLt.push({ id, left: days });
-  t += sqDaily();
   for (const x of battle.usedS || []) if (x.x === 3 || x.x === 8) { t += ' ⭐ Có lính lên hạng lão luyện.'; break; }
-  if (sd || ld.length) t += ` 🩹 ${[sd && `${sd} lính`, ld.length && `${ld.length} phó tướng`].filter(Boolean).join(' và ')} bị thương, nằm phòng y tế ${days} trận.`;
+  if (sd || ld.length) t += ` 🩹 ${[sd && `${sd} lính`, ld.length && `${ld.length} phó tướng`].filter(Boolean).join(' và ')} bị thương, nằm phòng y tế ${days} ngày.`;
   const out = save.team.slice(0, 3);
   for (const c of CLASSES.filter(active)) {
     if (out.includes(c.id)) { if (win) addLoyal(c.id, 4); }
@@ -340,7 +364,7 @@ function afterMain(win) { // sau mỗi trận lớn: lính/phó tướng bị th
     if (battle.shame) addLoyal(c.id, -2);
   }
   save.touch = {};
-  t += stuTick() + factionTick();
+  t += takeDay();
   const drop = CLASSES.filter((c) => active(c) && loyalOf(c.id) < 40 && before[c.id] >= 40).map((c) => c.id);
   if (drop.length) t += ` ⚠ ${drop.join(', ')} bắt đầu dao động – ghé căn cứ, nói chuyện, cho tướng ra trận để giữ lòng.`;
   return t;
@@ -1901,7 +1925,7 @@ function setHud(m) {
 const playerOpts = () => ({ ...heroOpts('phong'), isPlayer: true });
 
 function enterHub() {
-  setWorld(HUB); playMusic('hub');
+  HUB.sky = SKY_T[save.slot || 0]; setWorld(HUB); playMusic('hub'); timeHud();
   hubFight = false; bPlace = null; bFlip = false; HUB.bounds = { ...HUB_BOUNDS };
   if (hubRing) { HUB.group.remove(hubRing); hubRing.geometry.dispose(); hubRing = null; }
   clearFighters(); clearRings(); popsEl.innerHTML = ''; freeze = shake = 0; show('bossBar', false); show('tutSkip', false);
@@ -1928,7 +1952,7 @@ function enterHub() {
   }
   initFacs(); spawnRoamers(); updateFac(); updateDecor(); spawnAlley(); alleyIn = player.pos.x > 28.7; fadeFloors();
   if (finalRing) { HUB.group.remove(finalRing); finalRing.geometry.dispose(); finalRing = null; }
-  invHub();
+  invHub(); fhelpHub();
   if (finalOpen() && !save.final && !isWon(LONG)) { // Hắc Long Hội đứng giữ giữa sân
     finalRing = new THREE.Mesh(new THREE.RingGeometry(2.6, 3, 40), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: .6, side: THREE.DoubleSide, depthWrite: false }));
     finalRing.rotation.x = -Math.PI / 2; finalRing.position.set(FINAL_AT.x, .05, FINAL_AT.z); HUB.group.add(finalRing);
@@ -2179,7 +2203,7 @@ function startHubFight(kind, arg, at) {
     new Fighter({ team: 2, st: MEMBER, x, z, face: Math.atan2(cx - x, cz - z), look: Math.random() < .5 ? factionLook() : memberLook(pick(CLASSES)) });
   }
   player = new Fighter({ ...playerOpts(), x: cx, z: ST ? cz + 1.5 : cz + 3, face: Math.PI });
-  const c = kind === 'bao2' ? thugCls({ school: 'Trường nghề Cầu Sắt', col: 0x6a6a2a, style: 'bat' }) : kind === 'alley' ? thugCls((([school, col]) => ({ school, col, style: pick(RIVALS.styles) }))(pick(RIVALS.schools))) : kind === 'zone' ? CLASSES.find((x) => x.id === save.zones[arg]) : STU_KINDS.includes(kind) ? thugCls(kind === 'bully' ? save.stu.bully : null) : kind === 'spar' || kind === 'quest' ? ALL.find((x) => x.id === arg) : kind === 'rival' ? rivalCls(arg) : kind === 'press' ? thugCls({ school: arg.school, col: arg.col, style: arg.style }) : kind === 'aid' ? rivalCls(arg.R) : kind === 'mole' ? { ...LONG, id: 'HL', boss: 'Kẻ nội gián' } : kind === 'dojo' ? DOJO_CLS : arg;
+  const c = kind === 'favor' ? favCls(arg) : kind === 'bao2' ? thugCls({ school: 'Trường nghề Cầu Sắt', col: 0x6a6a2a, style: 'bat' }) : kind === 'alley' ? thugCls((([school, col]) => ({ school, col, style: pick(RIVALS.styles) }))(pick(RIVALS.schools))) : kind === 'zone' ? CLASSES.find((x) => x.id === save.zones[arg]) : STU_KINDS.includes(kind) ? thugCls(kind === 'bully' ? save.stu.bully : null) : kind === 'spar' || kind === 'quest' ? ALL.find((x) => x.id === arg) : kind === 'rival' ? rivalCls(arg) : kind === 'press' ? thugCls({ school: arg.school, col: arg.col, style: arg.style }) : kind === 'aid' ? rivalCls(arg.R) : kind === 'mole' ? { ...LONG, id: 'HL', boss: 'Kẻ nội gián' } : kind === 'dojo' ? DOJO_CLS : arg;
   battle = { cls: kind === 'spar' || kind === 'quest' ? { id: 'TẬP', name: 'Đấu tập', grade: 10, style: c ? c.style : 'fast', boss: HEROES[arg].name, color: c ? c.color : 0xd9a26b, tip: '' } : c,
     questId: kind === 'quest' ? arg : null, zone: kind === 'zone' ? arg : null, stu: STU_KINDS.includes(kind) ? arg : null, bet: kind === 'rival' ? pendingBet : 0, fameD: 0, shame: 0,
     recId: arg && arg.rec ? arg.rec : kind === 'duel1' ? arg.id : null, hub: kind, sparId: kind === 'spar' ? arg : null, queue: 0, q0: 0, lt: true, maxAlive: 0, sw: false, heroRes: [], ltRes: [], heroSlot: 3, ltSlot: 0,
@@ -2235,6 +2259,7 @@ function startHubFight(kind, arg, at) {
     for (let i = 0; i < 5; i++) { const z = i < 3 ? cz - 3 + rand(-1, 1) : cz + 5.5; new Fighter({ team: 1, x: 29.8 + i % 3 * 1.4, z, st: scaleSt(MEMBER, gradeMul(11) * k), atks: m.atks, dodge: m.dodge, block: m.block, cd: [1, 2], look: memberLook(c) }); }
     spawnLt(c, 0).pos.set(cx, 0, cz - 4);
     banner(`Phục kích! Bọn ${c.id} chặn hai đầu hẻm`, 2.2); shake = .4;
+  } else if (kind === 'favor') { favorFight(arg, c, cx, cz);
   } else if (['duel1', 'press', 'aid', 'mole'].includes(kind)) { diploFight(kind, arg, c, cx, cz);
   } else if (kind === 'long') { // Hắc Long Hội vây nhà xe, Long đứng xem
     save.team.slice(0, 3).forEach((id, i) => { if (HEROES[id]) new Fighter({ ...heroOpts(id), slot: i, x: cx + SLOTS[i][0], z: cz + 3 + SLOTS[i][1] * .6, face: Math.PI }); });
@@ -2255,7 +2280,7 @@ function startHubFight(kind, arg, at) {
   mode = 'battle'; setHud('battle'); playMusic('battle');
 }
 function finishHubFight(win) {
-  mode = 'end'; setHud(null); save.day++;
+  mode = 'end'; setHud(null); passSlot();
   if (['ambush', 'zone'].includes(battle.hub) && battle.cls && facOf(battle.cls.id)) save.met[facOf(battle.cls.id)] = win ? 1 : -1; // lần gặp tới phe đó sẽ nói chuyện thay vì đánh
   if (win) save.wins++; else save.losses++;
   save.best = Math.max(save.best, bestCombo);
@@ -2297,6 +2322,8 @@ function finishHubFight(win) {
     title = win ? 'THOÁT PHỤC KÍCH!' : 'BỊ TRẤN TRONG HẺM…';
     if (win) { up('phong', 25); save.team.slice(0, 1).forEach((id) => up(id, 25)); save.fund += 15; fd += 3; t = `Bọn ${battle.cls.id} bỏ chạy, để lại ít tiền. +25 kinh nghiệm, +15 quỹ.`; }
     else { const n = Math.min(10, save.fund); save.fund -= n; t = `Bọn ${battle.cls.id} lục túi lấy ${n} quỹ rồi chuồn. Lần sau đi hẻm nhớ cẩn thận.`; }
+  } else if (battle.hub === 'favor') {
+    [title, t, fd] = favorEnd(win, fd, up);
   } else if (['duel1', 'press', 'aid', 'mole'].includes(battle.hub)) {
     [title, t, fd] = diploEnd(win, fd, up);
   } else if (battle.hub === 'long') {
@@ -2312,7 +2339,7 @@ function finishHubFight(win) {
     t = win ? `${c.boss} bỏ chạy về lớp! Trận chính ở ${c.id} sẽ bớt 30% đàn em. +40 kinh nghiệm cho Phong và các tướng đi cùng.` : `${c.boss} cười khẩy bỏ đi. Mất mặt chút thôi, không sao.`;
   }
   if (['rival', 'ambush', 'duel1', 'long'].includes(battle.hub)) save.lastFight = { who: battle.cls.boss, win };
-  persist();
+  t += takeDay(); persist();
   $('endTitle').textContent = title; $('end').classList.remove('finale');
   t += fameChange(fd);
   $('endText').textContent = t + (ups.length ? ' ' + ups.join(' ') : '');
@@ -2381,7 +2408,11 @@ function stepHub(dt) {
   if (nearShop) tip('shop', 'Quán ngoài cổng: mỗi ngày ghé 1 lần – trà đá thêm tình cảm với tướng, net để nổi tiếng.');
   if (nearFac) tip('fac', 'Cơ sở vật chất: xây bằng quỹ phe, mỗi cái giúp một việc (chữa thương, học điểm yếu, kiếm quỹ…).');
   const nearInv = !!invRing && !player.fl && Math.hypot(P.x - INV_AT[0], P.z - INV_AT[1]) < 2.6;
-  if (nearInv) {
+  const FH = save.fhelp, nearFh = FH && !player.fl && Math.hypot(P.x - FH.x, P.z - FH.z) < 2.4;
+  if (nearFh && !nearInv) {
+    pr.textContent = `[J] Giúp người ${FACS[FH.f].name} bị ${FH.school} chặn đánh`; pr.classList.remove('lock'); show('prompt', true);
+    if (inp.interact) startHubFight('favor', { type: 'school', f: FH.f, help: 1, school: FH.school, col: FH.col, style: FH.style }, new V3(FH.x, 0, FH.z));
+  } else if (nearInv) {
     pr.textContent = `[J] GIỮ TRƯỜNG – ${save.inv.plan.school} kéo quân tới cổng!`; pr.classList.remove('lock'); show('prompt', true);
     if (inp.interact) invMenu();
   } else if (nearHall) {
@@ -2823,7 +2854,7 @@ function onDeath(f) {
 function finishBattle(win) {
   if (mode !== 'battle') return;
   if (battle.hub) { finishHubFight(win); return; }
-  mode = 'end'; setHud(null); save.day++; clearRings(); battle.duel = battle.mini = null;
+  mode = 'end'; setHud(null); passSlot(); clearRings(); battle.duel = battle.mini = null;
   const c = battle.cls, first = win && (c === FINAL ? !save.final : !isWon(c)), rank0 = phongRank();
   save.lastFight = { who: c === LONG ? 'Long' : c === FINAL ? 'Hắc Long Hội giữa sân' : c.def ? occName(save.lost[c.defId] || save.raid || { school: 'đám cướp lớp' }) : c.id, win };
   if (c.def) { finishDefense(win); return; }
@@ -2843,7 +2874,7 @@ function finishBattle(win) {
   if (first && c === LONG) { const fs = Object.keys(save.merit).filter((f) => facAlive(f)); for (const f of fs) { save.vas[f] = 'merit'; delete save.pact[f]; }
     if (fs.length) meritT = `\n\n${fs.map((f) => FACS[f].name).join(', ')} góp công hạ Long nên thành CHƯ HẦU CÓ CÔNG: vẫn giữ lớp của mình, nộp cống ít hơn nhưng hay đòi quyền lợi — phật ý là dễ nổi loạn.`;
     const sub = vasMakeAll(); save.vasInit = 1; save.councilNext = save.day + 2;
-    if (sub) meritT += `\n\n${sub} cúi đầu làm CHƯ HẦU: nộp cống mỗi ngày, nghe lệnh Phong. Vào CÁC PHE để đặt mức cống và giao việc; mỗi 5 ngày họp hội nghị trùm trường ở bàn đá cạnh căng tin.`; }
+    if (sub) meritT += `\n\n${sub} cúi đầu làm CHƯ HẦU: nộp cống mỗi ngày, nghe lệnh Phong. Vào CÁC PHE để đặt mức cống và giao việc; mỗi thứ 2 họp hội nghị trùm trường ở bàn đá cạnh căng tin.`; }
   for (const id of ['phong', ...save.team]) if (HEROES[id] && giveXp(id, gain)) ups.push(`${HEROES[id].name} lên cấp ${lvOf(id)}!`);
   persist();
   let t;
@@ -2859,7 +2890,7 @@ function finishBattle(win) {
   } else t = c === FINAL ? 'Hắc Long Hội giữ được sân. Gom quân, lên cấp rồi tập hợp lại ở vòng đỏ!' : c === LONG ? 'Long đá bạn văng khỏi sân thượng. Lên cấp, gom quân rồi quay lại!' : `Bị ${c.id} đánh bật ra. Rút về sân trường, gom quân rồi quay lại!`;
   if (phongRank() < rank0) t += ` Phong leo lên hạng ${phongRank()} toàn trường!`;
   t += fameChange(battle.fameD + (win ? (first ? (c === LONG ? 100 : 30 + (c.grade - 10) * 10) : 5) + (battle.shame ? 0 : 5) : -10));
-  if (first && c !== LONG && c !== FINAL) { save.loyal[c.id] = 60; t += conquerFx(c); }
+  if (first && c !== LONG && c !== FINAL) { save.loyal[c.id] = 60; t += commonFoe(c) + conquerFx(c); }
   t += afterMain(win) + collectFund(win); t += raidTick(c.id); persist();
   $('endText').textContent = t + ` +${gain} kinh nghiệm cho Phong và các tướng.` + (ups.length ? ' ' + ups.join(' ') : '') + (lvOf('phong') > lv0 ? ' Phong có điểm kỹ năng mới – vào lớp 11A9 (góc trái dãy khối 11) để học.' : '');
   show('end', true);
@@ -2948,7 +2979,7 @@ function stepBattle(dt) {
     if (f.gone > 2.3) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
   }
   const alive = fighters.filter((f) => f.team === 1 && !f.dead).length;
-  if ((STU_KINDS.includes(battle.hub) || ['zone', 'press', 'mole', 'alley', 'bao2'].includes(battle.hub)) && !battle.over && alive === 0) { battle.over = true; sfx('win'); banner('XONG!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(true); }, 1300); }
+  if ((STU_KINDS.includes(battle.hub) || ['zone', 'press', 'mole', 'alley', 'bao2', 'favor'].includes(battle.hub)) && !battle.over && alive === 0) { battle.over = true; sfx('win'); banner('XONG!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(true); }, 1300); }
   if ((battle.hub === 'long' || battle.hub === 'quest') && !battle.over && alive === 0) { // phá vòng vây / xong nhiệm vụ
     const q = battle.hub === 'quest', lines = q ? QUEST[battle.questId].done : LONG_AMB.post, cl = q ? ALL.find((x) => x.id === battle.questId) : LONG;
     battle.over = true; sfx('win'); banner(q ? 'XONG VIỆC!' : 'PHÁ VÒNG VÂY!', 2);
@@ -3601,7 +3632,7 @@ function facTick() { // sau mỗi trận lớn
   initFacs(); save.vassal = {}; save.ally = null; // hệ thống phe thay cho chư hầu/liên minh từng lớp
   let t = '';
   for (const f in save.tired) if (--save.tired[f] <= 0) delete save.tired[f];
-  for (const f in save.pact) for (const k in save.pact[f]) if (--save.pact[f][k] <= 0) { delete save.pact[f][k]; if (facAlive(f)) t += ` Hiệp ước ${PACT[k][0]} với ${FACS[f].name} hết hạn.`; }
+  for (const f in save.pact) for (const k in save.pact[f]) if (--save.pact[f][k] <= 0) { delete save.pact[f][k]; if (facAlive(f)) { addRel(f, 8); t += ` Hiệp ước ${PACT[k][0]} với ${FACS[f].name} hết hạn – hai bên giữ lời đủ hạn, quan hệ +8.`; } }
   if (save.sow || Math.random() < .45) t += facWar();
   t += antiTick();
   for (const f in FACS) if (facAlive(f) && !pactOf(f, 'nap') && !pactOf(f, 'ally')) { const v = relOf(f), d = v > FACS[f].rel0 ? -2 : v < FACS[f].rel0 ? 2 : 0; if (d) addRel(f, d); } // quan hệ trôi dần về mặc định
@@ -3625,6 +3656,82 @@ function facMenu2() {
   menuOpen('CÁC PHE TRONG TRƯỜNG', `Ba phe tranh nhau từng lớp, từng khu mỗi ngày. Điểm quan hệ với Phong từ −100 tới 100. Quỹ ${save.fund}.` + (save.anti ? ` ⚔ ${FACS[save.anti.a].name} + ${FACS[save.anti.b].name} đang liên minh chống Phong (${save.anti.d} ngày).` : '') + (save.news.length ? ' Tin mới: ' + save.news[0] : ''),
     [...rows.map(([n, d, fn]) => [`${n} — ${d}`, fn]), ...(isWon(LONG) && vasList().length ? [[`MỨC CỐNG: ${TAX[save.tax][0]}`, taxMenu]] : []), ['ĐÓNG', () => {}, true]]);
 }
+// ---------- Tăng quan hệ không cần quỹ: trò chuyện, việc nhờ, giúp người, giữ lời, kẻ thù chung ----------
+const FAC_FOE = { vo: 'quay', quay: 'tren', tren: 'vo' }; // Hội Võ ghét Băng Quậy chơi bẩn, Băng Quậy ghét Thượng Lưu khinh người, Thượng Lưu ghét Hội Võ cục cằn
+function commonFoe(c) { // hạ một lớp của phe g: phe coi g là kẻ thù hả hê
+  const g = save.fac[c.id]; if (!g) return '';
+  const fs = Object.keys(FAC_FOE).filter((f) => FAC_FOE[f] === g && facAlive(f)); for (const f of fs) addRel(f, 8);
+  return fs.length ? ` ${fs.map((f) => FACS[f].name).join(', ')} hả hê vì ${FACS[g].name} mất ${c.id} (quan hệ +8).` : '';
+}
+// mỗi phe 3 câu chuyện; mỗi câu 3 cách đáp: [câu, điểm]
+const FAC_CHAT = {
+  vo: [['Mày đánh nhau vì cái gì, Phong?', [['Để được người ta nể, đánh cho đàng hoàng.', 6], ['Vì tiền với khu, thế thôi.', -3], ['Vì anh em mình.', 2]]],
+    ['Hôm trước có đứa đánh lén từ sau lưng. Mày nghĩ sao?', [['Hèn. Muốn đánh thì đứng trước mặt.', 6], ['Thắng là được, lén hay không kệ.', -4], ['Tuỳ lúc thôi.', 1]]],
+    ['Tập võ mỗi sáng, mày có dậy nổi không?', [['Có, chiều nay tập chung đi.', 5], ['Ngủ còn chưa đủ.', -2], ['Tao tập theo kiểu tao.', 1]]]],
+  quay: [['Chán vãi. Có trò gì vui không mày?', [['Chiều nay ra phố quậy một vòng.', 6], ['Đi học đi cho lành.', -4], ['Để tao nghĩ.', 1]]],
+    ['Thằng lớp trưởng Thượng Lưu lại vênh mặt với bọn tao.', [['Lần sau tao đứng cạnh mày.', 6], ['Kệ nó, đừng gây chuyện.', -2], ['Nó cũng có lý của nó.', -3]]],
+    ['Mày có bao giờ trốn tiết chưa?', [['Trốn suốt, ra quán net.', 5], ['Chưa, trốn làm gì.', -2], ['Thỉnh thoảng.', 2]]]],
+  tren: [['Phe mày dạo này làm ăn thế nào?', [['Ổn, có nhiều tin hay muốn chia sẻ.', 6], ['Đánh nhau là chính.', -3], ['Cũng tạm.', 1]]],
+    ['Bọn Hội Võ toàn dùng nắm đấm. Mày thấy sao?', [['Đầu óc mới thắng lâu dài.', 6], ['Nắm đấm vẫn nhanh nhất.', -4], ['Mỗi bên một kiểu.', 1]]],
+    ['Tao cần người đáng tin. Mày giữ lời được không?', [['Hứa gì tao làm nấy.', 5], ['Tuỳ giá.', -2], ['Thử xem.', 2]]]],
+};
+function chatStart(f) {
+  const L = facLeader(f), Q = FAC_CHAT[f][save.day % 3], opts = Q[1].slice().sort(() => Math.random() - .5);
+  (save.chat || (save.chat = {}))[f] = save.day; persist();
+  talk([['b', Q[0]]], () => menuOpen(`${L.boss} hỏi`, `"${Q[0]}" — ${FACS[f].way}.`, opts.map(([a, d]) => [a, () => {
+    addRel(f, d); persist();
+    talk([['phong', a], ['b', d >= 5 ? 'Được. Mày hiểu chuyện đấy.' : d > 0 ? 'Ừ…' : 'Hừ. Mày không hiểu gì cả.']], () => { banner(`Quan hệ với ${FACS[f].name} ${d > 0 ? '+' : ''}${d}`, 1.8); factionMenu(f); }, L);
+  }])), L);
+}
+const FAVOR = { vo: ['Tay đôi thượng võ với thủ lĩnh', 'duel'], quay: ['Cùng đàn em dẹp bọn trường ngoài', 'school'], tren: ['Chặn tai mắt Hắc Long theo dõi phe', 'hl'] };
+function favorStart(f) {
+  const L = facLeader(f), [nm, type0] = FAVOR[f], type = type0 === 'hl' && isWon(LONG) ? 'school' : type0, [school, col] = pick(RIVALS.schools);
+  (save.favor || (save.favor = {}))[f] = save.day; persist();
+  const line = { duel: 'Một chọi một, không ai xen vào. Đánh đẹp là tao nể, thắng thua không quan trọng.', school: `Bọn ${school} chặn đường đàn em tao. Mày đi cùng mấy đứa này dẹp chúng nó.`, hl: 'Mấy đứa Hắc Long cứ lảng vảng nghe trộm phe tao. Dọn giúp tao.' }[type];
+  talk([['b', line], ['phong', 'Được.']], () => startHubFight('favor', { type, f, school, col, style: pick(RIVALS.styles) }, player.pos.clone()), L);
+}
+function favCls(A) { return A.type === 'duel' ? facLeader(A.f) : A.type === 'hl' ? { ...LONG, id: 'HL', boss: 'Tai mắt Hắc Long' } : { ...thugCls({ school: A.school, col: A.col, style: A.style }), school: A.school }; }
+function favorFight(A, c, cx, cz) {
+  battle.fav = A;
+  const team = () => save.team.slice(0, 3).forEach((id, i) => { if (HEROES[id]) new Fighter({ ...heroOpts(id), slot: i, x: cx + SLOTS[i][0], z: cz + 3 + SLOTS[i][1] * .6, face: Math.PI }); });
+  if (A.type === 'duel') { spawnBoss(c, cx, cz - 3); banner(`Tay đôi thượng võ với ${c.boss}!`, 2.2); return; }
+  team();
+  const L = facLeader(A.f);
+  if (L) for (let k = 0; k < 2; k++) new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + k, face: Math.PI, x: cx - 1 + k * 2, z: cz + 4, look: { ...memberLook(L), accCol: FACS[A.f].col } });
+  if (A.type === 'hl') {
+    const m = STYLE.long.mem, st = scaleSt(MEMBER, gradeMul(11.5));
+    for (let i = 0; i < 4; i++) new Fighter({ team: 1, x: cx + (i - 1.5) * 1.8, z: cz - 2 + rand(-1, 1), st, atks: m.atks, dodge: .15, block: .15, cd: [1, 2], look: memberLook(LONG) });
+    new Fighter({ team: 1, lt: true, name: 'Tai mắt Hắc Long', x: cx, z: cz - 3.5, st: ltStats(STYLE.long.base, st), atks: ['b_jab', 'b_kick'], cd: [.9, 1.5], look: { ...memberLook(LONG), scale: 1.08 } });
+    banner('Dọn bọn Hắc Long nghe trộm!', 2); shake = .3; return;
+  }
+  const m = STYLE[c.style].mem, g = gradeMul(11);
+  for (let i = 0; i < (A.help ? 4 : 6); i++) new Fighter({ team: 1, x: cx + (i - 2.5) * 1.6, z: cz - 2.5 + rand(-1, 1), st: scaleSt(MEMBER, g), atks: m.atks, dodge: m.dodge, block: m.block, cd: [1, 2], look: memberLook(c) });
+  banner(A.help ? `Giúp người ${FACS[A.f].name}: đuổi bọn ${A.school}!` : `Cùng đàn em ${FACS[A.f].name} dẹp bọn ${A.school}!`, 2); shake = .3;
+}
+function favorEnd(win, fd, up) {
+  const A = battle.fav, F = FACS[A.f];
+  if (A.help) { save.fhelp = null;
+    if (win) { addRel(A.f, 10); up('phong', 20); return ['GIÚP ĐƯỢC NGƯỜI!', `Người của ${F.name} cảm ơn Phong. ${F.name} quan hệ +10. +20 kinh nghiệm.`, fd + 3]; }
+    return ['KHÔNG CỨU ĐƯỢC…', `Bọn ${A.school} vẫn đánh người của ${F.name}.`, fd - 2]; }
+  if (A.type === 'duel') { const d = win ? 15 : 5; addRel(A.f, d); up('phong', win ? 30 : 10);
+    return [win ? 'THẮNG TAY ĐÔI THƯỢNG VÕ' : 'THUA MÀ ĐẸP', `${F.name} nể Phong ${win ? 'ra mặt' : 'vì đánh đến cùng'} (quan hệ +${d}).`, fd + (win ? 6 : 0)]; }
+  if (win) { addRel(A.f, 15); up('phong', 25); return ['XONG VIỆC NHỜ!', `${F.name} ghi nhận Phong (quan hệ +15). +25 kinh nghiệm.`, fd + 3]; }
+  addRel(A.f, -3); return ['HỎNG VIỆC…', `${F.name} hơi thất vọng (quan hệ −3).`, fd - 2];
+}
+function fhelpTick() { // thỉnh thoảng người của một phe bị trường ngoài chặn đánh ngoài sân
+  const H = save.fhelp;
+  if (H && save.day - H.day >= 2) { save.fhelp = null; if (facAlive(H.f)) { addRel(H.f, -3); return ` ${FACS[H.f].name} để ý thấy chẳng ai giúp người của họ (−3).`; } return ''; }
+  if (H || Math.random() > .4) return '';
+  const fs = Object.keys(FACS).filter(facAlive); if (!fs.length) return '';
+  const f = pick(fs), [school, col] = pick(RIVALS.schools), [x, z] = pick(STU_SPOTS.filter(([x, z]) => Math.abs(x) < 18 && z > -16 && z < 18));
+  save.fhelp = { f, school, col, style: pick(RIVALS.styles), x, z, day: save.day };
+  return facNews(`Người của ${FACS[f].name} bị ${school} chặn đánh ngoài sân – giúp họ để được nể.`);
+}
+function fhelpHub() {
+  const H = save.fhelp; if (!H || !facAlive(H.f)) return;
+  const L = facLeader(H.f), v = new Fighter({ team: 2, st: MEMBER, x: H.x, z: H.z, face: 0, look: { ...memberLook(L), accCol: FACS[H.f].col } }); v.makeLabel(`Người ${FACS[H.f].short}`, hex(FACS[H.f].col));
+  for (let i = 0; i < 3; i++) new Fighter({ team: 2, st: MEMBER, x: H.x + (i - 1) * 1.2, z: H.z - 1.4, face: 0, look: memberLook({ school: H.school, color: H.col }) });
+}
 function factionMenu(f) {
   const F = FACS[f], v = relOf(f), L = facLeader(f), items = [];
   if (!facAlive(f)) { menuOpen(F.name, 'Phe này đã tan rã.', [['QUAY LẠI', facMenu2, true]]); return; }
@@ -3635,7 +3742,10 @@ function factionMenu(f) {
   if (antiOf(f)) info += ` ĐANG LIÊN MINH CHỐNG PHONG với ${FACS[antiOf(f)].name} (còn ${save.anti.d} ngày): ký hiệp ước riêng hoặc ly gián để phá.`;
   if (save.rebel[f]) info += ' ĐANG NỔI LOẠN chống trùm trường: thắng một lớp của phe này để họ quy phục lại.';
   if (v <= -50) info += ' Thù địch: đánh lớp nào của phe này cũng có đầu gấu cùng phe tới trợ chiến.';
-  const gift = f === 'tren' ? 18 : 12;
+  const gift = f === 'tren' ? 18 : 12, chatted = (save.chat || {})[f] === save.day, favDay = (save.favor || {})[f], favOk = favDay == null || save.day - favDay >= 3;
+  items.push([chatted ? `💬 Hôm nay đã nói chuyện với ${L.boss}` : `💬 TRÒ CHUYỆN VỚI ${L.boss.toUpperCase()}`, () => { if (!chatted) chatStart(f); else factionMenu(f); }, chatted]);
+  items.push([favOk ? `🤝 NHẬN VIỆC NHỜ: ${FAVOR[f][0]}` : `🤝 Việc nhờ: chờ ${3 - (save.day - favDay)} ngày nữa`, () => { if (favOk) favorStart(f); else factionMenu(f); }, !favOk]);
+  for (const k of ['milk', 'bread']) if (save.items[k] > 0) items.push([`TẶNG ${ITEM[k][0].toUpperCase()} · +8 quan hệ`, () => { save.items[k]--; addRel(f, 8); persist(); banner(`${L.boss} nhận ${ITEM[k][0]}, gật gù.`, 1.6); factionMenu(f); }]);
   items.push([`TẶNG QUỸ (−30) · +${gift} quan hệ`, () => { if (save.fund < 30) { banner('Không đủ 30 quỹ', 1.5); return; } save.fund -= 30; addRel(f, gift); persist(); factionMenu(f); }]);
   for (const k in PACT) {
     const [nm, need, cost, days] = PACT[k];
@@ -3683,7 +3793,7 @@ function vasMakeAll() { // hạ Long: phe nào còn sống mà chưa có công t
   if (save.anti) save.anti = null;
   return t;
 }
-const councilDue = () => isWon(LONG) && vasList().length > 0 && save.day >= save.councilNext;
+const councilDue = () => isWon(LONG) && vasList().length > 0 && save.day >= save.councilNext && wd() === 0; // họp thứ 2 đầu tuần
 function vasTick() { // sau mỗi trận lớn khi Phong đã là trùm trường
   if (!isWon(LONG)) return '';
   if (!save.vasInit) { save.vasInit = 1; const t = vasMakeAll(); if (save.councilNext < 0) save.councilNext = save.day + 2; if (t) return facNews(`${t} cúi đầu làm chư hầu của Phong.`); }
@@ -3782,7 +3892,7 @@ function councilStart() {
   if (Object.keys(ZONES).some((k) => save.zones[k] === 'phong')) steps.push(() => councilZone(V, next));
   steps.push(() => councilRule(next));
   let i = 0;
-  function next() { if (i < steps.length) steps[i++](); else { save.councilNext = save.day + 5; persist(); banner('Hội nghị kết thúc. Lần sau sau 5 ngày.', 2.5); } }
+  function next() { if (i < steps.length) steps[i++](); else { save.councilNext = save.day + 1; persist(); banner('Hội nghị kết thúc. Lần sau: thứ 2 tuần sau.', 2.5); } }
   talk([['nar', `HỘI NGHỊ TRÙM TRƯỜNG. Thủ lĩnh các phe chư hầu ngồi quanh bàn đá cạnh căng tin: ${V.map((f) => `${facLeader(f).boss} (${FACS[f].name}, trung thành ${vlOf(f)})`).join(', ')}.`], ['phong', 'Bắt đầu đi.']], next);
 }
 function councilDemand(f, next) {
@@ -4362,6 +4472,7 @@ function openBoard() {
 }
 function closeBoard() { if (mode !== 'board') return; show('board', false); mode = 'hub'; setHud('hub'); }
 $('pheBtn').onclick = openBoard;
+$('timeBtn').onclick = () => { if (mode === 'hub') timeMenu(); };
 $('boardClose').onclick = closeBoard;
 $('facBtn').onclick = () => { closeBoard(); facMenu2(); };
 $('prompt').onclick = () => { if (mode === 'base') { baseAct(); return; } if (mode === 'hub') pressed.t_act = true; }; // chạm dòng nhắc = bấm J (mọi chỗ: cầu thang, quán, cửa lớp…)
@@ -4459,5 +4570,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = {
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; },
-  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
+  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };

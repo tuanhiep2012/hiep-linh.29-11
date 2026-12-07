@@ -242,6 +242,13 @@
    - Q / nút LỆNH (điện thoại): `cycleOrder()` đổi `battle.order` vòng tròn XÔNG LÊN → GIỮ HÀNG → DỒN ĐẦU GẤU. Trong `allyTargets`: giữ hàng = chỉ đánh địch trong 5,5m quanh Phong; dồn đầu gấu = ưu tiên mạnh đầu gấu/phó tướng, mỗi tên tối đa 9 người. Dòng `#weap` hiện lệnh hiện tại + số dự bị.
    - Sửa chữ: mẹo trận, hướng dẫn tập, màn chọn quân, khu Nhà xe ("dự bị vào thay người nhanh hơn").
 
+57. **Thời gian chia buổi + tăng quan hệ không cần quỹ** (user chọn: ngày chia buổi; thứ trong tuần nhưng hạn chế thầy cô can thiệp; việc nhờ theo tính phe, trò chuyện với thủ lĩnh, giúp người của phe, giữ lời & kẻ thù chung):
+   - `save.slot` 0–3 (ĐẦU GIỜ, RA CHƠI, CHIỀU, TAN HỌC), thứ = `save.day % 7` (`wd()`, 0 = thứ 2). `passSlot()` thay cho `save.day++` ở `finishBattle` / `finishHubFight`: mỗi trận tốn 1 buổi; thứ 7 học nửa ngày (ra chơi → tan học); hết tan học → ngày mới chạy `dayTick()` (thương binh −1 ngày, chủ nhật −2; `sqDaily`, `stuTick`, `factionTick`, `fhelpTick`). Chữ ngày mới gom vào `dayNote`, lấy ra bằng `takeDay()` trong `afterMain` / cuối `finishHubFight` / menu NGÀY MỚI.
+   - Nút `#timeBtn` giữa trên màn sân: "🕒 Thứ 3 · RA CHƠI · ngày 2", bấm → `timeMenu` (ngồi học hết buổi / về nhà ngủ). Trời đổi màu theo buổi (`SKY_T`, chiều tan học màu hoàng hôn). Không thêm luật thầy cô cấm đoán; thứ 2 chỉ là chào cờ + hội nghị trùm trường (giờ họp thứ 2 hằng tuần thay cho mỗi 5 ngày).
+   - Phe (CÁC PHE → phe): 💬 TRÒ CHUYỆN mỗi ngày 1 lần (`chatStart`, `FAC_CHAT` 3 câu × 3 cách đáp theo tính phe, +6 … −4); 🤝 VIỆC NHỜ mỗi 3 ngày (`favorStart`, hub fight `favor`: Hội Võ tay đôi thượng võ với thủ lĩnh – thắng +15, thua +5; Băng Quậy cùng 2 đàn em dẹp trường ngoài +15; Thượng Lưu dọn tai mắt Hắc Long +15 (đã hạ Long thì thành dẹp trường ngoài); thua −3); TẶNG TRÀ SỮA / BÁNH MÌ +8.
+   - Giúp người của phe: `fhelpTick` (40%/ngày) đặt `save.fhelp` – người của một phe bị trường ngoài chặn ở một chỗ trong sân (`fhelpHub` vẽ người + 3 tên), lại gần [J] → đánh 4 tên, thắng +10; để quá 2 ngày −3.
+   - Giữ lời: hiệp ước hết hạn tự nhiên +8. Kẻ thù chung `FAC_FOE` (Hội Võ↔Băng Quậy, Băng Quậy↔Thượng Lưu, Thượng Lưu↔Hội Võ): thu phục lớp của phe g thì phe ghét g +8 (`commonFoe`).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
