@@ -207,6 +207,15 @@
     - **Màn tập với Khoa** (`tutOffer` sau lời dẫn lúc chơi mới; hub fight 'tut' trước cửa 11A9): 6 bước làm đúng mới qua – đi tới vòng, đấm trúng 4, đá trúng 2, đỡ 3 đòn (Khoa chỉ ra đòn ở bước đỡ/né), né 2 lần, dùng chiêu nộ (nộ được nạp đầy). `TUT`, `tutStep`, `tutCount`. Nút **BỎ QUA HƯỚNG DẪN** (#tutSkip). Xong: Khoa dặn Q/T/J, +20 kinh nghiệm, `save.seen.tut`.
     - **Nhắc lần đầu** (`tip(k, text)` → `save.seen['t_'+k]`, banner 💡 5 giây): cửa lớp, lồng cầu thang, quán, cơ sở vật chất, căn cứ lớp, 11A9, khu chiếm đóng, CÁC PHE, trận lớn đầu tiên (Q/T), đầu gấu địch đi dạo.
 
+52. **Lối đi rộng hơn + trường ngoài kéo quân đánh trường** (user chốt: tin đồn trước 1 ngày, không mất khu; trận 2 đợt; trùm trường hiện tại huy động; thưởng danh tiếng + quỹ + chiến lợi phẩm):
+   - Lối sang hẻm (đông) và khu thể thao (tây) rộng ~5m thay vì 2,3m: `HUB_RECTS` mỗi bên 2 hình chữ nhật (z 17.3..22.7, chừa góc x ±21.6 để không lọt ra phố), tường mới ở z 23.25 + collider, tường nam khu thể thao rút ngắn.
+   - `save.inv = {plan, next, beat, n, seen}`. `invTick` (trong `factionTick`): danh tiếng ≥ 120 → tin đồn, hôm sau (`plan.day`) kéo tới; qua ngày mà không đánh → `invPenalty` (−40 quỹ, trung thành lớp và chư hầu −8, danh tiếng −10). Mỗi 7–10 ngày một lần, trường thua 3 lần (`beat`) không tới nữa.
+   - Hôm bị đánh: `invHub` vẽ vòng đỏ ở `INV_AT` (0, 13.4) trong cổng + quân trường ngoài đứng ngoài phố, khu chiếm đóng không chặn đường hôm đó. `invMenu` → `invStart` (thoại Long hoặc Phong) → `openSelect` với lớp ảo `invCls` (`inv: true`, `place: INV_W1`).
+   - Trận: `c.place` + `bFlip` (địch tới từ phía +z). Đợt 1 ở cổng/phố (`INV_W1`), địch tràn qua cổng (`eSpot`), 2 phó tướng ngay từ đầu. Hết nửa đội hình và còn ≤2 địch (hoặc 80s) → `invWave2`: dịch cả trận về giữa sân (`INV_W2`), thêm 20% quân + 2 phó tướng, rồi trùm ra mặt như thường.
+   - `invMobilize`: chưa hạ Long → Long (hero HL) + 3 tay chân Hắc Long + thủ lĩnh và 3 đàn em của mọi phe còn sống; đã hạ Long → Phong gọi chư hầu trung thành ≥20, đồng minh, phe quan hệ ≥15. Có thêm phe thì địch cũng đông hơn (+5 mỗi đội).
+   - `finishInvasion`: thắng → +60 quỹ, +1 trà sữa, +1 bánh mì, +2 lính, danh tiếng +25, 120 XP; phe đánh cùng quan hệ +12, chư hầu trung thành +10; lớp phe mình +6; liên minh chống Phong tan rã. Thua → như bỏ mặc (trừ danh tiếng −10 tính riêng).
+   - Bot: bot21 (2 nhánh huy động, đợt 1 → đợt 2 → trùm → kết, bỏ mặc), không lỗi trang.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
