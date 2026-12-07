@@ -1,4 +1,4 @@
-// TRƯỜNG LOẠN — Bước 2: trường 3D đi lại tự do, gây sự từng lớp, thu phục, tay sai.
+// BÁ VƯƠNG HỌC ĐƯỜNG (tên cũ: Trường Loạn) — Bước 2: trường 3D đi lại tự do, gây sự từng lớp, thu phục, tay sai.
 import * as THREE from 'three';
 
 const V3 = THREE.Vector3;

@@ -1,4 +1,4 @@
-# Trường Loạn – Ghi chú bàn giao (cập nhật sau bước 6)
+# Bá Vương Học Đường (tên cũ: Trường Loạn) – Ghi chú bàn giao (cập nhật sau bước 6)
 
 ## Bối cảnh
 - Game đánh nhau học đường, cùng thể loại với Crows / High & Low. Tên, nhân vật và cốt truyện đều là sáng tác riêng, không dùng nội dung của 2 tác phẩm đó.
