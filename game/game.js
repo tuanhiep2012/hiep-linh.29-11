@@ -1616,13 +1616,14 @@ function follow(f, dt) {
   }
 }
 function assignTargets() {
-  const ens = [];
+  const ens = [], al = [];
   for (const f of fighters) {
     if (f.dead || f.team === 2 || f.isPlayer) continue;
+    if (f.team === 0) { al.push(f); continue; }
     f.target = nearestFoe(f);
-    if (f.team === 0) f.aggr = true;
-    else if (f.target) ens.push(f);
+    if (f.target) ens.push(f);
   }
+  allyTargets(al);
   ens.sort((a, b) => a.pos.distanceTo(a.target.pos) - b.pos.distanceTo(b.target.pos));
   const cnt = new Map(), guards = ens.filter((e) => !e.boss).length;
   const rush = battle && battle.rushT > 0 && player.alive && player.state !== 'down';
@@ -1636,6 +1637,31 @@ function assignTargets() {
   if (m) { m.a.target = m.b; m.b.target = m.a; m.a.aggr = m.b.aggr = true; }
   if (D) for (const f of D.set) if (f.team === 1) { f.target = player; f.aggr = true; }
   const cv = battle && battle.civ; if (cv && !cv.dead) ens.forEach((e, k) => { if (k % 2 === 0) { e.target = cv; e.aggr = true; } }); // phục kích nhắm cả người được hộ tống
+}
+// quân mình: chia nhau đánh (không dồn cục), tướng/phó tướng săn đầu sỏ, che cho Phong khi Phong yếu, lính sắp gục thì lùi về sau lưng Phong
+function allyTargets(al) {
+  const foes = fighters.filter((o) => o.team === 1 && !o.dead && o.state !== 'down' && !o.duelWith);
+  const cnt = new Map(), low = player.alive && player.hp < player.maxHp * .35;
+  const cap = (o) => o.boss ? 5 : o.lt ? 3 : 2;
+  al.sort((a, b) => (b.hero || b.lt ? 1 : 0) - (a.hero || a.lt ? 1 : 0)); // tướng chọn trước
+  for (const f of al) {
+    f.aggr = true;
+    if (f.sold && !f.fallT && f.hp < f.maxHp * .25 && f.state !== 'down' && player.alive && foes.length) { // lùi lại băng bó
+      f.fallT = 5; f.target = null; popup(f.pos.clone().setY(2.2), 'LÙI!', 'blk'); continue;
+    }
+    if (f.fallT > 0) { f.target = null; continue; }
+    const big = f.hero || f.lt, cur = f.target;
+    let best = null, bs = 1e9;
+    for (const o of foes) {
+      const n = cnt.get(o) || 0; if (n >= cap(o) && o !== cur) continue;
+      let sc = o.pos.distanceTo(f.pos) + n * 2.2;
+      if (big && (o.boss || o.lt) && sc < 12) sc -= 5;          // tướng săn phó tướng / đầu gấu
+      if (o.target === player) sc -= low ? 5 : 1.2;             // che cho Phong
+      if (o === cur) sc -= 1.5;                                 // giữ mục tiêu cũ, khỏi giật qua lại
+      if (sc < bs) { bs = sc; best = o; }
+    }
+    f.target = best; if (best) cnt.set(best, (cnt.get(best) || 0) + 1);
+  }
 }
 function bossRetreat(f) { // giữa trận đổi chỗ: đầu gấu bỏ chạy ra hành lang / sang góc khác, phải đuổi theo
   if (!battle || battle.hub || battle.duel || battle.phase === 2 || battle.over || f !== battle.bossF || W === ROOF || battle.cls === FINAL || battle.cls.def) return;
@@ -1658,6 +1684,7 @@ function controlAI(f, dt) {
     banner(`${f.name} nổi điên!`, 1.6); shake = .35;
     bossRetreat(f);
   }
+  if (f.fallT > 0) { f.fallT = Math.max(0, f.fallT - dt); f.hp = Math.min(f.maxHp * .5, f.hp + f.maxHp * .05 * dt); if (!f.fallT && f.hp < f.maxHp * .3) f.fallT = 2; }
   if (!['idle', 'walk'].includes(f.state)) return;
   if (f.runTo) { // đầu gấu rút sang chỗ khác gom quân
     f.runT -= dt;
@@ -2874,6 +2901,8 @@ function stepBattle(dt) {
   show('mor', !!battle.mor);
   if (battle.mor) { $('mor0').style.width = battle.mor[0] + '%'; $('mor1').style.width = battle.mor[1] + '%'; }
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
+  { const A = fighters.filter((f) => f.team === 0 && !f.dead && !f.isPlayer), h = A.filter((f) => f.hero).length, l = A.filter((f) => f.lt).length, so = A.length - h - l, hu = A.filter((f) => f.fallT > 0).length; const rv = (battle.reserve || 0) + (battle.ltRes || []).length + (battle.heroRes || []).length;
+    $('allyCount').textContent = A.length || battle.reserve ? `QUÂN TA ${A.length + 1}: Phong${h ? ` · ${h} tướng` : ''}${l ? ` · ${l} phó tướng` : ''}${so ? ` · ${so} lính` : ''}${hu ? ` (${hu} đang lùi)` : ''}${rv ? ` · dự bị ${rv}` : ''}` : ''; }
   $('enemyCount').textContent = T ? `BAO CÁT ${T.pts}/${T.need} · ${Math.max(0, Math.ceil(T.t))}s` : battle.hub === 'spar' ? 'ĐẤU TẬP' : battle.phase === 2 ? 'TAY ĐÔI' : battle.bossF ? `${battle.cls === LONG ? 'TRÙM' : 'ĐẦU GẤU'} + ${Math.max(0, alive - 1 + battle.queue)} ĐÀN EM` : `ĐÀN EM: ${alive + battle.queue}`;
   $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
   if (battle.bossF) $('bossFill').style.width = Math.max(0, battle.bossF.hp / battle.bossF.maxHp * 100) + '%';

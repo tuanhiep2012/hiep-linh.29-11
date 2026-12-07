@@ -223,6 +223,11 @@
    - `SCHOOL_UNI`: Bến Sông (sơ mi xanh nhạt, áo khoác xanh biển), Kỹ Thuật (sơ mi kaki, không áo khoác), Thiết Lĩnh (xám), Cầu Sắt (tím). Thành viên phụ kiện ngẫu nhiên màu nhấn của trường, trùm/phó tướng khăn quàng. Dùng cho kẻ thách đấu, trường kéo quân, Thiết Lĩnh tạt sườn chung kết.
    - Người ngoài trường (Bão, giang hồ trong nhiệm vụ) vẫn mặc đồ riêng.
 
+54. **Quân mình trong trận: hiện số quân + AI khôn hơn** (user chọn 2 mục):
+   - `#allyCount` (dưới số đàn em, góc phải, chữ xanh): "QUÂN TA n: Phong · x tướng · y phó tướng · z lính (k đang lùi) · dự bị r", cập nhật mỗi khung hình trong cả trận lớn và trận ngoài sân.
+   - `allyTargets(al)` (gọi trong `assignTargets`): tướng/phó tướng chọn trước; mỗi địch tối đa 2 người đánh (phó tướng 3, đầu gấu 5) nên quân tản ra; điểm = khoảng cách + 2,2 × số người đang đánh nó; tướng/phó tướng ưu tiên phó tướng/đầu gấu địch trong ~12m; ưu tiên địch đang đánh Phong (mạnh hơn khi Phong dưới 35% máu); giữ mục tiêu cũ để khỏi giật qua lại; bỏ qua địch đang nằm.
+   - Lính dưới 25% máu lùi về sau lưng Phong (`fallT` 5 giây, hồi 5%/giây tới tối đa 50%), rồi quay lại đánh.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
