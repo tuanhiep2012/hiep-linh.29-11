@@ -164,3 +164,8 @@ button{font-family:inherit;cursor:pointer}
 .rk.open{border-color:#ff8a3a}
 .rk.traitor{border-color:#ff3a9a}
 .rk.lock,.rk.soon{opacity:.55}
+#fundList{width:min(560px,94vw);text-align:left}
+#fundList .rk{justify-content:space-between}
+#fundList .rk.lock{opacity:.75}
+#fundList .rk button{font-size:14px;padding:6px 12px;flex:0 0 auto;box-shadow:2px 2px 0 #000}
+#fundList .rk button:disabled{background:#444;color:#888}

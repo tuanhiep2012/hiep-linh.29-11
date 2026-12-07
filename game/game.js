@@ -51,6 +51,7 @@ const ALL = [...CLASSES, LONG];
 const TITLES = [[0, 'Ma mới'], [40, 'Kẻ gây sự'], [120, 'Hung thần khối 10'], [250, 'Cơn bão Hắc Long'], [450, 'Kẻ đứng đầu Hắc Long'], [700, 'Huyền thoại cả phố']];
 const titleOf = (f = save.fame) => TITLES.filter((t) => f >= t[0]).pop()[1];
 function fameChange(d) {
+  if (d > 0 && save.build.hall) d = Math.round(d * 1.1);
   const t0 = titleOf(); save.fame = Math.max(0, save.fame + d); const t1 = titleOf();
   return d ? ` Danh tiếng ${d > 0 ? '+' : ''}${d}.` + (t1 !== t0 ? (d > 0 ? ` Danh hiệu mới: "${t1}"!` : ` Tụt danh hiệu: "${t1}".`) : '') : '';
 }
@@ -157,18 +158,19 @@ for (const c of ALL) {
 
 // ---------- Lưu tiến độ + cấp độ ----------
 const SAVE_KEY = 'truongloan_v1';
-const freshSave = () => ({ fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0 });
+const freshSave = () => ({ fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {} });
 let save = freshSave();
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
   const obj = (v) => (v && typeof v === 'object' ? v : {});
   if (s && Array.isArray(s.won)) save = { ...save, won: s.won.filter((id) => ALL.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [], lv: obj(s.lv), seen: obj(s.seen),
     wins: +s.wins || 0, losses: +s.losses || 0, best: +s.best || 0, bond: obj(s.bond), talked: obj(s.talked), day: +s.day || 0, ambushDay: s.ambushDay ?? -1, weak: obj(s.weak), betray: +s.betray || 0,
-    fame: +s.fame || 0, quest: obj(s.quest), left: Array.isArray(s.left) ? s.left : [], rival: s.rival && typeof s.rival === 'object' ? s.rival : null };
+    fame: +s.fame || 0, quest: obj(s.quest), left: Array.isArray(s.left) ? s.left : [], rival: s.rival && typeof s.rival === 'object' ? s.rival : null,
+    fund: +s.fund || 0, train: obj(s.train), build: obj(s.build), items: { milk: 0, bread: 0, ...obj(s.items) }, raid: s.raid && typeof s.raid === 'object' ? s.raid : null, lost: obj(s.lost) };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
 const isWon = (c) => save.won.includes(c.id);
-const active = (c) => isWon(c) && !save.left.includes(c.id); // đã thu phục và không bỏ phe
+const active = (c) => isWon(c) && !save.left.includes(c.id) && !save.lost[c.id]; // đã thu phục, không bỏ phe, không bị chiếm
 const gradeDone = (g) => CLASSES.filter((c) => c.grade === g).every(isWon);
 function classState(c) {
   if (isWon(c)) return 'won';
@@ -176,7 +178,7 @@ function classState(c) {
   if (c.grade === 10 || gradeDone(c.grade - 1)) return c.grade <= READY_GRADE ? 'open' : 'soon';
   return 'lock';
 }
-const soldierPool = () => ALL.filter(active).length * 4;
+const soldierPool = () => ALL.filter(active).length * 4 + 2 * tl('11A8');
 const roster = () => ['tung', 'khoa', ...ALL.filter(active).map((c) => c.id)];
 const wonCount = () => CLASSES.filter(isWon).length;
 const lvOf = (id) => (save.lv[id] && save.lv[id].lv) || 1;
@@ -201,11 +203,64 @@ function addBond(id, why) { // +1 tim (tối đa 5)
   if (why !== false) banner(`${HEROES[id].name} ${hearts(id)}` + (bondOf(id) === 3 ? ' – có chuyện muốn kể!' : bondOf(id) === 5 ? ' – mạnh thêm 15%!' : ''), 1.8);
   return true;
 }
-const battleStats = (id) => { const st = heroStats(id), b = bondOf(id) >= 5 ? 1.15 : 1; st.hp *= TUONG.hp * b; st.atk *= TUONG.atk * b; return st; }; // mọi tướng, kể cả Phong, vẫn mạnh thêm theo cấp
+const battleStats = (id) => { const st = heroStats(id), b = bondOf(id) >= 5 ? 1.15 : 1; st.hp *= TUONG.hp * b; st.atk *= TUONG.atk * b; return teamBonus(st, id === 'phong'); }; // mọi tướng, kể cả Phong, vẫn mạnh thêm theo cấp
 const heroOpts = (id) => { const h = HEROES[id], o = { sig: save.quest[id] && QUEST[id] ? QUEST[id].sig : null, team: 0, hero: true, heroId: id, name: h.name, look: h.look, st: battleStats(id), weaponDur: 99, cd: [.9, 1.6] }; for (const k of SKILL_KEYS) o[k] = h[k]; return o; };
 const scaleSt = (st, m) => { const o = { ...st }; for (const k of ['hp', 'atk', 'def']) o[k] *= m; return o; };
-const soldierStats = () => scaleSt(SOLDIER, 1 + (lvOf('phong') - 1) * .04);
+const soldierStats = () => teamBonus(scaleSt(SOLDIER, 1 + (lvOf('phong') - 1) * .04));
 const gradeMul = (g) => 1 + (g - 10) * .2;
+// ---------- Căn cứ lớp, quỹ phe, lãnh địa ----------
+const HARD = 1.2; // độ khó trận trong lớp: đàn em, phó tướng, đầu gấu mạnh thêm 20%, xông vào đông hơn
+const hardOn = () => battle && !battle.hub;
+const TRAIN = { // bài luyện ở căn cứ từng lớp: [tên, tác dụng mỗi cấp]
+  '10A1': ['Giải đề tốc độ', '+10% kinh nghiệm sau trận'], '10A4': ['Chạy bền quanh sân', '+5% thể lực cả phe'],
+  '10A7': ['Nhảy né', '+3% tốc độ, +2% né đòn cho Phong'], '11A2': ['Đấm bao cát nặng', '+3% sức đánh cả phe'],
+  '11A5': ['Tấn mã võ đường', '+3% phòng thủ cả phe'], '11A8': ['Tuyển quân', '+2 lính'],
+  '12A1': ['Điểm danh đội hình', '+1 lính ra sân từ đầu trận'], '12A3': ['Vác tạ', '+4% máu cả phe'],
+  '12A6': ['Mẹo lưu ban', '+8% cơ hội đòn thường phá thế đỡ của địch'] };
+const TRAIN_COST = [40, 80, 120, 160, 200];
+const trainNeed = (lv) => 30 + lv * 6; // điểm bao cát cần đạt trong 20 giây
+const tl = (id) => { const c = CLASSES.find((x) => x.id === id); return c && active(c) ? save.train[id] || 0 : 0; };
+function teamBonus(st, phong) {
+  const o = { ...st };
+  o.hp *= 1 + .04 * tl('12A3'); o.atk *= 1 + .03 * tl('11A2'); o.def *= 1 + .03 * tl('11A5'); o.sta *= 1 + .05 * tl('10A4');
+  if (phong) o.spd *= 1 + .03 * tl('10A7');
+  return o;
+}
+const FUND_IN = { 10: 10, 11: 15, 12: 20, 13: 30 };
+const fundIncome = () => ALL.filter(active).reduce((s, c) => s + FUND_IN[c.grade], 0);
+function collectFund(win, bonus = 0) {
+  const n = Math.round(fundIncome() * (win ? 1 : .5)) + (win ? 20 : 0) + bonus;
+  save.fund += n; return n ? ` Quỹ phe +${n} (còn ${save.fund}).` : '';
+}
+const BUILD = {
+  canteen: ['Căng tin', 150, 'Bán trà sữa (vào trận đầy nộ) và bánh mì (tự hồi 40% máu khi Phong dưới 25%)'],
+  library: ['Thư viện', 200, 'Khoa tra điểm yếu: đầu gấu lớp chưa thu phục −10% phòng thủ, màn chọn đội hiện điểm yếu'],
+  hall: ['Phòng truyền thống', 250, 'Treo cúp và ảnh các lớp: danh tiếng nhận được +10%'] };
+const ITEM = { milk: ['🧋 Trà sữa', 20], bread: ['🥖 Bánh mì', 20] };
+const WEAK = { '10A1': 'Minh hụt hơi sau mỗi chuỗi đấm, đỡ hết chuỗi rồi đá', '10A4': 'Tuấn đá xong đứng trơ một nhịp', '10A7': 'Vy né giỏi nhưng máu mỏng',
+  '11A2': 'Hùng ra đòn chậm, né rồi đánh vào lưng', '11A5': 'Bảo đỡ giỏi nhưng ăn cú đá là vỡ thế', '11A8': 'đàn em Cường nhát, đánh mạnh là chạy',
+  '12A1': 'hạ Khánh là cả lớp tan', '12A3': 'Sơn tóm được thì đau, giữ khoảng cách mà né', '12A6': 'Đại đỡ xong là phản đòn, dùng đá phá thế', HL: 'Long chỉ chậm lại khi mệt' };
+const occName = (R) => R.by || R.school;
+function occCls(id, R, reclaim) { // lớp/trường đang đánh (hoặc đang chiếm) lớp phe mình
+  const A = CLASSES.find((c) => c.id === R.by), d = CLASSES.find((c) => c.id === id);
+  return { id, name: d.name, grade: Math.min(12, Math.max(d.grade, A ? A.grade : 11)), style: A ? A.style : R.style, color: A ? A.color : R.col, hair: 0x111111,
+    boss: `Đầu sỏ ${occName(R)}`, epi: reclaim ? `ĐANG CHIẾM LỚP ${id}` : `ĐẾN CƯỚP LỚP ${id}`, tip: reclaim ? `Giành lại ${id} – hạ đầu sỏ ${occName(R)}` : `Giữ ${id}! Hạ đầu sỏ ${occName(R)} là thắng`,
+    def: true, reclaim: !!reclaim, defId: id, bossMul: reclaim ? TUONG : { hp: 1.1, atk: 1 } };
+}
+function raidTick(skip) { // sau mỗi trận lớn: lớp bị đánh mà bỏ mặc 2 trận thì mất; chưa có thì 30% bị đánh
+  const R = save.raid;
+  if (R) {
+    if (++R.n < 2) return ` ⚠ ${R.id} vẫn đang bị ${occName(R)} đánh. Bỏ mặc thêm 1 trận nữa là mất lớp!`;
+    save.lost[R.id] = R; save.raid = null; save.team = save.team.filter((x) => x !== R.id);
+    return ` ⚠ Bỏ mặc quá lâu, ${occName(R)} đã chiếm ${R.id}! Mất tướng, lính, phó tướng và quỹ lớp đó cho tới khi giành lại.`;
+  }
+  const own = CLASSES.filter((c) => active(c) && c.id !== skip);
+  if (own.length < 2 || Math.random() >= .3) return '';
+  const id = pick(own).id, foes = CLASSES.filter((c) => !isWon(c)), [school, col] = pick(RIVALS.schools);
+  save.raid = { id, n: 0, by: foes.length ? pick(foes).id : null, school, col, style: pick(RIVALS.styles) };
+  return ` 🔥 Tin dữ: ${occName(save.raid)} đang đánh ${id}! Về giữ lớp (cửa nháy đỏ), bỏ mặc 2 trận là mất lớp.`;
+}
+
 
 // ---------- Renderer (độ phân giải thấp → pixel) ----------
 const canvas = $('c');
@@ -784,7 +839,9 @@ class Fighter {
     const facing = this.fwd().dot(toFrom) > .2;
     const at = this.pos.clone(); at.y = 1.7 * this.g.scale.x;
     const dmg = Math.max(1, Math.round(a.dmg * from.st.atk * (from.buff || 1) / 10 * 18 / (10 + this.st.def)));
+    if (this.isPlayer && inFight() && Math.random() < .02 * tl('10A7')) { popup(at, 'TRƯỢT!', 'blk'); return false; }
     let guard = this.state === 'block' && facing && !a.unblock;
+    if (guard && !this.isPlayer && !a.heavy && from.team === 0 && Math.random() < .08 * tl('12A6')) { guard = false; popup(at, 'PHÁ THẾ!', 'big'); }
     if (guard && this.isPlayer) {
       const cost = 6 + dmg;
       if (this.stam >= cost) this.stam -= cost;
@@ -799,6 +856,7 @@ class Fighter {
       return true;
     }
     this.hp -= dmg;
+    if (this.bag && battle && battle.train) battle.train.pts += a.heavy ? 2 : 1;
     if (this.isPlayer && battle && battle.duel) this.hp = Math.max(1, this.hp); // thua tay đôi không chết
     this.flash = .14;
     if (!this.isPlayer && !this.lowSaid && this.hp > 0 && this.hp < this.maxHp * .3 && this.team !== 2) { this.lowSaid = true; if (Math.random() < .45) this.say(this.boss ? BARK.bossLow : this.team ? BARK.foeLow : BARK.low); }
@@ -1092,7 +1150,7 @@ function assignTargets() {
   const rush = battle && battle.rushT > 0 && player.alive && player.state !== 'down';
   for (const e of ens) {
     const n = cnt.get(e.target) || 0;
-    e.aggr = e.boss ? !(e.cmd && guards >= 2) : n < 3; // lớp trưởng núp sau khi còn đàn em
+    e.aggr = e.boss ? !(e.cmd && guards >= 2) : n < (hardOn() ? 4 : 3); // lớp trưởng núp sau khi còn đàn em
     if (!e.boss) cnt.set(e.target, n + 1);
     if (rush && !e.boss) { e.target = player; e.aggr = true; } // "DỒN NÓ!"
   }
@@ -1270,7 +1328,7 @@ function enterHub() {
   save.team = save.team.filter((id) => ros.includes(id));
   save.team.slice(0, 3).forEach((id, i) => new Fighter({ ...heroOpts(id), slot: i, x: start.x + SLOTS[i][0], z: start.z + SLOTS[i][1], face }));
   $('pname').textContent = `PHONG · CẤP ${lvOf('phong')}`;
-  $('fameTxt').textContent = `"${titleOf()}" · Danh tiếng ${save.fame}`;
+  $('fameTxt').textContent = `"${titleOf()}" · Danh tiếng ${save.fame} · Quỹ ${save.fund}`;
   for (const d of HUB.doors) {
     const st = classState(d.cls);
     const side = new V3(d.out.z, 0, -d.out.x);
@@ -1278,7 +1336,7 @@ function enterHub() {
       const p = d.pos.clone().addScaledVector(side, s * 2.2).addScaledVector(d.out, -.6);
       new Fighter({ team: 2, st: MEMBER, x: p.x, z: p.z, face: d.face, look: st === 'won' ? factionLook() : memberLook(d.cls) });
     }
-    d.ring.material.color.setHex(save.betray && d.cls.id === '11A8' ? 0xff3a9a : { won: 0x3cd65a, open: 0xffdf3a, soon: 0xff8a3a, lock: 0xdd3333 }[st]);
+    d.ring.material.color.setHex(save.raid && save.raid.id === d.cls.id ? 0xff2020 : (save.betray && d.cls.id === '11A8') || save.lost[d.cls.id] ? 0xff3a9a : { won: 0x3cd65a, open: 0xffdf3a, soon: 0xff8a3a, lock: 0xdd3333 }[st]);
     d.door.material.color.setHex(st === 'lock' || st === 'soon' ? 0x555555 : d.cls === LONG ? 0x8a1010 : d.cls.color);
   }
   spawnRoamers();
@@ -1471,7 +1529,7 @@ function npcMenu(f) {
   add('THÔI', () => {}, true);
   show('npcMenu', true);
 }
-function closeMenu() { if (mode !== 'menu') return; show('npcMenu', false); mode = 'hub'; setHud('hub'); }
+function closeMenu() { if (mode !== 'menu') return; show('npcMenu', false); mode = baseCls ? 'base' : 'hub'; setHud('hub'); }
 function rebuildHub() { hubReturn = { pos: player.pos.clone(), face: player.face }; enterHub(); }
 function chat(id, foe) {
   const C = CHAT[id], c = ALL.find((x) => x.id === id), who = c ? 'b' : id;
@@ -1584,7 +1642,9 @@ function doorPrompt(d) {
     if (st === 'open') return ['[J] Lên sân thượng – Long "Hắc Long" đang chờ', false];
     return [save.left.length ? `🔒 Gom lại anh em trước – còn ${save.left.length} người bỏ phe` : `🔒 Cửa sân thượng khoá – thu phục đủ 9 lớp (${wonCount()}/9)`, true];
   }
-  if (st === 'won') return [`✓ ${c.id} đã theo phe mình · [J] Đấu tập lại`, false];
+  if (save.raid && save.raid.id === c.id) return [`🔥 [J] Về giữ ${c.id} – ${occName(save.raid)} đang đánh!`, false];
+  if (save.lost[c.id]) return [`⚠ [J] Giành lại ${c.id} – ${occName(save.lost[c.id])} đang chiếm`, false];
+  if (st === 'won') return [`✓ ${c.id} – căn cứ phe mình · [J] Vào`, false];
   if (st === 'open') return [`[J] Gây sự với ${c.id} – ${c.name}`, false];
   if (st === 'soon') return [`🔒 Khối ${c.grade} sẽ mở ở bước sau`, true];
   if (save.betray && c.grade === 12) return ['🔒 Khối 12 khoá – đánh lại 11A8 phản bội trước', true];
@@ -1607,7 +1667,7 @@ function stepHub(dt) {
   nearDoor = null; nearNpc = null; nearRank = player.pos.distanceTo(RANK_AT) < 1.7;
   const pulse = .55 + .3 * Math.sin(performance.now() / 250);
   for (const d of HUB.doors) {
-    d.ring.material.opacity = pulse;
+    d.ring.material.opacity = save.raid && save.raid.id === d.cls.id ? (Math.sin(performance.now() / 90) > 0 ? 1 : .15) : pulse;
     if (player.pos.distanceTo(d.pos) < 2) nearDoor = d;
   }
   const pr = $('prompt');
@@ -1654,7 +1714,11 @@ function closeRank() { if (mode !== 'rank') return; show('rank', false); mode = 
 $('rankClose').onclick = closeRank;
 $('rankBtn').onclick = () => { if (mode === 'board') openRank(); };
 function tryDoor(d) {
-  if (['open', 'won'].includes(classState(d.cls))) openSelect(d);
+  const c = d.cls;
+  if (save.raid && save.raid.id === c.id) openSelect(d, occCls(c.id, save.raid));
+  else if (save.lost[c.id]) openSelect(d, occCls(c.id, save.lost[c.id], true));
+  else if (c !== LONG && classState(c) === 'won') baseDoorMenu(d);
+  else if (['open', 'won'].includes(classState(c))) openSelect(d);
   else banner(doorPrompt(d)[0], 1.6);
 }
 
@@ -1671,12 +1735,14 @@ function heroCard(id) {
   b.append(nm, ds, tb, xp);
   return b;
 }
-function openSelect(d) {
+let selCls = null;
+function openSelect(d, over) {
   mode = 'select'; lastDoor = d; setHud(null);
-  const c = d.cls;
-  $('selTitle').textContent = c === LONG ? 'LÊN SÂN THƯỢNG' : `${isWon(c) ? 'ĐẤU TẬP VỚI' : 'GÂY SỰ VỚI'} ${c.id}`;
-  $('selInfo').textContent = `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}. Mẹo: ${c.tip}.`;
-  const ros = roster();
+  const c = selCls = over || d.cls;
+  $('selTitle').textContent = c.def ? `${c.reclaim ? 'GIÀNH LẠI' : 'GIỮ LỚP'} ${c.id}` : c === LONG ? 'LÊN SÂN THƯỢNG' : `${isWon(c) ? 'ĐẤU TẬP VỚI' : 'GÂY SỰ VỚI'} ${c.id}`;
+  $('selInfo').textContent = c.def ? `${c.boss} ${c.reclaim ? 'đang chiếm' : 'kéo quân đến đánh'} ${c.id}. ${c.tip}.` + (c.reclaim ? '' : ` ${HEROES[c.id].name} và 4 lính của lớp sẽ đánh cùng.`)
+    : `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}. Mẹo: ${c.tip}.` + (save.build.library && !isWon(c) ? ` 📚 Khoa tra được: ${WEAK[c.id]} (đầu gấu −10% phòng thủ).` : '');
+  const ros = roster().filter((id) => !c.def || c.reclaim || id !== c.defId);
   selSet = save.team.filter((id) => ros.includes(id));
   const list = $('roster'); list.innerHTML = '';
   const cards = {};
@@ -1705,24 +1771,24 @@ function renderSold() {
 }
 $('solMinus').onclick = () => { selSold = Math.max(0, selSold - 1); renderSold(); };
 $('solPlus').onclick = () => { selSold = Math.min(soldierPool(), selSold + 1); renderSold(); };
-$('selGo').onclick = () => { save.team = selSet.slice(); save.sold = selSold; persist(); show('teamSel', false); startBattle(lastDoor.cls); };
+$('selGo').onclick = () => { save.team = selSet.slice(); save.sold = selSold; persist(); show('teamSel', false); startBattle(selCls); };
 $('selBack').onclick = () => { show('teamSel', false); mode = 'hub'; setHud('hub'); };
 
 // --- Trận đánh trong lớp ---
 function spawnMember() {
   const c = battle.cls, m = STYLE[c.style].mem, side = Math.random() < .5 ? -1 : 1;
   if (c === LONG) { // Hắc Long Hội: áo đen, khăn đỏ thẫm
-    new Fighter({ team: 1, x: side * rand(7, 16), z: rand(-11, -8), st: scaleSt(MEMBER, gradeMul(c.grade)), atks: m.atks, dodge: m.dodge, block: m.block, cd: [1, 2],
+    new Fighter({ team: 1, x: side * rand(7, 16), z: rand(-11, -8), st: scaleSt(MEMBER, gradeMul(c.grade) * HARD), atks: m.atks, dodge: m.dodge, block: m.block, cd: [.85, 1.7],
       look: { ...memberLook(c), shirt: 0x2a2a2a, band: 0x5a0a0a } });
     return;
   }
   if (battle.traitor && Math.random() < .35) { // quân khối 12 trợ chiến
     const k = pick(CLASSES.filter((x) => x.grade === 12)), km = STYLE[k.style].mem;
-    new Fighter({ team: 1, x: side * rand(7, 16), z: rand(-11, -8), st: scaleSt(MEMBER, gradeMul(12)), atks: km.atks, dodge: km.dodge, block: km.block, cd: [1, 2], look: memberLook(k) });
+    new Fighter({ team: 1, x: side * rand(7, 16), z: rand(-11, -8), st: scaleSt(MEMBER, gradeMul(12) * HARD), atks: km.atks, dodge: km.dodge, block: km.block, cd: [.85, 1.7], look: memberLook(k) });
     return;
   }
-  new Fighter({ team: 1, x: side * rand(7, 16), z: rand(-11, -8), st: scaleSt(MEMBER, gradeMul(c.grade) * (m.hp || 1)), atks: m.atks, dodge: m.dodge, block: m.block,
-    weapon: m.weapon && Math.random() < m.weapon ? 'gay' : null, cd: [1, 2], look: memberLook(c) });
+  new Fighter({ team: 1, x: side * rand(7, 16), z: rand(-11, -8), st: scaleSt(MEMBER, gradeMul(c.grade) * (m.hp || 1) * HARD), atks: m.atks, dodge: m.dodge, block: m.block,
+    weapon: m.weapon && Math.random() < m.weapon ? 'gay' : null, cd: [.85, 1.7], look: memberLook(c) });
 }
 const DOOR_IN = [-18.5, -8.5]; // chỗ quân dự bị chạy vào (cửa lớp / chòi cầu thang)
 function spawnSoldier(i, fromDoor) {
@@ -1735,7 +1801,7 @@ const onField = () => fighters.filter((f) => !f.dead && f.team !== 2).length;
 function spawnLt(c, i, ally, fromDoor) {
   const s = STYLE[c.style];
   const o = { team: ally ? 0 : 1, lt: true, name: c === LONG ? 'Hộ pháp Hắc Long' : `Phó tướng ${c.id}`, cd: [.9, 1.5],
-    st: ltStats(s.base, ally ? soldierStats() : scaleSt(MEMBER, gradeMul(c.grade))), look: { ...bossLook(c), scale: 1.05, hair: pick(HAIRS), band: ally ? BAND : undefined } };
+    st: ltStats(s.base, ally ? soldierStats() : scaleSt(MEMBER, gradeMul(c.grade) * (hardOn() ? HARD : 1))), look: { ...bossLook(c), scale: 1.05, hair: pick(HAIRS), band: ally ? BAND : undefined } };
   for (const k of SKILL_KEYS) if (k !== 'cmd' && k !== 'swarm') o[k] = s[k];
   if (c === LONG) o.armor = false;
   if (ally) { o.slot = 3 + (i % 12); o.face = Math.PI; o.x = fromDoor ? DOOR_IN[0] + rand(-.8, .8) : (i % 2 ? 1 : -1) * (3 + i), o.z = fromDoor ? DOOR_IN[1] + rand(-.8, .8) : 10.5; }
@@ -1762,8 +1828,8 @@ function callReserves() {
   banner(parts.length ? `Gọi thêm ${parts.join(' + ')}!` : 'Sân đã chật, chờ có chỗ trống', 1.6);
 }
 function spawnBoss(c, x, z) {
-  const s = STYLE[c.style], g = gradeMul(c.grade) * (battle && battle.traitor ? 1.2 : 1), bm = c.bossMul || TUONG;
-  const bst = { ...s.base, hp: s.base.hp * bm.hp * g, atk: s.base.atk * bm.atk * g, def: s.base.def * 1.1 * g };
+  const s = STYLE[c.style], g = gradeMul(c.grade) * (battle && battle.traitor ? 1.2 : 1) * (hardOn() ? HARD : 1), bm = c.bossMul || TUONG;
+  const bst = { ...s.base, hp: s.base.hp * bm.hp * g, atk: s.base.atk * bm.atk * g, def: s.base.def * 1.1 * g * (save.build.library && battle && battle.first ? .9 : 1) };
   const o = { team: 1, boss: true, name: c.boss, x, z, st: bst, weaponDur: 99, cd: [.7, 1.1], look: bossLook(c) };
   for (const k of SKILL_KEYS) o[k] = s[k];
   if (c === LONG) o.armor = false; // giáp cứng chỉ bật ở giai đoạn tay đôi
@@ -1780,21 +1846,27 @@ function startBattle(c) {
   save.team.slice(0, 3).forEach((id, i) => { if (HEROES[id]) new Fighter({ ...heroOpts(id), slot: i, x: SLOTS[i][0], z: 8 + SLOTS[i][1] * .6, face: Math.PI }); });
   const extra = save.team.some((id) => HEROES[id] && HEROES[id].swarm) ? 2 : 0;
   const nSold = Math.min(save.sold, soldierPool()) + extra;
-  const field = Math.min(nSold, START_FIELD + extra); // ra sân lúc đầu; còn lại là quân dự bị, gọi bằng Q
+  const field = Math.min(nSold, START_FIELD + extra + tl('12A1')); // ra sân lúc đầu; còn lại là quân dự bị, gọi bằng Q
   for (let i = 0; i < field; i++) spawnSoldier(i, false);
+  if (c.def && !c.reclaim) { // giữ lớp: tướng lớp đó và 4 lính của lớp luôn có mặt
+    if (!save.team.slice(0, 3).includes(c.defId)) new Fighter({ ...heroOpts(c.defId), slot: 3, x: 4, z: 9, face: Math.PI });
+    for (let i = 0; i < 4; i++) spawnSoldier(field + i, false);
+  }
   const ltRes = ltPool();
   for (let i = 0; i < Math.min(LT_CALL, ltRes.length); i++) { const id = ltRes.shift(); spawnLt(ALL.find((c) => c.id === id), i, true, false); }
   const army = save.team.length * 3 + nSold + ltPool().length * 1.5; // tướng ≈ 3 lính, phó tướng ≈ 1,5 (theo số người địch cần để cân)
   const sw = !!STYLE[c.style].swarm, traitor = c.id === '11A8' && !!save.betray;
   const queue = Math.round((5 + army * .75) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1) * (save.weak[c.id] ? .7 : 1) * (traitor ? 1.3 : 1)); // tổng đàn em (bớt 30% nếu đã đánh bật đầu gấu ngoài sân)
-  battle = { cls: c, queue, q0: queue, maxAlive: 0, sw, lt: false, heroRes: save.team.slice(3).filter((id) => HEROES[id]), heroSlot: 3, ltRes, ltSlot: LT_CALL,
-    bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: !isWon(c), traitor, duels: 0, barkT: 3, miniT: 8, fameD: 0, shame: 0, furyT: 0 };
+  battle = { cls: c, queue, q0: queue, maxAlive: 0, sw, lt: false, heroRes: save.team.slice(3).filter((id) => HEROES[id] && id !== c.defId), heroSlot: 4, ltRes, ltSlot: LT_CALL,
+    bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: !isWon(c) && !c.def, traitor, lt: !!c.def, duels: 0, barkT: 3, miniT: 8, fameD: 0, shame: 0, furyT: 0 };
   enemyCap();
   mode = 'battle'; setHud('battle'); show('bossBar', false);
-  const early = c === LONG || STYLE[c.style].cmd; // lớp trưởng và trùm trường ra mặt ngay từ đầu
+  const early = !c.def && (c === LONG || STYLE[c.style].cmd); // lớp trưởng và trùm trường ra mặt ngay từ đầu
   if (early) spawnBoss(c, 0, -10);
   for (let i = 0; i < Math.min(battle.maxAlive, battle.queue); i++) spawnMember();
-  battle.queue = Math.max(0, battle.queue - battle.maxAlive); // lớp ít đàn em hơn sức chứa sân thì không được trừ xuống âm
+  battle.queue = Math.max(0, battle.queue - battle.maxAlive);
+  battle.bread = save.build.canteen && save.items.bread > 0;
+  if (save.build.canteen && save.items.milk > 0) { save.items.milk--; player.rage = 100; popup(player.pos.clone().setY(2.6), 'TRÀ SỮA! NỘ ĐẦY', 'big'); } // lớp ít đàn em hơn sức chứa sân thì không được trừ xuống âm
   banner(`${c === LONG ? 'SÂN THƯỢNG' : c.id}: ${c.tip}`, 3.5);
   if (early) bossIntro(c);
   else if (!save.seen.rules) { save.seen.rules = 1; persist(); talk(STORY.rules); }
@@ -1923,6 +1995,7 @@ function finishBattle(win) {
   if (battle.hub) { finishHubFight(win); return; }
   mode = 'end'; setHud(null); save.day++; clearRings(); battle.duel = battle.mini = null;
   const c = battle.cls, first = win && !isWon(c), rank0 = phongRank();
+  if (c.def) { finishDefense(win); return; }
   if (first && battle.traitor) save.betray = 0;
   if (battle.scripted) { save.seen.roofLoss = 1; save.left = ['11A2', '10A4', '12A1'].filter((id) => save.won.includes(id)); }
   if (win) for (const id of save.team) if (HEROES[id]) addBond(id, false); // cùng thắng trận: +1 tim
@@ -1931,7 +2004,7 @@ function finishBattle(win) {
   save.best = Math.max(save.best, bestCombo);
   $('endTitle').textContent = win ? (c === LONG && first ? 'THỐNG NHẤT HẮC LONG' : first ? 'THU PHỤC!' : 'THẮNG!') : 'THUA RỒI…';
   $('end').classList.toggle('finale', c === LONG && first);
-  const gain = win ? 60 + (c.grade - 10) * 20 : 20, ups = [];
+  const gain = Math.round((win ? 60 + (c.grade - 10) * 20 : 20) * (1 + .1 * tl('10A1'))), ups = [];
   if (first) save.won.push(c.id);
   for (const id of ['phong', ...save.team]) if (HEROES[id] && giveXp(id, gain)) ups.push(`${HEROES[id].name} lên cấp ${lvOf(id)}!`);
   persist();
@@ -1949,11 +2022,14 @@ function finishBattle(win) {
   if (battle.scripted) { $('endTitle').textContent = 'GỤC NGÃ…'; t = 'Long đánh gục Phong chỉ bằng một cú. Tin lan khắp trường: Hùng, Tuấn và Khánh bỏ phe, mang theo lính và phó tướng. Phải gom lại anh em mới lên sân thượng được nữa.'; }
   if (phongRank() < rank0) t += ` Phong leo lên hạng ${phongRank()} toàn trường!`;
   t += fameChange(battle.fameD + (win ? (first ? (c === LONG ? 100 : 30 + (c.grade - 10) * 10) : 5) + (battle.shame ? 0 : 5) : -10));
+  t += collectFund(win); if (!battle.scripted) t += raidTick(c.id); persist();
   $('endText').textContent = t + ` +${gain} kinh nghiệm cho Phong và các tướng.` + (ups.length ? ' ' + ups.join(' ') : '');
   show('end', true);
 }
 $('endBtn').onclick = () => {
-  show('end', false); enterHub(); mode = 'hub'; setHud('hub');
+  if (battle && battle.train) { show('end', false); enterBase(baseCls); return; }
+  show('end', false); enterHub();
+  if (save.raid) banner(`🔥 ${save.raid.id} đang bị ${occName(save.raid)} đánh – về giữ!`, 3); mode = 'hub'; setHud('hub');
   if (save.left.length && !save.seen.afterLoss) { save.seen.afterLoss = 1; persist(); talk(STORY.afterLoss); }
   else if (gradeDone(12) && !isWon(LONG) && !save.seen.roof) { save.seen.roof = 1; persist(); talk(STORY.roof); }
   else if (gradeDone(11) && !save.seen.betray) { // vừa xong khối 11: Cường 11A8 phản bội (chỉ khi chưa đánh khối 12)
@@ -1972,6 +2048,9 @@ function stepBattle(dt) {
   if (comboT > 0 && (comboT -= dt) <= 0) combo = 0;
   const inp = readInput();
   if (player.alive) controlPlayer(player, dt, inp);
+  if (battle.bread && player.alive && player.hp < player.maxHp * .25) { battle.bread = false; save.items.bread--; player.hp = Math.min(player.maxHp, player.hp + Math.round(player.maxHp * .4)); popup(player.pos.clone().setY(2.6), 'BÁNH MÌ! +40% MÁU', 'big'); }
+  const T = battle.train;
+  if (T) { T.t -= dt; bag.hp = bag.maxHp; bag.pos.set(0, 0, -3); bag.vel.set(0, 0, 0); if (!battle.over && (T.t <= 0 || T.pts >= T.need)) { battle.over = true; endTrain(T.pts >= T.need); } }
   battle.callCd -= dt; battle.rushT -= dt;
   if (inp.call && player.alive && !battle.over) callReserves();
   const df = duelFoe();
@@ -1986,7 +2065,7 @@ function stepBattle(dt) {
     }
   }
   assignTargets();
-  for (const f of fighters) if (!f.isPlayer && !f.dead && f.team !== 2) { if (battle.duel && !battle.duel.set.has(f)) cheer(f, dt); else controlAI(f, dt); }
+  for (const f of fighters) if (!f.isPlayer && !f.dead && f.team !== 2 && !f.bag) { if (battle.duel && !battle.duel.set.has(f)) cheer(f, dt); else controlAI(f, dt); }
   for (const f of fighters) f.update(dt);
   separate();
   stepShots(dt);
@@ -2042,16 +2121,151 @@ function stepBattle(dt) {
   $('staFill').style.width = (player.stam / player.staMax * 100) + '%';
   $('weap').textContent = battle.reserve || battle.heroRes.length || battle.ltRes.length ? `Dự bị: ${battle.reserve} lính · ${battle.ltRes.length} phó tướng · ${battle.heroRes.length} tướng · Q (GỌI)` + (battle.callCd > 0 ? ` – chờ ${Math.ceil(battle.callCd)}s` : '') : '';
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
-  $('enemyCount').textContent = battle.hub === 'spar' ? 'ĐẤU TẬP' : battle.phase === 2 ? 'TAY ĐÔI' : battle.bossF ? `${battle.cls === LONG ? 'TRÙM' : 'ĐẦU GẤU'} + ${Math.max(0, alive - 1 + battle.queue)} ĐÀN EM` : `ĐÀN EM: ${alive + battle.queue}`;
+  $('enemyCount').textContent = T ? `BAO CÁT ${T.pts}/${T.need} · ${Math.max(0, Math.ceil(T.t))}s` : battle.hub === 'spar' ? 'ĐẤU TẬP' : battle.phase === 2 ? 'TAY ĐÔI' : battle.bossF ? `${battle.cls === LONG ? 'TRÙM' : 'ĐẦU GẤU'} + ${Math.max(0, alive - 1 + battle.queue)} ĐÀN EM` : `ĐÀN EM: ${alive + battle.queue}`;
   $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
   if (battle.bossF) $('bossFill').style.width = Math.max(0, battle.bossF.hp / battle.bossF.maxHp * 100) + '%';
 }
+
+// --- Giữ lớp / giành lại lớp ---
+function finishDefense(win) {
+  const c = battle.cls, id = c.defId, ups = [];
+  if (win) { save.wins++; for (const h of save.team) if (HEROES[h]) addBond(h, false); } else save.losses++;
+  save.best = Math.max(save.best, bestCombo);
+  const gain = Math.round((win ? 50 : 20) * (1 + .1 * tl('10A1')));
+  for (const h of ['phong', ...save.team]) if (HEROES[h] && giveXp(h, gain)) ups.push(`${HEROES[h].name} lên cấp ${lvOf(h)}!`);
+  let t;
+  if (c.reclaim) {
+    if (win) delete save.lost[id];
+    t = win ? `Giành lại ${id}! ${HEROES[id].name}, 4 lính và 2 phó tướng quay về phe bạn.` : `${c.boss} vẫn giữ ${id}. Gom quân rồi quay lại!`;
+    t += collectFund(win) + raidTick(id);
+  } else {
+    if (win) save.raid = null;
+    t = win ? `Giữ được ${id}! ${c.boss} bỏ chạy. Thưởng giữ lớp +40 quỹ.` : `Không giữ nổi ${id}…`;
+    t += collectFund(win, win ? 40 : 0);
+    if (!win) t += raidTick();
+  }
+  t += fameChange(battle.fameD + (win ? 10 : -10));
+  persist();
+  $('endTitle').textContent = win ? (c.reclaim ? 'GIÀNH LẠI LỚP!' : 'GIỮ ĐƯỢC LỚP!') : 'THUA RỒI…'; $('end').classList.remove('finale');
+  $('endText').textContent = t + ` +${gain} kinh nghiệm cho Phong và các tướng.` + (ups.length ? ' ' + ups.join(' ') : '');
+  show('end', true);
+}
+// --- Căn cứ lớp: vào không phải đánh, tướng đứng bục, luyện bao cát ---
+let baseCls = null, baseHero = null, bag = null;
+const BAG_LOOK = { shirt: 0x8a6a3a, jacket: 0x7a5a2a, pants: 0x6a4a22, skin: 0x9a7a4a, hair: 0x5a3a1a, scale: 1.15 };
+function menuOpen(name, info, items) { // dùng chung khung menu tướng
+  mode = 'menu'; setHud(null);
+  $('npcName').textContent = name; $('npcInfo').textContent = info;
+  const box = $('npcBtns'); box.innerHTML = '';
+  for (const [label, fn, ghost] of items) { const b = document.createElement('button'); b.textContent = label; if (ghost) b.className = 'ghost'; b.onclick = () => { closeMenu(); fn(); }; box.appendChild(b); }
+  show('npcMenu', true);
+}
+function baseDoorMenu(d) {
+  const c = d.cls; lastDoor = d;
+  menuOpen(`${c.id} · ${c.name}`, `Căn cứ phe mình. Bài luyện: ${TRAIN[c.id][0]} – cấp ${save.train[c.id] || 0}/5 (mỗi cấp ${TRAIN[c.id][1]}). Quỹ phe: ${save.fund}.`,
+    [['VÀO CĂN CỨ', () => enterBase(c)], ['ĐẤU TẬP LẠI', () => openSelect(d)], ['THÔI', () => {}, true]]);
+}
+function enterBase(c) {
+  baseCls = c; battle = null; setWorld(ARENA); playMusic('hub'); setBoard(c.id);
+  clearFighters(); clearRings(); clearItems(); popsEl.innerHTML = ''; freeze = shake = 0; show('bossBar', false);
+  player = new Fighter({ ...playerOpts(), x: DOOR_IN[0] + 2.5, z: DOOR_IN[1] + 1, face: Math.PI / 2 });
+  baseHero = new Fighter({ team: 2, st: MEMBER, x: 0, z: ZB + 2.6, face: 0, look: HEROES[c.id].look });
+  baseHero.makeLabel(`${HEROES[c.id].name} · ${TRAIN[c.id][0]}`, '#ffdf3a');
+  [[-16.5, -7.2], [16.5, -2.7], [-19.5, 1.8], [19.5, 6.3]].forEach(([x, z]) => new Fighter({ team: 2, st: MEMBER, x, z, face: Math.PI, look: factionLook() }));
+  bag = new Fighter({ team: 2, st: MEMBER, x: 0, z: -3, face: 0, look: BAG_LOOK }); bag.makeLabel('Bao cát', '#c9a26b');
+  mode = 'base'; setHud('hub');
+  banner(`Căn cứ ${c.id} – lại gần ${HEROES[c.id].name} để luyện`, 2.5);
+}
+function baseNear() {
+  if (player.pos.distanceTo(baseHero.pos) < 2.6) return 'hero';
+  if (Math.hypot(player.pos.x - DOOR_IN[0], player.pos.z - DOOR_IN[1]) < 2.4) return 'exit';
+  return null;
+}
+function baseAct() { const n = baseNear(); if (n === 'hero') trainMenu(); else if (n === 'exit') leaveBase(); }
+function leaveBase() { baseCls = null; enterHub(); mode = 'hub'; setHud('hub'); }
+function stepBase(dt) {
+  const inp = readInput();
+  moveFree(player, inp, dt);
+  for (const f of fighters) f.update(dt);
+  separate();
+  const n = baseNear(), pr = $('prompt');
+  if (n) { pr.textContent = n === 'hero' ? `[J] Luyện ${TRAIN[baseCls.id][0]} · cấp ${save.train[baseCls.id] || 0}/5` : '[J] Ra sân trường'; pr.classList.remove('lock'); show('prompt', true); }
+  else show('prompt', false);
+  if (inp.interact && n) { baseAct(); return; }
+  $('hpFill').style.width = '100%';
+  $('fameTxt').textContent = `Căn cứ ${baseCls.id} · Quỹ ${save.fund}`;
+}
+function trainMenu() {
+  const c = baseCls, T = TRAIN[c.id], lv = save.train[c.id] || 0, cost = TRAIN_COST[lv];
+  const items = [];
+  if (lv < 5 && save.fund >= cost) items.push([`LUYỆN (−${cost} quỹ)`, startTrain]);
+  items.push(['THÔI', () => {}, true]);
+  menuOpen(`${HEROES[c.id].name} · ${T[0]}`, `Cấp luyện ${lv}/5 — mỗi cấp: ${T[1]}. ` + (lv >= 5 ? 'Đã luyện tối đa.' :
+    `Lên cấp ${lv + 1}: trả ${cost} quỹ (đang có ${save.fund}), rồi đánh bao cát đạt ${trainNeed(lv)} điểm trong 20 giây (đá, đấm thứ 3 tính 2 điểm). Không đạt thì được hoàn nửa tiền.`), items);
+}
+function startTrain() {
+  const c = baseCls, lv = save.train[c.id] || 0;
+  save.fund -= TRAIN_COST[lv]; persist();
+  bag.remove(); fighters.splice(fighters.indexOf(bag), 1);
+  bag = new Fighter({ team: 1, st: { hp: 9999, atk: 1, def: 10, spd: 10, sta: 10, spi: 10 }, x: 0, z: -3, face: 0, look: BAG_LOOK });
+  bag.bag = true; bag.poise = true;
+  player.pos.set(0, 0, -1.2); player.face = Math.PI; player.set('idle'); player.stam = player.staMax;
+  combo = comboT = bestCombo = 0;
+  battle = { hub: 'train', cls: c, train: { t: 20, pts: 0, need: trainNeed(lv), lv }, queue: 0, q0: 0, lt: true, maxAlive: 0, sw: false, heroRes: [], ltRes: [], heroSlot: 3, ltSlot: 0,
+    bossF: null, over: false, calls: 2, reserve: 0, callCd: 0, cmdT: 1e9, rushT: 0, phase: 1, first: false, duels: 2, barkT: 1e9, miniT: 1e9, fameD: 0, shame: 0, furyT: 0 };
+  mode = 'battle'; setHud('battle'); show('prompt', false);
+  banner(`Đánh bao cát: ${battle.train.need} điểm trong 20 giây!`, 2);
+}
+function endTrain(ok) {
+  const c = baseCls, T = battle.train;
+  if (ok) save.train[c.id] = T.lv + 1; else save.fund += Math.floor(TRAIN_COST[T.lv] / 2);
+  persist(); sfx(ok ? 'win' : 'block');
+  banner(ok ? 'ĐẠT!' : 'HẾT GIỜ!', 1);
+  setTimeout(() => {
+    if (mode !== 'battle') return;
+    mode = 'end'; setHud(null); $('end').classList.remove('finale');
+    $('endTitle').textContent = ok ? 'LUYỆN XONG!' : 'CHƯA ĐẠT…';
+    $('endText').textContent = ok ? `${TRAIN[c.id][0]} lên cấp ${T.lv + 1}/5: ${TRAIN[c.id][1]} (cộng dồn). ${T.pts} điểm.` :
+      `Mới được ${T.pts}/${T.need} điểm. Hoàn lại ${Math.floor(TRAIN_COST[T.lv] / 2)} quỹ (còn ${save.fund}). Đánh dồn dập hơn, dùng đá để được 2 điểm.`;
+    show('end', true);
+  }, 900);
+}
+// --- Quỹ phe: xây cơ sở vật chất, mua đồ căng tin ---
+function openFund() {
+  show('board', false); mode = 'fund'; setHud(null);
+  $('fundSub').textContent = `Quỹ: ${save.fund} · Mỗi trận các lớp nộp ${fundIncome()} (thắng thêm 20, thua chỉ nộp một nửa)`;
+  const list = $('fundList'); list.innerHTML = '';
+  const row = (title, sub, btn, fn, dim) => {
+    const el = document.createElement('div'); el.className = 'rk' + (dim ? ' lock' : '');
+    const t = document.createElement('div'), nm = document.createElement('b'), sm = document.createElement('small');
+    nm.textContent = title; sm.textContent = sub; t.append(nm, document.createElement('br'), sm); el.appendChild(t);
+    if (btn) { const b = document.createElement('button'); b.textContent = btn; b.disabled = !fn; if (fn) b.onclick = () => { fn(); persist(); openFund(); }; el.appendChild(b); }
+    list.appendChild(el);
+  };
+  for (const k in BUILD) {
+    const [nm, cost, desc] = BUILD[k], has = save.build[k];
+    row(`${has ? '✓ ' : ''}${nm}`, desc, has ? null : `XÂY ${cost}`, save.fund >= cost ? () => { save.fund -= cost; save.build[k] = 1; banner(`Đã xây ${nm}!`, 1.5); } : null, !has);
+  }
+  if (save.build.canteen) for (const k in ITEM) {
+    const [nm, cost] = ITEM[k];
+    row(`${nm} · đang có ${save.items[k]}/3`, k === 'milk' ? 'Tự uống đầu trận lớn: đầy nộ ngay' : 'Tự ăn khi Phong dưới 25% máu: hồi 40% (1 cái mỗi trận)',
+      `MUA ${cost}`, save.fund >= cost && save.items[k] < 3 ? () => { save.fund -= cost; save.items[k]++; } : null);
+  }
+  for (const c of CLASSES.filter(isWon)) {
+    const st = save.lost[c.id] ? ' · ⚠ đang bị chiếm' : save.raid && save.raid.id === c.id ? ' · 🔥 đang bị đánh' : '';
+    row(`${c.id} · ${TRAIN[c.id][0]} cấp ${save.train[c.id] || 0}/5`, `Mỗi cấp ${TRAIN[c.id][1]} — vào căn cứ ${c.id} để luyện` + st, null, null, !active(c));
+  }
+  show('fund', true);
+}
+function closeFund() { if (mode !== 'fund') return; show('fund', false); mode = 'hub'; setHud('hub'); $('fameTxt').textContent = `"${titleOf()}" · Danh tiếng ${save.fame} · Quỹ ${save.fund}`; }
+$('fundClose').onclick = closeFund;
+$('fundBtn').onclick = () => { if (mode === 'board') openFund(); };
 
 // --- Bản đồ phe ---
 function openBoard() {
   if (mode !== 'hub') return;
   mode = 'board'; setHud(null);
-  $('boardSub').textContent = `Đã thu phục ${wonCount()}/9 lớp`;
+  $('boardSub').textContent = `Đã thu phục ${wonCount()}/9 lớp · Quỹ phe ${save.fund} (mỗi trận thắng thu ~${fundIncome() + 20})`;
   const grid = $('boardGrid'); grid.innerHTML = '';
   for (const g of [10, 11, 12]) {
     const col = document.createElement('div'); col.className = 'col';
@@ -2062,7 +2276,7 @@ function openBoard() {
       const b = document.createElement('b'); b.textContent = `${c.id} · ${c.name}`;
       const sm = document.createElement('div'); sm.textContent = `${c.boss} — ${c.desc}`;
       const s = document.createElement('span'); s.className = 'st';
-      s.textContent = save.betray && c.id === '11A8' ? '⚠ PHẢN BỘI – đánh lại!' : save.betray && c.grade === 12 ? '🔒 Khoá tới khi đánh lại 11A8' : { won: '✓ Đã thu phục', open: '⚔ Có thể gây sự', soon: '⏳ Mở ở bước sau', lock: '🔒 Khoá' }[st];
+      s.textContent = save.raid && save.raid.id === c.id ? `🔥 Đang bị ${occName(save.raid)} đánh – về giữ!` : save.lost[c.id] ? `⚠ ${occName(save.lost[c.id])} đang chiếm – giành lại!` : save.betray && c.id === '11A8' ? '⚠ PHẢN BỘI – đánh lại!' : save.betray && c.grade === 12 ? '🔒 Khoá tới khi đánh lại 11A8' : { won: '✓ Đã thu phục', open: '⚔ Có thể gây sự', soon: '⏳ Mở ở bước sau', lock: '🔒 Khoá' }[st];
       el.append(b, sm, s); col.appendChild(el);
     }
     grid.appendChild(col);
@@ -2078,12 +2292,12 @@ function openBoard() {
 function closeBoard() { if (mode !== 'board') return; show('board', false); mode = 'hub'; setHud('hub'); }
 $('pheBtn').onclick = openBoard;
 $('boardClose').onclick = closeBoard;
-$('prompt').onclick = () => { if (mode !== 'hub') return; if (nearRank && !nearDoor) openRank(); else if (nearDoor) tryDoor(nearDoor); else if (nearNpc) npcMenu(nearNpc); };
+$('prompt').onclick = () => { if (mode === 'base') { baseAct(); return; } if (mode !== 'hub') return; if (nearRank && !nearDoor) openRank(); else if (nearDoor) tryDoor(nearDoor); else if (nearNpc) npcMenu(nearNpc); };
 function onKeyUI(code) {
   if (mode === 'talk') { if (['KeyJ', 'KeyE', 'Enter', 'Space', 'KeyZ'].includes(code)) talkNext(); else if (code === 'Escape') talkNext(true); return; }
   if (code === 'KeyN') { initAudio(); setMusic(!musicOn); return; }
   if (code === 'KeyM' || code === 'Tab') { if (mode === 'hub') openBoard(); else if (mode === 'board') closeBoard(); }
-  else if (code === 'Escape') { if (mode === 'rank') closeRank(); else if (mode === 'menu') closeMenu(); else if (mode === 'board') closeBoard(); else if (mode === 'select') $('selBack').onclick(); }
+  else if (code === 'Escape') { if (mode === 'fund') closeFund(); else if (mode === 'rank') closeRank(); else if (mode === 'menu') closeMenu(); else if (mode === 'board') closeBoard(); else if (mode === 'select') $('selBack').onclick(); }
   else if (code === 'Enter' && mode === 'title') $('startBtn').onclick();
 }
 
@@ -2127,6 +2341,7 @@ function frame(now) {
   if (mode === 'talk') stepTalk(dt);
   if (mode === 'intro' && (introT -= dt) <= 0) endIntro();
   if (mode === 'hub') stepHub(dt);
+  else if (mode === 'base') stepBase(dt);
   else if (mode === 'battle') stepBattle(dt);
   else for (const f of fighters) f.pose(dt);
   updateCamera(dt);
@@ -2169,5 +2384,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = {
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; },
-  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, tryDoor, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe,
+  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, tryDoor, finishBattle, enterBase, startTrain, openFund, raidTick, get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe,
 };

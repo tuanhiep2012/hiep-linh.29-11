@@ -1,9 +1,9 @@
-# Trường Loạn – Ghi chú bàn giao (cập nhật sau bước 5)
+# Trường Loạn – Ghi chú bàn giao (cập nhật sau bước 6)
 
 ## Bối cảnh
 - Game đánh nhau học đường, cùng thể loại với Crows / High & Low. Tên, nhân vật và cốt truyện đều là sáng tác riêng, không dùng nội dung của 2 tác phẩm đó.
 - Chạy trên web, 3D khối vuông hiển thị pixel kiểu PS1, dùng Three.js (bản 0.187, để sẵn trong `game/lib/`). Chơi được bằng bàn phím và cảm ứng.
-- Code nằm trong thư mục `game/` của repo thiệp cưới `hiep-linh.29-11`. Bước 1–3 ở nhánh `ccr-cd63f52c-v3hz8r`; bước 4 ở nhánh `ccr-40c5ef99-jeuce8`; **bước 5 ở nhánh `ccr-9b45b44b-e9dbqd`** (tách từ nhánh bước 4). Không đụng vào thiệp hay nhánh `main`.
+- Code nằm trong thư mục `game/` của repo thiệp cưới `hiep-linh.29-11`. Bước 1–3 ở nhánh `ccr-cd63f52c-v3hz8r`; bước 4 ở nhánh `ccr-40c5ef99-jeuce8`; bước 5 ở nhánh `ccr-9b45b44b-e9dbqd`; **bước 6 ở nhánh `claude/truong-loan-game-design-3gof6k`** (tách từ nhánh bước 5). Không đụng vào thiệp hay nhánh `main`.
 - Bản chơi thử (artifact riêng tư): https://claude.ai/artifact/HQjQmohNgYPNwUEG6oxF9E
   - slug `84e27616-87c0-4120-95cc-6c9880aeaead`
   - Đăng lại bằng `publish_files` (mặc định chỉ thay các file được liệt kê); gửi kèm `base_version` lấy bằng `get_artifact`.
@@ -104,6 +104,11 @@
 26. **Nhiệm vụ riêng của 12 tướng** (`QUEST`, `canQuest`): thân 3 tim và đã nghe chuyện quá khứ thì menu tướng có "GIÚP ĐỠ ❗" (dòng nhắc cũng báo "có chuyện nhờ"). Thoại `ask` → `startHubFight('quest')` tại `QUEST[id].at`: Phong + tướng đó vs 6 tên + 1 đầu sỏ (hạng phó tướng). Hạ hết: thoại `done`, `save.quest[id]`, +1 tim, +40 kinh nghiệm. Mở **chiêu riêng** (`sig`, ATK `sig_aoe/sig_smash/sig_rush/sig_kick/sig_grab`): tướng tự dùng khi ở gần địch, 11–14 giây một lần, hiện tên chiêu.
 27. **Thua thật một lần trước Long** (`LONG.lose`, `battle.scripted`, `save.seen.roofLoss`): lần đầu lên sân thượng, ở giai đoạn tay đôi khi Long còn <25% máu thì Long tung "HẮC LONG PHÁ THIÊN", Phong gục, thoại rồi thua (màn "GỤC NGÃ…"). Hùng, Tuấn, Khánh bỏ phe (`save.left`, hàm `active`: mất tướng, lính, phó tướng của họ), cửa sân thượng khoá. Về sân có thoại `STORY.afterLoss`. Họ vẫn đi dạo (nhãn xám); NÓI CHUYỆN (`LEFT[id].talk`) rồi thắng ĐẤU TẬP (GỌI VỀ) để họ quay lại. Đủ cả thì mở lại sân thượng, đánh như thường.
 
+28. **Bước 6 – Độ khó trận lớp** (`HARD = 1.2`, `hardOn()`): trong trận lớp (không phải trận ngoài sân) đàn em, phó tướng địch, đầu gấu ×1,2 máu/sức đánh/phòng thủ; đàn em ra đòn nhanh hơn (cd 0,85–1,7); tối đa 4 tên cùng xông vào 1 người (trước là 3).
+29. **Căn cứ lớp (mục 5)** (`TRAIN`, `TRAIN_COST`, `trainNeed`, `tl`, `teamBonus`, `enterBase`, `stepBase`, `trainMenu`, `startTrain`, `endTrain`, `mode = 'base'`): cửa lớp đã thu phục → menu VÀO CĂN CỨ / ĐẤU TẬP LẠI. Căn cứ dùng cảnh phòng học: tướng đứng bục, 4 lính, bao cát. Lại gần tướng bấm J → LUYỆN: trả quỹ 40/80/120/160/200 rồi đánh bao cát 20 giây đạt `30 + 6×cấp` điểm (đòn nặng 2 điểm); trượt hoàn nửa tiền. 5 cấp mỗi lớp, cộng dồn: 10A1 +10% kinh nghiệm, 10A4 +5% thể lực, 10A7 +3% tốc độ +2% né (Phong, chữ "TRƯỢT!"), 11A2 +3% sức đánh, 11A5 +3% phòng thủ, 11A8 +2 lính, 12A1 +1 lính ra sân, 12A3 +4% máu, 12A6 +8% đòn thường phá thế. Lớp mất/bỏ phe thì tạm mất hiệu lực. Ra bằng cửa trái (`DOOR_IN`).
+30. **Quỹ phe (mục 9)** (`save.fund`, `FUND_IN`, `collectFund`, `BUILD`, `ITEM`, màn `#fund`, nút QUỸ PHE trong bản đồ phe): sau mỗi trận lớn mỗi lớp nộp 10/15/20 (khối 10/11/12), Long 30; thắng +20, thua nộp nửa. Trận ngoài sân không thu quỹ. Xây: Căng tin 150 (mua 🧋 trà sữa 20 = đầu trận đầy nộ, 🥖 bánh mì 20 = tự hồi 40% khi Phong < 25%; tối đa 3 mỗi loại, `save.items`), Thư viện 200 (`WEAK`: chọn đội hiện điểm yếu lớp chưa thu phục, đầu gấu −10% phòng thủ), Phòng truyền thống 250 (danh tiếng dương +10%, chưa có đồ 3D).
+31. **Bảo vệ lãnh địa (mục 2)** (`save.raid`, `save.lost`, `raidTick`, `occCls`, `finishDefense`): sau mỗi trận lớn, có ≥2 lớp (không tính lớp vừa đánh) thì 30% một lớp bị lớp chưa thu phục (hết thì trường khác) đánh: cửa nháy đỏ, bản đồ phe báo. Vào cửa → GIỮ LỚP: tướng lớp đó + 4 lính luôn có mặt, địch là đàn em + "Đầu sỏ …" (máu ×1,1 kiểu đánh lớp tấn công), không phó tướng. Thắng +40 quỹ, +10 danh tiếng. Mỗi trận lớn khác (hoặc thua trận giữ) tính 1 lần bỏ mặc; 2 lần → mất lớp (`save.lost[id]`, `active()` loại ra, vòng hồng) → GIÀNH LẠI (đầu sỏ hạng tướng); cấp luyện vẫn giữ.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
@@ -115,12 +120,13 @@
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
 ## Việc còn lại
+- Bước 6 đã xong mục 28–31 (người dùng chọn 5 + 9 + 2, luyện kiểu "trả quỹ + đánh bao cát", đủ 3 cơ sở vật chất, bỏ mặc thì mất lớp, tăng độ khó trận lớp). Chưa cân bằng kỹ giá quỹ/độ khó; bot (không biết đỡ/né) vẫn đạt 30 điểm bao cát.
 - Bước 5 đã xong mục 18–27. Bản chơi thử đã cập nhật tới commit "Danh tiếng và kẻ thách đấu ở cổng, luật ngầm, nhiệm vụ riêng 12 tướng…".
 - Chưa kiểm chứng: tướng tự tay đôi với phó tướng (ngẫu nhiên, bot chưa gặp), 11 nhiệm vụ riêng ngoài nhiệm vụ của Tuấn, dòng danh hiệu ở HUD trên điện thoại. Chưa cân bằng độ khó cho phần mới.
 - Hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không. Vũ khí vẫn tắt (`WEAPONS_ON = false`).
 
 ### Ý tưởng ĐANG CHỜ người dùng chọn (phe phái, lớp học, cơ sở vật chất)
-Chưa làm gì. Người dùng chọn xong thì chốt thiết kế chi tiết với họ rồi mới làm.
+ĐÃ LÀM ở bước 6: mục 5, 9, 2. Còn lại chưa làm. Người dùng chọn xong thì chốt thiết kế chi tiết với họ rồi mới làm.
 - **A. Phe phái**
   1. Lòng trung thành từng lớp (0–100): tăng khi ghé thăm, làm nhiệm vụ, thắng cùng tướng lớp đó; giảm khi bỏ mặc, thua, phạm luật. Thấp thì lớp dễ bị trường khác lôi kéo (như vụ Cường).
   2. Bảo vệ lãnh địa: lớp chưa thu phục hoặc trường khác đánh một lớp phe mình (cửa nháy đỏ), Phong về giữ (trận phòng thủ trong lớp, có quân lớp đó). Bỏ mặc quá 2 trận thì mất lớp tạm thời.
@@ -135,11 +141,11 @@ Chưa làm gì. Người dùng chọn xong thì chốt thiết kế chi tiết v
   9. Quỹ phe: mỗi lớp nộp sau mỗi trận; xây/nâng cấp phòng tập (chỉ số), căng tin (đồ ăn hồi máu, trà sữa tăng sức), phòng y tế (lính bị thương hồi nhanh), thư viện (Khoa tra điểm yếu lớp địch), phòng truyền thống (chiến tích, ảnh, bảng xếp hạng).
   10. Khu mới: nhà thi đấu (giải nội bộ hằng tuần), phòng giám thị + thầy đi tuần, sau dãy nhà vệ sinh (chỗ hẹn tay đôi), vườn trường (tăng tim nhanh).
   11. Lính bị thương: lính bị hạ nằm phòng y tế 1–2 trận.
-- **Đề xuất của Claude:** làm trước gói mục 5 + 9 + 2 (căn cứ lớp → quỹ phe → xây cơ sở vật chất; lãnh địa bị đánh thì phải về giữ), dùng lại cảnh phòng học. Sau đó mục 1 và 11. Mục 6, 7, 10 là thay đổi lớn (cảnh và trò chơi nhỏ mới).
+- **Đề xuất tiếp của Claude:** mục 1 (lòng trung thành, nối với lãnh địa) và 11 (lính bị thương + phòng y tế xây bằng quỹ), mục 8 (băng rôn/bao cát/tủ cúp trong căn cứ, đồ 3D cho phòng truyền thống). Mục 6, 7, 10 là thay đổi lớn (cảnh và trò chơi nhỏ mới).
 - Các đề xuất cũ chưa chọn: thế lực trường khác (màn 2) và phố quanh trường, đàn anh đã ra trường, lễ tốt nghiệp + chơi lại, mưa ở trận quan trọng, ảnh kỷ niệm.
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.
-- `window.__game` có thêm `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
+- `window.__game` có thêm `finishBattle(win)`, `enterBase(c)`, `startTrain`, `openFund`, `raidTick`, `baseCls`; và `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
 - Dùng `__game.doors` và `__game.tryDoor(d)` để vào lớp, đặt sẵn tiến độ bằng localStorage `truongloan_v1`, cho bot bấm J/K/Q để đánh.
 - Bot không biết đỡ hay né, nên tỉ lệ thắng của bot thấp hơn người chơi thật.
