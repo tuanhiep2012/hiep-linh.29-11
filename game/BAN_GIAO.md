@@ -108,6 +108,8 @@
 29. **Căn cứ lớp (mục 5)** (`TRAIN`, `TRAIN_COST`, `trainNeed`, `tl`, `teamBonus`, `enterBase`, `stepBase`, `trainMenu`, `startTrain`, `endTrain`, `mode = 'base'`): cửa lớp đã thu phục → menu VÀO CĂN CỨ / ĐẤU TẬP LẠI. Căn cứ dùng cảnh phòng học: tướng đứng bục, 4 lính, bao cát. Lại gần tướng bấm J → LUYỆN: trả quỹ 40/80/120/160/200 rồi đánh bao cát 20 giây đạt `30 + 6×cấp` điểm (đòn nặng 2 điểm); trượt hoàn nửa tiền. 5 cấp mỗi lớp, cộng dồn: 10A1 +10% kinh nghiệm, 10A4 +5% thể lực, 10A7 +3% tốc độ +2% né (Phong, chữ "TRƯỢT!"), 11A2 +3% sức đánh, 11A5 +3% phòng thủ, 11A8 +2 lính, 12A1 +1 lính ra sân, 12A3 +4% máu, 12A6 +8% đòn thường phá thế. Lớp mất/bỏ phe thì tạm mất hiệu lực. Ra bằng cửa trái (`DOOR_IN`).
 30. **Quỹ phe (mục 9)** (`save.fund`, `FUND_IN`, `collectFund`, `BUILD`, `ITEM`, màn `#fund`, nút QUỸ PHE trong bản đồ phe): sau mỗi trận lớn mỗi lớp nộp 10/15/20 (khối 10/11/12), Long 30; thắng +20, thua nộp nửa. Trận ngoài sân không thu quỹ. Xây: Căng tin 150 (mua 🧋 trà sữa 20 = đầu trận đầy nộ, 🥖 bánh mì 20 = tự hồi 40% khi Phong < 25%; tối đa 3 mỗi loại, `save.items`), Thư viện 200 (`WEAK`: chọn đội hiện điểm yếu lớp chưa thu phục, đầu gấu −10% phòng thủ), Phòng truyền thống 250 (danh tiếng dương +10%, chưa có đồ 3D).
 31. **Bảo vệ lãnh địa (mục 2)** (`save.raid`, `save.lost`, `raidTick`, `occCls`, `finishDefense`): sau mỗi trận lớn, có ≥2 lớp (không tính lớp vừa đánh) thì 30% một lớp bị lớp chưa thu phục (hết thì trường khác) đánh: cửa nháy đỏ, bản đồ phe báo. Vào cửa → GIỮ LỚP: tướng lớp đó + 4 lính luôn có mặt, địch là đàn em + "Đầu sỏ …" (máu ×1,1 kiểu đánh lớp tấn công), không phó tướng. Thắng +40 quỹ, +10 danh tiếng. Mỗi trận lớn khác (hoặc thua trận giữ) tính 1 lần bỏ mặc; 2 lần → mất lớp (`save.lost[id]`, `active()` loại ra, vòng hồng) → GIÀNH LẠI (đầu sỏ hạng tướng); cấp luyện vẫn giữ.
+32. **Lòng trung thành (mục 1)** (`save.loyal`, `loyalOf`, `LOYAL`, `loyalTier`, `loyalMul`, `addLoyal`, `save.touch`/`touchCls`, `save.visit`, `afterMain`): mỗi lớp 0–100, mới thu phục 60, giành lại về 30, Long luôn 100. Tăng: vào căn cứ +5 (1 lần/ngày), luyện đạt +5, thắng trận có tướng lớp ra sân +4, nói chuyện +3 (1 lần/ngày), nhiệm vụ riêng +10, giữ lớp thắng +15. Giảm sau mỗi trận lớn: lớp không được ghé/nói chuyện/luyện và tướng không ra sân −2, thua −3 cả phe, có "HÈN!" −2 cả phe, đang bị đánh mà bỏ mặc −5. Tác dụng: ≥80 nộp quỹ ×1,5; <40 nộp ×0,5 và bị chọn làm mục tiêu tấn công gấp 3; <20 bị "lôi kéo", bỏ mặc 1 trận là mất lớp. Hiện thanh màu trong bản đồ phe, màn quỹ phe, menu cửa căn cứ; kết thúc trận báo lớp vừa tụt xuống dao động.
+33. **Lính và phó tướng bị thương (mục 11)** (`save.hurt [{n,left}]`, `save.hurtLt [{id,left}]`, `hurtN`, `battle.sDown`, `battle.ltDown`, ghi ở `onDeath`; `Fighter.sold`, `Fighter.ltId`): trong trận lớn (kể cả giữ/giành lại lớp), lính và phó tướng phe mình bị hạ: thắng thì một nửa, thua thì tất cả phải nằm phòng y tế 2 trận lớn (mỗi loại tối đa một nửa số đang có). `soldierPool`/`ltPool` trừ số đang nằm. Phòng y tế (`BUILD.clinic`, 150 quỹ): chỉ nằm 1 trận, nút CHỮA trong màn quỹ phe (5 quỹ mỗi người, chữa hết). Màn chọn đội ghi số đang nằm.
 
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
@@ -120,13 +122,14 @@
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
 ## Việc còn lại
-- Bước 6 đã xong mục 28–31 (người dùng chọn 5 + 9 + 2, luyện kiểu "trả quỹ + đánh bao cát", đủ 3 cơ sở vật chất, bỏ mặc thì mất lớp, tăng độ khó trận lớp). Chưa cân bằng kỹ giá quỹ/độ khó; bot (không biết đỡ/né) vẫn đạt 30 điểm bao cát.
+- Bước 6 đã xong mục 28–33 (mục 32–33: trung thành mốc 80/40/20, bị thương 2 trận / y tế 1 trận, phó tướng cũng bị thương, y tế 150, chữa 5/người; người dùng chọn qua câu hỏi trắc nghiệm — người dùng thích được hỏi dạng trắc nghiệm).
+- Mục 28–31 (người dùng chọn 5 + 9 + 2, luyện kiểu "trả quỹ + đánh bao cát", đủ 3 cơ sở vật chất, bỏ mặc thì mất lớp, tăng độ khó trận lớp). Chưa cân bằng kỹ giá quỹ/độ khó; bot (không biết đỡ/né) vẫn đạt 30 điểm bao cát.
 - Bước 5 đã xong mục 18–27. Bản chơi thử đã cập nhật tới commit "Danh tiếng và kẻ thách đấu ở cổng, luật ngầm, nhiệm vụ riêng 12 tướng…".
 - Chưa kiểm chứng: tướng tự tay đôi với phó tướng (ngẫu nhiên, bot chưa gặp), 11 nhiệm vụ riêng ngoài nhiệm vụ của Tuấn, dòng danh hiệu ở HUD trên điện thoại. Chưa cân bằng độ khó cho phần mới.
 - Hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không. Vũ khí vẫn tắt (`WEAPONS_ON = false`).
 
 ### Ý tưởng ĐANG CHỜ người dùng chọn (phe phái, lớp học, cơ sở vật chất)
-ĐÃ LÀM ở bước 6: mục 5, 9, 2. Còn lại chưa làm. Người dùng chọn xong thì chốt thiết kế chi tiết với họ rồi mới làm.
+ĐÃ LÀM ở bước 6: mục 5, 9, 2, rồi 1 và 11. Còn lại chưa làm. Người dùng chọn xong thì chốt thiết kế chi tiết với họ rồi mới làm.
 - **A. Phe phái**
   1. Lòng trung thành từng lớp (0–100): tăng khi ghé thăm, làm nhiệm vụ, thắng cùng tướng lớp đó; giảm khi bỏ mặc, thua, phạm luật. Thấp thì lớp dễ bị trường khác lôi kéo (như vụ Cường).
   2. Bảo vệ lãnh địa: lớp chưa thu phục hoặc trường khác đánh một lớp phe mình (cửa nháy đỏ), Phong về giữ (trận phòng thủ trong lớp, có quân lớp đó). Bỏ mặc quá 2 trận thì mất lớp tạm thời.
@@ -141,7 +144,7 @@
   9. Quỹ phe: mỗi lớp nộp sau mỗi trận; xây/nâng cấp phòng tập (chỉ số), căng tin (đồ ăn hồi máu, trà sữa tăng sức), phòng y tế (lính bị thương hồi nhanh), thư viện (Khoa tra điểm yếu lớp địch), phòng truyền thống (chiến tích, ảnh, bảng xếp hạng).
   10. Khu mới: nhà thi đấu (giải nội bộ hằng tuần), phòng giám thị + thầy đi tuần, sau dãy nhà vệ sinh (chỗ hẹn tay đôi), vườn trường (tăng tim nhanh).
   11. Lính bị thương: lính bị hạ nằm phòng y tế 1–2 trận.
-- **Đề xuất tiếp của Claude:** mục 1 (lòng trung thành, nối với lãnh địa) và 11 (lính bị thương + phòng y tế xây bằng quỹ), mục 8 (băng rôn/bao cát/tủ cúp trong căn cứ, đồ 3D cho phòng truyền thống). Mục 6, 7, 10 là thay đổi lớn (cảnh và trò chơi nhỏ mới).
+- **Đề xuất tiếp của Claude:** mục 3 (chức vụ cho tướng, "giữ nhà" nối với lãnh địa), mục 8 (băng rôn/bao cát/tủ cúp trong căn cứ, đồ 3D cho phòng truyền thống). Mục 6, 7, 10 là thay đổi lớn (cảnh và trò chơi nhỏ mới).
 - Các đề xuất cũ chưa chọn: thế lực trường khác (màn 2) và phố quanh trường, đàn anh đã ra trường, lễ tốt nghiệp + chơi lại, mưa ở trận quan trọng, ảnh kỷ niệm.
 
 ## Kiểm thử
