@@ -170,7 +170,7 @@ for (const c of ALL) {
 // ---------- Lưu tiến độ + cấp độ ----------
 const SAVE_KEY = 'truongloan_v1';
 const freshStu = () => ({ prot: [], scared: [], bully: null, job: null, escort: null, forceDay: -1 });
-const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
+const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
 let save = freshSave();
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -183,7 +183,7 @@ try {
     posts: obj(s.posts), homeLv: +s.homeLv || 0, skills: obj(s.skills), rageMove: s.rageMove || 'spin',
     zones: obj(s.zones), zonePaid: obj(s.zonePaid), power: obj(s.power), vassal: obj(s.vassal), ally: s.ally && typeof s.ally === 'object' ? s.ally : null, treeDay: s.treeDay ?? -1, rageNext: +s.rageNext || 0,
     recruit: obj(s.recruit), truce: obj(s.truce), tribute: obj(s.tribute), mole: s.mole && typeof s.mole === 'object' ? s.mole : null, moleDone: +s.moleDone || 0,
-    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
+    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
 const isWon = (c) => save.won.includes(c.id);
@@ -191,7 +191,7 @@ const active = (c) => isWon(c) && !save.left.includes(c.id) && !save.lost[c.id];
 const gradeDone = (g) => CLASSES.filter((c) => c.grade === g).every(isWon);
 function classState(c) {
   if (isWon(c)) return 'won';
-  if (c === LONG && (save.left.length || !save.final)) return 'lock';
+  if (c === LONG) return save.left.length || !save.final ? 'lock' : 'open';
   if (c.grade === 10 || gradeDone(c.grade - 1)) return c.grade <= READY_GRADE ? 'open' : 'soon';
   return 'lock';
 }
@@ -199,6 +199,8 @@ const hurtN = () => save.hurt.reduce((a, e) => a + e.n, 0);
 const soldierPool = () => Math.max(0, ALL.filter(active).length * 4 + 2 * tl('11A8') - hurtN());
 const roster = () => ['tung', 'khoa', ...ALL.filter(active).map((c) => c.id)];
 const wonCount = () => CLASSES.filter(isWon).length;
+const allyClsN = () => typeof FACS === 'undefined' ? 0 : Object.keys(FACS).filter((f) => pactOf(f, 'ally')).reduce((n, f) => n + facCls(f).length, 0); // lớp của các phe đang liên minh
+const finalOpen = () => gradeDone(12) || (wonCount() >= 5 && wonCount() + allyClsN() >= 9); // đủ 9 lớp, hoặc ≥5 lớp + đồng minh đủ 9
 const lvOf = (id) => (save.lv[id] && save.lv[id].lv) || 1;
 const xpOf = (id) => (save.lv[id] && save.lv[id].xp) || 0;
 const xpNeed = (lv) => 60 + lv * 40;
@@ -301,6 +303,8 @@ function occCls(id, R, reclaim) { // lớp/trường đang đánh (hoặc đang 
 function raidTick(skip) { // sau mỗi trận lớn: lớp bị đánh mà bỏ mặc 2 trận thì mất; chưa có thì 30% bị đánh
   const R = save.raid;
   if (R) {
+    const rf = R.by && facOf(R.by);
+    if (rf && (pactOf(rf, 'nap') || pactOf(rf, 'ally') || save.vas[rf])) { save.raid = null; return ` ✓ ${FACS[rf].name} giữ lời hiệp ước, rút quân khỏi ${R.id}.`; }
     if (postOf('gn') && Math.random() < .5) { save.raid = null; return ` 🛡 ${HEROES[postOf('gn')].name} (Giữ nhà) dẫn quân đẩy lùi ${occName(R)} khỏi ${R.id}!`; }
     addLoyal(R.id, -5);
     if (++R.n < (loyalOf(R.id) < 20 ? 1 : 2)) return ` ⚠ ${R.id} vẫn đang bị ${occName(R)} đánh. Bỏ mặc thêm 1 trận nữa là mất lớp!`;
@@ -312,14 +316,14 @@ function raidTick(skip) { // sau mỗi trận lớn: lớp bị đánh mà bỏ 
   if (P) { // kế hoạch đã báo trước từ hôm qua
     save.raidPlan = null; const f = P.by && facOf(P.by);
     if (!own.some((c) => c.id === P.id)) return '';
-    if (f && (pactOf(f, 'nap') || pactOf(f, 'ally') || relOf(f) >= 20 || !facAlive(f) || isWon(CLASSES.find((c) => c.id === P.by)))) return ` ✓ ${FACS[f].name} huỷ kế hoạch đánh ${P.id}.`;
+    if (f && (pactOf(f, 'nap') || pactOf(f, 'ally') || save.vas[f] || (relOf(f) >= 20 && !antiOf(f)) || !facAlive(f) || isWon(CLASSES.find((c) => c.id === P.by)))) return ` ✓ ${FACS[f].name} huỷ kế hoạch đánh ${P.id}.`;
     save.raid = { ...P, n: 0 };
-    return ` 🔥 Đúng như tin đồn: ${occName(save.raid)} kéo tới đánh ${P.id}! Về giữ lớp (cửa nháy đỏ), bỏ mặc 2 trận là mất lớp.`;
+    return ` 🔥 Đúng như tin đồn: ${occName(save.raid)}${antiOf(f) ? ` cùng liên quân ${FACS[antiOf(f)].name}` : ''} kéo tới đánh ${P.id}! Về giữ lớp (cửa nháy đỏ), bỏ mặc 2 trận là mất lớp.`;
   }
-  if (own.length < 2 || Math.random() >= .3) return '';
+  if (own.length < 2 || Math.random() >= (save.anti ? .5 : .3)) return '';
   const id = pick(own.flatMap((c) => loyalOf(c.id) < 40 ? [c, c, c] : [c])).id, [school, col] = pick(RIVALS.schools);
-  const foes = CLASSES.filter((c) => !isWon(c) && !save.truce[c.id] && classState(c) !== 'soon' && (() => { const f = facOf(c.id); return !f || (!pactOf(f, 'nap') && !pactOf(f, 'ally') && relOf(f) < 15); })());
-  const by = foes.length && Math.random() < .75 ? pick(foes.flatMap((c) => relOf(facOf(c.id)) <= -50 ? [c, c] : [c])).id : null;
+  const foes = CLASSES.filter((c) => !isWon(c) && !save.truce[c.id] && classState(c) !== 'soon' && (() => { const f = facOf(c.id); return !f || (!pactOf(f, 'nap') && !pactOf(f, 'ally') && !save.vas[f] && (relOf(f) < 15 || antiOf(f))); })());
+  const by = foes.length && Math.random() < .75 ? pick(foes.flatMap((c) => antiOf(facOf(c.id)) ? [c, c, c] : relOf(facOf(c.id)) <= -50 ? [c, c] : [c])).id : null;
   save.raidPlan = { id, by, school, col, style: pick(RIVALS.styles) };
   return ` ⚠ Tin đồn: ${occName(save.raidPlan)} đang chuẩn bị đánh ${id} sau trận lớn tới.` + (by ? ` Lấy lòng ${FACS[facOf(by)].name} (quan hệ ≥ 20) hoặc ký không xâm phạm để ngăn.` : ' Chuẩn bị về giữ lớp.');
 }
@@ -1719,7 +1723,7 @@ function enterHub() {
   }
   initFacs(); spawnRoamers(); updateFac(); updateDecor(); spawnAlley(); alleyIn = player.pos.x > 28.7; fadeFloors();
   if (finalRing) { HUB.group.remove(finalRing); finalRing.geometry.dispose(); finalRing = null; }
-  if (gradeDone(12) && !save.final && !isWon(LONG)) { // Hắc Long Hội đứng giữ giữa sân
+  if (finalOpen() && !save.final && !isWon(LONG)) { // Hắc Long Hội đứng giữ giữa sân
     finalRing = new THREE.Mesh(new THREE.RingGeometry(2.6, 3, 40), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: .6, side: THREE.DoubleSide, depthWrite: false }));
     finalRing.rotation.x = -Math.PI / 2; finalRing.position.set(FINAL_AT.x, .05, FINAL_AT.z); HUB.group.add(finalRing);
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, x = FINAL_AT.x + Math.cos(a) * 3.8, z = FINAL_AT.z + Math.sin(a) * 3.8;
@@ -2077,7 +2081,7 @@ function doorPrompt(d) {
   if (c === LONG) {
     if (st === 'won') return ['[J] Lên sân thượng tỉ thí lại với Long', false];
     if (st === 'open') return ['[J] Lên sân thượng – Long "Hắc Long" đang chờ', false];
-    return [save.left.length ? `🔒 Gom lại anh em trước – còn ${save.left.length} người bỏ phe` : gradeDone(12) ? '🔒 Hắc Long Hội chiếm giữa sân – thắng trận chung kết ở vòng đỏ trước' : `🔒 Cửa sân thượng khoá – thu phục đủ 9 lớp (${wonCount()}/9)`, true];
+    return [save.left.length ? `🔒 Gom lại anh em trước – còn ${save.left.length} người bỏ phe` : finalOpen() ? '🔒 Hắc Long Hội chiếm giữa sân – thắng trận chung kết ở vòng đỏ trước' : `🔒 Cửa sân thượng khoá – thu phục đủ 9 lớp (${wonCount()}/9)` + (wonCount() >= 5 ? ` hoặc liên minh cho đủ (đồng minh ${allyClsN()} lớp)` : ''), true];
   }
   if (save.raid && save.raid.id === c.id) return [`🔥 [J] Về giữ ${c.id} – ${occName(save.raid)} đang đánh!`, false];
   if (save.lost[c.id]) return [`⚠ [J] Giành lại ${c.id} – ${occName(save.lost[c.id])} đang chiếm`, false];
@@ -2353,13 +2357,13 @@ function startBattle(c) {
   const sw = !!STYLE[c.style].swarm, traitor = c.id === '11A8' && !!save.betray;
   const queue = Math.round((5 + army * .75) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1) * (save.weak[c.id] ? .7 : 1) * (traitor ? 1.3 : 1) * (c === FINAL ? 1.5 : 1)); // tổng đàn em (bớt 30% nếu đã đánh bật đầu gấu ngoài sân)
   battle = { cls: c, queue, q0: queue, maxAlive: 0, sw, lt: false, heroRes: save.team.slice(3).filter((id) => HEROES[id] && id !== c.defId), heroSlot: 4, ltRes, ltSlot: LT_CALL,
-    helpers: c.def ? [] : helpersOf(c.id), bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: c === FINAL ? !save.final : !isWon(c) && !c.def, traitor, lt: !!c.def, duels: 0, barkT: 3, miniT: 8, fameD: 0, shame: 0, furyT: 0,
+    helpers: c.def ? defHelpers(c) : helpersOf(c.id), bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: c === FINAL ? !save.final : !isWon(c) && !c.def, traitor, lt: !!c.def, duels: 0, barkT: 3, miniT: 8, fameD: 0, shame: 0, furyT: 0,
     mor: [100, 100], openT: 2.8, flankOn: !c.def && (c === FINAL || Math.random() < .5), flank: false, help: false };
   enemyCap();
   mode = 'battle'; setHud('battle'); show('bossBar', false);
   const early = !c.def && (c === LONG || STYLE[c.style].cmd); // lớp trưởng và trùm trường ra mặt ngay từ đầu
   if (early) spawnBoss(c, ...bp(0, -10));
-  if (!c.def && c !== LONG && c !== FINAL) allyHelper();
+  if (!c.def) allyHelper(c === LONG || c === FINAL);
   for (let i = 0; i < Math.min(battle.maxAlive, battle.queue); i++) spawnMember();
   battle.queue = Math.max(0, battle.queue - battle.maxAlive);
   battle.bread = save.items.bread > 0;
@@ -2544,6 +2548,10 @@ function finishBattle(win) {
   $('end').classList.toggle('finale', c === LONG && first);
   const gain = Math.round((win ? 60 + (c.grade - 10) * 20 : 20) * (1 + .1 * tl('10A1')) * (postOf('qs') ? 1.15 : 1)), ups = [], lv0 = lvOf('phong');
   if (first) { if (c === FINAL) save.final = 1; else save.won.push(c.id); }
+  let meritT = '';
+  if (win && (c === LONG || c === FINAL) && battle.allies) for (const f of battle.allies) { save.merit[f] = (save.merit[f] || 0) + 1; addRel(f, 10); }
+  if (first && c === LONG) { const fs = Object.keys(save.merit).filter((f) => facAlive(f)); for (const f of fs) { save.vas[f] = 'merit'; delete save.pact[f]; }
+    if (fs.length) meritT = `\n\n${fs.map((f) => FACS[f].name).join(', ')} góp công hạ Long nên thành CHƯ HẦU CÓ CÔNG: vẫn giữ lớp của mình, nộp cống ít hơn nhưng hay đòi quyền lợi — phật ý là dễ nổi loạn.`; }
   for (const id of ['phong', ...save.team]) if (HEROES[id] && giveXp(id, gain)) ups.push(`${HEROES[id].name} lên cấp ${lvOf(id)}!`);
   persist();
   let t;
@@ -2551,7 +2559,7 @@ function finishBattle(win) {
     const names = roster().map((id) => HEROES[id].name.replace(/ ".*"/, '')).join(', ');
     t = `Long "Hắc Long" cúi đầu. Từ hôm nay cả trường chung một phe — phe của Phong.\n\n` +
       `Phong cấp ${lvOf('phong')} · Thắng ${save.wins} trận, thua ${save.losses} · Combo cao nhất ${save.best}\n` +
-      `Tướng (${roster().length}): ${names}\nLính: ${soldierPool()}\n\nLong đã gia nhập làm tướng. Bạn vẫn có thể dạo sân trường và đấu tập lại với mọi lớp.`;
+      `Tướng (${roster().length}): ${names}\nLính: ${soldierPool()}\n\nLong đã gia nhập làm tướng. Bạn vẫn có thể dạo sân trường và đấu tập lại với mọi lớp.` + meritT;
   } else if (win) {
     t = first && c === FINAL ? 'Hắc Long Hội tan tác giữa sân, cả trường đứng xem. Cửa SÂN THƯỢNG đã mở — Long đang chờ.' : first && battle.traitor ? `Cường hối lỗi quay về! 11A8 lại theo phe bạn, cùng 4 lính và 2 phó tướng.` : first ? `Lớp ${c.id} (${c.name}) đã về phe bạn! ${c.boss} gia nhập làm tướng, cùng 4 lính mới.` : `Đấu tập với ${c === LONG ? 'Long trên sân thượng' : c.id} xong.`;
     t += ` Combo cao nhất: ${bestCombo}.`;
@@ -3073,9 +3081,33 @@ function initZones() { for (const k in ZONES) if (!save.zones[k]) { const o = ZO
 function zoneAt(P) { for (const k in ZONES) { const Z = ZONES[k]; if (Math.hypot(P.x - Z[1], P.z - Z[2]) < Z[4]) return k; } return null; }
 function strengthMul(id) { const c = CLASSES.find((x) => x.id === id); if (!c || isWon(c)) return 1; return clamp(1 + (save.power[id] || 0) + .05 * (zonesOf(id) - 1) - (save.tired && save.tired[facOf(id)] ? .08 : 0), .8, 1.45); }
 const pctTxt = (id) => { const v = Math.round((strengthMul(id) - 1) * 100); return v ? `${v > 0 ? '+' : ''}${v}%` : '±0%'; };
-function helpersOf(id) { // chư hầu và đồng minh ra trợ chiến
-  const f = facOf(id); if (!f || relOf(f) > -50) return []; // phe thù địch: một đầu gấu cùng phe tới trợ chiến
-  return facCls(f).filter((c) => c.id !== id && classState(c) !== 'soon').slice(0, 1);
+function helpersOf(id) { // phe thù địch: một đầu gấu cùng phe; liên minh chống Phong: thủ lĩnh phe kia
+  const f = facOf(id); if (!f) return [];
+  const H = relOf(f) > -50 ? [] : facCls(f).filter((c) => c.id !== id && classState(c) !== 'soon').slice(0, 1);
+  const g = antiOf(f), L = g && facLeader(g); if (L && L.id !== id) H.push(L);
+  return H;
+}
+// ---------- Liên minh chống Phong: Phong quá mạnh thì hai phe bắt tay ----------
+const antiOf = (f) => { const A = save.anti; return A && f && (A.a === f || A.b === f) ? (A.a === f ? A.b : A.a) : null; };
+const phongStrong = () => wonCount() >= 5 || save.fame >= 250;
+function defHelpers(c) { // bị liên quân đánh lớp: thủ lĩnh phe kia kéo tới cùng
+  const R = save.raid && save.raid.id === c.defId ? save.raid : save.lost[c.defId], g = R && R.by && antiOf(facOf(R.by)), L = g && facLeader(g);
+  return L ? [L] : [];
+}
+function antiEnd(why) { const A = save.anti; save.anti = null; return A ? facNews(`Liên minh ${FACS[A.a].name} – ${FACS[A.b].name} chống Phong tan vỡ${why ? ': ' + why : ''}.`) : ''; }
+function antiTick() {
+  const A = save.anti;
+  if (A) {
+    if (!facAlive(A.a) || !facAlive(A.b) || save.vas[A.a] || save.vas[A.b]) return antiEnd('một phe không còn đứng vững');
+    if (--A.d <= 0) return antiEnd('hết hạn, hai phe lại nghi kỵ nhau');
+    return '';
+  }
+  if (!phongStrong() || isWon(LONG)) return '';
+  const fs = Object.keys(FACS).filter((f) => facAlive(f) && !save.vas[f] && !pactOf(f, 'nap') && !pactOf(f, 'ally'));
+  if (fs.length < 2 || Math.random() >= .35) return '';
+  const a = pick(fs), b = pick(fs.filter((x) => x !== a));
+  save.anti = { a, b, d: 6 };
+  return facNews(`${FACS[a].name} và ${FACS[b].name} bắt tay chống Phong (6 ngày)! Đánh lớp phe này sẽ gặp cả quân phe kia, hai phe sẽ cùng đánh lớp của Phong. Phá bằng ly gián hoặc ký hiệp ước riêng với một phe.`);
 }
 function spawnHelper(h, x, z) {
   const s = STYLE[h.style], g = gradeMul(h.grade) * HARD * .85;
@@ -3129,10 +3161,10 @@ function initFacs() {
 }
 function facNews(t) { save.news.unshift(`Ngày ${save.day}: ${t}`); save.news = save.news.slice(0, 8); return ` 📢 ${t}`; }
 function facWar() { // các phe tự đánh nhau giành khu / lớp
-  const alive = Object.keys(FACS).filter(facAlive); if (alive.length < 2) return '';
-  let A = pick(alive), B = pick(alive.filter((x) => x !== A));
-  if (save.sow && alive.includes(save.sow.a) && alive.includes(save.sow.b)) { A = save.sow.a; B = save.sow.b; }
-  save.sow = null;
+  const alive = Object.keys(FACS).filter((f) => facAlive(f) && !save.vas[f]); if (alive.length < 2) return '';
+  let A = pick(alive), B = pick(alive.filter((x) => x !== A && antiOf(A) !== x)), t0 = '';
+  if (save.sow && alive.includes(save.sow.a) && alive.includes(save.sow.b)) { A = save.sow.a; B = save.sow.b; if (antiOf(A) === B) t0 = antiEnd('Phong ly gián, hai phe quay ra đánh nhau'); }
+  save.sow = null; if (!B) return '';
   const zB = Object.keys(ZONES).filter((k) => facOf(save.zones[k]) === B), cB = facCls(B).filter((c) => classState(c) !== 'won');
   const pA = facStr(A) / (facStr(A) + facStr(B) || 1) + (pactOf(A, 'ally') ? .15 : 0) - (pactOf(B, 'ally') ? .15 : 0);
   const win = Math.random() < pA, W = win ? A : B, L = win ? B : A;
@@ -3140,16 +3172,16 @@ function facWar() { // các phe tự đánh nhau giành khu / lớp
   const lead = facLeader(W);
   if (zB.length && (Math.random() < .6 || cB.length < 2) && win) {
     const k = pick(zB); save.zones[k] = lead.id;
-    return facNews(`${FACS[A].name} đánh ${FACS[B].name}, chiếm khu ${ZONES[k][0]}.`);
+    return t0 + facNews(`${FACS[A].name} đánh ${FACS[B].name}, chiếm khu ${ZONES[k][0]}.`);
   }
-  if (!win) return facNews(`${FACS[A].name} đánh ${FACS[B].name} nhưng bị đẩy lùi. Cả hai phe đều mệt (yếu đi 2 ngày).`);
+  if (!win) return t0 + facNews(`${FACS[A].name} đánh ${FACS[B].name} nhưng bị đẩy lùi. Cả hai phe đều mệt (yếu đi 2 ngày).`);
   if (cB.length >= 1) {
     const c = pick(cB); save.fac[c.id] = W; for (const k in ZONES) if (save.zones[k] === c.id) save.zones[k] = lead.id;
-    let t = facNews(`${FACS[W].name} đánh bại ${c.id} — ${c.boss} và cả lớp chuyển sang ${FACS[W].name}.`);
+    let t = t0 + facNews(`${FACS[W].name} đánh bại ${c.id} — ${c.boss} và cả lớp chuyển sang ${FACS[W].name}.`);
     if (!facAlive(L)) t += facNews(`${FACS[L].name} bị xoá sổ khỏi Hắc Long!`);
     return t;
   }
-  return '';
+  return t0;
 }
 function facTick() { // sau mỗi trận lớn
   initFacs(); save.vassal = {}; save.ally = null; // hệ thống phe thay cho chư hầu/liên minh từng lớp
@@ -3157,6 +3189,7 @@ function facTick() { // sau mỗi trận lớn
   for (const f in save.tired) if (--save.tired[f] <= 0) delete save.tired[f];
   for (const f in save.pact) for (const k in save.pact[f]) if (--save.pact[f][k] <= 0) { delete save.pact[f][k]; if (facAlive(f)) t += ` Hiệp ước ${PACT[k][0]} với ${FACS[f].name} hết hạn.`; }
   if (save.sow || Math.random() < .45) t += facWar();
+  t += antiTick();
   for (const f in FACS) if (facAlive(f) && !pactOf(f, 'nap') && !pactOf(f, 'ally')) { const v = relOf(f), d = v > FACS[f].rel0 ? -2 : v < FACS[f].rel0 ? 2 : 0; if (d) addRel(f, d); } // quan hệ trôi dần về mặc định
   return t;
 }
@@ -3174,7 +3207,7 @@ function breakPact(f, k) { // phá hiệp ước: mất uy tín với mọi phe
 function facMenu2() {
   const rows = Object.keys(FACS).map((f) => { const F = FACS[f], L = facLeader(f);
     return [F.name, facAlive(f) ? `Thủ lĩnh ${L.boss} (${L.id}) · ${facCls(f).map((c) => c.id).join(', ')} · ${relTxt(relOf(f))} (${relOf(f)})` : 'Đã tan rã', () => factionMenu(f)]; });
-  menuOpen('CÁC PHE TRONG TRƯỜNG', `Ba phe tranh nhau từng lớp, từng khu mỗi ngày. Điểm quan hệ với Phong từ −100 tới 100. Quỹ ${save.fund}.` + (save.news.length ? ' Tin mới: ' + save.news[0] : ''),
+  menuOpen('CÁC PHE TRONG TRƯỜNG', `Ba phe tranh nhau từng lớp, từng khu mỗi ngày. Điểm quan hệ với Phong từ −100 tới 100. Quỹ ${save.fund}.` + (save.anti ? ` ⚔ ${FACS[save.anti.a].name} + ${FACS[save.anti.b].name} đang liên minh chống Phong (${save.anti.d} ngày).` : '') + (save.news.length ? ' Tin mới: ' + save.news[0] : ''),
     [...rows.map(([n, d, fn]) => [`${n} — ${d}`, fn]), ['ĐÓNG', () => {}, true]]);
 }
 function factionMenu(f) {
@@ -3183,6 +3216,8 @@ function factionMenu(f) {
   const P = save.pact[f] || {}, zs = Object.keys(ZONES).filter((k) => facOf(save.zones[k]) === f).map((k) => ZONES[k][0]);
   let info = `${F.way}. Thủ lĩnh ${L.boss} (${L.id}). Lớp: ${facCls(f).map((c) => c.id).join(', ')}. Khu: ${zs.join(', ') || 'không'}. Sức mạnh ${facStr(f).toFixed(1)}${save.tired[f] ? ' (đang mệt)' : ''}. Quan hệ: ${relTxt(v)} (${v}).`;
   const has = Object.keys(P).map((k) => `${PACT[k][0]} còn ${P[k]} ngày`); if (has.length) info += ' Hiệp ước: ' + has.join(', ') + '.';
+  if (antiOf(f)) info += ` ĐANG LIÊN MINH CHỐNG PHONG với ${FACS[antiOf(f)].name} (còn ${save.anti.d} ngày): ký hiệp ước riêng hoặc ly gián để phá.`;
+  if (save.vas[f]) info += ' CHƯ HẦU CÓ CÔNG của Phong (góp công hạ Long).';
   if (v <= -50) info += ' Thù địch: đánh lớp nào của phe này cũng có đầu gấu cùng phe tới trợ chiến.';
   const gift = f === 'tren' ? 18 : 12;
   items.push([`TẶNG QUỸ (−30) · +${gift} quan hệ`, () => { if (save.fund < 30) { banner('Không đủ 30 quỹ', 1.5); return; } save.fund -= 30; addRel(f, gift); persist(); factionMenu(f); }]);
@@ -3192,7 +3227,7 @@ function factionMenu(f) {
     else if (v < need) items.push([`🔒 ${nm.toUpperCase()} (cần quan hệ ${need})`, () => banner(`Quan hệ với ${F.name} phải từ ${need}`, 2)]);
     else items.push([`KÝ ${nm.toUpperCase()} ${days} NGÀY` + (cost ? ` (−${cost})` : ''), () => {
       if (save.fund < cost) { banner(`Cần ${cost} quỹ`, 1.5); return; }
-      save.fund -= cost; (save.pact[f] = save.pact[f] || {})[k] = days; addRel(f, 5); persist();
+      save.fund -= cost; (save.pact[f] = save.pact[f] || {})[k] = days; addRel(f, 5); if (antiOf(f)) antiEnd(`${F.name} ký hiệp ước riêng với Phong`); persist();
       banner({ nap: `${F.name} hứa không đánh lớp phe mình; Phong cũng không được gây sự với lớp của họ.`, pass: `Đi qua khu của ${F.name} không bị chặn.`, ally: `Liên minh! Mỗi trận lớn có một đầu gấu ${F.name} tới đánh cùng.` }[k], 3); factionMenu(f); }]);
   }
   const others = Object.keys(FACS).filter((g) => g !== f && facAlive(g));
@@ -3202,11 +3237,16 @@ function factionMenu(f) {
   items.push(['QUAY LẠI', facMenu2, true]);
   menuOpen(`PHE ${F.name}`, info, items);
 }
-function allyHelper() { // liên minh: một đầu gấu phe đồng minh vào trận đánh cùng
+function allyHelper(big) { // liên minh: một đầu gấu phe đồng minh vào trận; trận chung kết / Long: thủ lĩnh mọi phe đồng minh + 3 đàn em
   const fs = Object.keys(FACS).filter((f) => pactOf(f, 'ally') && facAlive(f) && f !== facOf(battle.cls.id)); if (!fs.length) return;
-  const c = facLeader(pick(fs)), [x, z] = bp(-3, 9);
-  const h = new Fighter({ ...heroOpts(c.id), slot: 3, x, z, face: Math.PI }); h.makeLabel(`${c.boss} · ${FACS[facOf(c.id)].short}`, hex(FACS[facOf(c.id)].col));
-  banner(`Đồng minh ${FACS[facOf(c.id)].name}: ${c.boss} tới đánh cùng!`, 2);
+  battle.allies = big ? fs.slice() : [];
+  (big ? fs : [pick(fs)]).forEach((f, i) => {
+    const c = facLeader(f), [x, z] = bp(-3 + i * 6, 9), F = FACS[f];
+    const h = new Fighter({ ...heroOpts(c.id), slot: 3, x, z, face: Math.PI }); h.makeLabel(`${c.boss} · ${F.short}`, hex(F.col));
+    if (big) for (let k = 0; k < 3; k++) { const [mx, mz] = bp(-4 + i * 6 + k * 1.2, 10.5);
+      new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + k, face: Math.PI, x: mx, z: mz, look: { ...memberLook(c), band: F.col } }); }
+    banner(`Đồng minh ${F.name}: ${c.boss}${big ? ' cùng 3 đàn em' : ''} tới đánh cùng!`, 2);
+  });
 }
 function zoneBlock(k) {
   const Z = ZONES[k], o = save.zones[k], c = CLASSES.find((x) => x.id === o), P = player.pos;
@@ -3247,6 +3287,8 @@ function joinClass(c, loyal, how) { // thu phục không qua trận lớn: vẫn
 }
 function attackCls(d) { // gây sự với lớp đang đình chiến = phá đình chiến
   const id = d.cls.id, f = facOf(id), pk = f && !isWon(d.cls) && ['nap', 'ally'].find((k) => pactOf(f, k));
+  if (f && save.vas[f] && !isWon(d.cls)) { menuOpen(`ĐÁNH CHƯ HẦU CÓ CÔNG?`, `${FACS[f].name} từng góp công hạ Long. Gây sự với ${id} là bội ơn: ${FACS[f].name} hết làm chư hầu, quan hệ −40, các phe khác −15, danh tiếng −15.`,
+    [['ĐÁNH LUÔN', () => { delete save.vas[f]; addRel(f, -40); for (const g in FACS) if (g !== f) addRel(g, -15); const t = facNews(`Phong trở mặt đánh chư hầu có công ${FACS[f].name}.`) + fameChange(-15); persist(); banner(t.trim(), 3); openSelect(d); }], ['THÔI', () => {}, true]]); return; }
   if (pk) { menuOpen(`XÉ HIỆP ƯỚC VỚI ${FACS[f].name}?`, `${id} thuộc ${FACS[f].name}, đang có hiệp ước ${PACT[pk][0]}. Gây sự là xé hiệp ước: ${FACS[f].name} −40, các phe khác −15, danh tiếng −10.`,
     [['XÉ, ĐÁNH LUÔN', () => { const t = breakPact(f, pk); persist(); banner(t.trim(), 3); openSelect(d); }], ['THÔI', () => {}, true]]); return; }
   if (!save.truce[id]) { openSelect(d); return; }
@@ -3448,7 +3490,7 @@ function gossip() {
   if (n) L.push(`Phe Phong có ${n}/9 lớp rồi.`);
   if (save.raid) L.push(`${occName(save.raid)} đang đánh ${save.raid.id} kìa!`);
   if (save.ally) L.push(`${save.ally.a} với ${save.ally.b} bắt tay nhau chống Phong đấy.`);
-  if (gradeDone(12) && !isWon(LONG)) L.push(save.final ? 'Long đang chờ trên sân thượng…' : 'Hắc Long Hội kéo xuống giữa sân rồi kìa!');
+  if (finalOpen() && !isWon(LONG)) L.push(save.final ? 'Long đang chờ trên sân thượng…' : 'Hắc Long Hội kéo xuống giữa sân rồi kìa!');
   if (save.stu.scared.length) L.push('Nghe bảo phe Phong cũng ép tiền học sinh… thất vọng ghê.');
   return pick(L);
 }
@@ -3674,7 +3716,7 @@ $('startBtn').onclick = () => {
   initAudio(); if (ac && ac.state === 'suspended') ac.resume();
   show('title', false); mode = 'hub'; setHud('hub'); playMusic('hub');
   for (const k in pressed) delete pressed[k];
-  const hint = () => banner(save.won.length ? (gradeDone(12) && !isWon(LONG) ? (save.final ? 'Sân thượng đang chờ — cửa đen góc dãy khối 11' : 'Hắc Long Hội chiếm giữa sân — tới vòng đỏ để đánh trận chung kết') : 'Tiếp tục thống nhất Hắc Long!') : 'Khối 10 ở dãy nhà bên trái — tới cửa lớp để gây sự!', 3);
+  const hint = () => banner(save.won.length ? (finalOpen() && !isWon(LONG) ? (save.final ? 'Sân thượng đang chờ — cửa đen góc dãy khối 11' : 'Hắc Long Hội chiếm giữa sân — tới vòng đỏ để đánh trận chung kết') : 'Tiếp tục thống nhất Hắc Long!') : 'Khối 10 ở dãy nhà bên trái — tới cửa lớp để gây sự!', 3);
   if (!save.seen.intro && !save.won.length) { save.seen.intro = 1; persist(); talk(STORY.intro, hint); } else hint();
 };
 $('musTitle').onclick = () => { initAudio(); setMusic(!musicOn); };
@@ -3747,5 +3789,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = {
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; },
-  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
+  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };
