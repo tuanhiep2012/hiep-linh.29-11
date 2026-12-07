@@ -216,6 +216,13 @@
    - `finishInvasion`: thắng → +60 quỹ, +1 trà sữa, +1 bánh mì, +2 lính, danh tiếng +25, 120 XP; phe đánh cùng quan hệ +12, chư hầu trung thành +10; lớp phe mình +6; liên minh chống Phong tan rã. Thua → như bỏ mặc (trừ danh tiếng −10 tính riêng).
    - Bot: bot21 (2 nhánh huy động, đợt 1 → đợt 2 → trùm → kết, bỏ mặc), không lỗi trang.
 
+53. **Đồng phục chung, phân biệt bằng phụ kiện** (user chọn: thêm áo khoác trường xanh đen; phe = màu, lớp = món; phe Phong bỏ chọn áo, giữ khăn + phù hiệu; mỗi trường ngoài một bộ):
+   - `UNI_HL` (sơ mi trắng, áo khoác 0x1e2a44, quần 0x1b2233) cho mọi người trong trường: Phong, lính, tướng, đầu gấu, Hắc Long, học sinh, người sinh hoạt.
+   - Phụ kiện `look.acc` + `look.accCol`, vẽ trong `makeChar`: băng đô, băng tay, mũ lưỡi trai, khăn quàng cổ, cà vạt, kính râm, khẩu trang, băng cổ tay (`ACCS`). Món theo lớp (`accOf` – thứ tự trong CLASSES), Long/Hắc Long khăn quàng. Màu `accColOf`: phe Phong = màu khăn phe, 3 phe = màu phe (lấy lúc sinh ra nên đổi theo lãnh thổ), lớp chưa phe = màu lớp, Hắc Long đỏ đen `HL_ACC`.
+   - `heroLook(id)`: tướng chưa theo Phong (thủ lĩnh phe đánh cùng, Long khi chưa bị hạ) mang màu phe cũ. `uniLook` không đổi áo nữa: chỉ phụ kiện màu khăn + phù hiệu sau lưng. Tủ đồng phục bỏ mục áo khoác; màu khăn bỏ xanh dương/cam (trùng màu phe), thêm xanh lá, hồng.
+   - `SCHOOL_UNI`: Bến Sông (sơ mi xanh nhạt, áo khoác xanh biển), Kỹ Thuật (sơ mi kaki, không áo khoác), Thiết Lĩnh (xám), Cầu Sắt (tím). Thành viên phụ kiện ngẫu nhiên màu nhấn của trường, trùm/phó tướng khăn quàng. Dùng cho kẻ thách đấu, trường kéo quân, Thiết Lĩnh tạt sườn chung kết.
+   - Người ngoài trường (Bão, giang hồ trong nhiệm vụ) vẫn mặc đồ riêng.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

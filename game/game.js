@@ -147,23 +147,42 @@ const ltStats = (base, ref) => ({ ...base, hp: ref.hp * 2.5 * base.hp / 150, atk
 const SKINS = [0xe8b98f, 0xd9a77c, 0xc9976c];
 const HAIRS = [0x111111, 0x111111, 0x3a2a1a, 0xd9b43a, 0xa8452a];
 const BAND = 0xc8141d; // khăn đỏ = người phe mình
-const LOOK_PLAYER = { shirt: 0xf2f2f2, jacket: 0x1b1b24, pants: 0x1b1b24, skin: 0xe8b98f, hair: 0x111111, band: BAND };
-const memberLook = (c) => ({ shirt: 0xeeeeee, jacket: c.color, pants: 0x22252e, skin: pick(SKINS), hair: pick(HAIRS) });
-const bossLook = (c) => ({ shirt: c === LONG ? 0x1a1a1a : 0xeeeeee, jacket: c.color, pants: 0x18181c, skin: SKINS[1], hair: c.hair, scale: c.scale || 1.12, longHair: c.female });
-const factionLook = () => ({ shirt: 0xeeeeee, jacket: 0x1b1b24, pants: 0x1b1b24, skin: pick(SKINS), hair: pick(HAIRS), band: BAND, faction: true });
+// Đồng phục: cả THPT Hắc Long mặc sơ mi trắng + áo khoác trường xanh đen; phân biệt bằng phụ kiện (màu = phe, món = lớp)
+const UNI_HL = { shirt: 0xf2f2f2, jacket: 0x1e2a44, pants: 0x1b2233 }, HL_ACC = 0xa01818; // Hắc Long Hội: phụ kiện đỏ đen
+const ACCS = ['band', 'arm', 'cap', 'scarf', 'tie', 'glasses', 'mask', 'wrist'];
+const ACC_NAME = { band: 'băng đô', arm: 'băng tay', cap: 'mũ lưỡi trai', scarf: 'khăn quàng cổ', tie: 'cà vạt', glasses: 'kính râm', mask: 'khẩu trang', wrist: 'băng cổ tay' };
+// trường ngoài: [sơ mi, áo khoác (0 = không), quần, màu phụ kiện]
+const SCHOOL_UNI = { 'THPT Bến Sông': [0xcfe4f0, 0x2a6a8a, 0x1f3a4a, 0xf0f0f0], 'THPT Kỹ Thuật': [0x9a7a3a, 0, 0x4a3a1a, 0x222222],
+  'THPT Thiết Lĩnh': [0x8a8a8a, 0x3a3a3a, 0x262626, 0xd02020], 'Trường nghề Cầu Sắt': [0x6a2a6a, 0x3f1a3f, 0x3f1a3f, 0xffc81a] };
+const accOf = (c) => c === LONG || c === FINAL ? 'scarf' : ACCS[Math.max(0, CLASSES.indexOf(c)) % ACCS.length];
+function accColOf(c) { // màu phụ kiện = phe đang giữ lớp đó
+  if (c === LONG || c === FINAL) return HL_ACC;
+  if (c.home || isWon(c)) return save.uni.band;
+  const f = facOf(c.id); return f ? FACS[f].col : c.color;
+}
+function schoolLook(c, o, boss) {
+  const sk = c.school || (c.inv ? c.id : null);
+  if (sk && SCHOOL_UNI[sk]) { const [sh, j, p, a] = SCHOOL_UNI[sk]; return { ...o, shirt: sh, jacket: j || (boss ? p : 0), pants: p, acc: boss ? 'scarf' : pick(['band', 'cap', 'wrist', 'arm', 'mask']), accCol: a }; }
+  if (!ALL.includes(c) && c !== FINAL) return { ...o, shirt: 0xeeeeee, jacket: c.color, pants: 0x22252e }; // người ngoài trường (Bão, giang hồ…): đồ riêng
+  return { ...o, ...UNI_HL, acc: accOf(c), accCol: accColOf(c) };
+}
+const LOOK_PLAYER = { ...UNI_HL, skin: 0xe8b98f, hair: 0x111111, band: BAND };
+const memberLook = (c) => schoolLook(c, { skin: pick(SKINS), hair: pick(HAIRS) }, false);
+const bossLook = (c) => schoolLook(c, { skin: SKINS[1], hair: c.hair, scale: c.scale || 1.12, longHair: c.female }, true);
+const factionLook = () => ({ ...UNI_HL, skin: pick(SKINS), hair: pick(HAIRS), band: BAND, faction: true });
 const HEROES = {
   phong: { name: 'Phong', desc: 'Nhân vật chính', look: LOOK_PLAYER, skill: 'Combo 3 đòn · Cuồng Phong Cước',
     base: { hp: 100, atk: 10, def: 8, spd: 12, sta: 10, spi: 12 }, grow: { hp: 8, atk: 1, def: .8, spd: .3, sta: .8, spi: .8 } },
   tung: { name: 'Tùng Béo', desc: 'Bạn mới quen', atks: ['b_heavy'], skill: 'Đấm nặng, hất ngã',
-    look: { shirt: 0xf2f2f2, jacket: 0x6b4a2a, pants: 0x22252e, skin: 0xd9a77c, hair: 0x111111, scale: 1.18, band: BAND },
+    look: { ...UNI_HL, skin: 0xd9a77c, hair: 0x111111, scale: 1.18, band: BAND, acc: 'wrist' },
     base: { hp: 125, atk: 12, def: 11, spd: 7, sta: 8, spi: 9 }, grow: { hp: 11, atk: 1.1, def: 1.1, spd: .2, sta: .6, spi: .5 } },
   khoa: { name: 'Khoa Kính', desc: 'Bạn mới quen', atks: ['b_jab'], chain: 1, skill: 'Đấm liên hoàn 2 phát',
-    look: { shirt: 0xf2f2f2, jacket: 0x2a4a3a, pants: 0x22252e, skin: 0xe8b98f, hair: 0x3a2a1a, glasses: true, band: BAND },
+    look: { ...UNI_HL, skin: 0xe8b98f, hair: 0x3a2a1a, glasses: true, band: BAND, acc: 'tie' },
     base: { hp: 80, atk: 8, def: 6, spd: 12, sta: 11, spi: 8 }, grow: { hp: 6, atk: .8, def: .5, spd: .4, sta: .9, spi: .6 } },
 };
 const SKILL_KEYS = ['atks', 'chain', 'dodge', 'block', 'weapon', 'swarm', 'cmd', 'armor', 'counter', 'chalk'];
 for (const c of ALL) {
-  const s = STYLE[c.style], h = HEROES[c.id] = { name: c.boss, desc: `${c.id} · ${c.name}`, look: { ...bossLook(c), band: BAND }, base: s.base, grow: GROW, skill: s.skill };
+  const s = STYLE[c.style], h = HEROES[c.id] = { name: c.boss, desc: `${c.id} · ${c.name}`, look: { ...UNI_HL, skin: SKINS[1], hair: c.hair, scale: c.scale || 1.12, longHair: c.female, acc: accOf(c), band: BAND }, base: s.base, grow: GROW, skill: s.skill };
   for (const k of SKILL_KEYS) h[k] = s[k];
 }
 
@@ -223,7 +242,8 @@ function addBond(id, why) { // +1 tim (tối đa 5)
   return true;
 }
 const battleStats = (id) => { const st = heroStats(id), b = bondOf(id) >= 5 ? 1.15 : 1, o = save.homeLv >= 3 && postKeyOf(id) ? 1.1 : 1; st.hp *= TUONG.hp * b * o; st.atk *= TUONG.atk * b * o * (postOf('tp') === id ? 1.15 : 1); return teamBonus(st, id === 'phong'); }; // mọi tướng, kể cả Phong, vẫn mạnh thêm theo cấp
-const heroOpts = (id) => { const h = HEROES[id], o = { sig: save.quest[id] && QUEST[id] ? QUEST[id].sig : null, team: 0, hero: true, heroId: id, name: h.name, look: h.look, st: battleStats(id), weaponDur: 99, cd: [.9, 1.6] }; for (const k of SKILL_KEYS) o[k] = h[k]; return o; };
+const heroLook = (id) => { const h = HEROES[id], c = ALL.find((x) => x.id === id); return c && !c.home && !isWon(c) ? { ...h.look, band: undefined, accCol: accColOf(c) } : h.look; }; // chưa theo Phong: phụ kiện màu phe cũ
+const heroOpts = (id) => { const h = HEROES[id], o = { sig: save.quest[id] && QUEST[id] ? QUEST[id].sig : null, team: 0, hero: true, heroId: id, name: h.name, look: heroLook(id), st: battleStats(id), weaponDur: 99, cd: [.9, 1.6] }; for (const k of SKILL_KEYS) o[k] = h[k]; return o; };
 const scaleSt = (st, m) => { const o = { ...st }; for (const k of ['hp', 'atk', 'def']) o[k] *= m; return o; };
 const soldierStats = () => teamBonus(scaleSt(SOLDIER, 1 + (lvOf('phong') - 1) * .04));
 const gradeMul = (g) => 1 + (g - 10) * .2;
@@ -1023,8 +1043,8 @@ function blind() { blindT = 1.1; $('blind').style.opacity = 1; }
 // ---------- Nhân vật khối vuông ----------
 const uniBand = () => save.uni.band;
 function uniLook(look) {
-  const U = save.uni, full = look === LOOK_PLAYER || look.faction;
-  return { ...look, band: U.band, emblem: U.emblem, jacket: full ? U.jacket : look.jacket, shirt: full && U.jacket === 0xe0e0e0 ? 0x2a2a2a : look.shirt };
+  const U = save.uni; // phe Phong: đồng phục trường, phụ kiện màu khăn phe + phù hiệu sau lưng
+  return { ...look, band: undefined, acc: look.acc || 'band', accCol: U.band, emblem: U.emblem };
 }
 const embCache = {};
 function embTex(k, col) { // phù hiệu vẽ pixel sau lưng áo
@@ -1056,7 +1076,14 @@ function makeChar(look, parent) {
   for (const s of [-1, 1]) box(.07, .07, .02, M(0x111111), s * .11, .26, .235, head);
   if (look.glasses) box(.42, .06, .02, M(0x111111), 0, .29, .245, head);
   if (look.band) box(.52, .08, .52, M(look.band), 0, .4, 0, head);
-  if (look.emblem) { const e = plane(.44, .44, embTex(look.emblem, look.band), 0, .45, -.235, body); e.rotation.y = Math.PI; e.material.transparent = true; }
+  const A = look.acc, AC = look.accCol ?? 0xc8141d;
+  if (A === 'band') box(.52, .09, .52, M(AC), 0, .4, 0, head);
+  else if (A === 'cap') { box(.52, .14, .52, M(AC), 0, .53, -.01, head); box(.44, .04, .24, M(AC), 0, .47, .33, head); }
+  else if (A === 'scarf') { box(.5, .13, .48, M(AC), 0, .83, 0, body); box(.13, .32, .05, M(AC), .13, .64, .23, body); }
+  else if (A === 'tie') { box(.11, .09, .03, M(AC), 0, .76, .22, body); box(.09, .36, .02, M(AC), 0, .52, .22, body); }
+  else if (A === 'glasses') { box(.46, .05, .03, M(AC), 0, .31, .245, head); for (const sx of [-1, 1]) box(.17, .1, .02, M(0x111111), sx * .11, .27, .255, head); }
+  else if (A === 'mask') box(.4, .17, .03, M(AC), 0, .12, .24, head);
+  if (look.emblem) { const e = plane(.44, .44, embTex(look.emblem, AC), 0, .45, -.235, body); e.rotation.y = Math.PI; e.material.transparent = true; }
   const limb = (x, y, len, w, col, end, endCol) => {
     const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p);
     box(w, len, w, M(col), 0, -len / 2, 0, p);
@@ -1066,6 +1093,8 @@ function makeChar(look, parent) {
   const sleeve = look.jacket || look.shirt;
   const armL = limb(-.48, .78, .6, .2, sleeve, .16, look.skin);
   const armR = limb(.48, .78, .6, .2, sleeve, .16, look.skin);
+  if (A === 'arm') box(.25, .12, .25, M(AC), 0, -.17, 0, armL);
+  if (A === 'wrist') for (const a of [armL, armR]) box(.24, .09, .24, M(AC), 0, -.5, 0, a);
   const legL = limb(-.18, .02, .83, .26, look.pants, .14, 0x1a1a1a);
   const legR = limb(.18, .02, .83, .26, look.pants, .14, 0x1a1a1a);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(.55, 10),
@@ -1820,7 +1849,7 @@ function enterHub() {
     finalRing = new THREE.Mesh(new THREE.RingGeometry(2.6, 3, 40), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: .6, side: THREE.DoubleSide, depthWrite: false }));
     finalRing.rotation.x = -Math.PI / 2; finalRing.position.set(FINAL_AT.x, .05, FINAL_AT.z); HUB.group.add(finalRing);
     for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, x = FINAL_AT.x + Math.cos(a) * 3.8, z = FINAL_AT.z + Math.sin(a) * 3.8;
-      new Fighter({ team: 2, st: MEMBER, x, z, face: Math.atan2(x - FINAL_AT.x, z - FINAL_AT.z), look: { ...memberLook(LONG), shirt: 0x2a2a2a, band: 0x5a0a0a } }); }
+      new Fighter({ team: 2, st: MEMBER, x, z, face: Math.atan2(x - FINAL_AT.x, z - FINAL_AT.z), look: { ...memberLook(LONG)} }); }
   }
   $('pheCount').textContent = `${wonCount()}/9 · LÍNH ${soldierPool()}`;
 }
@@ -1931,7 +1960,7 @@ function spawnRoamers() {
   spawnStudents(); spawnZones(); spawnLife(); spawnBao();
   const R = save.rival;
   if (R && R.day === save.day && !R.none && !R.done) {
-    const f = new Fighter({ team: 2, st: MEMBER, x: rand(-2, 2), z: 18.3, face: Math.PI, look: { ...memberLook({ color: R.col }), hair: 0x111111, scale: 1.08 } });
+    const f = new Fighter({ team: 2, st: MEMBER, x: rand(-2, 2), z: 18.3, face: Math.PI, look: { ...memberLook({ school: R.school, color: R.col }), hair: 0x111111, scale: 1.08 } });
     f.rivalNpc = R; f.makeLabel(`${R.name} · ${R.school}`, '#ff9a3a');
   }
 }
@@ -1993,7 +2022,7 @@ function stepRoamers(dt) {
   } else ambushT = 0;
 }
 const canQuest = (id) => QUEST[id] && !save.quest[id] && bondOf(id) >= 3 && save.seen['past_' + id];
-const rivalCls = (R) => ({ id: R.school, name: 'Thách đấu', grade: 10 + Math.min(3, save.fame / 250), style: R.style, boss: R.name, color: R.col, hair: 0x111111, tip: '' });
+const rivalCls = (R) => ({ school: R.school, id: R.school, name: 'Thách đấu', grade: 10 + Math.min(3, save.fame / 250), style: R.style, boss: R.name, color: R.col, hair: 0x111111, tip: '' });
 function npcMenu(f) {
   if (f.baoNpc) { baoMenu(); return; }
   if (f.stu) { stuMenu(f); return; }
@@ -2126,7 +2155,7 @@ function startHubFight(kind, arg, at) {
   } else if (kind === 'long') { // Hắc Long Hội vây nhà xe, Long đứng xem
     save.team.slice(0, 3).forEach((id, i) => { if (HEROES[id]) new Fighter({ ...heroOpts(id), slot: i, x: cx + SLOTS[i][0], z: cz + 3 + SLOTS[i][1] * .6, face: Math.PI }); });
     for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2;
-      new Fighter({ team: 1, x: cx + Math.cos(a) * 5, z: cz + Math.sin(a) * 4, st: scaleSt(MEMBER, gradeMul(12)), atks: STYLE.long.mem.atks, dodge: .15, block: .15, cd: [1, 2], look: { ...memberLook(LONG), shirt: 0x2a2a2a, band: 0x5a0a0a } }); }
+      new Fighter({ team: 1, x: cx + Math.cos(a) * 5, z: cz + Math.sin(a) * 4, st: scaleSt(MEMBER, gradeMul(12)), atks: STYLE.long.mem.atks, dodge: .15, block: .15, cd: [1, 2], look: { ...memberLook(LONG)} }); }
     for (let i = 0; i < 2; i++) spawnLt(LONG, i).pos.set(cx + (i ? 3 : -3), 0, cz - 3);
     const w = battle.watcher = new Fighter({ team: 2, st: MEMBER, x: cx + 6.5, z: cz - 5, face: -2.4, look: bossLook(LONG) });
     w.makeLabel(LONG.boss, '#ff7a5a'); w.say('Xử nó.', true);
@@ -2404,7 +2433,7 @@ function spawnMember() {
   const c = battle.cls, m = STYLE[c.style].mem, side = Math.random() < .5 ? -1 : 1;
   if (c === LONG || c === FINAL) { // Hắc Long Hội: áo đen, khăn đỏ thẫm
     new Fighter({ team: 1, ...xz(eSpot(side)), st: scaleSt(MEMBER, gradeMul(c.grade) * hardMul()), atks: m.atks, dodge: m.dodge, block: m.block, cd: [.85, 1.7],
-      look: { ...memberLook(c), shirt: 0x2a2a2a, band: 0x5a0a0a } });
+      look: { ...memberLook(c)} });
     return;
   }
   const hc = battle.helpers && battle.helpers.length && Math.random() < .3 ? pick(battle.helpers) : null;
@@ -2544,11 +2573,11 @@ function morale(team, d) {
 function flank() { // sự kiện: địch tạt sườn (chung kết: Thiết Lĩnh vào từ cổng trường)
   const fin = battle.cls === FINAL, n = fin ? 10 : 5, [sx, sz] = fin ? [0, 12.5] : W === ARENA ? [HLX, HZ0 + 1.5] : bp(18, 10);
   for (let i = 0; i < n; i++) {
-    if (fin) new Fighter({ team: 1, x: sx + rand(-4, 4), z: sz + rand(-.5, .5), st: scaleSt(MEMBER, gradeMul(12)), atks: ['e_jab', 'e_kick'], cd: [1, 2], look: memberLook({ color: 0x5a5a5a }) });
+    if (fin) new Fighter({ team: 1, x: sx + rand(-4, 4), z: sz + rand(-.5, .5), st: scaleSt(MEMBER, gradeMul(12)), atks: ['e_jab', 'e_kick'], cd: [1, 2], look: memberLook({ school: 'THPT Thiết Lĩnh', color: 0x5a5a5a }) });
     else { spawnMember(); fighters[fighters.length - 1].pos.set(sx + rand(-1, 1), 0, sz + rand(-1.5, 1.5)); }
   }
   if (fin) new Fighter({ team: 1, lt: true, name: 'Đội trưởng Thiết Lĩnh', x: sx, z: sz, st: ltStats(STYLE.guard.base, scaleSt(MEMBER, gradeMul(12))), atks: ['b_jab', 'b_kick'], block: .4, cd: [.9, 1.5],
-    look: { ...memberLook({ color: 0x5a5a5a }), scale: 1.1 } }).say('Thiết Lĩnh tới đây!', true);
+    look: { ...memberLook({ school: 'THPT Thiết Lĩnh', color: 0x5a5a5a }), scale: 1.1 } }).say('Thiết Lĩnh tới đây!', true);
   battle.queue = Math.max(0, battle.queue - n);
   banner(fin ? 'THIẾT LĨNH TẠT SƯỜN TỪ CỔNG TRƯỜNG!' : W === ARENA ? 'ĐỊCH TRÀN VÀO TỪ ĐẦU HÀNH LANG!' : 'ĐỊCH TẠT SƯỜN!', 2); shake = .35; morale(0, -10);
 }
@@ -2880,12 +2909,12 @@ function invHub() { // vào sân hôm bị đánh: vòng đỏ trong cổng, qu�
   const P = save.inv.plan;
   invRing = new THREE.Mesh(new THREE.RingGeometry(2, 2.4, 36), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: .7, side: THREE.DoubleSide, depthWrite: false }));
   invRing.rotation.x = -Math.PI / 2; invRing.position.set(INV_AT[0], .05, INV_AT[1]); HUB.group.add(invRing);
-  for (let i = 0; i < 7; i++) new Fighter({ team: 2, st: MEMBER, x: -6 + i * 2, z: 24.6 + (i % 2) * .8, face: Math.PI, look: memberLook({ color: P.col }) });
+  for (let i = 0; i < 7; i++) new Fighter({ team: 2, st: MEMBER, x: -6 + i * 2, z: 24.6 + (i % 2) * .8, face: Math.PI, look: memberLook({ school: P.school, color: P.col }) });
   if (save.inv.seen !== save.day) { save.inv.seen = save.day; setTimeout(() => { if (mode === 'hub') banner(`⚠ ${P.school} KÉO QUÂN TỚI CỔNG! Ra vòng đỏ để giữ trường.`, 3.5); }, 600); }
 }
 function invCls(P) {
   return { id: P.school, name: 'Trường ngoài kéo quân', grade: 11 + Math.min(2, save.fame / 300), style: P.style, boss: `Trùm ${P.school.replace(/^(THPT|Trường nghề) /, '')}`,
-    color: P.col, hair: 0x111111, tip: '', epi: 'KÉO QUÂN ĐÁNH THPT HẮC LONG', inv: true, place: INV_W1 };
+    color: P.col, hair: 0x111111, tip: '', epi: 'KÉO QUÂN ĐÁNH THPT HẮC LONG', inv: true, school: P.school, place: INV_W1 };
 }
 const invBoss = () => isWon(LONG); // trùm trường hiện tại: Long, hoặc Phong khi đã hạ Long
 function invFacs() {
@@ -2909,7 +2938,7 @@ function invMobilize() { // trùm trường hiện tại kéo các phe ra cổng
   if (!invBoss()) { // Long + 3 tay chân Hắc Long đứng bên Phong
     const [x, z] = bp(5, 9.5), h = new Fighter({ ...heroOpts('HL'), slot: 4, x, z, face: 0 }); h.makeLabel('Long · HẮC LONG', '#c33');
     for (let k = 0; k < 3; k++) { const [mx, mz] = bp(5 + (k - 1) * 1.3, 11);
-      new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab', 'b_kick'], cd: [1.2, 2.1], slot: 6 + k, face: 0, x: mx, z: mz, look: { ...memberLook(LONG), shirt: 0x2a2a2a, band: 0x5a0a0a } }); }
+      new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab', 'b_kick'], cd: [1.2, 2.1], slot: 6 + k, face: 0, x: mx, z: mz, look: { ...memberLook(LONG)} }); }
   }
   fs.forEach((f, i) => facSquad(f, i - 1, invBoss() ? 'Trùm trường gọi' : 'Long gọi'));
   battle.allies = fs;
@@ -3106,7 +3135,7 @@ const STU_KINDS = ['bully', 'bike', 'escort'];
 const PROT_MAX = 8, PROT_FEE = 3;
 let pendingBet = 0, jobMesh = null, moleMesh = null;
 const stuNpcs = [];
-const stuLook = (i) => ({ shirt: 0xf2f2f2, jacket: 0x2d4a8a, pants: 0x22252e, skin: SKINS[i % 3], hair: STUDENTS[i][2] ? 0x2a1a10 : 0x111111, longHair: !!STUDENTS[i][2], scale: .92 });
+const stuLook = (i) => ({ ...UNI_HL, skin: SKINS[i % 3], hair: STUDENTS[i][2] ? 0x2a1a10 : 0x111111, longHair: !!STUDENTS[i][2], scale: .92 });
 function thugCls(B) { // đám gây sự: lớp chưa thu phục hoặc trường khác
   if (!B) { const foes = CLASSES.filter((c) => !isWon(c)), [school, col] = pick(RIVALS.schools); B = foes.length && Math.random() < .5 ? { by: pick(foes).id } : { school, col, style: pick(RIVALS.styles) }; }
   const A = CLASSES.find((c) => c.id === B.by);
@@ -3521,7 +3550,7 @@ function allyHelper(big) { // liên minh: một đầu gấu phe đồng minh v�
     const c = facLeader(f), [x, z] = bp(-3 + i * 6, 9), F = FACS[f];
     const h = new Fighter({ ...heroOpts(c.id), slot: 3, x, z, face: Math.PI }); h.makeLabel(`${c.boss} · ${F.short}`, hex(F.col));
     if (big) for (let k = 0; k < 3; k++) { const [mx, mz] = bp(-4 + i * 6 + k * 1.2, 10.5);
-      new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + k, face: Math.PI, x: mx, z: mz, look: { ...memberLook(c), band: F.col } }); }
+      new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + k, face: Math.PI, x: mx, z: mz, look: { ...memberLook(c), accCol: F.col } }); }
     banner(`Đồng minh ${F.name}: ${c.boss}${big ? ' cùng 3 đàn em' : ''} tới đánh cùng!`, 2);
   });
 }
@@ -3612,7 +3641,7 @@ function facSquad(f, i, tag) { // thủ lĩnh + 3 đàn em một phe vào trận
   const c = facLeader(f), [x, z] = bp(-3 + i * 6, 9), F = FACS[f];
   const h = new Fighter({ ...heroOpts(c.id), slot: 3, x, z, face: Math.PI }); h.makeLabel(`${c.boss} · ${F.short}`, hex(F.col));
   for (let k = 0; k < 3; k++) { const [mx, mz] = bp(-4 + i * 6 + k * 1.2, 10.5);
-    new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + k, face: Math.PI, x: mx, z: mz, look: { ...memberLook(c), band: F.col } }); }
+    new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab'], cd: [1.3, 2.3], slot: 3 + k, face: Math.PI, x: mx, z: mz, look: { ...memberLook(c), accCol: F.col } }); }
   banner(`${tag} ${F.name}: ${c.boss} cùng 3 đàn em tới đánh cùng!`, 2);
 }
 function orderHelper() {
@@ -3841,7 +3870,7 @@ function diploFight(kind, arg, c, cx, cz) {
   }
   team(); // bắt nội gián
   const m = STYLE.long.mem, st = scaleSt(MEMBER, gradeMul(12)), D = CLASSES.find((x) => x.id === arg.rec);
-  for (let i = 0; i < 4; i++) new Fighter({ team: 1, x: cx + (i - 1.5) * 1.8, z: cz - 2 + rand(-1, 1), st, atks: m.atks, dodge: .15, block: .15, cd: [1, 2], look: { ...memberLook(LONG), shirt: 0x2a2a2a, band: 0x5a0a0a } });
+  for (let i = 0; i < 4; i++) new Fighter({ team: 1, x: cx + (i - 1.5) * 1.8, z: cz - 2 + rand(-1, 1), st, atks: m.atks, dodge: .15, block: .15, cd: [1, 2], look: { ...memberLook(LONG)} });
   new Fighter({ team: 1, lt: true, name: `Nội gián (${arg.rec})`, x: cx, z: cz - 3.5, st: ltStats(STYLE.bat.base, st), atks: ['b_heavy', 'b_jab'], cd: [.9, 1.5], look: { ...memberLook(D), scale: 1.1 } });
   banner('Bắt kẻ nội gián!', 2); shake = .4;
 }
@@ -3987,7 +4016,7 @@ function endDojo(ok) {
 }
 // --- Học sinh sinh hoạt trên sân ---
 const lifeG = []; let lifeProps = null;
-const lifeLook = () => ({ shirt: 0xf2f2f2, jacket: pick([0x2d4a8a, 0xf2f2f2, 0x2d4a8a]), pants: 0x22252e, skin: pick(SKINS), hair: pick(HAIRS), longHair: Math.random() < .4, scale: .9 });
+const lifeLook = () => ({ ...UNI_HL, skin: pick(SKINS), hair: pick(HAIRS), longHair: Math.random() < .4, scale: .9 });
 function gossip() {
   const L = [], lf = save.lastFight, n = wonCount();
   if (lf) L.push(lf.win ? `Nghe nói Phong vừa hạ ${lf.who}. Ghê thật!` : `Phong vừa thua ${lf.who} đấy, mất mặt ghê.`);
@@ -4166,15 +4195,14 @@ function stepAlley(dt) {
   }
 }
 const UNI_JACKET = [['Đen', 0x1b1b24], ['Đỏ đô', 0x6a1010], ['Xanh lính', 0x2a4a3a], ['Xanh than', 0x1a2a5a], ['Trắng', 0xe0e0e0], ['Nâu da', 0x6b4a2a]];
-const UNI_BAND = [['Đỏ', 0xc8141d], ['Vàng', 0xffc81a], ['Trắng', 0xf0f0f0], ['Đen', 0x1a1a1a], ['Xanh dương', 0x2d6cdf], ['Cam', 0xff7a1a]];
+const UNI_BAND = [['Đỏ', 0xc8141d], ['Vàng', 0xffc81a], ['Trắng', 0xf0f0f0], ['Đen', 0x1a1a1a], ['Xanh lá', 0x3cd65a], ['Hồng', 0xff5aa0]] // không trùng màu 3 phe (xanh dương, cam, tím);
 const EMBLEM = { rong: ['Rồng', 0], lua: ['Ngọn lửa', 80], ho: ['Hổ', 180], lau: ['Đầu lâu', 320], sao: ['Vương miện', 500] };
 const UNI_COST = { jacket: 30, band: 20, emblem: 40 };
 const nameOf = (L, v) => (L.find((x) => x[1] === v) || ['?'])[0];
 function uniMenu() {
   const U = save.uni;
-  menuOpen('TỦ ĐỒNG PHỤC PHE', `Áo khoác ${nameOf(UNI_JACKET, U.jacket)} · khăn ${nameOf(UNI_BAND, U.band)} · phù hiệu ${U.emblem ? EMBLEM[U.emblem][0] : 'chưa có'}. Phong và lính mặc áo khoác phe; mọi tướng, phó tướng đeo khăn và phù hiệu; băng rôn, vòng khu trên sân theo màu khăn. Quỹ ${save.fund}.`,
-    [[`MÀU ÁO KHOÁC (${UNI_COST.jacket} quỹ)`, () => uniPick('jacket', UNI_JACKET.map(([n, v]) => [n, v]))],
-      [`MÀU KHĂN (${UNI_COST.band} quỹ)`, () => uniPick('band', UNI_BAND.map(([n, v]) => [n, v]))],
+  menuOpen('TỦ ĐỒNG PHỤC PHE', `Khăn ${nameOf(UNI_BAND, U.band)} · phù hiệu ${U.emblem ? EMBLEM[U.emblem][0] : 'chưa có'}. Cả trường mặc chung đồng phục, chỉ khác phụ kiện: màu là màu phe, món là của lớp (Phong và lính đeo băng đô; tướng giữ món của lớp mình). Phù hiệu in sau lưng áo khoác; băng rôn, vòng khu trên sân theo màu khăn. Quỹ ${save.fund}.`,
+    [[`MÀU PHỤ KIỆN PHE (${UNI_COST.band} quỹ)`, () => uniPick('band', UNI_BAND.map(([n, v]) => [n, v]))],
       [`PHÙ HIỆU SAU LƯNG (${UNI_COST.emblem} quỹ)`, () => uniPick('emblem', Object.entries(EMBLEM).map(([k, [n, f]]) => [save.fame >= f ? n : `🔒 ${n} (danh tiếng ${f})`, k, save.fame < f]))],
       ['XONG', () => {}, true]]);
 }
