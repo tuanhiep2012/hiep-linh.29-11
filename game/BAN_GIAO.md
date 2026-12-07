@@ -12,7 +12,7 @@
 ## File
 - `game/index.html`: khung trang, HUD, các màn hình (tiêu đề, chọn đội, bản đồ phe, kết thúc trận), nút cảm ứng.
 - `game/style.css`: giao diện. Màn hình cuộn được trên điện thoại; nút VÀO TRẬN ghim ở đáy.
-- `game/game.js`: toàn bộ logic, khoảng 1.100 dòng. Có hook `window.__game` để bot kiểm thử.
+- `game/game.js`: toàn bộ logic, khoảng 2.200 dòng. Có hook `window.__game` để bot kiểm thử.
 
 ## Đã làm
 1. **Trường 3D (khu sân trường).**
@@ -115,10 +115,28 @@
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
 ## Việc còn lại
-- Mục 1, 2, 4, 6 (giống truyện và phim hơn) đã làm xong ở bước 5 (mục 18–21 ở trên).
-- Sau đó: cân bằng độ khó; hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không.
-- Vũ khí vẫn tắt (`WEAPONS_ON = false`).
-- Các đề xuất khác chưa chọn: tình anh em mở chiêu riêng (đã có phần thân thiết), thế lực trường khác (màn 2), mưa ở trận cuối, thầy giám thị đi tuần.
+- Bước 5 đã xong mục 18–27. Bản chơi thử đã cập nhật tới commit "Danh tiếng và kẻ thách đấu ở cổng, luật ngầm, nhiệm vụ riêng 12 tướng…".
+- Chưa kiểm chứng: tướng tự tay đôi với phó tướng (ngẫu nhiên, bot chưa gặp), 11 nhiệm vụ riêng ngoài nhiệm vụ của Tuấn, dòng danh hiệu ở HUD trên điện thoại. Chưa cân bằng độ khó cho phần mới.
+- Hỏi người dùng có gộp vào `main` để đưa lên GitHub Pages (`.../game/`) không. Vũ khí vẫn tắt (`WEAPONS_ON = false`).
+
+### Ý tưởng ĐANG CHỜ người dùng chọn (phe phái, lớp học, cơ sở vật chất)
+Chưa làm gì. Người dùng chọn xong thì chốt thiết kế chi tiết với họ rồi mới làm.
+- **A. Phe phái**
+  1. Lòng trung thành từng lớp (0–100): tăng khi ghé thăm, làm nhiệm vụ, thắng cùng tướng lớp đó; giảm khi bỏ mặc, thua, phạm luật. Thấp thì lớp dễ bị trường khác lôi kéo (như vụ Cường).
+  2. Bảo vệ lãnh địa: lớp chưa thu phục hoặc trường khác đánh một lớp phe mình (cửa nháy đỏ), Phong về giữ (trận phòng thủ trong lớp, có quân lớp đó). Bỏ mặc quá 2 trận thì mất lớp tạm thời.
+  3. Chức vụ cho tướng: quân sư (+kinh nghiệm), tiên phong, giữ nhà (tự đánh trả khi lãnh địa bị tấn công), thủ quỹ.
+  4. Mâu thuẫn trong phe: hai tướng cãi nhau, Phong chọn bên hoặc cho đấu tập phân xử; ảnh hưởng tim.
+- **B. Lớp học dùng nhiều hơn**
+  5. Lớp đã thu phục thành căn cứ: vào không phải đánh, tướng ngồi bục; mỗi lớp luyện một thứ: 10A1 kinh nghiệm, 10A4 thể lực, 10A7 tốc độ/né, 11A2 sức đánh, 11A5 phòng thủ/đỡ, 11A8 tuyển thêm lính, 12A1 thêm lính ra trận từ đầu, 12A3 máu, 12A6 mẹo phá thế.
+  6. Giờ học và giờ ra chơi theo tiếng trống trường: ra chơi mới được gây sự; giờ học ngồi trong lớp chơi trò nhỏ (ngủ gật không để thầy bắt, truyền giấy) kiếm điểm học; trốn học nhiều bị gọi lên phòng giám thị.
+  7. Đánh nhau trong tiết học: chỉ đánh khi thầy quay lên bảng, bị bắt thì bị phạt.
+  8. Lớp đổi băng rôn sang khăn đỏ/cờ phe khi thu phục; nâng cấp thì có bao cát, tủ cúp.
+- **C. Cơ sở vật chất**
+  9. Quỹ phe: mỗi lớp nộp sau mỗi trận; xây/nâng cấp phòng tập (chỉ số), căng tin (đồ ăn hồi máu, trà sữa tăng sức), phòng y tế (lính bị thương hồi nhanh), thư viện (Khoa tra điểm yếu lớp địch), phòng truyền thống (chiến tích, ảnh, bảng xếp hạng).
+  10. Khu mới: nhà thi đấu (giải nội bộ hằng tuần), phòng giám thị + thầy đi tuần, sau dãy nhà vệ sinh (chỗ hẹn tay đôi), vườn trường (tăng tim nhanh).
+  11. Lính bị thương: lính bị hạ nằm phòng y tế 1–2 trận.
+- **Đề xuất của Claude:** làm trước gói mục 5 + 9 + 2 (căn cứ lớp → quỹ phe → xây cơ sở vật chất; lãnh địa bị đánh thì phải về giữ), dùng lại cảnh phòng học. Sau đó mục 1 và 11. Mục 6, 7, 10 là thay đổi lớn (cảnh và trò chơi nhỏ mới).
+- Các đề xuất cũ chưa chọn: thế lực trường khác (màn 2) và phố quanh trường, đàn anh đã ra trường, lễ tốt nghiệp + chơi lại, mưa ở trận quan trọng, ảnh kỷ niệm.
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.
