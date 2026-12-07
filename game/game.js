@@ -170,7 +170,7 @@ for (const c of ALL) {
 // ---------- Lưu tiến độ + cấp độ ----------
 const SAVE_KEY = 'truongloan_v1';
 const freshStu = () => ({ prot: [], scared: [], bully: null, job: null, escort: null, forceDay: -1 });
-const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
+const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, met: {}, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
 let save = freshSave();
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -183,7 +183,7 @@ try {
     posts: obj(s.posts), homeLv: +s.homeLv || 0, skills: obj(s.skills), rageMove: s.rageMove || 'spin',
     zones: obj(s.zones), zonePaid: obj(s.zonePaid), power: obj(s.power), vassal: obj(s.vassal), ally: s.ally && typeof s.ally === 'object' ? s.ally : null, treeDay: s.treeDay ?? -1, rageNext: +s.rageNext || 0,
     recruit: obj(s.recruit), truce: obj(s.truce), tribute: obj(s.tribute), mole: s.mole && typeof s.mole === 'object' ? s.mole : null, moleDone: +s.moleDone || 0,
-    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
+    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, met: obj(s.met), merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
 const isWon = (c) => save.won.includes(c.id);
@@ -1920,6 +1920,20 @@ const walkTo = (f, x, z, dt, sp) => {
   f.vel.multiplyScalar(Math.exp(-12 * dt));
   return true;
 };
+// quan hệ tốt (≥ 15, có hiệp ước không xâm phạm/liên minh, hoặc chư hầu có công): đầu gấu phe đó không gây sự ngoài sân
+const facFriendly = (f) => !!f && (relOf(f) >= 15 || pactOf(f, 'nap') || pactOf(f, 'ally') || !!save.vas[f]);
+const FAC_HI = { vo: ['Chào Phong. Hôm nào ra võ đường tỉ thí cho vui.', 'Hội Võ không đánh người quen.'], quay: ['Ê Phong! Nay không quậy mày đâu, yên tâm~', 'Bạn bè cả mà, hihi.'], tren: ['Chào Phong. Làm ăn với nhau vẫn vui vẻ chứ?', 'Hội Thượng Lưu nhớ mặt bạn bè.'] };
+const MET = { // nói chuyện sau trận đánh ngoài sân: [Phong thắng, Phong thua] → [lời đầu gấu, lời Phong, quan hệ +]
+  vo: [['Hôm trước mày đánh đẹp. Hội Võ nể kẻ thắng đường đường chính chính.', 'Anh cũng ra đòn chắc tay đấy.', 8], ['Lần trước mày chưa đủ tầm. Về tập thêm đi rồi tỉ thí tiếp.', 'Lần sau sẽ khác.', 3]],
+  quay: [['Ê… hôm trước là tao trượt chân thôi nhé! …Mà thôi, coi như hoà, đi uống trà đá không?', 'Trượt chân cả đám à?', 4], ['Hôm trước sướng tay ghê! Muốn thêm không? …Đùa thôi, nay tao bận.', 'Cứ đợi đấy.', 1]],
+  tren: [['Đánh nhau tốn kém lắm. Hội Thượng Lưu thích nói chuyện làm ăn hơn — nghĩ lại đi.', 'Nói chuyện thì được.', 6], ['Thấy chưa? Đối đầu bọn tao chẳng được gì. Ngồi xuống nói chuyện có phải hơn không?', 'Để tôi tính.', 3]] };
+function metTalk(f, fac) {
+  const r = save.met[fac]; delete save.met[fac];
+  const [line, reply, d] = MET[fac][r > 0 ? 0 : 1], c = f.npc.c;
+  addRel(fac, d); persist();
+  f.vel.set(0, 0, 0); f.set('idle'); f.turnToward(player.pos.clone().sub(f.pos), 1, 99);
+  talk([['b', line], ['phong', reply], ['nar', `${FACS[fac].name} +${d} quan hệ (${relTxt(relOf(fac))}). Lần này họ chỉ tới nói chuyện, không đánh.`]], () => { if (mode === 'hub') banner('Gặp lại ở sân trường – đã nói chuyện', 1.5); }, c);
+}
 function stepRoamers(dt) {
   let foeNear = null;
   for (const f of roamers) {
@@ -1942,12 +1956,15 @@ function stepRoamers(dt) {
       walkTo(e, f.pos.x + side.x * e.escOff * 1.1 + back.x, f.pos.z + side.z * e.escOff * 1.1 + back.z, dt, 2.6);
       if (e.state !== 'walk') e.turnToward(f.fwd(), dt, 4);
     }
+    const fm = n.foe && facOf(n.c.id);
+    if (fm && save.met[fm] && dp < 9 && mode === 'hub') { n.spot = [player.pos.x, player.pos.z]; if (dp < 2.2) { metTalk(f, fm); return; } } // đánh nhau hôm trước: lần này tới nói chuyện
     if (n.foe && dp < 6) foeNear = f;
   }
   // đầu gấu địch: khích khi lại gần, hiếm khi đánh lén (tối đa 1 lần giữa 2 trận)
   tauntT -= dt;
-  if (foeNear && tauntT <= 0) { tauntT = 12; banner(`${HEROES[foeNear.npc.id].name}: "${pick(CHAT[foeNear.npc.id].foe)}"`, 2.4); }
-  if (foeNear && foeNear.pos.distanceTo(player.pos) < 5 && save.ambushDay !== save.day && !save.truce[foeNear.npc.c.id]) {
+  const ff = foeNear && facOf(foeNear.npc.c.id), nice = ff && (facFriendly(ff) || save.met[ff]);
+  if (foeNear && tauntT <= 0) { tauntT = 12; banner(`${HEROES[foeNear.npc.id].name}: "${nice ? pick(FAC_HI[ff]) : pick(CHAT[foeNear.npc.id].foe)}"`, 2.4); }
+  if (foeNear && !nice && foeNear.pos.distanceTo(player.pos) < 5 && save.ambushDay !== save.day && !save.truce[foeNear.npc.c.id]) {
     ambushT += dt;
     if (ambushT > 1.5 && Math.random() < dt * .5) startHubFight('ambush', foeNear.npc.c, foeNear.pos);
   } else ambushT = 0;
@@ -2087,6 +2104,7 @@ function startHubFight(kind, arg, at) {
 }
 function finishHubFight(win) {
   mode = 'end'; setHud(null); save.day++;
+  if (['ambush', 'zone'].includes(battle.hub) && battle.cls && facOf(battle.cls.id)) save.met[facOf(battle.cls.id)] = win ? 1 : -1; // lần gặp tới phe đó sẽ nói chuyện thay vì đánh
   if (win) save.wins++; else save.losses++;
   save.best = Math.max(save.best, bestCombo);
   const ups = [], up = (id, xp) => { if (HEROES[id] && giveXp(id, xp)) ups.push(`${HEROES[id].name} lên cấp ${lvOf(id)}!`); };
@@ -2181,7 +2199,7 @@ function stepHub(dt) {
   if (mode !== 'hub') return; // vừa bị đánh lén
   for (const f of fighters) if (f.zoneTag) f.labelOn = f.pos.distanceTo(P) < 10;
   const zn = !player.fl && zoneAt(P);
-  if (zn && save.zones[zn] && save.zones[zn] !== 'phong' && save.zonePaid[zn] !== save.day && !save.truce[save.zones[zn]] && !pactOf(facOf(save.zones[zn]), 'pass') && !pactOf(facOf(save.zones[zn]), 'ally')) { zoneBlock(zn); return; }
+  if (zn && save.zones[zn] && save.zones[zn] !== 'phong' && save.zonePaid[zn] !== save.day && !save.truce[save.zones[zn]] && !pactOf(facOf(save.zones[zn]), 'pass') && !facFriendly(facOf(save.zones[zn]))) { zoneBlock(zn); return; }
   for (const f of fighters) f.update(dt);
   separate(); lifeAfter();
   nearDoor = null; nearNpc = null; nearRank = player.pos.distanceTo(RANK_AT) < 1.7; nearFinal = !!finalRing && player.pos.distanceTo(FINAL_AT) < 3.2;

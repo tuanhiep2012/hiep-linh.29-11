@@ -188,6 +188,9 @@
     - **Khu chiếm đóng mới** (`ZONES`): Sân bóng lớn (12A3, +2 lính ra sân đầu trận), Nhà thể chất (11A5, +5% máu cả phe), Cuối hẻm (10A7, hết bị phục kích trong hẻm), Đầu phố (12A6, +8 quỹ mỗi trận lớn). Khu "Sân bóng" cũ trong sân đổi tên "Sân đá cầu". `startHubFight` nhận chỗ ở khu thể thao / hẻm / phố (bounds riêng, phố và hẻm không có vòng + đám đông).
     - **Học sinh, sự kiện**: thêm chỗ đứng `STU_SPOTS` ở khu thể thao, phố, hẻm, lối tây (bắt nạt/học sinh xuất hiện cả đó). Nhóm sinh hoạt mới: 6 người đá bóng chuyền bóng chạy chỗ (`bong`), 2 người cầu lông qua lưới (`long`), 2 người chạy bộ quanh sân (`chay`), 4 người cổ vũ trên khán đài nhún nhảy (`covu`, y đặt trong `lifeAfter`).
     - **Làm đẹp**: sân bóng cỏ sọc, đường chạy đỏ, đủ vạch (giữa sân, vòng tròn, vòng cấm, khu 5m50, chấm phạt đền, cờ góc), khung thành có lưới, khán đài thấp 2 màu, khán đài có mái phía tây "SÂN VẬN ĐỘNG HẮC LONG", 3 cột đèn, bảng tỉ số. Nhà thể chất: sàn gỗ, sân cầu lông xanh, tường sau có cửa sổ, cửa lớn hai bên, 2 bảng rổ, ghế dọc tường, mái vòm (nửa trụ + 3 vòm sườn, mờ khi vào trong).
+49. **Đầu gấu ngoài sân theo quan hệ phe** (user yêu cầu):
+    - `facFriendly(f)`: quan hệ ≥ 15, hoặc đang có Không xâm phạm / Liên minh, hoặc chư hầu có công → đầu gấu phe đó đi dạo không đánh lén (`stepRoamers`), lời khích đổi thành lời chào (`FAC_HI`); lính canh khu của phe đó cho qua không đòi phí (`zoneBlock` bị bỏ qua).
+    - Sau trận đánh ngoài sân với một phe (đánh lén 'ambush' hoặc chiếm khu 'zone'), `save.met[f]` = 1 (Phong thắng) / −1 (thua). Lần gặp sau, đầu gấu phe đó đi tới nói chuyện thay vì đánh (`metTalk`, lời theo tính cách phe trong `MET`), quan hệ tăng (Hội Võ +8 nếu Phong thắng; Băng Quậy +4/+1; Thượng Lưu +6/+3), rồi xoá `met`.
 
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
