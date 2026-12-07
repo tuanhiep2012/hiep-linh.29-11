@@ -179,3 +179,8 @@ button{font-family:inherit;cursor:pointer}
 #mor .mb.foe{transform:scaleX(-1)}#mor .mb.foe i{background:#ff3a2a}
 
 #tutSkip{position:absolute;right:12px;top:64px;z-index:30;pointer-events:auto;font:700 13px monospace;background:#222c;color:#ffdf3a;border:2px solid #ffdf3a;padding:6px 10px;cursor:pointer}
+
+#solTxt{display:block;flex:1;text-align:left}
+.sqRow{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;margin:3px 0}
+.row.sold .sqRow button{padding:2px 10px;font-size:13px}
+#teamSel .row.sold{max-width:720px;width:100%;background:rgba(0,0,0,.55);border:2px solid #3a3a3a;padding:6px 10px;box-sizing:border-box;margin-bottom:8px}

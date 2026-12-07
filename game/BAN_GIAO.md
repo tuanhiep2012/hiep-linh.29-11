@@ -228,6 +228,14 @@
    - `allyTargets(al)` (gọi trong `assignTargets`): tướng/phó tướng chọn trước; mỗi địch tối đa 2 người đánh (phó tướng 3, đầu gấu 5) nên quân tản ra; điểm = khoảng cách + 2,2 × số người đang đánh nó; tướng/phó tướng ưu tiên phó tướng/đầu gấu địch trong ~12m; ưu tiên địch đang đánh Phong (mạnh hơn khi Phong dưới 35% máu); giữ mục tiêu cũ để khỏi giật qua lại; bỏ qua địch đang nằm.
    - Lính dưới 25% máu lùi về sau lưng Phong (`fallT` 5 giây, hồi 5%/giây tới tối đa 50%), rồi quay lại đánh.
 
+55. **Đội quân riêng: tướng tự chiêu mộ, Phong có cận vệ 11A9** (user chọn: tướng tự chiêu mộ; cận vệ 11A9 + tổng chỉ huy; lính có kinh nghiệm, không mất khi thương nặng; tăng theo trung thành lớp và cấp tướng; lính đánh quanh tướng, tướng gục thì đội nao núng; bảng đội quân ở màn chọn quân):
+   - Bỏ kho lính chung (`save.sold`, nút −/+). `save.squads = { phong: [...], [lớp]: [...] }`, mỗi lính `{ x: số trận sống sót, h: số trận còn nằm y tế }`. `sqs()` tạo đội lười: save cũ mỗi lớp 4 lính, cận vệ 4; lớp mới theo phe có đội 2 lính.
+   - Tối đa `sqCap`: đội tướng 4 + cấp/3 (tối đa 9); cận vệ 4 + cấp lớp 11A9 + danh tiếng/150 + bài luyện 11A8 (tối đa 10). Chiêu mộ 15 quỹ/lính (`sqRecruit`) ở màn chọn quân (nút +1) hoặc cửa lớp → ĐỘI QUÂN (`sqMenu`). Nuôi quân sau mỗi trận lớn: 5 lính 1 quỹ; hết quỹ → các lớp −3 trung thành.
+   - `sqFollow`: trung thành ≥40 đi đủ, 20–39 đi 3/4, <20 đi một nửa (ưu tiên lính lão luyện). Lính sống sót +1 trận: ★ từ 3 trận (+15% chỉ số, thêm đá), ★★ từ 8 (+30%), có nhãn sao trên đầu. Gục trong trận: 50% (thắng) / 100% (thua) nằm y tế, không mất; phòng y tế chữa hết (`sqHeal`).
+   - `sqPlan`: ra sân = cận vệ + đội 3 tướng ra sân, xen kẽ từng đội (tối đa 14 + bonus), dư + đội tướng dự bị vào `battle.resQ`, Q gọi lần lượt. Lính đeo món phụ kiện của lớp mình.
+   - AI: lính có `f.sq`, `allyTargets` tìm tướng của đội (`lead`), ưu tiên mục tiêu của tướng, bám quanh tướng (follow theo tướng); tướng gục/chết → cả đội `shaken` (chùn lại, chữ NAO NÚNG), tướng dậy thì hết.
+   - Trường ngoài thua chạy: +2 hàng binh vào cận vệ Phong.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
