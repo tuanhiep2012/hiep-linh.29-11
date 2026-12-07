@@ -110,6 +110,14 @@
 31. **Bảo vệ lãnh địa (mục 2)** (`save.raid`, `save.lost`, `raidTick`, `occCls`, `finishDefense`): sau mỗi trận lớn, có ≥2 lớp (không tính lớp vừa đánh) thì 30% một lớp bị lớp chưa thu phục (hết thì trường khác) đánh: cửa nháy đỏ, bản đồ phe báo. Vào cửa → GIỮ LỚP: tướng lớp đó + 4 lính luôn có mặt, địch là đàn em + "Đầu sỏ …" (máu ×1,1 kiểu đánh lớp tấn công), không phó tướng. Thắng +40 quỹ, +10 danh tiếng. Mỗi trận lớn khác (hoặc thua trận giữ) tính 1 lần bỏ mặc; 2 lần → mất lớp (`save.lost[id]`, `active()` loại ra, vòng hồng) → GIÀNH LẠI (đầu sỏ hạng tướng); cấp luyện vẫn giữ.
 32. **Lòng trung thành (mục 1)** (`save.loyal`, `loyalOf`, `LOYAL`, `loyalTier`, `loyalMul`, `addLoyal`, `save.touch`/`touchCls`, `save.visit`, `afterMain`): mỗi lớp 0–100, mới thu phục 60, giành lại về 30, Long luôn 100. Tăng: vào căn cứ +5 (1 lần/ngày), luyện đạt +5, thắng trận có tướng lớp ra sân +4, nói chuyện +3 (1 lần/ngày), nhiệm vụ riêng +10, giữ lớp thắng +15. Giảm sau mỗi trận lớn: lớp không được ghé/nói chuyện/luyện và tướng không ra sân −2, thua −3 cả phe, có "HÈN!" −2 cả phe, đang bị đánh mà bỏ mặc −5. Tác dụng: ≥80 nộp quỹ ×1,5; <40 nộp ×0,5 và bị chọn làm mục tiêu tấn công gấp 3; <20 bị "lôi kéo", bỏ mặc 1 trận là mất lớp. Hiện thanh màu trong bản đồ phe, màn quỹ phe, menu cửa căn cứ; kết thúc trận báo lớp vừa tụt xuống dao động.
 33. **Lính và phó tướng bị thương (mục 11)** (`save.hurt [{n,left}]`, `save.hurtLt [{id,left}]`, `hurtN`, `battle.sDown`, `battle.ltDown`, ghi ở `onDeath`; `Fighter.sold`, `Fighter.ltId`): trong trận lớn (kể cả giữ/giành lại lớp), lính và phó tướng phe mình bị hạ: thắng thì một nửa, thua thì tất cả phải nằm phòng y tế 2 trận lớn (mỗi loại tối đa một nửa số đang có). `soldierPool`/`ltPool` trừ số đang nằm. Phòng y tế (`BUILD.clinic`, 150 quỹ): chỉ nằm 1 trận, nút CHỮA trong màn quỹ phe (5 quỹ mỗi người, chữa hết). Màn chọn đội ghi số đang nằm.
+34. **Kiếm quỹ phe** (người dùng chọn qua trắc nghiệm; thu thêm ~20–40% so với quỹ lớp nộp):
+    - **Học sinh thường** (`STUDENTS` 8 em, `STU_SPOTS`, `spawnStudents`, `stepStudents`, `stuMenu`, `stuPrompt`, `save.stu = {prot, scared, bully, job, escort, forceDay}`): áo trắng, đi lại trên sân, nhãn xanh nhạt; ❗ = có việc nhờ.
+    - **Bảo kê**: sau mỗi trận lớn (`stuTick` trong `afterMain`) 40% một em bị đàn em lớp chưa thu phục/trường khác chặn (3 tên đứng quanh, nhãn đỏ). J → `startHubFight('bully')`: Phong + 3 tướng đi theo vs 3–5 tên. Thắng: em vào danh sách bảo kê (tối đa 8, `PROT_MAX`), nộp 3 quỹ/trận lớn (`PROT_FEE`). Em đã được bảo kê bị bắt nạt mà qua 1 trận lớn không cứu → rời danh sách, −5 danh tiếng. ÉP NỘP (em chưa bảo kê, 1 lần/ngày): +15 quỹ, −8 danh tiếng, cả phe −3 trung thành, tướng đi cùng chê, em đó sợ mãi (`scared`).
+    - **Việc vặt** (35%/trận lớn, 1 việc một lúc, `JOB_TXT`): tìm đồ (món phát sáng `jobMesh` trên sân, nhặt rồi trả, +15 quỹ +3 danh tiếng), đưa thư cho 1 tướng (nút ĐƯA THƯ trong menu tướng, +10 +2), đuổi đám phá nhà xe (vào vùng nhà xe → `startHubFight('bike')` 4 tên, +20 +3).
+    - **Hộ tống** (25%/trận lớn): em đi theo Phong, đi qua z > 5 thì bị phục kích (`startHubFight('escort')`, 5 tên, em là `civ` team 0 không đánh, tự chạy tránh `stepCiv`, nửa số địch nhắm vào em). Em bị hạ → thất bại, −3 danh tiếng; thắng +25 quỹ, +5 danh tiếng.
+    - **Cược thách đấu**: menu trước trận với kẻ ở cổng: không cược / 20 / 50 / 100 (`pendingBet`, `battle.bet`); thắng nhận gấp đôi, thua mất cược.
+    - **Đấu tập bán vé**: thắng +min(30, 5 + combo cao nhất) quỹ, thua +5.
+    - **Chiến lợi phẩm** (`coins`, `dropCoin`, `stepCoins`): mọi trận trừ đấu tập và luyện bao cát; đàn em 25% rơi xu +2, phó tướng/đầu gấu luôn rơi +10; đi qua để nhặt, hết trận mất.
 
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
@@ -122,7 +130,8 @@
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
 ## Việc còn lại
-- Bước 6 đã xong mục 28–33 (mục 32–33: trung thành mốc 80/40/20, bị thương 2 trận / y tế 1 trận, phó tướng cũng bị thương, y tế 150, chữa 5/người; người dùng chọn qua câu hỏi trắc nghiệm — người dùng thích được hỏi dạng trắc nghiệm).
+- Bước 6 đã xong mục 28–34 (mục 34: kiếm quỹ phe — bảo kê, việc vặt, hộ tống, cược, bán vé, xu rơi).
+- Mục 28–33 (mục 32–33: trung thành mốc 80/40/20, bị thương 2 trận / y tế 1 trận, phó tướng cũng bị thương, y tế 150, chữa 5/người; người dùng chọn qua câu hỏi trắc nghiệm — người dùng thích được hỏi dạng trắc nghiệm).
 - Mục 28–31 (người dùng chọn 5 + 9 + 2, luyện kiểu "trả quỹ + đánh bao cát", đủ 3 cơ sở vật chất, bỏ mặc thì mất lớp, tăng độ khó trận lớp). Chưa cân bằng kỹ giá quỹ/độ khó; bot (không biết đỡ/né) vẫn đạt 30 điểm bao cát.
 - Bước 5 đã xong mục 18–27. Bản chơi thử đã cập nhật tới commit "Danh tiếng và kẻ thách đấu ở cổng, luật ngầm, nhiệm vụ riêng 12 tướng…".
 - Chưa kiểm chứng: tướng tự tay đôi với phó tướng (ngẫu nhiên, bot chưa gặp), 11 nhiệm vụ riêng ngoài nhiệm vụ của Tuấn, dòng danh hiệu ở HUD trên điện thoại. Chưa cân bằng độ khó cho phần mới.
@@ -149,6 +158,6 @@
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.
-- `window.__game` có thêm `finishBattle(win)`, `enterBase(c)`, `startTrain`, `openFund`, `raidTick`, `baseCls`; và `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
+- `window.__game` có thêm `finishBattle(win)`, `enterBase(c)`, `stuTick`, `students()`, `npcMenu2(f)`, `startTrain`, `openFund`, `raidTick`, `baseCls`; và `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
 - Dùng `__game.doors` và `__game.tryDoor(d)` để vào lớp, đặt sẵn tiến độ bằng localStorage `truongloan_v1`, cho bot bấm J/K/Q để đánh.
 - Bot không biết đỡ hay né, nên tỉ lệ thắng của bot thấp hơn người chơi thật.
