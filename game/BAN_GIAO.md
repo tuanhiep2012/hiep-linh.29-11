@@ -118,6 +118,10 @@
     - **Cược thách đấu**: menu trước trận với kẻ ở cổng: không cược / 20 / 50 / 100 (`pendingBet`, `battle.bet`); thắng nhận gấp đôi, thua mất cược.
     - **Đấu tập bán vé**: thắng +min(30, 5 + combo cao nhất) quỹ, thua +5.
     - **Chiến lợi phẩm** (`coins`, `dropCoin`, `stepCoins`): mọi trận trừ đấu tập và luyện bao cát; đàn em 25% rơi xu +2, phó tướng/đầu gấu luôn rơi +10; đi qua để nhặt, hết trận mất.
+35. **Đợt A – Lớp 11A9 của Phong** (`HOME`, cửa đỏ góc trái dãy khối 11 tại x −15, z −20,2; `enterHome`, `homeDecor`, `clearHomeDecor`, `stations`/`EXIT_ST` dùng chung với căn cứ lớp, `mode = 'base'`, `baseCls = HOME`). Trong lớp có 4 chỗ (vòng vàng): Bảng phân công (`postsMenu`, `pickPost`), Bàn quỹ (`openFund`), Góc luyện kỹ năng (`openSkills`, dùng chung khung `#fund`, tiêu đề `#fundH`), Nâng cấp lớp (`homeUpMenu`, `HOME_UP` 100/200/300 quỹ, `save.homeLv`: cấp 1 cờ phe + mở Giữ nhà, cấp 2 tủ cúp + bàn họp + mở Y sĩ, cấp 3 thảm đỏ + sofa + 1 điểm kỹ năng + tướng giữ chức +10% máu/sức đánh). Tướng giữ chức đứng trong lớp có nhãn.
+36. **Chức vụ** (`POSTS`, `save.posts`, `postOf`, `postKeyOf`; mỗi chức 1 tướng, tướng giữ chức VẪN ra trận): Quân sư +15% kinh nghiệm trận lớn; Tiên phong luôn đứng đầu đội hình (đưa lên đầu `save.team` khi mở chọn đội) +15% sức đánh; Thủ quỹ +20% quỹ (không tính thưởng giữ lớp); Giữ nhà: lớp bị đánh mỗi trận 50% tự đẩy lùi (trong `raidTick`); Y sĩ: số lính/phó tướng bị thương ×0,5.
+37. **Cây kỹ năng của Phong** (`SKILLS`, `save.skills`, `skillPts = cấp − 1 (+1 nếu lớp cấp 3)`, `skillFree`, `pAtk` sửa đòn của Phong, `doRage`, `RAGES`, `save.rageMove`): 3 nhánh × 4 nút, học theo thứ tự. Quyền: +15% đấm, combo 4 đòn (`p.cN`, p1-p2-p1-p3), đòn cuối +30%, chiêu nộ Bách Quyền (`sig_rush` × 8, bất tử 1,4 giây). Cước: +15% đá, đá nhanh 25%, đá hất ngã, chiêu nộ Phi Cước (ATK `fly`: `pierce` trúng nhiều người, `dash` lao xa). Thủ: đỡ −40% thể lực, né 10 thể lực, phản đòn khi đỡ, chiêu nộ Thiết Bích (6 giây giáp cứng, hồi 25%, đánh +20%, `ironT`). Chọn chiêu nộ đang dùng trong màn kỹ năng; tẩy điểm 50 quỹ. Thắng trận lớn mà Phong lên cấp thì màn kết thúc nhắc vào lớp 11A9.
+38. Sửa: thu phục một lớp thì đám của lớp đó thôi đánh lớp mình, trả lại lớp đang chiếm (trung thành 40), thôi bắt nạt học sinh.
 
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
@@ -130,6 +134,7 @@
 - `enterHub`, `stepHub`, `openSelect`, `startBattle`, `stepBattle`, `finishBattle`, `callReserves`, `spawnSoldier`.
 
 ## Việc còn lại
+- **Đang làm 3 đợt người dùng chọn:** A (lớp 11A9 + chức vụ + cây kỹ năng) ĐÃ XONG mục 35–38; B: 4 cơ sở vật chất (căng tin, y tế, thư viện, phòng truyền thống) thành công trình 3D trên sân, đến gần J để dùng, + Phòng tập võ mới (tập với hình nộm/bạn tập lấy điểm kỹ năng hoặc kinh nghiệm, mỗi ngày 1 buổi); C: đàn anh ra trường "Bão" (từ danh tiếng 120 ngồi quán nước ngoài cổng, 3 thử thách, mỗi cái dạy chiêu/điểm kỹ năng, chuyện quá khứ với Long; sau khi thắng Long là boss ẩn tay đôi) + hướng dẫn (màn tập 2 phút do Khoa dẫn trong lớp 11A9 khi chơi mới, rồi nhắc ngắn lần đầu gặp mỗi tính năng, bỏ qua được). Các đề xuất người dùng KHÔNG chọn: mâu thuẫn trong phe, trống trường/giám thị, nhà thi đấu, thời tiết, màn 2, tốt nghiệp, sống sót, vũ khí, cân bằng/độ khó, thành tựu, GitHub Pages (câu nội dung bị bỏ qua).
 - Bước 6 đã xong mục 28–34 (mục 34: kiếm quỹ phe — bảo kê, việc vặt, hộ tống, cược, bán vé, xu rơi).
 - Mục 28–33 (mục 32–33: trung thành mốc 80/40/20, bị thương 2 trận / y tế 1 trận, phó tướng cũng bị thương, y tế 150, chữa 5/người; người dùng chọn qua câu hỏi trắc nghiệm — người dùng thích được hỏi dạng trắc nghiệm).
 - Mục 28–31 (người dùng chọn 5 + 9 + 2, luyện kiểu "trả quỹ + đánh bao cát", đủ 3 cơ sở vật chất, bỏ mặc thì mất lớp, tăng độ khó trận lớp). Chưa cân bằng kỹ giá quỹ/độ khó; bot (không biết đỡ/né) vẫn đạt 30 điểm bao cát.
@@ -158,6 +163,6 @@
 
 ## Kiểm thử
 - Bot Playwright: dựng server tĩnh phục vụ thư mục `game/`, chạy Chromium với `--use-gl=angle --use-angle=swiftshader`.
-- `window.__game` có thêm `finishBattle(win)`, `enterBase(c)`, `stuTick`, `students()`, `npcMenu2(f)`, `startTrain`, `openFund`, `raidTick`, `baseCls`; và `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
+- `window.__game` có thêm `finishBattle(win)`, `enterBase(c)`, `stuTick`, `students()`, `npcMenu2(f)`, `enterHome(keep)`, `openSkills`, `postsMenu`, `homeUpMenu`, `startTrain`, `openFund`, `raidTick`, `baseCls`; và `talkNext(skip)` (qua thoại), `npcMenu(fighter)` (mở menu tướng), `startHubFight`, `startDuel`, `duelFoe`, `openRank`, `rankList`, `rebuildHub`. Trong `page.evaluate` nhớ truyền tham số.
 - Dùng `__game.doors` và `__game.tryDoor(d)` để vào lớp, đặt sẵn tiến độ bằng localStorage `truongloan_v1`, cho bot bấm J/K/Q để đánh.
 - Bot không biết đỡ hay né, nên tỉ lệ thắng của bot thấp hơn người chơi thật.
