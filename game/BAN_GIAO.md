@@ -399,6 +399,26 @@
       - Đàn em cũ của Phong: một đầu gấu khối 11–12 nể sẵn, hay kể chuyện người cũ (`RESP_EM`).
       - Ma mới chuyển trường: danh tiếng tăng gấp rưỡi.
 
+## 75. Trùm cuối GDTX + liên minh + trận lớn hoành tráng
+- **Cầu Sắt thành trường thường thứ 4** trong `CAMP` (3 phó thủ lĩnh Tấn/Lực/Toàn, đường riêng `ROADS` k:3 ở x −11, ngõ đánh úp [−18, 40]). Danh hiệu thứ 4: "Minh chủ bốn trường".
+- **Trùm cuối `CAMP_FIN` = Trung tâm GDTX Quận** (trùm Hổ "Sẹo", kiểu `vet` – đỡ/phản/ném phấn, cầm gậy không gãy), bên kia đường tàu. Có 4 tướng `CAMP_FIN.gens`, khung cảnh bãi phế liệu `gd`, đồng phục riêng.
+- **Liên minh:** hạ xong một trường chỉ là "đã hàng" (thân tình tối thiểu 40). `allyMenu(k)` (bấm trường đã hàng ở menu Ra phố hoặc ở đầu đường):
+  - Sang thăm +6 thân tình, hoặc mang 1 trà sữa/bánh mì +12. Mỗi trường 1 lần/ngày (`save.visit`).
+  - Thân tình ≥ `ALLY_AM` (60) thì mời được: `allyJoin` ghi `save.alli`, kèm ảnh album và tin.
+  - Chỉ trường trong liên minh (`allied`) mới kéo quân đánh cùng (`outAllies`). Trận thường lấy 2 trường, trận cuối lấy tất cả.
+  - Mở trận cuối: `finOpen()` = hạ đủ 4 trường + ≥ `FIN_NEED` (3) trường liên minh.
+  - Cuối năm, trường bị reset thì mất liên minh.
+- **Trận cuối:**
+  - Quân ×2,4 so với trận ngoài thường; đàn em GDTX 55% cầm gậy (`forceW` – vũ khí vẫn tắt với người chơi, gậy rơi không để lại), 15% ném phấn.
+  - `finWave(dt)`: mỗi phần tư quân bị hạ thì một tướng GDTX (cầm gậy) dẫn đợt mới tràn vào, kèm +3 đàn em, cách nhau ≥ 9 giây. Hết quân thì trùm ra tay đôi (`tdEnd`).
+- **Mở màn trận lớn** (`battle.grand`: trận cuối / trận khối / chiếm sân–nhà chính trường ngoài / trường ngoài đánh vào cổng):
+  - `openT` 5,6 giây. Dòng tên trận chạy ngang màn hình (`crawl`), rồi `grandOpen`/`grandStep` cho tướng hai bên hô khẩu hiệu theo lịch.
+  - Cuối cùng người chơi hô "ANH EM! XÔNG LÊN!".
+- **Bản đồ rộng hơn:**
+  - Trường ngoài: cổng 17×8, sân 18,5×12, nhà chính 16×9, sân GDTX 18,8×14,5. Trận khối giữa sân 15×10.
+  - `bp()` giãn đội hình theo cỡ bãi (chỉ khi bãi rộng hơn 16×9, các bãi cũ không đổi).
+- **Save cũ (`v75`):** trường đã hàng coi như đã vào liên minh. Ai đã thắng Cầu Sắt (campFin cũ) thì Cầu Sắt thành trường đã hàng và vào liên minh (thân tình 60), `campFin` về 0 để còn đánh GDTX.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
