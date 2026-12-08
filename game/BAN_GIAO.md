@@ -268,6 +268,13 @@
    - Bản đồ: `OUTW` (`buildOut`, sơn lại theo trường bằng `outPaint`). `outCls(k, step)` dựng lớp đối thủ với `place` (bounds lấy từ `bPlace`); kết quả xử lý ở `finishOut`.
    - Hạ một trường: `save.inv.beat[trường] = 3` (thôi kéo tới cổng). `outAllies()` cho trùm trường đó + 2 đàn em đánh cùng (cả khi giữ trường). Danh hiệu: `titleOf` dùng `CAMP_T` / 'Bá vương cả quận'. Ở nhà không có rủi ro.
 
+61. **Bỏ tiền quỹ, tướng tự phát triển, quân đồng minh theo tình thân, rèn quân**
+    - Bỏ hẳn quỹ. Các việc trước tốn tiền giờ tốn 1 buổi hoặc cần điều kiện. Xây công trình cần đủ số lớp theo phe (căng tin 2, phòng y tế 3, thư viện 4, hội trường 6). Nâng cấp căn cứ cần 3/5/7 lớp và tốn 1 buổi. Tập lớp miễn phí, mỗi ngày 1 lần. Ly gián, đình chiến, tẩy điểm, chữa ở y tế: tốn 1 buổi. Đồng xu → nộ. Cống nạp/khu vực cho đồ ăn hoặc danh tiếng. Bảng quỹ → "HẬU CẦN PHE".
+    - Mỗi ngày (`heroDaily`, `sqDaily`, `supplyTick` trong `dayTick`): tướng dưới cấp Phong tự tăng kinh nghiệm (tối đa bằng cấp Phong). Lớp có trung thành ≥ 20 thì tuyển thêm 1 lính (cấp ≥ 8 tuyển 2); dưới 20 thì mất 1 lính. Sĩ số tối đa của lớp = min(12, 4 + cấp/2). Tướng tự rèn những lính yếu nhất. 35% số ngày có một tướng tự đi đánh: thắng thì +kinh nghiệm, lính lên hạng, +trung thành; thua thì lính bị thương 2 ngày.
+    - Rèn cận vệ của Phong: trạm bao cát ở nhà → `bagMenu` → `guardDrill` (20 giây, 20/40/60 điểm → +1/+2/+3 hạng).
+    - Đồng minh mang quân theo tình thân (`save.amity`, khởi đầu 30 khi chinh phục, +8 mỗi trận cùng đánh): mỗi trường có min(8, 4 + tình thân/25) lính; tình thân ≥ 60 thì có 2 phó tướng. Trên sân tối đa 4 lính, số còn lại là dự bị và vào thay khi có lính ngã (`allySubStep`).
+    - Sửa lỗi: `sqHeal` tự gọi lại chính nó, lặp mãi.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
