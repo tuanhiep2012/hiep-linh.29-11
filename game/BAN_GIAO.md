@@ -380,6 +380,14 @@
       - 🥊 Gây sự nhỏ: đánh lớp đó nhưng không thu phục (`battle.spar`, `first = false`, quân ×0,6). Thắng thì `save.gwHit[g]` +1 (tối đa 3/năm): trận khối đấu khối −10% quân và trùm −5% máu mỗi lần.
     - 10D vào Băng Quậy, 12D vào Hội Thượng Lưu; `relOf` chịu được lớp không thuộc hội (trước đó tin đồn đánh lớp có thể lỗi khi người đánh là 10D/12D).
 
+73. **Đầu gấu khối khác vẫn ra sân: xích mích, nể mặt, trò chuyện**
+    - `spawnRoamers`: đầu gấu các lớp khối khác vẫn đi dạo ngoài sân kể cả khi khối đó đang khoá (`gbLock`).
+    - Xích mích = trận nhỏ 'ambush' có `battle.xm` (với lớp `gbOther`): hoặc họ đánh lén như cũ, hoặc Phong bấm J → GÂY SỰ ngay tại chỗ.
+      - Thắng: +40 kinh nghiệm, người đó nể Phong (`save.resp[tên đầu gấu]`, theo người nên lên lớp vẫn nhớ). Lần sau họ đi dạo với nhãn "nể Phong", không khích, không đánh lén.
+      - Thua: danh tiếng −10.
+    - Đầu gấu đã nể: bấm J → `respMenu`, chỉ trò chuyện. Mỗi ngày một lần có tin (trùm khối khác, trường ngoài) hoặc 40% ném cho 1 đồ ăn (`save.respDay`).
+    - Không ảnh hưởng tới trận khối đấu khối.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
