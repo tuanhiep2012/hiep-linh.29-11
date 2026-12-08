@@ -317,6 +317,24 @@
     - Địch cũng báo thù: thắng trường ngoài (trận chinh phạt hoặc đánh úp) thì `save.foeG[trường] = ngày + 7`. Khi đó `rivalAmb` tăng tỉ lệ từ 20% lên 35% và ưu tiên trường đang ôm thù.
     - Menu đồng hồ có mục "📕 SỔ THÙ & THƯƠNG BINH". Màn chọn đội báo tướng đang nằm y tế và tướng đang phẫn nộ.
 
+67. **Tùng Béo và Khoa Kính có đội riêng + chế độ năm học 20 tuần**
+    - `sqs()` tạo đội `tung` và `khoa` (bạn cùng lớp của Phong). `sqDaily` cho họ tự chiêu mộ và tự rèn quân như tướng các lớp; tối đa theo cấp, ≤ 18. Mở đội ở bao cát lớp 11A9 (`bagMenu`: CẬN VỆ / ĐỘI TÙNG BÉO / ĐỘI KHOA KÍNH). Hai người này cũng được điều đi đánh úp, đi báo thù và tự dẫn đội đi dẹp loạn.
+    - Năm học: `YEAR_LEN = 140` ngày (20 tuần), tính từ `save.y0`, năm thứ `save.year`; đồng hồ hiện "tuần n/20", menu đồng hồ có lịch (`yearInfo`). Không có điểm học. Các mốc trong `yearTick` (gọi trong `dayTick`), tính theo số ngày từ đầu năm:
+      - 37 – 20/11: các lớp +5 trung thành, Phong được 1 trà sữa.
+      - 56 – mở Hội khoẻ Phù Đổng: vòng vàng `HK_AT` giữa sân trong tuần 9, mỗi ngày 1 trận một chọi một (`startHubFight('hk')`), vòng 1 → bán kết → chung kết, thua bị loại (`hkEnd`).
+      - 70–72 – Tết: chữa hết thương binh, lì xì đồ ăn, các lớp +5 trung thành.
+      - 77 – Học kỳ 2: các tướng +30 kinh nghiệm.
+      - 103 – cắm trại: tình thân đồng minh +10, danh tiếng +15.
+      - 122 – ngày hội trường: danh tiếng +20.
+      - 140 – `yearEnd()`.
+    - `yearEnd()`:
+      - Tướng khối 12 và Long tốt nghiệp, vào `save.alumni`; Long vào `save.grad` nên `active()` = false nhưng vẫn tính `isWon` (mở chiến dịch).
+      - Các lớp 12 đón lứa mới (`save.heads`: tên và tóc mới), ra khỏi `won`, phải thu phục lại; reset cấp, tình cảm, trung thành, đội.
+      - Trường ngoài đổi trùm mới (`save.campN`); trường thân tình ≥ 70 vẫn là đồng minh, các trường khác chinh phạt lại từ đầu với cấp độ +0.5; Cầu Sắt đổi trùm.
+      - Phong lên 12A9 (`phongCls`), danh tiếng +50.
+    - `applyYear()` (gọi khi khởi động và khi xoá tiến độ) áp tên mới lên `CLASSES` / `HEROES` / `CAMP` từ bản gốc `ORIG`.
+    - Cựu học sinh: 30% số trận lớn có một người về giúp, chạy vào từ cửa sau 8–14 giây (`alumIn`).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
