@@ -434,6 +434,11 @@
   - `finOpen()` = đủ 4 trường + `sch`. Trận cuối là "phản công", cả 4 trường cùng ra quân.
 - Cuối năm `save.gdx = {}`.
 
+## 77. Phong về đúng lúc học sinh nằm la liệt
+- `Fighter.lie`: nằm yên ở trạng thái `down` (không đứng dậy, không chết). `lieDown(x, z, look, lbl)` và `gdxBodies(cx, cz, n, rx, rz)` rải đàn em nằm quanh sân, vài người có nhãn "🤕 đàn em" và rên (`GDX_MOAN`).
+- Trận `'gdx'`: 16 học sinh nằm la liệt quanh vòng đánh, kèm cảnh đổ nát (`gdxWreck(true)`). Lời dẫn: "cả sân là học sinh nằm la liệt…".
+- Các ngày hồi sức (trước khi các trường tìm tới): sân trường còn thương binh nằm, ngày bị đánh 18 người, các ngày sau 9 người.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

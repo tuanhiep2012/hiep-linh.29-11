@@ -1665,6 +1665,7 @@ class Fighter {
       }
       case 'hit': this.vel.multiplyScalar(decay); if (this.t >= this.stun) this.set('idle'); break;
       case 'down':
+        if (this.lie) { this.vel.set(0, 0, 0); this.t = Math.min(this.t, 1); break; } // nằm la liệt (cảnh sau vụ GDTX)
         this.vel.multiplyScalar(Math.exp(-5 * dt));
         if (this.hp <= 0) { if (!this.dead) { this.dead = true; onDeath(this); } }
         else if (this.t > 1.3) { this.set('getup'); this.inv = .5; }
@@ -2596,7 +2597,9 @@ function startHubFight(kind, arg, at) {
   } else if (kind === 'gdx') { // Phong lao về: tàn quân GDTX còn đang đập phá trong sân
     const m = STYLE.bat.mem;
     for (let i = 0; i < 8; i++) new Fighter({ team: 1, x: cx + (i - 3.5) * 1.4, z: cz - 2.5 + rand(-1.2, 1.2), st: scaleSt(MEMBER, gradeMul(12.5)), atks: m.atks, cd: [1, 2], weapon: Math.random() < .6 ? 'gay' : null, forceW: 1, look: memberLook(c) });
-    spawnBoss(c, cx, cz - 4.5); banner('TÀN QUÂN GDTX CÒN TRONG SÂN – ĐUỔI CỔ CHÚNG!', 2.6); shake = .5;
+    spawnBoss(c, cx, cz - 4.5); shake = .5;
+    gdxWreck(true); const B = gdxBodies(cx, cz, 16, 6.6, 5.2); setTimeout(() => { for (const f of B.slice(0, 3)) if (fighters.includes(f)) f.say(pick(GDX_MOAN), true); }, 900);
+    banner('Học sinh nằm la liệt khắp sân… tàn quân GDTX vẫn đang đập phá. ĐUỔI CỔ CHÚNG!', 3);
   } else if (kind === 'rival' || kind === 'hk') {
     spawnBoss(c, cx, cz - 3); banner(`${c.boss} (${c.id}) thách đấu!`, 2);
   } else if (kind === 'quest') { // nhiệm vụ riêng: Phong + tướng đó
@@ -3588,7 +3591,7 @@ const gdxDue = () => !save.campFin && save.gdx.at != null && !save.gdx.hit && sa
 const gdxAllyDue = () => !save.campFin && save.gdx.hit && !save.gdx.sch && save.day >= save.gdx.rec;
 function gdxStart() { // Phong đi vắng, GDTX tràn vào trường – đàn em thua áp đảo
   if (mode !== 'hub' || !gdxDue()) return;
-  const G = save.gdx; G.hit = 1; G.rec = save.day + GDX_REC; G.hurt = 0; G.inj = [];
+  const G = save.gdx; G.hit = 1; G.hit_d = save.day; G.rec = save.day + GDX_REC; G.hurt = 0; G.inj = [];
   for (const id in sqs()) for (const x of save.squads[id]) if (Math.random() < .75) { x.h = Math.max(x.h, GDX_REC); G.hurt++; }
   const hs = [...new Set([...pals(), ...ALL.filter(active).map((c) => c.id)])].filter((id) => HEROES[id]);
   for (const id of hs) if (Math.random() < .6) { (save.inj || (save.inj = {}))[id] = { sev: 'heavy', left: GDX_REC }; G.inj.push(HEROES[id].name); }
@@ -3596,7 +3599,8 @@ function gdxStart() { // Phong đi vắng, GDTX tràn vào trường – đàn e
   persist();
   const D = { boss: 'Đàn em (gọi điện)', color: 0x3cd65a };
   talk([['nar', `Sáng nay ${heroName()} theo bố về quê ăn giỗ, tắt chuông điện thoại…`], ['nar', 'Mở máy ra: 23 cuộc gọi nhỡ.'],
-    ['b', `Anh ơi! GDTX… tụi nó kéo cả trăm đứa, cầm gậy tràn qua cổng! Anh em không đỡ nổi, chạy hết rồi!`], ['phong', 'Giữ người lại! Tao về ngay!']],
+    ['b', `Anh ơi! GDTX… tụi nó kéo cả trăm đứa, cầm gậy tràn qua cổng! Anh em không đỡ nổi, nằm hết rồi!`], ['phong', 'Giữ người lại! Tao về ngay!'],
+    ['nar', `${heroName()} chạy một mạch về trường. Qua cổng… cả sân là học sinh nằm la liệt, rên rỉ. Đám GDTX vẫn đang đập bàn ghế giữa sân.`]],
     () => startHubFight('gdx', null, new V3(0, 0, 2)), D);
 }
 function gdxEnd(win, up) { // [title, t, danh tiếng]
@@ -3617,8 +3621,19 @@ function gdxAllies() { // hồi sức xong: trùm 4 trường tự kéo tới H�
     const [S, ln] = L[k]; talk([['b', ln[0].replace(`${S.boss}: `, '')]], () => next(k + 1), schCls(S)); };
   talk([['nar', `Sáng ngày ${save.day}, trước cổng THPT Hắc Long… trùm của cả ${CAMP.length} trường đứng chờ.`]], () => next(0), { boss: '', color: 0xffffff });
 }
+function lieDown(x, z, look, lbl) { // học sinh bị đánh nằm la liệt dưới đất
+  const f = new Fighter({ team: 2, st: MEMBER, x, z, face: rand(0, 6.28), look }); f.lie = 1; f.set('down');
+  if (lbl) f.makeLabel(lbl, '#ff9a8a'); return f;
+}
+const GDX_MOAN = ['Ui da…', 'Anh Phong… tụi nó đông quá…', 'Gậy… tụi nó cầm gậy…', 'Đau quá…', 'Em xin lỗi anh…'];
+function gdxBodies(cx, cz, n, rx, rz) { // rải đàn em nằm la liệt quanh sân
+  const L = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + rand(-.3, .3), r = rand(.45, 1);
+    L.push(lieDown(cx + Math.cos(a) * rx * r, cz + Math.sin(a) * rz * r, Math.random() < .7 ? factionLook() : memberLook(pick(CLASSES)), i % 5 === 0 ? '🤕 đàn em' : '')); }
+  return L;
+}
 let gdxG = null;
-function gdxWreck() { // cảnh trường tan hoang: tới khi thắng trận cuối
+function gdxWreck(noBodies) { // cảnh trường tan hoang: tới khi thắng trận cuối
   const on = !!save.gdx.hit && !save.campFin;
   if (!gdxG && on) { gdxG = new THREE.Group(); HUB.group.add(gdxG);
     const tag = (x, z, ry, w = 3.2) => { const m = plane(w, w * .32, textTex('GDTX', '#4a4a2a', '#e8e020', 120, 30), x, .03, z, gdxG); m.rotation.x = -Math.PI / 2; m.rotation.z = ry; };
@@ -3628,6 +3643,7 @@ function gdxWreck() { // cảnh trường tan hoang: tới khi thắng trận cu
     for (let i = 0; i < 8; i++) { const m = box(.9, .06, .1, 0x6a4a2a, rand(-10, 10), .03, rand(-7, 11), gdxG); m.rotation.y = rand(0, 3); } // gậy gãy
   }
   if (gdxG) gdxG.visible = on;
+  if (on && !save.gdx.sch && !noBodies) { const B = gdxBodies(0, 3, save.day === save.gdx.hit_d ? 18 : 9, 12, 8); if (B[0]) B[0].say(pick(GDX_MOAN), true); }
 }
 function allyMember(S, x, z, slot) {
   const f = new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab', 'b_kick'], cd: [1.2, 2.1], slot, face: Math.PI, x, z, look: memberLook({ school: S.s, color: S.col, style: S.style }) });
