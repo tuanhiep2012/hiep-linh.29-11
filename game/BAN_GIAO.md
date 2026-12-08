@@ -439,6 +439,22 @@
 - Trận `'gdx'`: 16 học sinh nằm la liệt quanh vòng đánh, kèm cảnh đổ nát (`gdxWreck(true)`). Lời dẫn: "cả sân là học sinh nằm la liệt…".
 - Các ngày hồi sức (trước khi các trường tìm tới): sân trường còn thương binh nằm, ngày bị đánh 18 người, các ngày sau 9 người.
 
+## 78. Cảnh phim sau vụ GDTX: về trường → hồi tưởng của Kính → cõng Kính lên y tế
+- Bỏ trận Phong đánh tàn quân (nhánh `'gdx'` vẫn còn trong code nhưng không dùng nữa). GDTX đã đi hết trước khi Phong về.
+- Khung cảnh phim:
+  - `cineCard(lines, hold, mid, done)`: màn đen, chữ hiện dần.
+  - `letterbox(on)`: dải đen trên dưới.
+  - `cs`: cảnh đang chạy, gồm `'run'`, `'glide'`, `'carry'`. `csInput()` thay phím bấm, `csStep()` chạy kịch bản, `csPost()` đặt Kính trên lưng. Camera theo `cs.cam` nếu có.
+- Diễn biến:
+  1. Điện thoại cầu cứu, rồi màn "MỘT TIẾNG SAU".
+  2. Phong tự chạy từ ngõ chợ về. 5 xe máy GDTX (`mkBike`) rú ga chạy ngang qua, Phong khựng lại nhìn.
+  3. Tới cổng, camera lướt chậm 7,5 giây qua sân đầy người nằm (`gdxScene`: khoảng 48 người khắp trường) rồi dừng ở Kính.
+  4. `gdxTell`: Kính kể dở, rồi màn "HỒI TƯỞNG · Mười giờ sáng".
+  5. Trận hub `'flash'`: người chơi điều khiển Kính giữ cổng cùng 8 đàn em, hình ngả màu cũ (`sepia`). Quân GDTX tràn vào không dứt (`flashStep`, luôn khoảng 12 tên), Đen "Gậy Gộc" (máu ×5) bước qua cổng ở giây 9. Tới giây 42 thì "một gậy từ phía sau" cho gục hẳn, nên chắc chắn thua.
+  6. `flashEnd`: về hiện tại, Kính kể nốt (lời nhắn của Hổ "Sẹo").
+  7. Phong cõng Kính (`cs.k = 'carry'`) tự đi tới phòng y tế (−6,9; 17,6), màn đen "Phòng y tế chật kín…", rồi bảng tổng kết thiệt hại (`gdxAfter`).
+- Trong lúc có cảnh (`save.gdx.scene`): không có học sinh đi lại, không có đầu gấu gây sự, không bị chặn đòi khu.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
