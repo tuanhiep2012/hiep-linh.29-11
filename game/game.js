@@ -3738,7 +3738,8 @@ const ALUM_TALK = { won: ['Ê Phong! Giờ tao đi làm thêm rồi, chuyện tr
 function alumToday() { const A = save.alumni || []; if (!A.length || ((save.day * 7919 + 13) % 100) >= 38) return null; return { a: A[(save.day * 31) % A.length], at: ALUM_AT[save.day % ALUM_AT.length] }; } // thỉnh thoảng gặp cựu HS ngoài phố
 function alumChat() { const { a } = alumMeet, w = a.won !== false, gift = save.alumGift !== save.day && w;
   const n = gift ? (save.alumGift = save.day, giveItem()) : ''; persist();
-  menuOpen(`🎓 ${a.name} · cựu học sinh`, `"${pick(ALUM_TALK[w ? 'won' : 'foe'])}"${n ? ` (${a.name} dúi cho Phong 1 ${n}.)` : ''}`, [['CHÀO ANH', () => {}, true]]); }
+  const S = pick(CAMP), tin = campDone(S) ? `${S.s} vẫn chơi thân với bên mình, trùm ${S.boss} hay ra quán nước đầu ngõ.` : `Nghe đồn ${S.s} giờ trùm là ${S.boss}, phó thủ lĩnh ${[0, 1, 2].map((i) => gOf(S, i)).join(', ')} – ${(save.camp[S.s] || 0) ? 'đang cay vì bị đánh' : 'đang lăm le sang đây'}.`;
+  menuOpen(`🎓 ${a.name} · cựu học sinh`, `"${pick(ALUM_TALK[w ? 'won' : 'foe'])}"${n ? ` (${a.name} dúi cho Phong 1 ${n}.)` : ''} 📰 Tin ngoài phố: ${tin}`, [['CHÀO ANH', () => {}, true]]); }
 function streetHub() { // đầu đường tới các trường + phó thủ lĩnh lảng vảng trong ngõ (sau khi thống nhất Hắc Long)
   for (const r of roadRings) { HUB.group.remove(r); r.geometry.dispose(); } roadRings = []; streetLts = []; alumMeet = alumToday();
   if (alumMeet) { const { a, at } = alumMeet, f = new Fighter({ team: 2, st: MEMBER, x: at[0], z: at[1], face: rand(0, 6.28), look: { ...(a.look || LOOK_PLAYER), hair: a.hair, band: 0x555555 } });

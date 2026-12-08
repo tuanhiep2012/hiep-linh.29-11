@@ -357,6 +357,7 @@
     - Phòng của nhân vật chính: phòng dãy D đang chứa lứa `save.homeK` (`homeRm()`). Năm đầu: 10D có đầu gấu Lâm "Lì" (kiểu `brawl`: lì đòn, đấm liên hoàn), 11D là lớp Phong, 12D có Thịnh "Cáo" (kiểu `trick`: né 30%, ném phấn). `PROMO` thêm 10D→11D→12D.
     - Cửa dãy D: khối 10 ở góc giáp khối 11 (đầu kia là lồng cầu thang), khối 11 và 12 ở góc trái. Thêm `HANG`, `CHAT`, `RANK_ORDER` cho 10D/11D/12D. Các chỗ ghi "9 lớp" giờ theo `CLASSES.length`.
     - Ra trường: khi nhân vật chính học xong 12D, `yearEnd` cho nhân vật chính (và Tùng, Khoa nếu còn) vào `alumni`, rồi `succReset()`: giữ thế giới (năm học, lứa các lớp, cấp các lớp, trường ngoài, cựu HS), làm lại phe (không lớp, không đồng minh, không đồ), nhân vật mới vào 10D, cấp ≈ 40% cấp cũ, kỹ năng học lại, không có Tùng/Khoa (`pals()`). `gradEnding()` → `succCreate()`: đặt tên, chọn tóc, da (`save.succ`). Hoặc CHƠI LẠI TỪ ĐẦU (giữ cấp & kỹ năng người cũ, `save.pkeep`).
+    - Cựu HS gặp ngoài phố (`alumChat`) giờ kể thêm 1 tin về một trường ngoài (trùm, phó thủ lĩnh, đang thân hay đang thù).
     - Tên nhân vật trên giao diện: chữ "Phong" trong DOM được đổi thành tên người kế vị bằng MutationObserver (trừ "Cuồng Phong Cước"); tên người cũ cố ý viết `rawName()` để không bị đổi. Mã nội bộ vẫn là `'phong'`.
     - Save cũ (năm 2 trở đi, chưa có `homeK`): tự xếp Phong vào 12D, lứa 10D cũ sang 11D.
 
