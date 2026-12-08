@@ -549,6 +549,12 @@
     - `enterHub` luôn đặt `baseCls = null`.
     - `startHubFight` tự chuyển sang world HUB nếu đang ở world khác (trừ `bao4` đánh trên sân thượng).
 
+## 85. Sửa lỗi 10D · giao việc lớp nhờ cho tướng · bỏ chỉ số trung thành
+- Lỗi 10D: bảng TRAIN thiếu 10D/12D → thêm '10D' Tập chịu đòn (+3% phòng thủ Phong/cấp), '12D' Bày mưu chơi xỏ (+2% sức đánh cả phe/cấp) trong `teamBonus`.
+- Bỏ trung thành của lớp: `loyalOf(id)` giờ suy ra từ tim (`20 + 16*bondOf`), `addLoyal(id,d)` dồn điểm vào `save.bondP` (đủ +20 → +1 tim, −20 → −1 tim). Bỏ cơ chế lính bỏ đội/mất lớp khi trung thành thấp. Mọi chữ hiện tim (`loyalTxt`). Trung thành của phe chư hầu (`vlOf`) vẫn giữ.
+- Việc lớp nhờ (`creqStart`): menu PHONG TỰ ĐI / Giao <tướng> (`creqCan`) / ĐỂ SAU. Giao tướng → `save.creqJob`, tướng đó không ra trận hôm đó (`heroFit`), sáng hôm sau `clsTick` báo kết quả, luôn thành công.
+- Thưởng `creqReward`: kinh nghiệm cho người làm (Phong 20 / tướng 35, lính theo tướng +1), +1 tim tướng lớp nhờ, lớp gửi thêm 1 lính, danh tiếng +5.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

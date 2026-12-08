@@ -219,7 +219,7 @@ try {
   }
   const obj = (v) => (v && typeof v === 'object' ? v : {});
   if (s && Array.isArray(s.won)) save = { ...save, won: s.won.filter((id) => ALL.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [], lv: obj(s.lv), seen: obj(s.seen),
-    wins: +s.wins || 0, losses: +s.losses || 0, best: +s.best || 0, bond: obj(s.bond), talked: obj(s.talked), day: +s.day || 0, ambushDay: s.ambushDay ?? -1, weak: obj(s.weak), betray: +s.betray || 0,
+    wins: +s.wins || 0, losses: +s.losses || 0, best: +s.best || 0, bond: obj(s.bond), bondP: obj(s.bondP), creqJob: s.creqJob && typeof s.creqJob === 'object' ? s.creqJob : null, talked: obj(s.talked), day: +s.day || 0, ambushDay: s.ambushDay ?? -1, weak: obj(s.weak), betray: +s.betray || 0,
     final: +s.final || 0, fame: +s.fame || 0, quest: obj(s.quest), left: [] /* đã bỏ đoạn thua Long theo kịch bản: tướng bỏ phe được trả lại */, rival: s.rival && typeof s.rival === 'object' ? s.rival : null,
     fund: +s.fund || 0, train: obj(s.train), build: obj(s.build), items: { milk: 0, bread: 0, ...obj(s.items) }, raid: s.raid && typeof s.raid === 'object' ? s.raid : null, lost: obj(s.lost),
     loyal: obj(s.loyal), touch: obj(s.touch), visit: obj(s.visit), hurt: Array.isArray(s.hurt) ? s.hurt : [], hurtLt: Array.isArray(s.hurtLt) ? s.hurtLt : [], stu: { ...freshStu(), ...obj(s.stu) },
@@ -254,7 +254,7 @@ function sqs() { // tạo đội cho lớp mới theo phe (save cũ: mỗi lớp
   return S;
 }
 const sqOn = () => ['phong', ...pals(), ...ALL.filter(active).map((c) => c.id)].filter((id) => sqs()[id]);
-function sqFollow(id) { // lính sẵn sàng đi theo: trung thành ≥40 đủ, 20–39 ba phần tư, <20 một nửa
+function sqFollow(id) { // lính sẵn sàng đi theo: tướng lớp từ 1 tim trở lên: đi đủ, 0 tim: ba phần tư
   const r = (sqs()[id] || []).filter((s) => s.h <= 0); if (id === 'phong') return r;
   const L = loyalOf(id), k = L >= 40 ? 1 : L >= 20 ? .75 : .5;
   return r.sort((a, b) => b.x - a.x).slice(0, Math.ceil(r.length * k));
@@ -284,7 +284,7 @@ function heroDaily() { // mỗi ngày: tướng tự tập (không vượt cấp
   }
   return t;
 }
-function supplyTick() { // đồ ăn không mua: căng tin phát, lớp trung thành biếu
+function supplyTick() { // đồ ăn không mua: căng tin phát, lớp thân (≥4 tim) biếu
   let t = '';
   if (save.build.canteen && giveItem('bread')) t += ' 🥖 Căng tin phát 1 bánh mì.';
   if (zoneOwn('canteen') && giveItem('bread')) t += ' 🥖 Khu căng tin thêm 1 bánh mì.';
@@ -305,8 +305,8 @@ const hurtN = () => sqOn().reduce((a, id) => a + save.squads[id].filter((s) => s
 const soldierPool = () => sqOn().reduce((a, id) => a + save.squads[id].filter((s) => s.h <= 0).length, 0);
 function sqMenu(id) {
   const L = sqs()[id], go = sqFollow(id).length, st = [0, 0, 0]; L.forEach((x) => st[sqStar(x)]++);
-  menuOpen(sqName(id).toUpperCase(), `${L.length}/${sqCap(id)} lính${sqNamed(id)}${id === 'phong' ? '' : id === 'tung' || id === 'khoa' ? ' (bạn cùng lớp, tối đa 18, cấp tướng càng cao càng nhiều)' : ' + 2 phó tướng (tối đa 18 lính, cấp tướng càng cao càng nhiều)'} (tân binh ${st[0]}, ★ ${st[1]}, ★★ ${st[2]}) · ${go} sẵn sàng theo ra trận` + (id === 'phong' ? '' : ` · trung thành ${loyalOf(id)} (≥40 đi đủ, 20–39 đi 3/4, <20 đi một nửa)`)
-    + `. Tối đa tăng theo ${id === 'phong' ? `cấp lớp ${HOME.id} và danh tiếng (cận vệ cứ 2 ngày thêm 1; Phong tự rèn ở bao cát lớp ${HOME.id})` : 'cấp tướng (mỗi 2 cấp +1); tướng tự chiêu mộ mỗi ngày (cấp 8+ thêm 2) và tự rèn lính'}. Kinh nghiệm 3 lên ★, 8 lên ★★. Trung thành <20 thì có người bỏ đội. Tướng rủ bạn mỗi ngày 1 lần.`,
+  menuOpen(sqName(id).toUpperCase(), `${L.length}/${sqCap(id)} lính${sqNamed(id)}${id === 'phong' ? '' : id === 'tung' || id === 'khoa' ? ' (bạn cùng lớp, tối đa 18, cấp tướng càng cao càng nhiều)' : ' + 2 phó tướng (tối đa 18 lính, cấp tướng càng cao càng nhiều)'} (tân binh ${st[0]}, ★ ${st[1]}, ★★ ${st[2]}) · ${go} sẵn sàng theo ra trận` + (id === 'phong' ? '' : ` · tình thân ${hearts(id)} (1 tim trở lên đi đủ, 0 tim đi 3/4)`)
+    + `. Tối đa tăng theo ${id === 'phong' ? `cấp lớp ${HOME.id} và danh tiếng (cận vệ cứ 2 ngày thêm 1; Phong tự rèn ở bao cát lớp ${HOME.id})` : 'cấp tướng (mỗi 2 cấp +1); tướng tự chiêu mộ mỗi ngày (cấp 8+ thêm 2) và tự rèn lính'}. Kinh nghiệm 3 lên ★, 8 lên ★★. Tướng rủ bạn mỗi ngày 1 lần.`,
     [...(L.length < sqCap(id) && id !== 'phong' ? [[(save.sqAsk || {})[id] === save.day ? 'Hôm nay đã rủ bạn' : 'RỦ BẠN CÙNG LỚP VÀO ĐỘI', () => { banner(sqAsk(id), 2.2); sqMenu(id); }, (save.sqAsk || {})[id] === save.day]] : []), ['XONG', () => {}, true]]);
 }
 const roster = () => [...pals(), ...ALL.filter(active).map((c) => c.id)];
@@ -336,7 +336,7 @@ function addBond(id, why) { // +1 tim (tối đa 5)
   if (why !== false) banner(`${HEROES[id].name} ${hearts(id)}` + (bondOf(id) === 3 ? ' – có chuyện muốn kể!' : bondOf(id) === 5 ? ' – mạnh thêm 15%!' : ''), 1.8);
   return true;
 }
-const heroFit = (id) => !((save.inj || {})[id] && save.inj[id].sev === 'heavy'); // nặng: nằm y tế, không ra trận
+const heroFit = (id) => !((save.inj || {})[id] && save.inj[id].sev === 'heavy') && !(save.creqJob && save.creqJob.by === id && save.creqJob.day === save.day); // nặng: nằm y tế · đang lo việc lớp nhờ: không ra trận hôm đó // nặng: nằm y tế, không ra trận
 const battleStats = (id) => { const st = heroStats(id), b = bondOf(id) >= 5 ? 1.15 : 1, o = save.homeLv >= 3 && postKeyOf(id) ? 1.1 : 1; st.hp *= TUONG.hp * b * o * ((save.inj || {})[id] ? .85 : 1); st.atk *= TUONG.atk * b * o * (postOf('tp') === id ? 1.15 : 1); return teamBonus(st, id === 'phong'); }; // mọi tướng, kể cả Phong, vẫn mạnh thêm theo cấp
 const heroLook = (id) => { const h = HEROES[id], c = ALL.find((x) => x.id === id); return c && !c.home && !isWon(c) ? { ...h.look, band: undefined, accCol: accColOf(c) } : h.look; }; // chưa theo Phong: phụ kiện màu phe cũ
 const heroOpts = (id) => { const h = HEROES[id], o = { sig: save.quest[id] && QUEST[id] ? QUEST[id].sig : null, team: 0, hero: true, heroId: id, name: h.name, look: heroLook(id), st: battleStats(id), weaponDur: 99, cd: [.9, 1.6] }; for (const k of SKILL_KEYS) o[k] = h[k]; return o; };
@@ -352,23 +352,31 @@ const TRAIN = { // bài luyện ở căn cứ từng lớp: [tên, tác dụng m
   '10C': ['Nhảy né', '+3% tốc độ, +2% né đòn cho Phong'], '11A': ['Đấm bao cát nặng', '+3% sức đánh cả phe'],
   '11B': ['Tấn mã võ đường', '+3% phòng thủ cả phe'], '11C': ['Tuyển quân', '+2 lính'],
   '12A': ['Điểm danh đội hình', '+1 lính ra sân từ đầu trận'], '12B': ['Vác tạ', '+4% máu cả phe'],
-  '12C': ['Mẹo lưu ban', '+8% cơ hội đòn thường phá thế đỡ của địch'] };
+  '12C': ['Mẹo lưu ban', '+8% cơ hội đòn thường phá thế đỡ của địch'],
+  '10D': ['Tập chịu đòn', '+3% phòng thủ cho Phong'], '12D': ['Bày mưu chơi xỏ', '+2% sức đánh cả phe'] }; // dãy D thêm sau: trước đây thiếu nên vào căn cứ 10D/12D bị lỗi
 const TRAIN_COST = [40, 80, 120, 160, 200];
 const trainNeed = (lv) => 30 + lv * 6; // điểm bao cát cần đạt trong 20 giây
 const tl = (id) => { const c = CLASSES.find((x) => x.id === id); return c && active(c) ? save.train[id] || 0 : 0; };
 function teamBonus(st, phong) {
   const o = { ...st };
   o.hp *= 1 + .04 * tl('12B'); o.atk *= 1 + .03 * tl('11A'); o.def *= 1 + .03 * tl('11B'); o.sta *= (1 + .05 * tl('10B')) * (zoneOwn('football') ? 1.1 : 1); if (zoneOwn('gym')) o.hp *= 1.05;
-  if (phong) o.spd *= 1 + .03 * tl('10C');
+  if (phong) { o.spd *= 1 + .03 * tl('10C'); o.def *= 1 + .03 * tl('10D'); }
+  o.atk *= 1 + .02 * tl('12D');
   return o;
 }
-// ---------- Lòng trung thành từng lớp (0–100) ----------
-const loyalOf = (id) => id === 'HL' ? 100 : save.loyal[id] ?? 60;
-const LOYAL = [[80, 'Trung thành', '#3cd65a'], [40, 'Bình thường', '#ffdf3a'], [20, 'Dao động', '#ff9a3a'], [0, 'Sắp bỏ phe', '#ff3a3a']];
+// ---------- Bỏ chỉ số trung thành: lớp gắn bó theo TIM TÌNH THÂN của tướng lớp đó (0–5 tim) ----------
+// loyalOf giữ lại làm thang quy đổi cho các cơ chế cũ: 0 tim = 20, 1 = 36, 2 = 52, 3 = 68, 4 = 84, 5 = 100
+// (0–1 tim: lính đi 3/4, dễ bị đánh · 4–5 tim: lớp tự biếu đồ ăn, rủ thêm lính). Không còn mức "sắp bỏ phe".
+const loyalOf = (id) => id === 'HL' ? 100 : 20 + 16 * bondOf(id);
+const LOYAL = [[84, 'Rất thân', '#3cd65a'], [52, 'Thân', '#9fe06a'], [36, 'Mới quen', '#ffdf3a'], [0, 'Chưa thân', '#ff9a3a']];
 const loyalTier = (id) => LOYAL.find((t) => loyalOf(id) >= t[0]);
-const loyalTxt = (id) => `Trung thành ${loyalOf(id)} (${loyalTier(id)[1]})`;
+const loyalTxt = (id) => `Tình thân ${hearts(id)} (${loyalTier(id)[1]})`;
 const loyalMul = (id) => loyalOf(id) >= 80 ? 1.5 : loyalOf(id) < 40 ? .5 : 1;
-function addLoyal(id, d) { if (!CLASSES.some((c) => c.id === id)) return; save.loyal[id] = clamp(loyalOf(id) + d, 0, 100); }
+function addLoyal(id, d) { // việc tốt/xấu với lớp dồn dần: đủ 20 điểm thì thêm 1 tim, âm 20 thì mất 1 tim
+  if (!HEROES[id] || id === 'phong' || !d) return; const P = save.bondP || (save.bondP = {}); P[id] = (P[id] || 0) + d;
+  while (P[id] >= 20) { P[id] -= 20; if (!addBond(id, false)) { P[id] = 0; break; } }
+  while (P[id] <= -20) { if (bondOf(id) > 0) { save.bond[id]--; P[id] += 20; } else { P[id] = -20; break; } }
+}
 const touchCls = (id) => { save.touch[id] = 1; };
 // ---------- Thời gian: mỗi ngày 4 buổi, thứ trong tuần ----------
 const BUOI = ['ĐẦU GIỜ', 'RA CHƠI', 'CHIỀU', 'TAN HỌC'], THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
@@ -422,7 +430,7 @@ function starSoldier() { // trận lớn thắng: đàn em hạ nhiều địch 
 }
 const ltNamed = (id) => Math.min(2, ((save.squads || {})[id] || []).filter((s) => s.lt).length);
 const sqNamed = (id) => { const L = ((save.squads || {})[id] || []).filter((s) => s.n); return L.length ? ` · Có tên: ${L.map((s) => `${s.lt ? '🎖' : '⭐'}${s.n}${s.lt ? '' : ` (${s.m || 0}/5)`}${s.h > 0 ? ' – đang nằm y tế' : ''}`).join(', ')}` : ''; };
-function afterMain(win) { // sau mỗi trận lớn: lính/phó tướng bị thương, lòng trung thành
+function afterMain(win) { // sau mỗi trận lớn: lính/phó tướng bị thương, tình thân
   const days = save.build.clinic ? 1 : 2, before = {};
   for (const c of CLASSES.filter(active)) before[c.id] = loyalOf(c.id);
   let t = injAfter(win, false) + (win ? starSoldier() : '');
@@ -2455,7 +2463,7 @@ function injAfter(win, hub) { // sau trận: tướng đã đánh hết thương
   for (const d of battle.heroDown || []) { if (!fought.has(d.id) && !HEROES[d.id]) continue; const r = Math.random();
     if (!hub && r < (win ? .15 : .25)) t += injure(d.id, 'heavy', grp, d.by || c.boss); else if (r < (hub ? .4 : .55)) t += injure(d.id, 'light'); }
   if (win && grp) for (const g of (save.grudge || []).filter((x) => x.grp === grp && (battle.preG || []).includes(x))) { const here = (battle.revenge || []).includes(g);
-    addLoyal(g.id, here ? 10 : 5); if (here) addBond(g.id, false); t += ` ⚔ ${HEROES[g.id].name} đã báo được thù ${g.name}${here ? ' tận tay – trung thành +10, thân thêm' : ' – trung thành +5'}.`; save.grudge.splice(save.grudge.indexOf(g), 1); }
+    addLoyal(g.id, here ? 10 : 5); if (here) addBond(g.id, false); t += ` ⚔ ${HEROES[g.id].name} đã báo được thù ${g.name}${here ? ' tận tay – tình thân ↑, thân thêm' : ' – tình thân ↑'}.`; save.grudge.splice(save.grudge.indexOf(g), 1); }
   if (win && CAMP.some((S) => S.s === grp)) save.foeG[grp] = save.day + 7; // địch cũng ghi thù
   return t;
 }
@@ -2468,14 +2476,14 @@ function revengeStart(c) { // phẫn nộ: tướng có thù với lớp/trườ
 function injTick() { // đầu ngày: thương nặng bớt ngày, thương nhẹ tự khỏi; ôm thù quá lâu thì buồn
   let t = ''; const inj = save.inj || (save.inj = {});
   for (const id in inj) { if (inj[id].sev === 'light') { delete inj[id]; continue; } inj[id].left -= wd() === 6 ? 2 : 1; if (inj[id].left <= 0) { delete inj[id]; if (HEROES[id]) t += ` 💪 ${HEROES[id].name} đã khỏi, ra trận lại được.`; } }
-  for (const g of save.grudge || []) if (heroFit(g.id) && save.day > g.ok + 5 && g.pen < 20 && HEROES[g.id]) { g.pen += 5; addLoyal(g.id, -5); t += ` 😠 ${HEROES[g.id].name} vẫn ấm ức vì chưa báo được thù ${g.name} (trung thành −5).`; }
+  for (const g of save.grudge || []) if (heroFit(g.id) && save.day > g.ok + 5 && g.pen < 20 && HEROES[g.id]) { g.pen += 5; addLoyal(g.id, -5); t += ` 😠 ${HEROES[g.id].name} vẫn ấm ức vì chưa báo được thù ${g.name} (tình thân ↓).`; }
   return t;
 }
 function grudgeMenu() {
   const G = save.grudge || [], inj = Object.entries(save.inj || {}).filter(([id]) => HEROES[id]);
   const items = G.map((g) => [`${HEROES[g.id].name} ← ${g.name}${g.name !== g.grp ? ` (${g.grp})` : ''}${heroFit(g.id) ? '' : ' · đang nằm y tế'}${save.day > g.ok + 5 ? ' · đang ấm ức' : ''}`, () => grudgePick(g)]);
   items.push(['THÔI', () => {}, true]);
-  menuOpen('📕 SỔ THÙ', `${inj.length ? '🩹 Thương binh: ' + inj.map(([id, x]) => `${HEROES[id].name} (${x.sev === 'heavy' ? `nặng, còn ${x.left} ngày` : 'nhẹ'})`).join(', ') + '. ' : ''}Đánh lớp/trường có kẻ thù trong sổ: tướng bị hại phẫn nộ (+20% sức đánh), thắng là báo được thù. Hoặc giao tướng khác đi báo thù hộ. Khỏi rồi mà quá 5 ngày chưa báo thù thì tướng đó buồn (−5 trung thành/ngày, tối đa −20).`, items);
+  menuOpen('📕 SỔ THÙ', `${inj.length ? '🩹 Thương binh: ' + inj.map(([id, x]) => `${HEROES[id].name} (${x.sev === 'heavy' ? `nặng, còn ${x.left} ngày` : 'nhẹ'})`).join(', ') + '. ' : ''}Đánh lớp/trường có kẻ thù trong sổ: tướng bị hại phẫn nộ (+20% sức đánh), thắng là báo được thù. Hoặc giao tướng khác đi báo thù hộ. Khỏi rồi mà quá 5 ngày chưa báo thù thì tướng đó buồn (tình thân giảm dần).`, items);
 }
 function grudgeOdds(ids, g) { let p = .25 - (grpGrade(g.grp) - 12) * .1;
   for (const id of ids) { const L = sqs()[id].filter((x) => x.h <= 0); p += .025 * lvOf(id) + .01 * L.length + .06 * (L.reduce((a, x) => a + sqStar(x), 0) / L.length); }
@@ -2484,7 +2492,7 @@ function grudgePick(g) {
   const can = ambCan().filter((id) => id !== g.id).sort((a, b) => lvOf(b) - lvOf(a)), two = can.slice(0, 2), items = [];
   for (const id of can.slice(0, 5)) items.push([`Giao ${HEROES[id].name} + đội ${id} · cơ hội ~${Math.round(grudgeOdds([id], g) * 100)}%`, () => grudgeSend([id], g)]);
   if (two.length === 2) items.push([`Giao 2 tướng: ${two.map((id) => HEROES[id].name).join(' + ')} · ~${Math.round(grudgeOdds(two, g) * 100)}%`, () => grudgeSend(two, g)]);
-  if (!can.length) items.push(['(Chưa tướng nào rảnh: cần 3 lính khoẻ, trung thành ≥ 20, chưa đi việc khác hôm nay)', () => grudgePick(g), true]);
+  if (!can.length) items.push(['(Chưa tướng nào rảnh: cần 3 lính khoẻ, chưa đi việc khác hôm nay)', () => grudgePick(g), true]);
   items.push(['THÔI', () => grudgeMenu(), true]);
   menuOpen(`BÁO THÙ CHO ${HEROES[g.id].name}`, `Kẻ thù: ${g.name} (${g.grp}). Tự báo thù: đánh ${g.grp} với ${HEROES[g.id].name} trong đội. Giao tướng khác đi hộ tốn 1 buổi – thua thì người đi bị thương nhẹ.`, items);
 }
@@ -2495,7 +2503,7 @@ function grudgeSend(ids, g) {
     for (const id of ids) { giveXp(id, 40); addLoyal(id, 3); }
     addLoyal(g.id, 5); save.grudge.splice(save.grudge.indexOf(g), 1);
     const S = CAMP.find((x) => x.s === g.grp), i = S ? [0, 1, 2].find((j) => gOf(S, j) === g.name) : undefined; if (i !== undefined) (save.amb[S.s] || (save.amb[S.s] = {}))[i] = save.day + AMB_D;
-    msg = `⚔ ${nm} đi báo thù hộ ${HEROES[g.id].name}: ${g.name} nhận đủ! (${HEROES[g.id].name} trung thành +5)`;
+    msg = `⚔ ${nm} đi báo thù hộ ${HEROES[g.id].name}: ${g.name} nhận đủ! (${HEROES[g.id].name} tình thân ↑)`;
   } else { for (const id of ids) injure(id, 'light'); msg = `⚔ ${nm} đi báo thù hộ nhưng thua, về bị thương nhẹ.`; }
   useSlot(msg);
 }
@@ -2737,7 +2745,7 @@ function finishHubFight(win) {
   t += takeDay(); persist();
   $('endTitle').textContent = title; $('end').classList.remove('finale');
   t += fameChange(fd);
-  const hp = battle.helped && battle.helped.length ? ` 🤝 ${battle.helped.map((id) => HEROES[id].name).join(', ')} nghe động chạy tới giúp${win ? ' – thân thêm, trung thành +3' : ''}.` : battle.solHelp ? ' 🤝 Lính phe mình gần đó xông vào giúp.' : '';
+  const hp = battle.helped && battle.helped.length ? ` 🤝 ${battle.helped.map((id) => HEROES[id].name).join(', ')} nghe động chạy tới giúp${win ? ' – thân thêm, tình thân ↑' : ''}.` : battle.solHelp ? ' 🤝 Lính phe mình gần đó xông vào giúp.' : '';
   $('endText').textContent = t + hp + injT + (ups.length ? ' ' + ups.join(' ') : '');
   show('end', true);
 }
@@ -2967,7 +2975,7 @@ function renderSold() { // bảng đội quân: cận vệ + đội của từng
     const i = selSet.indexOf(id), pos = id === 'phong' ? 'luôn ra sân' : i < 3 ? 'ra sân' : 'dự bị';
     const row = document.createElement('div'); row.className = 'sqRow';
     const t = document.createElement('span');
-    t.textContent = `${sqName(id)} · ${pos}: ${go}/${L.length} lính theo (tối đa ${sqCap(id)})` + (st[1] || st[2] ? ` · ★${st[1]} ★★${st[2]}` : '') + (hu ? ` · 🩹${hu}` : '') + (id !== 'phong' ? ` · trung thành ${loyalOf(id)}` : '');
+    t.textContent = `${sqName(id)} · ${pos}: ${go}/${L.length} lính theo (tối đa ${sqCap(id)})` + (st[1] || st[2] ? ` · ★${st[1]} ★★${st[2]}` : '') + (hu ? ` · 🩹${hu}` : '') + (id !== 'phong' ? ` · ${hearts(id)}` : '');
     row.appendChild(t);
     box.appendChild(row);
   }
@@ -3518,8 +3526,8 @@ function invPenalty(P, skip) {
   const n = save.items.milk + save.items.bread; save.items.milk = save.items.bread = 0;
   for (const c of CLASSES.filter(active)) addLoyal(c.id, -8);
   for (const f of vasList()) addVl(f, -8);
-  return facNews(skip ? `${P.school} kéo tới cổng mà không ai ra giữ: đập phá nhà xe${n ? ', lấy sạch đồ ăn dự trữ' : ''}. Cả phe mất tinh thần (trung thành −8).`
-    : `${P.school} phá được cổng${n ? ', lấy sạch đồ ăn dự trữ' : ''}. Cả phe mất tinh thần (trung thành −8).`) + (skip ? fameChange(-10) : '');
+  return facNews(skip ? `${P.school} kéo tới cổng mà không ai ra giữ: đập phá nhà xe${n ? ', lấy sạch đồ ăn dự trữ' : ''}. Cả phe mất tinh thần (tình thân ↓).`
+    : `${P.school} phá được cổng${n ? ', lấy sạch đồ ăn dự trữ' : ''}. Cả phe mất tinh thần (tình thân ↓).`) + (skip ? fameChange(-10) : '');
 }
 function invHub() { // vào sân hôm bị đánh: vòng đỏ trong cổng, quân trường ngoài đứng ngoài phố
   if (invRing) { HUB.group.remove(invRing); invRing.geometry.dispose(); invRing = null; }
@@ -3674,7 +3682,7 @@ function gdxStart() { // Phong đi vắng, GDTX tràn vào trường – đàn e
 function gdxEnd(win, up) { // [title, t, danh tiếng]
   const G = save.gdx; up('phong', 30); snap('Trường tan hoang sau vụ GDTX');
   let t = win ? `Phong đuổi được đám cuối cùng, ${CAMP_FIN.gens[0][0]} bỏ chạy qua đường tàu. ` : `Một mình không cản nổi – đám GDTX cười cợt rút đi. `;
-  t += `Nhìn quanh: bàn ghế lật nhào, kính vỡ, tường sơn chữ "GDTX". ${G.hurt} đàn em nằm la liệt, ${G.inj.length ? `${G.inj.slice(0, 5).join(', ')}${G.inj.length > 5 ? ` và ${G.inj.length - 5} tướng nữa` : ''} bị thương nặng` : 'các tướng bầm dập'}. Các lớp mất tinh thần (−10 trung thành).`;
+  t += `Nhìn quanh: bàn ghế lật nhào, kính vỡ, tường sơn chữ "GDTX". ${G.hurt} đàn em nằm la liệt, ${G.inj.length ? `${G.inj.slice(0, 5).join(', ')}${G.inj.length > 5 ? ` và ${G.inj.length - 5} tướng nữa` : ''} bị thương nặng` : 'các tướng bầm dập'}. Các lớp mất tinh thần (tình thân ↓).`;
   t += ` Đàn em kể: "${CAMP_FIN.boss} đứng ngoài cổng hô: từ nay cả quận là của GDTX." Nghe nói sáng nay cả ${CAMP.length} trường kia cũng bị đánh tan.`;
   t += ` Phải để anh em hồi sức ${GDX_REC} ngày (tới ngày ${G.rec}) rồi mới tính chuyện phản công.`;
   facNews(`Băng GDTX đánh úp THPT Hắc Long và cả ${CAMP.length} trường trong quận!`);
@@ -3878,7 +3886,7 @@ const sepia = (on) => { renderer.domElement.style.filter = on ? 'sepia(.85) cont
 function gdxAfter() {
   const G = save.gdx; G.scene = 0; gdxK = null; gdxH = []; cs = null; clearInterval(gdxMoan); letterbox(false); sepia(false);
   snap('Trường tan hoang sau vụ GDTX'); facNews(`Băng GDTX đánh úp THPT Hắc Long và cả ${CAMP.length} trường trong quận!`);
-  const t = `${G.hurt} đàn em nằm y tế ${GDX_REC} ngày, tướng nào cũng bị thương${G.inj.length ? ` – nặng nhất: ${G.inj.slice(0, 5).join(', ')}${G.inj.length > 5 ? ` và ${G.inj.length - 5} người nữa` : ''}` : ''}. Các lớp mất tinh thần (−10 trung thành).` + fameChange(-30)
+  const t = `${G.hurt} đàn em nằm y tế ${GDX_REC} ngày, tướng nào cũng bị thương${G.inj.length ? ` – nặng nhất: ${G.inj.slice(0, 5).join(', ')}${G.inj.length > 5 ? ` và ${G.inj.length - 5} người nữa` : ''}` : ''}. Các lớp mất tinh thần (tình thân ↓).` + fameChange(-30)
     + ` Phải để anh em hồi sức tới ngày ${G.rec} rồi mới tính chuyện phản công.`;
   persist(); menuOpen('TRƯỜNG TAN HOANG…', t, [['ĐỨNG DẬY', () => { banner('Lo cho anh em đã. Rồi tính sổ với GDTX.', 2.6); }]]);
 }
@@ -3958,7 +3966,7 @@ function ambPick(k, i, L) {
   const items = [[`PHONG TỰ ĐI (đội cận vệ ${sqFollow('phong').length} lính, đánh thật)`, () => { const R = ROADS.find((r) => r.k === k); openSelect({ cls: ambCls(k, i), pos: new V3(R.nook[0], 0, R.nook[1]), out: new V3(R.out[0], 0, R.out[1]), face: 0 }); }]];
   for (const id of can.slice(0, 5)) items.push([`Điều ${HEROES[id].name} + đội ${id} (cấp ${lvOf(id)}) · cơ hội ~${Math.round(ambOdds([id], S) * 100)}%`, () => ambSend([id], k, i)]);
   if (two.length === 2) items.push([`Điều 2 tướng: ${two.map((id) => HEROES[id].name).join(' + ')} · cơ hội ~${Math.round(ambOdds(two, S) * 100)}%`, () => ambSend(two, k, i)]);
-  if (!can.length) items.push(['(Chưa tướng nào đủ 3 lính khoẻ và trung thành ≥ 20)', () => ambPick(k, i), true]);
+  if (!can.length) items.push(['(Chưa tướng nào đủ 3 lính khoẻ)', () => ambPick(k, i), true]);
   items.push(['THÔI', () => ambMenu(), true]);
   menuOpen(`ĐÁNH ÚP ${g}`, `${g} – phó thủ lĩnh ${S.s}, giữ bước ${STEPN[i + 1]}. Điều tướng đi thì tốn 1 buổi (mỗi tướng 1 lần/ngày), tướng tự đánh: thắng thì tướng và lính thêm kinh nghiệm, thua thì vài lính nằm y tế 2 ngày.`, items);
 }
@@ -4047,9 +4055,9 @@ function yearInfo() {
 }
 function yearTick() { // đầu ngày: mốc trong năm học
   const d = yDay(); let t = '';
-  if (d === 37) { for (const c of myCls()) addLoyal(c.id, 5); giveItem('milk'); t += ' 🌸 20/11 – NGÀY NHÀ GIÁO: các lớp làm văn nghệ, liên hoan – lớp phe mình +5 trung thành, Phong được 1 trà sữa.'; }
+  if (d === 37) { for (const c of myCls()) addLoyal(c.id, 5); giveItem('milk'); t += ' 🌸 20/11 – NGÀY NHÀ GIÁO: các lớp làm văn nghệ, liên hoan – lớp phe mình tình thân ↑, Phong được 1 trà sữa.'; }
   if (d === 56) { save.hk = { y: save.year || 0, r: 0, day: -1, out: false }; t += ' 🏆 HỘI KHOẺ PHÙ ĐỔNG khai mạc cả tuần 9! Vòng đấu giữa sân (vòng vàng): mỗi ngày 1 trận, Phong một chọi một với cao thủ các trường. Thua là bị loại.'; }
-  if (d >= 70 && d <= 72) { sqHeal(); save.hurtLt = []; save.inj = {}; if (d === 70) { for (let i = 0; i < 3; i++) { giveItem('milk'); giveItem('bread'); } for (const c of myCls()) addLoyal(c.id, 5); t += ' 🧧 NGHỈ TẾT 3 ngày: cả phe về quê ăn Tết, thương binh khỏi hết, lì xì đầy túi đồ ăn, các lớp +5 trung thành.'; } else t += ' 🧧 Vẫn đang nghỉ Tết – thương binh khoẻ hẳn.'; }
+  if (d >= 70 && d <= 72) { sqHeal(); save.hurtLt = []; save.inj = {}; if (d === 70) { for (let i = 0; i < 3; i++) { giveItem('milk'); giveItem('bread'); } for (const c of myCls()) addLoyal(c.id, 5); t += ' 🧧 NGHỈ TẾT 3 ngày: cả phe về quê ăn Tết, thương binh khỏi hết, lì xì đầy túi đồ ăn, các lớp tình thân ↑.'; } else t += ' 🧧 Vẫn đang nghỉ Tết – thương binh khoẻ hẳn.'; }
   if (d === 77) { for (const id of roster()) if (HEROES[id]) giveXp(id, 30); t += ' 📚 HỌC KỲ 2 bắt đầu: các tướng ra Tết hăng hái, +30 kinh nghiệm.'; }
   if (d === 103) { for (const S of CAMP.filter(campDone)) save.amity[S.s] = Math.min(100, amityOf(S) + 10); save.fame += 15; t += ' ⛺ 26/3 – CẮM TRẠI: Hắc Long dựng trại cạnh các trường bạn, tình thân đồng minh +10, danh tiếng +15.'; }
   if (d === 122) { save.fame += 20; t += ' 🎪 NGÀY HỘI TRƯỜNG: cả trường kéo nhau xem gian hàng của phe Phong – danh tiếng +20.'; }
@@ -4154,7 +4162,7 @@ function hkEnd(win, up, fd) {
   h.r++; up('phong', 40 + r * 20);
   if (h.r < 3) return [`THẮNG ${['VÒNG 1', 'BÁN KẾT'][r]}!`, `Hạ ${c.boss}. Ngày mai: ${['bán kết', 'chung kết'][r]}. +${40 + r * 20} kinh nghiệm.`, fd + 15];
   for (let i = 0; i < 3; i++) { giveItem('milk'); giveItem('bread'); } for (const x of myCls()) addLoyal(x.id, 5);
-  return ['VÔ ĐỊCH HỘI KHOẺ PHÙ ĐỔNG!', `Phong hạ ${c.boss} ở chung kết, cầm cúp vô địch về cho THPT Hắc Long. Cả trường tung hô: các lớp +5 trung thành, đồ ăn đầy túi. +80 kinh nghiệm.`, fd + 40];
+  return ['VÔ ĐỊCH HỘI KHOẺ PHÙ ĐỔNG!', `Phong hạ ${c.boss} ở chung kết, cầm cúp vô địch về cho THPT Hắc Long. Cả trường tung hô: các lớp tình thân ↑, đồ ăn đầy túi. +80 kinh nghiệm.`, fd + 40];
 }
 function campGo(k, pos, out) { const S = k === 'fin' ? CAMP_FIN : CAMP[k]; openSelect({ cls: outCls(k, k === 'fin' ? 0 : campNext(S)), pos: pos || new V3(OUT_AT[0], 0, OUT_AT[1]), out: out || new V3(0, 0, -1), face: 0 }); }
 function finishOut(win) {
@@ -4306,7 +4314,7 @@ function finishInvasion(win) {
     for (const cl of CLASSES.filter(active)) addLoyal(cl.id, 6);
     t = `Đánh bật ${c.id} khỏi THPT Hắc Long! Chiến lợi phẩm: 1 trà sữa, 1 bánh mì, 2 đứa bên đó xin theo làm cận vệ Phong (+2 lính).`;
     if (fs.length) t += ` CẢ TRƯỜNG ĐOÀN KẾT: ${fs.map((f) => FACS[f].name).join(', ')} quý Phong hơn (quan hệ +12${fs.some(vasOf) ? ', chư hầu trung thành +10' : ''}).`;
-    t += ' Lớp phe mình trung thành +6.';
+    t += ' Lớp phe mình tình thân ↑.';
     t += amityUp(win);
     if (save.anti) { t += ` Liên minh chống Phong tan rã – vừa đứng chung một chiến tuyến thì ai còn bụng đánh nhau.`; save.anti = null; }
     if (I.beat[c.id] >= 3) t += ` ${c.id} thua 3 lần, từ nay không dám bén mảng tới nữa.`;
@@ -4356,7 +4364,7 @@ function menuOpen(name, info, items) { // dùng chung khung menu tướng
   for (const [label, fn, ghost] of items) { const b = document.createElement('button'); b.textContent = label; if (ghost) b.className = 'ghost'; b.onclick = () => { closeMenu(); fn(); }; box.appendChild(b); }
   show('npcMenu', true);
 }
-// --- Trung thành lớp thuộc hạ: lớp nhờ việc, phân xử hai lớp, liên hoan cuối tuần, tặng quà ---
+// --- Tình thân lớp thuộc hạ: lớp nhờ việc, phân xử hai lớp, liên hoan cuối tuần, tặng quà ---
 const myCls = () => CLASSES.filter((c) => active(c) && HEROES[c.id]);
 const CREQ = {
   item: ['Đòi lại đồ bị trường ngoài lấy', 'Bọn {s} giật cặp của bạn lớp em ở cổng sau. Anh đi cùng em lấy lại nhé.'],
@@ -4366,11 +4374,12 @@ const CREQ = {
 const DISPUTES = ['chỗ ngồi ở căng tin', 'giờ đá sân bóng', 'góc cầu thang tầng 2', 'bàn bóng bàn', 'chỗ để xe'];
 function clsTick() { // đầu ngày: lớp nhờ việc, hai lớp cãi nhau
   let t = ''; const R = save.creq, D = save.dispute, L = myCls();
-  if (R && save.day - R.day >= 2) { save.creq = null; addLoyal(R.id, -4); t += ` ${R.id} buồn vì việc nhờ bị bỏ quên (trung thành −4).`; }
+  const J = save.creqJob; if (J && J.day < save.day) { save.creqJob = null; t += creqReward(J.id, J.by, J.type, true); }
+  if (R && save.day - R.day >= 2) { save.creq = null; addLoyal(R.id, -8); t += ` ${R.id} buồn vì việc nhờ bị bỏ quên (tình thân giảm).`; }
   else if (!R && L.length && Math.random() < .5) {
     const c = pick(L), type = pick(Object.keys(CREQ)), [s, col] = pick(RIVALS.schools);
     save.creq = { id: c.id, type, s, col, style: pick(RIVALS.styles), day: save.day };
-    t += ` 📋 ${c.id} nhờ Phong: ${CREQ[type][0].toLowerCase()} – ghé cửa lớp ${c.id} để nhận việc (để quá 2 ngày −4).`;
+    t += ` 📋 ${c.id} nhờ Phong: ${CREQ[type][0].toLowerCase()} – ghé cửa lớp ${c.id} để tự làm hoặc giao cho một tướng (để quá 2 ngày lớp sẽ buồn).`;
   }
   if (D && save.day - D.day >= 3) { save.dispute = null; addLoyal(D.a, -3); addLoyal(D.b, -3); t += ` ${D.a} và ${D.b} cãi nhau mãi không ai phân xử (cả hai −3).`; }
   else if (!D && L.length >= 2 && Math.random() < .35) {
@@ -4381,17 +4390,34 @@ function clsTick() { // đầu ngày: lớp nhờ việc, hai lớp cãi nhau
   if (wd() === 6 && L.length) t += ' 🎉 Chủ nhật: bấm nút giờ để tổ chức liên hoan cho các lớp.';
   return t;
 }
+// thưởng việc nhờ: kinh nghiệm cho người làm, +1 tim tướng lớp nhờ, lớp gửi thêm 1 lính, danh tiếng
+function creqReward(cid, by, type, later) {
+  const H = HEROES[by], xp = by === 'phong' ? 20 : 35; giveXp(by, xp); if (by !== 'phong') for (const x of sqs()[by] || []) if (x.h <= 0) x.x++;
+  const hb = addBond(cid, false), sol = sqAdd(cid, 1), fm = fameChange(5);
+  const who = by === 'phong' ? 'Phong' : H.name, what = CREQ[type][0].toLowerCase();
+  return ` ${later ? '📋' : ''} ${who} ${later ? 'đã lo xong' : 'lo xong'} việc ${cid} nhờ (${what}): +${xp} kinh nghiệm cho ${who}${by !== 'phong' ? ' và lính đi cùng' : ''}, ${HEROES[cid] ? HEROES[cid].name : cid} ${hb ? '+1 tim' : 'đã đủ 5 tim'}${sol ? `, ${cid} gửi thêm 1 lính` : ''}.${fm}`;
+}
+const creqCan = (cid) => [...pals(), ...ALL.filter(active).map((c) => c.id)].filter((id) => HEROES[id] && heroFit(id) && !((save.inj || {})[id]) && (save.busy || {})[id] !== save.day);
 function creqStart() {
   const R = save.creq; if (!R) return; const c = CLASSES.find((x) => x.id === R.id);
   if (baseCls) { baseCls = null; enterHub(); mode = 'hub'; setHud('hub'); } // nhận việc trong căn cứ: ra cửa lớp rồi mới đi làm
   const line = CREQ[R.type][1].replace('{s}', R.s);
+  talk([[c.id, line]], () => {
+    const can = creqCan(c.id);
+    menuOpen(`📋 VIỆC ${c.id} NHỜ: ${CREQ[R.type][0].toUpperCase()}`, `Tự đi làm (${R.type === 'kem' ? 'tốn 1 buổi' : 'đánh một trận ngoài sân'}), hoặc giao cho một tướng khoẻ: tướng đó lo trong hôm nay, không ra trận hôm nay, sáng mai báo kết quả (luôn xong việc). Thưởng: kinh nghiệm cho người làm, ${HEROES[c.id].name} +1 tim, ${c.id} gửi thêm 1 lính, danh tiếng.`,
+      [['💪 PHONG TỰ ĐI', () => creqSelf(c, R, line)], ...can.slice(0, 8).map((id) => [`👉 Giao ${HEROES[id].name} · cấp ${lvOf(id)} · ${(sqs()[id] || []).filter((x) => x.h <= 0).length} lính`, () => {
+        save.creqJob = { id: c.id, by: id, type: R.type, day: save.day }; save.creq = null; persist();
+        banner(`${HEROES[id].name} nhận việc của ${c.id} – sáng mai báo kết quả`, 2.4); }]), ...(can.length ? [] : [['(Không tướng nào rảnh và khoẻ)', () => creqStart(), true]]), ['ĐỂ SAU', () => {}, true]]);
+  }, c);
+}
+function creqSelf(c, R, line) {
   if (R.type === 'kem') {
-    talk([[c.id, line], ['phong', 'Đưa chúng nó ra đây. Đỡ trước, đánh sau.']], () => {
-      save.creq = null; addLoyal(c.id, 12); giveXp('phong', 15); passSlot(); persist();
-      menuOpen('KÈM CẶP XONG', `Mấy đứa mới ${c.id} tập với Phong hết một buổi. ${c.id} trung thành +12. +15 kinh nghiệm.` + takeDay(), [['ĐI TIẾP', () => enterHub()]]);
+    talk([['phong', 'Đưa chúng nó ra đây. Đỡ trước, đánh sau.']], () => {
+      save.creq = null; const t = creqReward(c.id, 'phong', 'kem'); passSlot(); persist();
+      menuOpen('KÈM CẶP XONG', `Mấy đứa mới ${c.id} tập với Phong hết một buổi.` + t + takeDay(), [['ĐI TIẾP', () => enterHub()]]);
     }, c); return;
   }
-  talk([[c.id, line], ['phong', 'Đi.']], () => startHubFight('favor', { type: 'school', cls: c.id, guard: R.type === 'guard', school: R.s, col: R.col, style: R.style }, player.pos.clone()), c);
+  talk([['phong', 'Đi.']], () => startHubFight('favor', { type: 'school', cls: c.id, guard: R.type === 'guard', school: R.s, col: R.col, style: R.style }, player.pos.clone()), c);
 }
 function disputeMenu() {
   const D = save.dispute; if (!D) return;
@@ -4403,15 +4429,15 @@ function disputeMenu() {
       done(`Hai lớp cử người tay đôi trước mặt Phong. ${w} thắng, bên kia bắt tay chịu thua. Cả hai lớp đều phục (+5).` + takeDay()); }],
     ['Để sau', () => {}, true]]);
 }
-function partyMenu() { // chủ nhật: góp trà sữa/bánh mì liên hoan, mỗi món +4 trung thành mọi lớp
+function partyMenu() { // chủ nhật: góp trà sữa/bánh mì liên hoan, mỗi món tình thân ↑ mọi lớp
   const L = myCls(), it = save.items;
-  const use = (k, nm) => { it[k]--; save.party = save.day; for (const c of L) addLoyal(c.id, 4); persist(); banner(`🎉 ${nm} cho cả phe – mọi lớp +4 trung thành`, 1.8); partyMenu(); };
-  menuOpen('🎉 LIÊN HOAN CUỐI TUẦN', `Chủ nhật, Phong gọi các lớp phe mình (${L.map((c) => c.id).join(', ')}) ra quán liên hoan. Mỗi món góp: mọi lớp +4 trung thành. Đang có ${it.milk} trà sữa, ${it.bread} bánh mì.`, [
+  const use = (k, nm) => { it[k]--; save.party = save.day; for (const c of L) addLoyal(c.id, 4); persist(); banner(`🎉 ${nm} cho cả phe – mọi lớp tình thân ↑`, 1.8); partyMenu(); };
+  menuOpen('🎉 LIÊN HOAN CUỐI TUẦN', `Chủ nhật, Phong gọi các lớp phe mình (${L.map((c) => c.id).join(', ')}) ra quán liên hoan. Mỗi món góp: mọi lớp tình thân ↑. Đang có ${it.milk} trà sữa, ${it.bread} bánh mì.`, [
     ...(it.milk ? [['Góp 1 trà sữa (+4 mọi lớp)', () => use('milk', 'Trà sữa')]] : []),
     ...(it.bread ? [['Góp 1 bánh mì (+4 mọi lớp)', () => use('bread', 'Bánh mì')]] : []),
     ['XONG', () => {}, true]]);
 }
-function giftCls(c, k) { save.items[k]--; addLoyal(c.id, 8); persist(); banner(`Tặng ${k === 'milk' ? 'trà sữa' : 'bánh mì'} cho ${c.id} – trung thành +8`, 1.8); }
+function giftCls(c, k) { save.items[k]--; addLoyal(c.id, 8); persist(); banner(`Tặng ${k === 'milk' ? 'trà sữa' : 'bánh mì'} cho ${c.id} – tình thân ↑`, 1.8); }
 function baseDoorMenu(d) {
   const c = d.cls; lastDoor = d;
   const R = save.creq, D = save.dispute, ex = [];
@@ -4419,11 +4445,11 @@ function baseDoorMenu(d) {
   if (D && (D.a === c.id || D.b === c.id)) ex.push([`⚖ PHÂN XỬ ${D.a} – ${D.b}`, disputeMenu]);
   if (save.items.milk) ex.push(['🎁 Tặng trà sữa (+8)', () => giftCls(c, 'milk')]);
   if (save.items.bread) ex.push(['🎁 Tặng bánh mì (+8)', () => giftCls(c, 'bread')]);
-  menuOpen(`${c.id} · ${c.name}`, `Căn cứ phe mình · ${loyalTxt(c.id)} (≥80 thỉnh thoảng biếu trà sữa, <40 dễ bị đánh, <20 bỏ mặc 1 trận là mất lớp). Bài luyện: ${TRAIN[c.id][0]} – cấp ${save.train[c.id] || 0}/5 (mỗi cấp ${TRAIN[c.id][1]}).`,
+  menuOpen(`${c.id} · ${c.name}`, `Căn cứ phe mình · ${loyalTxt(c.id)} (≥4 tim thỉnh thoảng biếu đồ ăn, 0–1 tim dễ bị đánh). Bài luyện: ${TRAIN[c.id][0]} – cấp ${save.train[c.id] || 0}/5 (mỗi cấp ${TRAIN[c.id][1]}).`,
     [['VÀO CĂN CỨ', () => enterBase(c)], ...ex, [`ĐỘI QUÂN (${sqs()[c.id] ? sqs()[c.id].length : 0}/${sqCap(c.id)})`, () => sqMenu(c.id)], ['ĐẤU TẬP LẠI', () => openSelect(d)], ['THÔI', () => {}, true]]);
 }
 function enterBase(c) {
-  setTimeout(() => tip('base', 'Căn cứ lớp: luyện quân (bao cát), xem trung thành – ghé mỗi ngày +5 trung thành. Lớp trung thành thấp dễ bị cướp.'), 1500);
+  setTimeout(() => tip('base', 'Căn cứ lớp: luyện quân (bao cát), ghé mỗi ngày tình thân với tướng lớp tăng dần. Lớp còn ít tim dễ bị cướp.'), 1500);
   if (save.visit[c.id] !== save.day) { save.visit[c.id] = save.day; addLoyal(c.id, 5); persist(); }
   touchCls(c.id); baseCls = c; battle = null; setWorld(ARENA); playMusic('hub'); setBoard(c.id);
   clearFighters(); clearRings(); clearItems(); popsEl.innerHTML = ''; freeze = shake = 0; show('bossBar', false);
@@ -5103,8 +5129,8 @@ function favorFight(A, c, cx, cz) {
 function favorEnd(win, fd, up) {
   const A = battle.fav, F = FACS[A.f];
   if (A.cls) { save.creq = null;
-    if (win) { addLoyal(A.cls, 12); up('phong', 20); return ['XONG VIỆC LỚP NHỜ!', `${A.cls} thấy Phong lo cho người của mình thật (trung thành +12). +20 kinh nghiệm.`, fd + 3]; }
-    addLoyal(A.cls, -2); return ['HỎNG VIỆC…', `${A.cls} hơi thất vọng (trung thành −2).`, fd - 2]; }
+    if (win) return ['XONG VIỆC LỚP NHỜ!', `${A.cls} thấy Phong lo cho người của mình thật.` + creqReward(A.cls, 'phong', A.guard ? 'guard' : 'item'), fd];
+    addLoyal(A.cls, -4); return ['HỎNG VIỆC…', `${A.cls} hơi thất vọng (tình thân giảm).`, fd - 2]; }
   if (A.help) { save.fhelp = null;
     if (win) { addRel(A.f, 10); up('phong', 20); return ['GIÚP ĐƯỢC NGƯỜI!', `Người của ${F.name} cảm ơn Phong. ${F.name} quan hệ +10. +20 kinh nghiệm.`, fd + 3]; }
     return ['KHÔNG CỨU ĐƯỢC…', `Bọn ${A.school} vẫn đánh người của ${F.name}.`, fd - 2]; }
@@ -5440,7 +5466,7 @@ function attackCls(d) { // gây sự với lớp đang đình chiến = phá đ�
   if (pk) { menuOpen(`XÉ HIỆP ƯỚC VỚI ${FACS[f].name}?`, `${id} thuộc ${FACS[f].name}, đang có hiệp ước ${PACT[pk][0]}. Gây sự là xé hiệp ước: ${FACS[f].name} −40, các phe khác −15, danh tiếng −10.`,
     [['XÉ, ĐÁNH LUÔN', () => { const t = breakPact(f, pk); persist(); banner(t.trim(), 3); openSelect(d); }], ['THÔI', () => {}, true]]); return; }
   if (!save.truce[id]) { openSelect(d); return; }
-  menuOpen(`PHÁ ĐÌNH CHIẾN VỚI ${id}?`, `Còn ${save.truce[id]} trận đình chiến. Phá lời hứa: danh tiếng −15, cả phe −3 trung thành.`,
+  menuOpen(`PHÁ ĐÌNH CHIẾN VỚI ${id}?`, `Còn ${save.truce[id]} trận đình chiến. Phá lời hứa: danh tiếng −15, cả phe tình thân ↓.`,
     [['PHÁ, ĐÁNH LUÔN', () => { delete save.truce[id]; const fc = fameChange(-15); for (const c of CLASSES.filter(active)) addLoyal(c.id, -3); persist(); banner(`Phong xé lời đình chiến với ${id}.${fc}`, 2.5); openSelect(d); }], ['THÔI', () => {}, true]]);
 }
 function diploMenu(c, f) {
@@ -5454,7 +5480,7 @@ function diploMenu(c, f) {
     if (!R.aid) items.push(['THUYẾT PHỤC – VIỆC 2: GIÚP ĐÁNH KẺ THÙ', () => { const [school, col] = pick(RIVALS.schools), A = { name: pick(RIVALS.names), school, col, style: pick(RIVALS.styles) };
       talk([['b', `${A.name} bên ${school} hẹn tao ra sân. Nó mang người. Mày đứng cạnh tao chứ?`], ['phong', 'Tao đứng cạnh mày.']], () => startHubFight('aid', { R: A, rec: id }, f.pos), c); }]);
     if (R.press && R.aid) items.push(save.fame >= need ? ['THUYẾT PHỤC CẢ LỚP ✓', () => talk([['phong', `Hai việc xong rồi. Theo tao chứ?`], ['b', `Mày giữ lời, tao cũng thế. ${id} theo mày.`]], () => { const t = joinClass(c, 85, 'Thuyết phục thành công!'); persist(); rebuildHub(); banner(t.trim(), 5); }, c)] : [`🔒 THUYẾT PHỤC (cần ${need} danh tiếng)`, lock(`Cần ${need} danh tiếng để ${c.boss} chịu nghe`)]);
-    info += ` Thu phục: tay đôi ${R.duel ? 'đã dùng' : 'được 1 lần (thắng: trung thành 70)'} · thuyết phục ${(R.press ? 1 : 0) + (R.aid ? 1 : 0)}/2 việc + ${need} danh tiếng (trung thành 85)`;
+    info += ` Thu phục: tay đôi ${R.duel ? 'đã dùng' : 'được 1 lần (thắng: lớp theo Phong)'} · thuyết phục ${(R.press ? 1 : 0) + (R.aid ? 1 : 0)}/2 việc + ${need} danh tiếng`;
   } else if (c === LONG) info += ' Long chỉ chịu thua trên sân thượng.';
   else if (!isWon(c)) info += ' Chưa thu phục được lớp này (mở khối trước).';
   if (save.truce[id]) info += ` Đang đình chiến (còn ${save.truce[id]} trận).`;
@@ -5501,8 +5527,8 @@ function diploEnd(win, fd, up) {
   }
   // bắt nội gián
   save.mole = null; save.moleDone = 1;
-  if (win) { addLoyal(id, 10); up('phong', 40); return ['BẮT ĐƯỢC NỘI GIÁN!', `Kẻ nội gián ở ${id} bị lôi ra trước cả phe. ${id} xấu hổ, thề trung thành (+10). Long mất tai mắt. +40 kinh nghiệm.`, fd + 20]; }
-  addLoyal(id, -10); return ['NỘI GIÁN TẨU THOÁT…', `Kẻ nội gián chạy về Hắc Long Hội. ${id} −10 trung thành.`, fd - 5];
+  if (win) { addLoyal(id, 10); up('phong', 40); return ['BẮT ĐƯỢC NỘI GIÁN!', `Kẻ nội gián ở ${id} bị lôi ra trước cả phe. ${id} xấu hổ, thề theo Phong tới cùng (tình thân ↑). Long mất tai mắt. +40 kinh nghiệm.`, fd + 20]; }
+  addLoyal(id, -10); return ['NỘI GIÁN TẨU THOÁT…', `Kẻ nội gián chạy về Hắc Long Hội. ${id} tình thân ↓.`, fd - 5];
 }
 function diploTick() { // sau mỗi trận lớn: đình chiến, cống nạp, nội gián
   let t = '';
@@ -5548,7 +5574,7 @@ function moleHero(id, c, who) {
 function accuseMenu() {
   const M = save.mole; if (!M) return;
   closeBoard(); const act = CLASSES.filter(active).filter((c) => !M.tried.includes(c.id));
-  menuOpen('TỐ GIÁC NỘI GIÁN', `Manh mối (${M.clues.length}/3): ${M.clues.join(' · ') || 'chưa có'}. Còn ${M.turn ? '0 trận – sắp trở mặt!' : M.n + ' trận'}. Tố sai: lớp bị nghi oan −20 trung thành.`,
+  menuOpen('TỐ GIÁC NỘI GIÁN', `Manh mối (${M.clues.length}/3): ${M.clues.join(' · ') || 'chưa có'}. Còn ${M.turn ? '0 trận – sắp trở mặt!' : M.n + ' trận'}. Tố sai: lớp bị nghi oan tình thân ↓.`,
     [...act.map((c) => [`${c.id} · ${c.boss}`, () => {
       if (c.id === M.cls) talk([['phong', `Phó tướng ${c.id}. Tao biết mày đi đêm với Long.`], ['b', 'Ch… chết tiệt! Anh em, xử nó!']], () => startHubFight('mole', { rec: c.id }, player.pos), c);
       else { M.tried.push(c.id); addLoyal(c.id, -20); persist(); talk([['b', `Mày nghi ${c.id}?! Anh em tao theo mày bao lâu nay…`]], null, c); }
@@ -5558,8 +5584,8 @@ function moleTurn() { // hết hạn: một phần ba lính trở mặt giữa t
   const M = save.mole; if (!M) return;
   const S = fighters.filter((f) => f.team === 0 && f.sold && !f.dead), n = Math.ceil(S.length / 3);
   for (const f of S.slice(0, n)) { f.team = 1; f.sold = false; popup(f.pos.clone().setY(2.2), 'PHẢN!', 'big'); }
-  save.loyal[M.cls] = 15; save.mole = null; save.moleDone = 1; persist();
-  banner(`🕵 NỘI GIÁN ${M.cls} TRỞ MẶT! ${n} lính quay sang đánh phe mình! ${M.cls} còn 15 trung thành.`, 3.5); shake = .4;
+  save.bond[M.cls] = 0; save.mole = null; save.moleDone = 1; persist();
+  banner(`🕵 NỘI GIÁN ${M.cls} TRỞ MẶT! ${n} lính quay sang đánh phe mình! tình thân với ${M.cls} về 0 tim.`, 3.5); shake = .4;
 }
 
 // ---------- Đợt B1: công trình 3D trên sân, võ đường, trường đổi theo tiến độ, học sinh sinh hoạt ----------
@@ -5857,7 +5883,7 @@ function armyDraw(msg) {
     h += `👥 ${me ? 'Cận vệ' : 'Lính'}: ${L.length - hurt.length}/${L.length} sẵn sàng (tối đa ${sqCap(id)})${st2 || st1 ? ` · ${st2 ? `${st2} lính ★★` : ''}${st2 && st1 ? ', ' : ''}${st1 ? `${st1} lính ★` : ''}` : ''}`;
     if (hurt.length) h += ` · 🩹 ${hurt.length} nằm y tế (lâu nhất ${Math.max(...hurt.map((x) => x.h))} ngày)`;
     if (lt.length) h += ` · ${lt.length} phó tướng nằm y tế`;
-    if (!me && CLASSES.some((c) => c.id === id)) h += `<br>🤝 Trung thành lớp ${loyalOf(id)}/100`;
+    if (!me && CLASSES.some((c) => c.id === id)) h += `<br>🤝 ${loyalTxt(id)}`;
     h += `<br>⭐ Kinh nghiệm ${xp}/${need}`;
     if (gr.length) h += `<br>📕 Thù: ${gr.map((g) => esc(g.name || g.grp)).join(', ')}`;
     if (tired) h += `<br>😮‍💨 Phe ${esc(FACS[f] ? FACS[f].short || FACS[f].name : f)} đang mệt (−8% sức)`;
@@ -5876,7 +5902,7 @@ function armyAct(a, id) {
   if (a === 'heal' && A.heal > 0 && save.inj[id]) { delete save.inj[id]; A.heal--; m = `💊 ${H.name} được băng bó, khoẻ lại – ra trận được ngay.`; }
   else if (a === 'sol' && A.heal > 0) { for (const x of sqs()[id] || []) x.h = 0; const n = save.hurtLt.length; save.hurtLt = save.hurtLt.filter((e) => e.id !== id); A.heal--; m = `💊 Lính ${id === 'phong' ? 'cận vệ' : `của ${H.name}`} khoẻ lại${n > save.hurtLt.length ? ', phó tướng cũng ra viện' : ''}.`; }
   else if (a === 'cheer' && !A.cheer) { A.cheer = id; const hb = addBond(id, false), hurt = save.inj[id]; addLoyal(id, 3);
-    m = `💬 ${H.name}: "${pick(hurt ? CHEER.hurt : CHEER.ok)}" (${hb ? '+1 tim' : 'đã đủ 5 tim'}${CLASSES.some((c) => c.id === id) ? ', +3 trung thành lớp' : ''})`; }
+    m = `💬 ${H.name}: "${pick(hurt ? CHEER.hurt : CHEER.ok)}" (${hb ? '+1 tim' : 'đã đủ 5 tim'})`; }
   persist(); armyDraw(m);
 }
 function openBoard() {
