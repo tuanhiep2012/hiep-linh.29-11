@@ -471,6 +471,23 @@
   - Phong chọn nhận lỗi / hứa trả thù / giữ bình tĩnh (`gdxMeetPick`), mỗi cách làm trung thành từng người lên xuống khác nhau.
   - Bão bước lên kể chuyện cũ và đưa kế hoạch → `save.gdx.met`. Sau đó vẫn là các trường tự tìm tới vào ngày `rec`.
 
+## 80. Trùm các trường lên sân thượng, mỗi trường một việc, tập hợp quân trước cổng
+- **Họp sân thượng:** tướng cãi nhau → Phong chọn cách nói → Bão bước lên (có hình trên sân thượng) → `gdxBosses(k, done)`.
+  - Trùm từng trường đồng minh lần lượt lên, mỗi người kèm 2 tướng mạnh nhất (`gOf(S, 2)`, `gOf(S, 1)`). Ba người đứng thành hàng phía sau.
+  - Trùm trường có thân tình thấp nhất ngần ngại, nói mát ("mới đây mày còn đạp cổng…") rồi mới đồng ý. Các trùm khác ủng hộ ngay.
+  - Mỗi trùm nhận một việc, lưu vào `save.gdx.roles`. 2 tướng mỗi người nói một câu (dùng tạm speaker `SPK.g1`/`SPK.g2`).
+- **`GDX_ROLE` – việc của từng trường** (`gdxRole(tên)` = có trong roles và trường vẫn đã hàng):
+  - **Bến Sông chặn đường rút:** quân GDTX ×0,88.
+  - **Kỹ Thuật phá bẫy:** sân GDTX không còn thùng/pallet và vũng trơn. `outPaint` giờ bật lại `d.g.visible` cho các trận khác.
+  - **Thiết Lĩnh đi đầu hàng khiên:** quân mình (trừ người chơi, ra sân lúc đầu) +25% máu.
+  - **Cầu Sắt dẫn lối tắt:** đợt quân GDTX đầu tiên không cầm gậy (`battle.surp`).
+  - Trong trận hiện lần lượt thông báo từng việc, sau phần mở màn.
+- **Trận cuối:** mỗi trường ra trận với trùm + đúng 2 tướng có tên, thay 2 "Phó tướng" không tên. Tiêu đề màn chọn đội: "PHẢN CÔNG – …".
+- **`gdxAllies` (ngày hồi sức xong) thành cảnh tập hợp quân:**
+  - Màn đen "NGÀY THỨ BA", rồi phố trước cổng kín quân 4 trường: mỗi trường 9 đàn em + trùm + 2 tướng có tên, có cả Bão.
+  - Mỗi trùm báo "việc … xong rồi". Phong hô "XUẤT QUÂN!" → `sch = 1` → mở màn chọn đội trận cuối.
+  - `save.gdx.scene = 2` trong lúc diễn, tải lại trang giữa chừng thì tự xoá cờ và cảnh chạy lại.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
