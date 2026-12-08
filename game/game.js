@@ -434,6 +434,8 @@ function resize() {
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
+addEventListener('orientationchange', () => { resize(); setTimeout(resize, 250); setTimeout(resize, 700); });
+if (window.visualViewport) visualViewport.addEventListener('resize', resize);
 resize();
 scene.add(new THREE.HemisphereLight(0xffffff, 0x665544, 1.1));
 const sun = new THREE.DirectionalLight(0xfff0dd, 1.8);

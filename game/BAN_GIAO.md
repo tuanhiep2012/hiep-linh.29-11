@@ -249,6 +249,8 @@
    - Giúp người của phe: `fhelpTick` (40%/ngày) đặt `save.fhelp` – người của một phe bị trường ngoài chặn ở một chỗ trong sân (`fhelpHub` vẽ người + 3 tên), lại gần [J] → đánh 4 tên, thắng +10; để quá 2 ngày −3.
    - Giữ lời: hiệp ước hết hạn tự nhiên +8. Kẻ thù chung `FAC_FOE` (Hội Võ↔Băng Quậy, Băng Quậy↔Thượng Lưu, Thượng Lưu↔Hội Võ): thu phục lớp của phe g thì phe ghét g +8 (`commonFoe`).
 
+58. **Điện thoại xoay ngang**: `style.css` thêm `@media (max-height:500px)` cuối file — thu nhỏ banner, HUD, nút giờ/phe/nhạc, cần điều khiển (110px), cụm nút (scale .7, né tai thỏ bằng safe-area), menu `.screen` (chữ/nút nhỏ), hộp thoại. `game.js`: gọi lại `resize()` khi `orientationchange` (trễ 250/700ms) và `visualViewport` resize, để xoay dọc↔ngang canvas cập nhật đúng.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
