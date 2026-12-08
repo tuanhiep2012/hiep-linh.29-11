@@ -568,6 +568,12 @@
 - Giữa màn: máu Phong giữ lại +30% (`chainAcc.php`). Thương binh, kinh nghiệm lính, danh tiếng các màn gộp vào trận cuối (`chainEnd`). Thắng cả chuyến thì người giữ cửa +30 kinh nghiệm, +1 tim (ghi vào bản tin qua `dayNote`).
 - Đánh úp phó thủ lĩnh: không còn bỏ qua bước; màn đó vắng hắn (`away`, trùm màn là "Đàn anh <trường>", ít quân). `campNext` giờ luôn là màn kế tiếp.
 
+## 88. Chinh phục trường khác chỉ quân trường mình
+- `startBattle` trận trường ngoài: chỉ `invMobilize()` (Long + các phe trong trường); `outAllies()` chỉ còn ở trận GDTX (`c.fin`), giữ trường (`c.inv`) và đánh úp phó thủ lĩnh (`outAllies(1)`: 1 trường).
+- `streetAllies(kind, cx, cz, street)` cuối `startHubFight`: đánh nhau ngoài phố với trường ngoài (hẻm, phố, việc nhờ, hộ tống, bắt nạt) – 60% một trường đồng minh thân nhất nhảy vào sau 3,5 giây (trùm + tối đa 3 đàn em), thắng thì tình thân +5 (`finishHubFight`).
+- `rivalAmb`: 40% trường đồng minh chạy tới cứu tướng bị đánh úp (+20% cơ hội thắng, tình thân +3).
+- Tình thân trường đồng minh giờ chỉ tăng ở các trận họ giúp. Đã sửa chữ ở menu Ra phố, màn chọn đội, kết quả hạ trường.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

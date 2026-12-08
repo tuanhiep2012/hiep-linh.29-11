@@ -2667,10 +2667,23 @@ function startHubFight(kind, arg, at) {
   }
   if (battle.cls && battle.cls.id && kind !== 'flash') revengeStart(battle.cls);
   if (helpers && (helpers.h.length || helpers.s.length)) battle.helpQ = [...helpers.h.map((id, j) => ({ t: 4 + j * 2.5 + rand(0, 2), id })), ...helpers.s.map((q, j) => ({ t: 6 + j * 1.2 + rand(0, 2), q }))];
-  if (kind === 'ambush' && arg && gbOther(arg)) battle.xm = 1; // xích mích với đầu gấu khối khác
+  if (kind === 'ambush' && arg && gbOther(arg)) battle.xm = 1;
+  streetAllies(kind, cx, cz, AL || ST); // xích mích với đầu gấu khối khác
   mode = 'battle'; setHud('battle'); playMusic('battle');
 }
+function streetAllies(kind, cx, cz, street) { // đánh nhau ngoài phố với trường ngoài: một trường đồng minh đi ngang nhảy vào giúp
+  const c = battle.cls, sch = c && (c.school || (/THPT|Trường|Trung tâm/.test(c.id || '') ? c.id : null)); if (!sch || CLASSES.some((x) => x.id === c.id) || !(street || ['alley', 'favor', 'escort', 'bully', 'bike'].includes(kind))) return;
+  const L = CAMP.filter((S) => allied(S) && S.s !== sch); if (!L.length || Math.random() > .6) return;
+  const S = L.sort((a, b) => amityOf(b) - amityOf(a))[0], o = { school: S.s, color: S.col, style: S.style };
+  battle.allyIn = [S.s];
+  setTimeout(() => { if (mode !== 'battle' || battle.over) return;
+    const h = new Fighter({ team: 0, lt: true, name: S.boss, slot: 10, x: cx - 6, z: cz + 4, face: Math.PI, st: ltStats(STYLE[S.style].base, soldierStats()), atks: ['b_jab', 'b_kick'], cd: [.9, 1.5], look: { ...bossLook(o), scale: 1.05 } });
+    h.makeLabel(`${S.boss} · ${S.s.replace(/^THPT /, '')}`, hex(S.col)); h.say('Phong! Bọn tao tới đây!', true);
+    for (let k = 0; k < Math.min(3, allyTroops(S)[0]); k++) allyMember(S, cx - 6 + (k - 1) * 1.2, cz + 5, 18 + k);
+    banner(`${S.s} đi ngang – nhảy vào giúp Phong!`, 2); }, 3500);
+}
 function finishHubFight(win) {
+  if (win && battle.allyIn && battle.hub) for (const sn of battle.allyIn) { save.amity[sn] = Math.min(100, (save.amity[sn] ?? 30) + 5); dayNote += ` 🤝 Tình thân với ${sn} +5 (giúp đánh ngoài phố).`; }
   if (battle.hub === 'flash') return flashEnd();
   mode = 'end'; setHud(null); passSlot();
   if (['ambush', 'zone'].includes(battle.hub) && battle.cls && facOf(battle.cls.id)) save.met[facOf(battle.cls.id)] = win ? 1 : -1; // lần gặp tới phe đó sẽ nói chuyện thay vì đánh
@@ -2946,7 +2959,7 @@ function openSelect(d, over) {
   $('selTitle').textContent = c.out ? (c.fin ? `PHẢN CÔNG – ${c.id}` : c.amb ? `ĐÁNH ÚP ${c.boss} – ${c.id}` : `${c.id} · MÀN ${c.step}/4: ${c.name.toUpperCase()}`) : c.def ? `${c.reclaim ? 'GIÀNH LẠI' : 'GIỮ LỚP'} ${c.id}` : c.inv ? `GIỮ TRƯỜNG TRƯỚC ${c.id}` : c === LONG ? 'LÊN SÂN THƯỢNG' : c === FINAL ? 'TRẬN CHUNG KẾT GIỮA SÂN' : `${isWon(c) ? 'ĐẤU TẬP VỚI' : 'GÂY SỰ VỚI'} ${c.id}`;
   const injN = save.team.filter((id) => HEROES[id] && !heroFit(id)).map((id) => HEROES[id].name), revN = (save.grudge || []).filter((g) => g.grp === c.id && save.team.includes(g.id) && heroFit(g.id)).map((g) => HEROES[g.id].name);
   setTimeout(() => { if (injN.length || revN.length) $('selInfo').textContent += (injN.length ? ` 🚑 ${injN.join(', ')} đang nằm y tế, không ra trận.` : '') + (revN.length ? ` 😡 ${revN.join(', ')} có thù với ${c.id}: PHẪN NỘ +20% sức đánh!` : ''); }, 0);
-  $('selInfo').textContent = c.out ? (c.amb ? `Phong chỉ dẫn đội cận vệ của mình (không tướng, không phe) chặn ${c.boss} ngoài đường. Thắng thì hắn nằm nhà ${AMB_D} ngày – đánh ${c.id} lúc đó thì màn "${STEPN[c.amb]}" vắng hắn, ít quân hơn.` : c.duelOnly ? `Tay đôi với trùm ${c.boss}: một chọi một, hết máu mới thua. Đội hình đi cùng chỉ đứng xem.` : `${c.fin ? 'Trận cuối' : c.name} ở ${c.id}. Cầm đầu: ${c.boss}. ${c.tip}. Các phe chư hầu và trường đồng minh đánh cùng.`) : c.def ? `${c.boss} ${c.reclaim ? 'đang chiếm' : 'kéo quân đến đánh'} ${c.id}. ${c.tip}.` + (c.reclaim ? '' : ` ${HEROES[c.id].name} và 4 lính của lớp sẽ đánh cùng.`)
+  $('selInfo').textContent = c.out ? (c.amb ? `Phong chỉ dẫn đội cận vệ của mình (không tướng, không phe, có 1 trường đồng minh đi cùng nếu có) chặn ${c.boss} ngoài đường. Thắng thì hắn nằm nhà ${AMB_D} ngày – đánh ${c.id} lúc đó thì màn "${STEPN[c.amb]}" vắng hắn, ít quân hơn.` : c.duelOnly ? `Tay đôi với trùm ${c.boss}: một chọi một, hết máu mới thua. Đội hình đi cùng chỉ đứng xem.` : `${c.fin ? 'Trận cuối' : c.name} ở ${c.id}. Cầm đầu: ${c.boss}. ${c.tip}. ${c.fin ? 'Các phe chư hầu và trường đồng minh đánh cùng.' : 'Long và các phe trong trường đánh cùng – trường đồng minh không đi chinh phục.'}`) : c.def ? `${c.boss} ${c.reclaim ? 'đang chiếm' : 'kéo quân đến đánh'} ${c.id}. ${c.tip}.` + (c.reclaim ? '' : ` ${HEROES[c.id].name} và 4 lính của lớp sẽ đánh cùng.`)
     : c.inv ? `${c.id} kéo quân tới cổng. Trùm: ${c.boss}. Đợt 1 giữ cổng, đợt 2 lùi về giữa sân. ${invBoss() ? 'Phong' : 'Long'} huy động các phe đánh cùng.`
     : `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}. Mẹo: ${c.tip}.` + (chainOk(c) ? ` ⚔ Đánh liền ${chainN(c)} màn (${chainN(c) === 3 ? 'cầu thang → hành lang → trong lớp' : 'hành lang → trong lớp'}), hết mỗi màn 1 tướng ở lại giữ cửa${save.chain && save.chain.k === c.id ? ` · lần trước đã qua ${save.chain.st} màn, đánh tiếp từ màn ${save.chain.st + 1}` : ''}.` : '') + ((save.build.library || orgIs('chuyen')) && !isWon(c) ? ` 📚 Khoa tra được: ${WEAK[c.id]} (đầu gấu −10% phòng thủ).` : '');
   const tpH = postOf('tp'); if (tpH) save.team = [tpH, ...save.team.filter((x) => x !== tpH)]; // tiên phong luôn ra sân
@@ -3183,7 +3196,7 @@ function startBattle(c) {
   const early = !c.def && !c.inv && !c.out && (c === LONG || STYLE[c.style].cmd); // lớp trưởng và trùm trường ra mặt ngay từ đầu
   if (early) spawnBoss(c, ...bp(0, -10));
   if (c.inv) { invMobilize(); outAllies(); }
-  else if (c.out) { if (!c.duelOnly && !c.amb) { invMobilize(); outAllies(); } }
+  else if (c.out) { if (c.amb) outAllies(1); else if (!c.duelOnly) { invMobilize(); if (c.fin) outAllies(); } } // chinh phục trường khác: chỉ trường mình; trường đồng minh giúp trận ngoài phố, giữ trường, GDTX
   else { if (!c.def) allyHelper(c === LONG || c === FINAL); orderHelper(); }
   battle.surp = !!c.fin && c.gst === 0 && gdxRole('Trường nghề Cầu Sắt'); // Cầu Sắt dẫn lối tắt: đợt đầu chưa kịp cầm gậy
   for (let i = 0; i < Math.min(battle.maxAlive, battle.queue); i++) spawnMember();
@@ -3978,9 +3991,9 @@ function allyMember(S, x, z, slot) {
   const f = new Fighter({ team: 0, sold: true, st: soldierStats(), atks: ['b_jab', 'b_kick'], cd: [1.2, 2.1], slot, face: Math.PI, x, z, look: memberLook({ school: S.s, color: S.col, style: S.style }) });
   f.allyS = S.s; return f;
 }
-function outAllies() { // trường đồng minh: trùm + phó tướng + đàn em theo tình thân; đàn em gục thì dự bị của trường đó tự vào thay
+function outAllies(max) { // trường đồng minh: trùm + phó tướng + đàn em theo tình thân; đàn em gục thì dự bị của trường đó tự vào thay
   battle.allyRes = {}; battle.allyIn = [];
-  CAMP.filter(allied).filter((S) => battle.cls.id !== S.s && !(battle.cls.fin && GDX_STAY.indexOf(S.s) >= 0 && GDX_STAY.indexOf(S.s) < battle.cls.gst)).sort((a, b) => amityOf(b) - amityOf(a)).slice(0, battle.cls.fin ? 4 : 2).forEach((S, i) => {
+  CAMP.filter(allied).filter((S) => battle.cls.id !== S.s && !(battle.cls.fin && GDX_STAY.indexOf(S.s) >= 0 && GDX_STAY.indexOf(S.s) < battle.cls.gst)).sort((a, b) => amityOf(b) - amityOf(a)).slice(0, battle.cls.fin ? 4 : max || 2).forEach((S, i) => {
     const c = { school: S.s, color: S.col, style: S.style }, sx = [-6, 6, -12, 12][i], [x, z] = bp(sx, 9.5), [m, l] = allyTroops(S);
     battle.allyIn.push(S.s);
     const h = new Fighter({ team: 0, lt: true, name: S.boss, slot: 10 + i, x, z, face: Math.PI, st: ltStats(STYLE[S.style].base, soldierStats()), atks: ['b_jab', 'b_kick'], cd: [.9, 1.5], look: { ...bossLook(c), scale: 1.05 } });
@@ -4005,7 +4018,7 @@ function campMenu() {
   if (save.campFin) items.push([`👑 Băng ${CAMP_FIN.s} đã tan`, () => campMenu(), true]);
   else items.push(finOpen() ? [`⚔ TRẬN CUỐI – PHẢN CÔNG ${CAMP_FIN.s} (${CAMP_FIN.boss}) cùng liên minh ${allyN()} trường`, () => campGo('fin')] : [`🔒 Trận cuối với ${CAMP_FIN.s}: ${finLbl()}`, () => campMenu(), true]);
   items.push(['THÔI', () => {}, true]);
-  menuOpen('RA PHỐ – CHINH PHẠT CẢ QUẬN', `Hắc Long đã về một mối. Giờ Phong dẫn quân sang trường khác: mỗi trường có 1 trùm + 3 phó thủ lĩnh, đánh liền 4 màn – phá cổng, chiếm sân, chiếm nhà chính (mỗi màn một phó thủ lĩnh giữ), rồi tay đôi trùm. Hết mỗi màn, tướng mệt nhất ở lại giữ cửa chặn tiếp viện, Phong dẫn số còn lại đi tiếp (cả chuyến tốn 1 buổi; thua thì lần sau đánh tiếp từ màn đó). Đánh úp trước phó thủ lĩnh ngoài đường thì màn của hắn vắng hắn, ít quân hơn (${AMB_D} ngày). Hạ trường nào thì trường đó thôi kéo quân sang và đánh cùng mình – càng đánh cùng nhiều càng thân, mang càng đông quân (tối đa 8 đàn em + 2 phó tướng, có dự bị tự vào thay). Hạ đủ 3 trường thì kẻ đứng sau tất cả ở ${CAMP_FIN.s} ra mặt. Danh hiệu: ${titleOf()}.`, items);
+  menuOpen('RA PHỐ – CHINH PHẠT CẢ QUẬN', `Hắc Long đã về một mối. Giờ Phong dẫn quân sang trường khác: mỗi trường có 1 trùm + 3 phó thủ lĩnh, đánh liền 4 màn – phá cổng, chiếm sân, chiếm nhà chính (mỗi màn một phó thủ lĩnh giữ), rồi tay đôi trùm. Hết mỗi màn, tướng mệt nhất ở lại giữ cửa chặn tiếp viện, Phong dẫn số còn lại đi tiếp (cả chuyến tốn 1 buổi; thua thì lần sau đánh tiếp từ màn đó). Đánh úp trước phó thủ lĩnh ngoài đường thì màn của hắn vắng hắn, ít quân hơn (${AMB_D} ngày). Chỉ quân trường mình (Long và các phe) đi chinh phục. Hạ trường nào thì trường đó thôi kéo quân sang, và giúp Phong giữ trường, đánh nhau ngoài phố, cứu tướng bị đánh úp, cùng trận cuối GDTX – càng đánh cùng nhiều càng thân, mang càng đông quân (tối đa 8 đàn em + 2 phó tướng, có dự bị tự vào thay). Hạ đủ 3 trường thì kẻ đứng sau tất cả ở ${CAMP_FIN.s} ra mặt. Danh hiệu: ${titleOf()}.`, items);
 }
 function ambMenu() { // đánh úp phó thủ lĩnh: Phong tự đi (đánh thật) hoặc điều 1–2 tướng (tự đánh, 1 buổi)
   const items = [];
@@ -4047,7 +4060,9 @@ function rivalAmb() { // các trường chưa hàng cũng rình đánh úp tư�
   const i = pick(free), g = gOf(S, i), id = pick(can), nm = HEROES[id].name, L = sqs()[id].filter((x) => x.h <= 0);
   let p = clamp(.35 + .03 * lvOf(id) + .08 * (L.reduce((a, x) => a + sqStar(x), 0) / L.length) - (S.grade - 12) * .1, .2, .85), help = '', hid = null;
   const grd = (x) => (ALL.find((c) => c.id === x) || {}).grade, mates = can.filter((x) => x !== id && grd(x) === grd(id)); // tướng/lính cùng khối, chung dãy nhà: ở gần nhất
-  if (mates.length && Math.random() < .55) { hid = pick(mates); p = Math.min(.95, p + .15 + .01 * lvOf(hid)); help = ` ${HEROES[hid].name} (${hid}) đi ngang chạy vào giúp.`; }
+  const AS = CAMP.filter((x) => allied(x) && x !== S);
+  if (AS.length && Math.random() < .4) { const A = AS.sort((a, b) => amityOf(b) - amityOf(a))[0]; p = Math.min(.95, p + .2); save.amity[A.s] = Math.min(100, amityOf(A) + 3); help = ` ${A.boss} dẫn đàn em ${A.s} chạy tới cứu (tình thân ${A.s.replace(/^THPT /, '')} +3).`; }
+  else if (mates.length && Math.random() < .55) { hid = pick(mates); p = Math.min(.95, p + .15 + .01 * lvOf(hid)); help = ` ${HEROES[hid].name} (${hid}) đi ngang chạy vào giúp.`; }
   else { const sq = ALL.filter((c) => active(c) && c.id !== id && grd(c.id) === grd(id) && sqs()[c.id] && sqs()[c.id].some((x) => x.h <= 0)); if (sq.length && Math.random() < .6) { const c = pick(sq); p = Math.min(.92, p + .1); help = ` Lính ${c.id} gần đó xông vào đỡ.`; } }
   if (Math.random() < p) { (save.amb[S.s] || (save.amb[S.s] = {}))[i] = save.day + AMB_D; giveXp(id, 30); if (hid) { giveXp(hid, 20); addLoyal(hid, 2); addLoyal(id, 2); } return ` 🗡 ${g} (${S.s}) đánh úp ${nm} ngoài đường.${help} Bị đánh trả, ${g} nằm nhà ${AMB_D} ngày!`; }
   const h = L.sort(() => Math.random() - .5).slice(0, help ? 1 : 2); for (const x of h) x.h = 2; addLoyal(id, -3);
@@ -4246,7 +4261,7 @@ function finishOut(win) {
     if (c.step < 4) { title = `${STEPN[c.step].toUpperCase()} ${S.s.toUpperCase()}!`; const nx = campNext(S); t = `${c.boss} bỏ chạy. Màn tiếp: ${stepLbl(S, nx)}.`; }
     else {
       save.amity[S.s] = save.amity[S.s] ?? 30; save.inv.beat[S.s] = 3; if (save.inv.plan && save.inv.plan.school === S.s) save.inv.plan = null; title = `${S.s.toUpperCase()} CÚI ĐẦU!`;
-      t = `${S.boss} thua tay đôi. ${S.s} thành đồng minh: thôi kéo quân tới cổng, và trùm của họ sẽ dẫn đàn em đánh cùng Phong. Danh hiệu mới: ${titleOf()}.`;
+      t = `${S.boss} thua tay đôi. ${S.s} thành đồng minh: thôi kéo quân tới cổng, và trùm của họ sẽ dẫn đàn em giúp Phong giữ trường, đánh ngoài phố và trận cuối GDTX. Danh hiệu mới: ${titleOf()}.`;
       t += campN() >= CAMP.length ? ` Cả ${CAMP.length} trường đã hàng – cả quận tưởng như đã yên…` : '';
       t += facNews(`${S.s} cúi đầu trước THPT Hắc Long!`);
     }
