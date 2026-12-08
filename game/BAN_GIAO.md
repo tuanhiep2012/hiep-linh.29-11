@@ -574,6 +574,12 @@
 - `rivalAmb`: 40% trường đồng minh chạy tới cứu tướng bị đánh úp (+20% cơ hội thắng, tình thân +3).
 - Tình thân trường đồng minh giờ chỉ tăng ở các trận họ giúp. Đã sửa chữ ở menu Ra phố, màn chọn đội, kết quả hạ trường.
 
+## 89. Quy mô trận, bản đồ, mục tiêu riêng từng màn
+- `tierQ(c)`: tổng địch theo bậc – màn phụ lớp (hành lang/cầu thang) 15–20 · trong lớp 30–45 (theo khối) · trường ngoài cổng 55 / sân 85 / nhà chính 65 (+ theo trường) · GDTX 90–118. Trận khác (giữ lớp, giữ trường, khối, Long, chung kết) giữ công thức cũ. Đã bỏ `qMul` của màn phụ (bậc đã tính).
+- Quân ta: `START_FIELD` 10 → 16 (đủ lính thì ~26 người trên sân), `fieldCap` lớp học 50 → 64. `enemyCap` thêm giới hạn theo diện tích (~8 m²/người, tối thiểu 8 địch) cho mọi bản đồ trừ lớp học.
+- Bản đồ: màn phụ lớp nới ~40% (hành lang 22×14 / 28×16, cầu thang 26×16); trường ngoài cổng 39×11 (hẹp dài), sân 39×31 (rộng nhất), nhà chính 28×16; hẻm 4 → 6,4 m.
+- `stageGoal(c)` + `battle.goal`: cổng `gate` (100 giây, quá giờ +12 địch, sĩ khí −15) · sân `wave` (3 đợt, mỗi đợt `per` người, hết đợt nghỉ 4 giây, banner ĐỢT i/3) · nhà chính `stair` (2 phó tướng chặn từ đầu, trùm chỉ ra khi cả hai gục; không có 2 phó tướng giữa trận) · cầu thang lớp: 45% đàn em ném phấn. Dòng lệnh trận hiện ⏱/🌊/🛡.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

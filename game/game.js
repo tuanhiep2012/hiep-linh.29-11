@@ -1447,10 +1447,10 @@ const WEAPONS = {
   xo: { name: 'Xô', dur: 3, atk: 'w_xo', throwDmg: 10, brk: 'BẸP XÔ!' },
 };
 const WEAPONS_ON = false; // tạm tắt vũ khí, chỉ dùng nắm đấm
-const START_FIELD = 10;    // số lính ra sân lúc vào trận
+const START_FIELD = 16;    // số lính ra sân lúc vào trận
 const CALL_SIZE = 6;       // mỗi lần gọi dự bị: 6 lính + 1 tướng
 const MAX_ON_FIELD = 80;
-const fieldCap = () => W === ARENA ? 50 : MAX_ON_FIELD; // lớp học nhỏ: bớt người cùng lúc   // tổng số người trên sân cùng lúc (cả hai phe)
+const fieldCap = () => W === ARENA ? 64 : MAX_ON_FIELD; // lớp học nhỏ: bớt người cùng lúc   // tổng số người trên sân cùng lúc (cả hai phe)
 const items = [], shots = [];
 function weaponMesh(type) {
   const g = new THREE.Group();
@@ -2565,7 +2565,7 @@ function startHubFight(kind, arg, at) {
   const AL = kind === 'alley' || at && at.x > 27, SP = at && at.x < -29, ST = !AL && at && at.z > 21; // hẻm / khu thể thao / phố
   const cx = kind === 'bao4' ? 0 : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11), cz = kind === 'bao4' ? 0 : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 26.4 : clamp(at.z, -11, 9);
   hubReturn = { pos: new V3(cx, 0, ST ? cz : cz + 2), face: Math.PI };
-  hubFight = true; HUB.bounds = AL ? { x0: 29.2, x1: 33.4, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 31.2 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
+  hubFight = true; HUB.bounds = AL ? { x0: 28.2, x1: 34.6, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 31.2 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
   const helpers = ['ambush', 'alley', 'escort'].includes(kind) ? nearHelpers(at || new V3(cx, 0, cz), kind === 'alley' ? 1 : 0) : null;
   clearFighters(); popsEl.innerHTML = ''; show('prompt', false);
   combo = comboT = bestCombo = 0; freeze = shake = 0;
@@ -3015,7 +3015,7 @@ function spawnMember() {
     return;
   }
   new Fighter({ team: 1, ...xz(eSpot(side)), st: scaleSt(MEMBER, gradeMul(c.grade) * (m.hp || 1) * hardMul()), atks: m.atks, dodge: m.dodge, block: m.block,
-    weapon: c.fin ? (!battle.surp && Math.random() < .55 ? 'gay' : null) : m.weapon && Math.random() < m.weapon ? 'gay' : null, forceW: !!c.fin, chalk: !!c.fin && Math.random() < .15, cd: [.85, 1.7], look: memberLook(c) });
+    weapon: c.fin ? (!battle.surp && Math.random() < .55 ? 'gay' : null) : m.weapon && Math.random() < m.weapon ? 'gay' : null, forceW: !!c.fin, chalk: (!!c.fin && Math.random() < .15) || (!!c.stairs && Math.random() < .45), cd: [.85, 1.7], look: memberLook(c) });
 }
 const DOOR_IN = [HLX, HZ1 - 1]; // chỗ quân dự bị chạy vào (đầu hành lang / chòi cầu thang / cổng)
 // trận lớp ở chỗ khác ngoài lớp học: [tên, tâm x, tâm z]
@@ -3110,10 +3110,10 @@ function clsStage(c, st) { // màn st (0..n−1) khi đánh lớp c; màn cuối
   const n = chainN(c); if (st >= n - 1) return c;
   const who = c === LONG ? 'Hắc Long' : c.id, stair = n === 3 && st === 0, d = HUB.doors.find((d) => d.cls.id === c.id), yard = d && Math.abs(d.pos.x) < 21 && Math.abs(d.pos.z) < 21;
   const nm = stair ? (c === LONG ? 'CHÂN CẦU THANG SÂN THƯỢNG' : `CẦU THANG KHỐI ${c.grade}`) : c === LONG ? 'CỬA LÊN SÂN THƯỢNG' : `HÀNH LANG TRƯỚC ${c.id}`;
-  const P = stair ? [nm, 0, -3, 10, 6] : yard ? [nm, clamp(d.pos.x * .6, -12, 12), clamp(d.pos.z * .6, -5, 10), 8, 5] : [nm, 0, 3, 11, 7];
+  const P = stair ? [nm, 0, -1, 13, 8] : yard ? [nm, clamp(d.pos.x * .6, -10, 10), clamp(d.pos.z * .6, -3, 8), 11, 7] : [nm, 0, 3, 14, 8];
   const boss = stair ? `Chốt chặn ${who}` : `Đàn anh ${who}`, B = boss;
-  return { ...c, chainSt: st, chainN: n, place: P, boss, grade: c.grade - .5, bossMul: { hp: TUONG.hp * .55, atk: TUONG.atk * .8 }, qMul: .6, epi: nm,
-    tip: 'Hạ đám đàn em giữ lối thì đứa cầm đầu ra mặt – hạ nó để đi tiếp', desc: `Màn ${st + 1}/${n}`,
+  return { ...c, chainSt: st, chainN: n, place: P, boss, grade: c.grade - .5, bossMul: { hp: TUONG.hp * .55, atk: TUONG.atk * .8 }, epi: nm,
+    tip: stair ? 'Đàn em đứng trên bậc ném phấn xuống – áp sát mà đánh, hạ hết thì đứa cầm đầu ra mặt' : 'Hạ đám đàn em giữ lối thì đứa cầm đầu ra mặt – hạ nó để đi tiếp', desc: `Màn ${st + 1}/${n}`, stairs: stair,
     pre: [['b', stair ? `Lên đây làm gì? Cầu thang này ${who} giữ!` : `Muốn gặp ${c.boss} à? Qua được hành lang này đã.`], ['phong', 'Tránh ra, hoặc nằm xuống.']],
     post: [['b', `${B.split(' ')[0]} chịu… nhưng trong kia còn ${c.boss}.`], ['phong', 'Tôi vào đây.']] };
 }
@@ -3154,6 +3154,22 @@ function chainEnd(win) { // trận cuối chuỗi kết thúc (hoặc thua giữ
   if (A.stay.length) { if (win) for (const id of A.stay) { giveXp(id, 30); addBond(id, false); }
     dayNote += ` 🛡 Giữ cửa: ${A.stay.map((id) => HEROES[id].name).join(', ')}${win ? ' – mỗi người +30 kinh nghiệm, +1 tim' : ' rút về cùng Phong'}.`; }
 }
+function stageGoal(c) { // mục tiêu riêng từng màn trường ngoài / cầu thang lớp
+  const G = battle.goal = null, at = (t, f) => setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c && !battle.over) f(); }, t);
+  if (c.out && !c.fin && !c.amb && !c.street && c.step === 1) { battle.goal = { k: 'gate', t: 100 }; at(3800, () => banner('MÀN CỔNG: hạ kẻ giữ cổng trong 100 giây – quá giờ là quân tiếp viện kéo tới!', 3)); }
+  else if (c.out && !c.fin && !c.amb && !c.street && c.step === 2) { battle.goal = { k: 'wave', n: 3, i: 1, per: Math.ceil(battle.queue / 3), sp: 0, pause: 0 }; at(3800, () => banner('MÀN SÂN: địch kéo ra 3 đợt – đứng vững qua từng đợt!', 3)); }
+  else if (c.out && !c.fin && !c.amb && !c.street && c.step === 3) {
+    battle.lt = true; battle.goal = { k: 'stair', g: [0, 1].map((i) => { const f = spawnLt(c, i); f.pos.set(...(([x, z]) => [x, 0, z])(bp(i ? 4 : -4, -9))); return f; }) };
+    at(3800, () => banner(`MÀN NHÀ CHÍNH: 2 cận vệ chặn cầu thang – hạ cả hai thì ${c.boss} mới ra mặt!`, 3)); }
+  else if (c.stairs) at(3800, () => banner('CẦU THANG: đàn em đứng trên bậc ném phấn xuống – áp sát mà đánh!', 3));
+}
+function tierQ(c) { // tổng số địch cả trận theo bậc: màn phụ lớp 15–20 · trong lớp 30–45 · trường ngoài 55/85/65 · GDTX 90–118
+  if (c.chainSt != null) return Math.round(15 + (c.grade + .5 - 10) * 2);
+  if (c.out && !c.fin && !c.amb && !c.street && !c.duelOnly && c.step) return [0, 55, 85, 65][c.step] + Math.round((c.grade - 11.7) * 8);
+  if (c.fin && !c.duelOnly) return 90 + (c.gst || 0) * 7;
+  if (CLASSES.includes(c) && !c.def && !c.inv && !c.gw) return Math.round(30 + (c.grade - 10) * 7.5);
+  return null;
+}
 function startBattle(c) {
   if (chainAcc && chainAcc.k !== c.id) { chainAcc = null; chainStay.clear(); }
   lastStart = ['b', c];
@@ -3184,12 +3200,13 @@ function startBattle(c) {
   for (let i = 0; i < Math.min(LT_CALL + (gbPerk(11) ? 1 : 0), ltRes.length); i++) { const id = ltRes.shift(); spawnLt(ALL.find((c) => c.id === id), i, true, false); }
   const army = c.amb ? nSold : TM.length * 3 + nSold + ltPool().length * 1.5; // tướng ≈ 3 lính, phó tướng ≈ 1,5 (theo số người địch cần để cân)
   const sw = !!STYLE[c.style].swarm, traitor = c.id === '11C' && !!save.betray, gbF = !c.def && !c.inv && !c.out && !c.amb && isGB(c), sparF = !c.def && !c.inv && !c.out && !c.amb && gbOther(c), gwF = !!c.gw;
-  const queue = Math.round((c.qMul || 1) * (c.noGuard ? 1.25 : 1) * (5 + army * .75) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1) * (save.weak[c.id] ? .7 : 1) * (traitor ? 1.3 : 1) * (c === FINAL ? 1.5 : 1) * (c.inv ? 1.5 : 1) * (c.out ? 1.25 : 1) * (c.amb ? .5 : 1) * (c.fin ? 1.15 * (c.gst === 2 && gdxRole('THPT Bến Sông') ? .88 : 1) : 1) * (c.duelOnly ? 0 : 1) * (gbF ? 1.3 : gwF ? 1.6 * (1 - .1 * gwHits(c.gw)) : sparF ? .6 : !c.def && gbDone(c.grade) ? .75 : 1)); // tổng đàn em (bớt 30% nếu đã đánh bật đầu gấu ngoài sân)
+  const TQ = tierQ(c), queue = TQ != null ? Math.round(TQ * (c.qMul || 1) * (c.noGuard ? 1.25 : 1) * (save.weak[c.id] ? .8 : 1) * (traitor ? 1.3 : 1)) : Math.round((c.qMul || 1) * (c.noGuard ? 1.25 : 1) * (5 + army * .75) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1) * (save.weak[c.id] ? .7 : 1) * (traitor ? 1.3 : 1) * (c === FINAL ? 1.5 : 1) * (c.inv ? 1.5 : 1) * (c.out ? 1.25 : 1) * (c.amb ? .5 : 1) * (c.fin ? 1.15 * (c.gst === 2 && gdxRole('THPT Bến Sông') ? .88 : 1) : 1) * (c.duelOnly ? 0 : 1) * (gbF ? 1.3 : gwF ? 1.6 * (1 - .1 * gwHits(c.gw)) : sparF ? .6 : !c.def && gbDone(c.grade) ? .75 : 1)); // tổng đàn em (bớt 30% nếu đã đánh bật đầu gấu ngoài sân)
   const grand = c.fin ? (c.duelOnly ? null : c.gst ? 'out' : 'fin') : gwF ? 'gw' : c.out && !c.amb && !c.duelOnly && c.step >= 2 ? 'out' : c.inv ? 'inv' : null; // trận lớn: mở màn hoành tráng
   battle = { cls: c, grand, fw: null, resQ: plan.res, usedS: sqUsed, queue, q0: queue, gb: gbF ? c.grade : 0, spar: sparF, maxAlive: 0, sw, lt: false, heroRes: TM.slice(3).filter((id) => HEROES[id] && heroFit(id) && id !== c.defId), heroSlot: 4, ltRes, ltSlot: LT_CALL,
     helpers: c.def ? defHelpers(c) : gwF ? CLASSES.filter((x) => x.grade === c.gw && x.id !== c.gwBoss && !isWon(x)) : gbF ? gbHelp(c) : helpersOf(c.id), bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: c === FINAL ? !save.final : !isWon(c) && !c.def && !c.inv && !sparF, wave: c.inv ? 1 : 0, w1T: 0, traitor, lt: !!c.def, duels: 0, barkT: 3, miniT: 8, fameD: 0, shame: 0, furyT: 0,
     mor: [100, 100], openT: grand ? 5.6 : 2.8, flankOn: !c.def && !c.inv && !c.out && (c === FINAL || Math.random() < .5), flank: false, help: false };
   if (c.noGuard) battle.flankOn = true;
+  stageGoal(c);
   if (chainAcc && chainAcc.k === c.id && chainAcc.php != null) { player.hp = Math.max(1, Math.round(player.maxHp * chainAcc.php)); setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c) popup(player.pos.clone().setY(2.7), `HỒI SỨC · ${Math.round(chainAcc ? chainAcc.php * 100 : 100)}% MÁU`, 'big'); }, 1200); }
   enemyCap();
   mode = 'battle'; setHud('battle'); show('bossBar', false);
@@ -3199,9 +3216,10 @@ function startBattle(c) {
   else if (c.out) { if (c.amb) outAllies(1); else if (!c.duelOnly) { invMobilize(); if (c.fin) outAllies(); } } // chinh phục trường khác: chỉ trường mình; trường đồng minh giúp trận ngoài phố, giữ trường, GDTX
   else { if (!c.def) allyHelper(c === LONG || c === FINAL); orderHelper(); }
   battle.surp = !!c.fin && c.gst === 0 && gdxRole('Trường nghề Cầu Sắt'); // Cầu Sắt dẫn lối tắt: đợt đầu chưa kịp cầm gậy
-  for (let i = 0; i < Math.min(battle.maxAlive, battle.queue); i++) spawnMember();
-  battle.surp = false;
-  battle.queue = Math.max(0, battle.queue - battle.maxAlive); if (battle.fw) battle.fw.q = battle.queue;
+  const n0 = Math.min(battle.maxAlive, battle.queue, battle.goal && battle.goal.k === 'wave' ? battle.goal.per : 1e9);
+  for (let i = 0; i < n0; i++) spawnMember();
+  battle.surp = false; if (battle.goal && battle.goal.k === 'wave') battle.goal.sp = n0;
+  battle.queue = Math.max(0, battle.queue - n0); if (battle.fw) battle.fw.q = battle.queue;
   if (c.fin) { // việc từng trường trong liên minh: mỗi trường lo một màn
     const RL = [GDX_STAY[c.gst]].filter((sn) => sn && gdxRole(sn));
     if (c.gst === 1 && gdxRole('THPT Kỹ Thuật')) { for (const d of OUTW.desks || []) d.g.visible = false; OUTW.desks = []; OUTW.slick = null; const th = OUTW.themes && OUTW.themes.gd; OUTW.colliders = (OUTW.base || []).concat(th ? th.col : []); }
@@ -3356,7 +3374,8 @@ function stepDuels(dt) {
 }
 function enemyCap() { // phe địch đông tương xứng với quân mình, tổng cả sân không quá MAX_ON_FIELD
   const ours = fighters.filter((f) => f.team === 0 && !f.dead).length;
-  battle.maxAlive = Math.min(fieldCap() - ours, Math.round(5 + ours * 1.1) + (battle.sw ? 4 : 0));
+  const B = W.bounds, area = B && B.x1 != null ? (B.x1 - B.x0) * (B.z1 - B.z0) : 0; // giữ độ thoáng ~8 m²/người
+  battle.maxAlive = Math.min(fieldCap() - ours, Math.round(5 + ours * 1.1) + (battle.sw ? 4 : 0), area && W !== ARENA ? Math.max(8, Math.floor(area / 8) - ours) : 99);
 }
 function longPhase2() { // Long đuổi hết, chỉ còn tay đôi
   const bf = battle.bossF;
@@ -3548,10 +3567,15 @@ function stepBattle(dt) {
       banner(`2 phó tướng ${battle.cls === LONG || battle.cls === FINAL ? 'Hắc Long Hội' : battle.cls.id} xông ra!`, 1.8); shake = .3;
     }
     battle.stallT = battle.queue <= 0 && !battle.bossF ? (battle.stallT || 0) + dt : 0;
+    const GL = battle.goal;
+    if (GL && GL.k === 'gate' && GL.t > 0 && (GL.t -= dt) <= 0) { battle.queue += 12; battle.q0 += 12; morale(0, -15); banner('HẾT GIỜ! Quân tiếp viện kéo ra cổng!', 2.4); shake = .4; sfx('heavy'); }
+    if (GL && GL.k === 'wave' && GL.sp >= GL.per && GL.i < GL.n && battle.queue > 0) { const al = fighters.filter((f) => f.team === 1 && !f.dead).length;
+      if (al <= 2) { GL.pause += dt; if (GL.pause > 4) { GL.i++; GL.sp = 0; GL.pause = 0; banner(`ĐỢT ${GL.i}/${GL.n}!`, 2); shake = .3; sfx('heavy'); } } }
     if (battle.wave === 1) { battle.w1T += dt; if (battle.queue <= battle.q0 * .5 && (alive <= 2 || battle.w1T > 80)) invWave2(); }
     if (battle.fw) finWave(dt);
-    if (battle.queue > 0 && alive < battle.maxAlive && !(battle.wave === 1 && battle.queue <= battle.q0 * .5)) { spawnMember(); battle.queue--; }
-    else if (battle.queue <= 0 && !battle.bossF && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
+    const hold = GL && GL.k === 'wave' && GL.sp >= GL.per && GL.i < GL.n, gk = GL && GL.k === 'stair' && GL.g.some((f) => !f.dead);
+    if (battle.queue > 0 && alive < battle.maxAlive && !hold && !(battle.wave === 1 && battle.queue <= battle.q0 * .5)) { spawnMember(); battle.queue--; if (GL && GL.k === 'wave') GL.sp++; }
+    else if (battle.queue <= 0 && !battle.bossF && !gk && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
       if (alive) { // chống kẹt: vài đàn em trốn mãi không hạ được thì cho bỏ chạy luôn
         for (const f of fighters.slice()) if (f.team === 1 && !f.dead) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
         popup(player.pos.clone().setY(2.6), 'ĐÀN EM BỎ CHẠY!', 'big');
@@ -3564,7 +3588,7 @@ function stepBattle(dt) {
   $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
   $('rageFill').style.width = player.rage + '%';
   $('staFill').style.width = (player.stam / player.staMax * 100) + '%';
-  $('weap').textContent = battle.hub ? '' : `📣 ${ORDERS[battle.order || 'charge'][0]} (Q đổi lệnh)` + ((battle.resQ || []).length || battle.heroRes.length || battle.ltRes.length ? ` · Dự bị ${(battle.resQ || []).length} lính · ${battle.ltRes.length} phó tướng · ${battle.heroRes.length} tướng – tự vào thay người gục` : '');
+  $('weap').textContent = battle.hub ? '' : (battle.goal ? battle.goal.k === 'gate' ? (battle.goal.t > 0 ? `⏱ Cổng: ${Math.ceil(battle.goal.t)}s · ` : '⚠ Tiếp viện đã tới · ') : battle.goal.k === 'wave' ? `🌊 Đợt ${battle.goal.i}/${battle.goal.n} · ` : battle.goal.g.some((f) => !f.dead) ? `🛡 Cận vệ còn ${battle.goal.g.filter((f) => !f.dead).length}/2 · ` : '' : '') + `📣 ${ORDERS[battle.order || 'charge'][0]} (Q đổi lệnh)` + ((battle.resQ || []).length || battle.heroRes.length || battle.ltRes.length ? ` · Dự bị ${(battle.resQ || []).length} lính · ${battle.ltRes.length} phó tướng · ${battle.heroRes.length} tướng – tự vào thay người gục` : '');
   show('mor', !!battle.mor);
   if (battle.mor) { $('mor0').style.width = battle.mor[0] + '%'; $('mor1').style.width = battle.mor[1] + '%'; }
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
@@ -3696,7 +3720,7 @@ function finCls(st) {
 function outCls(k, step) {
   if (k === 'fin') return finCls(save.gdx.st || 0);
   const fin = k === 'fin', S = fin ? CAMP_FIN : CAMP[k];
-  const P = fin ? ['SÂN TRUNG TÂM GDTX', 0, -1.5, 18.8, 14.5] : step === 1 ? [`CỔNG ${S.s.toUpperCase()}`, 0, 7, 17, 8] : step === 2 ? [`SÂN ${S.s.toUpperCase()}`, 0, -1, 18.5, 12] : step === 3 ? ['NHÀ CHÍNH', 0, -4, 16, 9] : ['TRƯỚC NHÀ CHÍNH', 0, -4, 10, 6];
+  const P = fin ? ['SÂN TRUNG TÂM GDTX', 0, -1.5, 18.8, 14.5] : step === 1 ? [`CỔNG ${S.s.toUpperCase()}`, 0, 11, 19.5, 5.5] : step === 2 ? [`SÂN ${S.s.toUpperCase()}`, 0, -1.5, 19.5, 15.5] : step === 3 ? ['NHÀ CHÍNH', 0, -5, 14, 8] : ['TRƯỚC NHÀ CHÍNH', 0, -4, 10, 6];
   const away = !fin && step < 4 && ambOn(S, step - 1), boss = fin || step === 4 ? S.boss : away ? `Đàn anh ${S.s.replace(/^THPT /, '')}` : gOf(S, step - 1), B = boss.split(' ')[0];
   const pre = fin ? [['b', `Lại mò sang à? Tuần trước tụi mày nằm la liệt chưa đủ sao? Ở ${S.s} không có luật – gậy, phấn, đánh lén, thắng là được.`], ['phong', 'Hôm đó anh đánh lúc tôi vắng mặt. Hôm nay tôi ở đây – cùng cả quận.'], ['b', `Tướng của tao đâu? ${S.gens.map((g) => g[0].split(' ')[0]).join(', ')} – ra hết đây!`]]
     : step === 1 ? [['b', `Hắc Long sang tận đây à? Cổng ${S.s} không phải muốn qua là qua.`], ['phong', 'Mở cổng, hoặc tôi tự mở.']]
