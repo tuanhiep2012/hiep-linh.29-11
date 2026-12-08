@@ -249,3 +249,4 @@ button{font-family:inherit;cursor:pointer}
 #rep .ncard p.hot{color:#ffb0a0;font-weight:700}
 @media (max-height:500px),(max-width:760px){#rep{padding:8px 10px;font-size:12px}#rep h2{font-size:16px}#rep .cols{flex-direction:column;overflow:auto}#rep .todo,#rep .news{flex:none;overflow:visible}#rep .chip b{font-size:14px}}
 @media (max-height:500px){#todoBtn{top:94px;font-size:10px;padding:3px 7px;right:10px}}
+#zoomBtns #crowdBtn{font-size:9px;letter-spacing:0;color:#9fffb0;border-color:#9fffb0}

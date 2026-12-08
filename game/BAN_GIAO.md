@@ -580,6 +580,13 @@
 - Bản đồ: màn phụ lớp nới ~40% (hành lang 22×14 / 28×16, cầu thang 26×16); trường ngoài cổng 39×11 (hẹp dài), sân 39×31 (rộng nhất), nhà chính 28×16; hẻm 4 → 6,4 m.
 - `stageGoal(c)` + `battle.goal`: cổng `gate` (100 giây, quá giờ +12 địch, sĩ khí −15) · sân `wave` (3 đợt, mỗi đợt `per` người, hết đợt nghỉ 4 giây, banner ĐỢT i/3) · nhà chính `stair` (2 phó tướng chặn từ đầu, trùm chỉ ra khi cả hai gục; không có 2 phó tướng giữa trận) · cầu thang lớp: 45% đàn em ném phấn. Dòng lệnh trận hiện ⏱/🌊/🛡.
 
+## 90. Độ đông trận (ĐÔNG / VỪA / GỌN), đội tướng to hơn, tỉ lệ quân tuỳ trận
+- `CROWD` + `crowdK` (localStorage `bvCrowd`, máy cảm ứng mặc định GỌN, còn lại VỪA), nút `#crowdBtn` dưới nút zoom bấm để đổi (áp dụng từ trận sau). ĐÔNG: tối đa 150 người, 26 lính ra sân đầu, địch ×1,4, 6 m²/người · VỪA: 100, 18, ×1,1, 7,5 m² · GỌN: 50, 10, ×0,8, 10 m². `fieldCap` lớp học = 75% mức đó. Bỏ hằng `START_FIELD`.
+- Tỉ lệ trên sân (`enemyCap`): đánh lớp/màn phụ lớp 0,8 địch mỗi người ta · trường ngoài 1:1 · GDTX 2:1 · trận khác 1,1.
+- Hỗn chiến: đàn em thường (không phải phó tướng/trùm) máu ×0,85 – `spawnMember` bọc `spawnMember0`.
+- Đội tướng to hơn: `sqCap` tướng 6 + 2/3 cấp (tối đa 20), Phong 6 + … (tối đa 12); đội mới: Phong 6, bạn cùng lớp 4, lớp mới vào phe 4.
+- Đo (đủ lính): ĐÔNG ta 36 · địch trên sân 23–68 · GDTX ~128 địch cả màn; VỪA ta 28; GỌN ta 20.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
