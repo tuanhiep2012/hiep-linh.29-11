@@ -419,6 +419,21 @@
   - `bp()` giãn đội hình theo cỡ bãi (chỉ khi bãi rộng hơn 16×9, các bãi cũ không đổi).
 - **Save cũ (`v75`):** trường đã hàng coi như đã vào liên minh. Ai đã thắng Cầu Sắt (campFin cũ) thì Cầu Sắt thành trường đã hàng và vào liên minh (thân tình 60), `campFin` về 0 để còn đánh GDTX.
 
+## 76. Bỏ "đi mời liên minh" → biến cố GDTX đánh úp
+- Bỏ hẳn ở mục 75: mời liên minh, sang thăm, tặng quà, điều kiện thân tình 60. Trường đã hàng lại là đồng minh như cũ (`allied = campDone`).
+- `save.gdx` = { at, hint, hit, rec, hurt, inj, sch }.
+  - `gdxTick` (gắn vào dayTick): ghi ngày hạ trường thứ 4. 2 ngày trước biến cố có tin đồn GDTX tụ tập.
+  - Đủ `GDX_W` (7) ngày thì `gdxDue()`: vào sân trường là chạy `gdxStart` (gọi từ cuối `enterHub`).
+- `gdxStart`:
+  - Hậu quả: 75% lính nằm y tế `GDX_REC` (3) ngày, 60% tướng bị thương nặng 3 ngày, các lớp −10 trung thành.
+  - Cảnh kể: Phong về quê ăn giỗ, 23 cuộc gọi nhỡ, đàn em gọi cầu cứu.
+  - Phong lao về: trận hub `'gdx'` giữa sân với 8 tàn quân GDTX cầm gậy và tướng Đen "Gậy Gộc" (`GDX_CLS`).
+  - `gdxEnd`: trường tan hoang, danh tiếng −30 (hiện −25 vì cộng +5 khi thắng), cả 4 trường cũng bị đánh tan, ảnh album.
+- `gdxWreck`: chữ "GDTX" sơn dưới sân, bàn ghế lật, kính vỡ, gậy gãy. Hiện từ khi `hit` tới khi thắng trận cuối (`campFin`).
+- Hồi sức xong (ngày `rec`): `gdxAllies` cho trùm 4 trường tự kéo tới cổng xin đánh cùng → `sch=1`.
+  - `finOpen()` = đủ 4 trường + `sch`. Trận cuối là "phản công", cả 4 trường cùng ra quân.
+- Cuối năm `save.gdx = {}`.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
