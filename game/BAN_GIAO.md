@@ -251,6 +251,14 @@
 
 58. **Điện thoại xoay ngang**: `style.css` thêm `@media (max-height:500px)` cuối file — thu nhỏ banner, HUD, nút giờ/phe/nhạc, cần điều khiển (110px), cụm nút (scale .7, né tai thỏ bằng safe-area), menu `.screen` (chữ/nút nhỏ), hộp thoại. `game.js`: gọi lại `resize()` khi `orientationchange` (trễ 250/700ms) và `visualViewport` resize, để xoay dọc↔ngang canvas cập nhật đúng.
 
+59. **Trùm thách trùm + trung thành lớp thuộc hạ**:
+   - Trường ngoài: hết đợt 2 (chỉ lính + phó tướng) thì `invBossDuel()` thay cho boss + 4 vệ sĩ. Trùm trường ngoài ra giữa sân thách trùm trường hiện tại trong vòng tay đôi (`battle.td`, `tdOn()`, `stepTd`). Long (`battle.longF`) đấu tự động, mọi người đứng quanh hò hét (`cheer` dùng chung), đòn từ ngoài không trúng (`doHits`). Long xuống 20% máu thì `benched`, trùm kia hồi 30% máu, `tdPhong()` gọi `startDuel` cho Phong. Phong thua tay đôi này (`endDuel(false)`) là thua trận. Long thắng: giữ được trường nhưng danh tiếng ×0.5 và lớp phe mình chỉ +3 trung thành. Phong là trùm trường hoặc Long đã gục thì Phong đấu luôn.
+   - Trung thành: `clsTick()` (gọi trong `dayTick`).
+     - `save.creq`: lớp nhờ việc `CREQ` – đòi đồ / bảo vệ bạn là hub fight `'favor'` với `cls`; kèm cặp thì tốn 1 buổi. Xong +12, để quá 2 ngày −4.
+     - `save.dispute` + `disputeMenu`: xử cho một bên +8/−4, hoặc tay đôi +5 cả hai (tốn buổi). Để quá 3 ngày cả hai −3.
+     - Chủ nhật `partyMenu` (nút giờ): mỗi trà sữa/bánh mì +4 mọi lớp.
+     - Cửa lớp phe mình (`baseDoorMenu`) có việc nhờ, phân xử, tặng quà +8 (`giftCls`).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
