@@ -488,6 +488,30 @@
   - Mỗi trùm báo "việc … xong rồi". Phong hô "XUẤT QUÂN!" → `sch = 1` → mở màn chọn đội trận cuối.
   - `save.gdx.scene = 2` trong lúc diễn, tải lại trang giữa chừng thì tự xoá cờ và cảnh chạy lại.
 
+## 81. Đường trước cổng 2 làn, trận GDTX 5 màn, hồi sinh "lì lợm"
+- **Đường trước cổng Hắc Long:**
+  - Lòng đường 2 làn rộng 7,4m (z 22,6–30), có vạch giữa, vạch mép, vạch sang đường trước cổng. Vỉa hè hai bên, cột đèn, trạm xe buýt.
+  - Dãy quán (chè, net) lùi về z 33,6, `shopFront` z 31,2. Lối đi phía trước cổng trong `HUB_RECTS` tới z 31,6.
+  - Cả khu phố phía nam lùi `SZ = 5`: `buildStreet` vẽ vào group con dời z, collider cộng SZ. Cũng cộng SZ cho `STREET_RECTS`, `ROADS`, `NEM_AT`, `ALUM_AT` và chỗ đánh úp.
+  - Trận ngoài phố (`startHubFight` có z > 21) và chỗ đánh "12C" lấy hết bề rộng đường. Cảnh Phong chạy về, đoàn xe GDTX và tập hợp quân (15 đàn em mỗi trường) đã chỉnh theo đường mới.
+- **Trận GDTX 5 màn** (`finCls(st)`, `GDX_ST`, `GDX_STAY`; tiến độ lưu ở `save.gdx.st`):
+  1. Đường tàu (theme `cs`), tướng Đen. Tàu chạy qua mỗi 20–28 giây (`tauStep`, `OUTW.train`), có báo trước 3 giây, ai đứng trên ray cũng bị húc ngã.
+  2. Gầm cầu / bãi phế liệu (theme `gd`), tướng Tùng.
+  3. Sân trung tâm GDTX, tướng Lộc.
+  4. Nhà chính / hành lang (theme mới `hl`), tướng Khánh.
+  5. Sân thượng GDTX (world `ROOF`): tay đôi với Hổ "Sẹo". Dưới 50% máu thì Hổ rút gậy sắt, mạnh hơn (`battle.hoP2`).
+  - Mỗi màn 1–4: hạ hết quân thì tướng ra mặt, hạ tướng là qua màn → `gdxStageWin`.
+    - Trùm trường tương ứng (Cầu Sắt → Kỹ Thuật → Bến Sông → Thiết Lĩnh) ở lại chặn, có lời thoại và màn đen sang màn mới.
+    - Trường đó không đi màn sau (lọc trong `outAllies`), nên quân mình mỏng dần.
+  - Việc của từng trường (`GDX_ROLE`) giờ chỉ có tác dụng ở màn của trường đó.
+  - Máu: sang màn mới Phong được +30% (`save.gdx.php`). Thua thì lần sau đánh lại từ màn đang thua, đầy máu. Quân mỗi màn ×1,15 (trước là ×2,4 cho cả trận).
+  - Bỏ `finWave` (tướng kéo tới từng đợt); hàm vẫn còn nhưng không dùng.
+- **Lì lợm** (`gritUp`, `gritLose`, `gritRetry`, `lastStart`):
+  - Áp dụng mọi trận, kể cả lúc tay đôi hết máu.
+  - Phong gục lần đầu: gượng dậy đầy máu, nộ ≥ 50, đẩy lùi kẻ đứng sát.
+  - Gục lần hai: menu "THỬ LẠI" (đánh lại đúng trận/màn đó, không mất buổi) hoặc "CHỊU THUA".
+  - Không áp dụng: hồi tưởng của Kính (`flash`), đấu tập (`spar`, `battle.spar`), võ đường, màn tập, tập bao cát.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
