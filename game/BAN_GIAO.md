@@ -344,6 +344,14 @@
       - Khối 10 đón tân binh (tên, biệt danh lớp, kiểu đánh, màu ngẫu nhiên), chưa theo phe, cấp = cấp Phong − 6.
     - Phong: năm 1 học 11A9, năm 2 học 12A9. Hết năm 2 thì Phong, Tùng, Khoa tốt nghiệp (`save.pgrad`), hiện `gradEnding()`: CHƠI TIẾP (Phong là cựu học sinh, vẫn dẫn phe) hoặc CHƠI LẠI (giữ cấp và kỹ năng Phong).
 
+69. **Đổi tên lớp theo kiểu 10A/10B/10C + cựu học sinh không còn dính tới trường (thay một phần mục 67–68)**
+    - Mã lớp mới: khối 10 = 10A/10B/10C (lớp bạn khác 10D/10E/10G), khối 11 = 11A/11B/11C (lớp Phong 11D; khác 11E/11G/11H), khối 12 = 12A/12B/12C (lớp Phong năm 2: 12D; khác 12E/12G).
+    - Bảng đổi cũ → mới: 10A1→10A, 10A4→10B, 10A7→10C, 11A2→11A, 11A5→11B, 11A8→11C, 12A1→12A, 12A3→12B, 12A6→12C, 11A9→11D, 12A9→12D, 10A2→10D, 10A3→10E, 10A5→10G, 11A1→11E, 11A3→11G, 11A6→11H, 12A2→12E, 12A5→12G. Nhờ vậy `PROMO` là 10A→11A→12A (chữ cái giữ nguyên khi lên lớp).
+    - Save cũ: trình tải đổi chuỗi thô trong localStorage theo bảng trên trước khi `JSON.parse` (kể cả khoá kiểu `n0_10A1`).
+    - Bỏ hẳn cựu học sinh về giúp trong trận (`alumIn`, `battle.alum`). `alumni` giờ lưu mọi người ra trường kèm `won` (từng theo phe hay không).
+    - Gặp ngoài phố: `alumToday()` – khoảng 38% số ngày có một cựu HS đứng ở khu phố (vị trí `ALUM_AT`, chọn theo ngày nên vào ra hub không đổi). Bấm J: `alumChat()` nói chuyện đời thường; người từng theo phe dúi cho 1 đồ ăn, mỗi ngày một lần (`save.alumGift`). Không giúp đánh, không ảnh hưởng gì tới trường.
+    - Phong tốt nghiệp 12D: `gradEnding()` giờ cho chọn Ở LẠI LỚP (lưu ban 12D, `pgrad = 0`, giữ nguyên phe) hoặc CHƠI LẠI (lớp 10 mới, giữ cấp & kỹ năng). Bỏ lựa chọn "cựu HS vẫn dẫn phe".
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
