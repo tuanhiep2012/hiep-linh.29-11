@@ -361,6 +361,18 @@
     - Tên nhân vật trên giao diện: chữ "Phong" trong DOM được đổi thành tên người kế vị bằng MutationObserver (trừ "Cuồng Phong Cước"); tên người cũ cố ý viết `rawName()` để không bị đổi. Mã nội bộ vẫn là `'phong'`.
     - Save cũ (năm 2 trở đi, chưa có `homeK`): tự xếp Phong vào 12D, lứa 10D cũ sang 11D.
 
+71. **Phe theo khối – mỗi khối một trùm (Hội Võ / Băng Quậy / Thượng Lưu giữ nguyên làm nhóm nhỏ bên trong)**
+    - Trùm khối = đầu gấu chưa theo phe mạnh nhất khối (`gbScore`: sức mạnh lớp × cấp × chỉ số kiểu đánh). Năm đầu: khối 10 Lâm "Lì" (10D), khối 11 Cường "Bầy Đàn" (11C), khối 12 Sơn "Núi" (12B). `save.gb[khối] = { id, y, done }`; mỗi đầu tuần `gbTick()` xét lại, lớp mạnh hơn giành ghế (có tin).
+    - Khoá: chưa hạ trùm khối của nhân vật chính (`homeGr()`) thì các lớp khối khác bị khoá (`gbLock` trong `classState`, lời nhắc ở `doorPrompt`). Trùm khối đánh được ngay.
+    - Trận trùm khối (`battle.gb`): quân ×1,3, các lớp chưa theo phe cùng khối kéo tới trợ chiến (`gbHelp` → `battle.helpers`, tối đa 3 đầu gấu + lính của họ).
+    - Hạ trùm khối (`finishBattle`): trùm thành tướng (thu phục lớp như thường), `done = 1` cho năm đó, và:
+      - cờ PHE PHONG trên mái dãy nhà khối đó (`GB_FLAG`, `updateDecor`);
+      - khối đó thôi gây sự: đầu gấu đi dạo không khích, không đánh lén; kế hoạch đánh lớp của họ bị huỷ;
+      - các lớp còn lại trong khối: quân −25%, đầu gấu −15%;
+      - mỗi ngày nộp 1 lính (`gbDaily`, cận vệ đầy thì sang đội tướng);
+      - đặc quyền (`gbPerk`): khối 10 +2 lính ra sân mỗi trận, khối 11 +1 phó tướng ra sân đầu trận, khối 12 tướng +20% kinh nghiệm.
+    - Sang năm mới (`y` đổi) trùm khối chọn lại từ đầu. `yearInfo` có dòng tóm tắt phe khối (`gbInfo`).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
