@@ -373,6 +373,13 @@
       - đặc quyền (`gbPerk`): khối 10 +2 lính ra sân mỗi trận, khối 11 +1 phó tướng ra sân đầu trận, khối 12 tướng +20% kinh nghiệm.
     - Sang năm mới (`y` đổi) trùm khối chọn lại từ đầu. `yearInfo` có dòng tóm tắt phe khối (`gbInfo`).
 
+72. **Khối mình: thu phục lớp rồi đánh trùm khối · Khối khác: chỉ KHỐI ĐẤU KHỐI (sửa mục 71)**
+    - Khối của nhân vật chính: các lớp đánh lẻ như thường; trùm khối khoá (`gbHomeLock`) tới khi thu phục ít nhất 1 lớp cùng khối. Trận trùm khối giữ như mục 71 (cả khối trợ chiến).
+    - Khối khác (sau khi hạ trùm khối mình): bấm cửa lớp → `gwMenu`:
+      - ⚔ KHỐI ĐẤU KHỐI: `gwCls(g)` là lớp giả (`id 'KHỐI g'`, `gw`, `gwBoss`) đánh giữa sân (`place` GIỮA SÂN). Mọi đầu gấu còn lại trong khối trợ chiến (`helpers`), quân ×1,6, trùm khối ra cuối. Thắng → `gwWin`: cả khối về phe một lượt + đặc quyền khối.
+      - 🥊 Gây sự nhỏ: đánh lớp đó nhưng không thu phục (`battle.spar`, `first = false`, quân ×0,6). Thắng thì `save.gwHit[g]` +1 (tối đa 3/năm): trận khối đấu khối −10% quân và trùm −5% máu mỗi lần.
+    - 10D vào Băng Quậy, 12D vào Hội Thượng Lưu; `relOf` chịu được lớp không thuộc hội (trước đó tin đồn đánh lớp có thể lỗi khi người đánh là 10D/12D).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
