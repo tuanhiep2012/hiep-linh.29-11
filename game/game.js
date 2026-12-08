@@ -2159,6 +2159,7 @@ function setHud(m) {
 const playerOpts = () => { const o = { ...heroOpts('phong'), isPlayer: true }; if (orgIs('vo')) o.st = { ...o.st, hp: o.st.hp * 1.15 }; return o; };
 
 function enterHub() {
+  baseCls = null; // về sân trường thì không còn ở căn cứ lớp (tránh closeMenu đưa mode về 'base' giữa sân)
   HUB.sky = SKY_T[save.slot || 0]; setWorld(HUB); playMusic('hub'); timeHud();
   hubFight = false; bPlace = null; bFlip = false; HUB.bounds = { ...HUB_BOUNDS };
   if (hubRing) { HUB.group.remove(hubRing); hubRing.geometry.dispose(); hubRing = null; }
@@ -2552,7 +2553,7 @@ function luuBut(Y, st, lines, done) { // lưu bút cuối năm: số liệu năm
 }
 function startHubFight(kind, arg, at) {
   lastStart = ['h', kind, arg, at && at.clone ? at.clone() : at];
-  const RF = kind === 'bao4' || kind === 'tut'; if (kind === 'bao4') setWorld(ROOF);
+  const RF = kind === 'bao4' || kind === 'tut'; if (kind === 'bao4') setWorld(ROOF); else if (W !== HUB) setWorld(HUB);
   const AL = kind === 'alley' || at && at.x > 27, SP = at && at.x < -29, ST = !AL && at && at.z > 21; // hẻm / khu thể thao / phố
   const cx = kind === 'bao4' ? 0 : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11), cz = kind === 'bao4' ? 0 : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 26.4 : clamp(at.z, -11, 9);
   hubReturn = { pos: new V3(cx, 0, ST ? cz : cz + 2), face: Math.PI };
@@ -4382,6 +4383,7 @@ function clsTick() { // đầu ngày: lớp nhờ việc, hai lớp cãi nhau
 }
 function creqStart() {
   const R = save.creq; if (!R) return; const c = CLASSES.find((x) => x.id === R.id);
+  if (baseCls) { baseCls = null; enterHub(); mode = 'hub'; setHud('hub'); } // nhận việc trong căn cứ: ra cửa lớp rồi mới đi làm
   const line = CREQ[R.type][1].replace('{s}', R.s);
   if (R.type === 'kem') {
     talk([[c.id, line], ['phong', 'Đưa chúng nó ra đây. Đỡ trước, đánh sau.']], () => {
@@ -5880,7 +5882,7 @@ function armyAct(a, id) {
 function openBoard() {
   if (mode !== 'hub') return;
   mode = 'board'; setHud(null);
-  initZones(); $('boardSub').textContent = `Khu phe mình: ${Object.keys(ZONES).filter(zoneOwn).map((k) => ZONES[k][0]).join(', ') || 'chưa có'} · Đã thu phục ${wonCount()}/${CLASSES.length} lớp · Đồ ăn 🧋${save.items.milk} 🥖${save.items.bread} (mỗi trận thắng thu ~${fundIncome() + 20})`;
+  initZones(); $('boardSub').textContent = `Khu phe mình: ${Object.keys(ZONES).filter(zoneOwn).map((k) => ZONES[k][0]).join(', ') || 'chưa có'} · Đã thu phục ${wonCount()}/${CLASSES.length} lớp · Đồ ăn 🧋${save.items.milk} 🥖${save.items.bread}`;
   initFacs(); if (save.news.length) $('boardSub').textContent += ' · 📢 ' + save.news[0] + (save.raidPlan ? ` · ⚠ ${occName(save.raidPlan)} định đánh ${save.raidPlan.id}` : '');
   $('moleBtn').style.display = save.mole ? '' : 'none'; if (save.mole) $('boardSub').textContent += ` · 🕵 Nội gián: ${save.mole.clues.length}/3 manh mối, còn ${save.mole.turn ? 0 : save.mole.n} trận`;
   const grid = $('boardGrid'); grid.innerHTML = '';

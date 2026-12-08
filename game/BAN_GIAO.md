@@ -537,6 +537,18 @@
   - Mức 0,6–1,6, nhân vào độ cao và khoảng lùi của camera trong `updateCamera`. Lưu ở `localStorage.bvZoom`.
   - Điều khiển: phím `+`/`=` phóng to, `-` thu nhỏ; con lăn chuột; nút ＋/－ ở mép trái màn hình (`#zoomBtns`).
 
+## 84. Sửa lag: nút PHE và nhiệm vụ lớp nhờ
+- **Nút PHE (đỏ, góc phải trên):** `openBoard` vẫn gọi `fundIncome()`, hàm đã bị xoá khi bỏ quỹ tiền.
+  - Lỗi xảy ra sau khi đã đặt `mode = 'board'` nhưng trước khi hiện bảng, nên game kẹt (không hiện gì, không điều khiển được).
+  - Sửa: bỏ đoạn "(mỗi trận thắng thu ~…)". Đã rà cả file, không còn lời gọi hàm nào khác bị thiếu.
+- **Nhiệm vụ lớp nhờ (`creqStart`, nhận trong căn cứ lớp):**
+  - Lỗi cũ: trận diễn ra ngay trong world căn cứ (ARENA) và `baseCls` không bị xoá.
+  - Hậu quả: về sân rồi, lần đầu đóng một menu bất kỳ thì `closeMenu` đưa mode về `'base'`. Giữa sân trường chạy `stepBase`: người xung quanh đứng im, cửa và các chỗ tương tác không chạy, cảm giác như lag hoặc kẹt.
+  - Sửa:
+    - `creqStart` ra khỏi căn cứ (`enterHub`) trước khi giao việc.
+    - `enterHub` luôn đặt `baseCls = null`.
+    - `startHubFight` tự chuyển sang world HUB nếu đang ở world khác (trừ `bao4` đánh trên sân thượng).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
