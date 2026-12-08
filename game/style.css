@@ -218,3 +218,34 @@ button{font-family:inherit;cursor:pointer}
 
 #zoomBtns{position:absolute;left:10px;top:42%;display:flex;flex-direction:column;gap:6px;pointer-events:auto}#zoomBtns button{width:34px;height:34px;padding:0;font:900 18px system-ui;background:rgba(0,0,0,.55);color:#ffdf3a;border:2px solid #ffdf3a}
 @media (max-height:500px){#zoomBtns{top:30%}#zoomBtns button{width:28px;height:28px;font-size:15px}}
+/* Báo cáo ngày + việc hôm nay */
+#todoBtn{position:absolute;right:14px;top:128px;pointer-events:auto;font-weight:900;font-size:12px;padding:5px 10px;background:rgba(0,0,0,.6);color:#ffdf3a;border:2px solid #ffdf3a}
+#rep{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at top,rgba(40,30,10,.95),rgba(8,10,16,.96) 60%);color:#eee;font:14px/1.4 system-ui,sans-serif;display:none;flex-direction:column;padding:14px 18px;box-sizing:border-box}
+#rep.on{display:flex}
+#rep h2{margin:0;color:#ffdf3a;font-size:22px;letter-spacing:1px;text-shadow:0 2px 0 #000}
+#rep .sub{color:#9fe8ff;font-size:13px;margin:2px 0 8px}
+#rep .x{position:absolute;right:16px;top:12px;font-weight:900;background:#222;color:#fff;border:2px solid #888;padding:5px 10px;cursor:pointer}
+#rep .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+#rep .chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:5px 10px;display:flex;align-items:baseline;gap:5px}
+#rep .chip b{font-size:18px;color:#fff}#rep .chip small{color:#aaa;font-size:11px}
+#rep .chip em{font-style:normal;font-size:11px;font-weight:700}#rep em.up{color:#5fe07a}#rep em.dn{color:#ff6a5a}
+#rep .msg{min-height:18px;color:#9fffb0;font-weight:700}
+#rep .cols{flex:1;min-height:0;display:flex;gap:14px}
+#rep .todo,#rep .news{flex:1 1 0;min-width:0;width:auto;max-width:none;overflow:auto}
+#rep h3{margin:4px 0 8px;color:#ffdf3a;font-size:15px;letter-spacing:1px}#rep h3 small{color:#aaa;font-weight:400;font-size:12px;letter-spacing:0}
+#rep .none{color:#999;font-style:italic;padding:6px}
+#rep .task{background:rgba(255,255,255,.06);border-left:5px solid #6a8aaa;border-radius:6px;padding:7px 10px;margin-bottom:7px}
+#rep .task.u1{border-color:#ffdf3a}#rep .task.u2{border-color:#ff9a3a;background:rgba(255,154,58,.1)}#rep .task.u3{border-color:#ff3a2a;background:rgba(255,40,30,.16);animation:repPulse 1.2s infinite alternate}
+#rep .task.ok{opacity:.5;border-color:#3cd65a}
+@keyframes repPulse{to{background:rgba(255,40,30,.3)}}
+#rep .tt{display:flex;gap:8px;align-items:flex-start}#rep .tt .ic{font-size:20px;line-height:1.1}
+#rep .tt b{display:block}#rep .tt small{color:#bbb;font-size:12px}#rep .tt i{color:#ff7a5a;font-style:normal;font-weight:900}
+#rep .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-left:28px}
+#rep .acts button{font-weight:800;font-size:12px;padding:4px 9px;background:#ffdf3a;color:#111;border:0;border-radius:4px;cursor:pointer}
+#rep .acts button.g{background:#2b3a4a;color:#cfe8ff;border:1px solid #5a7a9a}
+#rep .ncard{background:rgba(255,255,255,.05);border:0;box-shadow:none;border-top:3px solid var(--c);border-radius:6px;padding:6px 10px;margin-bottom:8px}
+#rep .ch{font-weight:900;color:var(--c);margin-bottom:3px}#rep .ch small{display:inline-block;width:auto;background:var(--c);color:#111;border-radius:8px;padding:0 6px;font-size:11px}
+#rep .ncard p{margin:3px 0;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:13px}
+#rep .ncard p.hot{color:#ffb0a0;font-weight:700}
+@media (max-height:500px),(max-width:760px){#rep{padding:8px 10px;font-size:12px}#rep h2{font-size:16px}#rep .cols{flex-direction:column;overflow:auto}#rep .todo,#rep .news{flex:none;overflow:visible}#rep .chip b{font-size:14px}}
+@media (max-height:500px){#todoBtn{top:94px;font-size:10px;padding:3px 7px;right:10px}}

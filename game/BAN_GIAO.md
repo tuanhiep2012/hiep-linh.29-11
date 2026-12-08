@@ -555,6 +555,12 @@
 - Việc lớp nhờ (`creqStart`): menu PHONG TỰ ĐI / Giao <tướng> (`creqCan`) / ĐỂ SAU. Giao tướng → `save.creqJob`, tướng đó không ra trận hôm đó (`heroFit`), sáng hôm sau `clsTick` báo kết quả, luôn thành công.
 - Thưởng `creqReward`: kinh nghiệm cho người làm (Phong 20 / tướng 35, lính theo tướng +1), +1 tim tướng lớp nhờ, lớp gửi thêm 1 lính, danh tiếng +5.
 
+## 86. Báo cáo ngày mới + VIỆC HÔM NAY
+- `endDay` mở `openRep(title, txt)` thay khung menu (useSlot cũng vậy). Phím L / nút `#todoBtn` mở lại bản tin hôm nay (`save.rep`), mode `'rep'`, đóng bằng L/Esc (`closeRep`).
+- Hàng chỉ số `repStats()` (lớp phe mình, tướng ra trận được, lính sẵn sàng, đồ ăn, danh tiếng) kèm ▲▼ so với sáng hôm trước (`save.rep.base`).
+- `repTasks()` tính việc từ tình hình: lớp bị đánh/bị chiếm, giặc tới cổng, việc lớp nhờ (tự đi / giao nhanh 3 tướng qua `creqGive` / chọn tướng khác), phân xử, học sinh bị bắt nạt, giúp phe khác, thương binh, sổ thù, nội gián, liên hoan chủ nhật. Sắp theo độ gấp (u3 đỏ nháy, u2 cam). Việc đã thấy trong ngày mà biến mất → hiện ✔ xong (`save.repSeen`).
+- Bản tin tách theo emoji đầu câu thành thẻ nhóm `REP_CAT` (Trận & phe / Quân số / Các lớp / Tin mật / Khác), tin nguy hiểm (`REP_HOT`) tô đỏ lên đầu. Đã thêm emoji cho mấy tin thiếu (😞 ⚖ 📢 🛡). Lớp CSS thẻ tin là `.ncard` (tránh trùng `.card` toàn cục).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

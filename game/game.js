@@ -219,7 +219,7 @@ try {
   }
   const obj = (v) => (v && typeof v === 'object' ? v : {});
   if (s && Array.isArray(s.won)) save = { ...save, won: s.won.filter((id) => ALL.some((c) => c.id === id)), team: Array.isArray(s.team) ? s.team : [], lv: obj(s.lv), seen: obj(s.seen),
-    wins: +s.wins || 0, losses: +s.losses || 0, best: +s.best || 0, bond: obj(s.bond), bondP: obj(s.bondP), creqJob: s.creqJob && typeof s.creqJob === 'object' ? s.creqJob : null, talked: obj(s.talked), day: +s.day || 0, ambushDay: s.ambushDay ?? -1, weak: obj(s.weak), betray: +s.betray || 0,
+    wins: +s.wins || 0, losses: +s.losses || 0, best: +s.best || 0, bond: obj(s.bond), bondP: obj(s.bondP), creqJob: s.creqJob && typeof s.creqJob === 'object' ? s.creqJob : null, rep: s.rep && typeof s.rep === 'object' ? s.rep : null, repSeen: s.repSeen && typeof s.repSeen === 'object' ? s.repSeen : null, talked: obj(s.talked), day: +s.day || 0, ambushDay: s.ambushDay ?? -1, weak: obj(s.weak), betray: +s.betray || 0,
     final: +s.final || 0, fame: +s.fame || 0, quest: obj(s.quest), left: [] /* đã bỏ đoạn thua Long theo kịch bản: tướng bỏ phe được trả lại */, rival: s.rival && typeof s.rival === 'object' ? s.rival : null,
     fund: +s.fund || 0, train: obj(s.train), build: obj(s.build), items: { milk: 0, bread: 0, ...obj(s.items) }, raid: s.raid && typeof s.raid === 'object' ? s.raid : null, lost: obj(s.lost),
     loyal: obj(s.loyal), touch: obj(s.touch), visit: obj(s.visit), hurt: Array.isArray(s.hurt) ? s.hurt : [], hurtLt: Array.isArray(s.hurtLt) ? s.hurtLt : [], stu: { ...freshStu(), ...obj(s.stu) },
@@ -392,8 +392,8 @@ function passSlot(n = 1) { // việc lớn làm trời chuyển buổi (đầu g
 }
 function endDay() { // bấm VỀ NHÀ: ngủ, sang ngày mới, bảng tin đầu ngày
   save.slot = 0; save.day++; dayNote += dayTick(); persist();
-  const t = takeDay(); enterHub();
-  menuOpen(`NGÀY MỚI · ${timeTxt().toUpperCase()}`, t.trim(), [['ĐI TIẾP', () => {}, true]]);
+  const t = takeDay(); enterHub(); mode = 'hub';
+  openRep(`BÁO CÁO SÁNG · ${timeTxt().toUpperCase()}`, t.trim());
 }
 function homeAsk() {
   if (mode !== 'hub') return;
@@ -404,7 +404,7 @@ function takeDay() { const t = dayNote; dayNote = ''; return t; }
 function dayTick() { // đầu ngày mới: thương binh, phe phái, học sinh, đội quân
   for (const L of [save.hurt, save.hurtLt]) { for (const e of L) e.left -= wd() === 6 ? 2 : 1; L.splice(0, L.length, ...L.filter((e) => e.left > 0)); }
   for (const id in sqs()) for (const x of save.squads[id]) if (x.h > 0) x.h = Math.max(0, x.h - (wd() === 6 ? 2 : 1)); // chủ nhật nghỉ: hồi nhanh
-  let t = ` 🌅 SANG ${THU[wd()].toUpperCase()}${wd() === 0 ? ' – chào cờ đầu tuần' : wd() === 6 ? ' – nghỉ học, thương binh hồi nhanh' : ''}.`;
+  let t = ` 🌅 SÁNG ${THU[wd()].toUpperCase()}${wd() === 0 ? ' – chào cờ đầu tuần' : wd() === 6 ? ' – nghỉ học, thương binh hồi nhanh' : ''}.`;
   t += sqDaily() + heroDaily() + supplyTick() + stuTick() + factionTick() + fhelpTick() + clsTick() + injTick() + rivalAmb() + yearTick() + gbTick() + gbDaily() + gdxTick();
   return t;
 }
@@ -465,7 +465,7 @@ function collectFund(win) { // trường học không có quỹ: thắng trận 
 function useSlot(msg) { // việc tốn 1 buổi
   passSlot(); persist(); timeHud(); const t = takeDay();
   banner(`${msg} · 🕒 ${timeTxt()}`, 2.6);
-  if (t) setTimeout(() => menuOpen('NGÀY MỚI', t.trim(), [['ĐI TIẾP', () => {}]]), 60);
+  if (t) setTimeout(() => openRep('TIN MỚI', t.trim()), 60);
 }
 const BUILD = { // [tên, số lớp phe mình cần để góp công dựng, tác dụng] – dựng tốn 1 buổi
   canteen: ['Căng tin', 2, 'Mỗi ngày phát 1 bánh mì (tự hồi 40% máu khi Phong dưới 25%)'],
@@ -4375,13 +4375,13 @@ const DISPUTES = ['chỗ ngồi ở căng tin', 'giờ đá sân bóng', 'góc c
 function clsTick() { // đầu ngày: lớp nhờ việc, hai lớp cãi nhau
   let t = ''; const R = save.creq, D = save.dispute, L = myCls();
   const J = save.creqJob; if (J && J.day < save.day) { save.creqJob = null; t += creqReward(J.id, J.by, J.type, true); }
-  if (R && save.day - R.day >= 2) { save.creq = null; addLoyal(R.id, -8); t += ` ${R.id} buồn vì việc nhờ bị bỏ quên (tình thân giảm).`; }
+  if (R && save.day - R.day >= 2) { save.creq = null; addLoyal(R.id, -8); t += ` 😞 ${R.id} buồn vì việc nhờ bị bỏ quên (tình thân giảm).`; }
   else if (!R && L.length && Math.random() < .5) {
     const c = pick(L), type = pick(Object.keys(CREQ)), [s, col] = pick(RIVALS.schools);
     save.creq = { id: c.id, type, s, col, style: pick(RIVALS.styles), day: save.day };
     t += ` 📋 ${c.id} nhờ Phong: ${CREQ[type][0].toLowerCase()} – ghé cửa lớp ${c.id} để tự làm hoặc giao cho một tướng (để quá 2 ngày lớp sẽ buồn).`;
   }
-  if (D && save.day - D.day >= 3) { save.dispute = null; addLoyal(D.a, -3); addLoyal(D.b, -3); t += ` ${D.a} và ${D.b} cãi nhau mãi không ai phân xử (cả hai −3).`; }
+  if (D && save.day - D.day >= 3) { save.dispute = null; addLoyal(D.a, -3); addLoyal(D.b, -3); t += ` ⚖ ${D.a} và ${D.b} cãi nhau mãi không ai phân xử (cả hai −3).`; }
   else if (!D && L.length >= 2 && Math.random() < .35) {
     const a = pick(L), b = pick(L.filter((x) => x !== a));
     save.dispute = { a: a.id, b: b.id, what: pick(DISPUTES), day: save.day };
@@ -4406,8 +4406,7 @@ function creqStart() {
     const can = creqCan(c.id);
     menuOpen(`📋 VIỆC ${c.id} NHỜ: ${CREQ[R.type][0].toUpperCase()}`, `Tự đi làm (${R.type === 'kem' ? 'tốn 1 buổi' : 'đánh một trận ngoài sân'}), hoặc giao cho một tướng khoẻ: tướng đó lo trong hôm nay, không ra trận hôm nay, sáng mai báo kết quả (luôn xong việc). Thưởng: kinh nghiệm cho người làm, ${HEROES[c.id].name} +1 tim, ${c.id} gửi thêm 1 lính, danh tiếng.`,
       [['💪 PHONG TỰ ĐI', () => creqSelf(c, R, line)], ...can.slice(0, 8).map((id) => [`👉 Giao ${HEROES[id].name} · cấp ${lvOf(id)} · ${(sqs()[id] || []).filter((x) => x.h <= 0).length} lính`, () => {
-        save.creqJob = { id: c.id, by: id, type: R.type, day: save.day }; save.creq = null; persist();
-        banner(`${HEROES[id].name} nhận việc của ${c.id} – sáng mai báo kết quả`, 2.4); }]), ...(can.length ? [] : [['(Không tướng nào rảnh và khoẻ)', () => creqStart(), true]]), ['ĐỂ SAU', () => {}, true]]);
+        creqGive(c.id, id); }]), ...(can.length ? [] : [['(Không tướng nào rảnh và khoẻ)', () => creqStart(), true]]), ['ĐỂ SAU', () => {}, true]]);
   }, c);
 }
 function creqSelf(c, R, line) {
@@ -4593,7 +4592,7 @@ function stuTick() { // sau mỗi trận lớn: phí bảo kê, ai bị bắt n�
     if (S.prot.includes(S.bully.i)) { S.prot = S.prot.filter((x) => x !== S.bully.i); t += ` 😢 ${stuName(S.bully.i)} bị bắt nạt mà phe mình bỏ mặc, thôi không nhờ bảo kê nữa.` + fameChange(-5); S.bully = null; }
     else if (S.bully.n >= 3) S.bully = null;
   }
-  if (S.prot.length >= 2) t += ` ${S.prot.length} học sinh được phe che chở kể tốt về Phong.` + fameChange(Math.floor(S.prot.length / 2));
+  if (S.prot.length >= 2) t += ` 🛡 ${S.prot.length} học sinh được phe che chở kể tốt về Phong.` + fameChange(Math.floor(S.prot.length / 2));
   const free = () => STUDENTS.map((_, i) => i).filter((i) => !(S.bully && S.bully.i === i) && !(S.job && S.job.giver === i) && !(S.escort && S.escort.i === i));
   if (!S.bully && !(save.rule && save.rule.k === 'nobully') && Math.random() < .4) {
     const i = pick(free()), foes = CLASSES.filter((c) => !isWon(c)), [school, col] = pick(RIVALS.schools);
@@ -5141,7 +5140,7 @@ function favorEnd(win, fd, up) {
 }
 function fhelpTick() { // thỉnh thoảng người của một phe bị trường ngoài chặn đánh ngoài sân
   const H = save.fhelp;
-  if (H && save.day - H.day >= 2) { save.fhelp = null; if (facAlive(H.f)) { addRel(H.f, -3); return ` ${FACS[H.f].name} để ý thấy chẳng ai giúp người của họ (−3).`; } return ''; }
+  if (H && save.day - H.day >= 2) { save.fhelp = null; if (facAlive(H.f)) { addRel(H.f, -3); return ` 📢 ${FACS[H.f].name} để ý thấy chẳng ai giúp người của họ (−3).`; } return ''; }
   if (H || Math.random() > .4) return '';
   const fs = Object.keys(FACS).filter(facAlive); if (!fs.length) return '';
   const f = pick(fs), [school, col] = pick(RIVALS.schools), [x, z] = pick(STU_SPOTS.filter(([x, z]) => Math.abs(x) < 18 && z > -16 && z < 18));
@@ -5905,6 +5904,82 @@ function armyAct(a, id) {
     m = `💬 ${H.name}: "${pick(hurt ? CHEER.hurt : CHEER.ok)}" (${hb ? '+1 tim' : 'đã đủ 5 tim'})`; }
   persist(); armyDraw(m);
 }
+// ===== BÁO CÁO NGÀY + VIỆC HÔM NAY (phím L / nút 📌) =====
+const REP_CAT = [['⚔', 'Trận & các phe', /^(⚔|📢|🔥|🛡|✓|⚠|🏴|🕊|🚨)/u, '#ff8a6a'], ['👥', 'Quân số', /^(🙋|🩹|🚑|⭐|🎖|💊|🍞|🥖|🧋|💪|🏋|🎓)/u, '#9fffb0'],
+  ['🤝', 'Các lớp', /^(📋|⚖|🎉|😞|💬|🎁|😢|🤝)/u, '#ffb0e0'], ['🕵', 'Tin mật', /^🕵/u, '#c9a0ff']];
+const REP_HOT = /⚠|🔥|Hết thời gian|mất lớp|chống Phong|đang bị đánh|chiếm/u;
+function repStats() {
+  const ids = roster().filter((id) => HEROES[id]), S = sqs(), all = ['phong', ...ids].reduce((a, id) => a.concat(S[id] || []), []);
+  return { cls: myCls().length, hero: ids.filter(heroFit).length, heroN: ids.length, sol: all.filter((x) => x.h <= 0).length, solN: all.length, food: save.items.milk + save.items.bread, fame: save.fame };
+}
+function repTasks() { // việc cần xử lý, tính từ tình hình hiện tại; độ gấp 3 = đỏ
+  const T = [], go = (id) => { const d = HUB.doors.find((d) => d.cls.id === id); if (d) tryDoor(d); };
+  if (save.raid) T.push({ k: 'raid', u: 3, i: '🔥', t: `${save.raid.id} đang bị ${occName(save.raid)} đánh`, s: `Bỏ mặc ${2 - (save.raid.n || 0)} trận lớn nữa là mất lớp`, a: [['⚔ VỀ GIỮ LỚP', () => go(save.raid.id)]] });
+  if (save.inv && save.inv.plan && save.inv.plan.day === save.day) T.push({ k: 'inv', u: 3, i: '🚨', t: `${save.inv.plan.school} kéo quân tới cổng trường`, s: 'Giữ trường hôm nay', a: [['🛡 GIỮ TRƯỜNG', () => invMenu()]] });
+  for (const id in save.lost) T.push({ k: 'lost' + id, u: 2, i: '⚠', t: `${id} đang bị ${occName(save.lost[id])} chiếm`, s: 'Giành lại để có lại tướng và lính lớp đó', a: [['⚔ GIÀNH LẠI', () => go(id)]] });
+  const R = save.creq;
+  if (R && CLASSES.find((c) => c.id === R.id)) { const left = 2 - (save.day - R.day), c = CLASSES.find((x) => x.id === R.id), can = creqCan(R.id);
+    T.push({ k: 'creq' + R.id + R.day, u: left <= 0 ? 2 : 1, i: '📋', t: `${R.id} nhờ: ${CREQ[R.type][0].toLowerCase()}`, s: left <= 0 ? 'Hạn chót hôm nay – mai lớp sẽ buồn' : `Còn ${left + 1} ngày`,
+      a: [['💪 TỰ ĐI', () => creqSelf(c, R, CREQ[R.type][1].replace('{s}', R.s))], ...can.slice(0, 3).map((id) => [`👉 ${HEROES[id].name}`, () => creqGive(R.id, id), 1]), ...(can.length > 3 ? [['… chọn tướng khác', () => creqStart(), 1]] : [])] }); }
+  const J = save.creqJob; if (J && J.day === save.day && HEROES[J.by]) T.push({ k: 'job', u: 0, i: '🕒', t: `${HEROES[J.by].name} đang lo việc ${J.id} nhờ`, s: 'Sáng mai báo kết quả', a: [], wait: 1 });
+  const D = save.dispute; if (D) { const left = 3 - (save.day - D.day);
+    T.push({ k: 'disp' + D.a + D.b + D.day, u: left <= 0 ? 2 : 1, i: '⚖', t: `${D.a} và ${D.b} tranh nhau ${D.what}`, s: left <= 0 ? 'Hạn chót hôm nay' : `Còn ${left + 1} ngày để phân xử`, a: [['⚖ PHÂN XỬ', () => disputeMenu()]] }); }
+  const S = save.stu; if (S && S.bully) { const f = stuNpcs.find((f) => f.stu && f.stu.i === S.bully.i);
+    T.push({ k: 'bully' + S.bully.i, u: 1, i: '😢', t: `${stuName(S.bully.i)} đang bị bắt nạt ngoài sân`, s: 'Ra tay để học sinh nể phe mình', a: f ? [['👊 ĐUỔI BỌN BẮT NẠT', () => startHubFight('bully', S.bully.i, f.pos.clone())]] : [] }); }
+  const H = save.fhelp; if (H && FACS[H.f] && facAlive(H.f)) T.push({ k: 'fh' + H.day, u: 0, i: '🤜', t: `Người của ${FACS[H.f].name} bị ${H.school} chặn đánh`, s: `Giúp để được phe đó nể · còn ${Math.max(1, 2 - (save.day - H.day))} ngày`,
+    a: [['🤜 GIÚP', () => startHubFight('favor', { type: 'school', f: H.f, help: 1, school: H.school, col: H.col, style: H.style }, new V3(H.x, 0, H.z))]] });
+  const inj = Object.keys(save.inj || {}).filter((id) => HEROES[id]), hs = Object.values(sqs()).flat().filter((x) => x.h > 0).length;
+  if (inj.length || hs) T.push({ k: 'inj', u: 0, i: '🩹', t: `${inj.length ? `${inj.length} tướng bị thương` : ''}${inj.length && hs ? ', ' : ''}${hs ? `${hs} lính nằm y tế` : ''}`, s: `Chữa nhanh còn ${armyDay().heal}/${ARMY_HEAL} lượt hôm nay`, a: [['🩺 QUÂN SỐ', () => openArmy()]] });
+  if ((save.grudge || []).length) T.push({ k: 'gr', u: 0, i: '📕', t: `Sổ thù: ${save.grudge.length} mối thù chưa trả`, s: 'Tướng ấm ức lâu sẽ giảm tình thân', a: [['📕 MỞ SỔ THÙ', () => grudgeMenu()]] });
+  if (save.mole) T.push({ k: 'mole', u: save.mole.turn || save.mole.clues.length >= 3 ? 2 : 1, i: '🕵', t: `Nội gián: ${save.mole.clues.length}/3 manh mối`, s: save.mole.turn ? 'Sắp trở mặt trong trận lớn tới!' : `Còn ${save.mole.n} trận lớn`, a: save.mole.clues.length >= 3 || save.mole.turn ? [['🕵 TỐ GIÁC', () => accuseMenu()]] : [] });
+  if (wd() === 6 && myCls().length && save.party !== save.day) T.push({ k: 'party', u: 0, i: '🎉', t: 'Chủ nhật: liên hoan cho các lớp', s: 'Góp trà sữa/bánh mì, mọi lớp tình thân ↑', a: [['🎉 LIÊN HOAN', () => partyMenu()]] });
+  return T.sort((a, b) => b.u - a.u);
+}
+function creqGive(cid, id) {
+  save.creqJob = { id: cid, by: id, type: save.creq.type, day: save.day }; save.creq = null; persist();
+  banner(`${HEROES[id].name} nhận việc của ${cid} – sáng mai báo kết quả`, 2.4);
+}
+let repMsg = '';
+function openRep(title, txt) { // title/txt: bản tin mới (đầu ngày); bỏ trống = mở lại bản tin hôm nay
+  if (mode !== 'hub') return;
+  if (txt != null) { const st = repStats(); save.rep = { day: save.day, title, txt, base: save.rep && save.rep.day < save.day ? save.rep.now : (save.rep || {}).base, now: st }; persist(); }
+  let el = document.getElementById('rep');
+  if (!el) { el = document.createElement('div'); el.id = 'rep'; document.body.appendChild(el); }
+  mode = 'rep'; setHud(null); el.classList.add('on'); repDraw();
+}
+function closeRep() { const el = document.getElementById('rep'); if (el) el.classList.remove('on'); if (mode === 'rep') { mode = 'hub'; setHud('hub'); } }
+function repDraw() {
+  const el = document.getElementById('rep'), P = save.rep && save.rep.day === save.day ? save.rep : null, st = repStats(), B = P && P.base;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const dl = (k) => { if (!B || B[k] == null) return ''; const d = st[k] - B[k]; return d ? `<em class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</em>` : ''; };
+  const chip = (ic, lb, v, k) => `<div class="chip"><span>${ic}</span><b>${v}</b>${dl(k)}<small>${lb}</small></div>`;
+  let items = String(P ? P.txt : '').trim().split(/(?<=[.!?)"”])\s+(?=[←-⯿☀-➿\u{1F000}-\u{1FAFF}])/u).map((s) => s.trim()).filter(Boolean);
+  let sub = ''; if (items[0] && /^🌅/u.test(items[0])) sub = items.shift().replace(/^🌅\s*/u, '').replace(/\.$/, '');
+  let h = `<button class="x" data-a="close">✕ ĐÓNG (L)</button><h2>${esc(P ? P.title : timeTxt().toUpperCase())}</h2><div class="sub">${esc(sub || timeTxt())} · ngày ${save.day} · ${esc(titleOf())}</div>`;
+  h += `<div class="chips">${chip('🏫', 'lớp phe mình', st.cls, 'cls')}${chip('⚔', 'tướng ra trận được', `${st.hero}/${st.heroN}`, 'hero')}${chip('👥', 'lính sẵn sàng', `${st.sol}/${st.solN}`, 'sol')}${chip('🧋', 'đồ ăn', st.food, 'food')}${chip('⭐', 'danh tiếng', st.fame, 'fame')}</div>`;
+  h += `<div class="msg">${esc(repMsg)}</div>`; repMsg = '';
+  const T = repTasks(), seen = save.repSeen && save.repSeen.day === save.day ? save.repSeen : (save.repSeen = { day: save.day, k: {} });
+  for (const t of T) seen.k[t.k] = t.i + ' ' + t.t;
+  const done = Object.keys(seen.k).filter((k) => !T.some((t) => t.k === k));
+  h += `<div class="cols"><div class="todo"><h3>📌 VIỆC HÔM NAY <small>${T.filter((t) => !t.wait).length} việc · ${done.length} xong</small></h3>`;
+  if (!T.length && !done.length) h += '<div class="none">Không có việc gì gấp. Đi dạo, tập luyện hoặc gây sự với lớp khác.</div>';
+  T.forEach((t, n) => { h += `<div class="task u${t.u}"><div class="tt"><span class="ic">${t.i}</span><div><b>${esc(t.t)}</b><small>${esc(t.s)}${t.u >= 3 ? ' · <i>GẤP</i>' : t.u === 2 ? ' · <i>sắp quá hạn</i>' : ''}</small></div></div>`;
+    if (t.a.length) h += `<div class="acts">${t.a.map((a, j) => `<button data-a="t" data-n="${n}" data-j="${j}" class="${a[2] ? 'g' : ''}">${esc(a[0])}</button>`).join('')}</div>`; h += '</div>'; });
+  for (const k of done) h += `<div class="task ok"><div class="tt"><span class="ic">✔</span><div><b>${esc(seen.k[k].replace(/^\S+\s/u, ''))}</b><small>Đã xong</small></div></div></div>`;
+  h += '</div><div class="news"><h3>📰 BẢN TIN</h3>';
+  if (!items.length) h += '<div class="none">Chưa có tin mới.</div>';
+  const grp = REP_CAT.map((c) => [c, []]), other = [null, []];
+  for (const s of items) (grp.find(([c]) => c[2].test(s)) || other)[1].push(s);
+  for (const [c, L] of [...grp, other]) { if (!L.length) continue;
+    h += `<div class="ncard" style="--c:${c ? c[3] : '#9fe8ff'}"><div class="ch">${c ? c[0] + ' ' + c[1] : '📰 Tin khác'} <small>${L.length}</small></div>`;
+    h += L.sort((a, b) => REP_HOT.test(b) - REP_HOT.test(a)).map((s) => `<p class="${REP_HOT.test(s) ? 'hot' : ''}">${esc(s)}</p>`).join('') + '</div>'; }
+  el.innerHTML = h + '</div></div>';
+  el.onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a === 'close') return closeRep();
+    const t = T[+b.dataset.n], a = t && t.a[+b.dataset.j]; if (!a) return;
+    if (t.k.startsWith('creq') && a[2] && a[0].startsWith('👉')) { a[1](); repMsg = '✔ ' + a[0].replace(/^👉\s*/u, '') + ' nhận việc – sáng mai báo kết quả.'; repDraw(); return; }
+    closeRep(); a[1](); };
+}
 function openBoard() {
   if (mode !== 'hub') return;
   mode = 'board'; setHud(null);
@@ -5940,8 +6015,9 @@ function openBoard() {
 function closeBoard() { if (mode !== 'board') return; show('board', false); mode = 'hub'; setHud('hub'); }
 $('pheBtn').onclick = openBoard;
 $('armyBtn').onclick = () => openArmy();
+$('todoBtn').onclick = () => openRep();
 $('zoomIn').onclick = () => zoomBy(-.1); $('zoomOut').onclick = () => zoomBy(.1);
-addEventListener('wheel', (e) => { if (['hub', 'battle', 'base'].includes(mode) && !e.target.closest('#army,#board,#npcMenu')) zoomBy(e.deltaY > 0 ? .1 : -.1); }, { passive: true });
+addEventListener('wheel', (e) => { if (['hub', 'battle', 'base'].includes(mode) && !e.target.closest('#army,#rep,#board,#npcMenu')) zoomBy(e.deltaY > 0 ? .1 : -.1); }, { passive: true });
 $('timeBtn').onclick = () => { if (mode === 'hub') timeMenu(); };
 $('homeBtn').onclick = () => homeAsk();
 $('boardClose').onclick = closeBoard;
@@ -5951,6 +6027,8 @@ function onKeyUI(code) {
   if (['Equal', 'NumpadAdd', 'Minus', 'NumpadSubtract'].includes(code) && mode !== 'title') { zoomBy(code === 'Equal' || code === 'NumpadAdd' ? -.1 : .1); return; }
   if (code === 'KeyB' && mode === 'hub') { openArmy(); return; }
   if ((code === 'KeyB' || code === 'Escape') && mode === 'army') { closeArmy(); return; }
+  if (code === 'KeyL' && mode === 'hub') { openRep(); return; }
+  if ((code === 'KeyL' || code === 'Escape') && mode === 'rep') { closeRep(); return; }
   if (mode === 'talk') { if (['KeyJ', 'KeyE', 'Enter', 'Space', 'KeyZ'].includes(code)) talkNext(); else if (code === 'Escape') talkNext(true); return; }
   if (code === 'KeyN') { initAudio(); setMusic(!musicOn); return; }
   if (code === 'KeyM' || code === 'Tab') { if (mode === 'hub') openBoard(); else if (mode === 'board') closeBoard(); }
@@ -6059,5 +6137,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = {
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; }, get W() { return W; }, ROOF, OUTW,
-  get battle() { return battle; }, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
+  get battle() { return battle; }, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, openRep, closeRep, repTasks, creqGive, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };
