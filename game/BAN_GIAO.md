@@ -296,6 +296,10 @@
       - Cầu Sắt: đường tàu, trụ cầu, container.
     - Địa hình: thùng hoặc pallet đổ khi có người văng trúng (`knockDesk` giờ dùng `W.desks` cho cả ARENA lẫn OUTW). Vũng nước/dầu (`W.slick`): đi chậm 25%, bị đánh thì trượt xa ×1.7 (hiện "TRƯỢT!").
 
+65. **Bị đánh úp thì người gần đó tới giúp**
+    - Phong bị đánh lén trong sân (`ambush`), bị phục kích ở hẻm (`alley`) hoặc khi hộ tống (`escort`): `nearHelpers(at)` lấy tối đa 2 tướng đang đi lại trong bán kính 18 (`roamers`, không tính tướng đã đi theo) và tối đa 4 lính khoẻ của các lớp phe mình có cửa lớp trong bán kính 20. Họ được xếp vào `battle.helpQ`; `helpStep` cho từng người chạy vào từ mép bãi đánh (tướng sau khoảng 4 giây, lính sau khoảng 6 giây) kèm câu hô. Thắng thì tướng tới giúp được +1 tim và +3 trung thành; bảng kết thúc có dòng 🤝.
+    - Tướng bị trường khác đánh úp (`rivalAmb`): 55% có một tướng cùng khối đi ngang vào giúp (cơ hội thắng +15% + cấp/100, cả hai +2 trung thành khi thắng). Nếu không, 60% có lính một lớp cùng khối xông vào đỡ (+10%). Có người giúp mà vẫn thua thì chỉ 1 lính bị thương.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

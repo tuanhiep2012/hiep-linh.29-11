@@ -2347,12 +2347,31 @@ function chat(id, foe) {
 }
 // Trận nhỏ ngay ngoài sân: 'ambush' (đầu gấu địch đánh lén) hoặc 'spar' (Phong đấu tập với tướng phe mình)
 const HUB_BOUNDS = { ...HUB.bounds };
+function nearHelpers(at, skip) { // tướng đang đi lại gần đó + lính của lớp phe mình có căn cứ gần đó: nghe động thì chạy tới giúp
+  const out = save.team.slice(0, skip ? 1 : 3), h = [], s = [];
+  for (const f of roamers) if (!f.dead && f.npc && !f.npc.foe && !f.npc.left && HEROES[f.npc.id] && !out.includes(f.npc.id) && Math.hypot(f.pos.x - at.x, f.pos.z - at.z) < 18 && h.length < 2) h.push(f.npc.id);
+  const S = sqs();
+  for (const d of HUB.doors) { const id = d.cls.id; if (d.cls.home || !S[id] || !active(d.cls) || Math.hypot(d.pos.x - at.x, d.pos.z - at.z) > 20) continue;
+    for (const x of S[id].filter((x) => x.h <= 0).slice(0, 2)) if (s.length < 4) s.push({ id, s: x }); }
+  return { h, s };
+}
+function helpStep(dt) { // người tới giúp chạy vào từ mép bãi đánh
+  const Q = battle.helpQ; if (!Q || !Q.length || battle.over) return;
+  for (const e of Q) e.t -= dt;
+  const e = Q.find((x) => x.t <= 0); if (!e) return; Q.splice(Q.indexOf(e), 1);
+  const B = W.bounds, side = Math.random() < .5 ? B.x0 + .5 : B.x1 - .5, z = (B.z0 + B.z1) / 2 + rand(-2, 2);
+  if (e.id) { const f = new Fighter({ ...heroOpts(e.id), slot: 3 + (battle.helpN = (battle.helpN || 0) + 1), x: side, z, face: Math.PI }); f.say(pick(['Anh Phong! Em tới đây!', 'Đụng vào người của Hắc Long à?', 'Nghe động là em chạy sang!']), true);
+    banner(`${HEROES[e.id].name} nghe động chạy tới giúp!`, 1.6); (battle.helped || (battle.helped = [])).push(e.id); }
+  else { const f = spawnSoldier(6 + (battle.helpN = (battle.helpN || 0) + 1), false, e.q); f.pos.set(side, 0, z); f.say(pick(['Lớp ' + e.q.id + ' đây!', 'Vào!', 'Bảo vệ anh Phong!']), true);
+    if (!battle.solHelp) { battle.solHelp = 1; banner(`Lính ${e.q.id} gần đó xông vào giúp!`, 1.6); } }
+}
 function startHubFight(kind, arg, at) {
   const RF = kind === 'bao4' || kind === 'tut'; if (kind === 'bao4') setWorld(ROOF);
   const AL = kind === 'alley' || at && at.x > 27, SP = at && at.x < -29, ST = !AL && at && at.z > 21; // hẻm / khu thể thao / phố
   const cx = kind === 'bao4' ? 0 : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11), cz = kind === 'bao4' ? 0 : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 24.2 : clamp(at.z, -11, 9);
   hubReturn = { pos: new V3(cx, 0, ST ? cz : cz + 2), face: Math.PI };
   hubFight = true; HUB.bounds = AL ? { x0: 29.2, x1: 33.4, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 26.4 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
+  const helpers = ['ambush', 'alley', 'escort'].includes(kind) ? nearHelpers(at || new V3(cx, 0, cz), kind === 'alley' ? 1 : 0) : null;
   clearFighters(); popsEl.innerHTML = ''; show('prompt', false);
   combo = comboT = bestCombo = 0; freeze = shake = 0;
   hubRing = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.6, 48), new THREE.MeshBasicMaterial({ color: kind === 'spar' ? 0xffdf3a : 0xff3a2a, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false }));
@@ -2437,12 +2456,14 @@ function startHubFight(kind, arg, at) {
     for (let i = 0; i < 6; i++) new Fighter({ team: 1, x: cx + (i - 2.5) * 1.6, z: cz - 2 + rand(-1, 1), st: scaleSt(MEMBER, gradeMul(c.grade) * (m.hp || 1)), atks: m.atks, dodge: m.dodge, block: m.block, cd: [1, 2], look: memberLook(c) });
     banner(`${c.boss} đánh lén!`, 2); shake = .4; setTimeout(fury, 2200);
   }
+  if (helpers && (helpers.h.length || helpers.s.length)) battle.helpQ = [...helpers.h.map((id, j) => ({ t: 4 + j * 2.5 + rand(0, 2), id })), ...helpers.s.map((q, j) => ({ t: 6 + j * 1.2 + rand(0, 2), q }))];
   mode = 'battle'; setHud('battle'); playMusic('battle');
 }
 function finishHubFight(win) {
   mode = 'end'; setHud(null); passSlot();
   if (['ambush', 'zone'].includes(battle.hub) && battle.cls && facOf(battle.cls.id)) save.met[facOf(battle.cls.id)] = win ? 1 : -1; // lần gặp tới phe đó sẽ nói chuyện thay vì đánh
   if (win) save.wins++; else save.losses++;
+  if (win) for (const id of battle.helped || []) { addBond(id, false); addLoyal(id, 3); }
   save.best = Math.max(save.best, bestCombo);
   const ups = [], up = (id, xp) => { if (HEROES[id] && giveXp(id, xp)) ups.push(`${HEROES[id].name} lên cấp ${lvOf(id)}!`); };
   let title, t, fd = battle.fameD + (win && !battle.shame && battle.hub !== 'spar' ? 5 : 0);
@@ -2500,7 +2521,8 @@ function finishHubFight(win) {
   t += takeDay(); persist();
   $('endTitle').textContent = title; $('end').classList.remove('finale');
   t += fameChange(fd);
-  $('endText').textContent = t + (ups.length ? ' ' + ups.join(' ') : '');
+  const hp = battle.helped && battle.helped.length ? ` 🤝 ${battle.helped.map((id) => HEROES[id].name).join(', ')} nghe động chạy tới giúp${win ? ' – thân thêm, trung thành +3' : ''}.` : battle.solHelp ? ' 🤝 Lính phe mình gần đó xông vào giúp.' : '';
+  $('endText').textContent = t + hp + (ups.length ? ' ' + ups.join(' ') : '');
   show('end', true);
 }
 
@@ -3107,6 +3129,7 @@ function stepBattle(dt) {
   battle.callCd -= dt; battle.rushT -= dt;
   if (inp.call && player.alive && !battle.over && !battle.hub) cycleOrder();
   if (!battle.hub && !battle.over) { subStep(dt); allySubStep(dt); }
+  if (battle.hub && battle.helpQ) helpStep(dt);
   const df = duelFoe();
   if (inp.duel) { if (df) startDuel(df); else if (!battle.hub && !battle.over) banner(battle.duels >= 2 ? 'Đã thách đủ 2 lần trận này' : 'Lại gần đầu gấu hoặc phó tướng để thách', 1.2); }
   $('duelHint').style.visibility = df ? 'visible' : 'hidden';
@@ -3391,10 +3414,13 @@ function rivalAmb() { // các trường chưa hàng cũng rình đánh úp tư�
   const Ss = CAMP.filter((S) => !campDone(S)), can = ambCan(); if (!Ss.length || !can.length) return '';
   const S = pick(Ss), d = save.camp[S.s] || 0, free = [0, 1, 2].filter((i) => i >= d && !ambOn(S, i)); if (!free.length) return '';
   const i = pick(free), g = gOf(S, i), id = pick(can), nm = HEROES[id].name, L = sqs()[id].filter((x) => x.h <= 0);
-  const p = clamp(.35 + .03 * lvOf(id) + .08 * (L.reduce((a, x) => a + sqStar(x), 0) / L.length) - (S.grade - 12) * .1, .2, .85);
-  if (Math.random() < p) { (save.amb[S.s] || (save.amb[S.s] = {}))[i] = save.day + AMB_D; giveXp(id, 30); return ` 🗡 ${g} (${S.s}) đánh úp ${nm} ngoài đường – bị đánh trả, nằm nhà ${AMB_D} ngày!`; }
-  const h = L.sort(() => Math.random() - .5).slice(0, 2); for (const x of h) x.h = 2; addLoyal(id, -3);
-  return ` 🗡 ${g} (${S.s}) đánh úp ${nm} ngoài đường: ${h.length} lính ${id} nằm y tế 2 ngày.`;
+  let p = clamp(.35 + .03 * lvOf(id) + .08 * (L.reduce((a, x) => a + sqStar(x), 0) / L.length) - (S.grade - 12) * .1, .2, .85), help = '', hid = null;
+  const grd = (x) => (ALL.find((c) => c.id === x) || {}).grade, mates = can.filter((x) => x !== id && grd(x) === grd(id)); // tướng/lính cùng khối, chung dãy nhà: ở gần nhất
+  if (mates.length && Math.random() < .55) { hid = pick(mates); p = Math.min(.95, p + .15 + .01 * lvOf(hid)); help = ` ${HEROES[hid].name} (${hid}) đi ngang chạy vào giúp.`; }
+  else { const sq = ALL.filter((c) => active(c) && c.id !== id && grd(c.id) === grd(id) && sqs()[c.id] && sqs()[c.id].some((x) => x.h <= 0)); if (sq.length && Math.random() < .6) { const c = pick(sq); p = Math.min(.92, p + .1); help = ` Lính ${c.id} gần đó xông vào đỡ.`; } }
+  if (Math.random() < p) { (save.amb[S.s] || (save.amb[S.s] = {}))[i] = save.day + AMB_D; giveXp(id, 30); if (hid) { giveXp(hid, 20); addLoyal(hid, 2); addLoyal(id, 2); } return ` 🗡 ${g} (${S.s}) đánh úp ${nm} ngoài đường.${help} Bị đánh trả, ${g} nằm nhà ${AMB_D} ngày!`; }
+  const h = L.sort(() => Math.random() - .5).slice(0, help ? 1 : 2); for (const x of h) x.h = 2; addLoyal(id, -3);
+  return ` 🗡 ${g} (${S.s}) đánh úp ${nm} ngoài đường.${help} Vẫn thua: ${h.length} lính ${id} nằm y tế 2 ngày.`;
 }
 function campGo(k, pos, out) { const S = k === 'fin' ? CAMP_FIN : CAMP[k]; openSelect({ cls: outCls(k, k === 'fin' ? 0 : campNext(S)), pos: pos || new V3(OUT_AT[0], 0, OUT_AT[1]), out: out || new V3(0, 0, -1), face: 0 }); }
 function finishOut(win) {
@@ -5032,5 +5058,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = {
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; },
-  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
+  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };
