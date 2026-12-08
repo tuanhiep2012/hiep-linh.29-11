@@ -352,6 +352,14 @@
     - Gặp ngoài phố: `alumToday()` – khoảng 38% số ngày có một cựu HS đứng ở khu phố (vị trí `ALUM_AT`, chọn theo ngày nên vào ra hub không đổi). Bấm J: `alumChat()` nói chuyện đời thường; người từng theo phe dúi cho 1 đồ ăn, mỗi ngày một lần (`save.alumGift`). Không giúp đánh, không ảnh hưởng gì tới trường.
     - Phong tốt nghiệp 12D: `gradEnding()` giờ cho chọn Ở LẠI LỚP (lưu ban 12D, `pgrad = 0`, giữ nguyên phe) hoặc CHƠI LẠI (lớp 10 mới, giữ cấp & kỹ năng). Bỏ lựa chọn "cựu HS vẫn dẫn phe".
 
+70. **12 lớp A–D, dãy D theo nhân vật chính, người kế vị khi ra trường (thay phần lưu ban của mục 69)**
+    - `CLS_ALL` có 12 phòng: 10A–10D, 11A–11D, 12A–12D. `CLASSES` là các lớp có đầu gấu (11 lớp) = `CLS_ALL` trừ phòng của nhân vật chính; `homeApply()` (gọi trong `applyYear`) dựng lại `CLASSES`, `ALL`, `HOME.id`, nhãn và màu cửa dãy D (`D_DOORS`).
+    - Phòng của nhân vật chính: phòng dãy D đang chứa lứa `save.homeK` (`homeRm()`). Năm đầu: 10D có đầu gấu Lâm "Lì" (kiểu `brawl`: lì đòn, đấm liên hoàn), 11D là lớp Phong, 12D có Thịnh "Cáo" (kiểu `trick`: né 30%, ném phấn). `PROMO` thêm 10D→11D→12D.
+    - Cửa dãy D: khối 10 ở góc giáp khối 11 (đầu kia là lồng cầu thang), khối 11 và 12 ở góc trái. Thêm `HANG`, `CHAT`, `RANK_ORDER` cho 10D/11D/12D. Các chỗ ghi "9 lớp" giờ theo `CLASSES.length`.
+    - Ra trường: khi nhân vật chính học xong 12D, `yearEnd` cho nhân vật chính (và Tùng, Khoa nếu còn) vào `alumni`, rồi `succReset()`: giữ thế giới (năm học, lứa các lớp, cấp các lớp, trường ngoài, cựu HS), làm lại phe (không lớp, không đồng minh, không đồ), nhân vật mới vào 10D, cấp ≈ 40% cấp cũ, kỹ năng học lại, không có Tùng/Khoa (`pals()`). `gradEnding()` → `succCreate()`: đặt tên, chọn tóc, da (`save.succ`). Hoặc CHƠI LẠI TỪ ĐẦU (giữ cấp & kỹ năng người cũ, `save.pkeep`).
+    - Tên nhân vật trên giao diện: chữ "Phong" trong DOM được đổi thành tên người kế vị bằng MutationObserver (trừ "Cuồng Phong Cước"); tên người cũ cố ý viết `rawName()` để không bị đổi. Mã nội bộ vẫn là `'phong'`.
+    - Save cũ (năm 2 trở đi, chưa có `homeK`): tự xếp Phong vào 12D, lứa 10D cũ sang 11D.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
