@@ -512,6 +512,22 @@
   - Gục lần hai: menu "THỬ LẠI" (đánh lại đúng trận/màn đó, không mất buổi) hoặc "CHỊU THUA".
   - Không áp dụng: hồi tưởng của Kính (`flash`), đấu tập (`spar`, `battle.spar`), võ đường, màn tập, tập bao cát.
 
+## 82. Bỏ tàu chạy qua, thêm màn hình QUÂN SỐ
+- **Bỏ tàu ở màn đường tàu** của trận GDTX: gỡ `tauStep`, `OUTW.train`, `battle.tau`.
+- **QUÂN SỐ:** phím B, hoặc nút "🩺 QUÂN SỐ (B)" dưới nút nhạc (chỉ hiện khi đi dạo trường). B hoặc Esc để đóng.
+  - Hàm: `openArmy`, `closeArmy`, `armyDraw`, `armyAct`. Overlay `#army` tạo bằng JS, mode `'army'`.
+- **Thông tin, mỗi thẻ một người:** Phong (cận vệ) và từng tướng trong `roster()`.
+  - Sức khoẻ: khoẻ / thương nhẹ / thương nặng, còn mấy ngày, có ra trận được không.
+  - Lính: số sẵn sàng / tổng / tối đa, số lính ★★ và ★, số nằm y tế (lâu nhất mấy ngày), phó tướng nằm y tế.
+  - Cấp và thanh kinh nghiệm, tim tình thân, trung thành lớp.
+  - Thù oán (sổ thù), và dòng mệt khi phe của tướng đó đang mệt (`save.tired`).
+  - Dòng tóm tắt ở đầu: tổng số tướng và lính, số lượt còn lại trong ngày.
+- **Hành động:**
+  - 💊 **Chữa nhanh**, 2 lượt/ngày, không tốn buổi. Mỗi lượt chữa khỏi 1 tướng, hoặc toàn bộ lính và phó tướng của 1 tướng.
+  - 💬 **Động viên**, 1 tướng/ngày (tướng nào cũng được): +1 tim, +3 trung thành lớp, tướng nói 1 câu.
+  - Lượt trong ngày lưu ở `save.army = { d, heal, cheer }`, có trong phần nạp save.
+  - Phòng y tế vẫn giữ nút "trông 1 buổi chữa hết".
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

@@ -226,7 +226,7 @@ try {
     posts: obj(s.posts), homeLv: +s.homeLv || 0, skills: obj(s.skills), rageMove: s.rageMove || 'spin',
     zones: obj(s.zones), zonePaid: obj(s.zonePaid), power: obj(s.power), vassal: obj(s.vassal), ally: s.ally && typeof s.ally === 'object' ? s.ally : null, treeDay: s.treeDay ?? -1, rageNext: +s.rageNext || 0,
     recruit: obj(s.recruit), truce: obj(s.truce), tribute: obj(s.tribute), mole: s.mole && typeof s.mole === 'object' ? s.mole : null, moleDone: +s.moleDone || 0,
-    dojoDay: s.dojoDay ?? -1, alumGift: s.alumGift ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1, ...obj(s.bao) }, met: obj(s.met), vl: obj(s.vl), tax: s.tax ?? 1, order: obj(s.order), orderDay: obj(s.orderDay), rebel: obj(s.rebel), rebelPlan: obj(s.rebelPlan), relief: obj(s.relief), rule: s.rule && typeof s.rule === 'object' ? s.rule : null, councilNext: s.councilNext ?? -1, vasInit: +s.vasInit || 0, squads: s.squads && typeof s.squads === 'object' ? s.squads : null, sqAsk: obj(s.sqAsk), creq: s.creq && typeof s.creq === 'object' ? s.creq : null, dispute: s.dispute && typeof s.dispute === 'object' ? s.dispute : null, party: s.party ?? -1, camp: s.camp4 ? obj(s.camp) : Object.fromEntries(Object.entries(obj(s.camp)).map(([k, v]) => [k, v >= 3 ? 4 : v])), camp4: 1, amb: obj(s.amb), busy: obj(s.busy), inj: obj(s.inj), grudge: Array.isArray(s.grudge) ? s.grudge : [], foeG: obj(s.foeG), year: +s.year || 0, y0: +s.y0 || 0, heads: obj(s.heads), coh: obj(s.coh), cohData: obj(s.cohData), pgrad: +s.pgrad || 0, homeK: typeof s.homeK === 'string' ? s.homeK : '11D', gb: obj(s.gb), gwHit: obj(s.gwHit), resp: obj(s.resp), respDay: obj(s.respDay), nem: s.nem && typeof s.nem === 'object' ? s.nem : null, ys: s.ys && typeof s.ys === 'object' ? s.ys : null, succ: s.succ && typeof s.succ === 'object' ? s.succ : null, pkeep: s.pkeep || null, gen: +s.gen || 0, campN: obj(s.campN), alumni: Array.isArray(s.alumni) ? s.alumni : [], grad: Array.isArray(s.grad) ? s.grad : [], hk: s.hk && typeof s.hk === 'object' ? s.hk : null, campFin: +s.campFin || 0, amity: obj(s.amity), gdx: obj(s.gdx), v75: 1, trainDay: obj(s.trainDay), vtea: obj(s.vtea), drillDay: s.drillDay ?? -1, slot: +s.slot || 0, chat: obj(s.chat), favor: obj(s.favor), fhelp: s.fhelp && typeof s.fhelp === 'object' ? s.fhelp : null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1, ...obj(s.inv) }, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
+    dojoDay: s.dojoDay ?? -1, alumGift: s.alumGift ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1, ...obj(s.bao) }, met: obj(s.met), vl: obj(s.vl), tax: s.tax ?? 1, order: obj(s.order), orderDay: obj(s.orderDay), rebel: obj(s.rebel), rebelPlan: obj(s.rebelPlan), relief: obj(s.relief), rule: s.rule && typeof s.rule === 'object' ? s.rule : null, councilNext: s.councilNext ?? -1, vasInit: +s.vasInit || 0, squads: s.squads && typeof s.squads === 'object' ? s.squads : null, sqAsk: obj(s.sqAsk), creq: s.creq && typeof s.creq === 'object' ? s.creq : null, dispute: s.dispute && typeof s.dispute === 'object' ? s.dispute : null, party: s.party ?? -1, camp: s.camp4 ? obj(s.camp) : Object.fromEntries(Object.entries(obj(s.camp)).map(([k, v]) => [k, v >= 3 ? 4 : v])), camp4: 1, amb: obj(s.amb), busy: obj(s.busy), inj: obj(s.inj), grudge: Array.isArray(s.grudge) ? s.grudge : [], foeG: obj(s.foeG), year: +s.year || 0, y0: +s.y0 || 0, heads: obj(s.heads), coh: obj(s.coh), cohData: obj(s.cohData), pgrad: +s.pgrad || 0, homeK: typeof s.homeK === 'string' ? s.homeK : '11D', gb: obj(s.gb), gwHit: obj(s.gwHit), resp: obj(s.resp), respDay: obj(s.respDay), nem: s.nem && typeof s.nem === 'object' ? s.nem : null, ys: s.ys && typeof s.ys === 'object' ? s.ys : null, succ: s.succ && typeof s.succ === 'object' ? s.succ : null, pkeep: s.pkeep || null, gen: +s.gen || 0, campN: obj(s.campN), alumni: Array.isArray(s.alumni) ? s.alumni : [], grad: Array.isArray(s.grad) ? s.grad : [], hk: s.hk && typeof s.hk === 'object' ? s.hk : null, campFin: +s.campFin || 0, amity: obj(s.amity), gdx: obj(s.gdx), army: obj(s.army), v75: 1, trainDay: obj(s.trainDay), vtea: obj(s.vtea), drillDay: s.drillDay ?? -1, slot: +s.slot || 0, chat: obj(s.chat), favor: obj(s.favor), fhelp: s.fhelp && typeof s.fhelp === 'object' ? s.fhelp : null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1, ...obj(s.inv) }, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 if (save.year >= 1 && !save.coh['12D'] && save.homeK === '11D' && !save.succ) Object.assign(save.coh, { '12D': '11D', '11D': '10D', '10D': '12D' }); // save trước khi có dãy D: Phong đang ở 12D
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
@@ -942,11 +942,6 @@ function buildThemes() { // mỗi trường một khung cảnh: thùng/pallet đ
     for (let z = -14; z <= 12; z += 5.2) { solid(t, .7, 3.4, .7, 0xa89e86, sx * 6.3, z); box(.08, 2.2, 1.3, 0x5a3a22, sx * 6.72, 1.1, z + 2.6, t.g); box(.06, .4, 1.1, 0xeae0c0, sx * 6.7, 2.6, z + 2.6, t.g); } }
   for (const [x, z] of [[-5.3, -8.5], [5.2, -2], [-5.2, 4.5], [5.3, 9.5]]) crate(t, x, z, 0x5a6a7a);
   for (const [x, z, r] of [[-2, -5, 1.1], [2.5, 4, 1.2], [-1, 10, .9]]) puddle(t, x, z, r, 0x9ab0c0);
-  // đoàn tàu chạy ngang đường ray (chỉ chạy trong màn đường tàu của trận GDTX)
-  const tr = new THREE.Group(); tr.visible = false; tr.position.set(-70, 0, 1); G.add(tr); OUTW.train = tr;
-  box(6, 3.2, 2.6, 0xd8a020, 12, 1.9, 0, tr); box(6.05, .5, 2.65, 0xc81a1a, 12, 1.2, 0, tr); box(2, 1.2, 2.7, 0x2a2a2a, 14.6, 2.2, 0, tr); box(.2, .5, .5, 0xffffd0, 15.1, 1.2, 0, tr);
-  for (const x of [3.6, -3, -9.6]) { box(6.2, 2.8, 2.5, [0x7a2a2a, 0x2a6a4a, 0x6a5a3a][(x + 9.6) / 6.6 | 0], x, 1.8, 0, tr); for (let w = -2; w <= 2; w += 1.3) box(.8, .6, 2.55, 0xbfd8e8, x + w, 2.4, 0, tr); }
-  for (let x = -12; x <= 14; x += 2.2) for (const sz of [-1, 1]) box(.7, .7, .2, 0x1a1a1a, x, .35, sz * 1.2, tr);
 }
 function outPaint(c) { // sơn sân trường ngoài theo trường đang đánh
   const th = OUTW.themes && OUTW.themes[c.theme !== undefined ? c.theme : OUT_THEME[c.school]];
@@ -3085,7 +3080,7 @@ function spawnBoss(c, x, z) {
   show('bossBar', true); $('bossName').textContent = `${c.boss} · ${c === LONG ? 'TRÙM TRƯỜNG' : c.id}`;
 }
 function startBattle(c) {
-  lastStart = ['b', c]; if (OUTW.train) OUTW.train.visible = false;
+  lastStart = ['b', c];
   setTimeout(() => { if (mode === 'battle') tip('battle', 'Trong trận: Q đổi lệnh hô quân (xông lên / giữ hàng / dồn đầu gấu), T thách tay đôi đầu gấu/phó tướng ở gần, hạ đầu gấu là thắng. Người mình gục thì dự bị tự vào thay.'); }, 4500);
   bPlace = c.place || !c.def && PLACE[c.id] || null; bFlip = !!c.inv;
   setWorld(c.out && !c.street ? (c.roof ? ROOF : OUTW) : c === LONG ? ROOF : c === FINAL || bPlace ? HUB : ARENA); playMusic(c === LONG || c === FINAL ? 'boss' : 'battle');
@@ -3135,7 +3130,6 @@ function startBattle(c) {
     if (c.gst === 3 && gdxRole('THPT Thiết Lĩnh')) for (const f of fighters) if (f.team === 0 && !f.isPlayer) { f.maxHp = Math.round(f.maxHp * 1.25); f.hp = f.maxHp; }
     RL.forEach((sn, i) => setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c) banner(GDX_ROLE[sn][2], 2.6); }, (c.gst ? 3200 : 6400) + i * 2900));
     if (save.gdx.php) { player.hp = Math.max(1, Math.round(player.maxHp * save.gdx.php)); if (c.gst) setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c) popup(player.pos.clone().setY(2.7), `HỒI SỨC · ${Math.round(save.gdx.php * 100)}% MÁU`, 'big'); }, 1200); }
-    if (c.gst === 0) battle.tau = { t: 14 };
   }
   if (c.fin && !c.duelOnly && save.gdx.bao) { const [x, z] = bp(0, 11); const f = new Fighter({ team: 0, lt: true, name: BAO.boss, slot: 9, x, z, face: Math.PI, st: ltStats(STYLE.kick.base, scaleSt(soldierStats(), 1.6)), atks: ['b_kick', 'b_jab', 'b_kick'], cd: [.7, 1.1], look: { ...bossLook(BAO), scale: 1.16 } }); f.makeLabel(`${BAO.boss} · đàn anh`, '#9fe0ff'); battle.baoF = f; }
   battle.bread = save.items.bread > 0;
@@ -3402,7 +3396,6 @@ function stepBattle(dt) {
     const b = battle.bossF; battle.hoP2 = true; b.giveWeapon('gay', 99, true); b.st.atk *= 1.2; b.speed *= 1.12; b.hp = Math.min(b.maxHp, b.hp + b.maxHp * .08); shake = .8; sfx('heavy');
     banner(`${b.name.toUpperCase()} NỔI ĐIÊN – rút gậy sắt giắt sau lưng!`, 2.6); b.say('Mày tưởng tao đánh tay không thật à?!', true);
     setTimeout(() => { if (battle && !battle.over && player.alive) player.say(save.gdx.bao ? 'Anh Bão nói đúng – hắn chưa bao giờ đánh sòng phẳng.' : 'Biết ngay mà.', true); }, 1600); }
-  if (battle.tau) tauStep(dt);
   if (battle.hub === 'bao4' && battle.bossF && !battle.baoP2 && battle.bossF.hp < battle.bossF.maxHp * .5 && !battle.over) { const b = battle.bossF; battle.baoP2 = true; b.armor = true; b.st.atk *= 1.3; b.speed *= 1.2; shake = .8; banner('BÃO NỔI GIÓ!', 2); b.say('Giờ mới thật sự bắt đầu!', true); }
   battle.callCd -= dt; battle.rushT -= dt;
   if (inp.call && player.alive && !battle.over && !battle.hub) cycleOrder();
@@ -4904,7 +4897,7 @@ function gritRetry() {
 function gdxStageWin() {
   const c = battle.cls, st = c.gst, G = save.gdx, sn = GDX_STAY[st], S = CAMP.find((x) => x.s === sn), nx = GDX_ST[st + 1][0];
   G.php = Math.min(1, Math.max(0, player.hp / player.maxHp) + .3); G.st = st + 1; save.wins++; persist(); snap(`GDTX · qua màn ${st + 1}: ${GDX_ST[st][0].toLowerCase()}`);
-  battle.over = true; show('bossBar', false); clearRings(); battle.duel = null; if (OUTW.train) OUTW.train.visible = false;
+  battle.over = true; show('bossBar', false); clearRings(); battle.duel = null;
   const go = () => { mode = 'cine'; letterbox(true); cineCard([`<small>MÀN ${st + 2}/5</small>`, nx, st + 1 === 4 ? `${CAMP_FIN.boss} chờ trên sân thượng.` : `Còn ${Math.max(0, allyN() - st - 1) + 1} trường đi tiếp, ${st + 1} trường ở lại chặn phía sau.`], 1700, null,
     () => { letterbox(false); startBattle(outCls('fin')); }); };
   if (!S || !allied(S)) return go();
@@ -4915,18 +4908,6 @@ function gdxStageWin() {
     ['phong', `Giao cho anh. ${st === 3 ? 'Tôi lên sân thượng.' : 'Gặp lại ở sân thượng!'}`],
     ['nar', `Quân ${S.s} dàn hàng chắn lối. ${heroName()} hít một hơi, dẫn những người còn lại tiến vào ${nx.toLowerCase()}. (Hồi sức: ${Math.round(G.php * 100)}% máu)`]];
   setTimeout(() => { if (mode === 'battle') talk(L, go, schCls(S)); }, 900);
-}
-function tauStep(dt) { // màn đường tàu: thỉnh thoảng có tàu chạy qua, ai đứng trên ray là bị húc văng (cả hai phe)
-  const T = battle.tau, M = OUTW.train; if (!M || battle.over || battle.openT > 0 || battle.duel) return;
-  T.t -= dt;
-  if (T.t <= 3.2 && !T.warn) { T.warn = 1; banner('🚂 TÀU SẮP QUA! Tránh khỏi đường ray!', 2.6); sfx('heavy'); }
-  if (T.t > 0) return;
-  if (T.x == null) { T.x = -62; M.visible = true; }
-  T.x += dt * 36; M.position.x = T.x;
-  for (const f of fighters) if (!f.dead && f.team !== 2 && f.state !== 'down' && !(f.inv > 0) && Math.abs(f.pos.z - 1) < 1.55 && Math.abs(f.pos.x - T.x) < 15.5) {
-    f.hp -= f.maxHp * (f.boss || f.lt ? .12 : f.isPlayer ? .25 : .45); f.set('down'); f.vel.set(4, 0, (f.pos.z >= 1 ? 1 : -1) * 10); f.pos.z = f.pos.z >= 1 ? 2.7 : -.7;
-    popup(f.pos.clone().setY(2.4), 'TÀU HÚC!', 'big'); if (f.isPlayer) shake = .7; }
-  if (T.x > 62) { T.x = null; T.warn = 0; T.t = rand(20, 28); M.visible = false; }
 }
 function finWave(dt) { // trận cuối GDTX: hết mỗi phần quân thì một tướng dẫn đợt mới tràn vào (cách nhau ≥ 9 giây); trùm ra sau cùng
   const F = battle.fw, G = CAMP_FIN.gens, n = G.length; F.cd = (F.cd || 0) - dt;
@@ -5841,6 +5822,61 @@ function uniPick(slot, opts) {
 }
 
 // --- Bản đồ phe ---
+// ---------- QUÂN SỐ: tình hình tướng & lính (sức khoẻ, lính, cấp, tình thân, thù oán, mệt) – chữa nhanh 2 lượt/ngày, động viên 1 tướng/ngày ----------
+const ARMY_HEAL = 2;
+const CHEER = { hurt: ['Nằm đây sốt ruột lắm anh. Mai em ra trận được rồi.', 'Có anh ghé là em đỡ đau hẳn.', 'Vết này nhằm nhò gì, anh yên tâm.'],
+  ok: ['Anh cứ giao việc, em lo hết.', 'Hôm nay anh em khí thế lắm.', 'Có anh đi trước, tụi em chẳng sợ ai.', 'Em sẽ không làm anh thất vọng.'] };
+function armyDay() { if (save.army && save.army.d === save.day) return save.army; return save.army = { d: save.day, heal: ARMY_HEAL, cheer: null }; }
+function openArmy() {
+  if (mode !== 'hub') return;
+  let el = document.getElementById('army');
+  if (!el) { el = document.createElement('div'); el.id = 'army'; document.body.appendChild(el); const st = document.createElement('style');
+    st.textContent = '#army{position:fixed;inset:0;z-index:30;background:rgba(8,10,16,.93);color:#eee;font:14px/1.35 system-ui,sans-serif;display:none;flex-direction:column;padding:14px 18px}#army.on{display:flex}#army h2{margin:0;color:#ffdf3a;font-size:22px;letter-spacing:1px}#army .sub{color:#9fe8ff;margin:4px 0 8px;font-size:13px}#army .msg{min-height:20px;color:#ffdf3a;font-weight:700;margin-bottom:6px}#army .list{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;align-content:start}#army .c{background:#1b1f2a;border:2px solid #333a4a;padding:8px 10px}#army .c.bad{border-color:#a83a2a}#army .c.mid{border-color:#a8862a}#army .n{font-weight:900;font-size:15px}#army .n small{color:#aaa;font-weight:600}#army .xp{height:5px;background:#333;margin:3px 0 5px}#army .xp i{display:block;height:100%;background:#3cd65a}#army .l{font-size:12.5px;color:#ccc}#army .acts{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}#army button{position:static;width:auto;height:auto;border-radius:0;box-shadow:none;font:700 12px system-ui;padding:4px 9px;background:#2a3a5a;color:#fff;border:1px solid #6a8ac8;cursor:pointer}#army button:disabled{opacity:.35;cursor:default}#army .x{position:absolute !important;right:16px;top:12px;font-size:15px;padding:6px 14px;background:#5a2a2a;border-color:#c86a6a}@media (max-height:500px){#army{font-size:12px;padding:8px 10px}#army h2{font-size:16px}#army .list{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}';
+    document.head.appendChild(st); }
+  mode = 'army'; setHud(null); el.classList.add('on'); armyDraw('');
+}
+function closeArmy() { const el = document.getElementById('army'); if (el) el.classList.remove('on'); if (mode === 'army') { mode = 'hub'; setHud('hub'); } }
+function armyDraw(msg) {
+  const el = document.getElementById('army'), A = armyDay(), S = sqs(), inj = save.inj || {};
+  const ids = ['phong', ...roster().filter((id) => HEROES[id])];
+  const solAll = ids.reduce((a, id) => a + (S[id] || []).length, 0), solHurt = ids.reduce((a, id) => a + (S[id] || []).filter((x) => x.h > 0).length, 0);
+  const heavy = ids.filter((id) => inj[id] && inj[id].sev === 'heavy').length, light = ids.filter((id) => inj[id] && inj[id].sev === 'light').length;
+  const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  let h = `<button class="x" data-a="close">✕ ĐÓNG (B)</button><h2>QUÂN SỐ · ngày ${save.day}</h2>`;
+  h += `<div class="sub">${ids.length - 1} tướng: ${ids.length - 1 - heavy - light} khoẻ, ${light} thương nhẹ, ${heavy} nằm y tế · Lính ${solAll - solHurt}/${solAll} sẵn sàng (${solHurt} nằm y tế) · Phó tướng nằm y tế: ${save.hurtLt.length} · 💊 Chữa nhanh còn <b>${A.heal}/${ARMY_HEAL}</b> lượt hôm nay · 💬 Động viên: ${A.cheer ? `đã gặp ${esc(HEROES[A.cheer].name)}` : 'còn 1 lượt'}</div>`;
+  h += `<div class="msg">${esc(msg || '')}</div><div class="list">`;
+  for (const id of ids) {
+    const H = HEROES[id], me = id === 'phong', L = S[id] || [], hurt = L.filter((x) => x.h > 0), lt = save.hurtLt.filter((e) => e.id === id), I = me ? null : inj[id];
+    const st2 = L.filter((x) => sqStar(x) === 2).length, st1 = L.filter((x) => sqStar(x) === 1).length, lv = lvOf(id), xp = xpOf(id), need = xpNeed(lv);
+    const gr = (save.grudge || []).filter((g) => g.id === id), f = me ? null : facOf(id), tired = f && save.tired && save.tired[f];
+    h += `<div class="c ${I && I.sev === 'heavy' ? 'bad' : I || hurt.length ? 'mid' : ''}"><div class="n">${esc(me ? heroName() : H.name)} <small>${me ? 'thủ lĩnh' : esc(id)} · cấp ${lv}${me ? '' : ' · ' + hearts(id)}</small></div>`;
+    h += `<div class="xp"><i style="width:${Math.min(100, xp / need * 100).toFixed(0)}%"></i></div><div class="l">`;
+    if (!me) h += (I ? I.sev === 'heavy' ? `🚑 Thương NẶNG – nằm y tế, còn ${I.left} ngày, không ra trận` : `🩹 Thương nhẹ – trận sau −15% máu` : '💪 Khoẻ, ra trận được') + '<br>';
+    h += `👥 ${me ? 'Cận vệ' : 'Lính'}: ${L.length - hurt.length}/${L.length} sẵn sàng (tối đa ${sqCap(id)})${st2 || st1 ? ` · ${st2 ? `${st2} lính ★★` : ''}${st2 && st1 ? ', ' : ''}${st1 ? `${st1} lính ★` : ''}` : ''}`;
+    if (hurt.length) h += ` · 🩹 ${hurt.length} nằm y tế (lâu nhất ${Math.max(...hurt.map((x) => x.h))} ngày)`;
+    if (lt.length) h += ` · ${lt.length} phó tướng nằm y tế`;
+    if (!me && CLASSES.some((c) => c.id === id)) h += `<br>🤝 Trung thành lớp ${loyalOf(id)}/100`;
+    h += `<br>⭐ Kinh nghiệm ${xp}/${need}`;
+    if (gr.length) h += `<br>📕 Thù: ${gr.map((g) => esc(g.name || g.grp)).join(', ')}`;
+    if (tired) h += `<br>😮‍💨 Phe ${esc(FACS[f] ? FACS[f].short || FACS[f].name : f)} đang mệt (−8% sức)`;
+    h += '</div><div class="acts">';
+    if (I) h += `<button data-a="heal" data-id="${id}" ${A.heal ? '' : 'disabled'}>💊 Chữa tướng</button>`;
+    if (hurt.length || lt.length) h += `<button data-a="sol" data-id="${id}" ${A.heal ? '' : 'disabled'}>💊 Chữa lính (${hurt.length + lt.length})</button>`;
+    if (!me) h += `<button data-a="cheer" data-id="${id}" ${A.cheer ? 'disabled' : ''}>💬 Động viên</button>`;
+    h += '</div></div>';
+  }
+  el.innerHTML = h + '</div>';
+  el.onclick = (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; armyAct(b.dataset.a, b.dataset.id); };
+}
+function armyAct(a, id) {
+  if (a === 'close') return closeArmy();
+  const A = armyDay(), H = HEROES[id]; let m = '';
+  if (a === 'heal' && A.heal > 0 && save.inj[id]) { delete save.inj[id]; A.heal--; m = `💊 ${H.name} được băng bó, khoẻ lại – ra trận được ngay.`; }
+  else if (a === 'sol' && A.heal > 0) { for (const x of sqs()[id] || []) x.h = 0; const n = save.hurtLt.length; save.hurtLt = save.hurtLt.filter((e) => e.id !== id); A.heal--; m = `💊 Lính ${id === 'phong' ? 'cận vệ' : `của ${H.name}`} khoẻ lại${n > save.hurtLt.length ? ', phó tướng cũng ra viện' : ''}.`; }
+  else if (a === 'cheer' && !A.cheer) { A.cheer = id; const hb = addBond(id, false), hurt = save.inj[id]; addLoyal(id, 3);
+    m = `💬 ${H.name}: "${pick(hurt ? CHEER.hurt : CHEER.ok)}" (${hb ? '+1 tim' : 'đã đủ 5 tim'}${CLASSES.some((c) => c.id === id) ? ', +3 trung thành lớp' : ''})`; }
+  persist(); armyDraw(m);
+}
 function openBoard() {
   if (mode !== 'hub') return;
   mode = 'board'; setHud(null);
@@ -5875,12 +5911,15 @@ function openBoard() {
 }
 function closeBoard() { if (mode !== 'board') return; show('board', false); mode = 'hub'; setHud('hub'); }
 $('pheBtn').onclick = openBoard;
+$('armyBtn').onclick = () => openArmy();
 $('timeBtn').onclick = () => { if (mode === 'hub') timeMenu(); };
 $('homeBtn').onclick = () => homeAsk();
 $('boardClose').onclick = closeBoard;
 $('facBtn').onclick = () => { closeBoard(); facMenu2(); };
 $('prompt').onclick = () => { if (mode === 'base') { baseAct(); return; } if (mode === 'hub') pressed.t_act = true; }; // chạm dòng nhắc = bấm J (mọi chỗ: cầu thang, quán, cửa lớp…)
 function onKeyUI(code) {
+  if (code === 'KeyB' && mode === 'hub') { openArmy(); return; }
+  if ((code === 'KeyB' || code === 'Escape') && mode === 'army') { closeArmy(); return; }
   if (mode === 'talk') { if (['KeyJ', 'KeyE', 'Enter', 'Space', 'KeyZ'].includes(code)) talkNext(); else if (code === 'Escape') talkNext(true); return; }
   if (code === 'KeyN') { initAudio(); setMusic(!musicOn); return; }
   if (code === 'KeyM' || code === 'Tab') { if (mode === 'hub') openBoard(); else if (mode === 'board') closeBoard(); }
