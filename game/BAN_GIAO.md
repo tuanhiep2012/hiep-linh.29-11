@@ -388,6 +388,17 @@
     - Đầu gấu đã nể: bấm J → `respMenu`, chỉ trò chuyện. Mỗi ngày một lần có tin (trùm khối khác, trường ngoài) hoặc 40% ném cho 1 đồ ăn (`save.respDay`).
     - Không ảnh hưởng tới trận khối đấu khối.
 
+74. **Lính có tên · Đối thủ truyền kiếp · Lưu bút + album · Xuất thân người kế vị**
+    - Lính có tên: `onDeath` đếm số địch mỗi lính hạ (`f.kills`). Trận lớn thắng (`afterMain` → `starSoldier`): lính hạ nhiều nhất (≥2) được đặt tên (`s.n`, `SOLD_NAMES`), cộng lần nổi bật `s.m`. Đủ 5 lần thì lên phó tướng (`s.lt`): ra trận khoẻ gấp 1,8, nhãn "🎖 Phó tướng …". Ở đội lớp thì người này thay một phó tướng không tên (`ltNamed` trong `ltPool`), vẫn tối đa 20 người. Menu đội hiện danh sách người có tên (`sqNamed`). Nằm y tế như lính thường.
+    - Đối thủ truyền kiếp (`save.nem`, `nemGet`): đầu năm chọn trùm một trường ngoài. Gặp ngoài phố (`NEM_AT`) ở tuần 2, 7, 13, 19 (`NEM_W`); bấm J → thoại theo lần (`NEM_TALK`) rồi tay đôi 'rival' có `nem` (mỗi lần máu/sức +20%/+10%, năm sau thêm nữa). `nemEnd`: lần cuối thắng thì kết bạn (trường đó +20 thân tình); thua thì `carry` – năm sau hắn quay lại, mạnh hơn.
+    - Album: `snap(cap)` chụp màn hình (320px JPEG) khi thắng trận lớn lần đầu (thu phục lớp, trùm khối, khối đấu khối, chung kết, Long, hạ trùm trường ngoài, kết thúc ân oán). Lưu ở localStorage riêng `truongloan_album`, tối đa 12 ảnh. Xem: 🕒 thời gian → 📷 ALBUM (`albumView`).
+    - Lưu bút cuối năm (`luuBut`, gọi trong `yearEnd`): số liệu năm (so với `save.ys` đầu năm), mỗi tướng viết một câu theo độ thân (`LB_HI/MID/LO`, không trùng câu), kèm ảnh trong năm. Nếu nhân vật chính tốt nghiệp thì lưu bút hiện trước, đóng lại mới tới lễ tốt nghiệp.
+    - Xuất thân người kế vị (`ORIGINS`, chọn trong `succCreate`, `orgIs`):
+      - Con nhà võ: có sẵn kỹ năng Vững tấn (không tốn điểm), máu +15%.
+      - Dân chuyên: kinh nghiệm +15%, biết điểm yếu đầu gấu như có thư viện.
+      - Đàn em cũ của Phong: một đầu gấu khối 11–12 nể sẵn, hay kể chuyện người cũ (`RESP_EM`).
+      - Ma mới chuyển trường: danh tiếng tăng gấp rưỡi.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
