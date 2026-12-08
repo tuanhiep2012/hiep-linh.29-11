@@ -185,6 +185,7 @@ button{font-family:inherit;cursor:pointer}
 .row.sold .sqRow button{padding:2px 10px;font-size:13px}
 #teamSel .row.sold{max-width:720px;width:100%;background:rgba(0,0,0,.55);border:2px solid #3a3a3a;padding:6px 10px;box-sizing:border-box;margin-bottom:8px}
 #timeBtn{position:absolute;left:50%;top:10px;transform:translateX(-50%);pointer-events:auto;font-weight:900;font-size:14px;padding:6px 12px;background:rgba(0,0,0,.6);color:#ffdf3a;border:2px solid #ffdf3a}
+#homeBtn{position:absolute;left:50%;top:46px;transform:translateX(-50%);pointer-events:auto;font-weight:900;font-size:12px;padding:4px 10px;background:rgba(0,0,0,.6);color:#9fe8ff;border:2px solid #9fe8ff}
 
 /* Điện thoại xoay ngang (màn thấp): thu nhỏ chữ, nút, menu */
 @media (max-height:500px){
@@ -193,6 +194,7 @@ button{font-family:inherit;cursor:pointer}
   .name{font-size:13px}.bar{height:10px}.rage{height:6px}
   .bars{width:min(240px,34vw);left:10px;top:8px}
   #timeBtn{font-size:11px;padding:3px 8px;top:6px}
+  #homeBtn{font-size:10px;padding:2px 7px;top:30px}
   #pheBtn{font-size:12px;padding:5px 9px;top:6px;right:10px}
   #musBtn{top:40px;font-size:11px;padding:3px 7px;right:10px}
   #enemyCount{font-size:13px;top:8px}#allyCount{font-size:11px;top:26px}

@@ -281,6 +281,11 @@
     - `rivalAmb()` trong `dayTick`: 20% mỗi ngày, một phó thủ lĩnh của trường chưa hàng đánh úp tướng của Phong. Tướng thắng thì phó thủ lĩnh đó nằm nhà; thua thì 2 lính nằm y tế, trung thành −3.
     - `sqCap` của lớp: min(18, 4 + cấp tướng × 2/3) lính, cộng 2 phó tướng cố định, tối đa 20 người.
 
+63. **Thời gian: ngày chỉ hết khi bấm VỀ NHÀ**
+    - `passSlot` chỉ đổi buổi (bầu trời) và dừng ở TAN HỌC, không sang ngày mới. Sang ngày bằng `endDay()`, gọi từ nút `#homeBtn` "🏠 VỀ NHÀ" dưới đồng hồ (`homeAsk` hỏi lại trước) hoặc từ `timeMenu`. Sang ngày thì chạy `dayTick` và hiện bảng "NGÀY MỚI".
+    - Giữ nguyên thứ trong tuần (thứ 7 nửa ngày, chủ nhật nghỉ, liên hoan), bầu trời đổi màu theo buổi, bảng tin đầu ngày.
+    - Mỗi tướng chỉ được điều đi đánh úp 1 lần mỗi ngày (`save.busy`).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
