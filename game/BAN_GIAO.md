@@ -275,6 +275,12 @@
     - Đồng minh mang quân theo tình thân (`save.amity`, khởi đầu 30 khi chinh phục, +8 mỗi trận cùng đánh): mỗi trường có min(8, 4 + tình thân/25) lính; tình thân ≥ 60 thì có 2 phó tướng. Trên sân tối đa 4 lính, số còn lại là dự bị và vào thay khi có lính ngã (`allySubStep`).
     - Sửa lỗi: `sqHeal` tự gọi lại chính nó, lặp mãi.
 
+62. **Trường ngoài có 1 trùm + 3 phó thủ lĩnh, đánh úp ngoài đường, lớp tối đa 20 người**
+    - `CAMP` có thêm `g3`, đọc qua `gOf(S, i)`. Chinh phạt thành 4 bước: cổng (g1) → sân (g2) → nhà chính (g3) → tay đôi trùm. `save.camp` từ 0 đến 4, `campDone` khi đạt 4. Save cũ (chưa có `camp4`) tự đổi 3 → 4.
+    - Đánh úp (`ambMenu` → `ambPick`): Phong tự đi bằng trận thật `ambCls` (`c.amb`, chỉ có Phong và đội cận vệ, không tướng, không phe, quân địch ×0.5); hoặc điều 1–2 tướng, tự đánh trong 1 buổi (`ambSend`, cơ hội tính bằng `ambOdds`). Thắng thì `save.amb[trường][i] = ngày + 4`. Trong thời gian đó `campNext` bỏ qua bước của phó thủ lĩnh ấy.
+    - `rivalAmb()` trong `dayTick`: 20% mỗi ngày, một phó thủ lĩnh của trường chưa hàng đánh úp tướng của Phong. Tướng thắng thì phó thủ lĩnh đó nằm nhà; thua thì 2 lính nằm y tế, trung thành −3.
+    - `sqCap` của lớp: min(18, 4 + cấp tướng × 2/3) lính, cộng 2 phó tướng cố định, tối đa 20 người.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
