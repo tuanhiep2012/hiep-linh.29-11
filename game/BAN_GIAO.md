@@ -335,6 +335,15 @@
     - `applyYear()` (gọi khi khởi động và khi xoá tiến độ) áp tên mới lên `CLASSES` / `HEROES` / `CAMP` từ bản gốc `ORIG`.
     - Cựu học sinh: 30% số trận lớn có một người về giúp, chạy vào từ cửa sau 8–14 giây (`alumIn`).
 
+68. **Lên lớp kiểu trường Việt Nam (thay cách "lứa mới vào lớp 12" của mục 67)**
+    - Mỗi phòng lớp (mã cửa 10A1…12A6) chứa một "lứa" (`save.coh[phòng] = khoá lứa`). Lứa gốc lấy từ `ORIG.cls`; tân binh lấy từ `save.cohData` (`freshCoh`). `applyYear()` chép tên, kiểu đánh, màu, câu thoại, `WEAK` và `QUEST` của lứa vào phòng rồi `buildHero(c)`.
+    - Cuối năm (`yearEnd`):
+      - Khối 12 và Long ra trường, thành cựu học sinh; `alumni` lưu cả `look`.
+      - Cả lớp lên một khối theo `PROMO`: 10A1→11A2, 10A4→11A5, 10A7→11A8, 11A2→12A1, 11A5→12A3, 11A8→12A6.
+      - `remapIds()` chuyển mọi dữ liệu theo mã lớp sang phòng mới: thu phục, đội hình, cấp, tình cảm, trung thành, đội lính, nhiệm vụ, chấn thương, sổ thù, khu vực, chức vụ, phe, lớp bị chiếm…; các sự kiện đang dở (đột kích, nhờ việc, cãi nhau, liên minh) bị huỷ.
+      - Khối 10 đón tân binh (tên, biệt danh lớp, kiểu đánh, màu ngẫu nhiên), chưa theo phe, cấp = cấp Phong − 6.
+    - Phong: năm 1 học 11A9, năm 2 học 12A9. Hết năm 2 thì Phong, Tùng, Khoa tốt nghiệp (`save.pgrad`), hiện `gradEnding()`: CHƠI TIẾP (Phong là cựu học sinh, vẫn dẫn phe) hoặc CHƠI LẠI (giữ cấp và kỹ năng Phong).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

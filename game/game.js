@@ -181,15 +181,16 @@ const HEROES = {
     base: { hp: 80, atk: 8, def: 6, spd: 12, sta: 11, spi: 8 }, grow: { hp: 6, atk: .8, def: .5, spd: .4, sta: .9, spi: .6 } },
 };
 const SKILL_KEYS = ['atks', 'chain', 'dodge', 'block', 'weapon', 'swarm', 'cmd', 'armor', 'counter', 'chalk'];
-for (const c of ALL) {
+function buildHero(c) {
   const s = STYLE[c.style], h = HEROES[c.id] = { name: c.boss, desc: `${c.id} · ${c.name}`, look: { ...UNI_HL, skin: SKINS[1], hair: c.hair, scale: c.scale || 1.12, longHair: c.female, acc: accOf(c), band: BAND }, base: s.base, grow: GROW, skill: s.skill };
   for (const k of SKILL_KEYS) h[k] = s[k];
 }
+for (const c of ALL) buildHero(c);
 
 // ---------- Lưu tiến độ + cấp độ ----------
 const SAVE_KEY = 'truongloan_v1';
 const freshStu = () => ({ prot: [], scared: [], bully: null, job: null, escort: null, forceDay: -1 });
-const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1 }, met: {}, vl: {}, tax: 1, order: {}, orderDay: {}, rebel: {}, rebelPlan: {}, relief: {}, rule: null, councilNext: -1, vasInit: 0, squads: null, sqAsk: {}, creq: null, dispute: null, party: -1, camp: {}, camp4: 1, amb: {}, busy: {}, inj: {}, grudge: [], foeG: {}, year: 0, y0: 0, heads: {}, campN: {}, alumni: [], grad: [], hk: null, campFin: 0, amity: {}, trainDay: {}, vtea: {}, drillDay: -1, slot: 0, chat: {}, favor: {}, fhelp: null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1 }, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
+const freshSave = () => ({ fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1 }, met: {}, vl: {}, tax: 1, order: {}, orderDay: {}, rebel: {}, rebelPlan: {}, relief: {}, rule: null, councilNext: -1, vasInit: 0, squads: null, sqAsk: {}, creq: null, dispute: null, party: -1, camp: {}, camp4: 1, amb: {}, busy: {}, inj: {}, grudge: [], foeG: {}, year: 0, y0: 0, heads: {}, coh: {}, cohData: {}, pgrad: 0, campN: {}, alumni: [], grad: [], hk: null, campFin: 0, amity: {}, trainDay: {}, vtea: {}, drillDay: -1, slot: 0, chat: {}, favor: {}, fhelp: null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1 }, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
 let save = freshSave();
 try {
   const s = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -202,7 +203,7 @@ try {
     posts: obj(s.posts), homeLv: +s.homeLv || 0, skills: obj(s.skills), rageMove: s.rageMove || 'spin',
     zones: obj(s.zones), zonePaid: obj(s.zonePaid), power: obj(s.power), vassal: obj(s.vassal), ally: s.ally && typeof s.ally === 'object' ? s.ally : null, treeDay: s.treeDay ?? -1, rageNext: +s.rageNext || 0,
     recruit: obj(s.recruit), truce: obj(s.truce), tribute: obj(s.tribute), mole: s.mole && typeof s.mole === 'object' ? s.mole : null, moleDone: +s.moleDone || 0,
-    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1, ...obj(s.bao) }, met: obj(s.met), vl: obj(s.vl), tax: s.tax ?? 1, order: obj(s.order), orderDay: obj(s.orderDay), rebel: obj(s.rebel), rebelPlan: obj(s.rebelPlan), relief: obj(s.relief), rule: s.rule && typeof s.rule === 'object' ? s.rule : null, councilNext: s.councilNext ?? -1, vasInit: +s.vasInit || 0, squads: s.squads && typeof s.squads === 'object' ? s.squads : null, sqAsk: obj(s.sqAsk), creq: s.creq && typeof s.creq === 'object' ? s.creq : null, dispute: s.dispute && typeof s.dispute === 'object' ? s.dispute : null, party: s.party ?? -1, camp: s.camp4 ? obj(s.camp) : Object.fromEntries(Object.entries(obj(s.camp)).map(([k, v]) => [k, v >= 3 ? 4 : v])), camp4: 1, amb: obj(s.amb), busy: obj(s.busy), inj: obj(s.inj), grudge: Array.isArray(s.grudge) ? s.grudge : [], foeG: obj(s.foeG), year: +s.year || 0, y0: +s.y0 || 0, heads: obj(s.heads), campN: obj(s.campN), alumni: Array.isArray(s.alumni) ? s.alumni : [], grad: Array.isArray(s.grad) ? s.grad : [], hk: s.hk && typeof s.hk === 'object' ? s.hk : null, campFin: +s.campFin || 0, amity: obj(s.amity), trainDay: obj(s.trainDay), vtea: obj(s.vtea), drillDay: s.drillDay ?? -1, slot: +s.slot || 0, chat: obj(s.chat), favor: obj(s.favor), fhelp: s.fhelp && typeof s.fhelp === 'object' ? s.fhelp : null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1, ...obj(s.inv) }, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
+    dojoDay: s.dojoDay ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1, ...obj(s.bao) }, met: obj(s.met), vl: obj(s.vl), tax: s.tax ?? 1, order: obj(s.order), orderDay: obj(s.orderDay), rebel: obj(s.rebel), rebelPlan: obj(s.rebelPlan), relief: obj(s.relief), rule: s.rule && typeof s.rule === 'object' ? s.rule : null, councilNext: s.councilNext ?? -1, vasInit: +s.vasInit || 0, squads: s.squads && typeof s.squads === 'object' ? s.squads : null, sqAsk: obj(s.sqAsk), creq: s.creq && typeof s.creq === 'object' ? s.creq : null, dispute: s.dispute && typeof s.dispute === 'object' ? s.dispute : null, party: s.party ?? -1, camp: s.camp4 ? obj(s.camp) : Object.fromEntries(Object.entries(obj(s.camp)).map(([k, v]) => [k, v >= 3 ? 4 : v])), camp4: 1, amb: obj(s.amb), busy: obj(s.busy), inj: obj(s.inj), grudge: Array.isArray(s.grudge) ? s.grudge : [], foeG: obj(s.foeG), year: +s.year || 0, y0: +s.y0 || 0, heads: obj(s.heads), coh: obj(s.coh), cohData: obj(s.cohData), pgrad: +s.pgrad || 0, campN: obj(s.campN), alumni: Array.isArray(s.alumni) ? s.alumni : [], grad: Array.isArray(s.grad) ? s.grad : [], hk: s.hk && typeof s.hk === 'object' ? s.hk : null, campFin: +s.campFin || 0, amity: obj(s.amity), trainDay: obj(s.trainDay), vtea: obj(s.vtea), drillDay: s.drillDay ?? -1, slot: +s.slot || 0, chat: obj(s.chat), favor: obj(s.favor), fhelp: s.fhelp && typeof s.fhelp === 'object' ? s.fhelp : null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1, ...obj(s.inv) }, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
 const isWon = (c) => save.won.includes(c.id);
@@ -218,7 +219,7 @@ function classState(c) {
 const sqStar = (s) => s.x >= 8 ? 2 : s.x >= 3 ? 1 : 0;
 const sqCap = (id) => id === 'phong' ? Math.min(10, 4 + save.homeLv + Math.floor(save.fame / 150) + tl('11A8')) : Math.min(18, 4 + Math.floor(lvOf(id) * 2 / 3)); // lớp: tối đa 18 lính + 2 phó tướng = 20 người
 const sqName = (id) => id === 'phong' ? `Cận vệ ${phongCls()} (Phong)` : id === 'tung' || id === 'khoa' ? `Đội ${HEROES[id].name} (${phongCls()})` : `Đội ${HEROES[id].name} (${id})`;
-const phongCls = () => (save.year || 0) >= 1 ? '12A9' : '11A9';
+const phongCls = () => save.pgrad ? 'cựu HS' : (save.year || 0) >= 1 ? '12A9' : '11A9';
 function sqs() { // tạo đội cho lớp mới theo phe (save cũ: mỗi lớp 4 lính như kho chung trước đây)
   const fresh = !save.squads; if (fresh) save.squads = {};
   const S = save.squads, mk = (n) => Array.from({ length: n }, () => ({ x: 0, h: 0 }));
@@ -3513,15 +3514,41 @@ const MILES = [[0, 'Khai giảng'], [37, '20/11 – Ngày Nhà giáo'], [56, 'H�
 const NEW_HEADS = ['Quang "Bò Tót"', 'Nhật "Lửa"', 'Phát "Thép"', 'Thắng "Răng Khểnh"', 'Duy "Mắt Diều"', 'Lộc "Đầu Đinh"', 'Tài "Xe Tăng"', 'Vinh "Gấu"', 'Khôi "Sấm"', 'Hậu "Rìu"', 'Trọng "Cột Điện"', 'Lực "Búa Tạ"', 'Đông "Băng"', 'Hiếu "Lốc"', 'Kiệt "Sói"'];
 const NEW_SCH = ['Cương "Cá Sấu"', 'Bình "Hổ Mang"', 'Tiến "Lưỡi Cưa"', 'Hào "Mắt Bão"', 'Tú "Mõm"', 'Đức "Gậy Gộc"', 'Kha "Đinh Tán"', 'Lợi "Xích"', 'Hiển "Cò"', 'Phúc "Đá"', 'Toàn "Bánh Xe"', 'Khang "Ván"', 'Mạnh "Lốp"', 'Sang "Ống Bơ"', 'Tâm "Lì Đòn"', 'Chiến "Xà Beng"', 'Hoà "Sắt Vụn"', 'Nghĩa "Bê Tông"', 'Bách "Cầu Vồng"', 'Thịnh "Đầu Máy"'];
 const ORIG = {};
-function applyYear() { // áp tên đầu gấu lứa mới / trùm trường ngoài mới theo save
-  if (!ORIG.cls) { ORIG.cls = {}; for (const c of ALL) ORIG.cls[c.id] = { boss: c.boss, hair: HEROES[c.id].look.hair, pre: c.pre, post: c.post, epi: c.epi };
+const CLS_F = ['epi', 'name', 'boss', 'color', 'hair', 'style', 'desc', 'tip', 'female', 'scale', 'pre', 'post'];
+const PROMO = { '11A2': '12A1', '11A5': '12A3', '11A8': '12A6', '10A1': '11A2', '10A4': '11A5', '10A7': '11A8' }; // lên lớp: cả lớp chuyển lên phòng khối trên
+function applyYear() { // mỗi phòng lớp đang chứa "lứa" nào (save.coh) → áp tên, kiểu đánh, màu… rồi dựng lại tướng; trường ngoài theo save.campN
+  if (!ORIG.cls) { ORIG.cls = {}; ORIG.weak = { ...WEAK }; ORIG.quest = { ...QUEST };
+    for (const c of CLASSES) { ORIG.cls[c.id] = {}; for (const k of CLS_F) ORIG.cls[c.id][k] = c[k]; }
     ORIG.camp = CAMP.map((S) => ({ boss: S.boss, g1: S.g1, g2: S.g2, g3: S.g3, grade: S.grade })); ORIG.fin = { boss: CAMP_FIN.boss, grade: CAMP_FIN.grade }; }
-  for (const c of ALL) { const o = ORIG.cls[c.id], h = (save.heads || {})[c.id];
-    c.boss = HEROES[c.id].name = h ? h.name : o.boss; c.hair = HEROES[c.id].look.hair = h ? h.hair : o.hair; c.epi = h ? `ĐẦU GẤU LỨA MỚI – ${c.name.toUpperCase()}` : o.epi;
-    c.pre = h ? [['b', `Tao là ${h.name}. Lứa trước tốt nghiệp rồi – ${c.id} giờ là của tao.`], ['phong', 'Vậy làm quen theo kiểu Hắc Long nhé.']] : o.pre;
-    c.post = h ? [['b', `Được… ${c.id} lứa mới cũng theo mày.`], ['phong', 'Chào mừng vào phe.']] : o.post; }
+  for (const c of CLASSES) { const key = (save.coh || {})[c.id] || c.id, d = ORIG.cls[key] || (save.cohData || {})[key] || ORIG.cls[c.id];
+    for (const k of CLS_F) c[k] = d[k];
+    WEAK[c.id] = ORIG.weak[key] || `${c.boss} còn non tay, đánh dồn là rối`;
+    if (ORIG.quest[key]) QUEST[c.id] = ORIG.quest[key]; else delete QUEST[c.id];
+    buildHero(c); }
   CAMP.forEach((S, i) => Object.assign(S, ORIG.camp[i], (save.campN || {})[S.s] || {}));
   Object.assign(CAMP_FIN, ORIG.fin, (save.campN || {})[CAMP_FIN.s] || {});
+}
+const FRESH = [['Lớp chọn Lý', 'fast'], ['Đội bóng rổ', 'kick'], ['Hội game thủ', 'dodge'], ['CLB Rap', 'bat'], ['Đội tuyển vật', 'grapple'], ['Đội võ cổ truyền', 'guard'], ['Hội cầu lông', 'fast'], ['Đội điền kinh', 'kick'], ['Nhóm nhảy hiện đại', 'dodge'], ['Ban cán sự', 'command'], ['Đám đông khối 10', 'swarm'], ['Đội bóng chuyền', 'kick']];
+const STYLE_TIP = { fast: 'Đỡ hết chuỗi đấm rồi phản đòn', kick: 'Né cú đá rồi áp sát', dodge: 'Đánh dồn, đừng đuổi theo', bat: 'Coi chừng đòn nặng, đánh nhanh rút nhanh', guard: 'Đòn nặng phá thế thủ', grapple: 'Đừng đứng gần quá lâu', command: 'Hạ đầu gấu trước cho cả lớp rối', swarm: 'Đông nhưng yếu, xoáy nộ dọn đám', vet: 'Đừng ra đòn bừa' };
+function freshCoh(slot, used) { // lứa khối 10 mới nhập học
+  const [nick, style] = pick(FRESH.filter((f) => !used.has(f[0]))); used.add(nick);
+  const L = NEW_HEADS.filter((x) => !used.has(x)), boss = L.length ? pick(L) : `${pick(NEW_HEADS).split(' ')[0]} ${slot}`; used.add(boss);
+  const color = pick([0x2d8a8a, 0xc85a2a, 0x6a3ab0, 0x2a8a3a, 0xb0902a, 0x2a4ab0, 0xb02a6a, 0x5a8a2a]), key = `n${save.year}_${slot}`;
+  save.cohData[key] = { epi: `TÂN BINH KHỐI 10 – ${nick.toUpperCase()}`, name: nick, boss, color, hair: pick([0x111111, 0x3a2a1a, 0x5a3a1a, 0x8a6a3a]), style, desc: 'Lứa mới nhập học, chưa biết Hắc Long là ai', tip: STYLE_TIP[style] || 'Đánh chắc tay',
+    pre: [['b', `Tao là ${boss}, ${nick} ${slot}. Mới vào trường nhưng không cúi đầu trước ai hết.`], ['phong', 'Năm nào khối 10 cũng nói câu đó.']],
+    post: [['b', `…Được rồi, ${slot} theo anh. Anh đúng là bá vương thật.`], ['phong', 'Học cho tử tế, đánh cho đàng hoàng.']] };
+  return key;
+}
+function remapIds(M) { // chuyển mọi dữ liệu theo mã lớp sang phòng mới (M[cũ] = mới, null = xoá)
+  const mv = (id) => (id in M ? M[id] : id);
+  for (const k of ['lv', 'bond', 'loyal', 'squads', 'quest', 'train', 'inj', 'busy', 'sqAsk', 'trainDay', 'talked', 'touch', 'visit', 'weak', 'recruit', 'truce', 'tribute', 'power', 'fac', 'lost', 'chat', 'favor', 'merit', 'creqDay']) {
+    const o = save[k]; if (!o || typeof o !== 'object' || Array.isArray(o)) continue; const n = {};
+    for (const id in o) { const t = mv(id); if (t) n[t] = o[id]; } save[k] = n; }
+  for (const k of ['won', 'team', 'left']) save[k] = (save[k] || []).map(mv).filter(Boolean);
+  for (const k of ['zones', 'posts']) for (const z in save[k] || {}) { const t = mv(save[k][z]); if (t) save[k][z] = t; else delete save[k][z]; }
+  save.grudge = (save.grudge || []).filter((g) => mv(g.id)).map((g) => ({ ...g, id: mv(g.id), grp: mv(g.grp) || g.grp }));
+  save.hurtLt = (save.hurtLt || []).filter((e) => mv(e.id)).map((e) => ({ ...e, id: mv(e.id) }));
+  save.raid = null; save.raidPlan = null; save.creq = null; save.dispute = null; save.ally = null; save.sow = null;
 }
 function yearInfo() {
   const d = yDay(), nx = MILES.find((m) => m[0] >= d);
@@ -3543,30 +3570,37 @@ function yearEnd() { // tổng kết: khối 12 và Long tốt nghiệp, lứa m
   const nm = (P) => { const L = P.filter((x) => !used.has(x)); const n = L.length ? pick(L) : `${pick(P).split(' ')[0]} ${Y + 1}`; used.add(n); return n; };
   let t = ` 🎓 TỔNG KẾT NĂM HỌC THỨ ${Y}: ${save.wins} trận thắng, danh tiếng ${save.fame}, ${wonCount()} lớp theo phe, ${campN()} trường đồng minh.`;
   const grads = [];
-  for (const c of CLASSES.filter((c) => c.grade === 12)) {
-    if (isWon(c)) save.alumni.push({ id: c.id, name: c.boss, hair: HEROES[c.id].look.hair, style: c.style });
-    grads.push(c.boss);
-    save.heads[c.id] = { name: nm(NEW_HEADS), hair: pick([0x111111, 0x3a2a1a, 0x5a3a1a, 0x8a6a3a, 0x222244]) };
-    save.won = save.won.filter((x) => x !== c.id); save.team = save.team.filter((x) => x !== c.id);
-    save.lv[c.id] = { lv: Math.max(1, lvOf('phong') - 4), xp: 0 }; for (const k of ['bond', 'loyal', 'train', 'quest', 'inj', 'busy']) delete save[k][c.id];
-    if (save.squads) delete save.squads[c.id]; save.grudge = save.grudge.filter((g) => g.id !== c.id);
-    for (const x in save.posts) if (save.posts[x] === c.id) delete save.posts[x];
-  }
-  if (isWon(LONG) && !save.grad.includes('HL')) { save.grad.push('HL'); save.alumni.push({ id: 'HL', name: LONG.boss, hair: HEROES.HL.look.hair, style: 'long' }); grads.push(LONG.boss); save.team = save.team.filter((x) => x !== 'HL'); }
-  t += ` Tốt nghiệp: ${grads.join(', ')} – thành cựu học sinh, thỉnh thoảng về giúp trong trận lớn. Các lớp 12 đón lứa mới với đầu gấu mới, phải thu phục lại.`;
+  for (const c of CLASSES.filter((c) => c.grade === 12)) { // khối 12 ra trường
+    if (isWon(c)) save.alumni.push({ id: c.id, name: c.boss, hair: c.hair, style: c.style, look: { ...HEROES[c.id].look } });
+    grads.push(c.boss); }
+  if (isWon(LONG) && !save.grad.includes('HL')) { save.grad.push('HL'); save.alumni.push({ id: 'HL', name: LONG.boss, hair: HEROES.HL.look.hair, style: 'long', look: { ...HEROES.HL.look } }); grads.push(LONG.boss); save.team = save.team.filter((x) => x !== 'HL'); }
+  const M = { '12A1': null, '12A3': null, '12A6': null, ...PROMO }, coh = { ...save.coh }, nc = {};
+  for (const c of CLASSES) { const t = c.id in M ? M[c.id] : c.id; if (t) nc[t] = coh[c.id] || c.id; }
+  for (const id of ['10A1', '10A4', '10A7']) nc[id] = freshCoh(id, used);
+  remapIds(M); save.coh = nc;
+  for (const id of ['10A1', '10A4', '10A7']) { save.lv[id] = { lv: Math.max(1, lvOf('phong') - 6), xp: 0 }; delete save.fac[id]; }
+  const moved = CLASSES.filter((c) => c.grade < 12).map((c) => `${c.boss} ${c.id}→${PROMO[c.id]}`);
+  t += ` 🎓 Ra trường: ${grads.join(', ')} – thành cựu học sinh, thỉnh thoảng về giúp trong trận lớn. 📈 Lên lớp: ${moved.join(', ')} (giữ nguyên phe, cấp, đội quân).`;
   const keep = [];
   for (const S of CAMP) { if (campDone(S) && amityOf(S) >= 70) { keep.push(S.s); save.campN[S.s] = { boss: nm(NEW_SCH), g1: S.g1, g2: S.g2, g3: S.g3, grade: S.grade }; continue; }
     save.campN[S.s] = { boss: nm(NEW_SCH), g1: nm(NEW_SCH), g2: nm(NEW_SCH), g3: nm(NEW_SCH), grade: S.grade + .5 }; save.camp[S.s] = 0; save.amb[S.s] = {}; delete save.inv.beat[S.s]; }
   save.campN[CAMP_FIN.s] = { boss: nm(NEW_SCH), grade: CAMP_FIN.grade + .5 }; save.campFin = 0;
   t += ` Các trường ngoài thay trùm mới${keep.length ? ` (${keep.join(', ')} vẫn giữ tình đồng minh)` : ''} – chinh phạt lại từ đầu, quân mạnh hơn.`;
+  const pg = !save.pgrad && (save.year || 0) >= 1; // Phong học hết 12A9
   save.year = Y; save.y0 = save.day; save.hk = null; save.fame += 50; applyYear();
-  t += ` 🎒 KHAI GIẢNG NĂM HỌC THỨ ${Y + 1}: Phong lên lớp ${phongCls()}. Danh tiếng +50.`;
+  t += ` 🎒 KHAI GIẢNG NĂM HỌC THỨ ${Y + 1}: khối 10 đón tân binh – ${['10A1', '10A4', '10A7'].map((id) => `${CLASSES.find((c) => c.id === id).boss} (${id})`).join(', ')}. Danh tiếng +50.`;
+  if (pg) { save.pgrad = 1; t += ` 🎓🎓 PHONG, TÙNG BÉO, KHOA KÍNH TỐT NGHIỆP 12A9! Ba năm Hắc Long khép lại – nhưng cả trường vẫn gọi Phong là bá vương; Phong ở lại làm đàn anh, ngày ngày về trường dẫn dắt lứa sau.`; setTimeout(gradEnding, 400); }
+  else t += ` Phong lên lớp ${phongCls()}.`;
   return t;
+}
+function gradEnding() { // lễ tốt nghiệp của Phong: tổng kết, cho chọn chơi tiếp hay chơi lại (giữ sức Phong)
+  menuOpen('🎓 LỄ TỐT NGHIỆP – BÁ VƯƠNG HỌC ĐƯỜNG', `Phong ra trường với danh hiệu "${titleOf()}": ${save.wins} trận thắng, danh tiếng ${save.fame}, ${save.alumni.length} đàn anh đàn em đã cùng đi qua. Chơi tiếp: Phong là cựu học sinh, vẫn về trường dẫn phe như cũ. Chơi lại: năm nhất mới từ đầu, Phong giữ cấp và kỹ năng.`,
+    [['CHƠI TIẾP', () => {}, true], ['CHƠI LẠI (giữ cấp & kỹ năng Phong)', () => { const k = { lv: save.lv.phong, skills: save.skills, rageMove: save.rageMove }; save = freshSave(); save.lv.phong = k.lv; save.skills = k.skills; save.rageMove = k.rageMove; persist(); applyYear(); enterHub(); }]]);
 }
 function alumIn() { // cựu học sinh về giúp trong trận lớn
   const a = battle.alum.a; battle.alum = null; const sty = STYLE[a.style] || STYLE.fast;
   const f = new Fighter({ team: 0, lt: true, name: a.name, x: DOOR_IN[0], z: DOOR_IN[1], face: Math.PI, st: scaleSt(ltStats(sty.base, soldierStats()), 1.3), atks: ['b_jab', 'b_kick'], cd: [.9, 1.5],
-    look: { ...(HEROES[a.id] ? HEROES[a.id].look : LOOK_PLAYER), hair: a.hair, band: BAND } });
+    look: { ...(a.look || (HEROES[a.id] ? HEROES[a.id].look : LOOK_PLAYER)), hair: a.hair, band: BAND } });
   f.makeLabel(`${a.name} · cựu HS`, '#9fd0ff'); f.say('Đàn anh về đây! Đứa nào bắt nạt Hắc Long?', true); banner(`${a.name} (cựu học sinh) về giúp!`, 2);
 }
 const HK_AT = [-5, 5];
@@ -5232,5 +5266,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = {
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; },
-  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, alumIn, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
+  get battle() { return battle; }, get save() { return save; }, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, alumIn, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };
