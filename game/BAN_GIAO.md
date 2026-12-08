@@ -587,6 +587,14 @@
 - Đội tướng to hơn: `sqCap` tướng 6 + 2/3 cấp (tối đa 20), Phong 6 + … (tối đa 12); đội mới: Phong 6, bạn cùng lớp 4, lớp mới vào phe 4.
 - Đo (đủ lính): ĐÔNG ta 36 · địch trên sân 23–68 · GDTX ~128 địch cả màn; VỪA ta 28; GỌN ta 20.
 
+## 91. Lính bám theo lỏng + đội hình cụm, bản đồ nhỏ trong trận, mục tiêu chính
+- `formOff(f)`: trong trận, lính rảnh đứng thành vòng cung phía sau–hai bên người dẫn (tướng của đội; cận vệ và đồng minh theo Phong), 5 người một hàng, cách 1,6–2,2 m + 1,15 m mỗi hàng, xoay theo hướng người dẫn. `f.fi` = số thứ tự trong đội (gán ở `allyTargets`). Tướng đứng sát Phong (SLOTS ×0,8). Ngoài trận giữ `slotOff` cũ.
+- `follow`: vùng đệm – chỉ đi khi lệch chỗ > 3 m, tới < 1,2 m hoặc bị chen 2,5 giây thì đứng yên (`f.flw`, `f.flwT`).
+- `allyTargets`: lính chỉ nhận địch trong 11 m quanh người dẫn (tướng 14 m quanh Phong), trừ lệnh DỒN ĐẦU GẤU. Phong đi xa thì lính bỏ mục tiêu và theo.
+- Đo: đứng yên lính cách người dẫn TB 2,5 m, xa nhất ~5 m (trước ~13 m); chỉ 2–3 người còn đi lại.
+- `miniStep` vẽ `<canvas id="mini">` (góc phải, dưới số quân) mỗi 0,12 giây: xanh quân ta, đỏ địch, cam phó tướng, vàng trùm, trắng Phong.
+- `mainGoal()` + `#goalBar` (dưới nút VỀ NHÀ, ngoài sân): giữ lớp đang bị đánh → giành lại → lớp chưa thu phục khối thấp nhất → Long → trường ngoài kế tiếp → GDTX. Bấm thì mũi tên vàng (`goalArrow`) chỉ hướng 12 giây, hiện số mét.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
