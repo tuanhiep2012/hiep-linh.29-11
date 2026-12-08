@@ -455,6 +455,22 @@
   7. Phong cõng Kính (`cs.k = 'carry'`) tự đi tới phòng y tế (−6,9; 17,6), màn đen "Phòng y tế chật kín…", rồi bảng tổng kết thiệt hại (`gdxAfter`).
 - Trong lúc có cảnh (`save.gdx.scene`): không có học sinh đi lại, không có đầu gấu gây sự, không bị chặn đòi khu.
 
+## 79. Vai Bão, tướng thua trong vụ tập kích, buổi họp sân thượng
+- **Sửa lỗi từ mục 76:** hàm `allyTroops` bị xoá nhầm, làm lỗi trận ngoài trường có trường đồng minh và trận cuối. Đã đặt lại hàm ngay trên `allyMember`.
+- **Bão là nạn nhân cũ của GDTX:**
+  - Chuyện ở bài 2: năm lớp 12 Bão bị băng GDTX của Hổ "Sẹo" phục trong hẻm. Trận "một chọi mười" trong hẻm giờ là quân GDTX.
+  - Tới buổi họp sân thượng Bão xuất hiện và chỉ điểm yếu 4 tướng GDTX cùng lối tắt qua đường tàu (`save.gdx.bao`).
+  - Trận cuối: Bão ra trận cùng phe mình (`battle.baoF`, hô "Mười năm rồi, Hổ Sẹo"), tướng GDTX yếu đi 15%.
+- **Tướng nào cũng bị thương** (`G.injId`):
+  - 3 tướng cấp cao nhất (trừ Kính) bị nhẹ 2 ngày (`G.meet`), số còn lại nặng 3 ngày.
+  - Trong hồi tưởng, tối đa 4 tướng cùng Kính giữ cổng. Thông báo "X GỤC!" từng người. Thêm tướng GDTX vào ở giây 9, 17 và 26; sau giây 30 tướng phe mình lần lượt bị hạ.
+  - Lúc Phong về, các tướng nằm trong sân có tên (`gdxH`). Lại gần bấm J nghe mỗi người một câu (`GDX_HL`).
+- **Họp sân thượng `gdxMeet`** (ngày sau vụ tập kích, tự chạy khi vào trường, `gdxMeetDue`):
+  - Màn đen "CHIỀU HÔM SAU – Sân thượng", khung phim. Các tướng bị nhẹ đứng băng bó (thiếu người thì lấy thêm, Kính sau cùng).
+  - Ba ý kiến: đòi đánh ngay, muốn bỏ, trách Phong vắng mặt.
+  - Phong chọn nhận lỗi / hứa trả thù / giữ bình tĩnh (`gdxMeetPick`), mỗi cách làm trung thành từng người lên xuống khác nhau.
+  - Bão bước lên kể chuyện cũ và đưa kế hoạch → `save.gdx.met`. Sau đó vẫn là các trường tự tìm tới vào ngày `rec`.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
