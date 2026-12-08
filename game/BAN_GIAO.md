@@ -259,6 +259,15 @@
      - Chủ nhật `partyMenu` (nút giờ): mỗi trà sữa/bánh mì +4 mọi lớp.
      - Cửa lớp phe mình (`baseDoorMenu`) có việc nhờ, phân xử, tặng quà +8 (`giftCls`).
 
+60. **Chiến dịch ra phố (sau khi hạ Long)**:
+   - Vào chiến dịch: vòng vàng ngoài cổng `OUT_AT` (`outHub`) → `campMenu`. `CAMP` gồm 3 trường, mỗi trường 3 bước lưu ở `save.camp[trường]` (0..3); bước nào thua thì đánh lại bước đó.
+   - Các bước:
+     - Bước 1 phá cổng, bước 2 chiếm sân: trận thường, kẻ cầm đầu là `g1`/`g2`.
+     - Bước 3 `duelOnly`: `invBossDuel` gọi ngay, Phong tay đôi tới hết máu, quân mình đứng xem.
+     - Hạ đủ 3 trường → `CAMP_FIN` (Cầu Sắt, `tdEnd`): đánh quân rồi tay đôi trùm. Thắng thì `save.campFin = 1`, màn kết finale.
+   - Bản đồ: `OUTW` (`buildOut`, sơn lại theo trường bằng `outPaint`). `outCls(k, step)` dựng lớp đối thủ với `place` (bounds lấy từ `bPlace`); kết quả xử lý ở `finishOut`.
+   - Hạ một trường: `save.inv.beat[trường] = 3` (thôi kéo tới cổng). `outAllies()` cho trùm trường đó + 2 đàn em đánh cùng (cả khi giữ trường). Danh hiệu: `titleOf` dùng `CAMP_T` / 'Bá vương cả quận'. Ở nhà không có rủi ro.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
