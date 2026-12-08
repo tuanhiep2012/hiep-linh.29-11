@@ -286,6 +286,16 @@
     - Giữ nguyên thứ trong tuần (thứ 7 nửa ngày, chủ nhật nghỉ, liên hoan), bầu trời đổi màu theo buổi, bảng tin đầu ngày.
     - Mỗi tướng chỉ được điều đi đánh úp 1 lần mỗi ngày (`save.busy`).
 
+64. **Map mới: khu phố quanh trường + mỗi trường ngoài một kiểu, địa hình nhẹ**
+    - Khu phố (nằm trong HUB, `buildStreet`, rect `STREET_RECTS`): đi qua ngõ giữa Quán chè và Net ra đường liên trường (z 32–44), có ngõ nam và ba ngõ hẻm. `ROADS` là các đầu đường: Bến Sông ở phía tây (bờ sông), Kỹ Thuật ở phía đông (xưởng), Thiết Lĩnh ở phía nam (tường đá), Cầu Sắt ở đường tàu.
+    - `streetHub()` (gọi trong `enterHub`, chỉ khi `campOpen`): đặt vòng ở đầu đường (`roadMenu`: tiến đánh bước tiếp hoặc đánh úp), và đặt phó thủ lĩnh cần đánh tiếp của mỗi trường đứng trong ngõ cùng 2 đàn em (`streetLts`). Lại gần bấm J để đánh úp. Phong tự đi thì đánh ngay trên đường liên trường (`c.street` → trận trong HUB, `hubFight`).
+    - Sân trường ngoài: `buildThemes()` dựng 4 khung cảnh trong OUTW; `outPaint(c)` bật khung của trường đang đánh (`OUT_THEME`), đổi màu nền và trời, gộp va chạm.
+      - Bến Sông: bến cá, sông sau cổng, vũng nước.
+      - Kỹ Thuật: xưởng, máy móc, lốp xe, vũng dầu.
+      - Thiết Lĩnh: tường đá thấp chia sân thành lối hẹp, tảng đá.
+      - Cầu Sắt: đường tàu, trụ cầu, container.
+    - Địa hình: thùng hoặc pallet đổ khi có người văng trúng (`knockDesk` giờ dùng `W.desks` cho cả ARENA lẫn OUTW). Vũng nước/dầu (`W.slick`): đi chậm 25%, bị đánh thì trượt xa ×1.7 (hiện "TRƯỢT!").
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
