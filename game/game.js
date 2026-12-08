@@ -2804,7 +2804,7 @@ function stepDuels(dt) {
       const m = fighters.filter((o) => o.team === 1 && !o.dead && !o.boss && !o.lt && !D.set.has(o) && o.state !== 'down').sort((a, b) => dc(a) - dc(b))[0];
       if (m) { D.set.add(m); popup(m.pos.clone().setY(2.4), 'CHƠI BẨN!', 'big'); m.say('Đại ca, em giúp!', true); fury(); }
     }
-    if (player.hp <= D.hp0 / 2) endDuel(false);
+    if (D.full ? player.hp <= 1 : player.hp <= D.hp0 / 2) endDuel(false); // tay đôi trùm–trùm: hết máu mới thua
   }
   const m = battle.mini;
   if (m) {
@@ -3124,7 +3124,7 @@ function invBossDuel() { // hết đợt 2: trùm trường ngoài ra mặt, th�
 function tdPhong(msg) {
   const T = battle.td, boss = T.boss; T.stage = 'phong'; boss.duelWith = null; if (T.L) T.L.duelWith = null;
   player.hp = Math.max(player.hp, player.maxHp * .6); // hít một hơi trước khi vào vòng
-  startDuel(boss); battle.duels--; banner(msg, 2.6);
+  startDuel(boss); battle.duel.full = true; battle.duels--; banner(msg, 2.6);
 }
 function stepTd(dt) {
   const T = tdOn(); if (!T) return;
@@ -3135,7 +3135,7 @@ function stepTd(dt) {
   if (L.hp <= L.maxHp * .2) { // Long gục: Phong vào vòng
     L.benched = true; L.aggr = false; L.target = null; L.say('…Phong. Giao cho mày.', true); dropRing('duel');
     T.boss.hp = Math.min(T.boss.maxHp, T.boss.hp + T.boss.maxHp * .3);
-    tdPhong(`LONG GỤC! ${T.boss.name} quay sang Phong – tay đôi tiếp, thua là mất trường!`);
+    tdPhong(`LONG GỤC! ${T.boss.name} quay sang Phong – tay đôi tiếp đến khi một bên gục!`);
   }
 }
 function finishInvasion(win) {
