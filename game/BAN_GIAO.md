@@ -300,6 +300,23 @@
     - Phong bị đánh lén trong sân (`ambush`), bị phục kích ở hẻm (`alley`) hoặc khi hộ tống (`escort`): `nearHelpers(at)` lấy tối đa 2 tướng đang đi lại trong bán kính 18 (`roamers`, không tính tướng đã đi theo) và tối đa 4 lính khoẻ của các lớp phe mình có cửa lớp trong bán kính 20. Họ được xếp vào `battle.helpQ`; `helpStep` cho từng người chạy vào từ mép bãi đánh (tướng sau khoảng 4 giây, lính sau khoảng 6 giây) kèm câu hô. Thắng thì tướng tới giúp được +1 tim và +3 trung thành; bảng kết thúc có dòng 🤝.
     - Tướng bị trường khác đánh úp (`rivalAmb`): 55% có một tướng cùng khối đi ngang vào giúp (cơ hội thắng +15% + cấp/100, cả hai +2 trung thành khi thắng). Nếu không, 60% có lính một lớp cùng khối xông vào đỡ (+10%). Có người giúp mà vẫn thua thì chỉ 1 lính bị thương.
 
+66. **Tướng bị thương nặng/nhẹ, sổ thù và báo thù**
+    - `save.inj[id] = { sev: 'light' | 'heavy', left }`, hàm `injure(id, sev, grp, name)`.
+      - Nhẹ: −15% máu (`battleStats`); hết sau trận kế tiếp tướng đó đánh, hoặc sang ngày mới.
+      - Nặng: nằm y tế 2 ngày (có phòng y tế: 1); `heroFit(id)` = false nên không ra trận, không tự tập, không đi lại trong sân, không được điều đi.
+      - Phòng y tế "trông 1 buổi" chữa hết cho cả tướng.
+    - Nguồn chấn thương:
+      - Tướng bị hạ trong trận (ghi vào `battle.heroDown`, kẻ ra đòn lấy từ `lastBy`): trận lớn có 15% (thua: 25%) bị nặng, còn lại khoảng 40% bị nhẹ; trận ngoài sân chỉ bị nhẹ (40%).
+      - Bị trường khác đánh úp mà thua: nặng; có người giúp thì chỉ nhẹ.
+      - Điều tướng đi đánh úp mà hụt: 30% bị nhẹ.
+    - Sổ thù `save.grudge [{ id, grp, name, ok, pen }]`: ghi khi bị thương nặng (grp là lớp hoặc trường).
+      - Đánh grp đó khi tướng ấy có trong đội: `revengeStart` cho tướng +20% sức đánh, quân mình +10 sĩ khí, hiện banner PHẪN NỘ.
+      - Thắng thì báo được thù (chỉ tính thù có từ trước trận, `battle.preG`): có mặt tận tay thì +10 trung thành và +1 tim; không có mặt thì +5.
+      - Giao tướng khác đi báo thù hộ: `grudgeMenu` → `grudgePick` → `grudgeSend` (1 buổi, mỗi tướng 1 lần/ngày). Nếu kẻ thù là phó thủ lĩnh thì hắn nằm nhà.
+      - `injTick`: khỏi rồi mà quá 5 ngày chưa báo thù thì −5 trung thành mỗi ngày, tối đa −20.
+    - Địch cũng báo thù: thắng trường ngoài (trận chinh phạt hoặc đánh úp) thì `save.foeG[trường] = ngày + 7`. Khi đó `rivalAmb` tăng tỉ lệ từ 20% lên 35% và ưu tiên trường đang ôm thù.
+    - Menu đồng hồ có mục "📕 SỔ THÙ & THƯƠNG BINH". Màn chọn đội báo tướng đang nằm y tế và tướng đang phẫn nộ.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
