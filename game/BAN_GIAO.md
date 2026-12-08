@@ -561,6 +561,13 @@
 - `repTasks()` tính việc từ tình hình: lớp bị đánh/bị chiếm, giặc tới cổng, việc lớp nhờ (tự đi / giao nhanh 3 tướng qua `creqGive` / chọn tướng khác), phân xử, học sinh bị bắt nạt, giúp phe khác, thương binh, sổ thù, nội gián, liên hoan chủ nhật. Sắp theo độ gấp (u3 đỏ nháy, u2 cam). Việc đã thấy trong ngày mà biến mất → hiện ✔ xong (`save.repSeen`).
 - Bản tin tách theo emoji đầu câu thành thẻ nhóm `REP_CAT` (Trận & phe / Quân số / Các lớp / Tin mật / Khác), tin nguy hiểm (`REP_HOT`) tô đỏ lên đầu. Đã thêm emoji cho mấy tin thiếu (😞 ⚖ 📢 🛡). Lớp CSS thẻ tin là `.ncard` (tránh trùng `.card` toàn cục).
 
+## 87. Đánh theo màn, tướng ở lại giữ cửa
+- Trường ngoài: bấm XUẤT QUÂN là đánh liền các màn còn lại (phá cổng → chiếm sân → nhà chính → tay đôi trùm). `finishBattle` thắng màn chưa cuối → `chainWin()`: lưu `save.camp`, chọn tướng còn trên sân máu thấp nhất ở lại (`chainStay`), thoại + cineCard, `startBattle` màn sau. Cả chuyến chỉ tốn 1 buổi (passSlot ở màn cuối).
+- Lớp trong trường (chưa thu phục, `chainOk`): khối 10–11 đánh 2 màn (hành lang → trong lớp), khối 12 và Long 3 màn (cầu thang → hành lang → trong lớp). Màn phụ do `clsStage(c, st)` dựng trên sân HUB (place), trùm màn là "Chốt chặn/Đàn anh <lớp>", ít quân (`qMul`). Tiến độ lưu `save.chain = {k, st}`; thua thì lần sau đánh tiếp từ màn đó. `selGo` gọi `chainFirst(selCls)`.
+- `teamNow()` = đội hình trừ người đang giữ cửa (dùng trong `startBattle`, `sqPlan`). Không còn ai để lại → màn sau `noGuard`: +25% quân địch và địch tạt sườn.
+- Giữa màn: máu Phong giữ lại +30% (`chainAcc.php`). Thương binh, kinh nghiệm lính, danh tiếng các màn gộp vào trận cuối (`chainEnd`). Thắng cả chuyến thì người giữ cửa +30 kinh nghiệm, +1 tim (ghi vào bản tin qua `dayNote`).
+- Đánh úp phó thủ lĩnh: không còn bỏ qua bước; màn đó vắng hắn (`away`, trùm màn là "Đàn anh <trường>", ít quân). `campNext` giờ luôn là màn kế tiếp.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
