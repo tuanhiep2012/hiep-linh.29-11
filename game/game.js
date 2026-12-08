@@ -5912,12 +5912,15 @@ function openBoard() {
 function closeBoard() { if (mode !== 'board') return; show('board', false); mode = 'hub'; setHud('hub'); }
 $('pheBtn').onclick = openBoard;
 $('armyBtn').onclick = () => openArmy();
+$('zoomIn').onclick = () => zoomBy(-.1); $('zoomOut').onclick = () => zoomBy(.1);
+addEventListener('wheel', (e) => { if (['hub', 'battle', 'base'].includes(mode) && !e.target.closest('#army,#board,#npcMenu')) zoomBy(e.deltaY > 0 ? .1 : -.1); }, { passive: true });
 $('timeBtn').onclick = () => { if (mode === 'hub') timeMenu(); };
 $('homeBtn').onclick = () => homeAsk();
 $('boardClose').onclick = closeBoard;
 $('facBtn').onclick = () => { closeBoard(); facMenu2(); };
 $('prompt').onclick = () => { if (mode === 'base') { baseAct(); return; } if (mode === 'hub') pressed.t_act = true; }; // chạm dòng nhắc = bấm J (mọi chỗ: cầu thang, quán, cửa lớp…)
 function onKeyUI(code) {
+  if (['Equal', 'NumpadAdd', 'Minus', 'NumpadSubtract'].includes(code) && mode !== 'title') { zoomBy(code === 'Equal' || code === 'NumpadAdd' ? -.1 : .1); return; }
   if (code === 'KeyB' && mode === 'hub') { openArmy(); return; }
   if ((code === 'KeyB' || code === 'Escape') && mode === 'army') { closeArmy(); return; }
   if (mode === 'talk') { if (['KeyJ', 'KeyE', 'Enter', 'Space', 'KeyZ'].includes(code)) talkNext(); else if (code === 'Escape') talkNext(true); return; }
@@ -5950,11 +5953,25 @@ setMusic(musicOn);
 
 // ---------- Camera + vòng lặp ----------
 const camPos = new V3(0, 9, 22), camLook = new V3(0, 1, 12);
+// ---------- Dễ thấy Phong: vòng sáng dưới chân (luôn hiện, xuyên qua người khác) + phóng to/thu nhỏ camera ----------
+let camZoom = clamp(+localStorage.getItem('bvZoom') || 1, .6, 1.6);
+function zoomBy(d) { camZoom = clamp(Math.round((camZoom + d) * 10) / 10, .6, 1.6); localStorage.setItem('bvZoom', camZoom); popup && player && popup(player.pos.clone().setY(2.6), `ZOOM ${Math.round(100 / camZoom)}%`, 'blk'); }
+const meRing = new THREE.Group(); meRing.renderOrder = 5; scene.add(meRing);
+{ const mk = (r0, r1, op) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 40), new THREE.MeshBasicMaterial({ color: 0xffdf3a, transparent: true, opacity: op, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.renderOrder = 5; meRing.add(m); return m; };
+  meRing.userData.o = mk(.72, .94, .95); meRing.userData.g = mk(.3, .72, .25); }
+function meStep(t) {
+  const P = player, on = !!P && !P.dead && P.g && P.g.visible !== false && !['title', 'end'].includes(mode) && !(cs && cs.k === 'glide');
+  meRing.visible = on; if (!on) return;
+  const k = 1 + Math.sin(t * 5) * .08; meRing.position.set(P.pos.x, (P.pos.y || 0) + .05, P.pos.z); meRing.scale.set(k, 1, k);
+  meRing.userData.o.material.opacity = .75 + Math.sin(t * 5) * .2;
+}
 function updateCamera(dt) {
+  meStep(performance.now() / 1000);
   const tp = cs && cs.cam ? cs.cam : player.pos;
   const far = !inFight(); // ngoài sân: camera cao, xa hơn để thấy các dãy nhà
   const crowd = far ? 0 : Math.min(5, onField() / 12); // trận càng đông camera càng lùi xa
-  camPos.lerp(new V3(tp.x > 26 && !player.fl ? tp.x + 3 : tp.x < -29 ? tp.x - 2 : player.fl && Math.abs(tp.x) > 17 ? tp.x * .5 : tp.x * .85, far ? 15 : 11.5 + crowd, tp.z + (far ? 18 : 14 + crowd * 1.2)), 1 - Math.exp(-5 * dt));
+  camPos.lerp(new V3(tp.x > 26 && !player.fl ? tp.x + 3 : tp.x < -29 ? tp.x - 2 : player.fl && Math.abs(tp.x) > 17 ? tp.x * .5 : tp.x * .85, (far ? 15 : 11.5 + crowd) * camZoom, tp.z + (far ? 18 : 14 + crowd * 1.2) * camZoom), 1 - Math.exp(-5 * dt));
   camLook.lerp(new V3(tp.x * .9, 1 + tp.y * .8, tp.z), 1 - Math.exp(-6 * dt));
   camera.position.copy(camPos);
   if (shake > 0) camera.position.add(new V3(rand(-1, 1), rand(-1, 1), 0).multiplyScalar(shake * .35));

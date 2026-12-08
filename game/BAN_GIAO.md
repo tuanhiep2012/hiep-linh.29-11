@@ -528,6 +528,15 @@
   - Lượt trong ngày lưu ở `save.army = { d, heal, cheer }`, có trong phần nạp save.
   - Phòng y tế vẫn giữ nút "trông 1 buổi chữa hết".
 
+## 83. Dễ thấy Phong: vòng sáng dưới chân + phóng to/thu nhỏ camera
+- **Vòng sáng (`meRing`, `meStep`):**
+  - Vòng vàng nhấp nháy dưới chân Phong, nằm thẳng trong `scene` nên hiện ở mọi world, cả trong trận lẫn khi đi dạo.
+  - `depthTest: false`: người khác hay vật cản đứng đè lên thì vẫn thấy vòng.
+  - Ẩn khi: màn tiêu đề, màn kết, cảnh camera lướt, hoặc Phong đã gục.
+- **Zoom (`camZoom`, `zoomBy`):**
+  - Mức 0,6–1,6, nhân vào độ cao và khoảng lùi của camera trong `updateCamera`. Lưu ở `localStorage.bvZoom`.
+  - Điều khiển: phím `+`/`=` phóng to, `-` thu nhỏ; con lăn chuột; nút ＋/－ ở mép trái màn hình (`#zoomBtns`).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
