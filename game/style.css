@@ -186,6 +186,13 @@ button{font-family:inherit;cursor:pointer}
 #teamSel .row.sold{max-width:720px;width:100%;background:rgba(0,0,0,.55);border:2px solid #3a3a3a;padding:6px 10px;box-sizing:border-box;margin-bottom:8px}
 #timeBtn{position:absolute;left:50%;top:10px;transform:translateX(-50%);pointer-events:auto;font-weight:900;font-size:14px;padding:6px 12px;background:rgba(0,0,0,.6);color:#ffdf3a;border:2px solid #ffdf3a}
 #armyBtn{position:absolute;right:14px;top:94px;pointer-events:auto;font-weight:900;font-size:12px;padding:5px 10px;background:rgba(0,0,0,.6);color:#9fffb0;border:2px solid #9fffb0}
+#mapBtn{position:absolute;right:14px;top:128px;pointer-events:auto;font-weight:900;font-size:12px;padding:5px 10px;background:rgba(0,0,0,.6);color:#ffd27a;border:2px solid #ffd27a}
+#areaTag{position:fixed;left:50%;top:118px;transform:translateX(-50%);pointer-events:none;font-weight:900;font-size:18px;letter-spacing:2px;color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;opacity:0;transition:opacity .6s;z-index:5}
+#areaTag.on{opacity:.9}
+#bigMap{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:40;pointer-events:auto}
+#bigMap.on{display:flex}
+#bigMap canvas{max-width:94vw;max-height:84vh;border:3px solid #ffd27a;background:#1d2a1d;image-rendering:pixelated}
+#bigMap .mapH{color:#ffd27a;font-weight:900;margin-top:8px;font-size:14px}
 #homeBtn{position:absolute;left:50%;top:46px;transform:translateX(-50%);pointer-events:auto;font-weight:900;font-size:12px;padding:4px 10px;background:rgba(0,0,0,.6);color:#9fe8ff;border:2px solid #9fe8ff}
 
 /* Điện thoại xoay ngang (màn thấp): thu nhỏ chữ, nút, menu */
@@ -199,6 +206,8 @@ button{font-family:inherit;cursor:pointer}
   #pheBtn{font-size:12px;padding:5px 9px;top:6px;right:10px}
   #musBtn{top:40px;font-size:11px;padding:3px 7px;right:10px}
   #armyBtn{top:68px;font-size:10px;padding:3px 7px;right:10px}
+  #mapBtn{top:94px;font-size:10px;padding:3px 7px;right:10px}
+  #areaTag{top:80px;font-size:13px}
   #enemyCount{font-size:13px;top:8px}#allyCount{font-size:11px;top:26px}
   #prompt{font-size:13px;padding:6px 12px;bottom:26%}
   #stickBase{left:max(18px,env(safe-area-inset-left));bottom:14px;width:110px;height:110px}

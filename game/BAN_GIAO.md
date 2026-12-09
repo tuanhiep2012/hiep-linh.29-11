@@ -681,6 +681,17 @@
 - **Bảng lịch** `calView()` (nút 🕒 → 📅 LỊCH NĂM HỌC): mốc đã qua ✓, đang diễn ra ▶, ⭐ mốc cốt truyện, ⏩ hoãn từ tuần nào và lý do, ✖ huỷ (gạch ngang). CSS `.calV/.calR` trong style.css. Báo cáo sáng ghi khi lịch đổi.
 - Bot kiểm: chèn mốc, hoãn 20/11, trường đóng 2 ngày, lễ trao cờ lùi sau ngày mở cửa, cắm trại cả quận, tổng kết "Năm bá vương cả quận" và phản ứng khai giảng. Không lỗi trang.
 
+## 96. Mở rộng bản đồ – đợt 1: sân trường Hắc Long (~1.5 lần)
+
+- **Khu mới** (dựng trong `buildB4`, trước `buildHub()`): vườn sau + bể nước + góc khuất (dải phía bắc z −47..−28.6), **nhà đa năng** (góc tây bắc, sân khấu, phông đỏ, băng rôn đổi chữ theo mốc năm, ghế: ngày lễ bày hàng / ngày thường xếp chồng), **căng tin trong nhà** + bếp (góc đông bắc, quầy, lửa, khói, 6 bàn ăn đổ được), **nhà xe + cổng sau + chòi bảo vệ** (dải đông x 41..56). Tường bao mới, vùng đi lại thêm vào `HUB_RECTS`.
+- **Chi tiết**: đèn đường bật buổi tối (`todSet`), poster, chậu cây, vết bẩn, xe máy/xe đạp (instanced), mái/tường trước **mờ khi Phong vào trong** (cả lúc đánh nhau trong nhà).
+- **Đồ đổ được** (`knockDesk`): người đứng gần (bán kính 1.9) mất 4 máu, bị đẩy, hiện "TRÚNG ĐỒ!".
+- **Người sinh hoạt** (`spawnLife`, kiểu `chat` có `lines`): cô bếp, học sinh ăn căng tin, bảo vệ cổng sau, nhóm trốn tiết ở góc khuất, học sinh nhà xe, nhóm tập văn nghệ; ngày lễ có khán giả ngồi kín ghế (`khan`).
+- **Trận tại chỗ**: `PLACE` 10C → nhà xe, 11A → căng tin, 11C → vườn sau, 10A → nhà đa năng. `startHubFight` có vùng `NX` (nhà xe) và `NB` (dải phía bắc). Bounds của bPlace chỉ kẹp khi trận ở sân lõi. `HANG` thêm chỗ tướng đi dạo ở khu mới. Banner/phục kích "hẻm sau" chỉ tính trong hẻm (`inAlley`).
+- **Mốc năm ở nhà đa năng**: ngày 20/11, Ngày hội trường, ngày khai mạc Hội khoẻ → `save.stageEv`; đứng trước sân khấu [J] phát biểu 1 lần/sự kiện: danh tiếng +5, lớp phe mình tình thân +2.
+- **Chỉ đường**: phím **M** / nút 🗺 BẢN ĐỒ mở bản đồ lớn (`openMap`/`drawMap`, Esc hoặc M đóng); **Tab** vẫn là bảng phe. Tên khu hiện mờ ở giữa trên khi bước sang khu mới (`#areaTag`, `areaAt`).
+- Còn lại theo thứ tự đã chốt: đợt 2 khu phố (chợ cóc, công viên + hồ, bãi phế liệu + bờ sông, quán có nội thất) → đợt 3 phòng mới trong nhà → đợt 4 bản đồ riêng 5 trường ngoài.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

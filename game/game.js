@@ -556,7 +556,8 @@ const TOD = [[0xa8d4f0, 0, 0xf4f8ff, 1.1, 0xfff4e0, 1.7, 30, 70, [-10, 14, 12]],
 const nightL = new THREE.PointLight(0xffd8a0, 0, 30, 1); scene.add(nightL); // tối: đèn đường/đèn hành lang quanh chỗ đang đánh
 function todSet() { const i = save.slot || 0, T = TOD[i], base = W === HUB ? T[0] : (W.sky || 0x9cc3e0), sky = new THREE.Color(base).lerp(new THREE.Color(T[0]), T[1]);
   scene.background.copy(sky); scene.fog.color.copy(sky); hemi.color.setHex(T[2]); hemi.intensity = T[3]; sun.color.setHex(T[4]); sun.intensity = T[5]; sun.position.set(...T[8]);
-  scene.fog.near = T[6]; scene.fog.far = T[7]; nightL.intensity = i === 4 ? 40 : 0; rain.visible = false; }
+  scene.fog.near = T[6]; scene.fog.far = T[7]; nightL.intensity = i === 4 ? 40 : 0; rain.visible = false;
+  const nt = i === 4 ? 1 : i === 3 ? .3 : 0; LAMP_M.emissive.setRGB(nt, nt * .85, nt * .55); TUBE_M.emissive.setRGB(nt * .8, nt * .85, nt * .9); for (const L of HUB.lamps) L.intensity = i === 4 ? 14 : 0; }
 function rainStep(dt) { if (nightL.intensity) nightL.position.set(camLook.x, 5, camLook.z); if (!rain.visible) return; const a = rain.geometry.attributes.position, p = a.array;
   for (let i = 0; i < p.length; i += 6) { p[i + 1] -= dt * 22; p[i + 4] -= dt * 22; if (p[i + 1] < -1) { p[i + 1] += 19; p[i + 4] += 19; } }
   a.needsUpdate = true; rain.position.set(camera.position.x, 0, camera.position.z - 8); }
@@ -1180,8 +1181,8 @@ function levelStep(f) { // tầng: 0 trệt, 1 tầng 2, 2 tầng 3. Chỉ Phong
 }
 function fadeFloors() { // tầng nằm trên Phong thì mờ đi
   const L = player ? player.fl || 0 : 0;
-  for (const k of [1, 2]) { const o = L < k ? .28 : 1; for (const m of HUB.lv[k]) if (m.material.opacity !== o) { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; } }
-  if (HUB.gymRoof) { const P = player && player.pos, inG = P && P.x < -36 && P.z < -8.5; const o = inG ? .2 : 1; HUB.gymRoof.forEach((m) => { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; }); }
+  for (const k of [1, 2]) { const o = L < k ? .28 : 1; for (const m of HUB.lv[k]) if (m.material.opacity !== o) { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; } }
+  if (HUB.gymRoof) { const P = player && player.pos, inG = P && P.x < -36 && P.z < -8.5; const o = inG ? .2 : 1; HUB.gymRoof.forEach((m) => { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; }); }
 }
 // ---------- Khu phố quanh trường: ngõ chợ → đường liên trường → lối tới 4 trường + đường tàu sang GDTX ----------
 const STREET_RECTS = [{ x0: -2.8, x1: 2.8, z0: 26, z1: 33 }, { x0: -34, x1: 34, z0: 32, z1: 44 }, { x0: -2.8, x1: 2.8, z0: 43.5, z1: 54 },
@@ -1363,7 +1364,7 @@ function buildB3(G) { // nối các dãy, lồng cầu thang, cầu thang lớn,
   for (let x = -61.5; x <= -49.2; x += .9) C.push({ x, z: -4.75, r: .4 }, { x, z: -8.2, r: .4 });
   C.push({ x: -49.3, z: -6.5, r: .9 });
   // tường bao khu thể thao
-  box(.4, 1.6, 43, 0xcfc6b8, -62.3, .8, -1, G); box(33, 1.6, .4, 0xcfc6b8, -46, .8, -22.4, G); box(28.9, 1.6, .4, 0xcfc6b8, -48.05, .8, 21, G);
+  box(.4, 1.6, 43, 0xcfc6b8, -62.3, .8, -1, G); box(26.9, 1.6, .4, 0xcfc6b8, -49.05, .8, -22.4, G); // chừa lối lên vườn sau / nhà đa năng box(28.9, 1.6, .4, 0xcfc6b8, -48.05, .8, 21, G);
   box(.4, 1.6, 4, 0xcfc6b8, -29.8, .8, -20.5, G);
   for (const z of [-20, -6, 8]) { box(1.4, 1.2, 1.4, 0x9d958a, -31, .6, z, G); box(1.2, 1.4, 1.2, 0x3f7a2f, -31, 1.8, z, G); C.push({ x: -31, z, r: .8 }); } // bồn cây
   plane(4, .7, textTex('KHU THỂ THAO', '#2a8a5a', '#fff', 96, 16), -29.9, 2.2, 18.7, G).rotation.y = -Math.PI / 2;
@@ -1378,6 +1379,209 @@ function buildB3(G) { // nối các dãy, lồng cầu thang, cầu thang lớn,
   C.push({ x: -16, z: 11, r: 1 });
   HUB.hallRing = new THREE.Mesh(new THREE.RingGeometry(2, 2.3, 32), new THREE.MeshBasicMaterial({ color: 0xffdf3a, transparent: true, opacity: .7, side: THREE.DoubleSide, depthWrite: false }));
   HUB.hallRing.rotation.x = -Math.PI / 2; HUB.hallRing.position.set(-16, .05, 11); HUB.hallRing.visible = false; G.add(HUB.hallRing);
+  buildB4(G);
+}
+// ---------- Mở rộng đợt 1: vườn sau + bể nước, nhà đa năng + sân khấu, căng tin trong nhà + bếp, nhà xe + cổng sau ----------
+const LAMP_M = new THREE.MeshLambertMaterial({ color: 0xfff2c0, emissive: 0x000000 }), TUBE_M = new THREE.MeshLambertMaterial({ color: 0xf4f8ff, emissive: 0x000000 });
+HUB.lamps = []; HUB.roofs = []; HUB.desks = []; HUB.steam = []; HUB.flames = [];
+const AREAS = [ // [tên khu, x0, x1, z0, z1] – khu đầu tiên chứa Phong là khu đang đứng
+  ['NHÀ ĐA NĂNG', -60, -40, -46.5, -31.5], ['CĂNG TIN', 37, 53, -46.5, -34.5], ['NHÀ XE · CỔNG SAU', 41, 57, -29, 23.2],
+  ['VƯỜN SAU · BỂ NƯỚC', -28, 28.9, -48, -28.4], ['LỐI SAU NHÀ THỂ CHẤT', -62.5, -28, -48, -21.3], ['NHÀ THỂ CHẤT', -60, -36, -21, -9],
+  ['KHU THỂ THAO', -62.5, -29, -22.5, 21], ['HẺM SAU', 28.9, 41, -48, 23.2], ['SÂN TRƯỜNG', -22, 22, -22, 20.6], ['PHỐ TRƯỚC CỔNG', -22, 22, 20.6, 26 + SZ + .5],
+  ['NGÕ CHỢ', -3, 3, 26 + SZ, 32 + SZ], ['ĐƯỜNG LIÊN TRƯỜNG', -34, 34, 32 + SZ, 44 + SZ], ['NGÕ HẺM', -40, 40, 43.5 + SZ, 60 + SZ]];
+const areaAt = (x, z) => { for (const A of AREAS) if (x >= A[1] && x <= A[2] && z >= A[3] && z <= A[4]) return A[0]; return null; };
+function instB(geo, mat, L) { // InstancedMesh: L = [[x, y, z, ry, màu?]]
+  const m = new THREE.InstancedMesh(geo, mat, L.length), o = new THREE.Object3D();
+  L.forEach((a, i) => { o.position.set(a[0], a[1], a[2]); o.rotation.set(0, a[3] || 0, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); if (a[4] != null) m.setColorAt(i, new THREE.Color(a[4])); });
+  if (m.instanceColor) m.instanceColor.needsUpdate = true; m.frustumCulled = false; return m;
+}
+function buildB4(G) {
+  const C = HUB.colliders, flat = (w, d, c, x, z, y = .012) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), typeof c === 'number' ? lam(c) : c); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); G.add(m); return m; };
+  HUB_RECTS.push({ x0: -61.8, x1: 56, z0: -47, z1: -28.6 }, { x0: -35.6, x1: -30.2, z0: -29, z1: -21.3 }, { x0: 28.9, x1: 33.4, z0: -29, z1: -15.5 },
+    { x0: 41, x1: 56, z0: -29, z1: 22.7 }, { x0: 33, x1: 42, z0: 19.4, z1: 22.7 });
+  const colLine = (x0, z0, x1, z1, r = .4) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(L / (r * 1.5))); for (let i = 0; i <= n; i++) C.push({ x: x0 + (x1 - x0) * i / n, z: z0 + (z1 - z0) * i / n, r }); };
+  const wall = (x0, z0, x1, z1, h, mat, gap, col = true) => { // tường thẳng theo trục x hoặc z, gap = [a, b] khe cửa theo trục đó
+    const ax = Math.abs(x1 - x0) > Math.abs(z1 - z0), a0 = ax ? x0 : z0, a1 = ax ? x1 : z1, out = [];
+    for (const [a, b] of gap ? [[a0, gap[0]], [gap[1], a1]] : [[a0, a1]]) { if (b - a < .05) continue;
+      const m = ax ? box(b - a, h, .3, mat, (a + b) / 2, h / 2, z0, G) : box(.3, h, b - a, mat, x0, h / 2, (a + b) / 2, G); out.push(m);
+      if (col) ax ? colLine(a, z0, b, z0) : colLine(x0, a, x0, b); }
+    return out; };
+  const lamp = (x, z, light) => { box(.16, 4.2, .16, 0x4a4a4a, x, 2.1, z, G); box(.9, .1, .1, 0x4a4a4a, x + .4, 4.15, z, G); const h = new THREE.Mesh(new THREE.BoxGeometry(.5, .18, .3), LAMP_M); h.position.set(x + .8, 4.05, z); G.add(h);
+    C.push({ x, z, r: .25 }); if (light) { const L = new THREE.PointLight(0xffd8a0, 0, 16, 1.4); L.position.set(x + .8, 3.8, z); G.add(L); HUB.lamps.push(L); } };
+  const tree = (x, z, k = 'bang', s = 1) => {
+    if (k === 'bang') { box(.8 * s, 3.4 * s, .8 * s, 0x5a3a1e, x, 1.7 * s, z, G); for (const [w, y, c] of [[5.6, 3.6, 0x3f7a2f], [4.4, 4.5, 0x4a8a36], [3, 5.3, 0x569a3e]]) box(w * s, .9 * s, w * s, c, x, y * s, z, G); }
+    else if (k === 'phuong') { box(.6 * s, 3 * s, .6 * s, 0x6a4a2a, x, 1.5 * s, z, G); box(4.2 * s, 1.2 * s, 4.2 * s, 0x4a8a3a, x, 3.4 * s, z, G); box(3.4 * s, .8 * s, 3.4 * s, 0x5a9a42, x, 4.3 * s, z, G);
+      for (let i = 0; i < 9; i++) box(.5 * s, .3 * s, .5 * s, 0xe0402a, x + rand(-1.8, 1.8) * s, (3.9 + rand(0, .9)) * s, z + rand(-1.8, 1.8) * s, G); }
+    else { box(.35, 5, .35, 0x8a7a5a, x, 2.5, z, G); for (let i = 0; i < 5; i++) { const l = box(2.4, .1, .5, 0x3f8a3a, x, 5, z, G); l.rotation.y = i * 1.25; l.rotation.z = .25; } }
+    C.push({ x, z, r: .6 * s });
+  };
+  const desk = (g, x, z, r) => { g.position.set(x, 0, z); G.add(g); const col = { x, z, r }; C.push(col); HUB.desks.push({ g, col, down: false, home: [x, z] }); };
+  const fade = (rect, ms) => { const L = ms.flat(); for (const m of L) m.material = m.material.clone(); HUB.roofs.push({ rect, ms: L }); };
+  // --- tường bao mới: rêu phong phía bắc, phía đông có cổng sau ---
+  const moss = lam({ map: pixTex(32, 16, (g, w, h) => { g.fillStyle = '#c9c0a8'; g.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { g.fillStyle = pick(['#6f8a4a', '#5a7a3a', '#8a9a6a', '#a8a088']); g.fillRect(rand(0, w) | 0, (h - rand(0, h) ** 1.4 / 2) | 0, 1 + (Math.random() * 2 | 0), 1); }
+    g.fillStyle = '#9a927e'; g.fillRect(0, 0, w, 1); }, [30, 1]) });
+  wall(-62.5, -47.6, 57, -47.6, 2.4, moss); wall(-62.3, -47.6, -62.3, -22.4, 1.6, 0xcfc6b8); wall(56.8, -47.6, 56.8, 23.1, 2.4, moss, [-3.5, 2.5]); wall(33, 23.1, 57, 23.1, 1.6, 0xcfc6b8);
+  for (const [x, z, t, c] of [[-20, -47.42, 'HẮC LONG', '#c8141d'], [-8.5, -47.42, 'CẤM HÚT THUỐC', '#2a2a2a'], [22, -47.42, 'TÙNG ♥ ???', '#2d6cdf'], [-45, -47.42, 'BÁ VƯƠNG', '#a020a0']]) { const p = plane(4, 1, textTex(t, 'rgba(0,0,0,0)', c, 128, 32), x, 1.2, z, G); p.material.transparent = true; }
+  // --- lối sau nhà thể chất + sân trước nhà đa năng (lát gạch) ---
+  const pave = lam({ map: pixTex(16, 16, (g) => { g.fillStyle = '#a49c8e'; g.fillRect(0, 0, 16, 16); g.fillStyle = '#8f887a'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 0, 1, 16); g.fillRect(8, 8, 8, 1); g.fillRect(8, 8, 1, 8); }, [17, 4]) });
+  flat(34, 2.7, pave, -45, -29.9); flat(5.4, 8, pave, -32.9, -25.2); flat(4.6, 13.6, 0x9d958a, 31.15, -22.3); flat(15, 51.7, 0x3c3c42, 48.5, -3.15, .011); flat(9, 3.4, 0x9d958a, 37.5, 21);
+  // --- VƯỜN SAU: cỏ, lối mòn, bể nước cũ, bồn hoa, cây bàng/phượng, góc khuất ---
+  flat(56.9, 16.2, 0x557f37, -.55, -39.4, .011); flat(54.6, 2, 0x9d958a, -.7, -29.6, .013);
+  for (const [w, d, x, z] of [[50, 1.8, -2, -38.2], [1.8, 7, 8, -34.2], [1.8, 6, -16, -42.2], [10, 1.8, 34, -38.6], [8, 1.8, -32, -36]]) flat(w, d, 0x8a7650, x, z, .014);
+  for (const x of [-21, -10, 10, 21]) { box(1.2, .8, .3, 0x5a3a2a, x, 1.4, -28.02, G); box(.08, 5.2, .08, 0x777777, x + 1, 2.6, -28.02, G); } // cửa sau dãy 11 + ống nước
+  for (const [x, y] of [[-16, 2.7], [-4, 2.7], [4, 5.4], [14, 2.7], [-12, 5.4], [18, 5.4]]) box(1, .7, .5, 0xdedede, x, y, -27.85, G); // cục nóng điều hoà
+  { const bx = 8, bz = -41.6; for (const [w, d, x, z] of [[6.2, .35, 0, -1.85], [6.2, .35, 0, 1.85], [.35, 3.4, -2.95, 0], [.35, 3.4, 2.95, 0]]) { box(w, 1.1, d, 0x9a968a, bx + x, .55, bz + z, G); box(w + .04, .08, d + .04, 0x5a7a3a, bx + x, 1.12, bz + z, G); }
+    const wt = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.4), new THREE.MeshLambertMaterial({ color: 0x3a6a7a, transparent: true, opacity: .85 })); wt.rotation.x = -Math.PI / 2; wt.position.set(bx, .95, bz); G.add(wt); HUB.water = wt;
+    box(.2, 1.6, .2, 0x777777, bx - 3.3, .8, bz - 1.5, G); box(.6, .1, .1, 0x777777, bx - 3.05, 1.55, bz - 1.5, G); // vòi nước
+    colLine(bx - 3, bz - 1.85, bx + 3, bz - 1.85, .45); colLine(bx - 3, bz + 1.85, bx + 3, bz + 1.85, .45); colLine(bx - 3, bz - 1.8, bx - 3, bz + 1.8, .45); colLine(bx + 3, bz - 1.8, bx + 3, bz + 1.8, .45);
+    plane(3, .5, textTex('BỂ NƯỚC – CẤM TẮM', '#2a4a5a', '#fff', 112, 18), bx, 1.6, bz + 1.9, G); }
+  for (const [x, z] of [[-6, -33], [-2, -44.2], [18, -33.5], [-22, -33]]) { box(3, .55, 1, 0xa0503a, x, .28, z, G); box(2.8, .1, .8, 0x4a3020, x, .56, z, G); for (let i = 0; i < 6; i++) box(.22, .3, .22, pick([0xe04040, 0xffd040, 0xff80c0, 0xffffff]), x - 1.1 + i * .44, .75, z + rand(-.2, .2), G); colLine(x - 1.3, z, x + 1.3, z, .5); }
+  for (const [x, z, ry] of [[-12, -35.8, 0], [2, -35.8, 0], [16, -40.5, Math.PI / 2], [-8, -45, Math.PI]]) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; G.add(g); box(2.4, .2, .7, 0x8f8f8f, 0, .55, 0, g); for (const s of [-1, 1]) box(.3, .45, .6, 0x7a7a7a, s * .9, .23, 0, g); C.push({ x, z, r: .7 }); }
+  for (const [x, z, k, s] of [[-25, -35, 'bang', 1.15], [-14, -46, 'phuong', 1], [-4, -31.5, 'cau'], [14, -46, 'bang', 1], [24, -36, 'phuong', 1.1], [-20, -42, 'bang', .9], [20, -44, 'cau'], [-30, -45, 'phuong', 1], [26, -30.5, 'cau'], [-52, -29.8, 'cau'], [-38, -45, 'bang', 1], [35, -30.5, 'phuong', .9]]) tree(x, z, k, s);
+  // góc khuất: ghế nhựa đổ, gạch, lon, xe rùa, đống lá
+  { const x = -25.5, z = -44.6; const ch = box(.5, .45, .5, 0x2d6cdf, x, .3, z, G); ch.rotation.z = 1.2; box(.9, .35, .45, 0xa04a30, x + 1.4, .18, z + .6, G); box(.9, .35, .45, 0xa04a30, x + 1.4, .53, z + .6, G);
+    for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .2, 6), lam(pick([0xd0d0d0, 0xc04030, 0x30a040]))); l.position.set(x + rand(-1, 1), .1, z + rand(-.8, .8)); l.rotation.z = Math.random() < .5 ? Math.PI / 2 : 0; G.add(l); }
+    box(1.2, .4, .7, 0x6a6a6a, x + 3.4, .45, z - .3, G); box(.1, .1, 1, 0x5a3a1e, x + 3.4, .5, z + .5, G); C.push({ x: x + 3.4, z: z - .3, r: .6 });
+    for (let i = 0; i < 4; i++) box(rand(.8, 1.4), .12, rand(.6, 1), pick([0x8a6a2a, 0x7a5a20, 0x9a7a30]), 2 + rand(-6, 6), .06, -36 + rand(-3, 3), G); }
+  for (const [x, z] of [[-20, -37.2], [-4, -37.2], [12, -37.2], [-36, -33], [33, -36]]) lamp(x, z, true);
+  // --- NHÀ ĐA NĂNG + SÂN KHẤU ---
+  { const x0 = -60, x1 = -40, z0 = -46.5, z1 = -31.5, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const hw = lam({ map: pixTex(48, 16, (g, w, h) => { g.fillStyle = '#e8dcc0'; g.fillRect(0, 0, w, h); g.fillStyle = '#b3121b'; g.fillRect(0, h - 2, w, 2); for (let x = 3; x < w - 2; x += 8) { g.fillStyle = '#3b5c7a'; g.fillRect(x, 4, 4, 6); g.fillStyle = '#7fa6c4'; g.fillRect(x, 4, 1, 2); } }, [2, 1]) });
+    const wood = lam({ map: pixTex(32, 32, (g) => { for (let y = 0; y < 32; y += 4) { g.fillStyle = (y / 4) % 2 ? '#b8865a' : '#ad7c50'; g.fillRect(0, y, 32, 4); g.fillStyle = '#946a42'; g.fillRect((y * 7) % 32, y, 1, 4); } }, [5, 4]) });
+    flat(x1 - x0, z1 - z0, wood, cx, cz, .015);
+    wall(x0, z0, x1, z0, 5.2, hw); wall(x0, z0, x0, z1, 5.2, hw); wall(x1, z0, x1, z1, 5.2, hw);
+    const sw = wall(x0, z1, x1, z1, 5.2, hw, [-46, -42]); const lint = box(4, 1.6, .3, 0xe8dcc0, -44, 4.4, z1, G);
+    const sg = plane(7, 1, textTex('NHÀ ĐA NĂNG', '#b3121b', '#ffdf3a', 160, 22), -50, 4.2, z1 + .17, G); box(4.6, .2, 1.4, 0xb3121b, -44, 3.7, z1 + .6, G); // mái che cửa
+    for (const s of [-1, 1]) { box(.3, 3.6, .3, 0xcfc2a0, -44 + s * 2.2, 1.8, z1 + 1.2, G); }
+    const rf = []; for (const s of [-1, 1]) { const r = box(x1 - x0 + 1, .3, 8.6, 0x8a3b2a, cx, 6.15, cz + s * 3.9, G); r.rotation.x = s * .42; rf.push(r); }
+    rf.push(box(x1 - x0 + 1, .4, .5, 0x6a2a1a, cx, 7.7, cz, G));
+    fade({ x0, x1, z0, z1: z1 + .6 }, [rf, sw, lint, sg]);
+    // sân khấu, phông đỏ, băng rôn, bục phát biểu, loa, cờ
+    box(18, .9, 3.6, 0x6a3a22, -50, .45, -44.5, G); box(18, .08, 3.7, 0x8a4a2a, -50, .92, -44.5, G); colLine(-59, -42.5, -41, -42.5, .45);
+    for (let i = 0; i < 3; i++) box(1.4, .3 * (i + 1), .4, 0x7a4a2a, -58, .15 * (i + 1), -42.4 + i * -.4 + 1.2, G);
+    const cur = lam({ map: pixTex(32, 8, (g) => { for (let x = 0; x < 32; x++) { g.fillStyle = x % 4 < 2 ? '#a0101a' : '#c8141d'; g.fillRect(x, 0, 1, 8); } }, [4, 1]) });
+    box(18, 4.2, .2, cur, -50, 3, -46.25, G); for (const s of [-1, 1]) box(1.6, 4.2, .4, cur, -50 + s * 8.4, 3, -45.9, G); box(18.4, .6, .5, 0xffd23a, -50, 5.1, -46.1, G);
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 24; const ct = new THREE.CanvasTexture(cv); ct.magFilter = THREE.NearestFilter;
+    HUB.stageBan = { cv, ct, m: plane(12, 1.15, ct, -50, 4.2, -46.08, G) }; stageText('');
+    box(.9, 1.15, .6, 0x7a4a2a, -46, 1.48, -43.3, G); box(.4, .3, .05, 0xffd23a, -46, 1.6, -42.98, G); // bục
+    for (const s of [-1, 1]) { box(.9, 1.5, .8, 0x1a1a1a, -50 + s * 8.6, 1.65, -43.4, G); for (const y of [1.3, 2]) { const sp = new THREE.Mesh(new THREE.CircleGeometry(.25, 10), lam(0x444444)); sp.position.set(-50 + s * 8.6, y, -42.99); G.add(sp); } }
+    for (const s of [-1, 1]) { box(.08, 3.2, .08, 0xdddddd, -50 + s * 6.6, 2.5, -45.7, G); box(1, .65, .04, s < 0 ? 0xda251d : BAND, -50 + s * 6.6 + .5, 3.7, -45.7, G); }
+    // ghế: ngày thường xếp chồng sát tường, ngày lễ bày thành hàng
+    const seat = new THREE.BoxGeometry(.5, .08, .5), back = new THREE.BoxGeometry(.5, .5, .06), leg = new THREE.BoxGeometry(.42, .42, .42), cm = lam(0xffffff), dm = lam(0x333333);
+    const rows = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 16; c++) if (c !== 7 && c !== 8) rows.push([-57.8 + c * 1.04, 0, -40.2 + r * 1.15, 0, c < 8 ? 0x2d6cdf : 0xc8141d]);
+    const gR = new THREE.Group(); G.add(gR); gR.add(instB(seat, cm, rows.map((a) => [a[0], .45, a[2], 0, a[4]])), instB(back, cm, rows.map((a) => [a[0], .72, a[2] + .22, 0, a[4]])), instB(leg, dm, rows.map((a) => [a[0], .21, a[2], 0])));
+    const stk = []; for (let i = 0; i < 6; i++) for (let k = 0; k < 7; k++) stk.push([-59.2, .45 + k * .14, -40 + i * 1.3, Math.PI / 2, i % 2 ? 0x2d6cdf : 0xc8141d]);
+    const gS = new THREE.Group(); G.add(gS); gS.add(instB(seat, cm, stk), instB(back, cm, stk.map((a) => [a[0] + .22, a[1] + .27, a[2], a[3], a[4]])));
+    HUB.hallChairs = { rows: gR, stack: gS }; gR.visible = false;
+    for (const z of [-40, -35]) box(.12, .12, 2.4, TUBE_M, -50, 4.9, z, G);
+    C.push({ x: -59.2, z: -36.8, r: .6 }, { x: -59.2, z: -39.4, r: .6 }, { x: -59.2, z: -34.2, r: .6 });
+  }
+  // --- CĂNG TIN TRONG NHÀ + BẾP ---
+  { const x0 = 37, x1 = 53, z0 = -46.5, z1 = -34.5, cx = 45, cz = -40.5;
+    const tile = lam({ map: pixTex(8, 8, (g) => { g.fillStyle = '#e8ecee'; g.fillRect(0, 0, 8, 8); g.fillStyle = '#5aa0a0'; g.fillRect(0, 0, 4, 4); g.fillRect(4, 4, 4, 4); }, [16, 12]) });
+    const cw = lam({ map: pixTex(32, 16, (g, w, h) => { g.fillStyle = '#f0e6cc'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8a23a'; g.fillRect(0, h - 4, w, 4); for (let x = 3; x < w - 3; x += 9) { g.fillStyle = '#3b5c7a'; g.fillRect(x, 3, 5, 5); } }, [2, 1]) });
+    flat(x1 - x0, z1 - z0, tile, cx, cz, .016);
+    wall(x0, z0, x1, z0, 3.8, cw); wall(x1, z0, x1, z1, 3.8, cw); const ww = wall(x0, z0, x0, z1, 3.8, cw, [-40, -37.4]);
+    const sw = wall(x0, z1, x1, z1, 3.8, cw, [41, 44.5]); const lt = [box(3.5, .9, .3, 0xf0e6cc, 42.75, 3.35, z1, G), box(.3, .9, 2.6, 0xf0e6cc, x0, 3.35, -38.7, G)];
+    const rf = [box(x1 - x0 + .6, .3, z1 - z0 + .6, 0x6a6a72, cx, 3.95, cz, G)];
+    const sg = plane(5, .9, textTex('CĂNG TIN', '#e8a23a', '#fff', 128, 24), 47.5, 3.05, z1 + .17, G); const aw = box(4.4, .15, 1.6, 0xc8141d, 42.75, 2.6, z1 + .8, G);
+    fade({ x0, x1, z0, z1: z1 + .6 }, [rf, sw, lt, sg, ww, aw]);
+    box(10, 1.05, .8, 0xd0d8dc, 47.5, .53, -42, G); box(10, .1, .9, 0x9aa4a8, 47.5, 1.08, -42, G); colLine(42.6, -42, 52.4, -42, .45);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(4, .5, .6), new THREE.MeshLambertMaterial({ color: 0xbfe0ef, transparent: true, opacity: .4 })); glass.position.set(46, 1.38, -42); G.add(glass);
+    for (let i = 0; i < 8; i++) box(.4, .14, .3, pick([0xffcc33, 0xd08040, 0xf0f0e0, 0x80c060, 0xff7744]), 44.4 + i * .5, 1.2, -42, G);
+    for (const x of [49.4, 50.6, 51.8]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .5, 10), lam(0x30a0c0)); c.position.set(x, 1.38, -42); G.add(c); } // bình trà đá
+    // bếp
+    for (const x of [44, 47]) { box(1.6, .9, .8, 0x5a5a62, x, .45, -45.9, G); const pot = new THREE.Mesh(new THREE.CylinderGeometry(.35, .3, .45, 10), lam(0xb0b0b8)); pot.position.set(x, 1.13, -45.9); G.add(pot);
+      const fl = new THREE.Mesh(new THREE.BoxGeometry(.5, .06, .5), new THREE.MeshBasicMaterial({ color: 0x4a8aff })); fl.position.set(x, .92, -45.9); G.add(fl); HUB.flames.push(fl);
+      for (let k = 0; k < 3; k++) { const st = new THREE.Mesh(new THREE.PlaneGeometry(.35, .35), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .4, depthWrite: false })); st.position.set(x, 1.5 + k * .4, -45.9); G.add(st); HUB.steam.push({ m: st, x, t: k / 3 }); } }
+    box(1, 2, .8, 0xf4f4f4, 51.8, 1, -45.9, G); box(.06, .5, .05, 0x888888, 51.4, 1.3, -45.48, G); // tủ lạnh
+    box(1.8, 1.8, .45, 0x8a6a4a, 49.6, .9, -46.15, G); for (let i = 0; i < 6; i++) box(.3, .1, .3, 0xffffff, 48.95 + (i % 3) * .65, .7 + (i >> 1 & 1) * .6 + .02, -46, G); // chạn bát
+    box(1.6, .9, .7, 0xc8ccd0, 39.4, .45, -45.95, G); box(.08, .5, .08, 0x888888, 39.4, 1.1, -46.2, G); // bồn rửa
+    for (const x of [40.8, 41.4]) { const gas = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .7, 10), lam(0xc8141d)); gas.position.set(x, .35, -46); G.add(gas); }
+    box(.7, .5, .5, 0xe8e0c0, 42.6, .25, -46, G); box(.7, .5, .5, 0xe8e0c0, 42.6, .75, -46, G); // bao gạo
+    C.push({ x: 44, z: -45.9, r: .7 }, { x: 47, z: -45.9, r: .7 }, { x: 51.8, z: -45.9, r: .6 }, { x: 49.6, z: -46, r: .6 }, { x: 39.4, z: -45.9, r: .7 });
+    plane(6, 1.2, textTex('THỰC ĐƠN: BÁNH MÌ · XÔI GÀ · MÌ TÔM · TRÀ ĐÁ', '#2a3a2a', '#fff', 256, 22), 47.5, 2.6, -46.32, G);
+    for (const x of [41, 45, 49]) box(2.4, .1, .12, TUBE_M, x, 3.75, -40, G);
+    // bàn ăn + ghế băng: đổ được khi người văng trúng
+    for (const x of [39.8, 44.3, 48.8]) for (const z of [-39.6, -36.4]) { const g = new THREE.Group(); box(2.6, .08, 1.1, 0xd8c8a8, 0, .75, 0, g); for (const s of [-1, 1]) for (const t of [-1, 1]) box(.08, .72, .08, 0x666666, s * 1.15, .36, t * .45, g);
+      for (const t of [-1, 1]) box(2.4, .08, .35, 0x8a6a4a, 0, .42, t * .85, g); if (Math.random() < .7) box(.3, .1, .3, pick([0xffcc33, 0xf0f0e0]), rand(-.8, .8), .84, 0, g); desk(g, x, z, 1.05); }
+    flat(.8, 1.2, 0x5a3a2a, 37.4, -38.7, .02); }
+  // --- NHÀ XE + CỔNG SAU + PHÒNG BẢO VỆ ---
+  { const tin = lam({ map: pixTex(16, 4, (g) => { for (let x = 0; x < 16; x++) { g.fillStyle = x % 2 ? '#8a9aa8' : '#a8b4c0'; g.fillRect(x, 0, 1, 4); } }, [10, 1]) });
+    const shelter = (x, za, zb, side) => { const r = box(3.6, .1, zb - za, tin, x, 2.75, (za + zb) / 2, G); r.rotation.z = side * .08;
+      for (let z = za + .3; z <= zb; z += 4) for (const dx of [-1.6, 1.6]) box(.15, 2.7, .15, 0x555555, x + dx, 1.35, z, G);
+      for (let z = za + 1; z < zb; z += 4) box(.1, .08, 1.6, TUBE_M, x, 2.62, z, G); colLine(x - side * 1.1, za, x - side * 1.1, zb, .5); };
+    shelter(43.6, -26, 18, 1); shelter(54, -26, -5, -1); shelter(54, 5.6, 18, -1);
+    const bikes = [], motos = [];
+    const add = (x, z, ry) => (Math.random() < .55 ? motos : bikes).push([x, 0, z, ry, pick([0xc8141d, 0x2d6cdf, 0x222222, 0xe0e0e0, 0x2a8a5a, 0xd0a020])]);
+    for (let z = -25.4; z < 17.6; z += 1.05) if (Math.random() < .88) add(43.8, z, 0);
+    for (let z = -25.4; z < 17.6; z += 1.05) if ((z < -5.4 || z > 6) && Math.random() < .8) add(53.8, z, Math.PI);
+    const BG = (w, h, d) => new THREE.BoxGeometry(w, h, d), WG = (r) => { const g = new THREE.CylinderGeometry(r, r, .08, 10); g.rotateX(Math.PI / 2); return g; }, cm = lam(0xffffff);
+    const off = (L, dx, y) => L.map((a) => [a[0] + Math.cos(a[3]) * dx, y, a[2] - Math.sin(a[3]) * dx, a[3], a[4]]);
+    G.add(instB(BG(1.3, .42, .38), cm, motos.map((a) => [a[0], .62, a[2], a[3], a[4]])), instB(BG(.6, .1, .32), lam(0x1a1a1a), motos.map((a) => [a[0], .88, a[2], a[3]])),
+      instB(WG(.3), lam(0x1a1a1a), [...off(motos, .55, .3), ...off(motos, -.55, .3)].map((a) => [a[0], a[1], a[2], a[3]])), instB(BG(.08, .08, .7), lam(0x888888), off(motos, .6, 1.05).map((a) => [a[0], a[1], a[2], a[3]])),
+      instB(BG(1.05, .06, .06), cm, bikes.map((a) => [a[0], .62, a[2], a[3], a[4]])), instB(WG(.32), lam(0x222222), [...off(bikes, .5, .33), ...off(bikes, -.5, .33)].map((a) => [a[0], a[1], a[2], a[3]])),
+      instB(BG(.06, .5, .06), cm, bikes.map((a) => [a[0], .5, a[2], a[3], a[4]])), instB(BG(.24, .05, .14), lam(0x111111), off(bikes, -.25, .88)));
+    // vài xe máy dựng ngoài lối đi: người văng trúng thì đổ "RẦM"
+    for (const [x, z, ry] of [[46.2, -16, 0], [51.4, 9, Math.PI], [46.3, 12.5, 0], [51.2, -20, Math.PI]]) { const g = new THREE.Group(); g.rotation.y = ry; const c = pick([0xc8141d, 0x2d6cdf, 0x222222]);
+      box(1.3, .42, .38, c, 0, .62, 0, g); box(.6, .1, .32, 0x1a1a1a, -.1, .88, 0, g); for (const dx of [-.55, .55]) { const w = new THREE.Mesh(WG(.3), lam(0x1a1a1a)); w.position.set(dx, .3, 0); g.add(w); } box(.08, .08, .7, 0x888888, .6, 1.05, 0, g); desk(g, x, z, .75); }
+    // cổng sau: cột + cửa song sắt kéo (đóng), biển
+    for (const z of [-3.9, 2.9]) { box(.8, 2.8, .8, 0x9d958a, 56.8, 1.4, z, G); C.push({ x: 56.6, z, r: .5 }); }
+    for (let z = -3.4; z <= 2.45; z += .3) box(.06, 2.1, .06, 0x3a3a40, 56.75, 1.1, z, G); for (const y of [.15, 1.1, 2.1]) box(.1, .1, 6, 0x3a3a40, 56.75, y, -.5, G); colLine(56.6, -3.5, 56.6, 2.5, .4);
+    { const p = plane(3.2, .6, textTex('CỔNG SAU', '#2a2a2a', '#ffdf3a', 96, 18), 56.55, 3.1, -.5, G); p.rotation.y = -Math.PI / 2; }
+    { const bx = 54.2, bz = 4.3; box(2, 2.4, 1.8, 0xe8e0c8, bx, 1.2, bz, G); box(2.3, .15, 2.1, 0x2a5a8a, bx, 2.48, bz, G); box(.06, .7, 1.2, 0x7fa6c4, bx - 1.02, 1.5, bz, G);
+      const p = plane(1.8, .35, textTex('BẢO VỆ', '#2a5a8a', '#fff', 64, 14), bx - 1.03, 2.1, bz, G); p.rotation.y = -Math.PI / 2; C.push({ x: bx, z: bz, r: 1.2 }); }
+    { const p = plane(5, .8, textTex('NHÀ XE HỌC SINH', '#2a5a8a', '#fff', 128, 20), 48.8, 3.4, -27.4, G); box(.15, 3.4, .15, 0x555555, 46.3, 1.7, -27.4, G); box(.15, 3.4, .15, 0x555555, 51.3, 1.7, -27.4, G); }
+    for (const [x, z, r] of [[48, -12, 1.1], [50, 4, .9], [47.5, 15, 1.2]]) { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 16), new THREE.MeshBasicMaterial({ color: 0x22262c, transparent: true, opacity: .6 })); m.rotation.x = -Math.PI / 2; m.position.set(x, .02, z); G.add(m); }
+    for (const [x, z] of [[48.8, -22], [48.8, -2], [48.8, 16]]) lamp(x, z, true); }
+  // --- sân chính & hẻm: chi tiết dày thêm ---
+  const poster = (t, bg, fg, x, y, z, ry) => { const p = plane(1.4, .9, textTex(t, bg, fg, 64, 40), x, y, z, G); p.rotation.y = ry; };
+  for (const [t, bg, x, z] of [['TUYỂN ĐỘI BÓNG', '#2a8a5a', -21.7, 9], ['CLB VÕ', '#b3121b', -21.7, -9.5], ['THI HSG', '#2d6cdf', 21.7, -9], ['HIẾN MÁU', '#c8141d', 21.7, 10]]) poster(t, bg, '#fff', x, 1.6, z, x < 0 ? Math.PI / 2 : -Math.PI / 2);
+  for (const [x, z] of [[-17, 18.4], [17, -19.5], [-19.5, -7], [19.5, 4]]) { box(.5, .5, .5, 0x9a5a3a, x, .25, z, G); box(.7, .8, .7, 0x4a8a3a, x, .9, z, G); C.push({ x, z, r: .45 }); } // chậu cây
+  for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(rand(.3, .8), 10), new THREE.MeshBasicMaterial({ color: 0x6a645a, transparent: true, opacity: .35 })); m.rotation.x = -Math.PI / 2; m.position.set(rand(-19, 19), .015, rand(-19, 18)); G.add(m); } // vết bẩn
+  for (const [x, z] of [[-10, 19.2], [10, 19.2], [-19.4, 0], [19.4, -12], [31.2, -2], [31.2, 14]]) lamp(x, z, false);
+  for (const [x, z] of [[-2.5, 20.4], [2.5, 20.4]]) { const g = new THREE.Group(); g.rotation.y = 0; box(1.3, .42, .38, pick([0xc8141d, 0x2d6cdf]), 0, .62, 0, g); box(.6, .1, .32, 0x1a1a1a, -.1, .88, 0, g); desk(g, x + 3.5 * Math.sign(x), z - 1.2, .7); }
+}
+function stageText(t, col = '#ffdf3a') { const S = HUB.stageBan; if (!S) return; const g = S.cv.getContext('2d'); g.fillStyle = '#b3121b'; g.fillRect(0, 0, 256, 24); g.fillStyle = col; g.font = 'bold 15px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t || 'NHÀ ĐA NĂNG THPT HẮC LONG', 128, 13); S.ct.needsUpdate = true; }
+const stageToday = () => save.stageEv && save.stageEv.d === save.day ? save.stageEv : null;
+function stageSetup() { // ngày có mốc năm: nhà đa năng bày ghế, băng rôn đổi chữ, học sinh ngồi kín
+  const E = stageToday(); if (HUB.hallChairs) { HUB.hallChairs.rows.visible = !!E; HUB.hallChairs.stack.visible = !E; } stageText(E ? E.n.toUpperCase() : '');
+}
+let areaNow = null, areaT = 0;
+function hubB4Step(dt) { // mỗi khung hình ở sân: mái/tường trước mờ khi Phong vào trong nhà, tên khu, khói bếp, lửa, nước
+  const P = player && player.pos; if (!P) return; const t = performance.now() / 1000;
+  for (const R of HUB.roofs) { const r = R.rect, inn = P.x > r.x0 && P.x < r.x1 && P.z > r.z0 && P.z < r.z1, o = inn ? .12 : 1;
+    if (R.o !== o) { R.o = o; for (const m of R.ms) { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; } } }
+  for (const s of HUB.steam) { s.t = (s.t + dt * .5) % 1; s.m.position.set(s.x + Math.sin(t * 2 + s.t * 6) * .15, 1.4 + s.t * 1.6, -45.9); s.m.material.opacity = .45 * (1 - s.t); s.m.scale.setScalar(.6 + s.t); s.m.quaternion.copy(camera.quaternion); }
+  for (const f of HUB.flames) f.scale.set(1 + Math.sin(t * 20) * .15, 1, 1 + Math.cos(t * 17) * .15);
+  if (HUB.water) HUB.water.material.color.setHSL(.53, .35, .32 + Math.sin(t * 1.3) * .03);
+  if (mode !== 'hub') { if (areaNow !== null) { areaNow = null; const el = $('areaTag'); if (el) el.classList.remove('on'); } return; } const a = areaAt(P.x, P.z);
+  if (a !== areaNow) { areaNow = a; let el = $('areaTag'); if (!el) { el = document.createElement('div'); el.id = 'areaTag'; document.body.appendChild(el); } if (el && a) { el.textContent = '📍 ' + a; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); } }
+}
+// ---------- Bản đồ lớn (M): toàn trường + phố, tên khu, cửa lớp, tướng, việc chính ----------
+function openMap() {
+  if (mode !== 'hub') return; mode = 'map'; setHud(null);
+  let el = $('bigMap'); if (!el) { el = document.createElement('div'); el.id = 'bigMap'; el.innerHTML = '<canvas width="760" height="560"></canvas><div class="mapH">🗺 BẢN ĐỒ · M / Esc đóng</div>'; document.body.appendChild(el); el.onclick = closeMap; }
+  el.classList.add('on'); drawMap(el.querySelector('canvas'));
+}
+function closeMap() { const el = $('bigMap'); if (el) el.classList.remove('on'); if (mode === 'map') { mode = 'hub'; setHud('hub'); } }
+function drawMap(cv) {
+  const g = cv.getContext('2d'), W0 = -64, W1 = 59, Z0 = -50, Z1 = 62 + SZ, k = Math.min(cv.width / (W1 - W0), cv.height / (Z1 - Z0)), X = (x) => (x - W0) * k, Z = (z) => (z - Z0) * k;
+  g.fillStyle = '#1f2a1a'; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = '#5a5a52'; for (const r of HUB_RECTS) g.fillRect(X(r.x0), Z(r.z0), (r.x1 - r.x0) * k, (r.z1 - r.z0) * k);
+  const B = [[-28, -22, -17, 17, '#c9b98a'], [-17, 17, -28, -22, '#c9b98a'], [22, 28, -17, 17, '#c9b98a'], [-28, -17, -28, -16.5, '#c9b98a'], [17, 28, -28, -16.5, '#c9b98a'], [34.6, 40.6, -16, 19, '#b8aa80'], [-61.5, -49.2, -8.5, -4.5, '#b8aa80'],
+    [-60, -36, -21, -9, '#6a8a9a'], [-60, -40, -46.5, -31.5, '#b3121b'], [37, 53, -46.5, -34.5, '#e8a23a'], [42, 45.2, -26, 18, '#8a9aa8'], [52.2, 55.8, -26, -5, '#8a9aa8'], [52.2, 55.8, 5.6, 18, '#8a9aa8'], [5, 11, -43.4, -39.8, '#3a6a7a']];
+  for (const [x0, x1, z0, z1, c] of B) { g.fillStyle = c; g.fillRect(X(x0), Z(z0), (x1 - x0) * k, (z1 - z0) * k); }
+  g.fillStyle = '#3f8a3a'; g.fillRect(X(-56), Z(-1.5), 24 * k, 15 * k);
+  g.font = 'bold 12px sans-serif'; g.textAlign = 'center';
+  for (const A of AREAS) { if (A[0] === 'NGÕ HẺM' || A[0] === 'LỐI SAU NHÀ THỂ CHẤT') continue; g.fillStyle = 'rgba(0,0,0,.55)'; const tx = X((A[1] + A[2]) / 2), tz = Z((A[3] + A[4]) / 2); const w = g.measureText(A[0]).width + 6; g.fillRect(tx - w / 2, tz - 8, w, 13); g.fillStyle = '#fff'; g.fillText(A[0], tx, tz + 2); }
+  for (const d of HUB.doors) { const st = d.cls.home ? 'home' : classState(d.cls); g.fillStyle = d.cls.home ? '#ff8a8a' : st === 'won' ? '#3cd65a' : st === 'open' ? '#ffdf3a' : '#777'; g.beginPath(); g.arc(X(d.pos.x), Z(d.pos.z), 3.2, 0, 7); g.fill(); }
+  for (const f of fighters) if (f.npc && f.heroId) { g.fillStyle = f.npc.foe ? '#ff7a5a' : '#9fffb0'; g.fillRect(X(f.pos.x) - 2, Z(f.pos.z) - 2, 4, 4); }
+  const mg = typeof mainGoal === 'function' ? mainGoal() : null; if (mg && mg.at) { g.fillStyle = '#ffdf3a'; g.font = 'bold 16px sans-serif'; g.fillText('★', X(mg.at[0]), Z(mg.at[1]) + 5); }
+  if (player) { g.fillStyle = '#fff'; g.beginPath(); g.arc(X(player.pos.x), Z(player.pos.z), 5, 0, 7); g.fill(); g.strokeStyle = '#ff3a2a'; g.lineWidth = 2; g.stroke(); }
+  g.textAlign = 'left'; g.font = '12px sans-serif'; g.fillStyle = '#ddd';
+  g.fillText('● Phong   ■ tướng (xanh: phe mình, cam: địch)   ● cửa lớp: vàng gây sự được · xanh phe mình · xám khoá', 8, cv.height - 24);
+  g.fillText('★ việc chính' + (mg ? ': ' + mg.t : ''), 8, cv.height - 8);
 }
 
 buildHub();
@@ -2306,7 +2510,7 @@ const playerOpts = () => { const o = { ...heroOpts('phong'), isPlayer: true }; i
 function enterHub() {
   baseCls = null; // về sân trường thì không còn ở căn cứ lớp (tránh closeMenu đưa mode về 'base' giữa sân)
   HUB.sky = SKY_T[save.slot || 0]; setWorld(HUB); if (closedNow() && !save.gdx.scene) setTimeout(() => { if (mode === 'hub') banner(wd() === 6 ? '☀ Chủ nhật – trường nghỉ, lớp đóng cửa. Ra phố, hẹn đánh hoặc liên hoan.' : '🌙 Trường đã vắng – lớp đóng cửa. Ra phố, hẹn đánh, hoặc về nhà ngủ.', 3); }, 400); playMusic('hub'); timeHud();
-  hubFight = false; bPlace = null; bFlip = false; HUB.bounds = { ...HUB_BOUNDS };
+  hubFight = false; bPlace = null; bFlip = false; HUB.bounds = { ...HUB_BOUNDS }; HUB.colliders = HUB.colliders.filter((c) => !HUB.desks.some((d) => d.col === c)); for (const d of HUB.desks) { d.down = false; d.g.rotation.z = 0; d.g.position.y = 0; HUB.colliders.push(d.col); } stageSetup(); areaNow = null;
   if (hubRing) { HUB.group.remove(hubRing); hubRing.geometry.dispose(); hubRing = null; }
   clearFighters(); clearRings(); popsEl.innerHTML = ''; freeze = shake = 0; show('bossBar', false); show('tutSkip', false);
   const start = hubReturn ? hubReturn.pos : lastDoor ? lastDoor.pos.clone().addScaledVector(lastDoor.out, lastDoor.up ? .3 : 2) : new V3(0, 0, 12);
@@ -2330,7 +2534,7 @@ function enterHub() {
     d.ring.material.color.setHex(d.cls.home ? 0xffffff : save.raid && save.raid.id === d.cls.id ? 0xff2020 : (save.betray && d.cls.id === '11C') || save.lost[d.cls.id] ? 0xff3a9a : { won: 0x3cd65a, open: 0xffdf3a, soon: 0xff8a3a, lock: 0xdd3333 }[st]);
     d.door.material.color.setHex(st === 'lock' || st === 'soon' ? 0x555555 : d.cls === LONG ? 0x8a1010 : d.cls.color);
   }
-  initFacs(); spawnRoamers(); updateFac(); updateDecor(); spawnAlley(); alleyIn = player.pos.x > 28.7; fadeFloors();
+  initFacs(); spawnRoamers(); updateFac(); updateDecor(); spawnAlley(); alleyIn = inAlley(player.pos); fadeFloors();
   if (finalRing) { HUB.group.remove(finalRing); finalRing.geometry.dispose(); finalRing = null; }
   invHub(); fhelpHub(); outHub(); streetHub(); hkHub(); gdxWreck();
   if (gdxDue()) setTimeout(gdxStart, 600); else if (gdxMeetDue()) setTimeout(gdxMeet, 600); else if (gdxAllyDue()) setTimeout(gdxAllies, 600);
@@ -2347,17 +2551,17 @@ function enterHub() {
 // ---------- Tướng đi lại trong trường ----------
 // Nơi quen của từng tướng (toạ độ trên sân) + động tác khi dừng lại
 const HANG = {
-  tung: { at: [[-12, 15.2], [-10, 15], [-3, 15.5]], act: 'eat' },
+  tung: { at: [[-12, 15.2], [-10, 15], [-3, 15.5], [41.5, -37.2]], act: 'eat' },
   khoa: { at: [[-8, 7.3], [4, -4.8], [-6, 4]], act: 'read' },
   '10A': { at: [[4, -4.8], [10, 15.4], [-2, -8]], act: 'read' },
   '10B': { at: [[14.5, -3], [13, -1.2], [12, -5]], act: 'kick' },
-  '10C': { at: [[8, 10.2], [-15, -15], [0, 4]], act: 'dance' },
-  '11A': { at: [[-15, 13], [-4, 16], [-17, 4]], act: 'idle' },
+  '10C': { at: [[8, 10.2], [-15, -15], [0, 4], [48.6, -8]], act: 'dance' },
+  '11A': { at: [[-15, 13], [-4, 16], [-17, 4], [-48, -37]], act: 'idle' },
   '11B': { at: [[-6, -10.4], [-9, -13.5], [-3, -12]], act: 'train' },
-  '11C': { at: [[-13, 15.3], [-11, 15], [-7, 13]], act: 'eat' },
+  '11C': { at: [[-13, 15.3], [-11, 15], [-7, 13], [44, -38.2]], act: 'eat' },
   '12A': { at: [[0, -16], [-6, -10.4], [6, -10]], act: 'idle' },
-  '12B': { at: [[6, -15.8], [2, -14], [11, -12]], act: 'train' },
-  '12C': { at: [[15.5, 16.3], [18.5, 14], [19, 9]], act: 'idle' },
+  '12B': { at: [[6, -15.8], [2, -14], [11, -12], [-3, -38]], act: 'train' },
+  '12C': { at: [[15.5, 16.3], [18.5, 14], [19, 9], [49, 6]], act: 'idle' },
   '10D': { at: [[-15, 8], [-12, 12], [-16, -6]], act: 'idle' },
   '11D': { at: [[-10, -13], [-14, -16], [-5, -14]], act: 'idle' },
   '12D': { at: [[15, 6], [13, 10], [16, -6]], act: 'idle' },
@@ -2699,17 +2903,18 @@ function luuBut(Y, st, lines, done) { // lưu bút cuối năm: số liệu năm
 function startHubFight(kind, arg, at) {
   lastStart = ['h', kind, arg, at && at.clone ? at.clone() : at];
   const RF = kind === 'bao4' || kind === 'tut'; if (kind === 'bao4') setWorld(ROOF); else if (W !== HUB) setWorld(HUB);
-  const AL = kind === 'alley' || at && at.x > 27, SP = at && at.x < -29, ST = !AL && at && at.z > 21; // hẻm / khu thể thao / phố
-  const cx = kind === 'bao4' ? 0 : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11), cz = kind === 'bao4' ? 0 : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 26.4 : clamp(at.z, -11, 9);
+  const NX = kind !== 'alley' && at && at.x > 40.8 && at.z > -29.5, NB = kind !== 'alley' && !NX && at && at.z < -28.4; // nhà xe / vườn sau – nhà đa năng – căng tin
+  const AL = kind === 'alley' || (at && at.x > 27 && !NX && !NB), SP = !NB && at && at.x < -29, ST = !AL && at && at.z > 21; // hẻm / khu thể thao / phố
+  const cx = kind === 'bao4' ? 0 : NX ? 48.8 : NB ? clamp(at.x, -53, 46) : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11), cz = kind === 'bao4' ? 0 : NX ? clamp(at.z, -20, 12) : NB ? (at.x > 36.5 || at.x < -40 ? -38.6 : -38) : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 26.4 : clamp(at.z, -11, 9);
   hubReturn = { pos: new V3(cx, 0, ST ? cz : cz + 2), face: Math.PI };
-  hubFight = true; HUB.bounds = AL ? { x0: 28.2, x1: 34.6, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 31.2 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
+  hubFight = true; HUB.bounds = NX ? { x0: 45.4, x1: 52.2, z0: cz - 8, z1: cz + 8 } : NB ? { x0: cx - 7, x1: cx + 7, z0: -46, z1: -30 } : AL ? { x0: 28.2, x1: 34.6, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 31.2 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
   const helpers = ['ambush', 'alley', 'escort'].includes(kind) ? nearHelpers(at || new V3(cx, 0, cz), kind === 'alley' ? 1 : 0) : null;
   clearFighters(); popsEl.innerHTML = ''; show('prompt', false);
   combo = comboT = bestCombo = 0; freeze = shake = 0;
   hubRing = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.6, 48), new THREE.MeshBasicMaterial({ color: kind === 'spar' ? 0xffdf3a : 0xff3a2a, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false }));
   hubRing.rotation.x = -Math.PI / 2; hubRing.scale.y = .78; hubRing.position.set(cx, .05, cz); HUB.group.add(hubRing);
-  if (AL || ST || RF) hubRing.visible = false;
-  for (let i = 0; i < (AL || ST || RF || kind === 'gdx' || kind === 'flash' ? 0 : 14); i++) { // đám đông đứng xem
+  if (AL || ST || RF || NX || NB) hubRing.visible = false;
+  for (let i = 0; i < (AL || ST || RF || NX || NB || kind === 'gdx' || kind === 'flash' ? 0 : 14); i++) { // đám đông đứng xem
     const a = i / 14 * Math.PI * 2, x = cx + Math.cos(a) * 8.6, z = cz + Math.sin(a) * 6.8;
     new Fighter({ team: 2, st: MEMBER, x, z, face: Math.atan2(cx - x, cz - z), look: Math.random() < .5 ? factionLook() : memberLook(pick(CLASSES)) });
   }
@@ -2942,7 +3147,7 @@ function stepHub(dt) {
   const zn = !player.fl && !save.gdx.scene && !closedNow() && zoneAt(P);
   if (zn && !invToday() && save.zones[zn] && save.zones[zn] !== 'phong' && save.zonePaid[zn] !== save.day && !save.truce[save.zones[zn]] && !pactOf(facOf(save.zones[zn]), 'pass') && !facFriendly(facOf(save.zones[zn]))) { zoneBlock(zn); return; }
   for (const f of fighters) f.update(dt);
-  separate(); lifeAfter();
+  separate(); lifeAfter(); hubB4Step(dt);
   nearDoor = null; nearNpc = null; nearRank = player.pos.distanceTo(RANK_AT) < 1.7; nearFinal = !!finalRing && player.pos.distanceTo(FINAL_AT) < 3.2;
   const pulse = .55 + .3 * Math.sin(performance.now() / 250);
   for (const d of HUB.doors) {
@@ -2958,6 +3163,7 @@ function stepHub(dt) {
   stepAlley(dt); if (mode !== 'hub') return;
   fadeFloors();
   nearShop = null; if (!nearDoor) for (const k in SHOPS) { const [x, z] = shopFront(k); if (Math.hypot(P.x - x, P.z - z) < 1.9) nearShop = k; }
+  nearStage = !nearDoor && !player.fl && !hubFight && !!stageToday() && Math.hypot(P.x + 50, P.z + 41.6) < 2.5;
   nearFac = null; if (!nearDoor) for (const k in FAC) { const [x, z] = facFront(k); if ((FAC[k][6] || 0) === (player.fl || 0) && Math.hypot(P.x - x, P.z - z) < 1.7) nearFac = k; }
   nearWell = null; for (const w of WELLS) if (Math.hypot(P.x - w[0], P.z - w[1]) < 1.6) nearWell = w;
   nearCouncil = player.fl === 2 && Math.hypot(P.x - COUNCIL[0], P.z - COUNCIL[1]) < 1.4;
@@ -3017,6 +3223,11 @@ function stepHub(dt) {
     const done = save.shop[nearShop] === save.day;
     pr.textContent = `[J] ${SHOPS[nearShop][2]}` + (done ? ' – hôm nay ghé rồi' : nearShop === 'tea' ? ' – trà đá, nghe tin đồn' : ' – lên diễn đàn trường'); pr.classList.remove('lock'); show('prompt', true);
     if (inp.interact) shopMenu(nearShop);
+  } else if (nearStage) {
+    const E = stageToday(), done = E.said;
+    pr.textContent = done ? `🎤 ${E.n} – Phong đã lên phát biểu rồi` : `[J] 🎤 ${E.n} – lên sân khấu nói vài lời`; pr.classList.toggle('lock', !!done); show('prompt', true);
+    if (inp.interact && !done) { E.said = 1; const fc = fameChange(5); for (const c of myCls()) addLoyal(c.id, 2); persist();
+      talk([['phong', pick(['Anh em Hắc Long! Năm nay trường mình không ai bắt nạt ai nữa!', 'Cảm ơn thầy cô… và cảm ơn anh em đã đứng sau tôi.', 'Ai muốn yên ổn học hành, cứ đứng cùng phe Phong!'])], ['nar', `Cả nhà đa năng vỗ tay rầm rầm.${fc} Lớp phe mình tình thân +2.`]]); }
   } else if (nearFac && !nearFinal) {
     const b = nearFac === 'dojo' || save.build[nearFac];
     pr.textContent = b ? `[J] ${facName(nearFac)}` + (nearFac === 'dojo' ? (save.dojoDay === save.day ? ' – hôm nay đã tập' : ' – tập 1 buổi hôm nay') : '') : `[J] ${facName(nearFac)} – đất trống, cần ${BUILD[nearFac][1]} lớp góp công dựng`;
@@ -3045,7 +3256,7 @@ function stepHub(dt) {
   $('hpFill').style.width = '100%';
 }
 const RANK_AT = new V3(4.5, 0, 12.2);
-let nearRank = false, nearFinal = false, finalRing = null, nearFac = null, nearShop = null, nearWell = null, nearCouncil = false;
+let nearStage = false, nearRank = false, nearFinal = false, finalRing = null, nearFac = null, nearShop = null, nearWell = null, nearCouncil = false;
 function openRank() {
   show('board', false); mode = 'rank'; setHud(null);
   const L = rankList(), list = $('rankList'); list.innerHTML = '';
@@ -3162,7 +3373,7 @@ function spawnMember0() {
 }
 const DOOR_IN = [HLX, HZ1 - 1]; // chỗ quân dự bị chạy vào (đầu hành lang / chòi cầu thang / cổng)
 // trận lớp ở chỗ khác ngoài lớp học: [tên, tâm x, tâm z]
-const PLACE = { '10C': ['NHÀ XE', 8, 11, 13, 7], '11A': ['CĂNG TIN', -8, 11, 13, 7], '12B': ['SÂN BÓNG', -44, 6, 12, 7.5], '11B': ['NHÀ THỂ CHẤT', -48, -15, 11, 5.5],
+const PLACE = { '10C': ['NHÀ XE', 48.8, -6, 3.5, 13], '11A': ['CĂNG TIN', 45, -38.6, 7.6, 3.9], '11C': ['VƯỜN SAU', -4, -38.5, 13, 8], '10A': ['NHÀ ĐA NĂNG', -50, -36.8, 9.4, 4.8], '12B': ['SÂN BÓNG', -44, 6, 12, 7.5], '11B': ['NHÀ THỂ CHẤT', -48, -15, 11, 5.5],
   '12C': ['PHỐ TRƯỚC CỔNG', 0, 26.6, 15, 4.4], '10B': ['SÂN TRƯỚC KHỐI 10', -11, 1, 7, 8], '12A': ['GỐC ĐA SAU KHỐI 12', 11, -8, 7, 6] };
 let bPlace = null, bFlip = false; // bFlip: địch tới từ phía +z (trường ngoài đánh vào cổng)
 const xz = ([x, z]) => ({ x, z });
@@ -3330,7 +3541,7 @@ function startBattle(c) {
   setWorld(c.out && !c.street ? (c.roof ? ROOF : OUTW) : c === LONG ? ROOF : c === FINAL || bPlace ? HUB : ARENA); playMusic(c === LONG || c === FINAL ? 'boss' : 'battle');
   if (W === ROOF) roofPaint(!!c.fin);
   hubFight = (!c.out || c.street) && (c === FINAL || !!bPlace); if (c.out && !c.street && !c.roof) { outPaint(c); OUTW.bounds = { x0: bPlace[1] - bPlace[3], x1: bPlace[1] + bPlace[3], z0: bPlace[2] - bPlace[4], z1: bPlace[2] + bPlace[4] }; show('prompt', false); }
-  if (hubFight) { HUB.bounds = bPlace ? { x0: bPlace[1] - bPlace[3], x1: bPlace[2] > 20 || c.inv ? bPlace[1] + bPlace[3] : Math.min(20.5, bPlace[1] + bPlace[3]), z0: bPlace[2] - bPlace[4], z1: bPlace[2] > 20 || c.inv ? bPlace[2] + bPlace[4] : Math.min(19, bPlace[2] + bPlace[4]) } : { x0: -15, x1: 15, z0: -9, z1: 13 }; show('prompt', false); }
+  if (hubFight) { HUB.bounds = bPlace ? { x0: bPlace[1] - bPlace[3], x1: bPlace[2] > 20 || c.inv || Math.abs(bPlace[1]) > 24 || bPlace[2] < -26 ? bPlace[1] + bPlace[3] : Math.min(20.5, bPlace[1] + bPlace[3]), z0: bPlace[2] - bPlace[4], z1: bPlace[2] > 20 || c.inv || Math.abs(bPlace[1]) > 24 || bPlace[2] < -26 ? bPlace[2] + bPlace[4] : Math.min(19, bPlace[2] + bPlace[4]) } : { x0: -15, x1: 15, z0: -9, z1: 13 }; show('prompt', false); }
   [DOOR_IN[0], DOOR_IN[1]] = c.inv ? [0, 13.2] : c === FINAL ? [0, 12.5] : bPlace ? [bPlace[1] - bPlace[3] + 1, bPlace[2] + bPlace[4] - 1.5] : c === LONG ? [-18.5, -8.5] : [HLX, HZ1 - 1]; // quân dự bị: đầu hành lang, chòi cầu thang, cổng trường
   clearFighters(); popsEl.innerHTML = ''; resetDesks();
   if (W === ARENA) setBoard(c.id);
@@ -3428,7 +3639,10 @@ function knockDesk(f) { // người văng trúng bàn thì bàn đổ
   for (const d of W.desks || []) if (!d.down && Math.hypot(d.g.position.x - f.pos.x, d.g.position.z - f.pos.z) < 1.6) {
     d.down = true; d.g.rotation.z = (f.pos.x < d.g.position.x ? -1 : 1) * 1.45; d.g.position.y = .35;
     const i = W.colliders.indexOf(d.col); if (i >= 0) W.colliders.splice(i, 1);
-    popup(f.pos.clone().setY(1.2), 'RẦM!', 'big'); shake = Math.max(shake, .3); sfx('heavy'); return;
+    popup(f.pos.clone().setY(1.2), 'RẦM!', 'big'); shake = Math.max(shake, .3); sfx('heavy');
+    for (const o of fighters) if (o !== f && !o.dead && o.team !== 2 && o.state !== 'down' && !o.boss && o.inv <= 0 && Math.hypot(o.pos.x - d.g.position.x, o.pos.z - d.g.position.z) < 1.9) { // đồ đổ trúng người đứng sát: loạng choạng
+      o.hp = Math.max(1, o.hp - 4); o.set('hit'); o.vel.set(o.pos.x - d.g.position.x, 0, o.pos.z - d.g.position.z).normalize().multiplyScalar(4); popup(o.pos.clone().setY(2), 'TRÚNG ĐỒ!', 'blk'); }
+    return;
   }
 }
 function resetDesks() { for (const d of ARENA.desks || []) if (d.down) { d.down = false; d.g.rotation.z = 0; d.g.position.y = 0; ARENA.colliders.push(d.col); } }
@@ -3641,6 +3855,7 @@ $('endBtn').onclick = () => {
 };
 
 function stepBattle(dt) {
+  if (hubFight) hubB4Step(dt); // đánh trong căng tin/nhà đa năng: mái vẫn mờ
   shake = Math.max(0, shake - dt * 1.5);
   if (freeze > 0) { freeze -= dt; return; }
   if (battle.flash && !battle.over) flashStep(dt);
@@ -4383,7 +4598,7 @@ function calRun(e) { // một mốc tới ngày: nội dung đổi theo tiến �
 }
 function yearTick() { // đầu ngày: mốc trong lịch năm học (động)
   const d = yDay(); let t = '';
-  for (const e of cal().L) if (e.st !== 'cancel' && d >= e.d && d < e.d + (e.len || 1) && e.k !== 'tk' && e.k !== 'kg') t += calRun(e);
+  for (const e of cal().L) if (e.st !== 'cancel' && d >= e.d && d < e.d + (e.len || 1) && e.k !== 'tk' && e.k !== 'kg') { t += calRun(e); if (e.k === 'ng' || e.k === 'hoi' || (e.k === 'hk' && d === e.d)) { save.stageEv = { d: save.day, n: e.n }; t += ' 🎤 Lễ tổ chức ở NHÀ ĐA NĂNG (góc tây bắc) – Phong có thể lên sân khấu nói vài lời.'; } }
   if (d >= YEAR_LEN) t += yearEnd();
   return t;
 }
@@ -6393,6 +6608,18 @@ function spawnLife() {
   lifeG.push({ kind: 'long', cx: -48, cz: -15, M: [mk(-51.5, -15, Math.PI / 2, 1), mk(-44.5, -15, -Math.PI / 2, 1)], i: 0, t: 0 });
   lifeG.push({ kind: 'chay', cx: -44, cz: 6, M: [mk(-55.4, -.9, 0, 1), mk(-32.6, 12.9, 0, 1)], k: [0, 2] });
   lifeG.push({ kind: 'covu', cx: -44, cz: 16.5, M: [[-48, 16.5, .8], [-45.5, 17.4, 1.2], [-42, 16.5, .8], [-39.5, 17.4, 1.2]].map(([x, z, y]) => { const f = mk(x, z, Math.PI, 1); f.seatY = y; return f; }), t: 2 });
+  // sân mở rộng: căng tin, bảo vệ cổng sau, góc khuất vườn sau, nhà xe, nhà đa năng
+  const chat = (cx, cz, P, lines) => lifeG.push({ kind: 'chat', cx, cz, M: P.map(([x, z, f]) => mk(x, z, f)), lines, t: rand(2, 6) });
+  chat(45, -43.4, [[45, -43.4, 0], [48.5, -43.6, 0]], ['Bánh mì nóng đây!', 'Xếp hàng vào các cháu!', 'Mì tôm trứng hết rồi nhé!', 'Đánh nhau thì ra ngoài kia!']);
+  chat(42, -38, [[41.2, -38, Math.PI / 2], [42.7, -38, -Math.PI / 2], [47.2, -38, Math.PI / 2]], ['Xôi gà hôm nay ngon ghê.', 'Ăn nhanh còn vào lớp.', 'Bàn này của lớp tao!', 'Cô ơi thêm trà đá!']);
+  chat(52.6, 3.6, [[52.6, 3.6, -Math.PI / 2]], ['Cổng sau chỉ mở giờ tan học thôi nhé!', 'Xe ai dựng lệch thế kia?', 'Đừng có trèo rào!', 'Lại đám nào đánh nhau à…']);
+  chat(-23, -42.8, [[-23.8, -42.8, Math.PI / 2], [-22.2, -43.2, -Math.PI / 2], [-23, -41.8, Math.PI]], ['Suỵt, giám thị đi qua kìa.', 'Góc này kín, chả ai thấy.', 'Nghe nói thằng Phong ghê lắm.', 'Trốn tiết thể dục thôi.']);
+  chat(48.6, 8, [[48, 8, Math.PI / 2], [49.3, 8.4, -Math.PI / 2]], ['Xe tao ai xì lốp rồi!', 'Chiều nay đi đâu không?', 'Mượn mũ bảo hiểm cái.']);
+  const E = stageToday();
+  if (E) { // ngày lễ: học sinh ngồi kín ghế
+    const K = []; for (let i = 0; i < 12; i++) { const r = i / 6 | 0, c = [1, 3, 5, 10, 12, 14][i % 6]; const f = mk(-57.8 + c * 1.04, -40.2 + (r * 2 + 1) * 1.15, Math.PI); f.seatY = .25; K.push(f); }
+    lifeG.push({ kind: 'khan', cx: -50, cz: -37, M: K, t: 2, lines: ['Hay quá!', 'Vỗ tay đi!', 'Bao giờ mới hết nhỉ…', 'Lớp mình diễn tiếp kìa!'] });
+  } else chat(-50, -40.6, [[-52, -40.6, Math.PI], [-50, -40.6, Math.PI], [-48, -40.6, Math.PI]], ['Một, hai, ba… xoay!', 'Sai nhịp rồi kìa!', 'Tập lại đoạn điệp khúc!', 'Thứ hai này diễn rồi đấy.']);
   for (const L of lifeG) { L.gT = rand(0, 3); L.home = L.M.map((f) => [f.pos.x, f.pos.z, f.face]); }
 }
 function stepLife(dt) {
@@ -6422,6 +6649,7 @@ function stepLife(dt) {
       if (L.t >= 1.3) { L.t = 0; L.i = 1 - L.i; if (b.state !== 'attack') b.startAttack('p1'); }
     } else if (L.kind === 'covu' && (L.t -= dt) <= 0) { L.t = rand(3, 6); pick(L.M).say(pick(['Hắc Long cố lên!', 'Vào đi!!', 'Trọng tài mù à?', 'Ê ê ê ê!', 'Sút đi chứ!'])); }
     else if (L.kind === 'day') lifeProps.rope.rotation.x = now * 7;
+    else if (L.lines && (L.t -= dt) <= 0) { L.t = rand(5, 9); if (dp < 12) pick(L.M).say(pick(L.lines)); }
     else if (L.kind === 'co' && (L.t -= dt) <= 0) { L.t = rand(4, 8); pick(L.M).say(pick(['Chiếu tướng!', 'Đi nước đó à?', 'Đi xe đi!', 'Hoà nhé?', 'Khoan, cho đi lại!'])); }
     else if (L.kind === 'rong' && (L.t -= dt) <= 0) { L.t = rand(6, 10); L.M[0].say(pick(['Bánh tráng trộn đây!', 'Kem que mát lạnh!', 'Xoài lắc đây các em ơi!'])); }
     else if (L.kind === 'hang' && (L.t -= dt) <= 0) { // người đầu hàng mua xong, ra cuối hàng
@@ -6433,6 +6661,7 @@ function stepLife(dt) {
 function lifeAfter() { // người nhảy dây bật lên, người cổ vũ ngồi khán đài nhún nhảy
   const C = lifeG.find((g) => g.kind === 'covu'), t = performance.now() / 1000;
   if (C) C.M.forEach((f, i) => { f.pos.y = f.seatY + Math.max(0, Math.sin(t * 6 + i * 1.3)) * .25; });
+  const K = lifeG.find((g) => g.kind === 'khan'); if (K) K.M.forEach((f) => { f.pos.y = f.seatY; });
   const L = lifeG.find((g) => g.kind === 'day'); if (!L) return;
   L.M[2].g.position.y = Math.max(0, Math.sin(performance.now() / 1000 * 7 + 1.6)) * .45;
 }
@@ -6507,8 +6736,9 @@ function spawnAlley() {
   lootMesh = new THREE.Mesh(new THREE.BoxGeometry(.45, .35, .45), new THREE.MeshBasicMaterial({ color: 0xffd23a }));
   lootMesh.position.set(rand(29.5, 32.5), .25, pick([-12, -6, 3, 10])); HUB.group.add(lootMesh);
 }
+const inAlley = (P) => P.x > 28.7 && P.x < 34 && P.z > -29 && P.z < 22.9; // hẻm sau (không tính nhà xe, căng tin)
 function stepAlley(dt) {
-  const P = player.pos, inA = P.x > 28.7 && !player.fl;
+  const P = player.pos, inA = inAlley(P) && !player.fl;
   if (inA && !alleyIn && mode === 'hub') {
     if (save.alleyDay !== save.day) {
       save.alleyDay = save.day; persist();
@@ -6725,6 +6955,7 @@ $('zoomIn').onclick = () => zoomBy(-.1); $('zoomOut').onclick = () => zoomBy(.1)
 addEventListener('wheel', (e) => { if (['hub', 'battle', 'base'].includes(mode) && !e.target.closest('#army,#rep,#board,#npcMenu')) zoomBy(e.deltaY > 0 ? .1 : -.1); }, { passive: true });
 $('timeBtn').onclick = () => { if (mode === 'hub') timeMenu(); };
 $('homeBtn').onclick = () => homeAsk();
+$('mapBtn').onclick = () => openMap();
 $('boardClose').onclick = closeBoard;
 $('facBtn').onclick = () => { closeBoard(); facMenu2(); };
 $('prompt').onclick = () => { if (mode === 'base') { baseAct(); return; } if (mode === 'hub') pressed.t_act = true; }; // chạm dòng nhắc = bấm J (mọi chỗ: cầu thang, quán, cửa lớp…)
@@ -6737,7 +6968,9 @@ function onKeyUI(code) {
   if ((code === 'KeyL' || code === 'Escape') && mode === 'rep') { closeRep(); return; }
   if (mode === 'talk') { if (['KeyJ', 'KeyE', 'Enter', 'Space', 'KeyZ'].includes(code)) talkNext(); else if (code === 'Escape') talkNext(true); return; }
   if (code === 'KeyN') { initAudio(); setMusic(!musicOn); return; }
-  if (code === 'KeyM' || code === 'Tab') { if (mode === 'hub') openBoard(); else if (mode === 'board') closeBoard(); }
+  if (code === 'KeyM') { if (mode === 'hub') openMap(); else if (mode === 'map') closeMap(); }
+  else if (code === 'Tab') { if (mode === 'hub') openBoard(); else if (mode === 'board') closeBoard(); }
+  else if (code === 'Escape' && mode === 'map') closeMap();
   else if (code === 'Escape') { if (mode === 'fund') closeFund(); else if (mode === 'menu') closeMenu(); else if (mode === 'rank') closeRank(); else if (mode === 'menu') closeMenu(); else if (mode === 'board') closeBoard(); else if (mode === 'select') $('selBack').onclick(); }
   else if (code === 'Enter' && mode === 'title') $('startBtn').onclick();
 }
@@ -6888,7 +7121,7 @@ function frame(now) {
 
 enterHub();
 requestAnimationFrame(frame);
-window.__game = {
+window.__game = { openMap, closeMap, stageSetup, spawnLife, areaAt, get HUB() { return HUB; }, get hubFight() { return hubFight; },
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; }, get W() { return W; }, ROOF, OUTW, cal, calStory, calView, yearTitle, get yDay() { return yDay(); }, closedNow, setTime, passHalf, get timeTxt() { return timeTxt(); },
   get battle() { return battle; }, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, get shot() { return shot; }, shotEnd, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, mainGoal, get goalArrow() { return goalArrow; }, get crowdK() { return crowdK; }, setCrowd: (k) => { crowdK = k; }, chainFirst, clsStage, get chainAcc() { return chainAcc; }, get chainStay() { return chainStay; }, openRep, closeRep, repTasks, creqGive, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };
