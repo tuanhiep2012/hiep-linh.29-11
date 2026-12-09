@@ -824,6 +824,45 @@
   - bot132 đi hết luồng: tiêu đề → trận Tùng (học → đàn em → tay đôi) → hỏi sang chương → tua → cảnh báo vượt chương (chX 1.25) → lịch đứng ở tuần 4 (chờ 5 ngày) → xong chương 2 → chương 3 → chương 6 (GDTX hẹn ngày) → tổng kết (năm 2). Không lỗi trang.
   - Các bot cũ (122–131) thêm bước bỏ chương 1 (`chOn = 0`) và vẫn sạch lỗi.
 
+## 104. Map trận riêng cho mọi trận trong sân (chuyển cảnh, 5 map × 3 đoạn)
+- **Lý do:** đánh ngay trong sân bị mái nhà thể chất che camera, căng tin chật nên nhân vật kẹt và giật.
+- **Thế giới mới `FIELD`:** `group`, `colliders`, `bounds`, `desks`, `themes`. Dựng bằng `buildField()`, gồm 5 map:
+  - `yard`: giữa sân + cổng. 3 đoạn theo trục z: sân cờ (gốc đa, cột cờ) / sân giữa / cổng + đường. Đặt cố định ở toạ độ sân, nên trận giữ trường (`c.inv`), chung kết Hắc Long Hội (`FINAL`) và trận khối vẫn dùng toạ độ cũ.
+  - `street`: phố trước cổng. Quán nước / trước cổng / dãy xe máy.
+  - `canteen`: sân sau / căng tin (quầy, bàn) / nhà đa năng (sân khấu thấp, ghế xếp).
+  - `sport`: sân bóng rổ / sân bóng (khán đài phía bắc, khung thành) / nhà thể chất không mái (xà đơn, thảm).
+  - `alley`: hẻm (thùng rác, lốp, ống cống) / ngã rẽ / nhà xe (dãy xe đạp, xe máy).
+- **Bố cục:** các đoạn rộng 22 m, xếp theo trục x.
+  - Đồ cao đặt phía bắc, phía nam (phía máy quay) chỉ có bờ thấp.
+  - Lối đi giữa vật cản rộng từ 2,4 m trở lên.
+- **Không còn tường vô hình:** `bounds` khít với tường hoặc rào thật.
+- **Đồ vật:** bàn, ghế, thùng, xe là `desks` đổ được (dùng `knockDesk`). Vật cố định là collider tròn.
+- **Đặt map vào sân:** `fieldPaint(F, scale)` dời map để đoạn bắt đầu khớp đúng giữa khu đó trong sân. Nhờ vậy code đặt quân cũ (cx/cz, `bp`, hẻm x≈30) vẫn dùng được.
+  - **Số đoạn mở theo quy mô:** cấp 1–2 mở 1 đoạn, cấp 3 mở 2, cấp 4–5 mở 3.
+  - **Đoạn chưa mở:** chặn bằng vật thật (`seams`): chồng ghế, cửa cuốn, rào lưới, cổng sắt, rào chắn công trình, thùng rác.
+  - Trả về `{ cx, cz, place }` và tự lọc collider ở phần đang mở.
+- **Chọn map:**
+  - `fieldFor(at)`: trận lặt vặt theo chỗ đánh.
+  - `FLD_AT[id]`: trận lớp ở địa bàn hội (thay toạ độ `PLACE` bằng `place` của map).
+- **Phạm vi:**
+  - **Không chuyển cảnh** (`FLD_NO`): `bao4` (sân thượng), `gdx`, `flash`, `dojo`. Trận ngoài phố với trường ngoài (`c.street`) và trận trường ngoài cũng giữ nguyên.
+  - Trong `startHubFight0`: `setWorld(FIELD)`. Vòng người xem cũ được thay bằng `fieldCrowd()` (tối đa 14 người đứng mép bãi và khán đài, thỉnh thoảng hò hét).
+  - Trong `startBattle`: khi `hubFight && !c.out` thì dùng `FXc`. `hubReturn` là chỗ của khu trong sân (cửa ra của khu); `enterHub` đẩy Phong ra mép nếu khu đó là của phe khác.
+  - `invWave2` không còn thu hẹp bãi khi đang ở map.
+- **Chuyển cảnh:**
+  - `flyTo(at, go)`: máy quay bay tới chỗ đánh khoảng 1,05 giây (mode `fly`, xử lý trong `updateCamera` → `flyStep`), tối màn rồi vào trận và mờ ra (`fadeFrom`).
+  - Ra trận: `enterHub` mờ ra khi rời `FIELD`.
+  - Bot đặt `window.__noFly = 1` để bỏ đoạn bay.
+- **Camera:** che khuất tự làm mờ (`occStep`) giờ chạy cả trong `FIELD`. `occCollect` bỏ qua vật đang ẩn (map khác).
+- **Kiểm thử:**
+  - bot133/134 vào 8 trận lặt vặt ở 5 khu và 7 trận lớp ở địa bàn hội. Mỗi trận đi qua lại để kiểm kẹt.
+  - Không ai lọt ra ngoài bãi, khung hình 41–60 fps, không lỗi trang.
+  - Các bot cũ đều sạch lỗi.
+- **Chưa làm:**
+  - Đoạn kế bên chỉ là chỗ rộng thêm, chưa có cơ chế đánh lan riêng.
+  - Đồ vật chỉ đổ, chưa đẩy trượt được.
+  - Chưa có map riêng cho các trường ngoài (đợt sau).
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).

@@ -1169,7 +1169,7 @@ function fadeFrom() { const el = fadeEl(); el.style.transition = 'none'; el.styl
 function flyTo(at, go) {
   if (camFly || !at) { go(); return; }
   for (const k in pressed) delete pressed[k];
-  mode = 'fly'; setHud(null); show('prompt', false); camFly = { t: 0, p: new V3(at.x, 0, at.z), from: camera.position.clone(), look: camLook.clone(), go };
+  mode = 'fly'; setHud(null); show('prompt', false); show('npcMenu', false); camFly = { t: 0, p: new V3(at.x, 0, at.z), from: camera.position.clone(), look: camLook.clone(), go };
 }
 function flyStep(dt) {
   const F = camFly; F.t += dt; const k = Math.min(1, F.t / 1.05), e = k * k * (3 - 2 * k);
@@ -3135,7 +3135,7 @@ function luuBut(Y, st, lines, done) { // lưu bút cuối năm: số liệu năm
 }
 const FLD_NO = ['bao4', 'gdx', 'flash', 'dojo']; // các trận giữ nguyên chỗ cũ
 function startHubFight(kind, arg, at) { // vào map trận: máy quay bay tới chỗ đánh rồi chuyển cảnh
-  if (W === HUB && !FLD_NO.includes(kind) && mode !== 'battle' && !camFly && player) { flyTo(at || player.pos, () => startHubFight0(kind, arg, at)); return; }
+  if (W === HUB && !FLD_NO.includes(kind) && mode !== 'battle' && !camFly && player && !window.__noFly) { flyTo(at || player.pos, () => startHubFight0(kind, arg, at)); return; }
   startHubFight0(kind, arg, at);
 }
 function startHubFight0(kind, arg, at) {
@@ -3792,7 +3792,7 @@ function tierQ(c) { // tổng số địch cả trận theo bậc: màn phụ l�
 }
 function startBattle(c) {
   if (chWarnNeed(c)) { chWarn(c, () => startBattle(c)); return; } // đánh vượt chương: cảnh báo trước
-  if (W === HUB && mode !== 'battle' && !camFly && !flyOk && player && !c.out && (c === FINAL || c.inv || (!c.def && PLACE[c.id]))) { const P = !c.def && PLACE[c.id]; flyTo(P ? new V3(P[1], 0, P[2]) : new V3(0, 0, c.inv ? 20 : 4), () => { flyOk = 1; try { startBattle(c); } finally { flyOk = 0; } }); return; }
+  if (W === HUB && mode !== 'battle' && !camFly && !flyOk && player && !window.__noFly && !c.out && (c === FINAL || c.inv || (!c.def && PLACE[c.id]))) { const P = !c.def && PLACE[c.id]; flyTo(P ? new V3(P[1], 0, P[2]) : new V3(0, 0, c.inv ? 20 : 4), () => { flyOk = 1; try { startBattle(c); } finally { flyOk = 0; } }); return; }
   $('weap').textContent = '';
   if (chainAcc && chainAcc.k !== c.id) { chainAcc = null; chainStay.clear(); }
   lastStart = ['b', c];
