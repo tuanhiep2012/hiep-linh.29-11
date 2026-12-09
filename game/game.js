@@ -1173,9 +1173,9 @@ function flyTo(at, go) {
 }
 function flyStep(dt) {
   const F = camFly; F.t += dt; const k = Math.min(1, F.t / 1.05), e = k * k * (3 - 2 * k);
-  camera.position.lerpVectors(F.from, new V3(F.p.x * .9, 5.5, F.p.z + 6.5), e); camera.lookAt(F.look.clone().lerp(new V3(F.p.x, 1, F.p.z), e));
+  camera.position.lerpVectors(F.from, new V3(F.p.x, 5.5, F.p.z + 6.5), e); camera.lookAt(F.look.clone().lerp(new V3(F.p.x, 1, F.p.z), e));
   const el = fadeEl(); el.style.transition = 'none'; el.style.opacity = clamp((F.t - .75) / .35, 0, 1);
-  if (F.t >= 1.12) { camFly = null; F.go(); if (player) { camPos.set(player.pos.x * .85, 13, player.pos.z + 16); camLook.copy(player.pos); } fadeFrom(); }
+  if (F.t >= 1.12) { camFly = null; F.go(); if (player) { camPos.set(player.pos.x, 13, player.pos.z + 16); camLook.copy(player.pos); } fadeFrom(); }
 }
 function buildThemes() { // mỗi trường một khung cảnh: thùng/pallet đạp vỡ được, vũng nước/dầu trơn, vật cản tạo lối hẹp
   const G = OUTW.group; OUTW.base = OUTW.colliders.slice(); OUTW.themes = {};
@@ -7919,8 +7919,8 @@ function updateCamera(dt) {
   const tp = cs && cs.cam ? cs.cam : player.pos;
   const far = !inFight(); // ngoài sân: camera cao, xa hơn để thấy các dãy nhà
   const crowd = far ? 0 : Math.min(5, onField() / 12); // trận càng đông camera càng lùi xa
-  camPos.lerp(new V3(tp.x > 26 && !player.fl ? tp.x + 3 : tp.x < -29 ? tp.x - 2 : player.fl && Math.abs(tp.x) > 17 ? tp.x * .5 : tp.x * .85, (far ? 15 : 11.5 + crowd) * camZoom, tp.z + (far ? 18 : 14 + crowd * 1.2) * camZoom), 1 - Math.exp(-5 * dt));
-  camLook.lerp(new V3(tp.x * .9, 1 + tp.y * .8, tp.z), 1 - Math.exp(-6 * dt));
+  camPos.lerp(new V3(tp.x, (far ? 15 : 11.5 + crowd) * camZoom + tp.y, tp.z + (far ? 18 : 14 + crowd * 1.2) * camZoom), 1 - Math.exp(-5 * dt)); // góc máy cố định: luôn nhìn thẳng từ phía nam, không xoay theo chỗ đứng
+  camLook.lerp(new V3(tp.x, 1 + tp.y * .8, tp.z), 1 - Math.exp(-6 * dt));
   camera.position.copy(camPos);
   if (shake > 0) camera.position.add(new V3(rand(-1, 1), rand(-1, 1), 0).multiplyScalar(shake * .35));
   camera.lookAt(camLook);

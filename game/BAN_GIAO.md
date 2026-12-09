@@ -863,6 +863,13 @@
   - Đồ vật chỉ đổ, chưa đẩy trượt được.
   - Chưa có map riêng cho các trường ngoài (đợt sau).
 
+## 105. Camera cố định góc
+
+- `updateCamera`: camera luôn đặt thẳng phía nam nhân vật (x = tp.x), bỏ các hệ số lệch chéo cũ (`tp.x*.85`, +3 khi x>26, -2 khi x<-29, *.5 trên lầu). Điểm nhìn cũng x = tp.x.
+- Chiều cao camera cộng thêm `tp.y` nên lên lầu camera đi theo tầng.
+- `flyStep`: điểm đích `(F.p.x, 5.5, F.p.z+6.5)`; vào trận đặt `camPos (player.x, 13, player.z+16)`.
+- Bot135: sạch lỗi; ảnh ở sân, nhà xe, khu thể thao, trận sân bóng đều nhìn thẳng.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
