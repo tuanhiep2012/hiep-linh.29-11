@@ -4219,7 +4219,7 @@ function stepBattle(dt) {
     if (f.gone > 2.3) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
   }
   const alive = fighters.filter((f) => f.team === 1 && !f.dead).length;
-  if ((STU_KINDS.includes(battle.hub) || ['zone', 'press', 'mole', 'alley', 'bao2', 'favor'].includes(battle.hub)) && !battle.over && alive === 0) { battle.over = true; sfx('win'); banner('XONG!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(true); }, 1300); }
+  if ((STU_KINDS.includes(battle.hub) || ['zone', 'press', 'mole', 'alley', 'bao2', 'favor', 'hire', 'lgfight', 'npress', 'heist', 'brawl'].includes(battle.hub)) && !battle.over && alive === 0) { battle.over = true; sfx('win'); banner('XONG!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(true); }, 1300); }
   if ((battle.hub === 'long' || battle.hub === 'quest') && !battle.over && alive === 0) { // phá vòng vây / xong nhiệm vụ
     const q = battle.hub === 'quest', lines = q ? QUEST[battle.questId].done : LONG_AMB.post, cl = q ? ALL.find((x) => x.id === battle.questId) : LONG;
     battle.over = true; sfx('win'); banner(q ? 'XONG VIỆC!' : 'PHÁ VÒNG VÂY!', 2);

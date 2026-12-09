@@ -881,6 +881,12 @@
 - Lag sau trận "bắt côn đồ Khánh thuê" (cổng sau): bot chạy đúng đường menu Thượng Lưu 2 lần – không rò rỉ (số người, số vật giữ nguyên), không khựng khi về sân, Phong đi lại bình thường. Chưa tái hiện được; sân ở nhà xe nặng hơn map trận nhiều (~1000 lệnh vẽ so với ~100) nên lúc về sân thấy chậm hơn.
 - `__game` thêm `renderer, scene, softPath, facLeader` cho bot.
 
+## 107. Sửa: trận không có đầu sỏ đánh xong bị kẹt
+
+- Các trận loại `SOFT_K` chỉ kết thúc khi hạ được `f.boss` (trong `onDeath`). Năm loại `hire` (bắt côn đồ Khánh thuê – cổng sau), `lgfight` (làm lộ phi vụ – hẻm), `npress`, `heist`, `brawl` không sinh đầu sỏ nên hạ hết người vẫn kẹt ở map trận, nhiệm vụ không xong.
+- Thêm 5 loại này vào danh sách "hạ hết là thắng" ở vòng lặp trận (cạnh `zone`, `alley`…). Bot149: cả 4 loại thử đều kết thúc, về đúng chỗ ở trường, `save.bc.hire = 1`.
+- Mục 106 ghi "lag sau trận hire chưa tái hiện được": thực ra chính là lỗi này (bot cũ gọi thẳng `finishBattle` nên không thấy).
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
