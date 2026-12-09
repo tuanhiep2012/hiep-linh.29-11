@@ -778,6 +778,7 @@
 - **Vật che tự mờ** (`occStep` gọi cuối `updateCamera`): mỗi 0,1 giây bắn 2 tia (ngực, đầu) từ camera tới Phong trên `W.group` (sân trường và phố); mesh trúng tia được thay tạm bằng bản sao vật liệu mờ 22%, rời khỏi tia 0,35 giây thì trả lại. Danh sách mesh `occCollect()` lấy lại mỗi 4 giây, bỏ qua nhân vật/vòng/thanh máu (`userData.noOcc`), InstancedMesh, các mái/tầng đã có cơ chế mờ riêng (`HUB.roofs`, `HUB.lv`, `HUB.gymRoof`, `HUB.cFade`). ~1200 mesh, ~0,2 ms/lần.
 - **Tên + màu cờ phe** (`save.pname`, `pheNameBox(first)`): hiện khi lớp đầu tiên theo Phong (sau trận lớn ở `endBtn`, hoặc `joinClass`); đổi lại trong menu giờ và tủ đồng phục. Tối đa 20 ký tự, 6 tên gợi ý, màu lấy từ `UNI_BAND` (= màu khăn `save.uni.band`), có xem trước cờ. `phName()` thay mọi chữ "PHE PHONG" trên băng rôn/cờ; `banTex` tự xuống dòng và thu nhỏ chữ cho tên dài.
 - Bot131.
+- Sửa: `enterHub` – chỗ trả Phong về sau trận mà nằm trong khu của phe khác (vd. khu vừa đổi chủ sau hỗn chiến) thì đẩy ra mép khu, khỏi bị chặn đánh chiếm ngay.
 
 ## Các chỗ chính trong game.js
 

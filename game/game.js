@@ -2587,6 +2587,7 @@ function enterHub() {
   const start = hubReturn ? hubReturn.pos : lastDoor ? lastDoor.pos.clone().addScaledVector(lastDoor.out, lastDoor.up ? .3 : 2) : new V3(0, 0, 12);
   const face = hubReturn ? hubReturn.face : lastDoor ? lastDoor.face : Math.PI;
   hubReturn = null; ambushT = 0;
+  { const zk = !(start.y > 1) && zoneAt(start); if (zk && save.zones[zk] !== 'phong') { const Z = ZONES[zk], dx = start.x - Z[1], dz = start.z - Z[2], d = Math.hypot(dx, dz) || 1; start.x = Z[1] + dx / d * (Z[4] + 1.2); start.z = Z[2] + (d > .01 ? dz / d : 1) * (Z[4] + 1.2); } } // trả về ngoài mép khu của phe khác
   player = new Fighter({ ...playerOpts(), x: start.x, z: start.z, face });
   const ros = roster();
   save.team = save.team.filter((id) => ros.includes(id));
