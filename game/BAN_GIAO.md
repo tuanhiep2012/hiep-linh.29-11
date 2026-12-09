@@ -757,6 +757,23 @@
 - Đấu ở nhà thể chất xong Phong được trả ra ngoài khu (không bị chặn đánh chiếm khu).
 - Lưu: `lead, hl, brawl, np, heist, satW, partyW`. Bot129 kiểm toàn bộ; hồi quy bot122/126/127/128.
 
+## 101. Quy mô trận – 5 cấp cố định theo tình huống
+- `SCALE` 1 MỘT MÌNH · 2 THÂN TÍN · 3 CẢ PHE · 4 LIÊN MINH · 5 CẢ TRƯỜNG; `hubScale(kind)` / `bigScale(c)` → `battle.scale`, hiện chữ nổi đầu trận và đầu dòng HUD (`scaleTag`).
+  - 1: tay đôi, lôi đài, thách đấu, Bão, đấu tập, bị lộ khi lén lút (`SOLO_K`); bị phục kích lúc **đi một mình**.
+  - 2: việc vặt (bắt nạt, nhà xe, hộ tống), thuyết phục/nhờ việc, phi vụ, đánh úp, Hắc Long vây nhà xe, giữ lớp nhà → `thanTin()` = Tùng, Khoa + tối đa 3 lính đội cận vệ Phong.
+  - 3: trận lớn vào lớp của hội, chiếm khu (`caPhe()` 3 tướng + 5 lính, địch 8 + phó tướng), hỗn chiến giữa hội (cả phe, địch 11 hoặc 7+7). Trận lớp thủ lĩnh cuối (`hoiBoss`): thêm 2 tướng dự bị ra sân, địch ×1,25.
+  - 4: Long / chung kết, dẹp phản → cánh đồng minh `wingList()` (mỗi hội đã khuất phục 1 cánh: phó tướng + 5 lính màu hội), cánh đầu tự vào sau 2,6 giây, còn lại gọi bằng lệnh Q.
+  - 5: giữ trường (`invMobilize` thêm hội chưa theo + lớp trung lập: "thù chung"), chinh phạt trường ngoài, Hội khoẻ (`hkTeam`: Phong + 2 đại diện khác hội đấu trùm + 2 phó tướng, 30 người xem; vô địch thì mọi hội +10).
+- **Đi một mình** (`save.solo`, phím G hoặc menu giờ): tướng không đi theo ngoài sân; bị phục kích nhiều hơn (đầu gấu 0,8 thay 0,25; hẻm 90% thay 35%) và không ai chạy tới giúp. Lén lút tự bật chế độ này.
+- **Lệnh Q** thêm `flank` (lính số lẻ săn địch đứng xa Phong nhất) và `wing` (gọi 1 cánh đồng minh, xong trở về XÔNG LÊN).
+- **Lén lút một mình** (`sneak`, `sneakStep` trong `hoiSpotStep`; `BASES` 3 căn cứ hội, `TAIL_PATH`): lính gác quét tầm nhìn (6,5 m, ±46°), thanh "bị để ý" đầy → trận `sneak` một mình.
+  - Đột nhập (menu hội, 1 lần/ngày): TL → bằng chứng `bc.ear`, Quậy → `lg.hit`, Võ → điểm yếu 1 lớp.
+  - Cứu người: `save.cap` (6%/ngày, hội ghét Phong ≤ −30 bắt 1 tướng lớp, `heroFit` = false), 3 ngày thì tự thả.
+  - Bám đuôi: `save.tailOff` 30%/ngày; giữ cách 4–12 m, thủ lĩnh quay lại 1,6 giây; xong → hội đó 3 ngày không phục kích được (`save.tailImm`), điểm yếu thủ lĩnh.
+- **Giữ lớp nhà** (`save.homeRaid`, 7%/ngày hội ghét ≤ −20): trận `homedef` thân tín; bỏ mặc thì Tùng, Khoa tự chống (xác suất theo cấp).
+- **Bán trường** (`save.sell`, sau khi hạ Long, 6%/ngày, hội đã theo có tình thân TB < 45): trận `sellout` cấp 4; 4 ngày không dẹp → cả hội ly khai (rời `save.won`).
+- Bot130; hồi quy 122/126/127/128/129 sạch.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
