@@ -604,6 +604,29 @@
 - Sự kiện riêng (`schoolEv`, một lần mỗi màn 1–3, khi còn ≤ 60% quân chờ): Bến Sông nước tràn thêm 6 vũng trơn; Kỹ Thuật xe đẩy hàng lao ngang sân 2 lượt (vạch đỏ báo trước 1,6 giây, `cartStep`, ai dính bị hất ngã); Thiết Lĩnh 4 đàn em cầm khiên xếp hàng (đỡ 75%, máu ×1,5); Cầu Sắt 6 đứa mai phục nhảy ra từ hai toa tàu.
 - Kiểm: bot103 chạy trọn 4 màn từng trường (cảnh phim → cổng đổ → phó thủ lĩnh gục → màn kế → sự kiện → tay đôi → cúi đầu → màn hình kết thúc), không lỗi trang.
 
+## 93. Trận GDTX làm lại: cảnh phim, bối cảnh theo màn, mục tiêu riêng, chiêu tướng, Hổ 3 giai đoạn
+- **Không khí theo màn** (`MOOD`, `moodSet`, mưa `rain`/`rainStep`): đường tàu chiều vàng → gầm cầu chạng vạng → sân trung tâm tối, lửa thùng phuy → hành lang đêm → sân thượng đêm mưa.
+- **Bối cảnh riêng** (`buildGdx`, bật trong `outPaint` theo `c.gst`): đống tà vẹt có khe, cột tín hiệu (màn 1); mặt cầu, trụ, đèn vàng, tường tôn + 2 cánh rào tôn `OUTW.barL` (màn 2); xe cháy, 3 thùng phuy lửa, sơn xịt (màn 3); sơn xịt hành lang (màn 4). Sân thượng: `ROOF.gdG` (biển GDTX QUẬN, thùng phuy, song sắt, cột cờ), dựng bằng `roofPaint(fin)`.
+- **Mục tiêu riêng** (`gdxGoal`, `goalHud`, `lineStep`/`capStep`/`chaseStep`):
+  - Màn 1 `line`: phá 2 tuyến chặn, mỗi tuyến hạ đủ số quân rồi mới tới tướng.
+  - Màn 2 `bar`: phá rào tôn. Dùng `battle.gate` tổng quát (có `L`, `hw`, `back`, `nm`, `cam`, `look`).
+  - Màn 3 `cap`: chiếm 3 điểm; địch đứng trong vòng thì điểm bị giữ hoặc tụt. Đủ 3 điểm thì tướng ra mặt.
+  - Màn 4 `chase`: tướng bỏ chạy qua 3 chốt.
+- **4 tướng có chiêu, báo trước bằng vòng đỏ** (`SK`, `skWind`, `skTel`, `skHit`, `genStep`):
+  - Đen: quét vòng.
+  - Tùng: lao húc theo vạch.
+  - Lộc: ném 3 chai.
+  - Khánh: gọi đàn em vây (tối đa 3 lần).
+- **Cảnh phim:**
+  - `allianceCine`: liên minh tập hợp, đầu màn 1.
+  - `stayCine`: trường ở lại dàn hàng chặn hậu, chạy sau thoại `gdxStageWin`.
+  - `hoCine`: Hổ ra mặt dưới mưa.
+  - `hoP2Cine`: còn 66% máu, Hổ rút gậy sắt.
+  - `hoP3`: còn 33% máu, đàn em trèo lên; có `save.gdx.bao` thì Bão trèo lên chặn.
+  - `gdxEndCine`: Hổ quỳ, đàn em bỏ gậy, cờ GDTX hạ, cờ Hắc Long + các trường đồng minh kéo lên, chữ "BÁ VƯƠNG CẢ QUẬN".
+- Trong cảnh phim (`mode === 'cine'`) ẩn thanh máu và nhãn tên trên đầu. `startBattle` xoá dòng HUD mục tiêu cũ.
+- Kiểm bằng bot: chạy đủ 5 màn (2 tuyến, rào đổ, chiếm 3 điểm, đuổi 3 chốt, Hổ P2/P3, cảnh kết tới màn hình end), không lỗi trang.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

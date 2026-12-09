@@ -532,10 +532,22 @@ addEventListener('resize', resize);
 addEventListener('orientationchange', () => { resize(); setTimeout(resize, 250); setTimeout(resize, 700); });
 if (window.visualViewport) visualViewport.addEventListener('resize', resize);
 resize();
-scene.add(new THREE.HemisphereLight(0xffffff, 0x665544, 1.1));
+const hemi = new THREE.HemisphereLight(0xffffff, 0x665544, 1.1); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0dd, 1.8);
 sun.position.set(8, 20, 10);
 scene.add(sun);
+// không khí trận GDTX: chiều → hoàng hôn → tối dần → đêm mưa trên sân thượng [trời, màu sáng, độ sáng, màu nắng, nắng, sương gần, sương xa]
+const MOOD = [[0xd89a6a, 0xffe2c4, 1, 0xffb070, 1.6, 30, 70], [0x7e7468, 0xd8c8b0, .72, 0xd08050, .8, 18, 52], [0x8a6a78, 0xe0c0c8, .8, 0xff8a5a, 1.1, 26, 62], [0x4a4c5e, 0xb8bcd8, .62, 0x9aa4d8, .8, 22, 58], [0x2a3044, 0x9aa8c8, .55, 0xb8c8e8, .95, 20, 60]];
+const rain = (() => { const n = 900, p = new Float32Array(n * 6); for (let i = 0; i < n; i++) { const x = rand(-25, 25), y = rand(0, 18), z = rand(-25, 25); p.set([x, y, z, x - .05, y - .6, z], i * 6); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xaabbdd, transparent: true, opacity: .45 })); m.visible = false; m.frustumCulled = false; scene.add(m); return m; })();
+function moodSet(i) { const M = i == null ? null : MOOD[i];
+  hemi.color.setHex(M ? M[1] : 0xffffff); hemi.intensity = M ? M[2] : 1.1; sun.color.setHex(M ? M[3] : 0xfff0dd); sun.intensity = M ? M[4] : 1.8;
+  scene.fog.near = M ? M[5] : 30; scene.fog.far = M ? M[6] : 70; if (M) { scene.background.setHex(M[0]); scene.fog.color.setHex(M[0]); }
+  rain.visible = i === 4; }
+function rainStep(dt) { if (!rain.visible) return; const a = rain.geometry.attributes.position, p = a.array;
+  for (let i = 0; i < p.length; i += 6) { p[i + 1] -= dt * 22; p[i + 4] -= dt * 22; if (p[i + 1] < -1) { p[i + 1] += 19; p[i + 4] += 19; } }
+  a.needsUpdate = true; rain.position.set(camera.position.x, 0, camera.position.z - 8); }
 
 function pixTex(w, h, draw, rep = [1, 1]) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -575,7 +587,7 @@ function setWorld(w) {
   W = w;
   for (const o of [HUB, ARENA, ROOF, OUTW]) o.group.visible = o === w;
   const sky = w.sky || 0x9cc3e0;
-  scene.background.setHex(sky); scene.fog.color.setHex(sky);
+  scene.background.setHex(sky); scene.fog.color.setHex(sky); moodSet(null);
 }
 let W = HUB, hubFight = false; // hubFight: đang đánh ngay ngoài sân (đánh lén / đấu tập)
 const inFight = () => W !== HUB || hubFight;
@@ -863,10 +875,17 @@ function buildRoof() {
   // cột ăng-ten, dây phơi, cờ Hắc Long, thùng gỗ
   box(.12, 7, .12, 0x777777, -12, 3.5, -15, G);
   for (const y of [4.5, 5.5, 6.5]) box(1.4 - (y - 4.5) * .35, .06, .06, 0x777777, -12, y, -15, G);
-  box(.08, 2.2, .08, 0x666666, 6, 1.1, -14.9, G); box(.08, 2.2, .08, 0x666666, 12, 1.1, -14.9, G);
-  box(6, .03, .03, 0xdddddd, 9, 2.1, -14.9, G);
-  for (const [x, c] of [[7.2, 0xffffff], [8.6, 0x2d6cdf], [10.2, 0xffffff], [11.2, 0xc8141d]]) box(.7, .8, .03, c, x, 1.65, -14.9, G);
-  plane(9, 2.4, textTex('HẮC LONG', '#111', '#e8231d', 128, 30), -2, 2.6, -15.18, G);
+  const HG = ROOF.hlG = new THREE.Group(); G.add(HG); // đồ riêng sân thượng Hắc Long (ẩn khi đánh sân thượng GDTX)
+  box(.08, 2.2, .08, 0x666666, 6, 1.1, -14.9, HG); box(.08, 2.2, .08, 0x666666, 12, 1.1, -14.9, HG);
+  box(6, .03, .03, 0xdddddd, 9, 2.1, -14.9, HG);
+  for (const [x, c] of [[7.2, 0xffffff], [8.6, 0x2d6cdf], [10.2, 0xffffff], [11.2, 0xc8141d]]) box(.7, .8, .03, c, x, 1.65, -14.9, HG);
+  plane(9, 2.4, textTex('HẮC LONG', '#111', '#e8231d', 128, 30), -2, 2.6, -15.18, HG);
+  const GG = ROOF.gdG = new THREE.Group(); GG.visible = false; G.add(GG); // sân thượng GDTX: sơn xịt, thùng phuy, cột cờ GDTX
+  plane(9, 2.4, textTex('GDTX QUẬN', '#2a2a1e', '#d8cc40', 128, 30), -2, 2.6, -15.18, GG);
+  for (const [x, z] of [[-6, -13], [7.5, -13.2], [-14, 11.5]]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 1.2, 10), lam(0x6a3a22)); m.position.set(x, .6, z); GG.add(m); }
+  for (let x = -21; x <= 21; x += 1.4) box(.08, 1, .08, 0x5a4a3a, x, 1.6, -15.4, GG);
+  box(.14, 7, .14, 0x555555, 10, 3.5, -13.6, GG); ROOF.gdFlag = box(1.4, .9, .04, 0x8a8a2a, 10.75, 6.4, -13.6, GG);
+  ROOF.winG = new THREE.Group(); G.add(ROOF.winG);
   for (const [x, z] of [[-19.5, 8], [-18.3, 9.2], [-19.6, 10.4]]) { box(1.1, 1, 1.1, 0x8a5a2a, x, .5, z, G); C.push({ x, z, r: .8 }); }
   // nhà cao tầng ở xa cho có cảm giác đang ở trên cao
   for (let i = 0; i < 16; i++) {
@@ -932,10 +951,43 @@ function buildStages(G) { // mỗi màn một bối cảnh: cổng sắt · sân
   for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; box(.5, .03, .14, 0xf4f4f0, Math.cos(a) * 3, .025, -4 + Math.sin(a) * 3, g).rotation.y = -a + Math.PI / 2; }
   for (const sx of [-1, 1]) { box(.15, 2.2, .15, 0xffffff, sx * 11.8, 1.1, -6, g); box(.15, 2.2, .15, 0xffffff, sx * 11.8, 1.1, -2, g); box(.15, .15, 4.15, 0xffffff, sx * 11.8, 2.2, -4, g);
     box(.06, 2.1, 4, 0xdddddd, sx * 12.6, 1.05, -4, g).material.transparent = true; }
+  buildGdx(G);
   // cột cờ Hắc Long (dựng lúc trùm cúi đầu) + nhóm đồ cảnh phim / sự kiện
   OUTW.hlPole = new THREE.Group(); OUTW.hlPole.visible = false; G.add(OUTW.hlPole);
   box(.14, 7, .14, 0x333333, -5.5, 3.5, -13, OUTW.hlPole); OUTW.hlFlag = plane(1.8, 1.1, textTex('HẮC LONG', '#111', '#e8231d', 96, 40), -4.55, 1, -12.98, OUTW.hlPole); OUTW.hlFlag.material.side = THREE.DoubleSide;
   OUTW.evG = new THREE.Group(); G.add(OUTW.evG);
+}
+function buildGdx(G) { // trận GDTX: đồ riêng 4 màn dưới đất (màn 5 là sân thượng)
+  const S = OUTW.gdx = [], K = OUTW.gdxCol = [];
+  const mk = () => { const g = new THREE.Group(); g.visible = false; G.add(g); S.push(g); K.push([]); return g; };
+  const row = (k, x0, x1, z, r = .5) => { for (let x = x0; x <= x1 + .01; x += r * 1.6) K[k].push({ x, z, r }); };
+  // màn 1 đường tàu: đống tà vẹt làm tuyến 2, cột tín hiệu, ụ đá, biển cấm
+  let g = mk();
+  for (const sx of [-1, 1]) { for (let l = 0; l < 3; l++) box(7, .24, .5, l % 2 ? 0x5a4030 : 0x6a4a34, sx * 6.5, .12 + l * .24, -5.8 + (l === 1 ? .1 : 0), g); row(0, sx > 0 ? 3.2 : -9.8, sx > 0 ? 9.8 : -3.2, -5.8, .45); }
+  box(.2, 4, .2, 0x444444, -15, 2, -7, g); box(.5, 1.2, .3, 0x222222, -15, 3.8, -7, g); box(.25, .25, .05, 0xff3a2a, -15, 4.1, -6.83, g); box(.25, .25, .05, 0x3aff5a, -15, 3.6, -6.83, g); K[0].push({ x: -15, z: -7, r: .4 });
+  for (const [x, z] of [[9.5, 7.5], [-9, 7.8]]) { for (let i = 0; i < 7; i++) box(.7, .5, .6, 0x7a7670, x + Math.cos(i * 1.9) * .7, .25 + (i > 4 ? .45 : 0), z + Math.sin(i * 1.9) * .5, g); K[0].push({ x, z, r: 1.1 }); }
+  box(.12, 2.2, .12, 0x555555, 6, 1.1, -7.6, g); plane(2.8, .8, textTex('ĐẤT GDTX – CẤM VÀO', '#c8141d', '#fff', 128, 24), 6, 2.4, -7.55, g);
+  // màn 2 gầm cầu: mặt cầu trên cao, trụ bê tông, đèn vàng, rào tôn chắn lối (phá được ở giữa)
+  g = mk();
+  box(48, 1.2, 8, 0x8a8a86, 0, 8.6, -10, g); box(48, .4, .4, 0x6a6a66, 0, 7.9, -6.1, g);
+  for (const sx of [-1, 1]) { box(2.4, 8, 2.4, 0x9a9a96, sx * 10, 4, -10, g); K[1].push({ x: sx * 10, z: -10, r: 1.5 }); }
+  for (const [x, z] of [[-5, -8], [5, -8], [0, -12.5]]) { box(.6, .25, .6, new THREE.MeshBasicMaterial({ color: 0xffd060 }), x, 7.85, z, g);
+    const m = new THREE.Mesh(new THREE.CircleGeometry(2.4, 18), new THREE.MeshBasicMaterial({ color: 0xffd070, transparent: true, opacity: .16 })); m.rotation.x = -Math.PI / 2; m.position.set(x, .04, z); g.add(m); }
+  for (const sx of [-1, 1]) { for (let x = 6.3; x < 19; x += 1.1) box(1.05, 2.4, .12, (x * 10 | 0) % 2 ? 0x8a8e94 : 0x6e747a, sx * x, 1.2, -4, g); row(1, sx > 0 ? 6.3 : -18.8, sx > 0 ? 18.8 : -6.3, -4, .5); }
+  OUTW.barL = [];
+  for (const sx of [-1, 1]) { const L = new THREE.Group(); L.position.set(sx * 5.7, 0, -4); g.add(L); OUTW.barL.push(L);
+    for (let i = 0; i < 12; i++) box(.46, 2.5, .1, i % 2 ? 0x9a9ea4 : 0x7a8088, -sx * (.25 + i * .46), 1.25, 0, L);
+    for (const y of [.4, 2.1]) box(5.6, .12, .14, 0x5a5048, -sx * 2.8, y, 0, L); }
+  // màn 3 sân trung tâm: xe cháy, thùng phuy đốt lửa, bảng sơn xịt
+  g = mk(); OUTW.fires = [];
+  box(4, 1, 2, 0x2a2624, -14, .7, -9, g); box(2.2, .8, 1.8, 0x1e1a18, -14.3, 1.6, -9, g); for (const dx of [-1.3, 1.3]) for (const dz of [-1, 1]) box(.6, .6, .2, 0x111111, -14 + dx, .3, -9 + dz, g);
+  K[2].push({ x: -15.4, z: -9, r: 1.1 }, { x: -14, z: -9, r: 1.1 }, { x: -12.6, z: -9, r: 1.1 });
+  for (const [x, z] of [[15, -3], [-5, 10.5], [6, -13]]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 1.1, 10), lam(0x5a3a22)); m.position.set(x, .55, z); g.add(m);
+    const f = new THREE.Mesh(new THREE.ConeGeometry(.38, .9, 7), new THREE.MeshBasicMaterial({ color: 0xff8a2a })); f.position.set(x, 1.5, z); g.add(f); OUTW.fires.push(f); K[2].push({ x, z, r: .6 }); }
+  for (const [x, t] of [[-19.9, 'GDTX KHÔNG LUẬT'], [19.9, 'ĐỪNG LẠI GẦN']]) { const p = plane(5, 1.2, textTex(t, '#3a3a32', '#d8d040', 128, 24), x, 2.4, -2, g); p.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; }
+  // màn 4 hành lang: sơn xịt trên tường lớp
+  g = mk();
+  for (const [x, z, t] of [[-6.74, -9.5, 'CHÓ ĐIÊN'], [6.74, -4.5, 'GDTX'], [-6.74, 2.5, 'CẤM VÀO']]) { const p = plane(1.8, .7, textTex(t, '#2a2a22', '#e8432a', 96, 24), x, 1.5, z, g); p.rotation.y = x < 0 ? Math.PI / 2 : -Math.PI / 2; }
 }
 const OUT_THEME = { 'THPT Bến Sông': 'bs', 'THPT Kỹ Thuật': 'kt', 'THPT Thiết Lĩnh': 'tl', 'Trường nghề Cầu Sắt': 'cs', 'Trung tâm GDTX Quận': 'gd' };
 function buildThemes() { // mỗi trường một khung cảnh: thùng/pallet đạp vỡ được, vũng nước/dầu trơn, vật cản tạo lối hẹp
@@ -1011,6 +1063,9 @@ function outPaint(c) { // sơn sân trường ngoài theo trường đang đánh
   if (st === 1) { OUTW.gateL.forEach((L) => { L.rotation.set(0, 0, 0); L.position.y = 0; }); for (let x = -2.7; x <= 2.71; x += .9) OUTW.colliders.push({ x, z: 16.6, r: .6, gate: 1 }); }
   if (OUTW.gateMat) OUTW.gateMat.color.setHex(OUT_THEME[c.school] === 'tl' ? 0x1e2126 : 0x3d4f60);
   if (OUTW.evG) for (const o of OUTW.evG.children.slice()) OUTW.evG.remove(o);
+  const gs = c.fin && !c.roof && c.gst < 4 ? c.gst : -1; (OUTW.gdx || []).forEach((g, i) => { g.visible = i === gs; });
+  if (gs >= 0) OUTW.colliders = OUTW.colliders.concat(OUTW.gdxCol[gs]);
+  if (gs === 1) { OUTW.barL.forEach((L) => { L.rotation.set(0, 0, 0); L.position.y = 0; }); for (let x = -5.4; x <= 5.41; x += .9) OUTW.colliders.push({ x, z: -4, r: .6, gate: 1 }); }
   if (OUTW.flag) { OUTW.flag.position.y = 6.4; OUTW.flag.material.color.setHex(c.color); OUTW.hlPole.visible = false; }
   if (OUTW.floorMat) OUTW.floorMat.color.setHex(th ? th.floor : 0xffffff);
   if (W === OUTW) setWorld(OUTW);
@@ -1812,7 +1867,7 @@ class Fighter {
     else if (this.inv > 0 && this.isPlayer && s !== 'attack') { er = eg = eb = .25; }
     if (er !== this.lastE || eg !== this.lastG) { this.lastE = er; this.lastG = eg; for (const m of P.mats) m.emissive.setRGB(er, eg, eb); }
     if (this.bar) {
-      this.bar.visible = !this.dead;
+      this.bar.visible = !this.dead && mode !== 'cine';
       this.bar.position.set(this.pos.x, 2.35 * this.g.scale.x, this.pos.z);
       this.bar.quaternion.copy(camera.quaternion);
       const r = Math.max(0, this.hp / this.maxHp);
@@ -1820,7 +1875,7 @@ class Fighter {
     }
     if (this.label) {
       const v = new V3(this.pos.x, 2.6 * this.g.scale.x, this.pos.z).project(camera);
-      const on = !this.dead && v.z < 1 && this.labelOn !== false;
+      const on = !this.dead && v.z < 1 && this.labelOn !== false && mode !== 'cine';
       this.label.style.display = on ? '' : 'none';
       if (on) this.label.style.transform = `translate(${((v.x + 1) / 2 * innerWidth) | 0}px,${((1 - v.y) / 2 * innerHeight) | 0}px) translate(-50%,-100%)`;
     }
@@ -3104,7 +3159,10 @@ function bp(x, z) { // toạ độ "kiểu cũ" (quân ta z ≈ 8, địch z ≈
 function eSpot(side) { // địch kéo tới: trong lớp, đầu hành lang bên kia, hoặc hai phía bãi đánh
   if (W === ARENA && Math.random() < .35) return [HLX + rand(-1.5, 1.5), HZ0 + 1];
   if (battle && battle.cls && battle.cls.inv) return battle.wave === 2 ? bp(side * rand(3, 12), rand(-11, -8)) : [rand(-3.4, 3.4), rand(22.6, 25.6)]; // đợt 1: tràn qua cổng
-  if (battle && battle.gate) return [side * rand(2, 17), rand(9.6, 14.6)]; // màn cổng: địch ở trong sân
+  if (battle && battle.gate) { const G = battle.gate; if (G.front > 0 && !G.down) { G.front--; return [side * rand(3, 15), rand(G.z + 1.5, G.z + 6)]; } return [side * rand(2, 17), rand(G.back[0], G.back[1])]; } // màn cổng / rào: địch ở phía trong
+  const GL = battle && battle.goal;
+  if (GL && GL.k === 'line') return GL.i <= 1 ? [side * rand(3, 15), rand(-4, -.5)] : [side * rand(3, 15), rand(-7.6, -6.3)];
+  if (GL && GL.k === 'cap' && Math.random() < .55) { const P = pick(GL.pts.filter((p) => !p.own).concat(GL.pts)); return [P.x + rand(-3, 3), P.z + rand(-3, 3)]; }
   if (bPlace && Math.random() < .3) return [bPlace[1] + side * (bPlace[3] - 1), bPlace[2] + rand(-3, 3)];
   return bp(side * rand(7, 16), rand(-11, -8));
 }
@@ -3232,27 +3290,30 @@ function chainEnd(win) { // trận cuối chuỗi kết thúc (hoặc thua giữ
 function stageGoal(c) { // mục tiêu riêng từng màn trường ngoài / cầu thang lớp
   const G = battle.goal = null, at = (t, f) => setTimeout(function w() { if (mode === 'cine' && battle && battle.cls === c) return setTimeout(w, 600); if (mode === 'battle' && battle && battle.cls === c && !battle.over) f(); }, t);
   if (c.out && !c.fin && !c.amb && !c.street && c.step === 1) { battle.goal = { k: 'gate', t: 120 };
-    battle.gate = { hp: 150, max: 150, q: 4, z: 16.6, down: false, slot: [-2.7, -1.8, -.9, 0, .9, 1.8, 2.7].map((x) => ({ pos: new V3(x, 0, 17.35), radius: .3, state: 'idle', dead: false, team: 1, gateSlot: 1 })) };
+    battle.gate = { hp: 150, max: 150, q: 4, z: 16.6, down: false, L: OUTW.gateL, hw: 3.7, back: [9.6, 14.6], nm: 'CỔNG', cam: [[6.5, 1.1, 21.5], [5, 1.6, 23]], look: [[0, 1.4, 16.6], [0, .8, 15.2]], slot: [-2.7, -1.8, -.9, 0, .9, 1.8, 2.7].map((x) => ({ pos: new V3(x, 0, 17.35), radius: .3, state: 'idle', dead: false, team: 1, gateSlot: 1 })) };
     at(1200, () => banner('MÀN CỔNG: cả đội xô đổ cổng sắt (đánh vào cánh cổng) rồi hạ kẻ giữ cổng – quá 120 giây là quân tiếp viện kéo tới!', 3.4)); }
   else if (c.out && !c.fin && !c.amb && !c.street && c.step === 2) { battle.goal = { k: 'wave', n: 3, i: 1, per: Math.ceil(battle.queue / 3), sp: 0, pause: 0 }; at(3800, () => banner('MÀN SÂN: địch kéo ra 3 đợt – đứng vững qua từng đợt!', 3)); }
   else if (c.out && !c.fin && !c.amb && !c.street && c.step === 3) {
     battle.lt = true; battle.goal = { k: 'stair', g: [0, 1].map((i) => { const f = spawnLt(c, i); f.pos.set(...(([x, z]) => [x, 0, z])(bp(i ? 4 : -4, -9))); return f; }) };
     at(3800, () => banner(`MÀN NHÀ CHÍNH: 2 cận vệ chặn cầu thang – hạ cả hai thì ${c.boss} mới ra mặt!`, 3)); }
+  else if (c.fin && !c.duelOnly) gdxGoal(c, at);
   else if (c.stairs) at(3800, () => banner('CẦU THANG: đàn em đứng trên bậc ném phấn xuống – áp sát mà đánh!', 3));
 }
 function tierQ(c) { // tổng số địch cả trận theo bậc: màn phụ lớp 15–20 · trong lớp 30–45 · trường ngoài 55/85/65 · GDTX 90–118
   if (c.chainSt != null) return Math.round(15 + (c.grade + .5 - 10) * 2);
   if (c.out && !c.fin && !c.amb && !c.street && !c.duelOnly && c.step) return [0, 55, 85, 65][c.step] + Math.round((c.grade - 11.7) * 8);
-  if (c.fin && !c.duelOnly) return 90 + (c.gst || 0) * 7;
+  if (c.fin && !c.duelOnly) return 72 + (c.gst || 0) * 6; // dồn dập hơn: ít quân chờ, nhiều mục tiêu
   if (CLASSES.includes(c) && !c.def && !c.inv && !c.gw) return Math.round(30 + (c.grade - 10) * 7.5);
   return null;
 }
 function startBattle(c) {
+  $('weap').textContent = '';
   if (chainAcc && chainAcc.k !== c.id) { chainAcc = null; chainStay.clear(); }
   lastStart = ['b', c];
   setTimeout(() => { if (mode === 'battle') tip('battle', 'Trong trận: Q đổi lệnh hô quân (xông lên / giữ hàng / dồn đầu gấu), T thách tay đôi đầu gấu/phó tướng ở gần, hạ đầu gấu là thắng. Người mình gục thì dự bị tự vào thay.'); }, 4500);
   bPlace = c.place || !c.def && PLACE[c.id] || null; bFlip = !!c.inv;
   setWorld(c.out && !c.street ? (c.roof ? ROOF : OUTW) : c === LONG ? ROOF : c === FINAL || bPlace ? HUB : ARENA); playMusic(c === LONG || c === FINAL ? 'boss' : 'battle');
+  if (W === ROOF) roofPaint(!!c.fin);
   hubFight = (!c.out || c.street) && (c === FINAL || !!bPlace); if (c.out && !c.street && !c.roof) { outPaint(c); OUTW.bounds = { x0: bPlace[1] - bPlace[3], x1: bPlace[1] + bPlace[3], z0: bPlace[2] - bPlace[4], z1: bPlace[2] + bPlace[4] }; show('prompt', false); }
   if (hubFight) { HUB.bounds = bPlace ? { x0: bPlace[1] - bPlace[3], x1: bPlace[2] > 20 || c.inv ? bPlace[1] + bPlace[3] : Math.min(20.5, bPlace[1] + bPlace[3]), z0: bPlace[2] - bPlace[4], z1: bPlace[2] > 20 || c.inv ? bPlace[2] + bPlace[4] : Math.min(19, bPlace[2] + bPlace[4]) } : { x0: -15, x1: 15, z0: -9, z1: 13 }; show('prompt', false); }
   [DOOR_IN[0], DOOR_IN[1]] = c.inv ? [0, 13.2] : c === FINAL ? [0, 12.5] : bPlace ? [bPlace[1] - bPlace[3] + 1, bPlace[2] + bPlace[4] - 1.5] : c === LONG ? [-18.5, -8.5] : [HLX, HZ1 - 1]; // quân dự bị: đầu hành lang, chòi cầu thang, cổng trường
@@ -3299,9 +3360,9 @@ function startBattle(c) {
   battle.queue = Math.max(0, battle.queue - n0); if (battle.fw) battle.fw.q = battle.queue;
   if (c.fin) { // việc từng trường trong liên minh: mỗi trường lo một màn
     const RL = [GDX_STAY[c.gst]].filter((sn) => sn && gdxRole(sn));
-    if (c.gst === 1 && gdxRole('THPT Kỹ Thuật')) { for (const d of OUTW.desks || []) d.g.visible = false; OUTW.desks = []; OUTW.slick = null; const th = OUTW.themes && OUTW.themes.gd; OUTW.colliders = (OUTW.base || []).concat(th ? th.col : []); }
+    if (c.gst === 1 && gdxRole('THPT Kỹ Thuật')) { const dc = new Set((OUTW.desks || []).map((d) => d.col)); for (const d of OUTW.desks || []) d.g.visible = false; OUTW.desks = []; OUTW.slick = null; OUTW.colliders = OUTW.colliders.filter((o) => !dc.has(o)); }
     if (c.gst === 3 && gdxRole('THPT Thiết Lĩnh')) for (const f of fighters) if (f.team === 0 && !f.isPlayer) { f.maxHp = Math.round(f.maxHp * 1.25); f.hp = f.maxHp; }
-    RL.forEach((sn, i) => setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c) banner(GDX_ROLE[sn][2], 2.6); }, (c.gst ? 3200 : 6400) + i * 2900));
+    RL.forEach((sn, i) => setTimeout(function w() { if (['cine', 'intro', 'talk'].includes(mode) && battle && battle.cls === c) return setTimeout(w, 600); if (mode === 'battle' && battle && battle.cls === c) banner(GDX_ROLE[sn][2], 2.6); }, (c.gst ? 3200 : 6400) + i * 2900));
     if (save.gdx.php) { player.hp = Math.max(1, Math.round(player.maxHp * save.gdx.php)); if (c.gst) setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c) popup(player.pos.clone().setY(2.7), `HỒI SỨC · ${Math.round(save.gdx.php * 100)}% MÁU`, 'big'); }, 1200); }
   }
   if (c.fin && !c.duelOnly && save.gdx.bao) { const [x, z] = bp(0, 11); const f = new Fighter({ team: 0, lt: true, name: BAO.boss, slot: 9, x, z, face: Math.PI, st: ltStats(STYLE.kick.base, scaleSt(soldierStats(), 1.6)), atks: ['b_kick', 'b_jab', 'b_kick'], cd: [.7, 1.1], look: { ...bossLook(BAO), scale: 1.16 } }); f.makeLabel(`${BAO.boss} · đàn anh`, '#9fe0ff'); battle.baoF = f; }
@@ -3317,8 +3378,10 @@ function startBattle(c) {
   if (c.duelOnly) { battle.lt = true; invBossDuel(); }
   else if (!save.seen.rules) { save.seen.rules = 1; persist(); talk(STORY.rules); }
   revengeStart(c);
-  if (schStage(c) && c.step === 4) specRing(c);
-  if (schStage(c) && mode === 'battle') introCine(c); else if (schStage(c) && mode === 'intro') battle.cineAfter = 1;
+  if (c.fin) moodSet(c.gst || 0);
+  if ((schStage(c) && c.step === 4) || (c.fin && c.duelOnly)) specRing(c);
+  const cin = schStage(c) || (c.fin && (c.duelOnly || !c.gst));
+  if (cin && mode === 'battle') introCine(c); else if (cin && mode === 'intro') battle.cineAfter = 1;
 }
 // --- Sĩ khí: mỗi phe 0–100. Cạn thì tan vỡ (địch bỏ chạy, quân ta nao núng) ---
 function morale(team, d) {
@@ -3475,6 +3538,7 @@ function onDeath(f) {
   if (battle.duel && battle.duel.foe === f) endDuel(true);
   if (!f.isPlayer && f.team !== 2 && !f.civ) { morale(f.team, f.boss ? 0 : f.hero || f.lt ? -15 : -2.5); if (f.hero || f.lt || f.boss) slowT = .7; } // hạ người có tên: quay chậm
   if (f.team === 1) battle.stallT = 0; // vừa hạ được một tên
+  if (f.team === 1 && !f.boss && battle && battle.goal && battle.goal.k === 'line') battle.goal.kills++;
   if (f.team === 1 && f.lastBy && f.lastBy.sref) f.lastBy.kills = (f.lastBy.kills || 0) + 1; // đếm đàn em hạ địch
   if (f.team === 0 && f.hero && f.heroId && HEROES[f.heroId]) (battle.heroDown ||= []).push({ id: f.heroId, by: f.lastBy && f.lastBy.name ? f.lastBy.name : null });
   if (f.allyS && battle.allyRes && battle.allyRes[f.allyS] > 0 && !f.lt) { battle.allyRes[f.allyS]--; (battle.allySub ||= []).push({ s: f.allyS, t: 3 }); }
@@ -3491,6 +3555,7 @@ function finishBattle(win) {
   if (mode !== 'battle') return;
   if (battle.hub) { finishHubFight(win); return; }
   if (win && battle.cls.fin && battle.cls.gst < 4) { gdxStageWin(); return; }
+  if (win && battle.cls.fin && battle.cls.duelOnly && !battle.bowed && battle.bossF) { battle.bowed = 1; gdxEndCine(() => finishBattle(true)); return; }
   if (win && schStage(battle.cls) && battle.cls.step === 4 && !battle.bowed && battle.bossF) { battle.bowed = 1; bowCine(() => finishBattle(true)); return; }
   { const c = battle.cls; if (win && (c.chainSt != null || (c.out && !c.fin && !c.amb && !c.street && c.step && c.step < 4))) { chainWin(); return; } if (chainAcc) chainEnd(win); else if (win && save.chain && save.chain.k === c.id) save.chain = null; }
   mode = 'end'; setHud(null); passSlot(); clearRings(); battle.duel = battle.mini = null;
@@ -3572,10 +3637,12 @@ function stepBattle(dt) {
   if (battle.dodgeT !== undefined && !battle.over) { battle.dodgeT -= dt; $('bossName').textContent = `BÃO · trúng ${battle.dodgeHits}/5 · còn ${Math.ceil(Math.max(0, battle.dodgeT))} giây`;
     if (battle.dodgeHits > 5 || battle.dodgeT <= 0) { const ok = battle.dodgeHits <= 5; battle.over = true; banner(ok ? 'QUA BÀI!' : 'TRÚNG QUÁ NHIỀU!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(ok); }, 1200); } }
   if (battle.tut) tutStep(dt);
-  if (battle.cls && battle.cls.fin && battle.cls.duelOnly && battle.bossF && !battle.hoP2 && !battle.over && battle.bossF.hp < battle.bossF.maxHp * .5) { // Hổ "Sẹo" giai đoạn 2: rút gậy sắt
+  if (battle.cls && battle.cls.fin && battle.cls.duelOnly && battle.bossF && !battle.hoP2 && !battle.over && battle.bossF.hp < battle.bossF.maxHp * .66) { // Hổ "Sẹo" giai đoạn 2: rút gậy sắt
     const b = battle.bossF; battle.hoP2 = true; b.giveWeapon('gay', 99, true); b.st.atk *= 1.2; b.speed *= 1.12; b.hp = Math.min(b.maxHp, b.hp + b.maxHp * .08); shake = .8; sfx('heavy');
-    banner(`${b.name.toUpperCase()} NỔI ĐIÊN – rút gậy sắt giắt sau lưng!`, 2.6); b.say('Mày tưởng tao đánh tay không thật à?!', true);
+    banner(`${b.name.toUpperCase()} NỔI ĐIÊN – rút gậy sắt giắt sau lưng!`, 2.6); hoP2Cine(b);
     setTimeout(() => { if (battle && !battle.over && player.alive) player.say(save.gdx.bao ? 'Anh Bão nói đúng – hắn chưa bao giờ đánh sòng phẳng.' : 'Biết ngay mà.', true); }, 1600); }
+  if (battle.cls && battle.cls.fin && battle.cls.duelOnly && battle.bossF && battle.hoP2 && !battle.hoP3 && !battle.over && battle.bossF.hp < battle.bossF.maxHp * .33) hoP3();
+  for (const f of OUTW.fires || []) { f.scale.y = .8 + Math.random() * .5; f.scale.x = f.scale.z = .9 + Math.random() * .2; }
   if (battle.hub === 'bao4' && battle.bossF && !battle.baoP2 && battle.bossF.hp < battle.bossF.maxHp * .5 && !battle.over) { const b = battle.bossF; battle.baoP2 = true; b.armor = true; b.st.atk *= 1.3; b.speed *= 1.2; shake = .8; banner('BÃO NỔI GIÓ!', 2); b.say('Giờ mới thật sự bắt đầu!', true); }
   battle.callCd -= dt; battle.rushT -= dt;
   if (inp.call && player.alive && !battle.over && !battle.hub) cycleOrder();
@@ -3607,7 +3674,7 @@ function stepBattle(dt) {
       if (f.state === 'walk') f.set('idle'); f.vel.multiplyScalar(Math.exp(-10 * dt)); if (f.target) f.turnToward(f.target.pos.clone().sub(f.pos), dt, 6);
     }
     if (battle.openT <= 0) { banner('XÔNG LÊN!!!', 1.4); shake = .45; sfx('heavy'); for (const f of fighters) f.chargeT = 1.6; }
-  } else for (const f of fighters) if (!f.isPlayer && !f.dead && f.team !== 2 && !f.bag && !f.civ) { const DS = battle.duel || tdOn(); if (f.benched || (DS && !DS.set.has(f))) cheer(f, dt); else controlAI(f, dt); }
+  } else for (const f of fighters) if (!f.isPlayer && !f.dead && f.team !== 2 && !f.bag && !f.civ) { const DS = battle.duel || tdOn(); if (f.benched || (DS && !DS.set.has(f) && !f.climb)) cheer(f, dt); else controlAI(f, dt); }
   if (battle.mor && !battle.over && !battle.help && battle.mor[0] < 35) { // viện binh tới đúng lúc
     battle.help = true;
     const n = Math.min(4, fieldCap() - onField()), al = fighters.filter((f) => f.team === 0 && !f.hero && !f.isPlayer && !f.dead).length;
@@ -3650,14 +3717,14 @@ function stepBattle(dt) {
     }
     battle.stallT = battle.queue <= 0 && !battle.bossF ? (battle.stallT || 0) + dt : 0;
     const GL = battle.goal;
-    gateStep(dt); cartStep(dt);
+    gateStep(dt); cartStep(dt); if (battle.cls.fin) { lineStep(); capStep(dt); chaseStep(); genStep(dt); }
     if (schStage(battle.cls) && battle.cls.step < 4 && !battle.ev && battle.openT <= 0 && !(battle.gate && !battle.gate.down) && battle.queue <= battle.q0 * .6) schoolEv();
     if (GL && GL.k === 'gate' && GL.t > 0 && (GL.t -= dt) <= 0) { battle.queue += 12; battle.q0 += 12; morale(0, -15); banner('HẾT GIỜ! Quân tiếp viện kéo ra cổng!', 2.4); shake = .4; sfx('heavy'); }
     if (GL && GL.k === 'wave' && GL.sp >= GL.per && GL.i < GL.n && battle.queue > 0) { const al = fighters.filter((f) => f.team === 1 && !f.dead).length;
       if (al <= 2) { GL.pause += dt; if (GL.pause > 4) { GL.i++; GL.sp = 0; GL.pause = 0; banner(`ĐỢT ${GL.i}/${GL.n}!`, 2); shake = .3; sfx('heavy'); } } }
     if (battle.wave === 1) { battle.w1T += dt; if (battle.queue <= battle.q0 * .5 && (alive <= 2 || battle.w1T > 80)) invWave2(); }
     if (battle.fw) finWave(dt);
-    const gup = !!battle.gate && !battle.gate.down, hold = gup || (GL && GL.k === 'wave' && GL.sp >= GL.per && GL.i < GL.n), gk = gup || (GL && GL.k === 'stair' && GL.g.some((f) => !f.dead));
+    const gup = !!battle.gate && !battle.gate.down, hold = gup || (GL && GL.k === 'wave' && GL.sp >= GL.per && GL.i < GL.n), gk = gup || (GL && GL.k === 'stair' && GL.g.some((f) => !f.dead)) || (GL && GL.k === 'cap' && !GL.all);
     if (battle.queue > 0 && alive < battle.maxAlive && !hold && !(battle.wave === 1 && battle.queue <= battle.q0 * .5)) { spawnMember(); battle.queue--; if (GL && GL.k === 'wave') GL.sp++; }
     else if (battle.queue <= 0 && !battle.bossF && !gk && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
       if (alive) { // chống kẹt: vài đàn em trốn mãi không hạ được thì cho bỏ chạy luôn
@@ -3672,7 +3739,7 @@ function stepBattle(dt) {
   $('hpFill').style.width = Math.max(0, player.hp / player.maxHp * 100) + '%';
   $('rageFill').style.width = player.rage + '%';
   $('staFill').style.width = (player.stam / player.staMax * 100) + '%';
-  $('weap').textContent = battle.hub ? '' : (battle.goal ? battle.goal.k === 'gate' ? (battle.gate && !battle.gate.down ? `🚪 Cổng sắt ${Math.ceil(Math.max(0, battle.gate.hp) / battle.gate.max * 100)}% · ` : '') + (battle.goal.t > 0 ? `⏱ ${Math.ceil(battle.goal.t)}s · ` : '⚠ Tiếp viện đã tới · ') : battle.goal.k === 'wave' ? `🌊 Đợt ${battle.goal.i}/${battle.goal.n} · ` : battle.goal.g.some((f) => !f.dead) ? `🛡 Cận vệ còn ${battle.goal.g.filter((f) => !f.dead).length}/2 · ` : '' : '') + `📣 ${ORDERS[battle.order || 'charge'][0]} (Q đổi lệnh)` + ((battle.resQ || []).length || battle.heroRes.length || battle.ltRes.length ? ` · Dự bị ${(battle.resQ || []).length} lính · ${battle.ltRes.length} phó tướng · ${battle.heroRes.length} tướng – tự vào thay người gục` : '');
+  $('weap').textContent = battle.hub ? '' : goalHud() + `📣 ${ORDERS[battle.order || 'charge'][0]} (Q đổi lệnh)` + ((battle.resQ || []).length || battle.heroRes.length || battle.ltRes.length ? ` · Dự bị ${(battle.resQ || []).length} lính · ${battle.ltRes.length} phó tướng · ${battle.heroRes.length} tướng – tự vào thay người gục` : '');
   show('mor', !!battle.mor);
   if (battle.mor) { $('mor0').style.width = battle.mor[0] + '%'; $('mor1').style.width = battle.mor[1] + '%'; }
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
@@ -5114,7 +5181,7 @@ function gdxStageWin() {
     ['b', `Phong! Tàn quân GDTX còn kéo tới ${st === 0 ? 'từ hai đầu đường tàu' : st === 1 ? 'từ trong bãi phế liệu' : st === 2 ? 'từ cổng sau' : 'từ cầu thang hai đầu'}. ${short} ở lại chặn – không đứa nào đuổi theo được tụi mày.`],
     ['phong', `Giao cho anh. ${st === 3 ? 'Tôi lên sân thượng.' : 'Gặp lại ở sân thượng!'}`],
     ['nar', `Quân ${S.s} dàn hàng chắn lối. ${heroName()} hít một hơi, dẫn những người còn lại tiến vào ${nx.toLowerCase()}. (Hồi sức: ${Math.round(G.php * 100)}% máu)`]];
-  setTimeout(() => { if (mode === 'battle') talk(L, go, schCls(S)); }, 900);
+  setTimeout(() => { if (mode === 'battle') talk(L, () => stayCine(S, go), schCls(S)); }, 900);
 }
 function finWave(dt) { // trận cuối GDTX: hết mỗi phần quân thì một tướng dẫn đợt mới tràn vào (cách nhau ≥ 9 giây); trùm ra sau cùng
   const F = battle.fw, G = CAMP_FIN.gens, n = G.length; F.cd = (F.cd || 0) - dt;
@@ -5169,7 +5236,7 @@ const animAll = (dt) => { for (const f of fighters) f.anim += dt; };
 const fist = (L, line) => L.forEach((f, i) => setTimeout(() => { if (!shot || f.dead) return; f.state = 'attack'; f.atk = FIST; f.t = 0; f.alt = false; if (i < 4) f.say(i ? line : line + '!!', true); }, i * 110));
 const unfist = () => { for (const f of fighters) if (f.atk === FIST && f.state === 'attack') { f.set('idle'); f.atk = null; } };
 function introCine(c) { // mở màn từng màn trường ngoài
-  battle.cined = true;
+  battle.cined = true; if (c.fin) return c.duelOnly ? hoCine(c) : allianceCine(c);
   const st = c.step; if (st === 1) return roadCine(c); if (st === 4) return duelCine(c);
   const P = player.pos.clone(), en = fighters.filter((f) => f.team === 1 && !f.dead), ez = en.length ? en.reduce((s, f) => s + f.pos.z, 0) / en.length : P.z - 9;
   const B = W.bounds, xs = [B.x0 + 3, B.x1 - 3];
@@ -5262,30 +5329,207 @@ function bowCine(done) { // trùm cúi đầu: đàn em bỏ gậy, cờ trườ
 }
 // ----- Màn cổng: cổng sắt có máu, quân ta xô cổng; cổng đổ thì kẻ giữ cổng ra mặt -----
 function gateStep(dt) {
-  const G = battle.gate; if (!G || G.down || !OUTW.gateL) return;
+  const G = battle.gate; if (!G || G.down || !G.L) return;
   let hit = 0;
-  for (const f of fighters) if (f.team === 0 && !f.dead && f.state === 'attack' && f.atk !== FIST && Math.abs(f.pos.x) < 3.7 && f.pos.z > G.z && f.pos.z < G.z + 2.6) hit += f.isPlayer ? 3.2 : f.hero ? 1.4 : .7;
+  for (const f of fighters) if (f.team === 0 && !f.dead && f.state === 'attack' && f.atk !== FIST && Math.abs(f.pos.x) < G.hw && f.pos.z > G.z && f.pos.z < G.z + 2.6) hit += f.isPlayer ? 3.2 : f.hero ? 1.4 : .7;
   G.hp -= hit * dt; G.hitT = hit ? .15 : Math.max(0, (G.hitT || 0) - dt);
   const r = 1 - Math.max(0, G.hp) / G.max, j = G.hitT > 0 ? Math.sin(performance.now() / 25) * .025 : 0;
-  OUTW.gateL.forEach((L, i) => { L.rotation.x = -r * .14 + j * (i ? 1 : -1); });
+  G.L.forEach((L, i) => { L.rotation.x = -r * .14 + j * (i ? 1 : -1); });
   const q = Math.ceil(Math.max(0, G.hp) / G.max * 4);
-  if (q < G.q && q > 0) { G.q = q; shake = .3; sfx('heavy'); popup(new V3(0, 3.2, G.z), ['', 'CỔNG SẮP ĐỔ!', 'CỔNG OẰN RỒI!', 'RẦM! CỔNG RUNG'][q], 'big');
+  if (q < G.q && q > 0) { G.q = q; shake = .3; sfx('heavy'); popup(new V3(0, 3.2, G.z), ['', `${G.nm} SẮP ĐỔ!`, `${G.nm} OẰN RỒI!`, `RẦM! ${G.nm} RUNG`][q], 'big');
     const e = fighters.find((f) => f.team === 1 && !f.dead && !f.boss); if (e) e.say(q === 1 ? 'Không giữ nổi nữa!' : 'Đè cổng lại! Ném phấn!', true); }
   if (G.hp <= 0) gateFall();
 }
 function gateFall() {
-  const G = battle.gate, c = battle.cls, r0 = OUTW.gateL.map((L) => L.rotation.x), R = (i) => -Math.PI / 2 + (i ? .04 : -.03);
+  const G = battle.gate, c = battle.cls, r0 = G.L.map((L) => L.rotation.x), R = (i) => -Math.PI / 2 + (i ? .04 : -.03);
   G.down = true; G.q = 0; OUTW.colliders = OUTW.colliders.filter((o) => !o.gate);
   for (const f of fighters) if (f.target && f.target.gateSlot) f.target = null;
   sfx('heavy'); shake = .5;
-  const end = () => { OUTW.gateL.forEach((L, i) => { L.rotation.x = R(i); L.position.y = .08; });
+  const end = () => { G.L.forEach((L, i) => { L.rotation.x = R(i); L.position.y = .08; });
     if (battle.bossF || battle.over) return;
     spawnBoss(c, ...bp(0, -9.5)); for (let i = 0; i < 4; i++) spawnMember(); bossIntro(c);
-    banner(`CỔNG ĐỔ! ${c.boss.toUpperCase()} – kẻ giữ cổng – ra mặt!`, 2.6); morale(0, 20); morale(1, -15);
+    battle.queue = c.fin ? Math.min(battle.queue, 10) : battle.queue; banner(`${G.nm} ĐỔ! ${c.boss.toUpperCase()} – ${c.fin ? 'tướng GDTX' : 'kẻ giữ cổng'} – ra mặt!`, 2.6); morale(0, 20); morale(1, -15);
     for (const f of fighters) if (f.team === 0) f.chargeT = 1.4; };
-  cinePlay([{ d: 3, p: [[6.5, 1.1, 21.5], [5, 1.6, 23]], l: [[0, 1.4, 16.6], [0, .8, 15.2]], on: () => player.say('XÔ!!!', true),
-    upd: (k) => { const e = Math.min(1, Math.max(0, (k - .12) / .6) ** 2); OUTW.gateL.forEach((L, i) => { L.rotation.x = r0[i] + (R(i) - r0[i]) * Math.min(1, e * (i ? 1 : 1.2)); });
+  cinePlay([{ d: 3, p: G.cam, l: G.look, on: () => player.say('XÔ!!!', true),
+    upd: (k) => { const e = Math.min(1, Math.max(0, (k - .12) / .6) ** 2); G.L.forEach((L, i) => { L.rotation.x = r0[i] + (R(i) - r0[i]) * Math.min(1, e * (i ? 1 : 1.2)); });
       if (k > .75 && !G.thud) { G.thud = 1; shake = .7; sfx('heavy'); } } }], end, animAll);
+}
+// ===== TRẬN GDTX (mục 93): mục tiêu riêng 4 màn dưới đất, chiêu riêng 4 tướng, cảnh phim liên minh / chặn hậu / Hổ "Sẹo" / cả quận quy phục =====
+function goalHud() {
+  const G = battle.goal, gp = () => Math.ceil(Math.max(0, battle.gate.hp) / battle.gate.max * 100); if (!G) return '';
+  if (G.k === 'gate') return (battle.gate && !battle.gate.down ? `🚪 Cổng sắt ${gp()}% · ` : '') + (G.t > 0 ? `⏱ ${Math.ceil(G.t)}s · ` : '⚠ Tiếp viện đã tới · ');
+  if (G.k === 'wave') return `🌊 Đợt ${G.i}/${G.n} · `;
+  if (G.k === 'stair') return G.g.some((f) => !f.dead) ? `🛡 Cận vệ còn ${G.g.filter((f) => !f.dead).length}/2 · ` : '';
+  if (G.k === 'line') return G.i <= 2 ? `🚧 Tuyến ${G.i}/2: hạ ${Math.min(G.kills, G.need)}/${G.need} · ` : '';
+  if (G.k === 'bar') return battle.gate && !battle.gate.down ? `🚧 Rào tôn ${gp()}% · ` : '';
+  if (G.k === 'cap') { const a = G.pts.find((p) => !p.own && p.p > 0); return G.all ? '' : `🚩 Chiếm điểm ${G.pts.filter((p) => p.own).length}/3${a ? ` · đang chiếm ${Math.round(a.p)}%` : ''} · `; }
+  if (G.k === 'chase') return G.done ? '' : `🏃 Đuổi ${battle.cls.boss.split(' ')[0]}: chốt ${G.i}/3 · `;
+  return '';
+}
+function gdxGoal(c, at) {
+  const B = c.boss.split(' ')[0], st = c.gst;
+  if (st === 0) { battle.goal = { k: 'line', i: 1, need: Math.max(6, Math.round(battle.queue * .26)), kills: 0 };
+    at(1500, () => banner('ĐƯỜNG TÀU: GDTX giữ 2 tuyến – đường ray rồi đống tà vẹt. Hạ đủ quân giữ tuyến thì tuyến vỡ; vỡ tuyến 2 thì Đen ra mặt!', 3.4)); }
+  else if (st === 1) { battle.goal = { k: 'bar' };
+    battle.gate = { hp: 170, max: 170, q: 4, z: -4, down: false, L: OUTW.barL, hw: 5.9, front: 8, back: [-13.5, -6.5], nm: 'RÀO TÔN', cam: [[8, 1.2, 2.5], [6.5, 1.8, 4]], look: [[0, 1.3, -4], [0, .8, -5.5]],
+      slot: [-4.8, -3.2, -1.6, 0, 1.6, 3.2, 4.8].map((x) => ({ pos: new V3(x, 0, -3.25), radius: .3, state: 'idle', dead: false, team: 1, gateSlot: 1 })) };
+    at(1500, () => banner('GẦM CẦU: GDTX dựng rào tôn chắn lối – dẹp đám phía trước rồi cả đội xô đổ rào!', 3.2)); }
+  else if (st === 2) {
+    const pts = [[-12, 4], [12, 4], [0, -10]].map(([x, z]) => { const ring = new THREE.Mesh(new THREE.RingGeometry(2.2, 2.65, 28), new THREE.MeshBasicMaterial({ color: 0xff3a2a, transparent: true, opacity: .7, side: THREE.DoubleSide }));
+      ring.rotation.x = -Math.PI / 2; ring.position.set(x, .05, z); OUTW.evG.add(ring); box(.1, 3.2, .1, 0x777777, x, 1.6, z, OUTW.evG);
+      return { x, z, p: 0, own: 0, ring, flag: box(.9, .6, .04, 0x4a4a2a, x + .5, .6, z, OUTW.evG) }; });
+    battle.goal = { k: 'cap', pts, all: false };
+    at(1500, () => banner('SÂN TRUNG TÂM: chiếm 3 điểm cắm cờ – đứng trong vòng lúc không còn địch. Chiếm đủ thì Lộc hết chỗ trốn!', 3.2)); }
+  else if (st === 3) { battle.goal = { k: 'chase', i: 0, cp: [-6.5, -11, -14.6], done: false }; spawnBoss(c, 0, -1.5);
+    at(900, () => { show('bossBar', true); bossIntro(c); });
+    at(2600, () => banner(`HÀNH LANG: ${B} chạy sâu vào trong, mỗi chốt để đàn em chặn – đuổi kịp, dồn nó vào chân tường!`, 3.2)); }
+}
+function lineStep() {
+  const GL = battle.goal, c = battle.cls; if (!GL || GL.k !== 'line' || GL.i > 2) return;
+  const alive = fighters.filter((f) => f.team === 1 && !f.dead).length;
+  if (GL.kills < GL.need && !(battle.queue <= 0 && alive === 0)) return;
+  GL.kills = 0; GL.i++; shake = .4; sfx('heavy'); morale(1, -12); morale(0, 10);
+  if (GL.i === 2) { banner('TUYẾN 1 VỠ! GDTX bỏ đường ray, lùi về đống tà vẹt!', 2.4); for (const f of fighters) if (f.team === 1 && !f.dead && !f.boss && f.pos.z > -5.5) f.fleeT = 1.6; }
+  else { banner(`TUYẾN 2 VỠ! ${c.boss.toUpperCase()} ra mặt!`, 2.4); battle.queue = Math.min(battle.queue, 6);
+    if (!battle.bossF) { spawnBoss(c, ...bp(0, -9.5)); for (let i = 0; i < 4; i++) spawnMember(); bossIntro(c); } }
+}
+function capStep(dt) {
+  const GL = battle.goal; if (!GL || GL.k !== 'cap' || GL.all || battle.openT > 0) return;
+  for (const P of GL.pts) { if (P.own) continue; let a = 0, e = 0;
+    for (const f of fighters) if (!f.dead && f.team !== 2 && f.state !== 'down' && (f.pos.x - P.x) ** 2 + (f.pos.z - P.z) ** 2 < 7) { if (f.team === 0) a += f.isPlayer ? 2 : 1; else e++; }
+    if (a && !e) P.p = Math.min(100, P.p + dt * (6 + 5 * Math.min(a, 5))); else if (e && !a) P.p = Math.max(0, P.p - dt * 10);
+    P.ring.material.color.setHSL(P.p / 100 * .33, .9, .5); P.flag.position.y = .6 + P.p / 100 * 2.3;
+    if (P.p >= 100) { P.own = 1; P.flag.material.color.setHex(BAND); const n = GL.pts.filter((p) => p.own).length; morale(0, 8); morale(1, -10); sfx('heavy'); shake = .25;
+      if (n < 3) banner(`CHIẾM ĐIỂM ${n}/3! Cờ đỏ Hắc Long cắm giữa sân GDTX!`, 2);
+      else { GL.all = true; const c = battle.cls; banner(`CHIẾM ĐỦ 3 ĐIỂM! ${c.boss.toUpperCase()} hết chỗ trốn – ra mặt!`, 2.6); battle.queue = Math.min(battle.queue, 8);
+        if (!battle.bossF) { spawnBoss(c, ...bp(0, -9.5)); for (let i = 0; i < 4; i++) spawnMember(); bossIntro(c); } } } }
+}
+function chaseStep() {
+  const GL = battle.goal, b = battle.bossF; if (!GL || GL.k !== 'chase' || GL.done || !b || b.dead || battle.openT > 0) return;
+  b.inv = Math.max(b.inv, .2); const B = b.name.split(' ')[0];
+  if (b.runTo || player.pos.distanceTo(b.pos) > 4.5) return;
+  if (GL.i < 3) { b.runTo = [clamp(b.pos.x * .3, -2, 2), GL.cp[GL.i++]]; b.runT = 6; b.say(pick(['Đuổi theo đi! Hahaha!', 'Anh em, chặn nó lại!', 'Bắt được tao đã!']), true); banner(`${B} bỏ chạy sâu vào hành lang – đuổi theo! (chốt ${GL.i}/3)`, 1.6); }
+  else { GL.done = true; b.inv = 0; shake = .4; sfx('heavy'); b.say('Hết đường rồi… Được! Lại đây!', true); banner(`${B.toUpperCase()} BỊ DỒN VÀO CHÂN TƯỜNG – hết đường chạy!`, 2.4); morale(0, 12); }
+}
+// chiêu riêng 4 tướng GDTX – luôn có vạch đỏ báo trước để né
+const SK = { sweep: { dmg: 12, kb: 6, stun: .8, heavy: true, knock: true, unblock: true }, ram: { dmg: 14, kb: 8, stun: .9, heavy: true, knock: true, unblock: true }, bottle: { dmg: 8, kb: 2.5, stun: .7, unblock: true } };
+function skWind(b, t, pose) { b.state = 'attack'; b.atk = { start: t, active: .05, rec: .3, pose, dmg: 0, range: 0, nohit: true, lunge: 0 }; b.atkName = 'sk'; b.t = 0; b.hitSet.clear(); b.swung = false; b.chainLeft = 0; b.vel.set(0, 0, 0); }
+function skTel(x, z, r, t, fire, upd) { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 24), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: .4, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, .06, z); OUTW.evG.add(m); const T = { m, t, t0: t, fire, upd }; battle.sk.tel.push(T); return T; }
+const skHit = (x, z, r, hit, from) => { for (const f of fighters) if (f.team === 0 && !f.dead && f.state !== 'down' && (f.pos.x - x) ** 2 + (f.pos.z - z) ** 2 < r * r) f.takeHit(hit, from); };
+function genStep(dt) {
+  const c = battle.cls, b = battle.bossF; if (!c.fin || c.duelOnly) return;
+  const S = battle.sk ||= { cd: 4, tel: [], n: 0 };
+  for (const T of S.tel.slice()) { T.t -= dt; T.m.material.opacity = Math.sin(T.t * 22) > 0 ? .5 : .22; if (T.upd) T.upd(T);
+    if (T.t <= 0) { (T.m.parent || OUTW.evG).remove(T.m); if (T.b) OUTW.evG.remove(T.b); S.tel.splice(S.tel.indexOf(T), 1); if (b && !b.dead && !battle.over) T.fire(); } }
+  if (S.dash) { const D = S.dash; D.t -= dt; for (const f of fighters) if (f.team === 0 && !f.dead && !D.hit.has(f) && f.pos.distanceTo(b.pos) < 1.4) { D.hit.add(f); f.takeHit(SK.ram, b); } if (D.t <= 0 || b.dead) S.dash = null; }
+  if (!b || b.dead || battle.over || battle.duel || (battle.goal && battle.goal.k === 'chase' && !battle.goal.done)) return;
+  if ((S.cd -= dt) > 0 || !['idle', 'walk'].includes(b.state) || !player.alive || player.pos.distanceTo(b.pos) > 11 || battle.openT > 0) return;
+  S.cd = rand(7, 9.5); b.faceToward(player); const k = c.gst;
+  if (k === 0) { skWind(b, 1, 'overhead'); b.say('Dạt ra hết!', true);
+    skTel(b.pos.x, b.pos.z, 3.2, 1, () => { skHit(b.pos.x, b.pos.z, 3.4, SK.sweep, b); popup(b.pos.clone().setY(2.8), 'QUÉT GẬY!', 'big'); shake = .45; sfx('heavy'); }, (T) => T.m.position.set(b.pos.x, .06, b.pos.z)); }
+  else if (k === 1) { const d = player.pos.clone().sub(b.pos).setY(0).normalize(); skWind(b, .85, 'jabR'); b.say('Tránh đường!', true);
+    const g = new THREE.Group(); g.position.set(b.pos.x, .06, b.pos.z); g.rotation.y = Math.atan2(d.x, d.z); OUTW.evG.add(g);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 10), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: .4, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.z = 5; g.add(m);
+    S.tel.push({ m, b: g, t: .85, fire: () => { b.face = Math.atan2(d.x, d.z); b.state = 'attack'; b.atk = { start: 0, active: .5, rec: .35, dash: true, lunge: 20, pose: 'jabR', dmg: 0, range: 0, nohit: true }; b.atkName = 'sk'; b.t = 0; b.chainLeft = 0;
+      S.dash = { t: .5, hit: new Set() }; popup(b.pos.clone().setY(2.8), 'LAO HÚC!', 'big'); sfx('heavy'); } }); }
+  else if (k === 2) { skWind(b, .5, 'swing'); b.say('Đứng xa tao ném!', true);
+    const tg = [player, ...fighters.filter((f) => f.team === 0 && !f.dead && !f.isPlayer && f.pos.distanceTo(b.pos) < 11).slice(0, 2)];
+    tg.forEach((f, i) => { const x = f.pos.x, z = f.pos.z, p0 = b.pos.clone(), bo = box(.18, .4, .18, 0x3a8a4a, p0.x, 1.6, p0.z, OUTW.evG);
+      const T = skTel(x, z, 1.5, 1.1 + i * .3, () => { skHit(x, z, 1.6, SK.bottle, b); popup(new V3(x, 1.5, z), 'CHOANG!', 'big'); sfx('heavy'); },
+        (T) => { const q = 1 - T.t / T.t0; bo.position.set(p0.x + (x - p0.x) * q, 1.6 + Math.sin(q * Math.PI) * 3, p0.z + (z - p0.z) * q); bo.rotation.x += .3; }); T.b = bo; }); }
+  else { if (S.n >= 3) { S.cd = 99; return; } S.n++; b.say('VÂY NÓ LẠI!!', true); banner(`${b.name.split(' ')[0]}: "VÂY NÓ LẠI!"`, 1.6); skWind(b, .8, 'overhead');
+    const Bd = W.bounds; for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + rand(0, 1), x = clamp(player.pos.x + Math.cos(a) * 3.6, Bd.x0 + .8, Bd.x1 - .8), z = clamp(player.pos.z + Math.sin(a) * 3.6, Bd.z0 + .8, Bd.z1 - .8);
+      skTel(x, z, .7, .9, () => { spawnMember(); const f = fighters[fighters.length - 1]; f.pos.set(x, 0, z); f.chargeT = 1.5; }); } }
+}
+// ----- cảnh phim GDTX -----
+const camFace = (a, o, k) => { const d = o.pos.clone().sub(a.pos).setY(0).normalize(); return a.pos.clone().addScaledVector(d, 2.6 - k * .5).add(new V3(d.z * .6, 1.85 * a.g.scale.x, -d.x * .6)); };
+function allianceCine(c) { // mở màn: liên minh tập hợp ở đầu đường tàu, máy quay lướt qua từng phe
+  const P = player.pos.clone(), L = CAMP.map((S) => [S, fighters.find((f) => f.team === 0 && !f.dead && f.name === S.boss)]).filter(([, f]) => f), Bo = battle.baoF && !battle.baoF.dead ? battle.baoF : null;
+  const LN = { 'THPT Bến Sông': 'Bến Sông có mặt! Đứa nào chạy – tụi tao chặn!', 'THPT Kỹ Thuật': 'Kỹ Thuật đây! Bẫy tụi nó gài, tụi tao tháo hết!', 'THPT Thiết Lĩnh': 'Thiết Lĩnh đi đầu! Khiên lên!', 'Trường nghề Cầu Sắt': 'Cầu Sắt dẫn đường – lối này tụi tao thuộc lòng!' };
+  const cu = (f, line) => ({ d: 2.2, p: (k) => f.pos.clone().add(new V3(.5 - k * .3, 1.75 * f.g.scale.x, -2.6 + k * .4)), l: () => f.pos.clone().setY(1.7 * f.g.scale.x), on: () => { f.face = Math.PI; f.say(line, true); } });
+  cinePlay([
+    { d: 3.2, p: [[-6, 1.3, -6.5], [5, 2, -6]], l: [[-2, 1.4, 6], [2, 1.6, 6]], on: () => { const e = fighters.find((f) => f.team === 1 && !f.dead); if (e) e.say('Cả quận… kéo sang thật à?!', true); } },
+    ...L.map(([S, f]) => cu(f, LN[S.s] || 'Có mặt!')),
+    ...(Bo ? [cu(Bo, 'Hổ "Sẹo"… mười năm rồi. Hôm nay tao tới đòi.')] : []),
+    { d: 3.8, p: [[P.x, 2.2, P.z + 3], [P.x, 17, P.z + 14]], l: [[P.x, 1.6, P.z - 8], [P.x, 1, P.z - 5]],
+      on: () => { player.say('NĂM TRƯỜNG MỘT LÒNG – XUẤT PHÁT!', true); fist([...L.map((x) => x[1]), ...(Bo ? [Bo] : []), ...fighters.filter((f) => f.team === 0 && f.sold && !f.dead).slice(0, 6)], 'MỘT LÒNG');
+        crawl(`LIÊN MINH ${L.length + 1} TRƯỜNG vs ${CAMP_FIN.s.toUpperCase()}`, '5 màn: đường tàu → gầm cầu → sân trung tâm → hành lang → sân thượng'); } }
+  ], unfist, animAll);
+}
+function stayCine(S, go) { // chuyển màn: trường ở lại dàn hàng chắn lối phía sau, phần còn lại đi tiếp
+  const B = W.bounds, nm = [S.boss, gOf(S, 0), gOf(S, 1), gOf(S, 2)];
+  const mem = fighters.filter((f) => f.team === 0 && !f.dead && !f.isPlayer && f.state !== 'down' && (f.allyS === S.s || nm.includes(f.name)));
+  if (!mem.length) return go();
+  const h = mem.find((f) => f.name === S.boss) || mem[0], lz = B.z1 - 2.5, rest = fighters.filter((f) => f.team === 0 && !f.dead && !mem.includes(f) && f.state !== 'down');
+  const goal = mem.map((f, i) => new V3(clamp((i - (mem.length - 1) / 2) * 1.5, B.x0 + 1, B.x1 - 1), 0, lz)), st0 = mem.map((f) => f.pos.clone()), short = S.s.replace(/^(THPT |Trường nghề )/, '').toUpperCase();
+  cinePlay([
+    { d: 3.2, p: [[-3, 1.2, lz - 3.5], [2, 1.4, lz - 3]], l: [[0, 1.4, lz + 8], [0, 1.5, lz + 8]], on: () => h.say('Tụi bây tới đi! Qua được tụi tao đã!', true) },
+    { d: 2.8, p: [[0, 2, lz + 7], [0, 2.4, lz + 6]], l: [[0, 1.4, lz], [0, 1.4, lz]], on: () => fist(mem.slice(0, 6), short) },
+    { d: 2.8, p: [[0, 6, lz + 2], [0, 13, lz + 6]], l: [[0, 1, lz - 6], [0, 1, B.z0]], on: () => player.say('Đi! Đừng để công anh em ở lại!', true) }
+  ], () => { unfist(); go(); }, (dt, T) => { animAll(dt); const k = Math.min(1, T / 2.6);
+    mem.forEach((f, i) => { if (f.atk === FIST && f.state === 'attack') return; f.pos.lerpVectors(st0[i], goal[i], ease(k));
+      if (k < 1) { if (f.state !== 'walk') f.set('walk'); f.vel.set(0, 0, 3); f.face = Math.atan2(goal[i].x - st0[i].x, goal[i].z - st0[i].z); } else { if (f.state === 'walk') f.set('idle'); f.vel.set(0, 0, 0); f.face = 0; } });
+    if (T > 6) for (const f of rest) { f.pos.z -= dt * 3.5; if (f.state !== 'walk') f.set('walk'); f.vel.set(0, 0, -3.5); f.face = Math.PI; } });
+}
+function hoCine(c) { // sân thượng: Hổ "Sẹo" ra mặt dưới mưa
+  const T = battle.td, b = battle.bossF; if (!b || !T) return;
+  const mid = () => b.pos.clone().add(player.pos).multiplyScalar(.5).setY(1.3), sp = battle.spec || [];
+  cinePlay([
+    { d: 3.4, p: [[-19, .7, -7.5], [-16.5, 1.3, -6]], l: () => b.pos.clone().setY(1.6), on: () => player.say('Lên tới nơi rồi.', true) },
+    { d: 3.6, p: (k) => camFace(b, player, k), l: () => b.pos.clone().setY(1.75 * b.g.scale.x),
+      on: () => { b.faceToward(player); b.say('Bốn tướng của tao nằm hết dưới kia… Được. Mưa này hợp để kết thúc.', true); crawl(`TRÙM CUỐI · ${c.boss.toUpperCase()}`, 'Sân thượng GDTX – một chọi một dưới mưa'); } },
+    { d: 4.4, p: (k) => { const a = .4 + ease(k) * Math.PI * 1.4; return new V3(T.cx + Math.sin(a) * 7.5, 2 + k * 2.5, T.cz + Math.cos(a) * 7.5); }, l: mid,
+      on: () => sp.slice(0, 4).forEach((f, i) => setTimeout(() => { if (shot) f.say(pick(['Anh Hổ! Anh Hổ!', 'Đập nó đi anh!', 'Nó dám lên tận đây…', 'Không ai xen vào!']), true); }, 300 + i * 900)) },
+    { d: 2.4, p: (k) => camFace(player, b, k), l: () => player.pos.clone().setY(1.75), on: () => { player.faceToward(b); player.say('Hôm nay kết thúc thật.', true); } }
+  ], null, animAll);
+}
+function hoP2Cine(b) { // nổi điên: rút gậy sắt, quay chậm cận mặt
+  const d = player.pos.clone().sub(b.pos).setY(0).normalize(), sd = new V3(-d.z, 0, d.x), mid = () => b.pos.clone().add(player.pos).multiplyScalar(.5).setY(1.3);
+  skWind(b, 2.4, 'overhead');
+  cinePlay([{ d: 2.6, p: (k) => b.pos.clone().addScaledVector(d, 2.2 - k * .4).addScaledVector(sd, .8).setY(.9 + k * .3), l: () => b.pos.clone().setY(1.9), on: () => b.say('Mày tưởng tao đánh tay không thật à?!', true) },
+    { d: 1.8, p: (k) => mid().addScaledVector(sd, 6 - k).setY(2), l: mid }], null, animAll);
+}
+function hoP3() { // còn 1/3 máu: hô đàn em trèo lên sân thượng; có anh Bão thì Bão chặn đám đó
+  const b = battle.bossF, n = save.gdx.bao ? 6 : 4, cl = []; battle.hoP3 = true; shake = .5; sfx('heavy');
+  banner(`${b.name.toUpperCase()}: "ANH EM ĐÂU! LÊN HẾT ĐÂY!" – đàn em trèo lên sân thượng!`, 2.8); b.say('ANH EM ĐÂU! LÊN HẾT ĐÂY!', true);
+  for (let i = 0; i < n; i++) { spawnMember(); const f = fighters[fighters.length - 1]; f.pos.set(-9 + i * 18 / Math.max(1, n - 1) + rand(-.5, .5), -2.2, -14.4); f.climb = 1; f.face = 0; cl.push(f); }
+  let bao = null;
+  if (save.gdx.bao) { bao = new Fighter({ team: 0, lt: true, name: BAO.boss, slot: 9, x: -18.2, z: -8.6, face: Math.PI / 2, st: ltStats(STYLE.kick.base, scaleSt(soldierStats(), 1.6)), atks: ['b_kick', 'b_jab', 'b_kick'], cd: [.7, 1.1], look: { ...bossLook(BAO), scale: 1.16 } });
+    bao.makeLabel(`${BAO.boss} · đàn anh`, '#9fe0ff'); bao.climb = 1; battle.baoF = bao; }
+  const P = player.pos.clone();
+  cinePlay([
+    { d: 2.6, p: [[-2, 2.4, -8.5], [1.5, 2.8, -9.5]], l: [[0, -.5, -14.5], [0, .8, -14]], on: () => cl[0] && cl[0].say('Lên! Lên! Cứu anh Hổ!', true), upd: (k) => { for (const f of cl) f.pos.y = -2.2 + Math.min(1, k * 1.5) * 2.2; } },
+    ...(bao ? [{ d: 2.8, p: [[-13, 1.8, -4], [-13.5, 2.2, -5]], l: () => bao.pos.clone().setY(1.6), on: () => bao.say('Một chọi một mà gọi người à? Đám này để tao!', true),
+      upd: (k, dt) => { const v = new V3(-12, 0, -9).sub(bao.pos).setY(0); if (v.length() > .3) { v.normalize(); bao.pos.addScaledVector(v, 4 * dt); bao.face = Math.atan2(v.x, v.z); bao.vel.copy(v).multiplyScalar(4); if (bao.state !== 'walk') bao.set('walk'); } } }] : []),
+    { d: 2, p: [[P.x + 1.2, 1.9, P.z + 2.4], [P.x + .9, 1.8, P.z + 2]], l: [[P.x, 1.7, P.z], [P.x, 1.7, P.z]], on: () => player.say(bao ? 'Cảm ơn anh Bão!' : 'Gọi bao nhiêu cũng được.', true) }
+  ], () => { for (const f of cl) { f.pos.y = 0; f.chargeT = 1.5; } if (bao) { bao.set('idle'); bao.vel.set(0, 0, 0); } }, animAll);
+}
+function roofPaint(fin) { if (!ROOF.hlG) return; ROOF.hlG.visible = !fin; ROOF.gdG.visible = fin; ROOF.gdFlag.position.y = 6.4; for (const o of ROOF.winG.children.slice()) ROOF.winG.remove(o); }
+function gdxEndCine(done) { // cả quận quy phục: Hổ quỳ, đàn em bỏ gậy, cờ GDTX hạ, cờ liên minh kéo lên, Phong đứng mép sân thượng nhìn xuống cả quận
+  const c = battle.cls, b = battle.bossF, at = b.pos.clone();
+  let dir = player.pos.clone().sub(at).setY(0); if (dir.length() < .1) dir.set(0, 0, 1); dir.normalize();
+  if (player.pos.distanceTo(at) > 5 || player.pos.distanceTo(at) < 2) player.pos.copy(at).addScaledVector(dir, 3.2);
+  const cl = new Fighter({ team: 2, st: MEMBER, x: at.x, z: at.z, face: Math.atan2(dir.x, dir.z), look: bossLook(c) }); cl.g.scale.copy(b.g.scale); cl.set('down');
+  b.g.visible = false; if (b.p.shadow) b.p.shadow.visible = false; show('bossBar', false); player.faceToward(cl); player.set('idle');
+  const side = new V3(-dir.z, 0, dir.x), sp = fighters.filter((f) => (f.spec || (f.team === 1 && f !== b)) && !f.dead), sticks = [];
+  const sch = [['HẮC LONG', BAND], ...CAMP.filter(allied).map((S) => [S.s.replace(/^(THPT |Trường nghề )/, '').toUpperCase(), S.col])];
+  const pg = new THREE.Group(); pg.visible = false; ROOF.winG.add(pg);
+  const flags = sch.map(([t, col], i) => { const x = -1.5 + i * 2.3; box(.12, 6.5, .12, 0x444444, x, 3.25, -14.4, pg); const f = plane(1.8, 1, pixTex(120, 66, (g) => { g.fillStyle = hex(col); g.fillRect(0, 0, 120, 66); g.font = 'bold 30px monospace'; const fs = Math.min(30, 30 * 108 / g.measureText(t).width) | 0; g.font = `bold ${fs}px monospace`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 60, 34); }), x + .95, 1, -14.38, pg); f.material.side = THREE.DoubleSide; return f; });
+  const al = fighters.filter((f) => f.team === 0 && !f.dead && !f.isPlayer), goal = new V3(clamp(player.pos.x, -3, 3), 0, 12.6);
+  const fin = () => { ROOF.gdFlag.position.y = 1; pg.visible = true; flags.forEach((f) => { f.position.y = 5.9; }); unfist(); done(); };
+  cinePlay([
+    { d: 3.6, p: [[at.x + side.x * 3.2 + dir.x * 1.2, 1.1, at.z + side.z * 3.2 + dir.z * 1.2], [at.x + side.x * 2.6 + dir.x * 1.6, 1.3, at.z + side.z * 2.6 + dir.z * 1.6]], l: [[at.x, .9, at.z], [at.x, 1, at.z]],
+      on: () => { slowT = 0; cl.set('getup'); setTimeout(() => { if (shot) { cl.set('bow'); cl.say('…GDTX thua rồi. Từ nay cả quận nghe theo Hắc Long.', true); } }, 1000); } },
+    { d: 3.6, p: [[at.x - 8, 3.2, at.z + 7], [at.x + 8, 3.6, at.z + 7]], l: [[at.x - 2, 1, at.z], [at.x + 2, 1, at.z]],
+      on: () => sp.forEach((f, i) => setTimeout(() => { if (!shot) return; const s = box(.09, .09, 1.1, 0x6a4a2a, f.pos.x + Math.sin(f.face) * .5, 1.1, f.pos.z + Math.cos(f.face) * .5, ROOF.winG); s.rotation.y = f.face; sticks.push(s);
+        f.set('bow'); if (i % 4 === 0) f.say(pick(['Bỏ gậy xuống…', 'Anh Hổ thua thật rồi…', 'Thôi… hết rồi.', 'Hắc Long…']), true); }, 200 + i * 150)) },
+    { d: 4.6, p: [[5, 2.4, 1], [4, 3.2, 0]], l: [[4.6, 4, -14], [4, 4.4, -14]],
+      upd: (k) => { ROOF.gdFlag.position.y = 6.4 - Math.min(1, k * 2.2) * 5.4; pg.visible = k > .4; flags.forEach((f, i) => { f.position.y = 1 + clamp((k - .45 - i * .06) * 2.6, 0, 1) * 4.9; }); } },
+    { d: 5, p: [[0, 2.2, -3], [0, 9, -6]], l: [[0, 1.6, 10], [0, -6, 48]],
+      on: () => { player.say('Từ nay… không ai bắt nạt học sinh nữa.', true); fist(al.slice(0, 6), 'HẮC LONG'); crawl('BÁ VƯƠNG CẢ QUẬN', `Liên minh ${sch.length} trường · cờ Hắc Long trên nóc GDTX`); },
+      upd: (k, dt) => { const v = goal.clone().sub(player.pos).setY(0), d = v.length(); if (d > .2) { v.normalize(); player.pos.addScaledVector(v, Math.min(d, 3.2 * dt)); player.face = Math.atan2(v.x, v.z); player.vel.copy(v).multiplyScalar(3.2); if (player.state !== 'walk') player.set('walk'); } else if (player.state === 'walk') { player.set('idle'); player.vel.set(0, 0, 0); player.face = 0; } } }
+  ], fin, (dt) => { animAll(dt); for (const s of sticks) s.position.y = Math.max(.06, s.position.y - dt * 3); });
 }
 // ----- Sự kiện riêng mỗi trường (một lần mỗi màn) -----
 const CART_HIT = { dmg: 9, kb: 7, stun: .9, unblock: true, knock: true };
@@ -6489,6 +6733,7 @@ function meStep(t) {
 }
 function updateCamera(dt) {
   meStep(performance.now() / 1000); miniStep(dt); goalStep(dt);
+  rainStep(dt);
   if (shot) { shotStep(dt); return; }
   const tp = cs && cs.cam ? cs.cam : player.pos;
   const far = !inFight(); // ngoài sân: camera cao, xa hơn để thấy các dãy nhà
