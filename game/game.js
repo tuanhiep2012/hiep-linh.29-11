@@ -382,7 +382,7 @@ const touchCls = (id) => { save.touch[id] = 1; };
 const BUOI = ['ĐẦU GIỜ', 'RA CHƠI', 'CHIỀU', 'TAN HỌC', 'TỐI'], BUOI_CN = ['SÁNG', 'TRƯA', 'CHIỀU', 'CHIỀU MUỘN', 'TỐI'], THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
 const SKY_T = [0xa8d4f0, 0x9cc3e0, 0xb4c0d4, 0xe3a06a, 0x1c2236];
 const wd = () => save.day % 7, buoi = (i = save.slot || 0) => (wd() === 6 ? BUOI_CN : BUOI)[i], timeTxt = () => `${THU[wd()]}${wd() === 6 ? ' (nghỉ)' : ''} · ${buoi()}${save.hs ? ' (cuối buổi)' : ''} · tuần ${yWeek()}/20`;
-const closedNow = () => (save.slot || 0) === 4 || wd() === 6 || (wd() === 5 && (save.slot || 0) >= 3); // tối, chiều thứ 7, chủ nhật: trường vắng, lớp đóng cửa – chỉ ra phố
+const closedNow = () => (save.slot || 0) === 4 || wd() === 6 || (wd() === 5 && (save.slot || 0) >= 3) || calOff(); // tối, chiều thứ 7, chủ nhật: trường vắng, lớp đóng cửa – chỉ ra phố
 const nextSlot = () => Math.min(4, (save.slot || 0) + (wd() === 5 && save.slot === 1 ? 2 : 1));
 const YEAR_LEN = 140, yDay = () => save.day - (save.y0 || 0), yWeek = () => Math.min(20, Math.floor(yDay() / 7) + 1);
 let dayNote = '';
@@ -419,7 +419,7 @@ function timeMenu() {
   menuOpen(timeTxt().toUpperCase(), `📅 ${yearInfo()} ` + 'Ngày chỉ hết khi Phong bấm 🏠 VỀ NHÀ. Mỗi việc tốn thời gian theo quy mô: nói chuyện, mua đồ không tốn; đánh lặt vặt trong sân nửa buổi; đánh lớp, việc lớn 1 buổi; đánh trường ngoài 2 buổi. Ngày có 5 buổi: đầu giờ → ra chơi → chiều → tan học → tối. Tan học hay có đứa chặn cổng, trường khác rình đánh úp. Tối, chiều thứ 7 và chủ nhật trường vắng: lớp đóng cửa, chỉ ra phố, hẹn đánh, liên hoan.' + (closedNow() ? ' 🌙 Lúc này trường đang vắng.' : ''),
     [['🏠 VỀ NHÀ NGỦ (hết ngày)', () => endDay()],
      ...(last ? [] : [[`${closedNow() ? 'LANG THANG' : 'NGỒI HỌC'} CHO HẾT BUỔI (→ ${buoi(nextSlot())})`, () => { save.hs = 0; passSlot(); persist(); enterHub(); banner(`🕒 ${timeTxt()}`, 1.8); const t = takeDay(); if (t) setTimeout(() => openRep('TIN MỚI', t.trim()), 60); }]]),
-     ['📷 ALBUM KHOẢNH KHẮC', albumView],
+     ['📅 LỊCH NĂM HỌC', calView], ['📷 ALBUM KHOẢNH KHẮC', albumView],
      ...((save.grudge || []).length || Object.keys(save.inj || {}).length ? [[`📕 SỔ THÙ & THƯƠNG BINH (${(save.grudge || []).length} thù)`, grudgeMenu]] : []),
      ...(wd() === 6 && myCls().length ? [[save.party === save.day ? '🎉 LIÊN HOAN (góp thêm)' : '🎉 LIÊN HOAN CUỐI TUẦN', partyMenu]] : []), ['THÔI', () => {}, true]]);
 }
@@ -3590,7 +3590,7 @@ function finishBattle(win) {
   $('end').classList.toggle('finale', c === LONG && first);
   const gain = Math.round((win ? 60 + (c.grade - 10) * 20 : 20) * (1 + .1 * tl('10A')) * (postOf('qs') ? 1.15 : 1)), ups = [], lv0 = lvOf('phong');
   let gwT = '';
-  if (first) { if (c === FINAL) save.final = 1; else if (c.gw) gwT = gwWin(c); else save.won.push(c.id); }
+  if (first) { if (c === FINAL) save.final = 1; else if (c.gw) gwT = gwWin(c); else save.won.push(c.id); if (c === LONG) calStory('long'); if (c === FINAL) calStory('final'); }
   let meritT = first && !c.def && !c.gw && c !== LONG && c !== FINAL ? vasRebelWon(c) : '';
   if (!c.def) vasLose(win);
   if (win && (c === LONG || c === FINAL) && battle.allies) for (const f of battle.allies) { save.merit[f] = (save.merit[f] || 0) + 1; addRel(f, 10); }
@@ -3634,7 +3634,7 @@ $('endBtn').onclick = () => {
     save.seen.betray = 1; persist();
     const c8 = CLASSES.find((c) => c.id === '11C');
     if (!CLASSES.some((c) => c.grade === 12 && isWon(c))) talk(BETRAY.hub, () => {
-      save.won = save.won.filter((id) => id !== '11C'); save.team = save.team.filter((id) => id !== '11C'); save.betray = 1; persist();
+      save.won = save.won.filter((id) => id !== '11C'); save.team = save.team.filter((id) => id !== '11C'); save.betray = 1; calStory('betray'); persist();
       rebuildHub(); banner('11C phản bội! Khối 12 khoá cho tới khi đánh lại 11C', 3);
     }, c8);
   }
@@ -3911,7 +3911,7 @@ function ambCls(k, i) { // Phong dẫn đội cận vệ đánh úp một phó t
 const amityOf = (S) => save.amity[S.s] ?? 30;
 // ---------- Biến cố GDTX: hạ đủ 4 trường được 1 tuần thì băng GDTX đánh úp cả quận lúc Phong đi vắng ----------
 // save.gdx: { at: ngày hạ trường thứ 4, hit: đã bị đánh úp, rec: ngày đàn em hồi sức, sch: các trường đã tự tìm tới }
-const GDX_W = 7, GDX_REC = 3;
+const GDX_W = 7, GDX_REC = 3, gdxW = () => save.gdxEarly ? 3 : GDX_W; // năm trước chưa dứt GDTX: năm nay chúng tới sớm
 const allied = (S) => campDone(S);
 const allyN = () => CAMP.filter(allied).length;
 const finOpen = () => campN() >= CAMP.length && !!save.gdx.sch;
@@ -3921,14 +3921,14 @@ const GDX_CLS = () => ({ id: CAMP_FIN.s, school: CAMP_FIN.s, name: 'GDTX đánh 
 function gdxTick() { // đếm ngày từ lúc hạ đủ 4 trường
   const G = save.gdx; if (save.campFin) return '';
   if (campN() >= CAMP.length && G.at == null) { G.at = save.day; return ''; }
-  if (G.at != null && !G.hit && save.day >= G.at + GDX_W - 2 && save.day < G.at + GDX_W && !G.hint) { G.hint = 1; return ' 📰 Ngoài phố đồn: bên kia đường tàu, băng GDTX đang tụ tập rất đông, hỏi han nhiều về Hắc Long…'; }
+  if (G.at != null && !G.hit && save.day >= G.at + gdxW() - 2 && save.day < G.at + gdxW() && !G.hint) { G.hint = 1; return ' 📰 Ngoài phố đồn: bên kia đường tàu, băng GDTX đang tụ tập rất đông, hỏi han nhiều về Hắc Long…'; }
   return '';
 }
-const gdxDue = () => !save.campFin && save.gdx.at != null && !save.gdx.hit && save.day >= save.gdx.at + GDX_W;
+const gdxDue = () => !save.campFin && save.gdx.at != null && !save.gdx.hit && save.day >= save.gdx.at + gdxW();
 const gdxAllyDue = () => !save.campFin && save.gdx.hit && !save.gdx.sch && !save.gdx.scene && save.day >= save.gdx.rec;
 function gdxStart() { // Phong đi vắng, GDTX tràn vào trường – đàn em thua áp đảo
   if (mode !== 'hub' || !gdxDue()) return;
-  const G = save.gdx; G.hit = 1; G.scene = 1; G.hit_d = save.day; G.rec = save.day + GDX_REC; G.hurt = 0; G.inj = [];
+  const G = save.gdx; calStory('gdx'); G.hit = 1; G.scene = 1; G.hit_d = save.day; G.rec = save.day + GDX_REC; G.hurt = 0; G.inj = [];
   for (const id in sqs()) for (const x of save.squads[id]) if (Math.random() < .75) { x.h = Math.max(x.h, GDX_REC); G.hurt++; }
   const hs = [...new Set([...pals(), ...ALL.filter(active).map((c) => c.id)])].filter((id) => HEROES[id]);
   const light = hs.filter((id) => id !== 'khoa').sort((a, b) => lvOf(b) - lvOf(a)).slice(0, 3); G.meet = light; G.injId = hs;
@@ -4261,7 +4261,7 @@ function rivalAmb() { // các trường chưa hàng cũng rình đánh úp tư�
   return ` 🗡 ${g} (${S.s}) đánh úp ${nm} ngoài đường${angry.includes(S) ? ' để trả thù' : ''}.${help} Vẫn thua: ${h.length} lính ${id} nằm y tế 2 ngày.${it}`;
 }
 // ---------- Năm học: 20 tuần, các mốc, cuối năm lên lớp ----------
-const MILES = [[0, 'Khai giảng'], [37, '20/11 – Ngày Nhà giáo'], [56, 'Hội khoẻ Phù Đổng (cả tuần 9)'], [70, 'Nghỉ Tết (3 ngày)'], [77, 'Học kỳ 2'], [103, '26/3 – Cắm trại'], [122, 'Ngày hội trường'], [139, 'Tổng kết năm học']];
+const MILES = [[0, 'Khai giảng', 'kg'], [37, '20/11 – Ngày Nhà giáo', 'ng'], [56, 'Hội khoẻ Phù Đổng (7 ngày)', 'hk'], [70, 'Nghỉ Tết (3 ngày)', 'tet'], [77, 'Học kỳ 2', 'hk2'], [103, '26/3 – Cắm trại', 'trai'], [122, 'Ngày hội trường', 'hoi'], [139, 'Tổng kết năm học', 'tk']];
 const NEW_HEADS = ['Quang "Bò Tót"', 'Nhật "Lửa"', 'Phát "Thép"', 'Thắng "Răng Khểnh"', 'Duy "Mắt Diều"', 'Lộc "Đầu Đinh"', 'Tài "Xe Tăng"', 'Vinh "Gấu"', 'Khôi "Sấm"', 'Hậu "Rìu"', 'Trọng "Cột Điện"', 'Lực "Búa Tạ"', 'Đông "Băng"', 'Hiếu "Lốc"', 'Kiệt "Sói"'];
 const NEW_SCH = ['Cương "Cá Sấu"', 'Bình "Hổ Mang"', 'Tiến "Lưỡi Cưa"', 'Hào "Mắt Bão"', 'Tú "Mõm"', 'Đức "Gậy Gộc"', 'Kha "Đinh Tán"', 'Lợi "Xích"', 'Hiển "Cò"', 'Phúc "Đá"', 'Toàn "Bánh Xe"', 'Khang "Ván"', 'Mạnh "Lốp"', 'Sang "Ống Bơ"', 'Tâm "Lì Đòn"', 'Chiến "Xà Beng"', 'Hoà "Sắt Vụn"', 'Nghĩa "Bê Tông"', 'Bách "Cầu Vồng"', 'Thịnh "Đầu Máy"'];
 const ORIG = {};
@@ -4313,19 +4313,87 @@ function remapIds(M) { // chuyển mọi dữ liệu theo mã lớp sang phòng 
   save.raid = null; save.raidPlan = null; save.creq = null; save.dispute = null; save.ally = null; save.sow = null;
 }
 function yearInfo() {
-  const d = yDay(), nx = MILES.find((m) => m[0] >= d);
-  return `Năm học thứ ${(save.year || 0) + 1} · tuần ${yWeek()}/20 · Phong lớp ${phongCls()}.` + (nx ? ` Sắp tới: ${nx[1]}${nx[0] > d ? ` (còn ${nx[0] - d} ngày)` : ' (hôm nay)'}.` : '') + gbInfo() + ' Mốc năm: ' + MILES.map((m) => `T${Math.floor(m[0] / 7) + 1} ${m[1]}`).join(' · ') + '.';
+  const d = yDay(), nx = cal().L.find((m) => m.d >= d && m.st !== 'cancel');
+  return `Năm học thứ ${(save.year || 0) + 1} · tuần ${yWeek()}/20 · Phong lớp ${phongCls()}.` + (nx ? ` Sắp tới: ${nx.n}${nx.d > d ? ` (còn ${nx.d - d} ngày)` : ' (hôm nay)'}.` : '') + gbInfo() + ' Mốc năm: ' + MILES.map((m) => `T${Math.floor(m[0] / 7) + 1} ${m[1]}`).join(' · ') + '.';
 }
-function yearTick() { // đầu ngày: mốc trong năm học
+// ---------- Lịch năm học động: mốc cố định đổi nội dung theo cốt truyện, cốt truyện chèn mốc mới, biến lớn làm hoãn / huỷ mốc ----------
+const CAL_FIX = ['kg', 'tet', 'hk2', 'tk']; // mốc không dời được
+function cal() { // { y, L: [{ d, k, n, st: ok|moved|cancel, from, s, why, len }] }
+  if (!save.cal || save.cal.y !== (save.year || 0)) save.cal = { y: save.year || 0, L: MILES.map(([d, n, k]) => ({ d, k, n, st: 'ok', len: k === 'tet' ? 3 : 1 })) };
+  return save.cal;
+}
+const calOff = () => cal().L.some((e) => e.k === 'sua' && e.st !== 'cancel' && yDay() >= e.d && yDay() < e.d + e.len); // trường đóng cửa sửa sau vụ GDTX
+function calAdd(k, n, off, len = 1, x = {}) { // cốt truyện chèn mốc mới vào lịch, tránh trùng ngày mốc khác
+  const C = cal(); let d = yDay() + off; while (C.L.some((e) => e.st !== 'cancel' && (e.d === d || (e.k === 'sua' && d >= e.d && d < e.d + e.len)))) d++;
+  if (d >= YEAR_LEN - 1) return '';
+  C.L.push({ d, k, n, st: 'ok', len, story: 1, ...x }); C.L.sort((a, b) => a.d - b.d);
+  return ` 📅 Lịch năm thêm: ${n} (tuần ${Math.floor(d / 7) + 1}${off <= 1 ? (off ? ', ngày mai' : ', hôm nay') : `, còn ${d - yDay()} ngày`}).`;
+}
+function calDelay(within, by, why) { // biến lớn: mốc sắp tới bị hoãn, lùi quá cuối năm thì huỷ
+  let t = '';
+  for (const e of cal().L) { if (e.st === 'cancel' || e.story || CAL_FIX.includes(e.k) || e.d <= yDay() || e.d > yDay() + within) continue;
+    const nd = e.d + by; if (!e.from) e.from = e.d; e.why = why;
+    if (nd >= YEAR_LEN - 1) { e.st = 'cancel'; t += ` ✖ ${e.n} bị HUỶ (${why}).`; } else { e.d = nd; e.st = 'moved'; t += ` ⏩ ${e.n} hoãn sang tuần ${Math.floor(nd / 7) + 1} (${why}).`; } }
+  cal().L.sort((a, b) => a.d - b.d); return t;
+}
+function calStory(k, S) { // mốc cốt truyện → lịch năm học đổi
+  let t = '';
+  if (k === 'long') t = calAdd('co', 'Lễ trao cờ Hắc Long – cả trường', 2);
+  if (k === 'final') t = calAdd('tn', 'Ngày thống nhất sân trường', 2);
+  if (k === 'betray') t = calDelay(6, 7, '11C phản bội, trường chia rẽ') || ' (Trường chia rẽ vì 11C – chưa có mốc nào sát ngày để hoãn.)';
+  if (k === 'sch1' && S) t = calAdd('gh', `Giao hữu liên trường với ${S.s}`, 4, 1, { s: S.s });
+  if (k === 'gdx') { t = calAdd('sua', 'Trường đóng cửa sửa cổng (2 ngày)', 1, 2) + calDelay(12, 7, 'GDTX đánh úp, trường tan hoang');
+    const z = cal().L.find((e) => e.k === 'sua' && e.d > yDay() - 1); // mốc cốt truyện rơi vào ngày trường đóng cửa thì lùi ra sau
+    if (z) for (const e of cal().L) if (e.story && e !== z && e.d >= z.d && e.d < z.d + z.len) { if (!e.from) e.from = e.d; e.d = z.d + z.len; while (cal().L.some((o) => o !== e && o.d === e.d && o.st !== 'cancel')) e.d++; e.st = 'moved'; e.why = 'trường đóng cửa sửa'; t += ` ⏩ ${e.n} lùi sau ngày trường mở cửa lại.`; }
+    cal().L.sort((a, b) => a.d - b.d); }
+  if (k === 'fin') t = calAdd('dh', 'Đại hội các trường cả quận', 3);
+  if (t) { dayNote += t; persist(); }
+  return t;
+}
+const warOn = () => !!(save.gdx && save.gdx.hit && !save.campFin); // đang chiến tranh với GDTX
+function calRun(e) { // một mốc tới ngày: nội dung đổi theo tiến độ cốt truyện
+  const L = isWon(LONG) || save.final, al = CAMP.filter(campDone), mc = myCls(), d = yDay() - e.d;
+  switch (e.k) {
+    case 'ng': if (L) { for (const c of mc) addLoyal(c.id, 8); save.fame += 10; giveItem('milk'); return ' 🌸 20/11 – NGÀY NHÀ GIÁO: phe Phong dẫn đầu văn nghệ cả trường, lớp phe mình tình thân ↑↑, danh tiếng +10, Phong được 1 trà sữa.'; }
+      for (const c of mc) addLoyal(c.id, 5); giveItem('milk'); return ' 🌸 20/11 – NGÀY NHÀ GIÁO: các lớp làm văn nghệ' + (save.betray === 1 ? ', riêng 11C tẩy chay' : '') + ' – lớp phe mình tình thân ↑, Phong được 1 trà sữa. Hắc Long Hội vẫn ngồi hàng ghế đầu.';
+    case 'hk': save.hk = { y: save.year || 0, r: 0, day: -1, out: false, d0: e.d };
+      if (al.length) save.fame += 5 * al.length;
+      return ` 🏆 HỘI KHOẺ PHÙ ĐỔNG khai mạc${e.st === 'moved' ? ' (đã hoãn)' : ''}, kéo dài 7 ngày! Vòng đấu giữa sân (vòng vàng): mỗi ngày 1 trận, Phong một chọi một với cao thủ các trường. Thua là bị loại.` + (al.length ? ` ${al.map((S) => S.s.replace(/^THPT /, '')).join(', ')} cử người sang cổ vũ Phong (danh tiếng +${5 * al.length}).` : '');
+    case 'tet': sqHeal(); save.hurtLt = []; save.inj = {};
+      if (d > 0) return ' 🧧 Vẫn đang nghỉ Tết – thương binh khoẻ hẳn.';
+      for (let i = 0; i < (save.campFin ? 5 : 3); i++) { giveItem('milk'); giveItem('bread'); } if (!warOn()) for (const c of mc) addLoyal(c.id, 5);
+      return warOn() ? ' 🧧 NGHỈ TẾT 3 ngày – nhưng Tết không yên: GDTX vẫn rình ngoài phố, anh em ăn Tết mà không ai dám đi đâu xa. Thương binh khỏi hết, có lì xì đồ ăn.'
+        : save.campFin ? ' 🧧 NGHỈ TẾT CỦA BÁ VƯƠNG: trùm các trường mang quà sang chúc Tết, túi đồ ăn đầy ắp, thương binh khỏi hết, các lớp tình thân ↑.' : ' 🧧 NGHỈ TẾT 3 ngày: cả phe về quê ăn Tết, thương binh khỏi hết, lì xì đầy túi đồ ăn, các lớp tình thân ↑.';
+    case 'hk2': for (const id of roster()) if (HEROES[id]) giveXp(id, 30); return ' 📚 HỌC KỲ 2 bắt đầu: các tướng ra Tết hăng hái, +30 kinh nghiệm.';
+    case 'trai':
+      if (warOn()) { e.st = 'cancel'; e.why = 'đang đánh nhau với GDTX'; return ' ✖ 26/3 – CẮM TRẠI BỊ HUỶ: đang có chiến với GDTX, nhà trường không cho học sinh ra ngoài.'; }
+      if (save.campFin) { for (const S of CAMP) save.amity[S.s] = Math.min(100, amityOf(S) + 15); save.fame += 25; return ' ⛺ 26/3 – CẮM TRẠI CẢ QUẬN: năm trường dựng trại quanh lều Hắc Long, đốt lửa chung – tình thân mọi trường +15, danh tiếng +25.'; }
+      if (al.length) { for (const S of al) save.amity[S.s] = Math.min(100, amityOf(S) + 10); save.fame += 15; return ' ⛺ 26/3 – CẮM TRẠI: Hắc Long dựng trại cạnh các trường bạn, tình thân đồng minh +10, danh tiếng +15.'; }
+      save.fame = Math.max(0, save.fame - 5); for (const c of mc) addLoyal(c.id, -2); return ' ⛺ 26/3 – CẮM TRẠI: chưa có trường bạn nào, đêm đầu bị bọn trường ngoài phá trại, đốt lều – danh tiếng −5, các lớp hơi nản.';
+    case 'hoi': if (L) { save.fame += 20; return ' 🎪 NGÀY HỘI TRƯỜNG: phe Phong cầm trịch – cả trường kéo nhau xem gian hàng của phe Phong, danh tiếng +20.'; }
+      save.fame += 5; return ' 🎪 NGÀY HỘI TRƯỜNG: Hắc Long Hội cầm trịch sân khấu, phe Phong chỉ được góc sân – danh tiếng +5. Hạ Long thì năm sau khác.';
+    case 'co': save.fame += 15; for (const c of mc) addLoyal(c.id, 5); giveItem('milk'); return ' 🚩 LỄ TRAO CỜ HẮC LONG: Long trao lá cờ cũ giữa sân trước cả trường – Phong thành bá vương Hắc Long. Danh tiếng +15, lớp phe mình tình thân ↑.';
+    case 'tn': save.fame += 20; for (const c of mc) addLoyal(c.id, 5); return ' 🤝 NGÀY THỐNG NHẤT SÂN TRƯỜNG: các khối bắt tay giữa sân, không còn phe nào giành sân với Phong. Danh tiếng +20, tình thân ↑.';
+    case 'gh': { const S = CAMP.find((x) => x.s === e.s); if (!S || !campDone(S)) return ''; save.amity[S.s] = Math.min(100, amityOf(S) + 10); save.fame += 10; return ` ⚽ GIAO HỮU LIÊN TRƯỜNG: Hắc Long đá bóng với ${S.s} – không ai đánh ai, tình thân +10, danh tiếng +10.`; }
+    case 'sua': sqHeal(); return d ? ' 🔧 Trường vẫn đóng cửa sửa cổng – anh em dưỡng thương.' : ' 🔧 TRƯỜNG ĐÓNG CỬA 2 NGÀY sửa cổng, thay kính sau vụ GDTX – lớp học vắng, anh em dưỡng thương (lính khỏi hết).';
+    case 'dh': for (const S of CAMP) save.amity[S.s] = Math.min(100, amityOf(S) + 15); save.fame += 40; for (let i = 0; i < 3; i++) giveItem('milk');
+      return ' 👑 ĐẠI HỘI CÁC TRƯỜNG: trùm năm trường ngồi chung một bàn trên sân thượng GDTX, nâng cốc trà đá với Phong. Tình thân mọi trường +15, danh tiếng +40.';
+  }
+  return '';
+}
+function yearTick() { // đầu ngày: mốc trong lịch năm học (động)
   const d = yDay(); let t = '';
-  if (d === 37) { for (const c of myCls()) addLoyal(c.id, 5); giveItem('milk'); t += ' 🌸 20/11 – NGÀY NHÀ GIÁO: các lớp làm văn nghệ, liên hoan – lớp phe mình tình thân ↑, Phong được 1 trà sữa.'; }
-  if (d === 56) { save.hk = { y: save.year || 0, r: 0, day: -1, out: false }; t += ' 🏆 HỘI KHOẺ PHÙ ĐỔNG khai mạc cả tuần 9! Vòng đấu giữa sân (vòng vàng): mỗi ngày 1 trận, Phong một chọi một với cao thủ các trường. Thua là bị loại.'; }
-  if (d >= 70 && d <= 72) { sqHeal(); save.hurtLt = []; save.inj = {}; if (d === 70) { for (let i = 0; i < 3; i++) { giveItem('milk'); giveItem('bread'); } for (const c of myCls()) addLoyal(c.id, 5); t += ' 🧧 NGHỈ TẾT 3 ngày: cả phe về quê ăn Tết, thương binh khỏi hết, lì xì đầy túi đồ ăn, các lớp tình thân ↑.'; } else t += ' 🧧 Vẫn đang nghỉ Tết – thương binh khoẻ hẳn.'; }
-  if (d === 77) { for (const id of roster()) if (HEROES[id]) giveXp(id, 30); t += ' 📚 HỌC KỲ 2 bắt đầu: các tướng ra Tết hăng hái, +30 kinh nghiệm.'; }
-  if (d === 103) { for (const S of CAMP.filter(campDone)) save.amity[S.s] = Math.min(100, amityOf(S) + 10); save.fame += 15; t += ' ⛺ 26/3 – CẮM TRẠI: Hắc Long dựng trại cạnh các trường bạn, tình thân đồng minh +10, danh tiếng +15.'; }
-  if (d === 122) { save.fame += 20; t += ' 🎪 NGÀY HỘI TRƯỜNG: cả trường kéo nhau xem gian hàng của phe Phong – danh tiếng +20.'; }
+  for (const e of cal().L) if (e.st !== 'cancel' && d >= e.d && d < e.d + (e.len || 1) && e.k !== 'tk' && e.k !== 'kg') t += calRun(e);
   if (d >= YEAR_LEN) t += yearEnd();
   return t;
+}
+function yearTitle() { return save.campFin ? 'NĂM BÁ VƯƠNG CẢ QUẬN' : campN() ? 'NĂM RA PHỐ' : isWon(LONG) || save.final ? 'NĂM BÁ VƯƠNG HẮC LONG' : wonCount() ? 'NĂM GÂY DỰNG' : 'NĂM MA MỚI'; }
+function calView() { // bảng lịch năm: mốc cố định, mốc cốt truyện chèn vào, mốc hoãn / huỷ, mốc đã qua
+  const d = yDay(), rows = cal().L.map((e) => { const past = e.d + (e.len || 1) <= d, now = d >= e.d && d < e.d + (e.len || 1);
+    const tag = e.st === 'cancel' ? `<b class="cx">✖ huỷ${e.why ? ' – ' + e.why : ''}</b>` : e.st === 'moved' ? `<b class="mv">⏩ hoãn từ tuần ${Math.floor(e.from / 7) + 1}${e.why ? ' – ' + e.why : ''}</b>` : e.story ? '<b class="nw">⭐ cốt truyện</b>' : '';
+    return `<div class="calR${past ? ' past' : ''}${now ? ' now' : ''}${e.st === 'cancel' ? ' cxr' : ''}"><span>T${Math.floor(e.d / 7) + 1}</span><span>${past ? '✓ ' : now ? '▶ ' : ''}${e.n}</span>${tag}</div>`; }).join('');
+  menuOpen(`📅 LỊCH NĂM HỌC THỨ ${(save.year || 0) + 1}`, '', [['ĐÓNG', () => timeMenu(), true]]);
+  $('npcInfo').innerHTML = `<div class="calV"><div class="calH">Tuần ${yWeek()}/20 · đang là ${yearTitle().toLowerCase()}. Cốt truyện có thể chèn mốc mới, làm hoãn hoặc huỷ mốc.</div>${rows}</div>`;
 }
 function yearEnd() { // tổng kết: khối 12 và Long tốt nghiệp, lứa mới vào các lớp 12, các trường ngoài có trùm mới
   const Y = (save.year || 0) + 1, used = new Set([...ALL.map((c) => c.boss), ...CAMP.flatMap((S) => [S.boss, S.g1, S.g2, S.g3])]);
@@ -4333,7 +4401,9 @@ function yearEnd() { // tổng kết: khối 12 và Long tốt nghiệp, lứa m
   const ys = save.ys && save.ys.y === Y - 1 ? save.ys : { w: 0, l: 0, f: 0 }, lbSt = { w: save.wins - ys.w, l: save.losses - ys.l, f: save.fame - ys.f, c: wonCount() };
   const lbUsed = new Set(), lbLines = roster().slice(0, 9).map((id) => { const b = bondOf(id), P = b >= 4 ? LB_HI : b >= 2 ? LB_MID : LB_LO, F = P.filter((x) => !lbUsed.has(x)), x = pick(F.length ? F : P); lbUsed.add(x); return [HEROES[id].name, x.replace('{p}', heroName())]; });
   let lbAfter = null;
-  let t = ` 🎓 TỔNG KẾT NĂM HỌC THỨ ${Y}: ${save.wins} trận thắng, danh tiếng ${save.fame}, ${wonCount()} lớp theo phe, ${campN()} trường đồng minh.`;
+  const ttl = yearTitle(), pv = { y: Y, t: ttl, fin: !!save.campFin, war: warOn(), long: !!(isWon(LONG) || save.final), camps: campN() };
+  let t = ` 🎓 TỔNG KẾT NĂM HỌC THỨ ${Y}: ${save.wins} trận thắng, danh tiếng ${save.fame}, ${wonCount()} lớp theo phe, ${campN()} trường đồng minh. 🏅 Danh hiệu năm: ${ttl}.`;
+  t += pv.fin ? ' Cả hội trường đứng dậy khi gọi tên Phong – bá vương cả quận mà vẫn được lên lớp.' : pv.war ? ' Lễ tổng kết vắng nửa phe: GDTX còn đó, anh em vẫn băng bó.' : pv.camps ? ' Phong đã đưa Hắc Long ra phố – cả quận bắt đầu biết tên.' : pv.long ? ' Phong ngồi hàng ghế đầu, chỗ năm ngoái của Long.' : wonCount() ? ' Phe Phong đã có chỗ đứng, nhưng Hắc Long vẫn là của Long.' : ' Một năm lặng lẽ – chưa ai biết Phong là ai.';
   const grads = [];
   for (const c of CLASSES.filter((c) => c.grade === 12)) { // khối 12 ra trường
     save.alumni.push({ id: c.id, name: c.boss, hair: c.hair, style: c.style, won: isWon(c), look: { ...HEROES[c.id].look } });
@@ -4355,6 +4425,11 @@ function yearEnd() { // tổng kết: khối 12 và Long tốt nghiệp, lứa m
   t += ` Các trường ngoài thay trùm mới${keep.length ? ` (${keep.join(', ')} vẫn giữ tình đồng minh)` : ''} – chinh phạt lại từ đầu, quân mạnh hơn.`;
   save.year = Y; save.y0 = save.day; save.hk = null; save.fame += 50; applyYear();
   t += ` 🎒 KHAI GIẢNG NĂM HỌC THỨ ${Y + 1}: khối 10 đón tân binh – ${['10A', '10B', '10C'].map((id) => `${CLASSES.find((c) => c.id === id).boss} (${id})`).join(', ')}. Danh tiếng +50.`;
+  save.prevY = pv; save.gdxEarly = pv.war ? 1 : 0; // năm sau nhớ cốt truyện năm trước
+  if (pv.fin) { save.fame += 30; for (const S of CAMP) save.amity[S.s] = Math.max(amityOf(S), 50); t += ' 👑 Tiếng bá vương còn đó: tân binh khối 10 kéo nhau tới cửa lớp Phong xin theo (danh tiếng +30); trùm mới các trường dè chừng, không ai dám gây sự trước (tình thân khởi điểm 50).'; }
+  if (pv.war) t += ' ⚠ Năm ngoái chưa dứt được GDTX – tàn dư của chúng ôm hận, năm nay sẽ kéo tới sớm hơn.';
+  else if (pv.camps && !pv.fin) t += ' 🏙 Các trường ngoài nhớ mặt Phong – trùm mới muốn rửa hận cho trùm cũ.';
+  if (!pv.long) t += ' 🐉 Hắc Long vẫn chưa ai hạ được – Long ở lại thêm một năm.';
   if (pg) { const who = [heroName(), ...pals().map((id) => HEROES[id].name)];
     save.alumni.push({ id: 'phong', name: heroName(), won: true, hair: LOOK_PLAYER.hair, style: 'fast', look: { ...LOOK_PLAYER } });
     for (const id of pals()) save.alumni.push({ id, name: HEROES[id].name, won: true, hair: HEROES[id].look.hair, style: 'fast', look: { ...HEROES[id].look } });
@@ -4366,7 +4441,7 @@ function yearEnd() { // tổng kết: khối 12 và Long tốt nghiệp, lứa m
 }
 function succReset() { // nhân vật chính ra trường: học sinh mới vào 10D, phe làm lại từ đầu (giữ thế giới: năm học, các lớp, trường ngoài)
   const o = save, n = freshSave();
-  for (const k of ['year', 'y0', 'day', 'slot', 'heads', 'coh', 'cohData', 'campN', 'alumni', 'grad', 'seen', 'final', 'homeK', 'hk', 'news', 'met']) if (k in o) n[k] = o[k];
+  for (const k of ['year', 'y0', 'day', 'slot', 'heads', 'coh', 'cohData', 'campN', 'alumni', 'grad', 'seen', 'final', 'homeK', 'hk', 'news', 'met', 'prevY', 'gdxEarly']) if (k in o) n[k] = o[k];
   n.lv = {}; for (const id in o.lv) if (!['phong', 'tung', 'khoa'].includes(id)) n.lv[id] = o.lv[id];
   n.pkeep = { name: (o.succ && o.succ.name) || 'Phong', lv: o.lv.phong, skills: o.skills, rageMove: o.rageMove, wins: o.wins, fame: o.fame };
   n.lv.phong = { lv: Math.max(1, Math.round(lvOf('phong') * .4)), xp: 0 }; n.team = []; n.succ = { name: 'Tân binh', look: {} }; n.gen = (o.gen || 0) + 1;
@@ -4403,7 +4478,7 @@ new MutationObserver((ms) => { if (!save.succ) return; const n = heroName();
 }).observe(document.body, { childList: true, subtree: true, characterData: true });
 const HK_AT = [-5, 5];
 let hkRing = null;
-const hkOn = () => { const h = save.hk, d = yDay(); return h && h.y === (save.year || 0) && d >= 56 && d <= 62 && !h.out && h.r < 3; };
+const hkOn = () => { const h = save.hk, d = yDay(), a = h && h.d0 != null ? h.d0 : 56; return h && h.y === (save.year || 0) && d >= a && d <= a + 6 && !h.out && h.r < 3; };
 function hkHub() {
   if (hkRing) { HUB.group.remove(hkRing); hkRing.geometry.dispose(); hkRing = null; }
   if (!hkOn()) return;
@@ -4444,14 +4519,14 @@ function finishOut(win) {
   } else if (!win && c.fin) { save.gdx.php = null; title = `THUA Ở ${GDX_ST[c.gst][0]}…`; t = `${c.boss} còn đứng vững. Liên minh lui về nghỉ – lần sau đánh lại từ màn ${c.gst + 1}/5 (${GDX_ST[c.gst][0].toLowerCase()}), những màn trước đã có người giữ.`; fd -= 5; }
   else if (!win) { title = `THUA Ở ${S.s.toUpperCase()}…`; t = `${c.boss} còn đứng vững. Về nghỉ rồi quay lại đánh lại bước này.`; fd -= 5; }
   else if (c.fin) {
-    save.campFin = 1; save.gdx.php = null; save.inv.beat[S.s] = 3; fd += 120; title = 'BÁ VƯƠNG CẢ QUẬN!';
+    save.campFin = 1; save.gdx.php = null; save.inv.beat[S.s] = 3; fd += 120; title = 'BÁ VƯƠNG CẢ QUẬN!'; calStory('fin');
     t = `Năm màn – đường tàu, gầm cầu, sân trung tâm, hành lang, sân thượng. ${S.boss} gục trên sân thượng, ${S.gens.length} tướng của hắn nằm la liệt bên dưới – trả đủ món nợ hôm GDTX đánh úp. Băng ${S.s} tan rã, liên minh ${allyN() + 1} trường do Hắc Long cầm đầu giữ yên cả quận. Trường được dọn sạch, sơn lại. Danh hiệu mới: Bá vương cả quận.`;
     t += facNews(`Cả quận truyền tai: Phong của THPT Hắc Long là bá vương!`);
   } else {
     save.camp[S.s] = c.step; fd += 10 + c.step * 10;
     if (c.step < 4) { title = `${STEPN[c.step].toUpperCase()} ${S.s.toUpperCase()}!`; const nx = campNext(S); t = `${c.boss} bỏ chạy. Màn tiếp: ${stepLbl(S, nx)}.`; }
     else {
-      save.amity[S.s] = save.amity[S.s] ?? 30; save.inv.beat[S.s] = 3; if (save.inv.plan && save.inv.plan.school === S.s) save.inv.plan = null; title = `${S.s.toUpperCase()} CÚI ĐẦU!`;
+      save.amity[S.s] = save.amity[S.s] ?? 30; save.inv.beat[S.s] = 3; if (save.inv.plan && save.inv.plan.school === S.s) save.inv.plan = null; title = `${S.s.toUpperCase()} CÚI ĐẦU!`; if (campN() === 1) calStory('sch1', S);
       t = `${S.boss} thua tay đôi. ${S.s} thành đồng minh: thôi kéo quân tới cổng, và trùm của họ sẽ dẫn đàn em giúp Phong giữ trường, đánh ngoài phố và trận cuối GDTX. Danh hiệu mới: ${titleOf()}.`;
       t += campN() >= CAMP.length ? ` Cả ${CAMP.length} trường đã hàng – cả quận tưởng như đã yên…` : '';
       t += facNews(`${S.s} cúi đầu trước THPT Hắc Long!`);
@@ -6814,6 +6889,6 @@ function frame(now) {
 enterHub();
 requestAnimationFrame(frame);
 window.__game = {
-  get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; }, get W() { return W; }, ROOF, OUTW, closedNow, setTime, passHalf, get timeTxt() { return timeTxt(); },
+  get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; }, get W() { return W; }, ROOF, OUTW, cal, calStory, calView, yearTitle, get yDay() { return yDay(); }, closedNow, setTime, passHalf, get timeTxt() { return timeTxt(); },
   get battle() { return battle; }, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, get shot() { return shot; }, shotEnd, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, mainGoal, get goalArrow() { return goalArrow; }, get crowdK() { return crowdK; }, setCrowd: (k) => { crowdK = k; }, chainFirst, clsStage, get chainAcc() { return chainAcc; }, get chainStay() { return chainStay; }, openRep, closeRep, repTasks, creqGive, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };

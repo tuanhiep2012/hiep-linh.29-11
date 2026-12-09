@@ -654,6 +654,33 @@
 - **Ánh sáng theo giờ** (`TOD`, `todSet`; `moodSet(null)` gọi `todSet`): sân trường và mọi trận đều có màu trời, nắng, sương theo buổi. Trời của bản đồ được pha dần sang màu buổi chiều / tan học / tối. Buổi tối có `nightL`, một đèn điểm đi theo chỗ máy quay nhìn. Trận GDTX vẫn dùng `MOOD` riêng.
 - Bot kiểm: nửa buổi ×2 = 1 buổi; đánh lớp +1 buổi; đánh trường ngoài +2 buổi; tối cửa lớp khoá; sân tối không còn học sinh. Không lỗi trang.
 
+## 95. Mốc cốt truyện làm thay đổi năm học: lịch năm động, mốc mới, hoãn/huỷ, tổng kết và năm sau theo cốt truyện
+- **Lịch động** `save.cal = { y, L: [{ d, k, n, st: ok|moved|cancel, from, why, len, story }] }`, tạo từ `MILES` (đã thêm key cho từng mốc) bằng `cal()`, mỗi năm học tạo lại. Hàm chính:
+  - `calAdd`: chèn mốc mới, tránh trùng ngày và tránh ngày trường đóng cửa.
+  - `calDelay`: hoãn mốc sắp tới; lùi quá cuối năm thì huỷ. Không dời được `CAL_FIX` (khai giảng, Tết, học kỳ 2, tổng kết) và mốc cốt truyện.
+  - `yearTick` chạy `calRun(e)` cho mốc đúng ngày.
+  - `hkOn` đọc ngày bắt đầu Hội khoẻ từ `save.hk.d0`, nên Hội khoẻ bị hoãn vẫn chạy đủ 7 ngày.
+- **Cốt truyện → lịch** (`calStory`):
+  - Hạ Long: "Lễ trao cờ Hắc Long" sau 2 ngày.
+  - Thắng chung kết Hắc Long Hội: "Ngày thống nhất sân trường".
+  - 11C phản bội: hoãn các mốc trong 6 ngày tới thêm 7 ngày.
+  - Hạ trường ngoài đầu tiên: "Giao hữu liên trường" với trường đó.
+  - GDTX đánh úp: trường đóng cửa sửa cổng 2 ngày (`calOff()` được tính vào `closedNow`), hoãn các mốc trong 12 ngày tới; mốc cốt truyện rơi vào ngày đóng cửa thì lùi ra sau.
+  - Bá vương cả quận: "Đại hội các trường" (tình thân +15 mọi trường, danh tiếng +40).
+- **Mốc năm đổi nội dung theo tiến độ** (`calRun`):
+  - 20/11: đã hạ Long thì phe Phong dẫn văn nghệ, thưởng lớn hơn; 11C phản bội thì tẩy chay.
+  - Hội khoẻ: các trường đồng minh sang cổ vũ.
+  - Tết: đang chiến với GDTX thì "Tết không yên"; là bá vương cả quận thì trùm các trường mang quà sang.
+  - Cắm trại: đang chiến thì huỷ; bá vương thì cắm trại cả quận; có đồng minh thì như cũ; chưa có ai thì bị phá trại (danh tiếng −5).
+  - Ngày hội trường: chưa hạ Long thì Hắc Long Hội cầm trịch.
+- **Tổng kết theo cốt truyện:** `yearTitle()` (Ma mới / Gây dựng / Bá vương Hắc Long / Ra phố / Bá vương cả quận) kèm câu kết riêng. Lưu `save.prevY`.
+- **Năm sau phản ứng:**
+  - Bá vương cả quận: danh tiếng +30, trùm mới các trường dè chừng (tình thân khởi điểm 50).
+  - Chưa dứt GDTX: `save.gdxEarly`, GDTX tới sau 3 ngày thay vì 7 (`gdxW()`).
+  - Các trường ngoài muốn rửa hận; Long chưa bị hạ thì ở lại thêm một năm. `succReset` giữ `prevY` và `gdxEarly`.
+- **Bảng lịch** `calView()` (nút 🕒 → 📅 LỊCH NĂM HỌC): mốc đã qua ✓, đang diễn ra ▶, ⭐ mốc cốt truyện, ⏩ hoãn từ tuần nào và lý do, ✖ huỷ (gạch ngang). CSS `.calV/.calR` trong style.css. Báo cáo sáng ghi khi lịch đổi.
+- Bot kiểm: chèn mốc, hoãn 20/11, trường đóng 2 ngày, lễ trao cờ lùi sau ngày mở cửa, cắm trại cả quận, tổng kết "Năm bá vương cả quận" và phản ứng khai giảng. Không lỗi trang.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.

@@ -254,3 +254,10 @@ button{font-family:inherit;cursor:pointer}
 #goalBar{position:absolute;left:50%;top:80px;transform:translateX(-50%);pointer-events:auto;font-weight:800;font-size:12px;padding:4px 12px;background:rgba(0,0,0,.6);color:#ffdf3a;border:1px solid rgba(255,223,58,.6);border-radius:12px;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-height:500px){#mini{top:66px;width:100px;height:80px;right:10px}#goalBar{top:54px;font-size:10px;padding:2px 9px}}
 .lbox{overflow:hidden}.lbox .skh{position:absolute;right:16px;bottom:10px;color:#999;font:600 12px system-ui,sans-serif;letter-spacing:1px}
+.calV{text-align:left;max-height:52vh;overflow:auto;font-size:12px;line-height:1.35}
+.calH{opacity:.8;margin-bottom:6px}
+.calR{display:grid;grid-template-columns:34px 1fr auto;gap:6px;padding:3px 4px;border-bottom:1px solid #ffffff1a;align-items:center}
+.calR span:first-child{color:#ffdf3a;font-weight:900}
+.calR.past{opacity:.45}.calR.now{background:#ffdf3a22}
+.calR.cxr span:nth-child(2){text-decoration:line-through;opacity:.6}
+.calR b{font-size:11px;font-weight:900}.calR .cx{color:#ff6a5a}.calR .mv{color:#ffb050}.calR .nw{color:#8fe08f}
