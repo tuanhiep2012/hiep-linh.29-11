@@ -627,6 +627,33 @@
 - Trong cảnh phim (`mode === 'cine'`) ẩn thanh máu và nhãn tên trên đầu. `startBattle` xoá dòng HUD mục tiêu cũ.
 - Kiểm bằng bot: chạy đủ 5 màn (2 tuyến, rào đổ, chiếm 3 điểm, đuổi 3 chốt, Hổ P2/P3, cảnh kết tới màn hình end), không lỗi trang.
 
+## 94. Thời gian theo sự kiện: 5 buổi, tốn theo quy mô, trường vắng ban đêm/cuối tuần, ánh sáng theo giờ
+- **5 buổi/ngày:** `BUOI` thêm TỐI; chủ nhật dùng tên riêng `BUOI_CN`. Có thêm nửa buổi `save.hs`, HUD ghi "(cuối buổi)".
+  - `slotStep` sang buổi kế, thứ 7 bỏ qua CHIỀU.
+  - `passSlot(n)` tốn n buổi; `passHalf()` tốn nửa buổi.
+  - `setTime(slot)` cho cốt truyện tự đặt giờ.
+- **Tốn theo quy mô:**
+  - Nói chuyện, mua đồ: không tốn.
+  - Đánh trong sân (`finishHubFight`): nửa buổi.
+  - Đánh lớp, việc lớn (`useSlot`): 1 buổi.
+  - Đánh trường ngoài (`c.out` không phải amb/street, tính khi kết thúc chuyến): 2 buổi.
+  - Trận GDTX: đặt giờ thành TỐI.
+- **Trường vắng** (`closedNow()`: buổi TỐI, từ tan học thứ 7, cả chủ nhật):
+  - Cửa lớp khoá (`doorPrompt`/`tryDoor`), trừ lớp phe mình, lớp đang bị đánh hoặc bị chiếm.
+  - Không sinh học sinh, sinh hoạt sân, đầu gấu địch đi dạo, người giữ khu; không chặn khu.
+  - Phòng hội đồng đóng. Vào sân hiện banner nhắc chỉ ra phố.
+- **Tan học:**
+  - Kẻ chặn cổng (`save.rival`) chỉ đứng ở cổng từ TAN HỌC trở đi, ngày đi học.
+  - `rivalAmb` bỏ khỏi `dayTick`. Giờ do `tanEvt` gọi lúc sang TAN HỌC (ghi "🔔 TAN HỌC: …"). Nếu về nhà trước đó thì `endDay` gọi, ghi "Chiều qua, lúc anh em tan học…". Mỗi ngày tối đa 1 lần (`save.tanD`).
+- **Cốt truyện tự nhảy giờ** (chuỗi GDTX):
+  - Hồi tưởng 10 giờ sáng → ĐẦU GIỜ.
+  - "Một tiếng sau" và "Hiện tại" → RA CHƠI.
+  - Phòng y tế xong → CHIỀU.
+  - "Chiều hôm sau" trên sân thượng → CHIỀU; kế hoạch phục thù xong → TAN HỌC.
+  - "Ngày thứ ba, sáng sớm" → ĐẦU GIỜ.
+- **Ánh sáng theo giờ** (`TOD`, `todSet`; `moodSet(null)` gọi `todSet`): sân trường và mọi trận đều có màu trời, nắng, sương theo buổi. Trời của bản đồ được pha dần sang màu buổi chiều / tan học / tối. Buổi tối có `nightL`, một đèn điểm đi theo chỗ máy quay nhìn. Trận GDTX vẫn dùng `MOOD` riêng.
+- Bot kiểm: nửa buổi ×2 = 1 buổi; đánh lớp +1 buổi; đánh trường ngoài +2 buổi; tối cửa lớp khoá; sân tối không còn học sinh. Không lỗi trang.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
