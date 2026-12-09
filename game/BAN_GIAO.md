@@ -692,6 +692,20 @@
 - **Chỉ đường**: phím **M** / nút 🗺 BẢN ĐỒ mở bản đồ lớn (`openMap`/`drawMap`, Esc hoặc M đóng); **Tab** vẫn là bảng phe. Tên khu hiện mờ ở giữa trên khi bước sang khu mới (`#areaTag`, `areaAt`).
 - Còn lại theo thứ tự đã chốt: đợt 2 khu phố (chợ cóc, công viên + hồ, bãi phế liệu + bờ sông, quán có nội thất) → đợt 3 phòng mới trong nhà → đợt 4 bản đồ riêng 5 trường ngoài.
 
+## 97. Lát gạch khuôn viên, mai phục theo lệnh phe, lối xuyên dãy C, dời các điểm khỏi sân lõi
+
+- **Gạch lát** (`paveMat(k, w, d)`): `red` gạch tàu cho sân chính, `grey` gạch block cho hẻm, lối đi, khu thể thao, lối vườn, `cement` láng xi măng cho nhà xe và nền dãy C, `stone` đá xen cỏ cho vườn sau. Có thêm một nền gạch xám phủ toàn bộ phần trong tường bao (y −0.01), nên không còn chỗ nào trơ đất cỏ. Sân bóng giữ cỏ. Texture dùng mipmap để nhìn xa không bị gợn.
+- **Mai phục chỉ khi phe ra lệnh**: `save.hit = {f, d}` do `hitTick()` sinh sau mỗi trận lớn (nằm trong `factionTick`). Chỉ phe đối địch (quan hệ < −10, không thân, không ký không xâm phạm) mới ra lệnh. Lệnh có hiệu lực 2 ngày, được báo bằng tin đồn và hiện trên bảng phe. Đầu gấu đi dạo chỉ đánh lén nếu `hitOn(id)`; hẻm sau chỉ phục kích khi `hitAny()`. Đánh lén xong thì lệnh hết. Lấy lòng phe đó (≥ 15) hoặc ký hiệp ước thì lệnh tự huỷ.
+- **Lối xuyên dãy C**: tầng trệt dãy C có hành lang ở z −3.1..0.3, nối hẻm sau → nhà xe → cổng sau, có biển chỉ đường. Đứng trong lối này thì dãy C mờ đi (`HUB.cFade`). Bỏ bức tường cũ chắn đầu bắc hẻm.
+- **Dời điểm vào toà mới** (FAC thêm cột 7 là x của quầy):
+  - quầy căng tin phe Phong → trong căng tin (51.2, −38)
+  - y tế → cửa dãy C mở ra nhà xe (41.7, 3.2)
+  - phòng truyền thống → tường đông nhà đa năng
+  - võ đường → góc tây nhà thể chất (có thảm, hình nộm)
+  - thư viện tầng 3 giữ nguyên.
+- **Dời vùng chiếm**: căng tin → căng tin mới; nhà xe → nhà xe mới; sân đá cầu, sân sau, gốc đa → vườn sau. Bàn đá hội nghị trùm trường (`HALL`) → vườn sau (−18, −37.6). Hàng người mua bánh mì chuyển ra trước quầy căng tin. Cảnh cõng Kính đi y tế chỉ đi một đoạn rồi chuyển cảnh.
+- `stageEv` và `hit` giờ được lưu khi tải lại game.
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
