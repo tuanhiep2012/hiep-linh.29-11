@@ -748,6 +748,16 @@
 - Cốt truyện sân thượng giờ bật theo `finalOpen()` thay cho `gradeDone(12)`.
 - Bot: bot127 (lối đánh, 3 con đường, bản lưu), bot128 (tay đôi Hội Võ); hồi quy bot122, bot126 sạch lỗi.
 
+## 100. Phe phái đợt 3 – các hội tự vận động + sự kiện riêng
+- `hoiEvTick` chạy cuối `factionTick` (đầu ngày); điểm sự kiện trên sân lấy từ `hoiSpots()`, vẽ vòng sáng và bắt [J] bằng `hoiSpotStep` (đầu chuỗi lời nhắc trong `stepHub`).
+- **Tranh địa bàn:** `facWar` chọn 2 hội; 1/3 số lần thành **hỗn chiến tại chỗ** (`save.brawl {a,b,k,d}`) cạnh khu ZONES của hội bị đánh, hết trong ngày. `brawlMenu`: giúp A / giúp B / đánh cả hai / đứng xem. Kết quả qua `facWarEnd(A, B, force)`; đánh cả hai thắng thì khu về Phong. Bỏ qua thì hôm sau tự phân thắng thua.
+- **Đảo chính:** `hoiLose(f)` khi hội thua (Phong thu phục 1 lớp, thua `facWar`, thua hỗn chiến/tranh trung lập); thua 2 lần liền → `hoiCoup`: lớp mạnh nhì làm thủ lĩnh (`save.lead[f]`, `facLeader` ưu tiên), +10% sức, quan hệ với Phong ±25. `hoiLock` khoá theo thủ lĩnh (không còn theo khối).
+- **Tranh lớp trung lập:** 25%/ngày một hội (35% có thêm hội thứ hai → đụng độ) ép 10C/12C (`save.np`), 2 ngày. Đuổi được (`npress`) → tính 1 việc thuyết phục của lớp đó; bỏ mặc hoặc thua → lớp vào hội.
+- **Sự kiện riêng:** Lôi đài thứ 7 ở nhà thể chất (`satMenu`, kind `sat`, 1 trận/tuần; Hội Võ đã về phe thì tướng Võ +40 kinh nghiệm). Phi vụ Quậy (`heistMenu`, 20%/ngày thường, gặp ở nhà xe; thắng +đồ ăn, Quậy +10, Võ −5, danh tiếng −5; từ chối Quậy −8). Tiệc Thượng Lưu thứ 6 ở nhà đa năng (`tlParty`; quan hệ < −30 bị đuổi; lộ điểm yếu 1 lớp và hội sắp nhận lệnh phục kích, TL +5).
+- Đấu ở nhà thể chất xong Phong được trả ra ngoài khu (không bị chặn đánh chiếm khu).
+- Lưu: `lead, hl, brawl, np, heist, satW, partyW`. Bot129 kiểm toàn bộ; hồi quy bot122/126/127/128.
+
+## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
