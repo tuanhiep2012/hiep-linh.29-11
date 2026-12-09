@@ -706,6 +706,35 @@
 - **Dời vùng chiếm**: căng tin → căng tin mới; nhà xe → nhà xe mới; sân đá cầu, sân sau, gốc đa → vườn sau. Bàn đá hội nghị trùm trường (`HALL`) → vườn sau (−18, −37.6). Hàng người mua bánh mì chuyển ra trước quầy căng tin. Cảnh cõng Kính đi y tế chỉ đi một đoạn rồi chuyển cảnh.
 - `stageEv` và `hit` giờ được lưu khi tải lại game.
 
+## 98. Phe phái làm lại – đợt 1: cấu trúc mới (3 hội dưới quyền Hắc Long Hội)
+
+**Thiết kế đã chốt** (5 vòng hỏi):
+- Hội là phe chính; khối chỉ còn là cấp mạnh/yếu. Bỏ tầng "trùm khối" và trận "khối đấu khối": `gbIn = () => false` nên mọi hàm `gb*` trở nên trơ.
+- **3 hội + 2 lớp trung lập** (`FACS`, `NEUTRAL`):
+  - HỘI VÕ: 10B, 11B, thủ lĩnh 12B Sơn "Núi"; địa bàn nhà thể chất, khu thể thao
+  - BĂNG QUẬY: 10D, 11A, thủ lĩnh 12D Thịnh "Cáo"; địa bàn hẻm sau, nhà xe
+  - THƯỢNG LƯU: 10A, 11C, thủ lĩnh 12A Khánh; địa bàn căng tin, nhà đa năng
+  - Trung lập: 10C Vy "Gió", 12C Đại "Lưu Ban"
+- **Tiến trình tự do**: đánh hội nào trước cũng được. Thủ lĩnh bị khoá cho tới khi hạ hết các lớp khác của hội (`hoiLock`). Hạ thủ lĩnh thì cả hội khuất phục (`hoiFall`): cờ ở địa bàn đổi sang cờ phe Phong, mỗi ngày nộp 1 lính. Đặc quyền cũ của khối chuyển sang hội (`gbPerk`): Quậy +2 lính, Thượng Lưu +1 phó tướng, Võ +20% kinh nghiệm.
+- **Hắc Long Hội** (Long + cận vệ) thu cống các hội:
+  - Long mạnh thêm 10% cho mỗi hội còn nghe lệnh (`.9 + .1 × hoiAliveN()`).
+  - Lệnh phục kích nay do Long ra (`hitTick`). Hội đang nể Phong (quan hệ ≥ 15), hoặc khi chỉ còn 1 hội, có thể lờ lệnh.
+  - Trận chung kết mở khi cả 3 hội khuất phục (`finalOpen`).
+- **Bỏ liên minh chống Phong.** Giữ chư hầu, ngoại giao, phục kích theo lệnh và cướp lớp.
+- **Địa bàn**: chỗ đi dạo `HANG` và chỗ đánh `PLACE` của từng lớp nằm trên địa bàn hội của lớp đó. Có 8 cột cờ (`buildHoiFlags`, `HUB.hoiFlags`, cập nhật trong `updateDecor`): 2 cho mỗi hội và 2 cho Hắc Long ở sân giữa. Vùng chiếm theo địa bàn: Cuối hẻm → 11A, Nhà xe → 10D, Căng tin → 10A.
+- **Bảng phe (Tab)** chia cột theo hội: Võ / Quậy / Thượng Lưu / Trung lập, có thủ lĩnh và địa bàn. Ô Long cho biết còn bao nhiêu hội nộp cống. `gbInfo()` → `hoiInfo()`.
+- **Bản lưu**: cờ `v98`. Bản lưu cũ bị bỏ qua (chơi lại từ đầu), nút tiêu đề hiện "CHƠI LẠI (PHE PHÁI MỚI)".
+- Tên khu (`#areaTag`) ẩn mỗi khi rời chế độ đi lại ở sân (`setHud`).
+
+**Còn lại theo thứ tự đã chốt:**
+- **Đợt 2 – lối đánh và đường thu phục riêng:**
+  - Lối đánh: Võ ít quân nhưng trâu, không đánh lén, thủ lĩnh thách tay đôi. Quậy rất đông nhưng yếu, hay vây sau lưng, sĩ khí sụp nhanh. Thượng Lưu thuê côn đồ trường ngoài vào giữa trận, thủ lĩnh đứng sau chỉ huy. Hắc Long kỷ luật, có cận vệ.
+  - Đường thu phục: Võ – thắng lôi đài 3 vòng tay đôi. Quậy – ly gián để Hùng "Sẹo" đảo chính Thịnh "Cáo". Thượng Lưu – gom 3 bằng chứng rồi ép Khánh ký giao kèo.
+- **Đợt 3 – các hội tự vận động và sự kiện riêng:**
+  - Vận động: đánh nhau giành địa bàn, lôi kéo lớp trung lập, đảo chính đổi thủ lĩnh.
+  - Sự kiện: lôi đài Hội Võ mỗi thứ 7, phi vụ của Băng Quậy, tiệc và giao kèo của Thượng Lưu, nhiệm vụ tranh giành lớp trung lập.
+- Sau đó quay lại mở rộng bản đồ đợt 2 (khu phố).
+
 ## Các chỗ chính trong game.js
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
