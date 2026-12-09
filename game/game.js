@@ -91,7 +91,8 @@ const LEFT = {
 };
 // bảng xếp hạng đầu gấu: mạnh nhất trước. Phong đứng ngay trên đầu gấu mạnh nhất mình đã hạ
 const RANK_ORDER = ['HL', '12C', '12D', '12B', '12A', '11A', '11D', '11C', '11B', '10D', '10B', '10A', '10C'];
-function rankList() { const L = RANK_ORDER.slice(), i = L.findIndex((id) => save.won.includes(id)); L.splice(i < 0 ? L.length : i, 0, 'phong'); return L; }
+function rankList() { const L = RANK_ORDER.filter((id) => ALL.some((c) => c.id === id)), // bỏ phòng lớp của Phong (không có đầu gấu)
+    i = L.findIndex((id) => save.won.includes(id)); L.splice(i < 0 ? L.length : i, 0, 'phong'); return L; }
 const phongRank = () => rankList().indexOf('phong') + 1;
 // 11C phản bội khi vừa xong khối 11 · Long phục kích ở nhà xe
 const BETRAY = {
@@ -531,6 +532,7 @@ function raidTick(skip) { // sau mỗi trận lớn: lớp bị đánh mà bỏ 
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' });
 renderer.setPixelRatio(1);
+const occHot = new Map(), occKey = new Map(); // vật đang che Phong (mái, sàn tầng trên, dãy C): đoạn code riêng của chúng tự làm mờ
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9cc3e0);
 scene.fog = new THREE.Fog(0x9cc3e0, 30, 70);
@@ -1375,8 +1377,8 @@ function levelStep(f) { // tầng: 0 trệt, 1 tầng 2, 2 tầng 3. Chỉ Phong
 }
 function fadeFloors() { // tầng nằm trên Phong thì mờ đi
   const L = player ? player.fl || 0 : 0;
-  for (const k of [1, 2]) { const o = L < k ? .28 : 1; for (const m of HUB.lv[k]) if (m.material.opacity !== o) { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; } }
-  if (HUB.gymRoof) { const P = player && player.pos, inG = P && P.x < -36 && P.z < -8.5; const o = inG ? .2 : 1; HUB.gymRoof.forEach((m) => { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; }); }
+  for (const k of [1, 2]) for (const m of HUB.lv[k]) { const o = L < k || occHot.has(m) ? .28 : 1; if (m.material.opacity !== o) { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; } }
+  if (HUB.gymRoof) { const P = player && player.pos, inG = (P && P.x < -36 && P.z < -8.5) || occHot.has(HUB.gymRoof); const o = inG ? .2 : 1; HUB.gymRoof.forEach((m) => { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; }); }
 }
 // ---------- Khu phố quanh trường: ngõ chợ → đường liên trường → lối tới 4 trường + đường tàu sang GDTX ----------
 const STREET_RECTS = [{ x0: -2.8, x1: 2.8, z0: 26, z1: 33 }, { x0: -34, x1: 34, z0: 32, z1: 44 }, { x0: -2.8, x1: 2.8, z0: 43.5, z1: 54 },
@@ -1441,7 +1443,8 @@ function buildB2(G) {
   // --- hẻm sau dãy khối 12 ---
   const alley = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 39), paveMat('grey', 6.2, 39)); alley.rotation.x = -Math.PI / 2; alley.position.set(31.1, .012, 1.5); G.add(alley);
   const pass = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), paveMat('grey', 14, 6)); pass.rotation.x = -Math.PI / 2; pass.position.set(27.4, .013, 20.2); G.add(pass);
-  box(.4, 2.6, 14.9, 0x8a8478, 34.3, 1.3, -10.65, G); box(.4, 2.6, 22.9, 0x8a8478, 34.3, 1.3, 11.85, G); // chừa lối xuyên dãy C box(12.7, 1.6, .5, 0xcfc6b8, 27.95, .8, 23.25, G); box(.5, 1.6, 2.3, 0xcfc6b8, 21.6, .8, 22.1, G);
+  box(.4, 2.6, 14.9, 0x8a8478, 34.3, 1.3, -10.65, G); box(.4, 2.6, 22.9, 0x8a8478, 34.3, 1.3, 11.85, G); // chừa lối xuyên dãy C
+  box(12.7, 1.6, .5, 0xcfc6b8, 27.95, .8, 23.25, G); box(.5, 1.6, 2.3, 0xcfc6b8, 21.6, .8, 22.1, G); // tường góc hẻm – phố (trước bị dính vào chú thích nên vô hình)
   for (let z = -16; z <= 23.3; z += .9) if (z < -3.6 || z > .8) C.push({ x: 34.3, z, r: .4 }); // chừa lối xuyên dãy C
   for (let x = 21.6; x <= 34.4; x += .8) C.push({ x, z: 23.25, r: .5 });
   for (const sx of [-1, 1]) for (let z = 21.2; z <= 23.3; z += .7) C.push({ x: sx * 21.6, z, r: .5 }); // góc tường nam ngăn lối đi với phố
@@ -1558,7 +1561,8 @@ function buildB3(G) { // nối các dãy, lồng cầu thang, cầu thang lớn,
   for (let x = -61.5; x <= -49.2; x += .9) C.push({ x, z: -4.75, r: .4 }, { x, z: -8.2, r: .4 });
   C.push({ x: -49.3, z: -6.5, r: .9 });
   // tường bao khu thể thao
-  box(.4, 1.6, 43, 0xcfc6b8, -62.3, .8, -1, G); box(26.9, 1.6, .4, 0xcfc6b8, -49.05, .8, -22.4, G); // chừa lối lên vườn sau / nhà đa năng box(28.9, 1.6, .4, 0xcfc6b8, -48.05, .8, 21, G);
+  box(.4, 1.6, 43, 0xcfc6b8, -62.3, .8, -1, G); box(26.9, 1.6, .4, 0xcfc6b8, -49.05, .8, -22.4, G); // chừa lối lên vườn sau / nhà đa năng
+  box(28.9, 1.6, .4, 0xcfc6b8, -48.05, .8, 21, G); // tường nam khu thể thao (trước vô hình)
   box(.4, 1.6, 4, 0xcfc6b8, -29.8, .8, -20.5, G);
   for (const z of [-20, -6, 8]) { box(1.4, 1.2, 1.4, 0x9d958a, -31, .6, z, G); box(1.2, 1.4, 1.2, 0x3f7a2f, -31, 1.8, z, G); C.push({ x: -31, z, r: .8 }); } // bồn cây
   plane(4, .7, textTex('KHU THỂ THAO', '#2a8a5a', '#fff', 96, 16), -29.9, 2.2, 18.7, G).rotation.y = -Math.PI / 2;
@@ -1757,9 +1761,9 @@ function stageSetup() { // ngày có mốc năm: nhà đa năng bày ghế, băn
 let areaNow = null, areaT = 0;
 function hubB4Step(dt) { // mỗi khung hình ở sân: mái/tường trước mờ khi Phong vào trong nhà, tên khu, khói bếp, lửa, nước
   const P = player && player.pos; if (!P) return; const t = performance.now() / 1000;
-  for (const R of HUB.roofs) { const r = R.rect, inn = P.x > r.x0 && P.x < r.x1 && P.z > r.z0 && P.z < r.z1, o = inn ? .12 : 1;
+  for (const R of HUB.roofs) { const r = R.rect, inn = P.x > r.x0 && P.x < r.x1 && P.z > r.z0 && P.z < r.z1, o = inn || occHot.has(R) ? .12 : 1;
     if (R.o !== o) { R.o = o; for (const m of R.ms) { m.material.transparent = o < 1; m.material.opacity = o; m.material.depthWrite = o === 1; m.material.needsUpdate = true; } } }
-  if (HUB.cFade) { const F = HUB.cFade, r = F.rect, o = P.x > r.x0 && P.x < r.x1 && P.z > r.z0 && P.z < r.z1 && !player.fl ? .15 : 1; if (F.o !== o) { F.o = o; for (const m of F.mats) { m.transparent = o < 1; m.opacity = o; m.depthWrite = o === 1; m.needsUpdate = true; } } }
+  if (HUB.cFade) { const F = HUB.cFade, r = F.rect, o = (P.x > r.x0 && P.x < r.x1 && P.z > r.z0 && P.z < r.z1 && !player.fl) || occHot.has(F) ? .15 : 1; if (F.o !== o) { F.o = o; for (const m of F.mats) { m.transparent = o < 1; m.opacity = o; m.depthWrite = o === 1; m.needsUpdate = true; } } }
   for (const s of HUB.steam) { s.t = (s.t + dt * .5) % 1; s.m.position.set(s.x + Math.sin(t * 2 + s.t * 6) * .15, 1.4 + s.t * 1.6, -45.9); s.m.material.opacity = .45 * (1 - s.t); s.m.scale.setScalar(.6 + s.t); s.m.quaternion.copy(camera.quaternion); }
   for (const f of HUB.flames) f.scale.set(1 + Math.sin(t * 20) * .15, 1, 1 + Math.cos(t * 17) * .15);
   if (HUB.water) HUB.water.material.color.setHSL(.53, .35, .32 + Math.sin(t * 1.3) * .03);
@@ -3486,7 +3490,7 @@ function stepHub(dt) {
     pr.textContent = save.treeDay === save.day ? 'Gốc đa – hôm nay đã ngồi rồi' : '[J] Ngồi gốc đa (trận sau đầy nộ)'; pr.classList.toggle('lock', save.treeDay === save.day); show('prompt', true);
     if (inp.interact && save.treeDay !== save.day) { save.treeDay = save.day; save.rageNext = 1; persist(); banner('Gió gốc đa mát rượi… trận sau vào là đầy nộ!', 2.2); }
   } else if (nearRank && !nearDoor) {
-    pr.textContent = `[J] Bảng xếp hạng đầu gấu · Phong hạng ${phongRank()}/${RANK_ORDER.length + 1}`; pr.classList.remove('lock'); show('prompt', true);
+    pr.textContent = `[J] Bảng xếp hạng đầu gấu · Phong hạng ${phongRank()}/${rankList().length}`; pr.classList.remove('lock'); show('prompt', true);
     if (inp.interact) openRank();
   } else if (nearDoor) {
     const [text, lock] = doorPrompt(nearDoor);
@@ -7887,28 +7891,38 @@ function meStep(t) {
 }
 // ---------- Vật che giữa camera và Phong tự mờ đi (tường, mái, cây, cột…) ----------
 const occRay = new THREE.Raycaster(), occOn = new Map(); let occList = null, occW = null, occT = 0, occLT = 0;
-function occCollect() {
-  const skip = new Set([...(HUB.lv[1] || []), ...(HUB.lv[2] || []), ...(HUB.gymRoof || []), ...(HUB.roofs || []).flatMap((R) => R.ms)]), cm = new Set(HUB.cFade ? HUB.cFade.mats : []);
+function occCollect() { // mái, sàn tầng trên, dãy C có cách mờ riêng: chỉ báo "đang che" (occHot) cho đoạn code đó tự làm mờ
+  occKey.clear(); const key = (m, k) => occKey.set(m, k);
+  for (const R of HUB.roofs || []) for (const m of R.ms) key(m, R);
+  for (const m of HUB.gymRoof || []) key(m, HUB.gymRoof);
+  for (const k of [1, 2]) for (const m of (HUB.lv && HUB.lv[k]) || []) key(m, m);
+  const cm = new Set(HUB.cFade ? HUB.cFade.mats : []);
   occList = []; const walk = (o) => { if (o.userData.noOcc || o.visible === false) return;
-    if (o.isMesh && !o.isInstancedMesh && !skip.has(o) && !Array.isArray(o.material) && !cm.has(o.material) && o.material.opacity > .99) occList.push(o);
+    if (o.isMesh && !o.isInstancedMesh) {
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      if (!occKey.has(o) && HUB.cFade && ms.some((x) => cm.has(x))) key(o, HUB.cFade);
+      if (occKey.has(o) || ms.every((x) => x.opacity > .99)) occList.push(o);
+    }
     for (const c of o.children) walk(c); };
   walk(W.group); occW = W; occLT = 4;
 }
 const occVis = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
 function occFade(m, on) {
-  if (on) { m.userData.m0 = m.material; const c = m.material.clone(); c.transparent = true; c.opacity = .22; c.depthWrite = false; m.material = c; }
-  else if (m.userData.m0) { m.material.dispose(); m.material = m.userData.m0; m.userData.m0 = null; }
+  const one = (x) => { const c = x.clone(); c.transparent = true; c.opacity = .22; c.depthWrite = false; return c; };
+  if (on) { m.userData.m0 = m.material; m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material); }
+  else if (m.userData.m0) { for (const x of [].concat(m.material)) x.dispose(); m.material = m.userData.m0; m.userData.m0 = null; }
 }
-function occClear() { for (const m of occOn.keys()) occFade(m, false); occOn.clear(); }
+function occClear() { for (const m of occOn.keys()) occFade(m, false); occOn.clear(); occHot.clear(); }
 function occStep(dt) {
   if (!player || (W !== HUB && W !== OUTW && W !== FIELD) || shot || (cs && cs.cam)) { if (occOn.size) occClear(); return; }
   if (occW !== W) { occClear(); occList = null; }
   if ((occT -= dt) > 0) return; occT = .1;
   if (!occList || (occLT -= .1) <= 0) occCollect();
   const hits = new Set(), cp = camera.position;
-  for (const y of [.9, 1.75]) { const t = player.pos.clone(); t.y += y; const dir = t.sub(cp), d = dir.length(); occRay.set(cp, dir.normalize()); occRay.far = Math.max(.1, d - .6);
+  for (const [ox, y, oz] of [[0, .9, 0], [0, 1.75, 0], [-3.5, 1.2, 0], [3.5, 1.2, 0], [0, 1.2, -3.5], [0, 1.2, 3], [-3, 1.2, -3], [3, 1.2, -3]]) { const t = player.pos.clone(); t.x += ox; t.y += y; t.z += oz; const dir = t.sub(cp), d = dir.length(); occRay.set(cp, dir.normalize()); occRay.far = Math.max(.1, d - .6);
     for (const h of occRay.intersectObjects(occList, false)) if (occVis(h.object)) hits.add(h.object); }
-  for (const m of hits) { if (!occOn.has(m)) occFade(m, true); occOn.set(m, .35); }
+  for (const [k, t] of occHot) if (t - .1 <= 0) occHot.delete(k); else occHot.set(k, t - .1);
+  for (const m of hits) { if (occKey.has(m)) { occHot.set(occKey.get(m), .35); continue; } if (!occOn.has(m)) occFade(m, true); occOn.set(m, .35); }
   for (const [m, t] of occOn) if (!hits.has(m)) { if (t - .1 <= 0) { occFade(m, false); occOn.delete(m); } else occOn.set(m, t - .1); }
 }
 function updateCamera(dt) {
@@ -7980,5 +7994,5 @@ enterHub();
 requestAnimationFrame(frame);
 window.__game = { FIELD, fieldFor, fieldPaint, get fieldNow() { return fieldNow; }, get camFly() { return camFly; }, CH, chOn, chView, chJump, chEnter, chCap, chCheck, chAskOpen, chOver, chYearEnd, chInit, tutOffer, endDay, get ydRaw() { return yDay(); }, get ldRun() { return ldRun; }, pheNameBox, phName, occStep, get occN() { return occOn.size; }, get occList() { return occList; }, joinClass, get sneak() { return sneak; }, sneakStart, sneakStep, toggleSolo, scaleEvTick, callWing, wingList, cycleOrder, hubScale, hoiEvTick, hoiSpots, hoiCoup, hoiLose, facWar, facWarEnd, brawlMenu, heistMenu, satMenu, tlParty, facLeader, hoiLock, softPath, diploMenu, startHubFight, tlDemand, classState, finalOpen, openBoard, persist, hoiInfo, hitTick, hitAny, hitOn, openMap, closeMap, stageSetup, spawnLife, areaAt, get HUB() { return HUB; }, get hubFight() { return hubFight; },
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; }, get W() { return W; }, ROOF, OUTW, cal, calStory, calView, yearTitle, get yDay() { return yDay(); }, closedNow, setTime, passHalf, get timeTxt() { return timeTxt(); },
-  get battle() { return battle; }, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, get shot() { return shot; }, shotEnd, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, mainGoal, get goalArrow() { return goalArrow; }, get crowdK() { return crowdK; }, setCrowd: (k) => { crowdK = k; }, chainFirst, clsStage, get chainAcc() { return chainAcc; }, get chainStay() { return chainStay; }, openRep, closeRep, repTasks, creqGive, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
+  get battle() { return battle; }, renderer, scene, softPath, facLeader, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, get shot() { return shot; }, shotEnd, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, mainGoal, get goalArrow() { return goalArrow; }, get crowdK() { return crowdK; }, setCrowd: (k) => { crowdK = k; }, chainFirst, clsStage, get chainAcc() { return chainAcc; }, get chainStay() { return chainStay; }, openRep, closeRep, repTasks, creqGive, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };

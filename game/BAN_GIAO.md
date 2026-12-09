@@ -870,6 +870,17 @@
 - `flyStep`: điểm đích `(F.p.x, 5.5, F.p.z+6.5)`; vào trận đặt `camPos (player.x, 13, player.z+16)`.
 - Bot135: sạch lỗi; ảnh ở sân, nhà xe, khu thể thao, trận sân bóng đều nhìn thẳng.
 
+## 106. Sửa: bảng xếp hạng lặp Phong, tường vô hình, nhà che người
+
+- `rankList()` lọc `RANK_ORDER` theo `ALL`: phòng lớp của Phong (HOME, không có đầu gấu) trước bị hiện thành một dòng "Phong" thứ hai. Lời nhắc [J] dùng `rankList().length`.
+- Tường vô hình: 2 chỗ code dựng tường bị dính sau dấu `//` (góc hẻm–phố x 21.6→34.4 z 23.25; tường nam khu thể thao z 21) nên có vật cản mà không có hình. Đã tách ra dòng riêng. Quét lại: chỉ còn hàng vật cản z 32.9 nằm ngoài vùng đi được.
+- Làm mờ vật che (`occCollect`/`occStep`/`occFade`):
+  - Nhận cả khối nhiều chất liệu (mặt tiền dãy lớp) – trước bị bỏ qua nên Phong đứng sau dãy lớp bị che hẳn.
+  - Mái (`HUB.roofs`), mái nhà thể chất, sàn tầng trên (`HUB.lv`), dãy C (`HUB.cFade`) có code mờ riêng: tia dò chỉ ghi vào `occHot` (khai báo đầu file), các đoạn `hubB4Step`/`fadeFloors` đọc `occHot` để mờ.
+  - Dò 8 tia: 2 vào Phong + 6 điểm quanh Phong (±3.5 m) để người đứng gần cũng không bị che.
+- Lag sau trận "bắt côn đồ Khánh thuê" (cổng sau): bot chạy đúng đường menu Thượng Lưu 2 lần – không rò rỉ (số người, số vật giữ nguyên), không khựng khi về sân, Phong đi lại bình thường. Chưa tái hiện được; sân ở nhà xe nặng hơn map trận nhiều (~1000 lệnh vẽ so với ~100) nên lúc về sân thấy chậm hơn.
+- `__game` thêm `renderer, scene, softPath, facLeader` cho bot.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
