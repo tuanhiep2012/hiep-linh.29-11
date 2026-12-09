@@ -735,7 +735,20 @@
   - Sự kiện: lôi đài Hội Võ mỗi thứ 7, phi vụ của Băng Quậy, tiệc và giao kèo của Thượng Lưu, nhiệm vụ tranh giành lớp trung lập.
 - Sau đó quay lại mở rộng bản đồ đợt 2 (khu phố).
 
-## Các chỗ chính trong game.js
+## 99. Phe phái đợt 2 – lối đánh riêng + đường thu phục riêng từng hội
+- **Lối đánh** (`startBattle` gán `battle.hoi`, chữ báo `HOI_STYLE` sau 3,2 giây):
+  - Hội Võ: ít hơn 40% quân, đàn em +40% máu, không vây sau lưng; thủ lĩnh ra sân 2,5 giây thì đòi tay đôi (`battle.vduel`, xử lý trong `stepBattle`).
+  - Băng Quậy: +60% quân, −30% máu, luôn vây sau lưng; sĩ khí địch tụt nhanh gấp 1,5 (`morale`).
+  - Thượng Lưu: còn 60% và 25% quân thì gọi 3 côn đồ trường ngoài (`hireWave`, 2 đợt).
+  - `spawnBoss` giờ là vỏ bọc của `spawnBoss0` và trả về boss.
+- **Thu phục mềm** (`softPath` trong `diploMenu`; thành viên hội không còn tay đôi/thuyết phục chung, `canRecruit` chỉ cho lớp trung lập). Trận mới: `SOFT_K = loidai, lgfight, coup, hire` → `softFight` / `softEnd`.
+  - Võ – LÔI ĐÀI nhà thể chất (`LOIDAI_AT`): tay đôi liền các lớp Võ còn lại theo khối; thắng vòng thì `endBtn` vào ngay vòng sau với máu còn lại +30% (`ldRun`). Thắng hết → `joinHoi('vo', 70)`. Thua → `save.ldCool` = 3 ngày.
+  - Quậy – ly gián `save.lg {talk, hit, gift}` ở menu Hùng 11A: nói chuyện, đánh đàn em Thịnh ở hẻm (`lgfight`), tặng 1 đồ ăn. Đủ 3 → đảo chính (`coup`, Phong + Hùng đánh Thịnh ở nhà xe) → `joinHoi('quay', 35)`. Thua đảo chính thì mất bước "hit".
+  - Thượng Lưu – bằng chứng `save.bc {ear, hire, talk}`: lần nghe lén phòng hội đồng đầu tiên, trận `hire` ở cổng sau, Minh/Cường khai khi 10A/11C bị thu phục (`facWonFx`). Đủ 3 → ép Khánh ký giao kèo → `joinHoi('tren', 40)`, `save.tlDeal` = 1; `tlDemand` (trong `gbDaily`) 30%/ngày lấy 1 đồ ăn, không có thì tình thân −5.
+- Cốt truyện sân thượng giờ bật theo `finalOpen()` thay cho `gradeDone(12)`.
+- Bot: bot127 (lối đánh, 3 con đường, bản lưu), bot128 (tay đôi Hội Võ); hồi quy bot122, bot126 sạch lỗi.
+
+
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
 - `READY_GRADE = 11`: khối cao nhất đã chơi được.
 - `STYLE`: các kiểu đánh `fast`, `kick`, `dodge`, `bat`, `guard`, `swarm`, mỗi kiểu có chỉ số gốc, đòn, kỹ năng, kiểu đàn em.
