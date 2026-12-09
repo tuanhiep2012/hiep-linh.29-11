@@ -67,7 +67,7 @@ const D_DOORS = [], GB_FLAG = {};
 const orgIs = (k) => !!(save.succ && save.succ.org === k); // xuất thân người kế vị
 const heroName = () => (save.succ && save.succ.name) || 'Phong';
 const rawName = (n) => String(n || 'Phong').replace(/Phong/g, 'Ph\u200bong'); // tên người cũ: không bị đổi sang tên người kế vị
-const pals = () => save.succ ? [] : ['tung', 'khoa']; // Tùng, Khoa ra trường cùng Phong
+const pals = () => save.succ || (save.chOn === 1 && !(save.year > 0) && !save.seen.tung) ? [] : ['tung', 'khoa']; // chương 1: Tùng còn là trùm 11D, chưa theo Phong // Tùng, Khoa ra trường cùng Phong
 const homeRm = () => ['10D', '11D', '12D'].find((r) => ((save.coh || {})[r] || r) === (save.homeK || '11D')) || '11D';
 // danh tiếng → danh hiệu
 const TITLES = [[0, 'Ma mới'], [40, 'Kẻ gây sự'], [120, 'Hung thần khối 10'], [250, 'Cơn bão Hắc Long'], [450, 'Kẻ đứng đầu Hắc Long'], [700, 'Huyền thoại cả phố']];
@@ -126,10 +126,12 @@ const BARK = {
 };
 const READY_GRADE = 13; // khối đã làm xong nội dung (13 = sân thượng)
 const STORY = {
-  intro: [['nar', 'Ngày đầu chuyển trường. THPT Hắc Long — nghe tên đã thấy không ổn.'], ['tung', 'Ê, ma mới! Đứng giữa sân nhìn gì, muốn ăn đòn à?'],
-    ['phong', 'Tôi tìm phòng hiệu trưởng nộp hồ sơ.'], ['khoa', 'Hiệu trưởng ở đây chỉ để trưng. Trường do 11 lớp chia nhau, trên cùng là Long "Hắc Long" ngồi trên sân thượng.'],
-    ['tung', 'Muốn yên thân thì cúi đầu. Muốn ngẩng đầu thì… đánh.'], ['phong', 'Vậy thì đánh. Ba hội dưới trướng Long – đánh từ đàn em lên tới thủ lĩnh.'],
-    ['khoa', 'Tớ thích cậu rồi đấy. Bọn tớ theo cậu — Tùng to xác, còn tớ thì… có kính.']],
+  intro: [['nar', 'Ngày đầu chuyển trường. THPT Hắc Long — nghe tên đã thấy không ổn.'], ['khoa', 'Cậu là học sinh mới vào 11D hả? Tớ là Khoa, cùng lớp. Khuyên thật: chào Tùng trước đã.'],
+    ['tung', 'Ê, ma mới! Vào 11D thì phải qua tao. Lớp này tao là trùm.'], ['phong', 'Tôi chỉ tới đi học.'],
+    ['tung', 'Đi học thì cúi đầu. Không cúi thì… anh em, dạy nó!'], ['khoa', '(nói nhỏ) Đàn em của Tùng đông nhưng non. Cứ đánh đi, tớ hô cho.']],
+  tung: [['tung', 'Được… được rồi! Tao thua. Từ nay 11D nghe mày.'], ['khoa', 'Trường này không do hiệu trưởng quản. Ba hội chia nhau sân trường, trên cùng là Long "Hắc Long" ngồi trên sân thượng.'],
+    ['khoa', 'Muốn ngẩng đầu thì phải có phe. Bắt đầu từ hai lớp trung lập: 10C và 12C.'], ['phong', 'Vậy thì đánh. Từ lớp này lên tới sân thượng.'],
+    ['tung', 'Tao to xác, Khoa có kính. Bọn tao theo mày.']],
   rules: [['khoa', 'Khoan! Đánh nhau ở trường này có luật ngầm đấy.'], ['khoa', 'Không đánh kẻ đã bỏ chạy. Không xen vào tay đôi. Không chơi bẩn: ném phấn, đánh lén.'],
     ['tung', 'Đứa nào phạm luật thì cả trường khinh. Còn bọn mình mà bị chơi bẩn thì… cứ thế mà nổi điên.'], ['phong', 'Hiểu. Đánh cho đàng hoàng.']],
   afterLoss: [['khoa', 'Phong… Hùng, Tuấn với Khánh bỏ đi rồi, mang theo cả lính.'], ['tung', 'Kệ tụi nó! …Mà không kệ được. Thiếu tụi nó thì không lên nổi sân thượng.'],
@@ -209,7 +211,7 @@ for (const c of ALL) buildHero(c);
 // ---------- Lưu tiến độ + cấp độ ----------
 const SAVE_KEY = 'truongloan_v1';
 const freshStu = () => ({ prot: [], scared: [], bully: null, job: null, escort: null, forceDay: -1 });
-const freshSave = () => ({ gdx: {}, v75: 1, v98: 1, fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1 }, met: {}, vl: {}, tax: 1, order: {}, orderDay: {}, rebel: {}, rebelPlan: {}, relief: {}, rule: null, councilNext: -1, vasInit: 0, squads: null, sqAsk: {}, creq: null, dispute: null, party: -1, camp: {}, camp4: 1, amb: {}, busy: {}, inj: {}, grudge: [], foeG: {}, year: 0, y0: 0, heads: {}, coh: {}, cohData: {}, pgrad: 0, homeK: '11D', gb: {}, gwHit: {}, resp: {}, respDay: {}, nem: null, ys: null, succ: null, pkeep: null, gen: 0, campN: {}, alumni: [], grad: [], hk: null, campFin: 0, amity: {}, trainDay: {}, vtea: {}, drillDay: -1, slot: 0, chat: {}, favor: {}, fhelp: null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1 }, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: ['tung', 'khoa'], sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
+const freshSave = () => ({ gdx: {}, v75: 1, v98: 1, fac: {}, rel: {}, pact: {}, news: [], tired: {}, sow: null, raidPlan: null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '' }, shop: {}, councilDay: -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1 }, met: {}, vl: {}, tax: 1, order: {}, orderDay: {}, rebel: {}, rebelPlan: {}, relief: {}, rule: null, councilNext: -1, vasInit: 0, squads: null, sqAsk: {}, creq: null, dispute: null, party: -1, camp: {}, camp4: 1, amb: {}, busy: {}, inj: {}, grudge: [], foeG: {}, year: 0, y0: 0, heads: {}, coh: {}, cohData: {}, pgrad: 0, homeK: '11D', gb: {}, gwHit: {}, resp: {}, respDay: {}, nem: null, ys: null, succ: null, pkeep: null, gen: 0, campN: {}, alumni: [], grad: [], hk: null, campFin: 0, amity: {}, trainDay: {}, vtea: {}, drillDay: -1, slot: 0, chat: {}, favor: {}, fhelp: null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1 }, merit: {}, vas: {}, anti: null, alleyDay: -1, lootDay: -1, final: 0, fame: 0, quest: {}, left: [], rival: null, won: [], team: [], chOn: 1, ch: 0, chD: [], ydOff: 0, chWait: 0, ydRun: -1, sold: 6, lv: {}, seen: {}, wins: 0, losses: 0, best: 0, bond: {}, talked: {}, day: 0, ambushDay: -1, weak: {}, betray: 0, fund: 0, train: {}, build: {}, items: { milk: 0, bread: 0 }, raid: null, lost: {}, loyal: {}, touch: {}, visit: {}, hurt: [], hurtLt: [], stu: freshStu(), posts: {}, homeLv: 0, skills: {}, rageMove: 'spin', zones: {}, zonePaid: {}, power: {}, vassal: {}, ally: null, treeDay: -1, rageNext: 0, recruit: {}, truce: {}, tribute: {}, mole: null, moleDone: 0, dojoDay: -1, dojoWins: 0, dojoSP: 0, lastFight: null });
 let save = freshSave(), OLD_SAVE = false;
 try {
   let raw = localStorage.getItem(SAVE_KEY); // save cũ dùng tên lớp 10A1/10A4… → đổi sang 10A/10B/10C…
@@ -230,6 +232,7 @@ try {
     zones: obj(s.zones), zonePaid: obj(s.zonePaid), power: obj(s.power), vassal: obj(s.vassal), ally: s.ally && typeof s.ally === 'object' ? s.ally : null, treeDay: s.treeDay ?? -1, rageNext: +s.rageNext || 0,
     recruit: obj(s.recruit), truce: obj(s.truce), tribute: obj(s.tribute), mole: s.mole && typeof s.mole === 'object' ? s.mole : null, moleDone: +s.moleDone || 0,
     dojoDay: s.dojoDay ?? -1, alumGift: s.alumGift ?? -1, dojoWins: +s.dojoWins || 0, dojoSP: +s.dojoSP || 0, fac: obj(s.fac), rel: obj(s.rel), pact: obj(s.pact), news: Array.isArray(s.news) ? s.news : [], tired: obj(s.tired), sow: s.sow && typeof s.sow === 'object' ? s.sow : null, raidPlan: s.raidPlan && typeof s.raidPlan === 'object' ? s.raidPlan : null, uni: { jacket: 0x1b1b24, band: BAND, emblem: '', ...obj(s.uni) }, shop: obj(s.shop), councilDay: s.councilDay ?? -1, bao: { n: 0, last: -9, met: 0, boss: 0, sp: 0, tipDay: -1, ...obj(s.bao) }, met: obj(s.met), vl: obj(s.vl), tax: s.tax ?? 1, order: obj(s.order), orderDay: obj(s.orderDay), rebel: obj(s.rebel), rebelPlan: obj(s.rebelPlan), relief: obj(s.relief), rule: s.rule && typeof s.rule === 'object' ? s.rule : null, councilNext: s.councilNext ?? -1, vasInit: +s.vasInit || 0, squads: s.squads && typeof s.squads === 'object' ? s.squads : null, sqAsk: obj(s.sqAsk), creq: s.creq && typeof s.creq === 'object' ? s.creq : null, dispute: s.dispute && typeof s.dispute === 'object' ? s.dispute : null, party: s.party ?? -1, camp: s.camp4 ? obj(s.camp) : Object.fromEntries(Object.entries(obj(s.camp)).map(([k, v]) => [k, v >= 3 ? 4 : v])), camp4: 1, amb: obj(s.amb), busy: obj(s.busy), inj: obj(s.inj), grudge: Array.isArray(s.grudge) ? s.grudge : [], foeG: obj(s.foeG), year: +s.year || 0, y0: +s.y0 || 0, heads: obj(s.heads), coh: obj(s.coh), cohData: obj(s.cohData), pgrad: +s.pgrad || 0, homeK: typeof s.homeK === 'string' ? s.homeK : '11D', gb: obj(s.gb), gwHit: obj(s.gwHit), resp: obj(s.resp), respDay: obj(s.respDay), nem: s.nem && typeof s.nem === 'object' ? s.nem : null, ys: s.ys && typeof s.ys === 'object' ? s.ys : null, succ: s.succ && typeof s.succ === 'object' ? s.succ : null, pkeep: s.pkeep || null, gen: +s.gen || 0, campN: obj(s.campN), alumni: Array.isArray(s.alumni) ? s.alumni : [], grad: Array.isArray(s.grad) ? s.grad : [], hk: s.hk && typeof s.hk === 'object' ? s.hk : null, campFin: +s.campFin || 0, amity: obj(s.amity), gdx: obj(s.gdx), army: obj(s.army), v75: 1, trainDay: obj(s.trainDay), vtea: obj(s.vtea), drillDay: s.drillDay ?? -1, slot: +s.slot || 0, chat: obj(s.chat), favor: obj(s.favor), fhelp: s.fhelp && typeof s.fhelp === 'object' ? s.fhelp : null, inv: { plan: null, next: -1, beat: {}, n: 0, seen: -1, ...obj(s.inv) }, merit: obj(s.merit), vas: obj(s.vas), anti: s.anti && typeof s.anti === 'object' ? s.anti : null, alleyDay: s.alleyDay ?? -1, lootDay: s.lootDay ?? -1, lastFight: s.lastFight && typeof s.lastFight === 'object' ? s.lastFight : null };
+  if (s && Array.isArray(s.won)) Object.assign(save, { chOn: s.chOn == null ? -1 : +s.chOn, ch: +s.ch || 0, chD: Array.isArray(s.chD) ? s.chD : [], ydOff: +s.ydOff || 0, chWait: +s.chWait || 0, ydRun: s.ydRun ?? -1, chAsk: s.chAsk ?? null, chIn: s.chIn ?? null, chGo: s.chGo ?? null }); // chương năm học (bản 103)
 } catch (e) { /* không có bộ nhớ thì chơi không lưu */ }
 if (save.year >= 1 && !save.coh['12D'] && save.homeK === '11D' && !save.succ) Object.assign(save.coh, { '12D': '11D', '11D': '10D', '10D': '12D' }); // save trước khi có dãy D: Phong đang ở 12D
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
@@ -350,7 +353,7 @@ const gradeMul = (g) => 1 + (g - 10) * .2;
 // ---------- Căn cứ lớp, quỹ phe, lãnh địa ----------
 const HARD = 1.2; // độ khó trận trong lớp: đàn em, phó tướng, đầu gấu mạnh thêm 20%, xông vào đông hơn
 const hardOn = () => battle && !battle.hub;
-const hardMul = () => hardOn() ? HARD * (battle.cls.def ? 1 : strengthMul(battle.cls.id)) : 1;
+const hardMul = () => (hardOn() ? HARD * (battle.cls.def ? 1 : strengthMul(battle.cls.id)) : 1) * (battle.chX || 1); // đánh vượt chương: địch mạnh hơn
 const TRAIN = { // bài luyện ở căn cứ từng lớp: [tên, tác dụng mỗi cấp]
   '10A': ['Giải đề tốc độ', '+10% kinh nghiệm sau trận'], '10B': ['Chạy bền quanh sân', '+5% thể lực cả phe'],
   '10C': ['Nhảy né', '+3% tốc độ, +2% né đòn cho Phong'], '11A': ['Đấm bao cát nặng', '+3% sức đánh cả phe'],
@@ -385,10 +388,10 @@ const touchCls = (id) => { save.touch[id] = 1; };
 // ---------- Thời gian: mỗi ngày 4 buổi, thứ trong tuần ----------
 const BUOI = ['ĐẦU GIỜ', 'RA CHƠI', 'CHIỀU', 'TAN HỌC', 'TỐI'], BUOI_CN = ['SÁNG', 'TRƯA', 'CHIỀU', 'CHIỀU MUỘN', 'TỐI'], THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
 const SKY_T = [0xa8d4f0, 0x9cc3e0, 0xb4c0d4, 0xe3a06a, 0x1c2236];
-const wd = () => save.day % 7, buoi = (i = save.slot || 0) => (wd() === 6 ? BUOI_CN : BUOI)[i], timeTxt = () => `${THU[wd()]}${wd() === 6 ? ' (nghỉ)' : ''} · ${buoi()}${save.hs ? ' (cuối buổi)' : ''} · tuần ${yWeek()}/20`;
+const wd = () => save.day % 7, buoi = (i = save.slot || 0) => (wd() === 6 ? BUOI_CN : BUOI)[i], timeTxt = () => `${THU[wd()]}${wd() === 6 ? ' (nghỉ)' : ''} · ${buoi()}${save.hs ? ' (cuối buổi)' : ''} · ${typeof chOn === 'function' && chOn() ? `Ch.${save.ch + 1} · ` : ''}tuần ${yWeek()}/20`;
 const closedNow = () => (save.slot || 0) === 4 || wd() === 6 || (wd() === 5 && (save.slot || 0) >= 3) || calOff(); // tối, chiều thứ 7, chủ nhật: trường vắng, lớp đóng cửa – chỉ ra phố
 const nextSlot = () => Math.min(4, (save.slot || 0) + (wd() === 5 && save.slot === 1 ? 2 : 1));
-const YEAR_LEN = 140, yDay = () => save.day - (save.y0 || 0), yWeek = () => Math.min(20, Math.floor(yDay() / 7) + 1);
+const YEAR_LEN = 140, yDay = () => save.day - (save.y0 || 0) + (save.ydOff || 0), yWeek = () => Math.min(20, Math.floor(yDay() / 7) + 1);
 let dayNote = '';
 function slotStep() { // sang buổi kế (đầu giờ → ra chơi → chiều → tan học → tối); thứ 7 học nửa buổi
   if ((save.slot || 0) >= 4) return; save.slot = nextSlot();
@@ -398,9 +401,9 @@ function passSlot(n = 1) { for (let i = 0; i < n; i++) slotStep(); } // việc l
 function passHalf() { if (save.hs) { save.hs = 0; slotStep(); } else save.hs = 1; } // việc vặt (đánh lặt vặt trong sân): nửa buổi
 function setTime(slot) { save.slot = slot; save.hs = 0; timeHud(); if (W === HUB) { HUB.sky = SKY_T[slot]; todSet(); } } // cốt truyện tự đặt giờ
 function tanEvt(lbl) { // tan học / chiều tối: các trường khác rình đánh úp tướng của Phong ngoài đường
-  if (save.tanD === save.day) return ''; save.tanD = save.day; const r = rivalAmb(); return r ? ` ${lbl}${r}` : ''; }
+  if (save.tanD === save.day) return ''; save.tanD = save.day; const r = rivalAmb(save.chNag === save.day); return r ? ` ${lbl}${r}` : ''; }
 function endDay() { // bấm VỀ NHÀ: ngủ, sang ngày mới, bảng tin đầu ngày
-  dayNote += tanEvt('🌆 Chiều qua, lúc anh em tan học:'); save.slot = 0; save.hs = 0; save.day++; dayNote += dayTick(); persist();
+  dayNote += tanEvt('🌆 Chiều qua, lúc anh em tan học:'); save.slot = 0; save.hs = 0; save.day++; dayNote += chCap() + dayTick(); persist();
   const t = takeDay(); enterHub(); mode = 'hub';
   openRep(`BÁO CÁO SÁNG · ${timeTxt().toUpperCase()}`, t.trim());
 }
@@ -423,7 +426,7 @@ function timeMenu() {
   menuOpen(timeTxt().toUpperCase(), `📅 ${yearInfo()} ` + 'Ngày chỉ hết khi Phong bấm 🏠 VỀ NHÀ. Mỗi việc tốn thời gian theo quy mô: nói chuyện, mua đồ không tốn; đánh lặt vặt trong sân nửa buổi; đánh lớp, việc lớn 1 buổi; đánh trường ngoài 2 buổi. Ngày có 5 buổi: đầu giờ → ra chơi → chiều → tan học → tối. Tan học hay có đứa chặn cổng, trường khác rình đánh úp. Tối, chiều thứ 7 và chủ nhật trường vắng: lớp đóng cửa, chỉ ra phố, hẹn đánh, liên hoan.' + (closedNow() ? ' 🌙 Lúc này trường đang vắng.' : ''),
     [['🏠 VỀ NHÀ NGỦ (hết ngày)', () => endDay()],
      ...(last ? [] : [[`${closedNow() ? 'LANG THANG' : 'NGỒI HỌC'} CHO HẾT BUỔI (→ ${buoi(nextSlot())})`, () => { save.hs = 0; passSlot(); persist(); enterHub(); banner(`🕒 ${timeTxt()}`, 1.8); const t = takeDay(); if (t) setTimeout(() => openRep('TIN MỚI', t.trim()), 60); }]]),
-     [save.solo ? '👥 DẪN ANH EM ĐI CÙNG (G)' : '🚶 ĐI MỘT MÌNH (G)', () => toggleSolo()], ...(save.won.length ? [['🚩 TÊN & MÀU CỜ PHE', () => pheNameBox(false)]] : []), ['📅 LỊCH NĂM HỌC', calView], ['📷 ALBUM KHOẢNH KHẮC', albumView],
+     [save.solo ? '👥 DẪN ANH EM ĐI CÙNG (G)' : '🚶 ĐI MỘT MÌNH (G)', () => toggleSolo()], ...(save.won.length ? [['🚩 TÊN & MÀU CỜ PHE', () => pheNameBox(false)]] : []), ...(chOn() ? [['📖 CHƯƠNG & MỤC TIÊU', chView]] : []), ...(chOn() && save.chD[save.ch] ? [save.ch < CH.length - 1 ? [`⏩ SANG CHƯƠNG ${save.ch + 2} · ${CH[save.ch + 1].n} NGAY`, () => chJump(save.ch + 1)] : ['📜 TỔNG KẾT NĂM HỌC NGAY', chYearEnd]] : []), ['📅 LỊCH NĂM HỌC', calView], ['📷 ALBUM KHOẢNH KHẮC', albumView],
      ...((save.grudge || []).length || Object.keys(save.inj || {}).length ? [[`📕 SỔ THÙ & THƯƠNG BINH (${(save.grudge || []).length} thù)`, grudgeMenu]] : []),
      ...(wd() === 6 && myCls().length ? [[save.party === save.day ? '🎉 LIÊN HOAN (góp thêm)' : '🎉 LIÊN HOAN CUỐI TUẦN', partyMenu]] : []), ['THÔI', () => {}, true]]);
 }
@@ -3003,11 +3006,13 @@ function startHubFight(kind, arg, at) {
     bag = new Fighter({ team: 1, st: { hp: 9999, atk: 1, def: 10, spd: 10, sta: 10, spi: 10 }, x: cx, z: cz - 2, face: 0, look: BAG_LOOK }); bag.bag = true; bag.poise = true;
     battle.train = { t: 20, pts: 0, need: 30 + 2 * lvOf('phong'), lv: 0, dojo: true, at: [cx, cz - 2] };
     banner(`Đánh hình nộm: ${battle.train.need} điểm trong 20 giây!`, 2);
-  } else if (kind === 'tut') {
-    const k = battle.khoa = new Fighter({ ...heroOpts('khoa'), team: 1, hero: false, x: cx, z: cz - 2.5, face: 0 }); k.maxHp = k.hp = 9999; k.st.atk = 1; k.makeLabel('Khoa · bạn tập', '#9fd0ff');
+  } else if (kind === 'tut') { // chương 1: Tùng (trùm 11D) cho đàn em dạy ma mới; Khoa đứng ngoài hô bài
+    const k = battle.khoa = new Fighter({ ...heroOpts('khoa'), team: 2, hero: false, x: cx - 5.6, z: cz - 3.2, face: Math.PI / 2 }); k.makeLabel('Khoa · hô bài', '#9fd0ff');
+    battle.tm = [0, 1, 2].map((i) => { const m = new Fighter({ team: 1, st: scaleSt(MEMBER, .75), name: `Đàn em 11D`, x: cx - 2.5 + i * 2.5, z: cz - 2.5, face: 0, look: memberLook(c) }); m.st.atk *= .5; return m; });
+    battle.tungF = null;
     const ring = new THREE.Mesh(new THREE.RingGeometry(.8, 1.05, 20), new THREE.MeshBasicMaterial({ color: 0xffdf3a, transparent: true, opacity: .8, side: THREE.DoubleSide }));
     ring.rotation.x = -Math.PI / 2; ring.position.set(cx + 4.5, .06, cz + 1); HUB.group.add(ring);
-    battle.tut = { i: 0, c: {}, ring }; show('tutSkip', true);
+    battle.tut = { i: arg && arg.skip ? TUT.length : 0, c: {}, ring, ph: 0 }; show('tutSkip', !(arg && arg.skip));
   } else if (['bao1', 'bao3', 'bao4'].includes(kind)) { // thử thách của Bão
     const mul = { bao1: { hp: 40, atk: .2 }, bao3: { hp: 1.1, atk: .55 }, bao4: { hp: 2.4, atk: 1.25 } }[kind];
     spawnBoss({ ...BAO, grade: kind === 'bao4' ? 13 : 12, bossMul: mul }, cx, cz - 3);
@@ -3147,7 +3152,7 @@ function finishHubFight(win) {
     t = win ? `${c.boss} về kể khắp ${c.id}: Hắc Long có người thật. +30 kinh nghiệm.` : `${c.boss} cười khẩy: "Danh tiếng hão." Tin thua lan ra phố.`;
     if (zoneOwn('gate') && win) { up('phong', 15); t += ' Giữ cổng trường: +15 kinh nghiệm.'; }
   } else if (/^bao\d$/.test(battle.hub)) { let d; [title, t, d] = baoFinish(win, up); fd += d;
-  } else if (battle.hub === 'tut') { title = 'XONG MÀN TẬP'; save.seen.tut = 1; up('phong', 20); t = 'Khoa: "Giờ đi gây sự thôi!" Trường chia ba hội dưới trướng Long: Hội Võ, Băng Quậy, Thượng Lưu. Hội nào trước cũng được – hạ đàn em lớp 10, 11 rồi mới tới thủ lĩnh lớp 12. +20 kinh nghiệm.'; fd = 0; show('tutSkip', false); if (battle.tut && battle.tut.ring) HUB.group.remove(battle.tut.ring);
+  } else if (battle.hub === 'tut') { title = 'TÙNG BÉO CHỊU PHỤC'; save.seen.tut = 1; save.seen.tung = 1; for (const id of ['khoa', 'tung']) if (!save.team.includes(id)) save.team.unshift(id); sqs(); up('phong', 40); t = `Phong thành trùm lớp ${phongCls()}. Tùng và Khoa theo Phong, kéo theo cả đàn em trong lớp. +40 kinh nghiệm.`; fd = 5; show('tutSkip', false); if (battle.tut && battle.tut.ring) HUB.group.remove(battle.tut.ring);
   } else if (battle.hub === 'alley') {
     title = win ? 'THOÁT PHỤC KÍCH!' : 'BỊ TRẤN TRONG HẺM…';
     if (win) { up('phong', 25); save.team.slice(0, 1).forEach((id) => up(id, 25)); fd += 3; const it = giveItem(); t = `Bọn ${battle.cls.id} bỏ chạy${it ? `, đánh rơi 1 ${it}` : ''}. +25 kinh nghiệm.`; }
@@ -3204,6 +3209,7 @@ function doorPrompt(d) {
   return [`🔒 Hạ hết khối ${c.grade - 1} trước`, true];
 }
 function stepHub(dt) {
+  chHubPoll(dt);
   const inp = cs ? csInput() : readInput();
   moveFree(player, inp, dt);
   for (const f of fighters) if (f.team === 0 && !f.isPlayer) {
@@ -3621,6 +3627,7 @@ function tierQ(c) { // tổng số địch cả trận theo bậc: màn phụ l�
   return null;
 }
 function startBattle(c) {
+  if (chWarnNeed(c)) { chWarn(c, () => startBattle(c)); return; } // đánh vượt chương: cảnh báo trước
   $('weap').textContent = '';
   if (chainAcc && chainAcc.k !== c.id) { chainAcc = null; chainStay.clear(); }
   lastStart = ['b', c];
@@ -3654,7 +3661,7 @@ function startBattle(c) {
   const sw = !!STYLE[c.style].swarm, traitor = c.id === '11C' && !!save.betray, gbF = !c.def && !c.inv && !c.out && !c.amb && isGB(c), sparF = !c.def && !c.inv && !c.out && !c.amb && gbOther(c), gwF = !!c.gw;
   const TQ = tierQ(c), queue = TQ != null ? Math.round(TQ * CR().q * (c.qMul || 1) * (c.noGuard ? 1.25 : 1) * (save.weak[c.id] ? .8 : 1) * (traitor ? 1.3 : 1)) : Math.round((c.qMul || 1) * (c.noGuard ? 1.25 : 1) * (5 + army * .75) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1) * (save.weak[c.id] ? .7 : 1) * (traitor ? 1.3 : 1) * (c === FINAL ? 1.5 : 1) * (c.inv ? 1.5 : 1) * (c.out ? 1.25 : 1) * (c.amb ? .5 : 1) * (c.fin ? 1.15 * (c.gst === 2 && gdxRole('THPT Bến Sông') ? .88 : 1) : 1) * (c.duelOnly ? 0 : 1) * (gbF ? 1.3 : gwF ? 1.6 * (1 - .1 * gwHits(c.gw)) : sparF ? .6 : !c.def && gbDone(c.grade) ? .75 : 1)); // tổng đàn em (bớt 30% nếu đã đánh bật đầu gấu ngoài sân)
   const grand = c.fin ? (c.duelOnly ? null : c.gst ? 'out' : 'fin') : gwF ? 'gw' : c.out && !c.amb && !c.duelOnly && c.step >= 2 ? 'out' : c.inv ? 'inv' : null; // trận lớn: mở màn hoành tráng
-  battle = { cls: c, grand, fw: null, resQ: plan.res, usedS: sqUsed, queue, q0: queue, gb: gbF ? c.grade : 0, spar: sparF, maxAlive: 0, sw, lt: false, heroRes: TM.slice(3).filter((id) => HEROES[id] && heroFit(id) && id !== c.defId), heroSlot: 4, ltRes, ltSlot: LT_CALL,
+  battle = { chX: 1 + .25 * chOver(c), cls: c, grand, fw: null, resQ: plan.res, usedS: sqUsed, queue, q0: queue, gb: gbF ? c.grade : 0, spar: sparF, maxAlive: 0, sw, lt: false, heroRes: TM.slice(3).filter((id) => HEROES[id] && heroFit(id) && id !== c.defId), heroSlot: 4, ltRes, ltSlot: LT_CALL,
     helpers: c.def ? defHelpers(c) : gwF ? CLASSES.filter((x) => x.grade === c.gw && x.id !== c.gwBoss && !isWon(x)) : gbF ? gbHelp(c) : helpersOf(c.id), bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: c === FINAL ? !save.final : !isWon(c) && !c.def && !c.inv && !sparF, wave: c.inv ? 1 : 0, w1T: 0, traitor, lt: !!c.def, duels: 0, barkT: 3, miniT: 8, fameD: 0, shame: 0, furyT: 0,
     mor: [100, 100], openT: grand ? 5.6 : 2.8, flankOn: !c.def && !c.inv && !c.out && (c === FINAL || Math.random() < .5), flank: false, help: false };
   if (c.noGuard) battle.flankOn = true;
@@ -3663,6 +3670,7 @@ function startBattle(c) {
     if (hf === 'quay') { battle.queue = battle.q0 = Math.round(battle.queue * 1.6); battle.flankOn = true; }
     if (hf === 'tren') battle.hire = { n: 0, at: [.6, .25] };
     if (hf || c === LONG) setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c) banner(HOI_STYLE[hf || 'hl'], 3); }, 3200); }
+  if (battle.chX > 1) { battle.queue = battle.q0 = Math.round(battle.queue * (1 + .8 * (battle.chX - 1))); setTimeout(() => { if (mode === 'battle' && battle && battle.cls === c) banner(`⚠ ĐÁNH VƯỢT ${chOver(c)} CHƯƠNG: địch mạnh hơn ${Math.round((battle.chX - 1) * 100)}%, đông hơn ${Math.round((battle.chX - 1) * 80)}%`, 3); }, 1200); }
   battle.scale = bigScale(c); scaleShow(battle.scale);
   if (hoiBoss(c) && !c.def && !c.inv && !c.out) { // trận chốt hạ thủ lĩnh hội: toàn phe ra quân
     const ex = battle.heroRes.splice(0, 2); ex.forEach((id, i) => new Fighter({ ...heroOpts(id), slot: battle.heroSlot++, ...xz(bp(i ? 6 : -6, 9)), face: Math.PI }));
@@ -3881,7 +3889,7 @@ function onDeath(f) {
     battle.over = true; banner(`${f.name} chịu thua!`, 2); sfx('win');
     if (f.cmd) for (const o of fighters) if (o.team === 1 && !o.dead) { o.fleeT = 99; popup(o.pos.clone().setY(2), 'SỢ!', 'blk'); } // mất chỉ huy là tan
     const c = battle.cls;
-    setTimeout(() => { if (mode === 'battle') { if (battle.first) talk(postL(c), () => finishBattle(true), c); else finishBattle(true); } }, 1800);
+    setTimeout(() => { if (mode === 'battle') { if (battle.tut) talk(STORY.tung, () => finishBattle(true)); else if (battle.first) talk(postL(c), () => finishBattle(true), c); else finishBattle(true); } }, 1800);
   }
 }
 function finishBattle(win) {
@@ -4252,7 +4260,7 @@ const schCls = (S) => ({ id: S.s, school: S.s, boss: S.boss, color: S.col, style
 const GDX_CLS = () => ({ id: CAMP_FIN.s, school: CAMP_FIN.s, name: 'GDTX đánh úp', grade: 12.8, style: 'bat', color: CAMP_FIN.col, hair: 0x111111, boss: CAMP_FIN.gens[0][0], tip: '', fin: true, bossMul: { hp: 1.3, atk: 1 } });
 function gdxTick() { // đếm ngày từ lúc hạ đủ 4 trường
   const G = save.gdx; if (save.campFin) return '';
-  if (campN() >= CAMP.length && G.at == null) { G.at = save.day; return ''; }
+  if (campN() >= CAMP.length && G.at == null && !(chOn() && save.ch < 5)) { G.at = save.day; return ''; } // năm có chương: GDTX chỉ tới khi vào chương 6
   if (G.at != null && !G.hit && save.day >= G.at + gdxW() - 2 && save.day < G.at + gdxW() && !G.hint) { G.hint = 1; return ' 📰 Ngoài phố đồn: bên kia đường tàu, băng GDTX đang tụ tập rất đông, hỏi han nhiều về Hắc Long…'; }
   return '';
 }
@@ -4575,9 +4583,9 @@ function ambSend(ids, k, i) {
     msg = `⚔ ${nm} đánh úp ${g} nhưng hụt – ${h} lính nằm y tế 2 ngày.${it}`; }
   useSlot(msg);
 }
-function rivalAmb() { // các trường chưa hàng cũng rình đánh úp tướng của Phong
+function rivalAmb(force) { // các trường chưa hàng cũng rình đánh úp tướng của Phong
   const Ss = CAMP.filter((S) => !campDone(S)), angry = Ss.filter((S) => (save.foeG || {})[S.s] >= save.day); // trường bị Phong hạ gần đây ôm thù, rình đánh úp nhiều hơn
-  if (!campOpen() || save.campFin || Math.random() > (angry.length ? .35 : .2)) return '';
+  if (!campOpen() || save.campFin || (!force && Math.random() > (angry.length ? .35 : .2))) return '';
   const can = ambCan(); if (!Ss.length || !can.length) return '';
   const S = angry.length && Math.random() < .7 ? pick(angry) : pick(Ss), d = save.camp[S.s] || 0, free = [0, 1, 2].filter((i) => i >= d && !ambOn(S, i)); if (!free.length) return '';
   const i = pick(free), g = gOf(S, i), id = pick(can), nm = HEROES[id].name, L = sqs()[id].filter((x) => x.h <= 0);
@@ -4593,7 +4601,7 @@ function rivalAmb() { // các trường chưa hàng cũng rình đánh úp tư�
   return ` 🗡 ${g} (${S.s}) đánh úp ${nm} ngoài đường${angry.includes(S) ? ' để trả thù' : ''}.${help} Vẫn thua: ${h.length} lính ${id} nằm y tế 2 ngày.${it}`;
 }
 // ---------- Năm học: 20 tuần, các mốc, cuối năm lên lớp ----------
-const MILES = [[0, 'Khai giảng', 'kg'], [37, '20/11 – Ngày Nhà giáo', 'ng'], [56, 'Hội khoẻ Phù Đổng (7 ngày)', 'hk'], [70, 'Nghỉ Tết (3 ngày)', 'tet'], [77, 'Học kỳ 2', 'hk2'], [103, '26/3 – Cắm trại', 'trai'], [122, 'Ngày hội trường', 'hoi'], [139, 'Tổng kết năm học', 'tk']];
+const MILES = [[0, 'Khai giảng', 'kg'], [37, '20/11 – Ngày Nhà giáo', 'ng'], [63, 'Hội khoẻ Phù Đổng (7 ngày)', 'hk'], [77, 'Học kỳ 2', 'hk2'], [91, 'Nghỉ Tết (3 ngày)', 'tet'], [108, '26/3 – Cắm trại', 'trai'], [126, 'Ngày hội trường', 'hoi'], [139, 'Tổng kết năm học', 'tk']]; // bản 103: lễ đặt theo chương (Hội khoẻ đầu ch.4, học kỳ 2 đầu ch.5, Tết giữa ch.5, ngày hội trước trận cuối)
 const NEW_HEADS = ['Quang "Bò Tót"', 'Nhật "Lửa"', 'Phát "Thép"', 'Thắng "Răng Khểnh"', 'Duy "Mắt Diều"', 'Lộc "Đầu Đinh"', 'Tài "Xe Tăng"', 'Vinh "Gấu"', 'Khôi "Sấm"', 'Hậu "Rìu"', 'Trọng "Cột Điện"', 'Lực "Búa Tạ"', 'Đông "Băng"', 'Hiếu "Lốc"', 'Kiệt "Sói"'];
 const NEW_SCH = ['Cương "Cá Sấu"', 'Bình "Hổ Mang"', 'Tiến "Lưỡi Cưa"', 'Hào "Mắt Bão"', 'Tú "Mõm"', 'Đức "Gậy Gộc"', 'Kha "Đinh Tán"', 'Lợi "Xích"', 'Hiển "Cò"', 'Phúc "Đá"', 'Toàn "Bánh Xe"', 'Khang "Ván"', 'Mạnh "Lốp"', 'Sang "Ống Bơ"', 'Tâm "Lì Đòn"', 'Chiến "Xà Beng"', 'Hoà "Sắt Vụn"', 'Nghĩa "Bê Tông"', 'Bách "Cầu Vồng"', 'Thịnh "Đầu Máy"'];
 const ORIG = {};
@@ -4714,8 +4722,8 @@ function calRun(e) { // một mốc tới ngày: nội dung đổi theo tiến �
   return '';
 }
 function yearTick() { // đầu ngày: mốc trong lịch năm học (động)
-  const d = yDay(); let t = '';
-  for (const e of cal().L) if (e.st !== 'cancel' && d >= e.d && d < e.d + (e.len || 1) && e.k !== 'tk' && e.k !== 'kg') { t += calRun(e); if (e.k === 'ng' || e.k === 'hoi' || (e.k === 'hk' && d === e.d)) { save.stageEv = { d: save.day, n: e.n }; t += ' 🎤 Lễ tổ chức ở NHÀ ĐA NĂNG (góc tây bắc) – Phong có thể lên sân khấu nói vài lời.'; } }
+  const d = yDay(); let t = ''; const stuck = chOn() && save.ydRun === d; save.ydRun = d; // lịch đang chờ chương: không chạy lại mốc
+  if (!stuck) for (const e of cal().L) if (e.st !== 'cancel' && !e.ran && d >= e.d && d < e.d + (e.len || 1) && e.k !== 'tk' && e.k !== 'kg') { t += calRun(e); if (e.k === 'ng' || e.k === 'hoi' || (e.k === 'hk' && d === e.d)) { save.stageEv = { d: save.day, n: e.n }; t += ' 🎤 Lễ tổ chức ở NHÀ ĐA NĂNG (góc tây bắc) – Phong có thể lên sân khấu nói vài lời.'; } }
   if (d >= YEAR_LEN) t += yearEnd();
   return t;
 }
@@ -4755,7 +4763,7 @@ function yearEnd() { // tổng kết: khối 12 và Long tốt nghiệp, lứa m
     save.campN[S.s] = { boss: nm(NEW_SCH), g1: nm(NEW_SCH), g2: nm(NEW_SCH), g3: nm(NEW_SCH), grade: S.grade + .5 }; save.camp[S.s] = 0; save.amb[S.s] = {}; delete save.inv.beat[S.s]; }
   save.campN[CAMP_FIN.s] = { boss: nm(NEW_SCH), grade: CAMP_FIN.grade + .5 }; save.campFin = 0; save.gdx = {};
   t += ` Các trường ngoài thay trùm mới${keep.length ? ` (${keep.join(', ')} vẫn giữ tình đồng minh)` : ''} – chinh phạt lại từ đầu, quân mạnh hơn.`;
-  save.year = Y; save.y0 = save.day; save.hk = null; save.fame += 50; applyYear();
+  save.year = Y; save.y0 = save.day; save.ydOff = 0; save.chWait = 0; save.hk = null; save.fame += 50; applyYear();
   t += ` 🎒 KHAI GIẢNG NĂM HỌC THỨ ${Y + 1}: khối 10 đón tân binh – ${['10A', '10B', '10C'].map((id) => `${CLASSES.find((c) => c.id === id).boss} (${id})`).join(', ')}. Danh tiếng +50.`;
   save.prevY = pv; save.gdxEarly = pv.war ? 1 : 0; // năm sau nhớ cốt truyện năm trước
   if (pv.fin) { save.fame += 30; for (const S of CAMP) save.amity[S.s] = Math.max(amityOf(S), 50); t += ' 👑 Tiếng bá vương còn đó: tân binh khối 10 kéo nhau tới cửa lớp Phong xin theo (danh tiếng +30); trùm mới các trường dè chừng, không ai dám gây sự trước (tình thân khởi điểm 50).'; }
@@ -4810,7 +4818,7 @@ new MutationObserver((ms) => { if (!save.succ) return; const n = heroName();
 }).observe(document.body, { childList: true, subtree: true, characterData: true });
 const HK_AT = [-5, 5];
 let hkRing = null;
-const hkOn = () => { const h = save.hk, d = yDay(), a = h && h.d0 != null ? h.d0 : 56; return h && h.y === (save.year || 0) && d >= a && d <= a + 6 && !h.out && h.r < 3; };
+const hkOn = () => { const h = save.hk, d = yDay(), a = h && h.d0 != null ? h.d0 : 63; return h && h.y === (save.year || 0) && d >= a && d <= a + 6 && !h.out && h.r < 3; };
 function hkHub() {
   if (hkRing) { HUB.group.remove(hkRing); hkRing.geometry.dispose(); hkRing = null; }
   if (!hkOn()) return;
@@ -6555,20 +6563,35 @@ function baoFinish(win, up) { // kết thúc thử thách / boss ẩn của Bão
 }
 // màn tập 2 phút với Khoa (chơi mới)
 const TUT = [
-  ['Đi lại: phím W A S D (điện thoại: cần gạt bên trái). Chạy tới vòng vàng.', 'walk'], ['Đấm: phím J (nút ĐẤM). Đấm trúng Khoa 4 cái.', 'p', 4], ['Đá: phím K (nút ĐÁ). Đá trúng Khoa 2 cái.', 'k', 2],
-  ['Đỡ: GIỮ phím L (nút ĐỠ). Đỡ 3 đòn của Khoa.', 'b', 3], ['Né: phím SPACE (nút NÉ). Né 2 lần.', 'd', 2], ['Chiêu nộ: thanh nộ đầy rồi — bấm U (nút NỘ).', 'r', 1]];
-function tutOffer(after) {
-  menuOpen('TẬP CÙNG KHOA', 'Khoa: "Ma mới mà ra sân là bị đánh hội đồng đấy. Tập 2 phút với tớ trước nhé?" (đi, đấm, đá, đỡ, né, chiêu nộ)',
-    [['TẬP VỚI KHOA (2 PHÚT)', () => startHubFight('tut', { id: 'TẬP', name: 'Màn tập', grade: 10, style: 'fast', boss: 'Khoa Kính', color: 0x2d4a8a, tip: '' }, new V3(-11, 0, -11))], ['BỎ QUA', after || (() => {}), true]]);
+  ['Đi lại: phím W A S D (điện thoại: cần gạt bên trái). Chạy tới vòng vàng.', 'walk'], ['Đấm: phím J (nút ĐẤM). Đấm trúng đàn em 11D 4 cái.', 'p', 4], ['Đá: phím K (nút ĐÁ). Đá trúng 2 cái.', 'k', 2],
+  ['Đỡ: GIỮ phím L (nút ĐỠ). Đỡ 3 đòn của bọn nó.', 'b', 3], ['Né: phím SPACE (nút NÉ). Né 2 lần.', 'd', 2], ['Chiêu nộ: thanh nộ đầy rồi — bấm U (nút NỘ).', 'r', 1]];
+const TUT_K = ['Khoa: "Đứng im là ăn đòn! Di chuyển đi!"', 'Khoa: "Đấm đi! J! Đấm thẳng mặt nó!"', 'Khoa: "Đá! K! Đá xa hơn đấm!"', 'Khoa: "Nó xông vào kìa – giữ L mà đỡ!"', 'Khoa: "Né! SPACE! Lách người ra!"', 'Khoa: "Nộ đầy rồi – U! Quét hết tụi nó!"'];
+const tungCls = () => ({ id: phongCls(), name: 'Trùm lớp', grade: 10, style: 'guard', boss: 'Tùng Béo', color: 0xc8141d, hair: 0x111111, tip: '' });
+function tutOffer() { // chương 1: Tùng và đàn em chặn Phong giữa sân – bắt buộc đánh
+  const at = new V3(-11, 0, -11);
+  menuOpen('TÙNG BÉO CHẶN ĐƯỜNG', `Tùng – trùm lớp ${phongCls()} – dẫn đàn em ra chặn ma mới giữa sân. Khoa đứng ngoài, nói nhỏ: "Để tớ hô cho cậu cách đánh."`,
+    [['👊 ĐÁNH (Khoa hô hướng dẫn)', () => startHubFight('tut', tungCls(), at)], ['👊 ĐÁNH LUÔN (bỏ hướng dẫn)', () => startHubFight('tut', { ...tungCls(), skip: 1 }, at)]]);
 }
 function tutStep(dt) {
-  const T = battle.tut, k = battle.khoa; if (!T || battle.over) return;
-  k.hp = k.maxHp; if (!['b', 'd'].includes(TUT[T.i][1])) k.atkCd = 1;
-  if (player.hp < player.maxHp * .5) player.hp = player.maxHp * .5;
-  const [txt, key, need] = TUT[T.i];
-  const done = key === 'walk' ? player.pos.distanceTo(T.ring.position.clone().setY(0)) < 1.3 : (T.c[key] || 0) >= need;
-  if (T.shown !== T.i) { T.shown = T.i; banner(`${T.i + 1}/${TUT.length} · ${txt}`, 99); if (key === 'r') player.rage = 100; T.ring.visible = key === 'walk'; }
-  if (done) { T.i++; sfx('win'); if (T.i >= TUT.length) { battle.over = true; banner('XONG!', 1.2); setTimeout(() => talk([['khoa', 'Ổn rồi đấy! Còn mấy cái nữa: Q đổi lệnh hô quân, T thách tay đôi đầu gấu, đứng ở cửa lớp bấm J để gây sự.'], ['khoa', 'Hạ đầu gấu là cả lớp nó theo mình. Đi thôi!']], () => finishBattle(true)), 900); } }
+  const T = battle.tut; if (!T || battle.over) return;
+  if (player.hp < player.maxHp * (T.ph === 2 ? .2 : .5)) player.hp = Math.round(player.maxHp * (T.ph === 2 ? .2 : .5)); // màn mở đầu: không thua
+  const M = battle.tm.filter((m) => !m.dead);
+  if (T.i < TUT.length) { // đang học: đàn em không gục, chỉ ra đòn ở bước đỡ / né
+    for (const m of M) { m.hp = Math.max(m.hp, m.maxHp * .4); if (!['b', 'd'].includes(TUT[T.i][1])) m.atkCd = Math.max(m.atkCd || 0, 1); }
+    const [txt, key, need] = TUT[T.i];
+    const done = key === 'walk' ? player.pos.distanceTo(T.ring.position.clone().setY(0)) < 1.3 : (T.c[key] || 0) >= need;
+    if (T.shown !== T.i) { T.shown = T.i; banner(`${T.i + 1}/${TUT.length} · ${txt}`, 99); battle.khoa.say(TUT_K[T.i], true); if (key === 'r') player.rage = 100; T.ring.visible = key === 'walk'; }
+    if (done) { T.i++; sfx('win'); }
+    return;
+  }
+  if (T.ph === 0) { T.ph = 1; T.ring.visible = false; show('tutSkip', false); banner('Khoa: "Được rồi đấy! Giờ hạ hết đàn em – Tùng sẽ phải ra mặt!"', 3); battle.khoa.say('Hạ hết tụi nó đi!', true); return; }
+  if (T.ph === 1 && !M.length) { // hết đàn em: Tùng tự ra tay đôi
+    T.ph = 2; const c = battle.cls, b = battle.tungF = new Fighter({ ...heroOpts('tung'), team: 1, hero: false, boss: true, name: 'Tùng Béo', x: player.pos.x, z: player.pos.z - 4, face: 0 });
+    b.st = { ...b.st, hp: b.st.hp * 1.6 }; b.maxHp = b.hp = Math.round(b.maxHp * 1.6); b.makeLabel(`Tùng Béo · trùm ${c.id}`, '#ff6a5a'); b.say('Để tao! Ma mới mà láo!', true);
+    banner('TÙNG BÉO RA MẶT!', 2); shake = .35; sfx('heavy'); player.hp = player.maxHp; player.rage = Math.max(player.rage, 50);
+    setTimeout(() => { if (mode === 'battle' && battle && battle.tungF === b && !b.dead) { startDuel(b); if (battle.duel) battle.duel.full = true; banner('Khoa: "Tay đôi! Không ai được xen vào. Hạ được Tùng là cả lớp theo cậu!"', 3); } }, 1300);
+  }
+  if (T.ph === 2 && battle.tungF && !battle.tungF.dead && !battle.duel && !battle.over) { startDuel(battle.tungF); if (battle.duel) battle.duel.full = true; }
 }
 function tutCount(k) { if (battle && battle.tut) battle.tut.c[k] = (battle.tut.c[k] || 0) + 1; }
 function tip(k, text) { if (save.seen['t_' + k]) return; save.seen['t_' + k] = 1; persist(); banner('💡 ' + text, 5); }
@@ -7488,14 +7511,149 @@ $('resetBtn').onclick = () => {
   save = freshSave(); persist(); lastDoor = null; applyYear();
   $('startBtn').textContent = 'VÀO TRƯỜNG'; show('resetBtn', false); enterHub();
 };
+// ---------- Chương năm học (bản 103): năm 1 chia 6 chương, lịch nhảy theo chương, hạ GDTX là tổng kết năm ----------
+// save.ch: chương đang ở (0–5) · save.chD[i]: chương i đã xong · save.ydOff: lịch lệch với ngày thật (lịch đứng chờ khi chương chưa xong)
+const CH = [
+  { n: 'MA MỚI', w: [1, 1], goal: 'Hạ Tùng Béo – trùm lớp 11D',
+    tasks: () => [['Hạ đàn em 11D, tay đôi Tùng Béo', !!save.seen.tung]], done: () => !!save.seen.tung },
+  { n: 'GÂY DỰNG', w: [2, 4], goal: 'Thu phục 2 lớp trung lập 10C và 12C',
+    tasks: () => NEUTRAL.map((id) => { const f = facOf(id); return [`Thu phục ${id}${f && FACS[f] && !save.won.includes(id) ? ` (đã bị ${FACS[f].short} giành – đánh lại vẫn được)` : ''}`, save.won.includes(id)]; }),
+    done: () => CLASSES.filter(isWon).length >= 2, // hội giành mất lớp trung lập thì đánh lại – vẫn là việc chương 2
+    open: [['khoa', 'Hai lớp trung lập: 10C và 12C. Không theo hội nào – cũng chẳng theo ai.'], ['tung', 'Lấy được hai lớp đó thì ba hội phải nhìn mình bằng con mắt khác.'], ['phong', 'Đi.']] },
+  { n: 'BA HỘI', w: [5, 9], goal: 'Khuất phục Hội Võ, Băng Quậy, Hội Thượng Lưu',
+    tasks: () => Object.keys(FACS).map((f) => [`${FACS[f].name}${facAlive(f) ? ` – còn ${facCls(f).length} lớp` : ' – đã khuất phục'}`, !facAlive(f)]), done: () => finalOpen(),
+    open: [['khoa', 'Ba hội bắt đầu để ý tới mình rồi: Hội Võ, Băng Quậy, Thượng Lưu.'], ['tung', 'Đánh đàn em lớp 10, 11 trước, thủ lĩnh lớp 12 sau.'], ['phong', 'Hội nào trước cũng được. Hết tháng này sân trường phải đổi chủ.']] },
+  { n: 'HẮC LONG', w: [10, 11], goal: 'Hạ Hắc Long Hội giữa sân rồi hạ Long trên sân thượng',
+    tasks: () => [['Trận chung kết Hắc Long Hội (giữa sân)', !!save.final || isWon(LONG)], ['Hạ Long trên sân thượng', isWon(LONG)]], done: () => isWon(LONG),
+    open: [['khoa', 'Ba hội đã khuất phục. Còn Hắc Long Hội giữa sân và Long trên sân thượng.'], ['tung', 'Hộ pháp của Long đông lắm đấy.'], ['phong', 'Thì lên.']] },
+  { n: 'RA PHỐ', w: [12, 17], goal: 'Hạ 4 trường quanh khu phố',
+    tasks: () => CAMP.map((S) => [S.s, campDone(S)]), done: () => campN() >= CAMP.length,
+    open: [['nar', 'Học kỳ 2. Tin Hắc Long đổi chủ lan ra khắp phố.'], ['khoa', 'Bốn trường quanh đây đang bàn tán: Bến Sông, Kỹ Thuật, Thiết Lĩnh, Cầu Sắt.'], ['tung', 'Tụi nó sẽ không để yên đâu.'], ['phong', 'Vậy mình ra phố trước.']] },
+  { n: 'GDTX', w: [18, 20], goal: 'Đánh sập Trung tâm GDTX Quận',
+    tasks: () => [['Sống sót qua vụ GDTX đánh úp', !!save.gdx.hit], ['Phục thù: đánh sập GDTX', !!save.campFin]], done: () => !!save.campFin,
+    open: [['nar', 'Bốn trường đã quy phục. Bên kia đường tàu còn một nơi chưa ai dám bước qua.'], ['khoa', 'Trung tâm GDTX Quận. Không luật, không ai quản.'], ['phong', 'Để xem chúng định làm gì.']] },
+];
+const CH_MON = [9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5]; // tuần → tháng
+const chOn = () => save.chOn === 1 && !(save.year > 0);
+const chS = (i) => (CH[i].w[0] - 1) * 7, chE = (i) => CH[i].w[1] * 7 - 1; // ngày lịch đầu / cuối chương
+const chEff = () => save.ch + (save.chD[save.ch] ? 1 : 0); // xong chương thì việc chương sau không còn là "vượt"
+function chMain(c) { // việc chính thuộc chương nào
+  if (!c || c.def || c.inv || c.amb || c.street) return -1;
+  if (c === LONG || c === FINAL) return 3;
+  if (c.fin) return 5;
+  if (c.out) return 4;
+  if (CLASSES.includes(c)) return NEUTRAL.includes(c.id) ? 1 : FACS[facOf(c.id)] ? 2 : 1;
+  return -1;
+}
+const chOver = (c) => chOn() ? Math.max(0, chMain(c) - chEff()) : 0;
+const chWarnNeed = (c) => chOver(c) > 0 && W === HUB && mode !== 'battle' && (c.step == null || c.step <= 1) && !c.gst && save.chOk !== `${c.id}:${save.day}`;
+function chWarn(c, go) {
+  const o = chOver(c); save.chOk = `${c.id}:${save.day}`;
+  menuOpen(`⚠ ĐÁNH VƯỢT ${o} CHƯƠNG`, `Đây là việc của chương ${chMain(c) + 1} · ${CH[chMain(c)].n}, Phong đang ở chương ${save.ch + 1} · ${CH[save.ch].n}. Tùng: "Sớm quá đấy! Bọn đó chưa coi mình ra gì đâu." Đánh bây giờ thì địch mạnh hơn ${25 * o}%, đông hơn ${20 * o}%.`,
+    [['VẪN ĐÁNH', go], ['THÔI, ĐỂ SAU', () => { save.chOk = null; }, true]]);
+}
+function chInit() { // save cũ: tính chương theo tiến độ
+  if (save.chOn !== -1) return;
+  if (save.year > 0) { save.chOn = 0; persist(); return; }
+  save.chOn = 1; if (save.won.length || save.seen.tut) save.seen.tung = 1;
+  let i = 0; save.chD = []; while (i < CH.length && CH[i].done()) { save.chD[i] = 1; i++; }
+  save.ch = Math.min(i, CH.length - 1); const d = yDay();
+  if (d > chE(save.ch) && !save.chD[save.ch]) save.ydOff -= d - chE(save.ch); else if (d < chS(save.ch)) save.ydOff += chS(save.ch) - d;
+  persist();
+}
+function chCheck() { // gọi thường xuyên: chương vừa xong thì hỏi sang chương
+  if (!chOn() || save.chD[save.ch] || !CH[save.ch].done()) return;
+  save.chD[save.ch] = 1; save.chAsk = save.ch; persist();
+}
+function chCap() { // sáng ngày mới: tới tuần chương sau thì sang chương; chương chưa xong thì lịch đứng chờ, địch ra tay trước
+  if (!chOn()) return ''; chCheck(); let t = '';
+  const i = save.ch, d = yDay();
+  if (save.chD[i] && i + 1 < CH.length && d >= chS(i + 1)) { save.chGo = i + 1; return ` 📖 Tuần ${CH[i + 1].w[0]}: bắt đầu CHƯƠNG ${i + 2} · ${CH[i + 1].n}.`; }
+  if (!save.chD[i] && d > chE(i)) { save.ydOff -= d - chE(i); save.chWait = (save.chWait || 0) + 1; t += ` ⏳ Lịch đứng ở tuần ${CH[i].w[1]} – chương ${i + 1} chưa xong (${CH[i].goal.toLowerCase()}).` + chNag(i); }
+  return t;
+}
+function chNag(i) { // lịch chờ: địch của chương ra tay trước
+  if (Math.random() > .55) return '';
+  const alive = Object.keys(FACS).filter((f) => facAlive(f)), R = (school, col, style, name) => { save.rival = { day: save.day, name, school, col, style }; };
+  if ((i === 1 || i === 2) && alive.length && !save.homeRaid) { const f = pick(alive); save.homeRaid = { f, d: save.day }; return ` 🏠 Thấy Phong chần chừ, ${FACS[f].name} kéo tới đánh lớp ${HOME.id}! Về giữ trong hôm nay – không về thì Tùng, Khoa tự chống.`; }
+  if (i === 3 || (i <= 2 && !alive.length)) { R('Hắc Long Hội', 0x141414, 'guard', pick(['Hộ pháp "Đá Tảng"', 'Hộ pháp "Mắt Rắn"', 'Hộ pháp "Xích Sắt"'])); return ' 🐉 Hộ pháp của Long đứng chờ ở cổng lúc tan học – "Sân thượng chờ lâu rồi đấy, ma mới."'; }
+  if (i === 4) { save.chNag = save.day; const S = CAMP.find((x) => !campDone(x)); if (S) R(S.s, S.col, S.style, pick(RIVALS.names)); return ` 🗡 ${S ? S.s : 'Các trường ngoài'} thấy Hắc Long im ắng, cho người rình đánh úp tướng của Phong lúc tan học và chặn cổng.`; }
+  if (i === 5) { R(CAMP_FIN.s, CAMP_FIN.col, 'bat', pick(['Tàn quân "Gậy"', 'Tàn quân "Sẹo Con"', 'Tàn quân "Phuy"'])); return ' 🚂 Tàn quân GDTX vượt đường tàu sang, đứng chặn cổng trường lúc tan học.'; }
+  return '';
+}
+function chSkipped(from, to) { // tua lịch: mốc lễ bị lướt qua thì vẫn diễn ra, gom vào tóm tắt
+  let t = '';
+  for (const e of cal().L) if (e.st !== 'cancel' && !e.ran && e.d > from && e.d < to && !['kg', 'tk', 'hk'].includes(e.k)) { e.ran = 1; t += calRun(e); }
+  for (const e of cal().L) if (e.k === 'hk' && e.st !== 'cancel' && e.d > from && e.d + 6 < to && !e.ran) { e.ran = 1; e.st = 'cancel'; e.why = 'đã qua khi tua lịch'; t += ' ✖ Hội khoẻ Phù Đổng đã qua – Phong mải việc phe, không dự.'; }
+  return t;
+}
+function chJump(i) { // sang chương mới ngay: lịch tua tới tuần đầu chương i
+  const from = yDay(), n = chS(i) - from; let t = '';
+  if (n > 0) {
+    const wk = Math.max(1, Math.round(n / 7));
+    save.day += n; save.slot = 0; save.hs = 0;
+    sqHeal(); save.hurt = []; save.hurtLt = []; save.inj = {};
+    for (const id of roster()) if (HEROES[id]) giveXp(id, 12 * wk);
+    for (let k = 0; k < wk; k++) { giveItem('milk'); giveItem('bread'); }
+    t = `⏩ ${n >= 7 ? `${wk} tuần` : `${n} ngày`} trôi qua (tuần ${Math.floor(from / 7) + 1} → tuần ${CH[i].w[0]}). Thương binh khỏi hẳn, lính trong y tế về đội. Các tướng tự tập (+${12 * wk} kinh nghiệm). Đàn em góp đồ ăn (+${wk} trà sữa, +${wk} bánh mì).` + chSkipped(from, chS(i));
+  }
+  persist(); chEnter(i, t);
+}
+function chEnter(i, sum) { // vào chương: màn tiêu đề → thoại mở chương → tóm tắt mấy tuần đã tua
+  if (!chOn() || i < save.ch || save.chIn === i) return;
+  save.ch = i; save.chIn = i; save.chGo = null; save.chAsk = null; save.chWait = 0; save.ydRun = -1;
+  if (i === 5 && save.gdx.at == null) save.gdx.at = save.day - (gdxW() - 3); // GDTX đánh úp 3 ngày sau khi vào chương 6
+  persist(); timeHud();
+  chTitle(i, () => talk(CH[i].open || [], () => { if (sum) ovBox('⏩ NHỮNG NGÀY QUA', `<div style="text-align:left;line-height:1.5">${sum.trim()}</div>`, () => enterHub()); else enterHub(); }));
+}
+function chTitle(i, done) { // màn đen, chữ lớn
+  const w = CH[i].w[0], el = document.createElement('div'); mode = 'menu'; setHud(null);
+  el.style.cssText = 'position:fixed;inset:0;background:#000;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:sans-serif;opacity:0;transition:opacity .6s;cursor:pointer;text-align:center';
+  el.innerHTML = `<div style="font-size:15px;letter-spacing:4px;color:#aaa">NĂM HỌC THỨ ${(save.year || 0) + 1} · TUẦN ${w} · THÁNG ${CH_MON[w - 1]}</div><div style="font-size:min(9vw,54px);font-weight:900;color:#ffdf3a;margin:10px 0">CHƯƠNG ${i + 1}</div><div style="font-size:min(7vw,38px);font-weight:900;letter-spacing:3px">${CH[i].n}</div><div style="margin-top:18px;font-size:15px;color:#ccc">🎯 ${CH[i].goal}</div>`;
+  document.body.appendChild(el); requestAnimationFrame(() => { el.style.opacity = 1; }); sfx('heavy');
+  let gone = false; const end = () => { if (gone) return; gone = true; el.style.opacity = 0; setTimeout(() => { el.remove(); mode = 'hub'; setHud('hub'); done && done(); }, 500); };
+  el.onclick = end; setTimeout(end, 3200);
+}
+function chAskOpen() { // xong chương sớm: người chơi chọn sang ngay hay ở lại
+  const i = save.chAsk; save.chAsk = null; persist();
+  if (i == null || !chOn()) return;
+  if (i === CH.length - 1) {
+    menuOpen('🏁 GDTX ĐÃ SẬP – NĂM HỌC KHÉP LẠI', `Cả quận đã nghe tên Phong. Còn ${Math.max(0, YEAR_LEN - 1 - yDay())} ngày tới tổng kết. Tổng kết năm học ngay, hay ở lại đi dạo, làm việc phụ cho hết năm?`,
+      [['📜 TỔNG KẾT NĂM HỌC NGAY', chYearEnd], ['Ở LẠI TỚI CUỐI NĂM', () => banner('Tổng kết vào tuần 20 – hoặc vào 🕒 chọn TỔNG KẾT NGAY', 3), true]]); return;
+  }
+  const left = Math.max(0, chS(i + 1) - yDay());
+  if (!left) { chEnter(i + 1, ''); return; }
+  menuOpen(`✅ XONG CHƯƠNG ${i + 1} · ${CH[i].n}`, `Còn ${left} ngày nữa mới tới tuần ${CH[i + 1].w[0]}. Sang CHƯƠNG ${i + 2} · ${CH[i + 1].n} ngay (lịch tua, anh em hồi sức), hay ở lại cày, làm việc phụ? Ở lại thì chương sau tự mở khi tới tuần ${CH[i + 1].w[0]}.`,
+    [['⏩ SANG CHƯƠNG MỚI NGAY', () => chJump(i + 1)], ['Ở LẠI', () => banner(`Chương ${i + 2} tự mở ở tuần ${CH[i + 1].w[0]} – hoặc vào 🕒 chọn SANG CHƯƠNG`, 3), true]]);
+}
+function chYearEnd() { // tổng kết ngay: tua tới cuối năm
+  const n = YEAR_LEN - 1 - yDay(); if (n > 0) save.day += n; endDay();
+}
+function chView() { // bảng mục tiêu chương
+  const rows = CH.map((C, i) => { const cur = i === save.ch, dn = !!save.chD[i];
+    const tk = cur || (dn && i === save.ch) ? `<div style="margin:4px 0 0 14px">${C.tasks().map(([n, ok]) => `<div style="color:${ok ? '#7fe07f' : '#fff'}">${ok ? '✔' : '▢'} ${n}</div>`).join('')}</div>` : '';
+    return `<div style="padding:6px 8px;margin:4px 0;border-radius:6px;background:${cur ? '#3a3320' : '#ffffff10'};opacity:${i > save.ch ? .55 : 1}"><b style="color:${dn ? '#7fe07f' : cur ? '#ffdf3a' : '#aaa'}">${dn ? '✔' : cur ? '▶' : '·'} CHƯƠNG ${i + 1} · ${C.n}</b> <small style="color:#aaa">tuần ${C.w[0]}${C.w[1] > C.w[0] ? '–' + C.w[1] : ''}</small><div style="font-size:13px;color:#ccc">🎯 ${C.goal}</div>${tk}</div>`; }).join('');
+  const i = save.ch, wait = !save.chD[i] && yDay() >= chE(i) ? `<div style="color:#ff9a6a;margin-top:6px">⏳ Lịch đang đứng chờ ở tuần ${CH[i].w[1]} – địch của chương có thể ra tay trước.</div>` : save.chD[i] ? '<div style="color:#7fe07f;margin-top:6px">Chương này đã xong – sang chương mới được rồi.</div>' : `<div style="color:#ccc;margin-top:6px">Còn ${chE(i) - yDay() + 1} ngày của chương này.</div>`;
+  ovBox(`📖 CÁC CHƯƠNG NĂM HỌC THỨ ${(save.year || 0) + 1}`, `<div style="text-align:left">${rows}${wait}<div style="color:#999;font-size:12px;margin-top:6px">Đánh việc của chương sau khi chưa tới: địch mạnh hơn 25%, đông hơn 20% mỗi chương vượt.</div></div>`, () => timeMenu());
+}
+let ch1T = 0;
+function chHubPoll(dt) { // trong sân: hỏi sang chương, ép trận Tùng ở chương 1
+  if (!chOn() || cs || mode !== 'hub') return;
+  if ((ch1T -= dt) > 0) return; ch1T = 1;
+  chCheck();
+  if (save.chGo != null) { chEnter(save.chGo, ''); return; }
+  if (save.chAsk != null) { chAskOpen(); return; }
+  if (save.ch === 0 && !save.seen.tung) tutOffer();
+}
 $('startBtn').onclick = () => {
   initAudio(); if (ac && ac.state === 'suspended') ac.resume();
   show('title', false); mode = 'hub'; setHud('hub'); playMusic('hub');
   for (const k in pressed) delete pressed[k];
   const hint = () => banner(save.won.length ? (finalOpen() && !isWon(LONG) ? (save.final ? 'Sân thượng đang chờ — cửa đen góc dãy khối 11' : 'Hắc Long Hội chiếm giữa sân — tới vòng đỏ để đánh trận chung kết') : 'Tiếp tục thống nhất Hắc Long!') : '3 hội dưới trướng Long: HỘI VÕ (nhà thể chất), BĂNG QUẬY (hẻm sau · nhà xe), THƯỢNG LƯU (căng tin · nhà đa năng). Hạ đàn em rồi tới thủ lĩnh; 10C, 12C trung lập. Tab xem bảng phe.', 3);
-  if (!save.seen.intro && !save.won.length) { save.seen.intro = 1; persist(); talk(STORY.intro, () => tutOffer(hint)); } else hint();
+  chInit();
+  if (!save.seen.intro && !save.won.length) { save.seen.intro = 1; persist(); const go = () => talk(STORY.intro, tutOffer); if (chOn()) { save.chIn = 0; chTitle(0, go); } else go(); } else if (chOn() && save.seen.tung) banner(`📖 Chương ${save.ch + 1} · ${CH[save.ch].n}: ${CH[save.ch].goal}`, 4); else hint();
 };
-$('tutSkip').onclick = () => { if (battle && battle.tut && mode === 'battle' && !battle.over) { battle.over = true; finishBattle(true); } };
+$('tutSkip').onclick = () => { if (battle && battle.tut && mode === 'battle' && !battle.over && battle.tut.i < TUT.length) { battle.tut.i = TUT.length; banner('Bỏ qua hướng dẫn', 1.2); } }; // bỏ hướng dẫn, vẫn phải hạ Tùng
 $('musTitle').onclick = () => { initAudio(); setMusic(!musicOn); };
 $('musBtn').onclick = () => { initAudio(); if (ac && ac.state === 'suspended') ac.resume(); setMusic(!musicOn); };
 setMusic(musicOn);
@@ -7652,7 +7810,7 @@ function frame(now) {
 
 enterHub();
 requestAnimationFrame(frame);
-window.__game = { get ldRun() { return ldRun; }, pheNameBox, phName, occStep, get occN() { return occOn.size; }, get occList() { return occList; }, joinClass, get sneak() { return sneak; }, sneakStart, sneakStep, toggleSolo, scaleEvTick, callWing, wingList, cycleOrder, hubScale, hoiEvTick, hoiSpots, hoiCoup, hoiLose, facWar, facWarEnd, brawlMenu, heistMenu, satMenu, tlParty, facLeader, hoiLock, softPath, diploMenu, startHubFight, tlDemand, classState, finalOpen, openBoard, persist, hoiInfo, hitTick, hitAny, hitOn, openMap, closeMap, stageSetup, spawnLife, areaAt, get HUB() { return HUB; }, get hubFight() { return hubFight; },
+window.__game = { CH, chOn, chView, chJump, chEnter, chCap, chCheck, chAskOpen, chOver, chYearEnd, chInit, tutOffer, endDay, get ydRaw() { return yDay(); }, get ldRun() { return ldRun; }, pheNameBox, phName, occStep, get occN() { return occOn.size; }, get occList() { return occList; }, joinClass, get sneak() { return sneak; }, sneakStart, sneakStep, toggleSolo, scaleEvTick, callWing, wingList, cycleOrder, hubScale, hoiEvTick, hoiSpots, hoiCoup, hoiLose, facWar, facWarEnd, brawlMenu, heistMenu, satMenu, tlParty, facLeader, hoiLock, softPath, diploMenu, startHubFight, tlDemand, classState, finalOpen, openBoard, persist, hoiInfo, hitTick, hitAny, hitOn, openMap, closeMap, stageSetup, spawnLife, areaAt, get HUB() { return HUB; }, get hubFight() { return hubFight; },
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; }, get W() { return W; }, ROOF, OUTW, cal, calStory, calView, yearTitle, get yDay() { return yDay(); }, closedNow, setTime, passHalf, get timeTxt() { return timeTxt(); },
   get battle() { return battle; }, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, get shot() { return shot; }, shotEnd, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, mainGoal, get goalArrow() { return goalArrow; }, get crowdK() { return crowdK; }, setCrowd: (k) => { crowdK = k; }, chainFirst, clsStage, get chainAcc() { return chainAcc; }, get chainStay() { return chainStay; }, openRep, closeRep, repTasks, creqGive, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };

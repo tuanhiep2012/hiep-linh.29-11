@@ -780,6 +780,50 @@
 - Bot131.
 - Sửa: `enterHub` – chỗ trả Phong về sau trận mà nằm trong khu của phe khác (vd. khu vừa đổi chủ sau hỗn chiến) thì đẩy ra mép khu, khỏi bị chặn đánh chiếm ngay.
 
+## 103. Năm học theo cốt truyện: 6 chương, lịch nhảy theo chương, hạ GDTX là tổng kết năm
+- **Chỉ năm 1** (`chOn()` = `save.chOn === 1 && year 0`). Năm 2–3 sẽ có truyện riêng, thiết kế sau; tạm chạy cơ chế cũ.
+- **6 chương** (`CH`, mỗi chương có `w` tuần, `goal`, `tasks()`, `done()`, thoại `open`):
+  1. MA MỚI (T1): hạ Tùng Béo, trùm 11D.
+  2. GÂY DỰNG (T2–4): thắng 2 lớp. Lớp trung lập bị hội giành mất thì đánh lại vẫn tính.
+  3. BA HỘI (T5–9): `finalOpen()`.
+  4. HẮC LONG (T10–11): chung kết Hắc Long Hội + hạ Long.
+  5. RA PHỐ (T12–17): 4 trường.
+  6. GDTX (T18–20): `save.campFin`.
+- **Lịch:** `yDay()` cộng thêm `save.ydOff`.
+  - `chCap()` chạy trong `endDay` trước `dayTick`.
+  - Chương chưa xong mà quá tuần cuối: lịch đứng chờ (`ydOff` giảm), `chWait++`, gọi `chNag`.
+  - Chương đã xong và tới tuần chương sau: `save.chGo` → `chHubPoll` gọi `chEnter`.
+  - `yearTick` không chạy lại mốc khi lịch đứng (`save.ydRun`), bỏ qua mốc có `e.ran`.
+- **Xong chương sớm:** `chCheck` đặt `save.chAsk`; `chAskOpen` cho chọn "SANG CHƯƠNG MỚI NGAY" hoặc "Ở LẠI".
+  - `chJump` cộng thẳng `save.day`, hồi thương binh, XP 12/tuần cho tướng, đồ ăn theo tuần.
+  - Mốc lễ bị lướt qua thì `chSkipped` chạy luôn và gom vào tóm tắt. Hội khoẻ bị lướt hết thì huỷ.
+- **Vào chương** (`chEnter`): màn tiêu đề `chTitle` (tuần · tháng `CH_MON`), rồi thoại mở chương, rồi hộp "⏩ NHỮNG NGÀY QUA" nếu vừa tua. `save.chIn` chống vào trùng.
+- **Lịch chờ – địch ra tay trước** (`chNag`, 55%/ngày):
+  - Chương 2–3: hội còn sống đánh lớp nhà (`homeRaid`).
+  - Chương 4: hộ pháp Hắc Long chặn cổng (`save.rival`).
+  - Chương 5: trường ngoài chặn cổng + ép đánh úp tướng (`rivalAmb(force)` qua `save.chNag`).
+  - Chương 6: tàn quân GDTX chặn cổng.
+- **Khoá mềm:** `chMain(c)` cho biết trận thuộc chương nào; `chOver(c)` = số chương vượt (chương hiện tại xong rồi thì việc chương sau không tính là vượt).
+  - `startBattle` gọi `chWarn` trước (mỗi trận mỗi ngày một lần).
+  - `battle.chX = 1 + .25×vượt`, nhân vào `hardMul()`. Số địch ×(1 + .2×vượt). Có banner trong trận.
+- **Lễ đặt theo chương** (`MILES`): 20/11 T6, Hội khoẻ đầu ch.4 (ngày 63), học kỳ 2 đầu ch.5 (77), Tết T14 (91), cắm trại T16 (108), ngày hội trường T19 (126).
+- **GDTX:** `gdxTick` không tự đếm khi còn trước chương 6. `chEnter(5)` đặt `gdx.at` để GDTX đánh úp 3 ngày sau khi vào chương.
+- **Tổng kết:** hạ GDTX thì hỏi "TỔNG KẾT NĂM HỌC NGAY" (`chYearEnd` tua tới ngày 139 rồi `endDay`) hoặc ở lại tới tuần 20.
+- **Chương 1 – Tùng là trùm 11D:**
+  - Game mới: `team: []`; `pals()` rỗng tới khi `save.seen.tung`.
+  - Bắt đầu: tiêu đề chương 1 → thoại `STORY.intro` mới → `tutOffer` (bắt buộc; có lựa chọn bỏ hướng dẫn). `chHubPoll` mở lại nếu chưa đánh.
+  - Kind `tut`: 3 đàn em 11D (máu ×.75, đòn ×.5) + Khoa đứng ngoài (team 2) hô bài (`TUT_K`). Đàn em không gục khi đang học, chỉ ra đòn ở bước đỡ/né.
+  - Học xong thì hạ hết đàn em; Tùng ra (`heroOpts('tung')`, team 1, boss, máu ×1.6) và tay đôi `full`. Phong không thể thua.
+  - Tùng gục → thoại `STORY.tung` → kết thúc trận: `save.seen.tung`, team = Tùng + Khoa, +40 kinh nghiệm.
+  - Nút bỏ hướng dẫn giờ chỉ bỏ các bước học.
+- **Giao diện:**
+  - HUD giờ ghi "Ch.N".
+  - Menu 🕒 có "📖 CHƯƠNG & MỤC TIÊU" (`chView`: tiến độ từng việc, số ngày còn lại, cảnh báo lịch chờ) và "SANG CHƯƠNG … NGAY" / "TỔNG KẾT NĂM HỌC NGAY" khi chương đã xong.
+- **Bản lưu cũ:** `chInit` tính chương theo tiến độ và đặt lịch vào đúng khoảng tuần. Bản lưu năm 2 trở đi thì `chOn = 0`.
+- **Kiểm thử:**
+  - bot132 đi hết luồng: tiêu đề → trận Tùng (học → đàn em → tay đôi) → hỏi sang chương → tua → cảnh báo vượt chương (chX 1.25) → lịch đứng ở tuần 4 (chờ 5 ngày) → xong chương 2 → chương 3 → chương 6 (GDTX hẹn ngày) → tổng kết (năm 2). Không lỗi trang.
+  - Các bot cũ (122–131) thêm bước bỏ chương 1 (`chOn = 0`) và vẫn sạch lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
