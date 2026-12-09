@@ -2540,12 +2540,11 @@ function allyTargets(al) {
       f.fallT = 5; f.target = null; popup(f.pos.clone().setY(2.2), 'LÙI!', 'blk'); continue;
     }
     if (f.fallT > 0) { f.target = null; continue; }
-    const big = f.hero || f.lt, cur = f.target, anc = f.lead && !f.lead.dead && f.lead.pos ? f.lead : player, rng = big ? 14 : 11; // không chạy xa người dẫn quá ~11 m
+    const big = f.hero || f.lt, cur = f.target; // tự do khắp sân: không còn vòng bám quanh Phong (GIỮ HÀNG mới bám)
     let best = null, bs = 1e9;
     for (const o of foes) {
       const n = cnt.get(o) || 0; if (n >= cap(o) && o !== cur) continue;
       const fl = ord === 'flank' && f.sold && f.fi % 2 === 1; // vây sau lưng: lính số lẻ săn bọn đứng xa Phong nhất
-      if (player.alive && o.pos.distanceTo(anc.pos) > rng && !(ord === 'boss' && (o.boss || o.lt)) && !fl) continue;
       let sc = o.pos.distanceTo(f.pos) + n * 2.2 - (fl ? o.pos.distanceTo(player.pos) * 1.5 : 0);
       if (big && (o.boss || o.lt) && sc < 12) sc -= 5;          // tướng săn phó tướng / đầu gấu
       if (o.target === player) sc -= low ? 5 : 1.2;             // che cho Phong
@@ -2597,7 +2596,12 @@ function controlAI(f, dt) {
   }
   if (!f.boss && !f.hero && !f.lt && f.hp < f.maxHp * .35 && !f.fearChk) {
     f.fearChk = true;
-    if (Math.random() < clamp((12 - f.st.spi) / 12, 0, .7)) { f.fleeT = 1.8; popup(f.pos.clone().setY(2), 'SỢ!', 'blk'); }
+    if (Math.random() < clamp((12 - f.st.spi) / 12, 0, .7)) { if (f.team === 1) backOff(f, .8); else { f.fleeT = 1.8; popup(f.pos.clone().setY(2), 'SỢ!', 'blk'); } }
+  }
+  if (f.backT > 0) { // địch chùn: lùi 1–2 m, vẫn quay mặt về đối thủ, rồi lao vào đánh tiếp
+    f.backT -= dt; const away = f.pos.clone().sub(tgt.pos).setY(0).normalize();
+    if (f.state !== 'walk') f.set('walk'); f.vel.copy(away).multiplyScalar(f.speed * .6); f.turnToward(away.clone().negate(), dt);
+    return;
   }
   if (f.fleeT > 0) {
     f.fleeT -= dt;
@@ -3887,6 +3891,7 @@ function startBattle(c) {
   if (cin && mode === 'battle') introCine(c); else if (cin && mode === 'intro') battle.cineAfter = 1;
 }
 // --- Sĩ khí: mỗi phe 0–100. Cạn thì tan vỡ (địch bỏ chạy, quân ta nao núng) ---
+function backOff(f, t) { if (f.backT > 0) return; f.backT = t; popup(f.pos.clone().setY(2), 'LÙI!', 'blk'); } // địch chùn tay: lùi vài bước rồi đánh lại (không còn bỏ chạy)
 function morale(team, d) {
   if (!battle || !battle.mor || battle.over) return;
   if (team === 1 && d < 0 && battle.hoi === 'quay') d *= 1.5; // Băng Quậy: đông nhưng dễ vỡ
@@ -3894,8 +3899,8 @@ function morale(team, d) {
   if (M[team] > 0) return;
   M[team] = 45;
   if (team === 1) {
-    banner('ĐỊCH TAN VỠ! Đàn em bỏ chạy tán loạn!', 2); shake = .4;
-    for (const f of fighters) if (f.team === 1 && !f.dead && !f.boss && !f.lt) { f.fleeT = 4; f.routed = true; }
+    banner('ĐỊCH CHÙN TAY! Đàn em lùi lại thở dốc…', 2); shake = .4;
+    for (const f of fighters) if (f.team === 1 && !f.dead && !f.boss && !f.lt) backOff(f, 1.1);
     battle.queue = Math.floor(battle.queue * .8); // một phần bỏ trốn hẳn
   } else {
     banner('QUÂN TA NAO NÚNG!', 1.6);
@@ -3982,7 +3987,7 @@ function endDuel(win) {
   battle.fameD += win ? (D.foe.boss ? 20 : 10) * (zoneOwn('back') ? 2 : 1) : -5; morale(win ? 1 : 0, win ? -20 : -15);
   if (win && D.foe.lt) { // hạ phó tướng: đàn em xung quanh run sợ
     banner(`${D.foe.name} gục! Đàn em run sợ!`, 1.8);
-    for (const o of fighters) if (o.team === 1 && !o.dead && !o.boss && !o.lt && o.pos.distanceTo(D.foe.pos) < 10) { o.fleeT = 2.5; popup(o.pos.clone().setY(2), 'SỢ!', 'blk'); }
+    for (const o of fighters) if (o.team === 1 && !o.dead && !o.boss && !o.lt && o.pos.distanceTo(D.foe.pos) < 10) { backOff(o, .9); }
   } else if (!win) { banner('THUA TAY ĐÔI! Trận vẫn tiếp tục…', 1.8); D.foe.say(BARK.boss, true); }
 }
 function cheer(f, dt) { // đứng ngoài vòng hò hét
@@ -4058,7 +4063,7 @@ function onDeath(f) {
   if (f.team === 0 && !battle.hub) { if (f.sold) { battle.sDown = (battle.sDown || 0) + 1; if (f.sref) (battle.downS ||= []).push(f.sref); } else if (f.ltId) (battle.ltDown ||= []).push(f.ltId); }
   if (f.team === 1 && f.boss) {
     battle.over = true; banner(`${f.name} chịu thua!`, 2); sfx('win');
-    if (f.cmd) for (const o of fighters) if (o.team === 1 && !o.dead) { o.fleeT = 99; popup(o.pos.clone().setY(2), 'SỢ!', 'blk'); } // mất chỉ huy là tan
+    if (f.cmd) for (const o of fighters) if (o.team === 1 && !o.dead) backOff(o, 1); // mất chỉ huy: đàn em khựng lại
     const c = battle.cls;
     setTimeout(() => { if (mode === 'battle') { if (battle.tut) talk(STORY.tung, () => finishBattle(true)); else if (battle.first) talk(postL(c), () => finishBattle(true), c); else finishBattle(true); } }, 1800);
   }

@@ -887,6 +887,18 @@
 - Thêm 5 loại này vào danh sách "hạ hết là thắng" ở vòng lặp trận (cạnh `zone`, `alley`…). Bot149: cả 4 loại thử đều kết thúc, về đúng chỗ ở trường, `save.bc.hire = 1`.
 - Mục 106 ghi "lag sau trận hire chưa tái hiện được": thực ra chính là lỗi này (bot cũ gọi thẳng `finishBattle` nên không thấy).
 
+## 108. Quân mình đánh tự do, địch không còn bỏ chạy
+
+Người dùng chọn: quân tự do khắp sân · bỏ 3 kiểu chạy (SỢ! máu thấp, tan vỡ sĩ khí, mất chỉ huy) · thay bằng lùi vài bước rồi đánh lại · mọi trận. Giữ nguyên: đầu gấu nổi điên chạy sang góc gọi quân, GDTX bỏ tuyến (kịch bản).
+
+- `allyTargets`: bỏ vòng bám 11 m (tướng 14 m) quanh Phong/tướng đội. Lính chọn địch khắp sân; vẫn ưu tiên mục tiêu của tướng đội và địch đang đánh Phong. Lệnh GIỮ HÀNG (Q) vẫn chỉ đánh trong 5.5 m quanh Phong.
+- `backOff(f, t)` (cạnh `morale`): địch hô "LÙI!", trong `t` giây lùi với 60% tốc độ, mặt vẫn hướng đối thủ (`controlAI`, khối `f.backT`), xong đánh tiếp. Đánh địch đang lùi không bị tính "HÈN!".
+  - máu < 35%: `backOff(.8)` (quân mình vẫn có thể "SỢ!" như cũ);
+  - sĩ khí địch cạn: banner "ĐỊCH CHÙN TAY!", cả đám `backOff(1.1)`; quân dự bị vẫn giảm 20%;
+  - hạ phó tướng trong tay đôi: đàn em quanh đó `backOff(.9)`;
+  - hạ đầu sỏ có `cmd`: `backOff(1)` thay vì chạy 99 giây.
+- Lính máu < 25% vẫn lùi về sau lưng Phong băng bó (cơ chế cũ, `fallT`).
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
