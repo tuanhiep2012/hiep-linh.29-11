@@ -2013,10 +2013,10 @@ const WEAPONS = {
 const WEAPONS_ON = false; // tạm tắt vũ khí, chỉ dùng nắm đấm
 const CALL_SIZE = 6;       // mỗi lần gọi dự bị: 6 lính + 1 tướng
 // độ đông trận (chọn bằng nút 👥): tổng người trên sân, lính ra sân lúc đầu, hệ số quân địch, độ thoáng m²/người
-const CROWD = { dong: { n: 'ĐÔNG', cap: 150, start: 26, q: 1.4, m2: 6 }, vua: { n: 'VỪA', cap: 100, start: 18, q: 1.1, m2: 7.5 }, gon: { n: 'GỌN', cap: 50, start: 10, q: .8, m2: 10 } };
-let crowdK = (() => { try { const k = localStorage.getItem('bvCrowd'); if (CROWD[k]) return k; } catch (e) {} return matchMedia('(pointer: coarse)').matches ? 'gon' : 'vua'; })();
+const CROWD = { rat: { n: 'RẤT ĐÔNG', cap: 200, start: 48, q: 1.7, m2: 4.8 }, dong: { n: 'ĐÔNG', cap: 150, start: 26, q: 1.4, m2: 6 }, vua: { n: 'VỪA', cap: 100, start: 18, q: 1.1, m2: 7.5 }, gon: { n: 'GỌN', cap: 50, start: 10, q: .8, m2: 10 } };
+let crowdK = (() => { try { const k = localStorage.getItem('bvCrowd'); if (CROWD[k]) return k; } catch (e) {} return matchMedia('(pointer: coarse)').matches ? 'gon' : 'rat'; })(); // bản 115: máy tính mặc định 200 người
 const CR = () => CROWD[crowdK];
-const MAX_ON_FIELD = 150;
+const MAX_ON_FIELD = 200;
 const fieldCap = () => W === ARENA ? Math.round(CR().cap * .75) : CR().cap; // lớp học nhỏ: bớt người cùng lúc   // tổng số người trên sân cùng lúc (cả hai phe)
 const items = [], shots = [];
 function weaponMesh(type) {
@@ -2498,6 +2498,7 @@ function controlPlayer(p, dt, inp) {
       p.set('dodge'); p.vel.copy(dir).multiplyScalar(13); p.inv = .35; p.dodgeCd = save.skills.t2 ? .4 : .55;
       if (moving) p.faceTo(dir);
       p.buf = null;
+    } else if (k === 'special' && comboReady()) { p.buf = null; comboFire();
     } else if (k === 'special' && p.rage >= 100) {
       p.rage = 0; p.buf = null; shake = .5; doRage(p); morale(1, -6); tutCount('r');
     }
@@ -3895,7 +3896,8 @@ function startBattle(c) {
   const sw = !!STYLE[c.style].swarm, traitor = c.id === '11C' && !!save.betray, gbF = !c.def && !c.inv && !c.out && !c.amb && isGB(c), sparF = !c.def && !c.inv && !c.out && !c.amb && gbOther(c), gwF = !!c.gw;
   const TQ = tierQ(c), queue = TQ != null ? Math.round(TQ * CR().q * (c.qMul || 1) * (c.noGuard ? 1.25 : 1) * (save.weak[c.id] ? .8 : 1) * (traitor ? 1.3 : 1)) : Math.round((c.qMul || 1) * (c.noGuard ? 1.25 : 1) * (5 + army * .75) * (sw ? 1.4 : 1) * (c === LONG ? .8 : 1) * (save.weak[c.id] ? .7 : 1) * (traitor ? 1.3 : 1) * (c === FINAL ? 1.5 : 1) * (c.inv ? 1.5 : 1) * (c.out ? 1.25 : 1) * (c.amb ? .5 : 1) * (c.fin ? 1.15 * (c.gst === 2 && gdxRole('THPT Bến Sông') ? .88 : 1) : 1) * (c.duelOnly ? 0 : 1) * (gbF ? 1.3 : gwF ? 1.6 * (1 - .1 * gwHits(c.gw)) : sparF ? .6 : !c.def && gbDone(c.grade) ? .75 : 1)); // tổng đàn em (bớt 30% nếu đã đánh bật đầu gấu ngoài sân)
   const grand = c.fin ? (c.duelOnly ? null : c.gst ? 'out' : 'fin') : gwF ? 'gw' : c.out && !c.amb && !c.duelOnly && c.step >= 2 ? 'out' : c.inv ? 'inv' : null; // trận lớn: mở màn hoành tráng
-  battle = { chX: 1 + .25 * chOver(c), cls: c, grand, fw: null, resQ: plan.res, usedS: sqUsed, queue, q0: queue, gb: gbF ? c.grade : 0, spar: sparF, maxAlive: 0, sw, lt: false, heroRes: TM.slice(3).filter((id) => HEROES[id] && heroFit(id) && id !== c.defId), heroSlot: 4, ltRes, ltSlot: LT_CALL,
+  const qL = c.duelOnly ? queue : Math.round(queue * BATTLE_LEN); // bản 115: trận dài thêm 50%
+  battle = { chX: 1 + .25 * chOver(c), cls: c, grand, fw: null, resQ: plan.res, usedS: sqUsed, queue: qL, q0: qL, gb: gbF ? c.grade : 0, spar: sparF, maxAlive: 0, sw, lt: false, heroRes: TM.slice(3).filter((id) => HEROES[id] && heroFit(id) && id !== c.defId), heroSlot: 4, ltRes, ltSlot: LT_CALL,
     helpers: c.def ? defHelpers(c) : gwF ? CLASSES.filter((x) => x.grade === c.gw && x.id !== c.gwBoss && !isWon(x)) : gbF ? gbHelp(c) : helpersOf(c.id), bossF: null, over: false, calls: 0, reserve: nSold - field, callCd: 0, cmdT: 6, rushT: 0, phase: 1, first: c === FINAL ? !save.final : !isWon(c) && !c.def && !c.inv && !sparF, wave: c.inv ? 1 : 0, w1T: 0, traitor, lt: !!c.def, duels: 0, barkT: 3, miniT: 8, fameD: 0, shame: 0, furyT: 0,
     mor: [100, 100], openT: grand ? 5.6 : 2.8, flankOn: !c.def && !c.inv && !c.out && (c === FINAL || Math.random() < .5), flank: false, help: false };
   if (c.noGuard) battle.flankOn = true;
@@ -4016,7 +4018,7 @@ function setRing(k, r, color) {
   m.rotation.x = -Math.PI / 2; W.group.add(m); return m;
 }
 function dropRing(k) { const m = rings[k]; if (!m) return; if (m.parent) m.parent.remove(m); m.geometry.dispose(); m.material.dispose(); rings[k] = null; }
-function clearRings() { dropRing('duel'); dropRing('mini'); }
+function clearRings() { if (battle && battle.mev && battle.mev.r) endRescue(); dropRing('duel'); dropRing('mini'); }
 function duelFoe() {
   if (!battle || battle.hub || battle.over || battle.duel || battle.phase !== 1 || battle.duels >= 2 || !player.alive || player.state === 'down') return null;
   let best = null, bd = 4;
@@ -4054,6 +4056,54 @@ function cheer(f, dt) { // đứng ngoài vòng hò hét
   const D = battle.duel || battle.td, to = new V3(f.pos.x - D.cx, 0, f.pos.z - D.cz), d = to.length();
   if (d < D.r + 1.3) { if (f.state !== 'walk') f.set('walk'); f.vel.copy(to.normalize()).multiplyScalar(f.speed * 1.3); f.turnToward(f.vel, dt); }
   else { if (f.state !== 'idle') f.set('idle'); f.vel.multiplyScalar(Math.exp(-15 * dt)); f.turnToward(to.negate(), dt, 6); }
+}
+const BATTLE_LEN = 1.5;
+// ---- bản 115: diễn biến giữa trận (1–2 lần mỗi trận lớn, ngẫu nhiên): tướng địch mới dẫn quân tới · lính mình bị vây cần giải cứu · địch đánh vòng sau lưng ----
+function midEvStep(dt) {
+  const B = battle, c = B.cls; if (!B || B.over || B.hub || c.duelOnly || c.def || B.duel || B.phase === 2 || B.openT > 0 || B.q0 < 10) return;
+  const M = B.mev ||= { n: 0, max: B.q0 >= 30 ? 2 : 1, at: [.72, .4] };
+  if (M.r) rescueStep(dt);
+  if (M.n >= M.max || M.r || B.queue > B.q0 * M.at[M.n] || (B.gate && !B.gate.down)) return;
+  M.n++; const ks = ['gen', 'rescue']; if (!B.flank) ks.push('flank'); const k = pick(ks.filter((x) => x !== M.last)); M.last = k;
+  shake = .35; sfx('heavy');
+  if (k === 'flank') { B.flank = true; banner('⚠ ĐỊCH ĐÁNH VÒNG SAU LƯNG!', 2.4); const n = 6, sx = player.pos.x, sz = player.pos.z + (bFlip ? -7 : 7), Bd = W.bounds.box || W.bounds;
+    for (let i = 0; i < n; i++) { spawnMember(); const f = fighters[fighters.length - 1]; f.pos.set(clamp(sx + rand(-5, 5), Bd.x0 + .6, Bd.x1 - .6), 0, clamp(sz + rand(-1.5, 1.5), Bd.z0 + .6, Bd.z1 - .6)); f.chargeT = 1.5; }
+    morale(0, -6); }
+  else if (k === 'gen') { const f = spawnLt(c, 1, false); for (let i = 0; i < 4; i++) { spawnMember(); const m = fighters[fighters.length - 1]; m.pos.set(f.pos.x + rand(-2, 2), 0, f.pos.z + rand(-2, 2)); }
+    f.maxHp = f.hp = Math.round(f.maxHp * 1.3); f.say('Tụi mày tưởng hết người rồi à?', true); banner(`⚔ ${f.name} dẫn quân tới tiếp viện!`, 2.4); morale(1, 8); }
+  else { const S = fighters.filter((f) => f.team === 0 && !f.dead && f.sold && f.state !== 'down').sort((a, b) => b.pos.distanceTo(player.pos) - a.pos.distanceTo(player.pos)).slice(0, 3);
+    if (S.length < 2) return; const o = S[0].pos, foes = [];
+    for (let i = 0; i < 5; i++) { spawnMember(); const m = fighters[fighters.length - 1], a = i / 5 * Math.PI * 2; m.pos.set(o.x + Math.cos(a) * 2.6, 0, o.z + Math.sin(a) * 2.6); m.target = pick(S); foes.push(m); }
+    for (const f of S) { f.pos.set(o.x + rand(-.8, .8), 0, o.z + rand(-.8, .8)); f.maxHp = Math.round(f.maxHp * 1.8); f.hp = f.maxHp; f.blockCh = Math.min(.6, f.blockCh + .3); popup(f.pos.clone().setY(2.4), 'CỨU!', 'big'); } // co cụm chống đỡ chờ cứu
+    M.r = { S, foes, t: 30 }; banner(`🆘 ${S.length} lính mình bị vây – tới giải vây trong 30 giây!`, 2.6); }
+}
+function rescueStep(dt) {
+  const R = battle.mev.r; R.t -= dt;
+  if (!R.ring) R.ring = mkRingAt(R.S[0].pos.x, R.S[0].pos.z);
+  const fl = R.foes.filter((f) => !f.dead), al = R.S.filter((f) => !f.dead);
+  if (!fl.length && al.length) { banner(`✅ GIẢI VÂY THÀNH CÔNG! ${al.length} anh em an toàn – sĩ khí tăng`, 2.2); morale(0, 12); morale(1, -8); for (const f of al) f.hypeT = 8; endRescue(); }
+  else if (!al.length || R.t <= 0) { banner(!al.length ? '❌ Anh em bị vây đã gục…' : '⌛ Không kịp giải vây – anh em rút chạy', 2); morale(0, -8); endRescue(); }
+}
+function endRescue() { const R = battle.mev.r; if (R && R.ring && R.ring.parent) R.ring.parent.remove(R.ring); battle.mev.r = null; }
+function mkRingAt(x, z) { const m = new THREE.Mesh(new THREE.RingGeometry(2.8, 3.2, 32), new THREE.MeshBasicMaterial({ color: 0xff3a2a, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, .07, z); scene.add(m); return m; }
+// ---- bản 115: chiêu phối hợp – Phong đứng gần một tướng mình, thanh phối hợp đầy dần (nhanh hơn khi cùng đánh); đầy thì bấm U/V ----
+const COMBO_N = { tung: 'Song Quyền Phá Trận', khoa: 'Kính Vỡ Liên Hoàn', minh: 'Máy Tính Tính Sẵn' };
+function comboMate() { return fighters.filter((f) => f.team === 0 && f.hero && !f.isPlayer && !f.dead && f.state !== 'down' && f.pos.distanceTo(player.pos) < 4.5).sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0]; }
+function comboStep(dt) {
+  const B = battle; if (B.hub || !player.alive) return; const h = comboMate(), was = (B.cmb || 0) >= 100;
+  if (h) B.cmb = Math.min(100, (B.cmb || 0) + dt * (['attack'].includes(player.state) || ['attack'].includes(h.state) ? 5 : 2.2));
+  if (!was && B.cmb >= 100) { banner('🤝 CHIÊU PHỐI HỢP SẴN SÀNG – đứng gần tướng, bấm U', 2); sfx('special'); }
+}
+const comboReady = () => battle && !battle.hub && (battle.cmb || 0) >= 100 && !!comboMate();
+function comboFire() {
+  const h = comboMate(); if (!h) return; battle.cmb = 0;
+  const cx = (player.pos.x + h.pos.x) / 2, cz = (player.pos.z + h.pos.z) / 2, nm = COMBO_N[h.heroId] || 'Song Hùng Hợp Kích';
+  banner(`🤝 PHONG & ${h.name.toUpperCase()}: ${nm.toUpperCase()}!`, 2); shake = .8; sfx('special'); player.inv = 1; h.inv = 1;
+  player.startAttack('spin'); h.say('Cùng lên!', true); if (h.startAttack) h.startAttack(h.atks[0]);
+  const hit = { dmg: 26, kb: 9, stun: 1.3, heavy: true, knock: true, unblock: true }, r = 4.8;
+  for (const f of fighters.slice()) if (f.team === 1 && !f.dead && f.state !== 'down' && (f.pos.x - cx) ** 2 + (f.pos.z - cz) ** 2 < r * r) f.takeHit(f.boss ? { ...hit, dmg: 14, knock: false } : hit, player);
+  const m = mkRingAt(cx, cz); m.material.color.set(0xffd23a); let t = 0; const g = () => { t += .05; m.scale.setScalar(1 + t * 1.5); m.material.opacity = .7 * (1 - t / .6); if (t < .6) setTimeout(g, 30); else scene.remove(m); }; g();
+  morale(0, 8); morale(1, -6); hype(h);
 }
 function hype(h) { // tướng thắng: cả đội của tướng đó đánh mạnh hơn 25% trong 8 giây
   const sq = h.heroId; let n = 0;
@@ -4303,6 +4353,7 @@ function stepBattle(dt) {
   if (!battle.over && battle.phase !== 2 && !battle.hub && !battle.duel) {
     enemyCap();
     if (battle.flankOn && !battle.flank && battle.q0 >= 8 && battle.queue <= battle.q0 * .6) { battle.flank = true; flank(); }
+    midEvStep(dt); comboStep(dt);
     if (battle.hire && battle.hire.n < 2 && battle.queue <= battle.q0 * battle.hire.at[battle.hire.n] && !battle.over) hireWave();
     if (!battle.lt && battle.queue <= battle.q0 / 2) { // giữa trận: 2 phó tướng ra mặt
       battle.lt = true; spawnLt(battle.cls, 0); spawnLt(battle.cls, 1);
@@ -4336,6 +4387,7 @@ function stepBattle(dt) {
   show('mor', !!battle.mor);
   if (battle.mor) { $('mor0').style.width = battle.mor[0] + '%'; $('mor1').style.width = battle.mor[1] + '%'; }
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
+  if (!battle.hub && battle.cmb) $('weap').textContent += (battle.cmb >= 100 ? ' · 🤝 PHỐI HỢP SẴN SÀNG (U, đứng gần tướng)' : ` · 🤝 Phối hợp ${Math.floor(battle.cmb)}%`);
   { const A = fighters.filter((f) => f.team === 0 && !f.dead && !f.isPlayer), h = A.filter((f) => f.hero).length, l = A.filter((f) => f.lt).length, so = A.length - h - l, hu = A.filter((f) => f.fallT > 0).length; const rv = (battle.reserve || 0) + (battle.ltRes || []).length + (battle.heroRes || []).length;
     $('allyCount').textContent = A.length || battle.reserve ? `QUÂN TA ${A.length + 1}: Phong${h ? ` · ${h} tướng` : ''}${l ? ` · ${l} phó tướng` : ''}${so ? ` · ${so} lính` : ''}${hu ? ` (${hu} đang lùi)` : ''}${rv ? ` · dự bị ${rv}` : ''}` : ''; }
   $('enemyCount').textContent = T ? `BAO CÁT ${T.pts}/${T.need} · ${Math.max(0, Math.ceil(T.t))}s` : battle.hub === 'spar' ? 'ĐẤU TẬP' : battle.phase === 2 ? 'TAY ĐÔI' : `ĐỊCH ${alive}${battle.bossF ? ` (có ${battle.cls === LONG ? 'trùm' : 'đầu gấu'})` : ''}${battle.queue > 0 ? ` +${battle.queue} dự bị` : ''}`; // bản 114: số đang trên sân + dự bị

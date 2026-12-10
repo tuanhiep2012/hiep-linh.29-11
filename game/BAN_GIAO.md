@@ -963,6 +963,18 @@ Người chơi chọn: giữ tỉ lệ lính : phó tướng : tướng ≈ 1 : 
 - Quy mô quân giữ nguyên (VỪA 100 người trên sân).
 - Bot167: Cầu Sắt tuần 0 / 20 / 40: sao 35/0/0/0 · 13/20/1/0 · 11/12/4/3; 12A tuần 40: 12/3/8/0. Không lỗi.
 
+## 115. 200 người trên sân, trận dài hơn, diễn biến giữa trận, chiêu phối hợp
+
+- `CROWD.rat` "RẤT ĐÔNG": tối đa 200 người trên sân (`MAX_ON_FIELD` 200), ra sân đầu 48, quân dự bị ×1.7, 4.8 m²/người. Máy tính mặc định RẤT ĐÔNG, điện thoại vẫn GỌN; nút độ đông xoay 4 mức. Số người thật trên sân còn phụ thuộc số lính phe mình có (địch ra ngang quân mình).
+- `BATTLE_LEN = 1.5`: quân dự bị địch ×1.5 mọi trận (trừ tay đôi trùm) → trận dài thêm ~50%.
+- `midEvStep` (diễn biến giữa trận, không có phản bội): trận có ≥10 quân dự bị, 1 sự kiện (≥30 quân: 2) khi dự bị còn 72% / 40%, không trùng loại liền nhau:
+  - **gen**: phó tướng địch có tên (máu ×1.3) + 4 lính tới tiếp viện, sĩ khí địch +8;
+  - **flank**: 6 lính đánh vòng sau lưng Phong (dùng chung cờ `battle.flank` với sự kiện tạt sườn cũ);
+  - **rescue**: 3 lính mình xa Phong nhất bị 5 địch vây (vòng đỏ, lính bị vây máu ×1.8, đỡ +30%); 30 s hạ hết vòng vây → sĩ khí +12, hăng máu; thất bại → sĩ khí −8 (`rescueStep`, `endRescue` dọn trong `clearRings`).
+- `comboStep` / `comboFire`: Phong đứng trong 4.5 m với một tướng mình → thanh "🤝 Phối hợp" đầy dần (nhanh hơn khi đang đánh, ~20–45 s). Đầy thì bấm U/V (ưu tiên hơn phẫn nộ): đánh lan 4.8 m quanh hai người (đầu gấu chỉ mất máu, không ngã), sĩ khí +8, tướng đó hăng máu. Tên chiêu theo tướng (`COMBO_N`).
+- HUD: dòng lệnh hiện "🤝 Phối hợp N%" / "PHỐI HỢP SẴN SÀNG".
+- Bot168/169: Bến Sông màn sân q0 214, đủ 2 sự kiện + chiêu phối hợp; 12A q0 108; giải vây thành công khi hạ vòng vây. Không lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
