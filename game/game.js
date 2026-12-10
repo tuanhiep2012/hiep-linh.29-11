@@ -532,6 +532,7 @@ function raidTick(skip) { // sau mỗi trận lớn: lớp bị đánh mà bỏ 
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'low-power' });
 renderer.setPixelRatio(1);
+let gdxTold = false; // đã nghe Kính kể trong lượt này (không lưu: tải lại trang thì được hỏi lại)
 const occHot = new Map(), occKey = new Map(); // vật đang che Phong (mái, sàn tầng trên, dãy C): đoạn code riêng của chúng tự làm mờ
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9cc3e0);
@@ -2724,7 +2725,7 @@ function talk(lines, done, cls) {
     else if (!sp && HEROES[who]) { const c = ALL.find((x) => x.id === who); sp = [HEROES[who].name, hex(c ? (c === LONG ? 0xff4a3a : c.color) : 0xffffff)]; }
     return [sp, text];
   });
-  talkI = 0; talkDone = done; talkPrev = mode; mode = 'talk';
+  talkI = 0; talkDone = done; if (mode !== 'talk') talkPrev = mode; mode = 'talk'; // thoại mở chồng lên thoại khác: giữ chế độ gốc, không kẹt ở 'talk'
   show('talk', true); show('touch', false); showLine();
 }
 function showLine() {
@@ -2794,7 +2795,7 @@ function enterHub() {
   if (finalRing) { HUB.group.remove(finalRing); finalRing.geometry.dispose(); finalRing = null; }
   invHub(); fhelpHub(); outHub(); streetHub(); hkHub(); gdxWreck();
   if (gdxDue()) setTimeout(gdxStart, 600); else if (gdxMeetDue()) setTimeout(gdxMeet, 600); else if (gdxAllyDue()) setTimeout(gdxAllies, 600);
-  if (save.gdx.scene === 1) { letterbox(true); setTimeout(() => { if (!cs && save.gdx.scene === 1 && gdxK) banner('Kính nằm giữa sân – lại gần hỏi chuyện', 3); }, 800); }
+  if (save.gdx.scene === 1) { letterbox(true); setTimeout(() => { if (!cs && save.gdx.scene === 1 && gdxK && !gdxTold) banner('Kính nằm giữa sân – lại gần hỏi chuyện', 3); }, 800); }
   if (finalOpen() && !save.final && !isWon(LONG)) { // Hắc Long Hội đứng giữ giữa sân
     finalRing = new THREE.Mesh(new THREE.RingGeometry(2.6, 3, 40), new THREE.MeshBasicMaterial({ color: 0xff2a1a, transparent: true, opacity: .6, side: THREE.DoubleSide, depthWrite: false }));
     finalRing.rotation.x = -Math.PI / 2; finalRing.position.set(FINAL_AT.x, .05, FINAL_AT.z); HUB.group.add(finalRing);
@@ -3460,7 +3461,7 @@ function stepHub(dt) {
     const h = gdxH.find((h) => Math.hypot(P.x - h.f.pos.x, P.z - h.f.pos.z) < 2);
     pr.textContent = `[J] Cúi xuống hỏi ${HEROES[h.id].name}`; pr.classList.remove('lock'); show('prompt', true);
     if (inp.interact) talk([[h.id, h.line]], null);
-  } else if (gdxK && !player.fl && Math.hypot(P.x - gdxK.pos.x, P.z - gdxK.pos.z) < 2.4) {
+  } else if (gdxK && !gdxTold && !player.fl && Math.hypot(P.x - gdxK.pos.x, P.z - gdxK.pos.z) < 2.4) {
     pr.textContent = '[J] Ngồi xuống cạnh Kính'; pr.classList.remove('lock'); show('prompt', true);
     if (inp.interact) gdxTell();
   } else if (alumMeet && !player.fl && Math.hypot(P.x - alumMeet.at[0], P.z - alumMeet.at[1]) < 2.2) {
@@ -4637,7 +4638,7 @@ function gdxScene() { // dọn sạch người đứng, rải học sinh nằm k
   clearInterval(gdxMoan); gdxMoan = setInterval(() => { if (!save.gdx.scene) return clearInterval(gdxMoan); const L = fighters.filter((f) => f.lie && f !== gdxK); if (L.length && mode === 'hub') pick(L).say(pick(GDX_MOAN), true); }, 2400);
 }
 function gdxTell() { // Kính kể lại → hồi tưởng (người chơi điều khiển Kính giữ cổng)
-  if (!gdxK || cs) return; const G = CAMP_FIN.gens;
+  if (!gdxK || cs || gdxTold) return; gdxTold = true; const G = CAMP_FIN.gens;
   talk([['nar', 'Kính nằm nghiêng cạnh bồn cây, một bên kính vỡ nát, áo đồng phục rách toạc.'], ['phong', 'Kính! Mày sao rồi? Nhìn tao này!'],
     ['khoa', `Anh ${heroName()}… về rồi à. Tụi nó… đi lâu rồi.`],
     ['khoa', `Khoảng mười giờ. Tiếng xe máy rú ngoài phố, rồi cả trăm đứa GDTX tràn tới cổng. ${G[0][0]} dẫn đầu, đứa nào cũng cầm gậy…`],
@@ -4662,7 +4663,8 @@ function flashStep(dt) { // quân GDTX tràn qua cổng không dứt; quá lâu 
 }
 function flashEnd() { // hồi tưởng xong → hiện tại, Kính kể nốt → Phong cõng Kính lên y tế
   mode = 'cine'; sepia(false); const G = CAMP_FIN.gens, B = { boss: CAMP_FIN.boss, color: CAMP_FIN.col };
-  cineCard(['<small>HIỆN TẠI</small>'], 1400, () => { setTime(1); hubReturn = { pos: new V3(1.5, 0, 6.4), face: Math.PI }; enterHub(); mode = 'hub'; setHud('hub'); letterbox(true); }, () => {
+  cineCard(['<small>HIỆN TẠI</small>'], 1400, () => { setTime(1); hubReturn = { pos: new V3(1.5, 0, 6.4), face: Math.PI }; enterHub(); mode = 'cine'; setHud(null); show('prompt', false); letterbox(true); }, () => { // giữ 'cine' tới lúc thoại: không cho bấm J nói lại với Kính
+    mode = 'hub';
     talk([['khoa', `…Em gục ở cổng. Lúc tỉnh lại thì ${G[1][0]} với ${G[3][0]} đang đánh vòng ra sau, đánh cả đứa đã nằm xuống. Không có luật gì hết.`],
       ['khoa', `Xong hết rồi ${CAMP_FIN.boss} mới thong thả bước vào. Hắn đứng đúng chỗ này, nói to cho cả trường nghe:`],
       ['b', `"Bảo thằng ${heroName()}: từ hôm nay cả quận là của GDTX. Bốn trường kia sáng nay cũng nằm y như tụi mày."`],
@@ -4675,7 +4677,7 @@ function flashEnd() { // hồi tưởng xong → hiện tại, Kính kể nốt 
 }
 const sepia = (on) => { renderer.domElement.style.filter = on ? 'sepia(.85) contrast(1.08) brightness(.92)' : ''; };
 function gdxAfter() {
-  const G = save.gdx; G.scene = 0; gdxK = null; gdxH = []; cs = null; clearInterval(gdxMoan); letterbox(false); sepia(false);
+  const G = save.gdx; G.scene = 0; gdxK = null; gdxH = []; cs = null; gdxTold = false; clearInterval(gdxMoan); letterbox(false); sepia(false);
   snap('Trường tan hoang sau vụ GDTX'); facNews(`Băng GDTX đánh úp THPT Hắc Long và cả ${CAMP.length} trường trong quận!`);
   const t = `${G.hurt} đàn em nằm y tế ${GDX_REC} ngày, tướng nào cũng bị thương${G.inj.length ? ` – nặng nhất: ${G.inj.slice(0, 5).join(', ')}${G.inj.length > 5 ? ` và ${G.inj.length - 5} người nữa` : ''}` : ''}. Các lớp mất tinh thần (tình thân ↓).` + fameChange(-30)
     + ` Phải để anh em hồi sức tới ngày ${G.rec} rồi mới tính chuyện phản công.`;

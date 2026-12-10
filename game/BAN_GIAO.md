@@ -910,6 +910,15 @@ Người dùng chọn: dùng luôn sân trường · chỗ hẹp đánh chật t
 - `PLACE` căng tin (10A, 11C): tâm z -38.3, nửa sâu 3.6 → mép nam -41.9 sát hàng quầy, bỏ khe hẹp sau quầy hay nhốt người.
 - Bot152: 8 khu + 5 trận lớp đều ở HUB, 12 người xem, không kẹt (còn 1 điểm chen đông thoáng qua giữa căng tin). Bot149: các trận nhiệm vụ vẫn xong và về trường.
 
+## 110. Sửa: đứng hình sau "HIỆN TẠI" (đoạn Kính kể chuyện sau vụ GDTX)
+
+- Nguyên nhân: `flashEnd` dựng lại sân rồi đặt `mode = 'hub'` khoảng 3 giây trước khi Kính kể tiếp; Phong đứng cạnh Kính nên hiện lại "[J] Ngồi xuống cạnh Kính". Bấm J → `gdxTell` mở thoại cũ, rồi thoại của `flashEnd` mở chồng → `talk()` lưu `talkPrev = 'talk'` → đóng thoại xong game kẹt ở `mode 'talk'` mà khung thoại đã ẩn.
+- Sửa:
+  - `talk()`: đang ở `talk` thì giữ `talkPrev` cũ (thoại chồng thoại không còn kẹt).
+  - `flashEnd`: giữ `mode 'cine'` (ẩn lời nhắc) tới lúc Kính kể; đặt lại `'hub'` khi bắt đầu thoại.
+  - `gdxTold` (biến chạy, không lưu): nghe Kính kể rồi thì không hiện lại lời mời / banner "lại gần hỏi chuyện"; xoá ở `gdxAfter`. Tải lại trang giữa chừng vẫn hỏi lại được.
+- Bot160: bấm J liên tục suốt đoạn sau "HIỆN TẠI" → thoại, cõng Kính, phòng y tế, bảng "TRƯỜNG TAN HOANG" đều chạy, không lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
