@@ -954,6 +954,15 @@ Người chơi chọn: giữ tỉ lệ lính : phó tướng : tướng ≈ 1 : 
 - Bảng chọn trận hiện "💪 Sức địch +X% (đã luyện N tuần)" (`foeTxt`) cho trận lớp, trường ngoài, GDTX, trận cổng.
 - Bot166: máu lính Bến Sông ngày 0 / 70 / 300 = 52 / 57 / 65 (+10%, +25% trần).
 
+## 114. Lính địch có sao ★ theo thời gian, đếm quân địch
+
+- `foeStar(f)` (gọi trong `spawnMember` sau khi tạo lính địch): sao theo số tuần `ageW()`. Tỉ lệ: ★ trở lên `min(65%, 3%×tuần)`, ★★ trở lên `(tuần−10)×1.5%` (tối đa 30%), ★★★ chỉ trường ngoài/GDTX/Hắc Long `(tuần−20)×1%` (tối đa 12%). Trận giữ lớp (`c.def`) không có sao.
+- Mỗi sao: máu/sức đánh +15%, hồi đòn nhanh hơn 10%, thêm đòn đá; nhãn ★ đỏ trên đầu.
+- Lính địch không còn nhận phần +%/tuần của bản 113 (`foeMul(c, true)` / `strengthMul(id, true)` bỏ `ageMul`), sức luyện thể hiện qua sao. Tướng/phó tướng vẫn +1%/tuần.
+- HUD góc phải: "ĐỊCH 30 +83 dự bị" (kèm "(có đầu gấu)") thay "ĐÀN EM: N".
+- Quy mô quân giữ nguyên (VỪA 100 người trên sân).
+- Bot167: Cầu Sắt tuần 0 / 20 / 40: sao 35/0/0/0 · 13/20/1/0 · 11/12/4/3; 12A tuần 40: 12/3/8/0. Không lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).

@@ -3656,8 +3656,14 @@ $('selBack').onclick = () => { show('teamSel', false); mode = 'hub'; setHud('hub
 
 // --- Trận đánh trong lớp ---
 function spawnMember() { // hỗn chiến đông: đàn em thường máu ×0,85 (spawnMember chỉnh sau khi tạo)
-  const n0 = fighters.length; spawnMember0(); for (let i = n0; i < fighters.length; i++) { const f = fighters[i]; if (f.team === 1 && !f.lt && !f.boss && !f.mWeak) { f.mWeak = 1; f.maxHp = Math.round(f.maxHp * .85); f.hp = Math.min(f.hp, f.maxHp); } }
+  const n0 = fighters.length; spawnMember0(); for (let i = n0; i < fighters.length; i++) { const f = fighters[i]; if (f.team === 1 && !f.lt && !f.boss && !f.mWeak) { f.mWeak = 1; f.maxHp = Math.round(f.maxHp * .85); f.hp = Math.min(f.hp, f.maxHp); foeStar(f); } }
 }
+function foeStar(f) { // bản 114: lính địch có sao theo số tuần đã luyện (thay phần +%/tuần của lính)
+  const c = battle.cls, w = ageW(), big = c.out || c === LONG || c === FINAL, r = Math.random();
+  const s = !c.def && w ? (big && r < clamp((w - 20) * .01, 0, .12) ? 3 : r < clamp((w - 10) * .015, 0, .3) ? 2 : r < Math.min(.65, w * .03) ? 1 : 0) : 0;
+  const k = (hardOn() ? foeMul(c, true) / foeMul(c) : 1) * (1 + .15 * s); f.maxHp = Math.round(f.maxHp * k); f.hp = Math.min(f.maxHp, Math.round(f.hp * k)); f.st.atk *= k;
+  if (!s) return; f.fstar = s; f.cdR = f.cdR.map((v) => v * (1 - .1 * s)); if (!f.atks.includes('e_kick')) f.atks = [...f.atks, 'e_kick'];
+  f.makeLabel('★'.repeat(s), '#ff4a3a'); }
 function spawnMember0() {
   const c = battle.cls, m = STYLE[c.style].mem, side = Math.random() < .5 ? -1 : 1;
   if (c === LONG || c === FINAL) { // Hắc Long Hội: áo đen, khăn đỏ thẫm
@@ -4332,7 +4338,7 @@ function stepBattle(dt) {
   $('rageHint').style.visibility = player.rage >= 100 ? 'visible' : 'hidden';
   { const A = fighters.filter((f) => f.team === 0 && !f.dead && !f.isPlayer), h = A.filter((f) => f.hero).length, l = A.filter((f) => f.lt).length, so = A.length - h - l, hu = A.filter((f) => f.fallT > 0).length; const rv = (battle.reserve || 0) + (battle.ltRes || []).length + (battle.heroRes || []).length;
     $('allyCount').textContent = A.length || battle.reserve ? `QUÂN TA ${A.length + 1}: Phong${h ? ` · ${h} tướng` : ''}${l ? ` · ${l} phó tướng` : ''}${so ? ` · ${so} lính` : ''}${hu ? ` (${hu} đang lùi)` : ''}${rv ? ` · dự bị ${rv}` : ''}` : ''; }
-  $('enemyCount').textContent = T ? `BAO CÁT ${T.pts}/${T.need} · ${Math.max(0, Math.ceil(T.t))}s` : battle.hub === 'spar' ? 'ĐẤU TẬP' : battle.phase === 2 ? 'TAY ĐÔI' : battle.bossF ? `${battle.cls === LONG ? 'TRÙM' : 'ĐẦU GẤU'} + ${Math.max(0, alive - 1 + battle.queue)} ĐÀN EM` : `ĐÀN EM: ${alive + battle.queue}`;
+  $('enemyCount').textContent = T ? `BAO CÁT ${T.pts}/${T.need} · ${Math.max(0, Math.ceil(T.t))}s` : battle.hub === 'spar' ? 'ĐẤU TẬP' : battle.phase === 2 ? 'TAY ĐÔI' : `ĐỊCH ${alive}${battle.bossF ? ` (có ${battle.cls === LONG ? 'trùm' : 'đầu gấu'})` : ''}${battle.queue > 0 ? ` +${battle.queue} dự bị` : ''}`; // bản 114: số đang trên sân + dự bị
   $('combo').innerHTML = combo >= 2 ? `${combo} HIT<small>COMBO!</small>` : '';
   if (battle.bossF) $('bossFill').style.width = Math.max(0, battle.bossF.hp / battle.bossF.maxHp * 100) + '%';
 }
@@ -5800,8 +5806,8 @@ function tlDemand() { // Thượng Lưu theo giao kèo: thỉnh thoảng đòi �
 function gbInfo() { return hoiInfo(); }
 function gbInfoOld() { return ' Phe khối: ' + [10, 11, 12].map((g) => { const b = gbBoss(g); return `khối ${g} – ${gbDone(g) ? 'đã về phe mình' : b ? `trùm ${b.boss} (${b.id})` : '?'}`; }).join(' · ') + '.'; }
 const ageW = () => Math.floor((save.day || 0) / 7), ageMul = () => Math.min(.25, .01 * ageW()); // bản 113: địch cũng luyện tập – +1%/tuần, tối đa +25%
-function strengthMul(id) { const c = CLASSES.find((x) => x.id === id); if (!c || isWon(c)) return 1; return clamp(1 + ageMul() + (save.power[id] || 0) + .05 * (zonesOf(id) - 1) - (save.tired && save.tired[facOf(id)] ? .08 : 0), .8, 1.45); } // gộp: luyện theo tuần + bỏ mặc + khu chiếm, tổng không quá +45%
-const foeMul = (c) => !c || c.def ? 1 : c.out ? 1 + ageMul() : strengthMul(c.id); // sức địch theo trận (trường ngoài, GDTX: chỉ phần luyện theo tuần)
+function strengthMul(id, noAge) { const c = CLASSES.find((x) => x.id === id); if (!c || isWon(c)) return 1; return clamp(1 + (noAge ? 0 : ageMul()) + (save.power[id] || 0) + .05 * (zonesOf(id) - 1) - (save.tired && save.tired[facOf(id)] ? .08 : 0), .8, 1.45); } // gộp: luyện theo tuần + bỏ mặc + khu chiếm, tổng không quá +45%
+const foeMul = (c, noAge) => !c || c.def ? 1 : c.out ? 1 + (noAge ? 0 : ageMul()) : strengthMul(c.id, noAge); // noAge: lính (sức luyện thể hiện bằng sao ★) // sức địch theo trận (trường ngoài, GDTX: chỉ phần luyện theo tuần)
 const foeTxt = (c) => { const m = foeMul(c), v = Math.round((m - 1) * 100); return v ? ` 💪 Sức địch ${v > 0 ? '+' : ''}${v}%${ageW() && ageMul() > 0 ? ` (đã luyện ${ageW()} tuần)` : ''}.` : ''; };
 const pctTxt = (id) => { const v = Math.round((strengthMul(id) - 1) * 100); return v ? `${v > 0 ? '+' : ''}${v}%` : '±0%'; };
 function helpersOf(id) { // phe thù địch: một đầu gấu cùng phe; liên minh chống Phong: thủ lĩnh phe kia
