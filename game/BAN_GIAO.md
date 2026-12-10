@@ -945,6 +945,15 @@ Bot đo trước khi sửa: màn PHÁ CỔNG và GẦM CẦU quân ta ~35 / đ�
 - **Tướng GDTX ra chiêu rõ hơn** (`genStep`): hồi chiêu 7–9.5 s → 5–7 s, nhắm cả tướng/quân mình khi Phong ở xa (trước chỉ nhắm Phong trong 11 m), lần đầu hiện banner giải thích chiêu (quét gậy / lao húc / ném chai / gọi vây).
 - Bot: bot164 (đo trước), bot165 (đo sau) không lỗi.
 
+## 113. Sức mạnh địch kiểu "lai"
+
+Người chơi chọn: giữ tỉ lệ lính : phó tướng : tướng ≈ 1 : 4 : 12, lính phe mình giống nhau, thứ bậc khối 10 < 11 < 12 < trường ngoài < GDTX như cũ (`gradeMul`); thêm phần địch tự luyện theo thời gian.
+- `ageMul()` = +1% mỗi tuần (`save.day / 7`), tối đa +25%. Áp cho lớp chưa thu phục, trường ngoài và GDTX (lính, phó tướng, tướng).
+- `strengthMul(id)` (lớp trong trường) gộp: luyện theo tuần + `save.power` (bỏ mặc) + khu chiếm − mệt; tổng vẫn kẹp tối đa +45%.
+- `foeMul(c)` dùng trong `hardMul`: lớp → `strengthMul`; trường ngoài/GDTX → `1 + ageMul()`; trận giữ lớp (`c.def`) → 1.
+- Bảng chọn trận hiện "💪 Sức địch +X% (đã luyện N tuần)" (`foeTxt`) cho trận lớp, trường ngoài, GDTX, trận cổng.
+- Bot166: máu lính Bến Sông ngày 0 / 70 / 300 = 52 / 57 / 65 (+10%, +25% trần).
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).

@@ -354,7 +354,7 @@ const gradeMul = (g) => 1 + (g - 10) * .2;
 // ---------- Căn cứ lớp, quỹ phe, lãnh địa ----------
 const HARD = 1.2; // độ khó trận trong lớp: đàn em, phó tướng, đầu gấu mạnh thêm 20%, xông vào đông hơn
 const hardOn = () => battle && !battle.hub;
-const hardMul = () => (hardOn() ? HARD * (battle.cls.def ? 1 : strengthMul(battle.cls.id)) : 1) * (battle.chX || 1); // đánh vượt chương: địch mạnh hơn
+const hardMul = () => (hardOn() ? HARD * foeMul(battle.cls) : 1) * (battle.chX || 1); // đánh vượt chương: địch mạnh hơn
 const TRAIN = { // bài luyện ở căn cứ từng lớp: [tên, tác dụng mỗi cấp]
   '10A': ['Giải đề tốc độ', '+10% kinh nghiệm sau trận'], '10B': ['Chạy bền quanh sân', '+5% thể lực cả phe'],
   '10C': ['Nhảy né', '+3% tốc độ, +2% né đòn cho Phong'], '11A': ['Đấm bao cát nặng', '+3% sức đánh cả phe'],
@@ -3615,7 +3615,8 @@ function openSelect(d, over) {
   setTimeout(() => { if (injN.length || revN.length) $('selInfo').textContent += (injN.length ? ` 🚑 ${injN.join(', ')} đang nằm y tế, không ra trận.` : '') + (revN.length ? ` 😡 ${revN.join(', ')} có thù với ${c.id}: PHẪN NỘ +20% sức đánh!` : ''); }, 0);
   $('selInfo').textContent = c.out ? (c.amb ? `Phong chỉ dẫn đội cận vệ của mình (không tướng, không phe, có 1 trường đồng minh đi cùng nếu có) chặn ${c.boss} ngoài đường. Thắng thì hắn nằm nhà ${AMB_D} ngày – đánh ${c.id} lúc đó thì màn "${STEPN[c.amb]}" vắng hắn, ít quân hơn.` : c.duelOnly ? `Tay đôi với trùm ${c.boss}: một chọi một, hết máu mới thua. Đội hình đi cùng chỉ đứng xem.` : `${c.fin ? 'Trận cuối' : c.name} ở ${c.id}. Cầm đầu: ${c.boss}. ${c.tip}. ${c.fin ? 'Các phe chư hầu và trường đồng minh đánh cùng.' : 'Long và các phe trong trường đánh cùng – trường đồng minh không đi chinh phục.'}`) : c.def ? `${c.boss} ${c.reclaim ? 'đang chiếm' : 'kéo quân đến đánh'} ${c.id}. ${c.tip}.` + (c.reclaim ? '' : ` ${HEROES[c.id].name} và 4 lính của lớp sẽ đánh cùng.`)
     : c.inv ? `${c.id} kéo quân tới cổng. Trùm: ${c.boss}. Đợt 1 giữ cổng, đợt 2 lùi về giữa sân. ${invBoss() ? 'Phong' : 'Long'} huy động các phe đánh cùng.`
-    : `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}. Mẹo: ${c.tip}.` + (chainOk(c) ? ` ⚔ Đánh liền ${chainN(c)} màn (${chainN(c) === 3 ? 'cầu thang → hành lang → trong lớp' : 'hành lang → trong lớp'}), hết mỗi màn 1 tướng ở lại giữ cửa${save.chain && save.chain.k === c.id ? ` · lần trước đã qua ${save.chain.st} màn, đánh tiếp từ màn ${save.chain.st + 1}` : ''}.` : '') + ((save.build.library || orgIs('chuyen')) && !isWon(c) ? ` 📚 Khoa tra được: ${WEAK[c.id]} (đầu gấu −10% phòng thủ).` : '');
+    : `${c.name} · Đầu gấu: ${c.boss} — ${c.desc}. Mẹo: ${c.tip}.` + foeTxt(c) + (chainOk(c) ? ` ⚔ Đánh liền ${chainN(c)} màn (${chainN(c) === 3 ? 'cầu thang → hành lang → trong lớp' : 'hành lang → trong lớp'}), hết mỗi màn 1 tướng ở lại giữ cửa${save.chain && save.chain.k === c.id ? ` · lần trước đã qua ${save.chain.st} màn, đánh tiếp từ màn ${save.chain.st + 1}` : ''}.` : '') + ((save.build.library || orgIs('chuyen')) && !isWon(c) ? ` 📚 Khoa tra được: ${WEAK[c.id]} (đầu gấu −10% phòng thủ).` : '');
+  if (c.out || c.def || c.inv) $('selInfo').textContent += foeTxt(c);
   const tpH = postOf('tp'); if (tpH) save.team = [tpH, ...save.team.filter((x) => x !== tpH)]; // tiên phong luôn ra sân
   const ros = roster().filter((id) => !c.def || c.reclaim || id !== c.defId);
   selSet = save.team.filter((id) => ros.includes(id));
@@ -5798,7 +5799,10 @@ function tlDemand() { // Thượng Lưu theo giao kèo: thỉnh thoảng đòi �
 }
 function gbInfo() { return hoiInfo(); }
 function gbInfoOld() { return ' Phe khối: ' + [10, 11, 12].map((g) => { const b = gbBoss(g); return `khối ${g} – ${gbDone(g) ? 'đã về phe mình' : b ? `trùm ${b.boss} (${b.id})` : '?'}`; }).join(' · ') + '.'; }
-function strengthMul(id) { const c = CLASSES.find((x) => x.id === id); if (!c || isWon(c)) return 1; return clamp(1 + (save.power[id] || 0) + .05 * (zonesOf(id) - 1) - (save.tired && save.tired[facOf(id)] ? .08 : 0), .8, 1.45); }
+const ageW = () => Math.floor((save.day || 0) / 7), ageMul = () => Math.min(.25, .01 * ageW()); // bản 113: địch cũng luyện tập – +1%/tuần, tối đa +25%
+function strengthMul(id) { const c = CLASSES.find((x) => x.id === id); if (!c || isWon(c)) return 1; return clamp(1 + ageMul() + (save.power[id] || 0) + .05 * (zonesOf(id) - 1) - (save.tired && save.tired[facOf(id)] ? .08 : 0), .8, 1.45); } // gộp: luyện theo tuần + bỏ mặc + khu chiếm, tổng không quá +45%
+const foeMul = (c) => !c || c.def ? 1 : c.out ? 1 + ageMul() : strengthMul(c.id); // sức địch theo trận (trường ngoài, GDTX: chỉ phần luyện theo tuần)
+const foeTxt = (c) => { const m = foeMul(c), v = Math.round((m - 1) * 100); return v ? ` 💪 Sức địch ${v > 0 ? '+' : ''}${v}%${ageW() && ageMul() > 0 ? ` (đã luyện ${ageW()} tuần)` : ''}.` : ''; };
 const pctTxt = (id) => { const v = Math.round((strengthMul(id) - 1) * 100); return v ? `${v > 0 ? '+' : ''}${v}%` : '±0%'; };
 function helpersOf(id) { // phe thù địch: một đầu gấu cùng phe; liên minh chống Phong: thủ lĩnh phe kia
   const f = facOf(id); if (!f) return [];
