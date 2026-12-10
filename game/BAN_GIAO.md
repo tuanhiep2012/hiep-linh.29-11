@@ -1002,6 +1002,18 @@ Người chơi chọn: chủ đề "chuẩn bị cho GDTX", điểm "!" trên b�
 - Trận `gprep`: lớp `thugCls` GDTX, `gprepFight` / `gprepEnd`, thêm vào danh sách "hạ hết là thắng".
 - Bot173: cả 4 loại chạy xong, về trường, không lỗi.
 
+## 118. Sau GDTX: mạch "Người kế nghiệp" (4 màn)
+
+Người chơi chọn: chủ đề giữ ngôi / trùm trường tử tế / chuẩn bị năm sau, mạch "Người kế nghiệp", mở màn bằng điểm "!" vàng, thưởng danh hiệu + kỷ niệm + tình thân năm trường.
+- Bật khi `save.campFin`; tiến độ `save.heir = { st, d, c }`, mỗi màn mở từ ngày hôm sau (`d`). Điểm "!" vàng (`heirSpots`, gắn vào `hoiSpots`) ở Sân bóng lớn → Nhà xe → Cổng trường → Sân sau (`HEIR_AT`).
+- **Màn 0** – thoại Khoa/Tùng, `menuOpen` chọn 1 trong 3 em khối 10 (`HEIR_C`: Bảo "Lì" 10A kiểu brawl, Vy "Gió" 10C kiểu trick, Tín "Còi" 10B kiểu kick).
+- **Màn 1** – dẹp tàn quân GDTX (Đen "Gậy Gộc") bắt nạt học sinh ở nhà xe: Phong + thân tín + người kế nghiệp (phó tướng phe mình, `heirMk`) vs 6 lính + Đen. Thắng: tình thân 4 trường +5.
+- **Màn 2** – giữ cổng trước kẻ thách đấu quận bên (8 lính + thủ lĩnh). Thắng: tình thân +5.
+- **Màn 3** – tay đôi: người kế nghiệp vs Mão "Xích" (trùm mới GDTX), Phong đứng ngoài vòng (`player.team = 2`, đòn J/K bị chặn trong `readInput`). Cứ 3.5–5.5 s hiện "📣 HÔ NGAY! (J)" 1.3 s; hô trúng: em ấy hồi 15% máu + hăng máu 5 s (`heirCheer`). Thắng: danh hiệu "Bá vương truyền ngôi" (`titleOf`), ảnh album (`snap`), danh tiếng +30, tình thân +10.
+- Người kế nghiệp gục (`heirStep`) = thua; thua thì thử lại ngày hôm sau.
+- Trận `heir` dùng `thugCls` GDTX, `heirFight` / `heirEnd`, có trong danh sách "hạ hết là thắng". `heirEnd` trả `player.team = 0`.
+- Bot174: đủ 4 màn tới st 4. Bot175 (cân bằng màn 3): hô → thắng sau 31–37 s; không hô → thua sau 27–30 s.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
