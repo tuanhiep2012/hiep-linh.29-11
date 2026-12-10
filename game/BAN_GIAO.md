@@ -975,6 +975,18 @@ Người chơi chọn: giữ tỉ lệ lính : phó tướng : tướng ≈ 1 : 
 - HUD: dòng lệnh hiện "🤝 Phối hợp N%" / "PHỐI HỢP SẴN SÀNG".
 - Bot168/169: Bến Sông màn sân q0 214, đủ 2 sự kiện + chiêu phối hợp; 12A q0 108; giải vây thành công khi hạ vòng vây. Không lỗi.
 
+## 116. Tay đôi gọn, trùm ra sớm + giáp + hất vây, ném địch, bụi/tia, khung giới thiệu tướng
+
+- **Tay đôi trùm (trường ngoài màn 4, sân thượng GDTX)** – `duelTrim()`: phe mình giữ 10 người (tướng trước), chuyển thành người xem (`team 2`, `spec`, `ownSpec`) đứng nửa vòng dưới; dự bị/thay người xoá. `specRing` còn 10 người địch ở nửa vòng trên. Cảnh kết GDTX trả `ownSpec` về team 0 (không bị phát gậy).
+- **Đầu gấu ra sớm** (`earlyBossOk`): khi dự bị còn 35% (trận ≥12 quân dự bị, trừ tay đôi, Long, chung kết, trận giữ lớp, phòng thủ cổng, mục tiêu line/cap/chase/bar/gate), trùm ra cùng 7 cận vệ ★★ (`battle.forceStar`). Đặt trước lệnh ra quân trong vòng lặp trận (nếu đặt `else if` sau thì không bao giờ chạy).
+- **Thanh giáp đầu gấu** (`gMax/gArm`, `bossArmStep`, chặn trong `takeHit`): giáp ≈ 45% máu (không áp cho tay đôi). Còn giáp: chỉ mất 30% sát thương, không khựng. Đòn nặng/quật/chiêu ×3, Phong và tướng ×1.4. Vỡ giáp: choáng 2.4 s, hồi giáp sau 7 s. Thanh xanh dưới thanh máu trùm (`#armFill`, tạo động).
+- **Hất vây**: ≥4 người phe mình trong 2.8 m → vòng đỏ nhấp nháy 0.6 s rồi "HẤT VĂNG!" (lính ngã, tướng bị đẩy), hồi 6 s.
+- **Ném địch** (`throwTry`/`throwStep`): giữ ĐỠ (L/C) + ĐẤM (J) sát lính địch (≤2.2 m; phó tướng còn >50% máu và trùm không ném được) → quăng văng, ai trên đường bay ngã ("NGÃ DÂY CHUYỀN!"). Hồi 1.5 s. Phong tay không. Mẹo hiện 1 lần (`save.tipThrow`).
+- **Hiệu ứng** (`fxBurst`, `fxDust`, `fxStep` trong `frame`): tia vàng khi đánh trúng (đòn nặng to hơn), tia xanh khi đánh vào giáp, bụi khi ngã/hất/ném. Tối đa 260 hạt, hình hộp dùng chung geometry/material.
+- **Khung giới thiệu tướng** (`ltCard`): phó tướng địch có tên vào trận → khung trượt vào góc trái 1.6 s (không dừng trận). Trùm vẫn dùng `bossIntro` cũ.
+- `__game` thêm `earlyBossOk`, `throwTry` (cho bot).
+- Bot170–172: tay đôi team0 1 · team2 20 (10 mình + 10 địch); trùm ra sớm với cận vệ; ném địch được bằng phím; bot168 lại không lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).

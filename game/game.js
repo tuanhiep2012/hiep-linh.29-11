@@ -2188,7 +2188,13 @@ class Fighter {
       else if (this.counter && !this.isPlayer) { this.faceToward(from); this.chainLeft = 0; this.startAttack('b_counter'); popup(at, 'PHẢN ĐÒN!', 'big'); }
       return true;
     }
-    this.hp -= dmg;
+    if (this.gMax && this.gArm > 0 && from.team !== this.team) { // bản 116: thanh giáp đầu gấu – đánh lặt vặt chỉ mất 30% máu, không khựng; đòn nặng phá giáp ×3
+      this.gArm -= dmg * (a.heavy || a.knock || a.unblock ? 3 : 1) * (from.isPlayer || from.hero ? 1.4 : 1); this.hp -= Math.ceil(dmg * .3); this.flash = .08; fxBurst(at.x, at.y - .3, at.z, 0x9fd0ff, 3, 4, .25, .1);
+      if (this.gArm <= 0) { this.gArm = 0; this.gRegen = 7; popup(at, 'VỠ GIÁP!', 'big'); shake = Math.max(shake, .5); sfx('heavy'); freeze = Math.max(freeze, .08); fxBurst(at.x, at.y - .3, at.z, 0x9fd0ff, 14, 7, .5, .16);
+        if (this.hp > 0) { this.set('hit'); this.stun = 2.4; this.chainLeft = 0; this.vel.set(0, 0, 0); return true; } }
+      else if (this.hp > 0) { if (Math.random() < .2) popup(at, 'GIÁP', 'blk'); sfx('block'); return true; }
+    }
+    this.hp -= dmg; fxBurst(at.x, at.y - .4, at.z, a.heavy ? 0xffc83a : 0xfff2b0, a.heavy ? 7 : 4, a.heavy ? 6 : 4, .22, a.heavy ? .13 : .09); // tia va chạm
     if (from.isPlayer && battle && battle.tut) tutCount(from.atkName === 'kick' ? 'k' : 'p');
     if (this.isPlayer && battle && battle.dodgeT !== undefined) { battle.dodgeHits++; this.hp = Math.max(1, this.hp); }
     if (this.bag && battle && battle.train) battle.train.pts += a.heavy ? 2 : 1;
@@ -2202,7 +2208,7 @@ class Fighter {
     else if (Math.random() < .3) popup(at, 'CỨNG!', 'blk');
     let knock = a.knock, stun = a.stun;
     if (this.poise && !a.unblock) { knock = false; stun *= .5; }
-    if (this.hp <= 0 || (knock && !tough)) { this.hp = Math.max(0, this.hp); this.set('down'); this.dropWeapon(); if (W.desks) knockDesk(this); }
+    if (this.hp <= 0 || (knock && !tough)) { this.hp = Math.max(0, this.hp); this.set('down'); fxDust(this.pos.x, this.pos.z, 9); this.dropWeapon(); if (W.desks) knockDesk(this); }
     else if (!tough) { this.set('hit'); this.stun = stun; this.chainLeft = 0; }
     if (a.grab) { popup(at, 'QUẬT!', 'big'); shake = Math.max(shake, .5); }
     if (a.chalk && this.isPlayer) { blind(); popup(at, 'BỤI PHẤN!', 'big'); }
@@ -2476,7 +2482,8 @@ function controlPlayer(p, dt, inp) {
   if (p.buf && (free || chainable)) {
     const k = p.buf.k;
     const aim = () => { const e = nearestFoe(p, 3.5); if (e) p.faceToward(e); else if (moving) p.faceTo(mv); };
-    if (k === 'punch') {
+    if (k === 'punch' && inp.block && free && !p.weapon && throwTry(p)) p.buf = null;
+    else if (k === 'punch') {
       const it = !p.weapon && free ? nearItem(p) : null;
       if (it) {
         items.splice(items.indexOf(it), 1); it.mesh.parent.remove(it.mesh);
@@ -3661,7 +3668,7 @@ function spawnMember() { // hỗn chiến đông: đàn em thường máu ×0,85
 }
 function foeStar(f) { // bản 114: lính địch có sao theo số tuần đã luyện (thay phần +%/tuần của lính)
   const c = battle.cls, w = ageW(), big = c.out || c === LONG || c === FINAL, r = Math.random();
-  const s = !c.def && w ? (big && r < clamp((w - 20) * .01, 0, .12) ? 3 : r < clamp((w - 10) * .015, 0, .3) ? 2 : r < Math.min(.65, w * .03) ? 1 : 0) : 0;
+  const s = battle.forceStar ? battle.forceStar : !c.def && w ? (big && r < clamp((w - 20) * .01, 0, .12) ? 3 : r < clamp((w - 10) * .015, 0, .3) ? 2 : r < Math.min(.65, w * .03) ? 1 : 0) : 0;
   const k = (hardOn() ? foeMul(c, true) / foeMul(c) : 1) * (1 + .15 * s); f.maxHp = Math.round(f.maxHp * k); f.hp = Math.min(f.maxHp, Math.round(f.hp * k)); f.st.atk *= k;
   if (!s) return; f.fstar = s; f.cdR = f.cdR.map((v) => v * (1 - .1 * s)); if (!f.atks.includes('e_kick')) f.atks = [...f.atks, 'e_kick'];
   f.makeLabel('★'.repeat(s), '#ff4a3a'); }
@@ -3738,7 +3745,7 @@ function spawnLt(c, i, ally, fromDoor) {
   if (c === LONG) o.armor = false;
   if (ally) { o.ltId = c.id; o.slot = 3 + (i % 12); o.face = Math.PI; [o.x, o.z] = fromDoor ? [DOOR_IN[0] + rand(-.8, .8), DOOR_IN[1] + rand(-.8, .8)] : bp((i % 2 ? 1 : -1) * (3 + i), 10.5); }
   else [o.x, o.z] = bp((i ? 1 : -1) * rand(6, 12), rand(-11, -9));
-  const f = new Fighter(o); if (LN) { f.say(pick(['Đứa nào là tướng? Ra đây!', `${c.school.replace(/^THPT /, '')} không dễ qua đâu!`, 'Để tao tiếp tụi nó!', 'Tướng đâu, ra tay đôi!']), true); }
+  const f = new Fighter(o); if (LN && mode === 'battle') ltCard(`⚔ ${o.name}`, `Phó tướng ${c.school}`, hex(c.color || 0xc33)); if (LN) { f.say(pick(['Đứa nào là tướng? Ra đây!', `${c.school.replace(/^THPT /, '')} không dễ qua đâu!`, 'Để tao tiếp tụi nó!', 'Tướng đâu, ra tay đôi!']), true); }
   return f;
 }
 const ltPool = () => { const h = {}; for (const e of save.hurtLt) h[e.id] = (h[e.id] || 0) + 1; return ALL.filter(active).flatMap((c) => [c.id, c.id].slice((h[c.id] || 0) + ltNamed(c.id))); }; // đàn em lên phó tướng thay chỗ phó tướng không tên (giữ tối đa 20 người)
@@ -3948,6 +3955,7 @@ function startBattle(c) {
   revengeStart(c);
   if (c.fin) moodSet(c.gst || 0);
   if ((schStage(c) && c.step === 4) || (c.fin && c.duelOnly)) specRing(c);
+  if (c.duelOnly) duelTrim();
   const cin = schStage(c) || (c.fin && (c.duelOnly || !c.gst));
   if (cin && mode === 'battle') introCine(c); else if (cin && mode === 'intro') battle.cineAfter = 1;
 }
@@ -4058,6 +4066,63 @@ function cheer(f, dt) { // đứng ngoài vòng hò hét
   else { if (f.state !== 'idle') f.set('idle'); f.vel.multiplyScalar(Math.exp(-15 * dt)); f.turnToward(to.negate(), dt, 6); }
 }
 const BATTLE_LEN = 1.5;
+// ---- bản 116: tay đôi gọn – mỗi bên 10 người đứng xem; trùm ra sớm, hất vây, thanh giáp; ném địch; bụi/tia; khung giới thiệu tướng ----
+function duelTrim() {
+  const B = W.bounds, cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2, L = battle.longF;
+  const ours = fighters.filter((f) => f.team === 0 && !f.isPlayer && f !== L).sort((a, b) => (b.hero - a.hero) || (b.lt - a.lt));
+  ours.slice(10).forEach((f) => { f.remove(); fighters.splice(fighters.indexOf(f), 1); });
+  ours.slice(0, 10).forEach((f, i) => { const a = (i + .5) / 10 * Math.PI, x = cx + Math.cos(a) * 8.2, z = cz + Math.sin(a) * 5.4 + (Math.abs(Math.cos(a)) < .3 ? 1.2 : 0);
+    f.pos.set(x, 0, z); f.face = Math.atan2(cx - x, cz - z); f.team = 2; f.spec = 1; f.ownSpec = 1; f.vel.set(0, 0, 0); f.set('idle'); battle.spec && battle.spec.push(f); });
+  battle.reserve = 0; battle.resQ = []; battle.heroRes = []; battle.ltRes = []; battle.subs = [];
+}
+const earlyBossOk = () => { const c = battle.cls; return !battle.hub && !c.duelOnly && !c.inv && !c.tdEnd && !c.def && c !== LONG && c !== FINAL && battle.q0 >= 12 && !(battle.goal && ['line', 'cap', 'chase', 'bar', 'gate'].includes(battle.goal.k)); };
+function bossArmStep(dt) {
+  const b = battle.bossF; if (!b || b.dead) return;
+  if (b.gMax == null && !battle.cls.duelOnly && !battle.td) { b.gMax = b.gArm = Math.round(b.maxHp * .45); b.gRegen = 0; } // giáp ≈ 45% máu
+  if (b.gMax && b.gArm <= 0 && b.gRegen > 0 && (b.gRegen -= dt) <= 0) { b.gArm = b.gMax; popup(b.pos.clone().setY(2.8), 'GIÁP HỒI!', 'blk'); }
+  if (b.gMax) { const el = $('armFill') || (() => { const d = document.createElement('div'); d.className = 'bar'; d.style.cssText = 'height:7px;margin-top:3px'; d.innerHTML = '<i id="armFill" style="display:block;height:100%;background:linear-gradient(#bfe4ff,#4a8ad8)"></i>'; $('bossBar').appendChild(d); return $('armFill'); })();
+    el.style.width = Math.max(0, b.gArm / b.gMax * 100) + '%'; el.parentNode.style.display = ''; }
+  else if ($('armFill')) $('armFill').parentNode.style.display = 'none';
+  // hất vây: ≥4 người phe mình quây sát → báo trước 0.6 s rồi hất văng
+  if (b.shoveT > 0) { if ((b.shoveT -= dt) <= 0) { b.shoveM && scene.remove(b.shoveM); b.shoveM = null; shake = Math.max(shake, .5); sfx('heavy'); popup(b.pos.clone().setY(2.8), 'HẤT VĂNG!', 'big'); fxDust(b.pos.x, b.pos.z, 18);
+      for (const f of fighters.slice()) if (f.team === 0 && !f.dead && f.state !== 'down' && f.pos.distanceTo(b.pos) < 3.4) f.takeHit({ dmg: 9, kb: 11, stun: .9, knock: !f.hero && !f.isPlayer, heavy: true, unblock: true }, b); }
+    else if (b.shoveM) b.shoveM.material.opacity = Math.sin(b.shoveT * 30) > 0 ? .6 : .25; return; }
+  if ((b.shoveCd = (b.shoveCd || 4) - dt) > 0 || !['idle', 'walk', 'hit'].includes(b.state)) return;
+  const n = fighters.filter((f) => f.team === 0 && !f.dead && f.state !== 'down' && f.pos.distanceTo(b.pos) < 2.8).length;
+  if (n >= 4) { b.shoveCd = 6; b.shoveT = .6; b.set('idle'); b.stun = 0; b.say(pick(['CÚT RA!', 'Tránh hết ra!', 'Đông thì sao?!']), true); b.shoveM = mkRingAt(b.pos.x, b.pos.z); b.shoveM.scale.setScalar(1.1); }
+}
+function throwTry(p) { // Phong (tay không) tóm một tên lính ngay trước mặt, quăng vào đám đông
+  const e = fighters.filter((f) => f.team === 1 && !f.dead && f.state !== 'down' && !f.boss && !(f.lt && f.hp > f.maxHp * .5) && f.pos.distanceTo(p.pos) < 2.2).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos))[0];
+  if (!e) return false;
+  if ((p.thrCd || 0) > performance.now()) return false; p.thrCd = performance.now() + 1500;
+  p.faceToward(e); p.set('idle'); p.startAttack('p3'); const dir = e.pos.clone().sub(p.pos).setY(0).normalize();
+  e.takeHit({ dmg: 14, kb: 15, stun: 1, knock: true, heavy: true, unblock: true }, p); e.thrown = { t: .55, hit: new Set([e]) };
+  popup(e.pos.clone().setY(2.4), 'QUĂNG!', 'big'); shake = Math.max(shake, .3); sfx('heavy'); return true;
+}
+function throwStep(dt) {
+  for (const e of fighters) { const T = e.thrown; if (!T) continue; T.t -= dt; if (Math.random() < .5) fxDust(e.pos.x, e.pos.z, 2);
+    for (const f of fighters) if (f.team === 1 && !f.dead && f.state !== 'down' && !T.hit.has(f) && f.pos.distanceTo(e.pos) < 1.3) { T.hit.add(f); f.takeHit({ dmg: 8, kb: 7, stun: .8, knock: !f.boss, heavy: true, unblock: true }, player); popup(f.pos.clone().setY(2.2), 'NGÃ DÂY CHUYỀN!', 'blk'); }
+    if (T.t <= 0) e.thrown = null; }
+}
+const FXP = [], FX_GEO = new THREE.BoxGeometry(1, 1, 1), FX_MAT = {};
+function fxBurst(x, y, z, col, n, spd, life, size) {
+  if (FXP.length > 260) return; const mat = FX_MAT[col] ||= new THREE.MeshBasicMaterial({ color: col });
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(FX_GEO, mat); m.position.set(x, y, z); m.scale.setScalar(size); scene.add(m);
+    FXP.push({ m, v: new THREE.Vector3(rand(-1, 1), rand(.2, 1.2), rand(-1, 1)).normalize().multiplyScalar(spd * rand(.5, 1)), t: life, t0: life, s: size, g: 9 }); }
+}
+function fxDust(x, z, n) { if (FXP.length > 260) return; const mat = FX_MAT.dust ||= new THREE.MeshBasicMaterial({ color: 0xc8b89a });
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(FX_GEO, mat), a = rand(0, 6.28); m.position.set(x + Math.cos(a) * .3, .15, z + Math.sin(a) * .3); m.scale.setScalar(rand(.18, .32)); scene.add(m);
+    FXP.push({ m, v: new THREE.Vector3(Math.cos(a) * rand(1, 2.5), rand(.3, 1), Math.sin(a) * rand(1, 2.5)), t: .6, t0: .6, s: m.scale.x, g: 1, grow: 1 }); } }
+function fxStep(dt) {
+  for (let i = FXP.length - 1; i >= 0; i--) { const P = FXP[i]; P.t -= dt; if (P.t <= 0) { scene.remove(P.m); FXP.splice(i, 1); continue; }
+    P.v.y -= P.g * dt; P.m.position.addScaledVector(P.v, dt); if (P.m.position.y < .05) { P.m.position.y = .05; P.v.multiplyScalar(.6); }
+    const k = P.t / P.t0; P.m.scale.setScalar(P.s * (P.grow ? 1 + (1 - k) * 1.2 : k)); }
+}
+function ltCard(name, sub, col) { // khung giới thiệu tướng (không dừng trận): trượt vào góc trái 1.6 s
+  let el = $('ltCard'); if (!el) { el = document.createElement('div'); el.id = 'ltCard'; el.style.cssText = 'position:fixed;left:0;top:38%;padding:8px 22px 8px 16px;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,0));color:#fff;font:bold 22px monospace;transform:translateX(-110%);transition:transform .25s;pointer-events:none;z-index:30;border-left:6px solid'; document.body.appendChild(el); }
+  el.innerHTML = `${name}<div style="font-size:13px;opacity:.85;font-weight:normal">${sub}</div>`; el.style.borderLeftColor = col; el.style.transform = 'translateX(0)';
+  clearTimeout(el._t); el._t = setTimeout(() => { el.style.transform = 'translateX(-110%)'; }, 1600);
+}
 // ---- bản 115: diễn biến giữa trận (1–2 lần mỗi trận lớn, ngẫu nhiên): tướng địch mới dẫn quân tới · lính mình bị vây cần giải cứu · địch đánh vòng sau lưng ----
 function midEvStep(dt) {
   const B = battle, c = B.cls; if (!B || B.over || B.hub || c.duelOnly || c.def || B.duel || B.phase === 2 || B.openT > 0 || B.q0 < 10) return;
@@ -4091,6 +4156,7 @@ const COMBO_N = { tung: 'Song Quyền Phá Trận', khoa: 'Kính Vỡ Liên Hoà
 function comboMate() { return fighters.filter((f) => f.team === 0 && f.hero && !f.isPlayer && !f.dead && f.state !== 'down' && f.pos.distanceTo(player.pos) < 4.5).sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0]; }
 function comboStep(dt) {
   const B = battle; if (B.hub || !player.alive) return; const h = comboMate(), was = (B.cmb || 0) >= 100;
+  if (!save.tipThrow && B.openT <= 0 && (B.tipT = (B.tipT || 0) + dt) > 12) { save.tipThrow = 1; banner('💡 Mẹo: giữ ĐỠ (L) + ĐẤM (J) sát một tên lính → QUĂNG nó vào đám đông, ngã dây chuyền!', 3.2); }
   if (h) B.cmb = Math.min(100, (B.cmb || 0) + dt * (['attack'].includes(player.state) || ['attack'].includes(h.state) ? 5 : 2.2));
   if (!was && B.cmb >= 100) { banner('🤝 CHIÊU PHỐI HỢP SẴN SÀNG – đứng gần tướng, bấm U', 2); sfx('special'); }
 }
@@ -4353,7 +4419,7 @@ function stepBattle(dt) {
   if (!battle.over && battle.phase !== 2 && !battle.hub && !battle.duel) {
     enemyCap();
     if (battle.flankOn && !battle.flank && battle.q0 >= 8 && battle.queue <= battle.q0 * .6) { battle.flank = true; flank(); }
-    midEvStep(dt); comboStep(dt);
+    midEvStep(dt); comboStep(dt); throwStep(dt); bossArmStep(dt);
     if (battle.hire && battle.hire.n < 2 && battle.queue <= battle.q0 * battle.hire.at[battle.hire.n] && !battle.over) hireWave();
     if (!battle.lt && battle.queue <= battle.q0 / 2) { // giữa trận: 2 phó tướng ra mặt
       battle.lt = true; spawnLt(battle.cls, 0); spawnLt(battle.cls, 1);
@@ -4369,6 +4435,10 @@ function stepBattle(dt) {
     if (battle.wave === 1) { battle.w1T += dt; if (battle.queue <= battle.q0 * .5 && (alive <= 2 || battle.w1T > 80)) invWave2(); }
     if (battle.fw) finWave(dt);
     const gup = !!battle.gate && !battle.gate.down, hold = (gup && alive >= fighters.filter((f) => f.team === 0 && !f.dead).length * .9) || (GL && GL.k === 'wave' && GL.sp >= GL.per && GL.i < GL.n), gk = gup || (GL && GL.k === 'stair' && GL.g.some((f) => !f.dead)) || (GL && GL.k === 'cap' && !GL.all);
+    if (!battle.bossF && !gk && !battle.bossEarly && earlyBossOk() && battle.queue <= battle.q0 * .35) { // bản 116: đầu gấu ra sớm kèm cận vệ ★★, lúc trên sân vẫn còn lính
+      battle.bossEarly = true; const c = battle.cls; spawnBoss(c, ...bp(0, -10)); battle.forceStar = 2; for (let i = 0; i < 7; i++) spawnMember(); battle.forceStar = 0;
+      for (const f of fighters) if (f.team === 1 && f.fstar === 2 && !f.guardOf) { f.guardOf = battle.bossF; f.pos.set(battle.bossF.pos.x + rand(-2.5, 2.5), 0, battle.bossF.pos.z + rand(-2, 2)); }
+      bossIntro(c); banner(`${c.boss.toUpperCase()} DẪN CẬN VỆ RA TRẬN!`, 2.2); }
     if (battle.queue > 0 && alive < battle.maxAlive && !hold && !(battle.wave === 1 && battle.queue <= battle.q0 * .5)) { spawnMember(); battle.queue--; if (GL && GL.k === 'wave') GL.sp++; }
     else if (battle.queue <= 0 && !battle.bossF && !gk && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
       if (alive) { // chống kẹt: vài đàn em trốn mãi không hạ được thì cho bỏ chạy luôn
@@ -6019,8 +6089,7 @@ function roadCine(c) { // đường tới trường: cả đội đi dọc phố
 }
 function specRing(c) { // tay đôi: đàn em trường đó đứng vòng quanh xem
   const B = W.bounds, cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2; battle.spec = [];
-  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + .2, x = cx + Math.cos(a) * 8.2, z = cz + Math.sin(a) * 5.4;
-    if (z > cz + 3 && Math.abs(x - cx) < 3.5) continue; // chừa lối cho Phong
+  for (let i = 0; i < 10; i++) { const a = Math.PI + (i + .5) / 10 * Math.PI, x = cx + Math.cos(a) * 8.2, z = cz + Math.sin(a) * 5.4; // bản 116: 10 người phe địch đứng nửa vòng phía trên
     const f = new Fighter({ team: 2, st: MEMBER, x, z, face: Math.atan2(cx - x, cz - z), look: memberLook(c) }); f.spec = 1; battle.spec.push(f); }
 }
 function duelCine(c) {
@@ -6263,10 +6332,11 @@ function gdxEndCine(done) { // cả quận quy phục: Hổ quỳ, đàn em bỏ
   if (player.pos.distanceTo(at) > 5 || player.pos.distanceTo(at) < 2) player.pos.copy(at).addScaledVector(dir, 3.2);
   const cl = new Fighter({ team: 2, st: MEMBER, x: at.x, z: at.z, face: Math.atan2(dir.x, dir.z), look: bossLook(c) }); cl.g.scale.copy(b.g.scale); cl.set('down');
   b.g.visible = false; if (b.p.shadow) b.p.shadow.visible = false; show('bossBar', false); player.faceToward(cl); player.set('idle');
-  const side = new V3(-dir.z, 0, dir.x), sp = fighters.filter((f) => (f.spec || (f.team === 1 && f !== b)) && !f.dead), sticks = [];
+  const side = new V3(-dir.z, 0, dir.x), sp = fighters.filter((f) => ((f.spec && !f.ownSpec) || (f.team === 1 && f !== b)) && !f.dead), sticks = [];
   const sch = [['HẮC LONG', BAND], ...CAMP.filter(allied).map((S) => [S.s.replace(/^(THPT |Trường nghề )/, '').toUpperCase(), S.col])];
   const pg = new THREE.Group(); pg.visible = false; ROOF.winG.add(pg);
   const flags = sch.map(([t, col], i) => { const x = -1.5 + i * 2.3; box(.12, 6.5, .12, 0x444444, x, 3.25, -14.4, pg); const f = plane(1.8, 1, pixTex(120, 66, (g) => { g.fillStyle = hex(col); g.fillRect(0, 0, 120, 66); g.font = 'bold 30px monospace'; const fs = Math.min(30, 30 * 108 / g.measureText(t).width) | 0; g.font = `bold ${fs}px monospace`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 60, 34); }), x + .95, 1, -14.38, pg); f.material.side = THREE.DoubleSide; return f; });
+  for (const f of fighters) if (f.ownSpec) { f.team = 0; f.spec = 0; }
   const al = fighters.filter((f) => f.team === 0 && !f.dead && !f.isPlayer), goal = new V3(clamp(player.pos.x, -3, 3), 0, 12.6);
   const fin = () => { ROOF.gdFlag.position.y = 1; pg.visible = true; flags.forEach((f) => { f.position.y = 5.9; }); unfist(); done(); };
   cinePlay([
@@ -8107,7 +8177,7 @@ function frame(now) {
   else if (mode === 'base') stepBase(dt);
   else if (mode === 'battle') stepBattle(dt);
   else for (const f of fighters) f.pose(dt);
-  updateCamera(dt);
+  fxStep(dt); updateCamera(dt);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
@@ -8145,7 +8215,7 @@ function frame(now) {
 
 enterHub();
 requestAnimationFrame(frame);
-window.__game = { FIELD, fieldFor, fieldPaint, get fieldNow() { return fieldNow; }, get camFly() { return camFly; }, CH, chOn, chView, chJump, chEnter, chCap, chCheck, chAskOpen, chOver, chYearEnd, chInit, tutOffer, endDay, get ydRaw() { return yDay(); }, get ldRun() { return ldRun; }, pheNameBox, phName, occStep, get occN() { return occOn.size; }, get occList() { return occList; }, joinClass, get sneak() { return sneak; }, sneakStart, sneakStep, toggleSolo, scaleEvTick, callWing, wingList, cycleOrder, hubScale, hoiEvTick, hoiSpots, hoiCoup, hoiLose, facWar, facWarEnd, brawlMenu, heistMenu, satMenu, tlParty, facLeader, hoiLock, softPath, diploMenu, startHubFight, tlDemand, classState, finalOpen, openBoard, persist, hoiInfo, hitTick, hitAny, hitOn, openMap, closeMap, stageSetup, spawnLife, areaAt, get HUB() { return HUB; }, get hubFight() { return hubFight; },
+window.__game = { earlyBossOk, throwTry, FIELD, fieldFor, fieldPaint, get fieldNow() { return fieldNow; }, get camFly() { return camFly; }, CH, chOn, chView, chJump, chEnter, chCap, chCheck, chAskOpen, chOver, chYearEnd, chInit, tutOffer, endDay, get ydRaw() { return yDay(); }, get ldRun() { return ldRun; }, pheNameBox, phName, occStep, get occN() { return occOn.size; }, get occList() { return occList; }, joinClass, get sneak() { return sneak; }, sneakStart, sneakStep, toggleSolo, scaleEvTick, callWing, wingList, cycleOrder, hubScale, hoiEvTick, hoiSpots, hoiCoup, hoiLose, facWar, facWarEnd, brawlMenu, heistMenu, satMenu, tlParty, facLeader, hoiLock, softPath, diploMenu, startHubFight, tlDemand, classState, finalOpen, openBoard, persist, hoiInfo, hitTick, hitAny, hitOn, openMap, closeMap, stageSetup, spawnLife, areaAt, get HUB() { return HUB; }, get hubFight() { return hubFight; },
   get player() { return player; }, get fighters() { return fighters; }, get mode() { return mode; }, get W() { return W; }, ROOF, OUTW, cal, calStory, calView, yearTitle, get yDay() { return yDay(); }, closedNow, setTime, passHalf, get timeTxt() { return timeTxt(); },
   get battle() { return battle; }, renderer, scene, softPath, facLeader, get save() { return save; }, get alumMeet() { return alumMeet; }, alumToday, nemMenu, gdxStart, gdxAllies, gdxDue, gdxTell, gdxMeet, gdxMeetDue, gdxBosses, gdxRole, get gdxK() { return gdxK; }, get cs() { return cs; }, get shot() { return shot; }, shotEnd, flashEnd, campGo, outCls, finOpen, allyN, campMenu, roadMenu, ROADS, CAMP, CAMP_FIN, nemToday, albumView, respMenu, gwMenu, gwCls, openSelect, gbBoss, gbInfo, gbDone, gbTick, gbDaily, updateDecor, doorPrompt, CLASSES, CLS_ALL, HOME, D_DOORS, succCreate, homeRm, startBattle, alumChat, yearEnd, doors: HUB.doors, facMenu2, factionMenu, facTick, antiTick, baoMenu, baoFinish, tutOffer, vasTick, vassalMenu, councilStart, taxMenu, vasOrder, finalOpen, allyClsN, LONG, get classStateL() { return classState(LONG); }, facWar, raidTick2: () => raidTick(), wellMenu, councilEar, fadeFloors, shopMenu, uniMenu, uniPick, stepAlley, levelStep, startHubFight, finishHubFight, enterHub, get lootMesh() { return lootMesh; }, tryDoor, finishBattle, enterBase, enterHome, factionTick, invTick, passSlot, timeMenu, chatStart, endDay, homeAsk, gradEnding, remapIds, yearEnd, yearTick, yearInfo, hkMenu, hkCls, applyYear, sqMenu, get hkRing() { return hkRing; }, injure, injTick, grudgeMenu, grudgePick, grudgeSend, heroFit, nearHelpers, roadMenu, streetHub, get streetLts() { return streetLts; }, ROADS, outPaint, bagMenu, guardDrill, heroDaily, supplyTick, ambMenu, ambPick, ambSend, rivalAmb, campNext, ambCls, campMenu, campGo, outCls, get OUTW() { return OUTW; }, clsTick, creqStart, disputeMenu, partyMenu, baseDoorMenu, invBossDuel, favorStart, fhelpTick, dayTick, invMenu, invStart, invWave2, zoneBlock, openSkills, postsMenu, homeUpMenu, startTrain, openFund, raidTick, stuTick, students: () => stuNpcs, npcMenu2: (f) => npcMenu(f), get baseCls() { return baseCls; }, mainGoal, get goalArrow() { return goalArrow; }, get crowdK() { return crowdK; }, setCrowd: (k) => { crowdK = k; }, chainFirst, clsStage, get chainAcc() { return chainAcc; }, get chainStay() { return chainStay; }, openRep, closeRep, repTasks, creqGive, talkNext, npcMenu, openRank, rankList, startHubFight, rebuildHub, startDuel, duelFoe, diploMenu, accuseMenu, diploTick, moleTurn, openBoard, startBattle, CLASSES, facMenu, lifeG, updateDecor, dojoMenu, FINAL, FINAL_DOOR, openSelect, get desks() { return ARENA.desks; },
 };
