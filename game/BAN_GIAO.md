@@ -935,6 +935,16 @@ Người dùng chọn: quân số ngang nhau · địch khôn hơn · đầu g�
 - Chống kẹt thêm: lách 2 lần vẫn kẹt → tạm bỏ mục tiêu đó 4 s (`skipT`).
 - Bot152/161/162: 8 khu + 5 trận lớp không kẹt; quân ta/địch trung bình 16.7/19.1 (10B), 16.8/28.9 (12A, trận thủ lĩnh có cận vệ), 20.5/12.8 (11C – trận "toàn phe ra quân"); có tay đôi tướng và banner thắng/thua.
 
+## 112. Trận trường ngoài & GDTX theo chuẩn 111
+
+Bot đo trước khi sửa: màn PHÁ CỔNG và GẦM CẦU quân ta ~35 / địch ~11 (cổng còn đứng thì địch không ra thêm); GDTX màn 1, 3 địch gấp đôi (giữ nguyên theo ý người chơi).
+- **Ngang quân ở màn cổng/rào**: khi cổng/rào tôn chưa đổ, địch vẫn ra thêm (phía trong cổng) tới ~90% quân ta (`hold` trong vòng lặp trận). Sau khi đổ cổng: tỉ lệ 1 như cũ. Đo lại: cổng 35/24.5, gầm cầu 34/23.5.
+- **Sân trường ngoài rộng hơn ~25%**: dãy nhà hai bên lùi từ x ±22.5 → ±27.5, sàn 40 → 50, nhà chính 40 → 50, rào cổng, cây, cột bóng rổ, tường đá Thiết Lĩnh, rào tôn GDTX, mái xưởng Kỹ Thuật dời theo. Khung đánh: cổng ±24.5 (z 5.4–24.6), sân ±24.5, nhà chính ±19, GDTX đường tàu ±23.5 × 24, gầm cầu/sân trung tâm ±23.8. Hành lang GDTX và sân thượng giữ nguyên (hẹp là chủ ý).
+- **Mỗi trường một chất** (`OUT_TR`, áp trong `Fighter` cho lính + phó tướng địch): Bến Sông né +14% và nhanh hơn 12%; Kỹ Thuật đánh mạnh ×1.18; Thiết Lĩnh máu ×1.25, đỡ +12%; Cầu Sắt thêm 35% cầm gậy; GDTX ×1.06 sức đánh.
+- **Phó tướng có tên** (`OUT_LT`): thay "Phó tướng THPT X" bằng tên riêng từng trường (Tú "Lưới Cá", Mạnh "Bánh Răng", Tý "Gạch Ống"…), ra sân hô khiêu khích; vẫn vào thách tay đôi tướng mình như bản 111.
+- **Tướng GDTX ra chiêu rõ hơn** (`genStep`): hồi chiêu 7–9.5 s → 5–7 s, nhắm cả tướng/quân mình khi Phong ở xa (trước chỉ nhắm Phong trong 11 m), lần đầu hiện banner giải thích chiêu (quét gậy / lao húc / ném chai / gọi vây).
+- Bot: bot164 (đo trước), bot165 (đo sau) không lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
