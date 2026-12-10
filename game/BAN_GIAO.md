@@ -919,6 +919,22 @@ Người dùng chọn: dùng luôn sân trường · chỗ hẹp đánh chật t
   - `gdxTold` (biến chạy, không lưu): nghe Kính kể rồi thì không hiện lại lời mời / banner "lại gần hỏi chuyện"; xoá ở `gdxAfter`. Tải lại trang giữa chừng vẫn hỏi lại được.
 - Bot160: bấm J liên tục suốt đoạn sau "HIỆN TẠI" → thoại, cõng Kính, phòng y tế, bảng "TRƯỜNG TAN HOANG" đều chạy, không lỗi.
 
+## 111. Khó hơn, tướng nổi bật, khung đánh cả khu
+
+Người dùng chọn: quân số ngang nhau · địch khôn hơn · đầu gấu/phó tướng trâu hơn · tướng mạnh hơn hẳn lính · tướng dẫn đội · tướng địch đối đầu tướng ta · mở khung đánh ra cả khu. (Có chọn "khác" nhưng không ghi nội dung.)
+
+- Quân số: `enemyCap` trận lớp `ratio` .8 → 1 (địch = 4 + quân ta). Chỗ chật: địch luôn được ít nhất nửa chỗ (`area/m2 × .5`).
+- `Fighter` constructor (khi `inFight`, trừ spar/dojo/tut/flash; `st` giờ là bản sao):
+  - tướng ta (`hero`, không phải Phong): máu ×1.6, sức đánh ×1.35, thủ ×1.15, to ×1.1, vòng sáng vàng dưới chân (`halo`).
+  - đầu gấu, phó tướng địch: máu ×1.5, sức đánh ×1.2; phó tướng địch có vòng sáng đỏ.
+  - lính địch: né, đỡ ×1.5 + 5% (tối đa 50%).
+- Địch khôn: `smartFoe` (trong `assignTargets`) ưu tiên người dưới 40% máu (−3 m) và Phong (−1.5 m); mỗi đứa cùng đánh một người được giao một góc vây `flankA` (0, ±66°, ±132°, 180°) và vòng sang góc đó trước khi áp sát (`controlAI`).
+- Tay đôi tướng (`stepDuels`, `battle.mini`): mỗi 6–9 s phó tướng địch đi tìm tướng ta gần nhất trong 14 m (80%), có thoại khiêu khích, quay chậm. Tướng ta thắng → sĩ khí địch −15, ta +10, `hype(tướng)`; thua → ngược lại.
+- Tướng dẫn đội: `hype(h)` = tướng và lính cùng đội (`f.sq === heroId`) đánh mạnh hơn 25% trong 8 s (`hypeT`, tính trong vòng `buff`); cũng kích hoạt khi tướng ta hạ đầu gấu/phó tướng ngoài tay đôi. Lính bám tướng đội chặt hơn (điểm khoảng cách ×.6).
+- Khung đánh: `fightArea(box)` (cạnh `areaAt`) = `HUB_RECTS` cắt theo khu `AREAS` chứa tâm trận + khung cũ (`bounds.box`). Dùng ở `startHubFight0` (trừ sân thượng, gdx, flash, dojo) và `startBattle` (trận trong sân). Người xem (`hubCrowd`) đứng quanh khung cũ cách 2.6–3.8 m; quân tiếp viện (`eSpot`) và quân giúp (`helpQ`) vẫn ra ở khung cũ.
+- Chống kẹt thêm: lách 2 lần vẫn kẹt → tạm bỏ mục tiêu đó 4 s (`skipT`).
+- Bot152/161/162: 8 khu + 5 trận lớp không kẹt; quân ta/địch trung bình 16.7/19.1 (10B), 16.8/28.9 (12A, trận thủ lĩnh có cận vệ), 20.5/12.8 (11C – trận "toàn phe ra quân"); có tay đôi tướng và banner thắng/thua.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
