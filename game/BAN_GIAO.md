@@ -899,6 +899,17 @@ Người dùng chọn: quân tự do khắp sân · bỏ 3 kiểu chạy (SỢ! 
   - hạ đầu sỏ có `cmd`: `backOff(1)` thay vì chạy 99 giây.
 - Lính máu < 25% vẫn lùi về sau lưng Phong băng bó (cơ chế cũ, `fallT`).
 
+## 109. Đánh ngay trong trường (bỏ map trận riêng)
+
+Người dùng chọn: dùng luôn sân trường · chỗ hẹp đánh chật thật, chỉ sửa chỗ kẹt · học sinh dạt ra đứng xem · giữ đoạn bay ngắn.
+
+- `FIELD_ON = false` (cạnh `FLD_NO`): `startHubFight0` và `startBattle` không còn `setWorld(FIELD)`; chạy lại nhánh đánh trong HUB cũ (khung `HUB.bounds` theo khu, `PLACE`). Code FIELD (mục 104) giữ nguyên để bật lại nếu cần.
+- `hubCrowd(B, n=12)` (cạnh `scatterCivs`): học sinh đứng ngay ngoài mép khung đánh (cách 1.1 m / 2.2 m), chỉ đặt ở chỗ đi được (`HUB_RECTS`) và không đè vật cản; thay vòng 14 người cũ và `fieldCrowd`. Không dùng cho gdx, flash, dojo, sân thượng.
+- `flyStep`: lướt 0.5 giây, không tối màn; xong giữ máy quay tại chỗ (`camPos.copy(camera.position)`) cho mượt.
+- Chống kẹt chung (`Fighter.update` + `controlAI`): người đang đi trong trận mà quãng đi thật mỗi 0.5 s < 25% tốc độ trong 2 lần liền → thử 8 hướng, chọn hướng trống (1 m và 2 m) gần đích nhất (cộng điểm nếu cùng hướng lần lách trước), lách `0.4 + 0.5×số lần` giây (tối đa 2.4). Không lối nào: địch bỏ mục tiêu.
+- `PLACE` căng tin (10A, 11C): tâm z -38.3, nửa sâu 3.6 → mép nam -41.9 sát hàng quầy, bỏ khe hẹp sau quầy hay nhốt người.
+- Bot152: 8 khu + 5 trận lớp đều ở HUB, 12 người xem, không kẹt (còn 1 điểm chen đông thoáng qua giữa căng tin). Bot149: các trận nhiệm vụ vẫn xong và về trường.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).

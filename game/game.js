@@ -1174,10 +1174,9 @@ function flyTo(at, go) {
   mode = 'fly'; setHud(null); show('prompt', false); show('npcMenu', false); camFly = { t: 0, p: new V3(at.x, 0, at.z), from: camera.position.clone(), look: camLook.clone(), go };
 }
 function flyStep(dt) {
-  const F = camFly; F.t += dt; const k = Math.min(1, F.t / 1.05), e = k * k * (3 - 2 * k);
+  const F = camFly; F.t += dt; const k = Math.min(1, F.t / .5), e = k * k * (3 - 2 * k); // lướt nhanh 0.5 giây, không tối màn
   camera.position.lerpVectors(F.from, new V3(F.p.x, 5.5, F.p.z + 6.5), e); camera.lookAt(F.look.clone().lerp(new V3(F.p.x, 1, F.p.z), e));
-  const el = fadeEl(); el.style.transition = 'none'; el.style.opacity = clamp((F.t - .75) / .35, 0, 1);
-  if (F.t >= 1.12) { camFly = null; F.go(); if (player) { camPos.set(player.pos.x, 13, player.pos.z + 16); camLook.copy(player.pos); } fadeFrom(); }
+  if (F.t >= .5) { camFly = null; F.go(); camPos.copy(camera.position); camLook.set(F.p.x, 1, F.p.z); }
 }
 function buildThemes() { // mỗi trường một khung cảnh: thùng/pallet đạp vỡ được, vũng nước/dầu trơn, vật cản tạo lối hẹp
   const G = OUTW.group; OUTW.base = OUTW.colliders.slice(); OUTW.themes = {};
@@ -2269,6 +2268,19 @@ class Fighter {
       if (B.rects) { if (!this.fl) clampRects(this.pos, B.rects); if (W === HUB) levelStep(this); }
       else { this.pos.x = clamp(this.pos.x, B.x0, B.x1); this.pos.z = clamp(this.pos.z, B.z0, B.z1); }
     }
+    if (!this.isPlayer && this.state === 'walk' && inFight() && !this.detour) { // đi mà không nhích được (góc quầy, bồn cây…): lách sang ngang
+      const v = Math.hypot(this.vel.x, this.vel.z), K = this.skp || (this.skp = { x: this.pos.x, z: this.pos.z, t: 0 });
+      if ((this.dnT = (this.dnT || 0) - dt) <= 0) this.dn = 0;
+      if ((K.t += dt) >= .5) { const net = Math.hypot(this.pos.x - K.x, this.pos.z - K.z); this.blk = v > 1 && net < v * .5 * .25 ? (this.blk || 0) + 1 : 0; K.x = this.pos.x; K.z = this.pos.z; K.t = 0; } // đo quãng đi thật mỗi nửa giây
+      if (this.blk >= 2) { this.blk = 0; const dx = this.vel.x / v, dz = this.vel.z / v, P = this.pos, r = this.radius + .05, pd = this.pdet;
+        const free = (x, z) => (B.rects ? B.rects.some((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) : x > B.x0 && x < B.x1 && z > B.z0 && z < B.z1) && !W.colliders.some((c) => Math.hypot(c.x - x, c.z - z) < c.r + r);
+        let best = null, bs = -9;
+        for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, ux = Math.cos(a), uz = Math.sin(a), dot = ux * dx + uz * dz; if (dot > .9) continue;
+          if (!free(P.x + ux, P.z + uz) || !free(P.x + ux * 2, P.z + uz * 2)) continue;
+          const sc = dot + (pd ? (ux * pd[0] + uz * pd[1]) * .6 : 0); if (sc > bs) { bs = sc; best = [ux, uz]; } }
+        if (best) { this.dn = (this.dn || 0) + 1; this.dnT = 3; this.pdet = best; this.detour = { x: best[0], z: best[1], t: Math.min(2.4, .4 + .5 * this.dn) }; }
+        else if (this.target && this.team === 1) this.target = null; } // không lối nào: bỏ mục tiêu, chọn người khác
+    }
     this.pose(dt);
   }
 
@@ -2587,6 +2599,10 @@ function controlAI(f, dt) {
     const g = { x: f.runTo[0], z: f.runTo[1] }, wp = via(f, g), tx = wp ? wp[0] : g.x, tz = wp ? wp[1] : g.z, v = new V3(tx - f.pos.x, 0, tz - f.pos.z);
     if ((!wp && v.length() < 1.2) || f.runT <= 0) { f.runTo = null; bossRally(f); }
     else { if (f.state !== 'walk') f.set('walk'); v.normalize(); f.vel.copy(v).multiplyScalar(f.speed * 1.5); f.turnToward(v, dt); return; }
+  }
+  if (f.detour) { // đang lách vòng vật cản
+    if ((f.detour.t -= dt) > 0) { if (f.state !== 'walk') f.set('walk'); const d = new V3(f.detour.x, 0, f.detour.z); f.vel.copy(d).multiplyScalar(f.speed); f.turnToward(d, dt); return; }
+    f.detour = null;
   }
   const tgt = f.target;
   if (!tgt) {
@@ -3141,6 +3157,7 @@ function luuBut(Y, st, lines, done) { // lưu bút cuối năm: số liệu năm
     `<div style="text-align:left;line-height:1.6;margin-bottom:10px">${lines.map(([n, x]) => `✍ <b>${n}</b>: "${x}"`).join('<br>') || '<i>Chưa ai theo phe để viết lưu bút.</i>'}</div>` + albumHTML(Y - 1);
   ovBox(`📖 LƯU BÚT NĂM HỌC THỨ ${Y}`, html, done);
 }
+const FIELD_ON = false; // bản 109: đánh ngay trong trường, không dùng map trận riêng (FIELD) nữa
 const FLD_NO = ['bao4', 'gdx', 'flash', 'dojo']; // các trận giữ nguyên chỗ cũ
 function startHubFight(kind, arg, at) { // vào map trận: máy quay bay tới chỗ đánh rồi chuyển cảnh
   if (W === HUB && !FLD_NO.includes(kind) && mode !== 'battle' && !camFly && player && !window.__noFly) { flyTo(at || player.pos, () => startHubFight0(kind, arg, at)); return; }
@@ -3154,7 +3171,7 @@ function startHubFight0(kind, arg, at) {
   let cx = kind === 'bao4' ? 0 : NX ? 48.8 : NB ? clamp(at.x, -53, 46) : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11); let cz = kind === 'bao4' ? 0 : NX ? clamp(at.z, -20, 12) : NB ? (at.x > 36.5 || at.x < -40 ? -38.6 : -38) : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 26.4 : clamp(at.z, -11, 9);
   hubReturn = { pos: new V3(cx, 0, ST ? cz : cz + 2), face: Math.PI };
   hubFight = true; HUB.bounds = NX ? { x0: 45.4, x1: 52.2, z0: cz - 8, z1: cz + 8 } : NB ? { x0: cx - 7, x1: cx + 7, z0: -46, z1: -30 } : AL ? { x0: 28.2, x1: 34.6, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 31.2 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
-  const FX = !FLD_NO.includes(kind) && fieldFor(at || new V3(cx, 0, cz));
+  const FX = FIELD_ON && !FLD_NO.includes(kind) && fieldFor(at || new V3(cx, 0, cz));
   if (FX) { setWorld(FIELD); const fx = fieldPaint(FX, hubScale(kind)); if (FX[0] === 'yard') { const B = FIELD.bounds; cx = clamp(cx, B.x0 + 6, B.x1 - 6); cz = clamp(cz, B.z0 + 5, B.z1 - 5); } else { cx = fx.cx; cz = fx.cz; } }
   const helpers = ['ambush', 'alley', 'escort'].includes(kind) && !(save.solo && kind !== 'escort') ? nearHelpers(at || new V3(cx, 0, cz), kind === 'alley' ? 1 : 0) : null;
   clearFighters(); popsEl.innerHTML = ''; show('prompt', false);
@@ -3162,10 +3179,7 @@ function startHubFight0(kind, arg, at) {
   hubRing = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.6, 48), new THREE.MeshBasicMaterial({ color: kind === 'spar' ? 0xffdf3a : 0xff3a2a, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false }));
   hubRing.rotation.x = -Math.PI / 2; hubRing.scale.y = .78; hubRing.position.set(cx, .05, cz); W.group.add(hubRing);
   if (AL || ST || RF || NX || NB || FX) hubRing.visible = false;
-  for (let i = 0; i < (AL || ST || RF || NX || NB || FX || kind === 'gdx' || kind === 'flash' ? 0 : 14); i++) { // đám đông đứng xem
-    const a = i / 14 * Math.PI * 2, x = cx + Math.cos(a) * 8.6, z = cz + Math.sin(a) * 6.8;
-    new Fighter({ team: 2, st: MEMBER, x, z, face: Math.atan2(cx - x, cz - z), look: Math.random() < .5 ? factionLook() : memberLook(pick(CLASSES)) });
-  }
+  if (!RF && !FX && !['gdx', 'flash', 'dojo'].includes(kind)) hubCrowd(HUB.bounds); // học sinh dạt ra mép đứng xem
   player = new Fighter({ ...playerOpts(), x: cx, z: ST ? cz + 1.5 : cz + 3, face: Math.PI });
   if (FX) fieldCrowd();
   const c = kind === 'favor' ? favCls(arg) : kind === 'bao2' ? thugCls({ school: 'Trung tâm GDTX Quận', col: 0x4a4a2a, style: 'bat' }) : kind === 'alley' ? thugCls((([school, col]) => ({ school, col, style: pick(RIVALS.styles) }))(pick(RIVALS.schools))) : kind === 'zone' ? CLASSES.find((x) => x.id === save.zones[arg]) : STU_KINDS.includes(kind) ? thugCls(kind === 'bully' ? save.stu.bully : null) : kind === 'spar' || kind === 'quest' ? ALL.find((x) => x.id === arg) : kind === 'rival' ? rivalCls(arg) : kind === 'press' ? thugCls({ school: arg.school, col: arg.col, style: arg.style }) : kind === 'aid' ? rivalCls(arg.R) : kind === 'mole' ? { ...LONG, id: 'HL', boss: 'Kẻ nội gián' } : kind === 'dojo' ? DOJO_CLS : kind === 'gdx' ? GDX_CLS() : arg;
@@ -3630,7 +3644,7 @@ const DOOR_IN = [HLX, HZ1 - 1]; // chỗ quân dự bị chạy vào (đầu hà
 const PLACE = { // đánh trên địa bàn của hội: Võ – khu thể thao, Quậy – hẻm sau/nhà xe, Thượng Lưu – căng tin/nhà đa năng
   '10B': ['SÂN BÓNG', -44, 6, 12, 7.5], '11B': ['NHÀ THỂ CHẤT', -48, -15, 11, 5.5], '12B': ['SÂN BÓNG', -44, 6, 12, 7.5],
   '10D': ['HẺM SAU', 31.1, -2, 2.2, 12], '11A': ['NHÀ XE', 48.8, -6, 3.5, 13], '12D': ['NHÀ XE · CỔNG SAU', 48.8, -2, 3.5, 14],
-  '10A': ['CĂNG TIN', 45, -38.6, 7.6, 3.9], '11C': ['CĂNG TIN', 45, -38.6, 7.6, 3.9], '12A': ['NHÀ ĐA NĂNG', -50, -36.8, 9.4, 4.8],
+  '10A': ['CĂNG TIN', 45, -38.3, 7.6, 3.6], '11C': ['CĂNG TIN', 45, -38.3, 7.6, 3.6], '12A': ['NHÀ ĐA NĂNG', -50, -36.8, 9.4, 4.8],
   '12C': ['PHỐ TRƯỚC CỔNG', 0, 26.6, 15, 4.4], '10C': ['VƯỜN SAU', -4, -38.5, 13, 8] };
 let bPlace = null, bFlip = false, flyOk = 0; // bFlip: địch tới từ phía +z (trường ngoài đánh vào cổng)
 const xz = ([x, z]) => ({ x, z });
@@ -3809,11 +3823,11 @@ function startBattle(c) {
   setWorld(c.out && !c.street ? (c.roof ? ROOF : OUTW) : c === LONG ? ROOF : c === FINAL || bPlace ? HUB : ARENA); playMusic(c === LONG || c === FINAL ? 'boss' : 'battle');
   if (W === ROOF) roofPaint(!!c.fin);
   hubFight = (!c.out || c.street) && (c === FINAL || !!bPlace); if (c.out && !c.street && !c.roof) { outPaint(c); OUTW.bounds = { x0: bPlace[1] - bPlace[3], x1: bPlace[1] + bPlace[3], z0: bPlace[2] - bPlace[4], z1: bPlace[2] + bPlace[4] }; show('prompt', false); }
-  let FXc = null; if (hubFight && !c.out) { const PL = !c.def && FLD_AT[c.id] && !c.inv && c !== FINAL; FXc = PL ? FLD_AT[c.id] : ['yard', c.inv ? 2 : 1, 0, 0]; setWorld(FIELD); const fx = fieldPaint(FXc, bigScale(c)); if (PL) { bPlace = fx.place; hubReturn = { pos: new V3(PLACE[c.id][1], 0, PLACE[c.id][2]), face: Math.PI }; } }
+  let FXc = null; if (FIELD_ON && hubFight && !c.out) { const PL = !c.def && FLD_AT[c.id] && !c.inv && c !== FINAL; FXc = PL ? FLD_AT[c.id] : ['yard', c.inv ? 2 : 1, 0, 0]; setWorld(FIELD); const fx = fieldPaint(FXc, bigScale(c)); if (PL) { bPlace = fx.place; hubReturn = { pos: new V3(PLACE[c.id][1], 0, PLACE[c.id][2]), face: Math.PI }; } }
   if (hubFight && !FXc) { HUB.bounds = bPlace ? { x0: bPlace[1] - bPlace[3], x1: bPlace[2] > 20 || c.inv || Math.abs(bPlace[1]) > 24 || bPlace[2] < -26 ? bPlace[1] + bPlace[3] : Math.min(20.5, bPlace[1] + bPlace[3]), z0: bPlace[2] - bPlace[4], z1: bPlace[2] > 20 || c.inv || Math.abs(bPlace[1]) > 24 || bPlace[2] < -26 ? bPlace[2] + bPlace[4] : Math.min(19, bPlace[2] + bPlace[4]) } : { x0: -15, x1: 15, z0: -9, z1: 13 }; show('prompt', false); }
   [DOOR_IN[0], DOOR_IN[1]] = c.inv ? [0, 13.2] : c === FINAL ? [0, 12.5] : bPlace ? [bPlace[1] - bPlace[3] + 1, bPlace[2] + bPlace[4] - 1.5] : c === LONG ? [-18.5, -8.5] : [HLX, HZ1 - 1]; // quân dự bị: đầu hành lang, chòi cầu thang, cổng trường
   clearFighters(); popsEl.innerHTML = ''; resetDesks();
-  if (FXc) fieldCrowd();
+  if (FXc) fieldCrowd(); else if (hubFight && W === HUB) hubCrowd(HUB.bounds);
   if (W === ARENA) setBoard(c.id);
   clearItems(); spawnItems(); clearRings();
   combo = comboT = bestCombo = 0; freeze = shake = 0;
@@ -7362,6 +7376,20 @@ function lifeAfter() { // người nhảy dây bật lên, người cổ vũ ng�
   const K = lifeG.find((g) => g.kind === 'khan'); if (K) K.M.forEach((f) => { f.pos.y = f.seatY; });
   const L = lifeG.find((g) => g.kind === 'day'); if (!L) return;
   L.M[2].g.position.y = Math.max(0, Math.sin(performance.now() / 1000 * 7 + 1.6)) * .45;
+}
+function hubCrowd(B, n = 12) { // học sinh dạt ra ngay ngoài mép chỗ đánh, đứng xem hò hét (chỉ chỗ đi được, không đè vật cản)
+  if (W !== HUB || !B) return;
+  const C = HUB.colliders, ok = (x, z) => HUB_RECTS.some((r) => x > r.x0 + .3 && x < r.x1 - .3 && z > r.z0 + .3 && z < r.z1 - .3) && !C.some((c) => c.r != null && Math.hypot(c.x - x, c.z - z) < c.r + .45);
+  const w = B.x1 - B.x0, h = B.z1 - B.z0, per = 2 * (w + h), pts = [];
+  for (const d of [1.1, 2.2]) { const st = per / 30;
+    for (let s = rand(0, st); s < per; s += st) {
+      const [x, z] = s < w ? [B.x0 + s, B.z0 - d] : s < w + h ? [B.x1 + d, B.z0 + s - w] : s < 2 * w + h ? [B.x1 - (s - w - h), B.z1 + d] : [B.x0 - d, B.z1 - (s - 2 * w - h)];
+      if (ok(x, z) && !pts.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.1)) pts.push([x, z]); } }
+  const cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2;
+  for (const [x, z] of pts.sort(() => Math.random() - .5).slice(0, n)) {
+    const o = new Fighter({ team: 2, st: MEMBER, x, z, face: Math.atan2(cx - x, cz - z), look: Math.random() < .5 ? factionLook() : lifeLook() });
+    if (Math.random() < .3) setTimeout(() => { if (fighters.includes(o)) o.say(pick(['Đánh đi!', 'Ối giời ơi!', 'Phong! Phong!', 'Đập nó!', 'Gọi thầy không?']), false); }, rand(800, 4000));
+  }
 }
 function scatterCivs(cx, cz) { // đánh nhau tới đâu, học sinh chạy tới đó
   for (let i = 0; i < 6; i++) {
