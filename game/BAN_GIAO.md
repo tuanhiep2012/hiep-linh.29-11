@@ -987,6 +987,21 @@ Người chơi chọn: giữ tỉ lệ lính : phó tướng : tướng ≈ 1 : 
 - `__game` thêm `earlyBossOk`, `throwTry` (cho bot).
 - Bot170–172: tay đôi team0 1 · team2 20 (10 mình + 10 địch); trùm ra sớm với cận vệ; ném địch được bằng phím; bot168 lại không lỗi.
 
+## 117. Việc chuẩn bị cho GDTX trong trường (từ chương RA PHỐ)
+
+Người chơi chọn: chủ đề "chuẩn bị cho GDTX", điểm "!" trên bản đồ có hạn, mỗi buổi 1–2 việc, thưởng danh tiếng + kinh nghiệm + đàn em xin theo.
+- Bật khi `campOpen()` (đã hạ Long) và chưa `save.campFin`, ngoài giờ trường đóng (`gprepOn`).
+- `gprepGen()`: mỗi buổi (`save.day*10 + slot`) sinh 1–2 việc ở các khu `ZONES` khác nhau, lưu `save.gp`. Hết buổi thì hết hạn; bỏ qua "người lạ" thì danh tiếng −3 ở buổi sau.
+- `gprepSpots(L)` gắn vào `hoiSpots()` (vòng sáng + "[J] ❗ …").
+- 4 loại (`GPREP`):
+  - **la** – người lạ lảng vảng: thoại rồi trận `gprep` 4 lính GDTX cầm gậy + "Trinh sát GDTX" (phó tướng) ở chỗ đó; thắng: +30 kinh nghiệm, danh tiếng +10, 1 em xin theo.
+  - **chot** – dựng chốt canh: thoại Tùng, bọn GDTX tới thử chốt (6 lính + "Đội dò chốt GDTX"); thắng: +30 kinh nghiệm, 1 em xin theo.
+  - **tap** – dạy đàn em phòng thủ: Phong + 4 đàn em mới vs 5 "quân GDTX giả" (đàn em cũ, nửa số cầm gậy); thắng: +35 kinh nghiệm, 2 em xin theo.
+  - **tin** – học sinh báo tin: chỉ thoại (4 tin ngẫu nhiên về GDTX), danh tiếng +5, +15 kinh nghiệm, 50% 1 em xin theo.
+- Lính địch dùng `gradeMul(13)` × luyện theo tuần. Đàn em xin theo vào cận vệ Phong trước, đầy thì vào đội tướng (`sqAdd`).
+- Trận `gprep`: lớp `thugCls` GDTX, `gprepFight` / `gprepEnd`, thêm vào danh sách "hạ hết là thắng".
+- Bot173: cả 4 loại chạy xong, về trường, không lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
