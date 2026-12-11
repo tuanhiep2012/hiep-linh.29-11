@@ -1014,6 +1014,19 @@ Người chơi chọn: chủ đề giữ ngôi / trùm trường tử tế / chu
 - Trận `heir` dùng `thugCls` GDTX, `heirFight` / `heirEnd`, có trong danh sách "hạ hết là thắng". `heirEnd` trả `player.team = 0`.
 - Bot174: đủ 4 màn tới st 4. Bot175 (cân bằng màn 3): hô → thắng sau 31–37 s; không hô → thua sau 27–30 s.
 
+## 119. Sửa lỗi võ đường: đấu tập bị đưa vào nhà bên cạnh
+
+- Lỗi: chỗ đứng trước quầy võ đường là (-56.8, -11), còn Phong xuất hiện ở z = -8. Chỗ đó nằm lọt trong khối **dãy nhà B** (x -61.75…-49.25, z -8.5…-4.5), ngay sát nhà thể chất (z -21…-9).
+- Với "Đấu tập với bạn tập", lỗi còn nặng hơn: trận không thuộc `FLD_NO`, nên máy quay bay đi, trận bị chuyển sang bản đồ sân (`fieldFor`) và khung đánh bị `fightArea` mở rộng ra ngoài.
+- Cách sửa:
+  - Thêm `dojoSpar(kind, at)`: đúng khi trận đấu tập được mở ngay trước quầy võ đường. Đấu tập gọi từ menu tướng thì giữ như cũ.
+  - Trong `startHubFight0`, thêm cờ `DJ` = tập hình nộm hoặc `dojoSpar`. Khi `DJ` bật:
+    - tâm trận ở (-44, -15), trên sân bóng rổ nửa đông của nhà thể chất, chỗ camera không bị dãy B che;
+    - khung đánh x -51…-36.8, z -20.2…-9.8;
+    - đánh xong quay về trước quầy;
+    - không bay máy quay, không chuyển sang bản đồ sân, không `fightArea`, không có đám đông đứng xem.
+- Bot 176–178: tập hình nộm và đấu tập đều đứng ở (-44, -12), đối thủ ở (-44, -18). Ảnh chụp thấy rõ trong nhà thể chất. Không có lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).

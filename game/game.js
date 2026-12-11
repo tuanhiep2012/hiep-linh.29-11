@@ -3202,8 +3202,9 @@ function luuBut(Y, st, lines, done) { // lưu bút cuối năm: số liệu năm
 }
 const FIELD_ON = false; // bản 109: đánh ngay trong trường, không dùng map trận riêng (FIELD) nữa
 const FLD_NO = ['bao4', 'gdx', 'flash', 'dojo']; // các trận giữ nguyên chỗ cũ
+const dojoSpar = (kind, at) => kind === 'spar' && !!at && (([x, z]) => Math.hypot(at.x - x, at.z - z - 4) < 1.5)(facFront('dojo')); // bản 119
 function startHubFight(kind, arg, at) { // vào map trận: máy quay bay tới chỗ đánh rồi chuyển cảnh
-  if (W === HUB && !FLD_NO.includes(kind) && mode !== 'battle' && !camFly && player && !window.__noFly) { flyTo(at || player.pos, () => startHubFight0(kind, arg, at)); return; }
+  if (W === HUB && !FLD_NO.includes(kind) && !dojoSpar(kind, at) && mode !== 'battle' && !camFly && player && !window.__noFly) { flyTo(at || player.pos, () => startHubFight0(kind, arg, at)); return; }
   startHubFight0(kind, arg, at);
 }
 function startHubFight0(kind, arg, at) {
@@ -3214,8 +3215,10 @@ function startHubFight0(kind, arg, at) {
   let cx = kind === 'bao4' ? 0 : NX ? 48.8 : NB ? clamp(at.x, -53, 46) : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11); let cz = kind === 'bao4' ? 0 : NX ? clamp(at.z, -20, 12) : NB ? (at.x > 36.5 || at.x < -40 ? -38.6 : -38) : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 26.4 : clamp(at.z, -11, 9);
   hubReturn = { pos: new V3(cx, 0, ST ? cz : cz + 2), face: Math.PI };
   hubFight = true; HUB.bounds = NX ? { x0: 45.4, x1: 52.2, z0: cz - 8, z1: cz + 8 } : NB ? { x0: cx - 7, x1: cx + 7, z0: -46, z1: -30 } : AL ? { x0: 28.2, x1: 34.6, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 31.2 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
-  const fbox = HUB.bounds; if (W === HUB && !RF && !['gdx', 'flash', 'dojo'].includes(kind)) HUB.bounds = fightArea(fbox);
-  const FX = FIELD_ON && !FLD_NO.includes(kind) && fieldFor(at || new V3(cx, 0, cz));
+  const DJ = kind === 'dojo' || dojoSpar(kind, at); // đấu tập mở từ võ đường: giữ trong võ đường như tập hình nộm
+  if (DJ) { cx = -44; cz = -15; hubReturn = { pos: new V3(-56.8, 0, -12.5), face: Math.PI }; HUB.bounds = { x0: cx - 7, x1: -36.8, z0: -20.2, z1: -9.8 }; } // bản 119: trọn trong nhà thể chất (z -21…-9), không lọt sang dãy nhà B (nửa đông, camera không bị dãy B che)
+  const fbox = HUB.bounds; if (W === HUB && !RF && !DJ && !['gdx', 'flash'].includes(kind)) HUB.bounds = fightArea(fbox);
+  const FX = FIELD_ON && !DJ && !FLD_NO.includes(kind) && fieldFor(at || new V3(cx, 0, cz));
   if (FX) { setWorld(FIELD); const fx = fieldPaint(FX, hubScale(kind)); if (FX[0] === 'yard') { const B = FIELD.bounds; cx = clamp(cx, B.x0 + 6, B.x1 - 6); cz = clamp(cz, B.z0 + 5, B.z1 - 5); } else { cx = fx.cx; cz = fx.cz; } }
   const helpers = ['ambush', 'alley', 'escort'].includes(kind) && !(save.solo && kind !== 'escort') ? nearHelpers(at || new V3(cx, 0, cz), kind === 'alley' ? 1 : 0) : null;
   clearFighters(); popsEl.innerHTML = ''; show('prompt', false);
@@ -3223,7 +3226,7 @@ function startHubFight0(kind, arg, at) {
   hubRing = new THREE.Mesh(new THREE.RingGeometry(7.2, 7.6, 48), new THREE.MeshBasicMaterial({ color: kind === 'spar' ? 0xffdf3a : 0xff3a2a, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false }));
   hubRing.rotation.x = -Math.PI / 2; hubRing.scale.y = .78; hubRing.position.set(cx, .05, cz); W.group.add(hubRing);
   if (AL || ST || RF || NX || NB || FX) hubRing.visible = false;
-  if (!RF && !FX && !['gdx', 'flash', 'dojo'].includes(kind)) hubCrowd(fbox); // học sinh dạt ra mép đứng xem
+  if (!RF && !FX && !DJ && !['gdx', 'flash'].includes(kind)) hubCrowd(fbox); // học sinh dạt ra mép đứng xem
   player = new Fighter({ ...playerOpts(), x: cx, z: ST ? cz + 1.5 : cz + 3, face: Math.PI });
   if (FX) fieldCrowd();
   const c = kind === 'favor' ? favCls(arg) : kind === 'bao2' || kind === 'gprep' || kind === 'heir' ? thugCls({ school: 'Trung tâm GDTX Quận', col: 0x4a4a2a, style: 'bat' }) : kind === 'alley' ? thugCls((([school, col]) => ({ school, col, style: pick(RIVALS.styles) }))(pick(RIVALS.schools))) : kind === 'zone' ? CLASSES.find((x) => x.id === save.zones[arg]) : STU_KINDS.includes(kind) ? thugCls(kind === 'bully' ? save.stu.bully : null) : kind === 'spar' || kind === 'quest' ? ALL.find((x) => x.id === arg) : kind === 'rival' ? rivalCls(arg) : kind === 'press' ? thugCls({ school: arg.school, col: arg.col, style: arg.style }) : kind === 'aid' ? rivalCls(arg.R) : kind === 'mole' ? { ...LONG, id: 'HL', boss: 'Kẻ nội gián' } : kind === 'dojo' ? DOJO_CLS : kind === 'gdx' ? GDX_CLS() : arg;
