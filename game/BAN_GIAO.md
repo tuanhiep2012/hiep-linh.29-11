@@ -1054,6 +1054,65 @@ Người chơi chọn: chủ đề giữ ngôi / trùm trường tử tế / chu
   - đấu tập trong nhà thể chất: cả hai ở z ≈ -11;
   - không còn ai đánh nhau lọt trong dãy B (chỉ còn học sinh trung lập ngồi trong lớp). Không có lỗi.
 
+## 122. Đại chiến bãi sông: chiến trường rất rộng cho trận quy mô lớn
+
+Lựa chọn của người dùng:
+- địa điểm: bãi đất trống ven sông;
+- dùng cho: sự kiện Đại chiến mới;
+- quy mô: giữ tối đa 200 người, đông đều;
+- lối chơi: viện binh từ hai đầu bãi, camera xa và bản đồ lớn;
+- đối thủ: liên quân trường ngoài;
+- lịch: mỗi tuần một chiến thư;
+- thắng/thua: hạ tổng tư lệnh là thắng;
+- phần thưởng: danh tiếng và kinh nghiệm lớn, ảnh kỷ niệm và danh hiệu, trường ngoài nể mặt.
+
+**Bản đồ `RIVER`** (dựng một lần trong `riverBuild()`, lúc xuất quân lần đầu):
+- khung đánh x -50…50, z -23…24.5, rộng khoảng 4 lần sân trường ngoài;
+- sông và bãi cát ở phía bắc, nơi địch kéo tới; đê, đường trên đê và cột điện ở phía nam, nơi quân mình chạy xuống;
+- chướng ngại có va chạm: 6 cụm ống cống bê tông, 6 đống cát, 3 xe bỏ hoang, thuyền mục, trạm bơm cũ, thùng phuy;
+- lau sậy ven bờ, cây dại, cờ hai phe;
+- `setWorld` gọi `fogFit()`: ở bãi sông hoặc khi xem toàn cảnh thì sương mù lùi xa (75…190).
+
+**Chiến thư** (`save.river = { w, e, wins, ne }`):
+- từ khi mở chương RA PHỐ (`campOpen`), đầu mỗi tuần có 70% nhận chiến thư `riverGen()`;
+- liên quân 2–3 trường (`rvPick`): ưu tiên trường ngoài chưa hàng, thiếu thì bù bằng 3 trường mới ven sông trong `RIVER_SCH` (Bãi Bồi, Ven Đê, Bến Phà), mỗi trường có trùm và tướng riêng;
+- hẹn trong 2 ngày; bỏ hẹn thì danh tiếng −5;
+- vòng xanh ở cổng trường (4.2, 16.4), bấm [J] mở `riverGo()` → "XUẤT QUÂN RA BÃI SÔNG".
+
+**Trận đánh** (`riverCls()`, cờ `c.river` trên nền `c.out`):
+- bắt đầu (`riverStart`): "anh em toàn trường" ra bãi cho phe mình đủ khoảng 46% sức chứa sân (tối đa 92 người);
+- tổng quân địch = (quân ta + 4) × (0.8 + 0.4 × số trường);
+- địch ra từ bờ sông (`eSpot0` khi `W === RIVER`), mặc áo theo trường đang kéo tới (`rvMember`: 65% trường hiện tại, còn lại các trường tới trước);
+- viện binh địch (`rvWave`): mỗi trường một đợt, có tướng riêng kèm `ltCard`, banner và thêm 8 đàn em;
+- viện binh ta (`riverStep`): 30 giây một đợt, tối đa 4 đợt, mỗi đợt 4–6 người chạy xuống từ đê; quân dự bị cũng chạy vào từ đê (`DOOR_IN` rải theo chiều ngang);
+- các trường đồng minh vẫn ra giúp (`outAllies`);
+- tổng tư lệnh (trùm của trường mạnh nhất) chỉ ra mặt khi hết viện binh địch: `earlyBossOk` bỏ qua `c.river`; hạ hắn là thắng.
+
+**Camera xa và bản đồ lớn:**
+- trong trận bấm M hoặc chạm bản đồ nhỏ để bật/tắt toàn cảnh (`camOverSet`): camera xa gấp 2.4 lần, bản đồ nhỏ phóng to 340×200 (`#mini.big`);
+- ở bãi sông, bản đồ nhỏ vẽ thêm vạch bờ sông (xanh) và vạch đê.
+- Chế độ này dùng được ở mọi trận, không chỉ bãi sông.
+
+**Kết thúc** (`finishRiver`):
+- thắng:
+  - +160 kinh nghiệm cho Phong và các tướng, danh tiếng +40;
+  - ảnh album;
+  - danh hiệu "Bá chủ bờ sông" (`titleOf`, đứng sau "Bá vương cả quận");
+  - `ne` = 7 ngày: `foeMul` của các trận trường ngoài ×0.9;
+- thua: danh tiếng −10.
+- Cả trận tính 2 buổi.
+
+**Sửa lỗi lưu:** `save.heir` (bản 118) và `save.gp` (bản 117) trước đây không được lưu khi tải lại game. Giờ trình tải đọc cả `heir`, `gp` và `river`.
+
+**Bot:**
+- bot 185, 3 trường:
+  - đầu trận ta 92 / địch 97 trên sân, tổng quân địch 192;
+  - 3 đợt viện binh địch, 1 đợt viện binh ta;
+  - tổng tư lệnh ra mặt → "BÁ CHỦ BỜ SÔNG!" → về sân;
+  - `river.wins` = 1, `ne` = 7.
+- bot 186: chiến thư hiện thông báo; vòng xanh ở cổng; menu xuất quân; toàn cảnh và bản đồ lớn hiển thị đúng. Không có lỗi.
+- FPS trong headless (render phần mềm) khoảng 17–18 với khoảng 190 người; máy có card đồ hoạ sẽ cao hơn.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
