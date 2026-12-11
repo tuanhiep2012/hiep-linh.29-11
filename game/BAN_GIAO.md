@@ -1027,6 +1027,20 @@ Người chơi chọn: chủ đề giữ ngôi / trùm trường tử tế / chu
     - không bay máy quay, không chuyển sang bản đồ sân, không `fightArea`, không có đám đông đứng xem.
 - Bot 176–178: tập hình nộm và đấu tập đều đứng ở (-44, -12), đối thủ ở (-44, -18). Ảnh chụp thấy rõ trong nhà thể chất. Không có lỗi.
 
+## 120. Sửa lỗi kẹt sau trận giữ lớp nhà
+
+- **Lỗi:** trận `homedef` ("Giữ lớp nhà": một hội đến đánh lớp của Phong, cửa nháy đỏ) và trận `sellout` ("Dẹp phản") bị kẹt khi hạ hết địch. Trận không bao giờ kết thúc.
+  - Nguyên nhân: hai trận này chỉ có phó tướng, không có trùm (`f.boss`), nên không kết thúc kiểu "trùm chịu thua".
+  - Hai trận cũng không nằm trong danh sách "hạ hết địch = thắng" (dòng `if ((STU_KINDS.includes(battle.hub) || ['zone', …`).
+- **Sửa:**
+  - Thêm `'homedef'` và `'sellout'` vào danh sách đó.
+  - Thêm chốt an toàn `battle.emptyT`: trận trong sân hết địch quá 8 giây mà chưa khép thì tự tính thắng.
+  - Chốt này trừ các trận spar, dojo, tut, flash, gdx, sneak, long, quest và các màn tập, vì chúng có cách kết thúc riêng.
+- **Hàm xuất cho bot:** `__game` có thêm `occCls` và `finishDefense`.
+- **Bot:**
+  - bot 179–181: trận giữ lớp thường (`c.def`) vẫn kết thúc bình thường, chỉ ra trận đấu với đầu sỏ.
+  - bot 182: trận `homedef` trước khi sửa thì kẹt hơn 60 giây; sau khi sửa ra màn "GIỮ ĐƯỢC LỚP NHÀ!" khoảng 4 giây rồi về sân. Không có lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
