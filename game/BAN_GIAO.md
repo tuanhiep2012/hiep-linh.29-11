@@ -1041,6 +1041,19 @@ Người chơi chọn: chủ đề giữ ngôi / trùm trường tử tế / chu
   - bot 179–181: trận giữ lớp thường (`c.def`) vẫn kết thúc bình thường, chỉ ra trận đấu với đầu sỏ.
   - bot 182: trận `homedef` trước khi sửa thì kẹt hơn 60 giây; sau khi sửa ra màn "GIỮ ĐƯỢC LỚP NHÀ!" khoảng 4 giây rồi về sân. Không có lỗi.
 
+## 121. Sửa lỗi gặp Bảo "Võ Đường" (11B) ngoài sân
+
+- **Lỗi:** gặp Bảo trước cửa 11B (dãy nhà B) rồi chọn "Đấu tập" hoặc "Gây sự", trận bắt đầu ngay chỗ Bảo đứng (z ≈ -2). Đối thủ và địch xuất hiện lùi về phía bắc 3–5 m, nên lọt vào trong khối dãy nhà B (x -61.75…-49.25, z -8.5…-4.5).
+- **Sửa:** trong `startHubFight0`, luật chọn vị trí cho khu thể thao (SP) giờ chia hai trường hợp:
+  - đứng trong nhà thể chất (`at.z < -9`): đấu giữa nhà, cx trong khoảng -53…-43, cz = -15;
+  - đứng ngoài: cz ≥ 1.5, sàn đấu dời ra phía sân bóng nên địch (lùi tới cz-5) không chạm dãy B.
+- **Bot 183:** trận lớp 11B vẫn diễn ra đúng trong nhà thể chất.
+- **Bot 184:**
+  - đấu tập trước cửa 11B: Phong ở (-54, 5), Bảo ở (-54, 4);
+  - gây sự: địch đứng ở z 0.7…5.6;
+  - đấu tập trong nhà thể chất: cả hai ở z ≈ -11;
+  - không còn ai đánh nhau lọt trong dãy B (chỉ còn học sinh trung lập ngồi trong lớp). Không có lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).

@@ -3211,8 +3211,9 @@ function startHubFight0(kind, arg, at) {
   lastStart = ['h', kind, arg, at && at.clone ? at.clone() : at];
   const RF = kind === 'bao4' || kind === 'tut'; if (kind === 'bao4') setWorld(ROOF); else if (W !== HUB) setWorld(HUB);
   const NX = kind !== 'alley' && at && at.x > 40.8 && at.z > -29.5, NB = kind !== 'alley' && !NX && at && at.z < -28.4; // nhà xe / vườn sau – nhà đa năng – căng tin
+  // bản 121: khu thể thao – trong nhà thể chất (z < -9) thì đấu giữa nhà; ngoài thì cz ≥ 1.5 để địch (lùi tới cz-5) không lọt vào khối dãy nhà B (z -8.5…-4.5)
   const AL = kind === 'alley' || (at && at.x > 27 && !NX && !NB), SP = !NB && at && at.x < -29, ST = !AL && at && at.z > 21; // hẻm / khu thể thao / phố
-  let cx = kind === 'bao4' ? 0 : NX ? 48.8 : NB ? clamp(at.x, -53, 46) : AL ? 31.2 : SP ? clamp(at.x, -54, -38) : clamp(at.x, -11, 11); let cz = kind === 'bao4' ? 0 : NX ? clamp(at.z, -20, 12) : NB ? (at.x > 36.5 || at.x < -40 ? -38.6 : -38) : AL ? clamp(at.z, -9, 13) : SP ? clamp(at.z, -15, 13) : ST ? 26.4 : clamp(at.z, -11, 9);
+  let cx = kind === 'bao4' ? 0 : NX ? 48.8 : NB ? clamp(at.x, -53, 46) : AL ? 31.2 : SP ? (at.z < -9 ? clamp(at.x, -53, -43) : clamp(at.x, -54, -38)) : clamp(at.x, -11, 11); let cz = kind === 'bao4' ? 0 : NX ? clamp(at.z, -20, 12) : NB ? (at.x > 36.5 || at.x < -40 ? -38.6 : -38) : AL ? clamp(at.z, -9, 13) : SP ? (at.z < -9 ? -15 : clamp(at.z, 1.5, 13)) : ST ? 26.4 : clamp(at.z, -11, 9);
   hubReturn = { pos: new V3(cx, 0, ST ? cz : cz + 2), face: Math.PI };
   hubFight = true; HUB.bounds = NX ? { x0: 45.4, x1: 52.2, z0: cz - 8, z1: cz + 8 } : NB ? { x0: cx - 7, x1: cx + 7, z0: -46, z1: -30 } : AL ? { x0: 28.2, x1: 34.6, z0: cz - 7, z1: cz + 7 } : ST ? { x0: cx - 8, x1: cx + 8, z0: 22, z1: 31.2 } : { x0: cx - 7, x1: cx + 7, z0: cz - 5.5, z1: cz + 5.5 };
   const DJ = kind === 'dojo' || dojoSpar(kind, at); // đấu tập mở từ võ đường: giữ trong võ đường như tập hình nộm
