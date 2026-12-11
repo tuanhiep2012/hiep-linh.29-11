@@ -4461,7 +4461,7 @@ function stepBattle(dt) {
       battle.bossEarly = true; const c = battle.cls; spawnBoss(c, ...bp(0, -10)); battle.forceStar = 2; for (let i = 0; i < 7; i++) spawnMember(); battle.forceStar = 0;
       for (const f of fighters) if (f.team === 1 && f.fstar === 2 && !f.guardOf) { f.guardOf = battle.bossF; f.pos.set(battle.bossF.pos.x + rand(-2.5, 2.5), 0, battle.bossF.pos.z + rand(-2, 2)); }
       bossIntro(c); banner(`${c.boss.toUpperCase()} DẪN CẬN VỆ RA TRẬN!`, 2.2); }
-    if (battle.queue > 0 && alive < battle.maxAlive && !hold && !(battle.wave === 1 && battle.queue <= battle.q0 * .5)) { spawnMember(); battle.queue--; if (GL && GL.k === 'wave') GL.sp++; }
+    if (battle.queue > 0 && alive < battle.maxAlive && !hold && !(battle.rv && battle.rv.hold > 0) && !(battle.wave === 1 && battle.queue <= battle.q0 * .5)) { spawnMember(); battle.queue--; if (GL && GL.k === 'wave') GL.sp++; }
     else if (battle.queue <= 0 && !battle.bossF && !gk && (alive === 0 || (alive <= 3 && battle.stallT > 10))) {
       if (alive) { // chống kẹt: vài đàn em trốn mãi không hạ được thì cho bỏ chạy luôn
         for (const f of fighters.slice()) if (f.team === 1 && !f.dead) { f.remove(); fighters.splice(fighters.indexOf(f), 1); }
@@ -6712,43 +6712,48 @@ function riverCls() {
   const L = save.river.e.sch.map(rvS), M = L.reduce((a, b) => (b.grade > a.grade ? b : a)), nm = rvNames(L);
   return { id: 'BÃI SÔNG', school: M.s, name: 'Đại chiến bãi sông', grade: Math.min(14, M.grade + .2), style: M.style, boss: M.boss, color: M.col, hair: 0x111111, desc: '',
     tip: 'Viện binh kéo tới từ hai đầu bãi – hết viện binh địch thì tổng tư lệnh ra mặt', epi: `TỔNG TƯ LỆNH LIÊN QUÂN ${nm.toUpperCase()}`,
-    out: true, river: true, outK: null, step: 0, fin: false, place: ['BÃI SÔNG', 0, 0, 44, 20], qMul: 1.5 + .35 * L.length, rvL: L,
+    out: true, river: true, outK: null, step: 0, fin: false, place: ['BÃI SÔNG', 0, 0, 44, 20], bossMul: { hp: 2, atk: 1.15 }, rvL: L,
     pre: [['b', `Hết viện binh rồi thì tao ra. ${L.length} trường đứng sau lưng tao – tổng tư lệnh không chạy.`], ['phong', 'Bãi sông rộng thế này, đủ chỗ cho cả liên quân nằm.'], ['b', 'Nói hay lắm. Vào!']],
     post: [['b', `…${nm} rút. Từ nay thấy áo Hắc Long là tránh đường.`], ['phong', 'Nhớ lấy. Bãi sông này giờ là của tụi tôi.']] };
 }
 function riverStart(c) {
-  const B = battle; B.rv = { i: 0, n: c.rvL.length, seen: [], cur: null, myW: 0, myT: 24 };
+  const B = battle; B.rv = { i: 0, n: c.rvL.length * 2, seen: [], cur: null, myW: 0, myT: 24, hold: 0, ph2: 0 }; // bản 124: mỗi trường kéo tới 2 đợt
   DOOR_IN[0] = 0; DOOR_IN[1] = 23.5;
   const ours = () => fighters.filter((f) => f.team === 0 && !f.dead).length, want = Math.round(Math.min(fieldCap() * .46, 92)); let j = 0; // anh em toàn trường kéo ra bãi: phe mình đủ đông cho trận lớn
   while (ours() < want && j < 120) { const f = spawnSoldier(12 + (j % 40), false); f.pos.set(-36 + (j % 24) * 3.1 + rand(-.4, .4), 0, 12 + Math.floor(j / 24) * 1.8 + rand(-.3, .3)); j++; }
-  enemyCap(); B.queue = B.q0 = Math.round((ours() + 4) * (.8 + .4 * c.rvL.length) * (B.chX || 1));
+  enemyCap(); B.queue = B.q0 = Math.round((ours() + 4) * (1.4 + .6 * c.rvL.length) * (B.chX || 1));
   rvWave(true);
   banner(`🌊 ĐẠI CHIẾN BÃI SÔNG! Liên quân ${rvNames(c.rvL)} – viện binh hai bên kéo tới từ hai đầu bãi.`, 3.6);
   setTimeout(() => { if (mode === 'battle' && battle === B) banner('🗺 M hoặc chạm bản đồ nhỏ: xem toàn cảnh chiến trường', 2.6); }, 4400);
 }
 function rvWave(first) { // một trường trong liên quân kéo tới: tướng của trường + một đợt đàn em
-  const B = battle, R = B.rv, S = B.cls.rvL[R.i]; if (!S) return;
-  R.cur = rvCls(S); R.seen.push(R.cur); R.i++;
-  const nm = S.gens[0], st = STYLE[S.style], x = rand(-30, 30);
+  const B = battle, R = B.rv, LL = B.cls.rvL, S = LL[R.i % LL.length]; if (!S || R.i >= R.n) return;
+  const rd = Math.floor(R.i / LL.length); if (!R.seen.some((x) => x.id === S.s)) R.seen.push(rvCls(S)); R.cur = R.seen.find((x) => x.id === S.s); R.i++;
+  const nm = S.gens[rd % S.gens.length], st = STYLE[S.style], x = rand(-30, 30);
   const o = { team: 1, lt: true, name: nm, x, z: rand(-22, -20), cd: [.85, 1.4], st: ltStats(st.base, scaleSt(MEMBER, gradeMul(S.grade) * hardMul() * 1.25)), look: { ...bossLook(R.cur), scale: 1.1 } };
   for (const k of SKILL_KEYS) if (k !== 'cmd' && k !== 'swarm') o[k] = st[k];
   const g = new Fighter(o);
   g.say(pick([`${rvShort(S)} tới đây!`, 'Tướng bên kia đâu? Ra đây!', 'Dồn lên, đừng để chúng thở!']), true);
   ltCard(`⚔ ${nm}`, `Tướng ${S.s}`, hex(S.col));
   if (!first) { let k = 0; while (k < 8 && B.queue > 0 && onField() < fieldCap()) { spawnMember(); B.queue--; k++; }
-    banner(`🚩 VIỆN BINH ĐỊCH: ${S.s} kéo tới từ bờ sông!`, 2.6); shake = .3; sfx('heavy'); }
+    banner(`🚩 VIỆN BINH ĐỊCH ${R.i}/${R.n}: ${S.s} ${rd ? 'tung đợt hai – ' + nm + ' dẫn đầu' : 'kéo tới từ bờ sông'}!`, 2.6); shake = .3; sfx('heavy'); }
 }
 function riverStep(dt) {
   const B = battle, R = B.rv; if (!R || B.over) return;
   DOOR_IN[0] = rand(-28, 28); // dự bị phe mình chạy xuống từ đê, rải khắp chiều ngang bãi
-  if (R.i < R.n && B.queue <= B.q0 * (1 - R.i / R.n)) rvWave(false);
-  if (R.myW < 4 && (R.myT -= dt) <= 0) { R.myT = 30; R.myW++; let k = 0; const n = 4 + (R.myW % 2) * 2;
+  if (R.i < R.n && !R.hold && B.queue <= B.q0 * (1 - R.i / R.n)) { R.hold = 8; banner(`⏳ Liên quân dàn lại quân bên bờ sông… đợt ${R.i + 1}/${R.n} sắp tới`, 2.4); } // quãng nghỉ: địch thôi ra quân vài giây
+  if (R.hold > 0 && (R.hold -= dt) <= 0) { R.hold = 0; rvWave(false); }
+  const b = B.bossF; if (b && !b.dead && !R.ph2 && b.hp <= b.maxHp * .5) { R.ph2 = 1; // tổng tư lệnh mất nửa máu: gọi đội cận vệ cuối cùng, giáp hồi đầy
+    if (b.gMax) b.gArm = b.gMax; b.say('CẬN VỆ ĐÂU! RA HẾT ĐÂY!', true); B.forceStar = 2; const n0 = fighters.length; for (let k = 0; k < 6; k++) rvMember(pick([-1, 1]));
+    for (const f of fighters.slice(n0)) { foeStar(f); f.guardOf = b; f.pos.set(b.pos.x + rand(-4, 4), 0, clamp(b.pos.z - rand(1, 4), -22, 20)); }
+    B.forceStar = 0; banner(`🛡 ${b.name || B.cls.boss} GỌI ĐỘI CẬN VỆ CUỐI CÙNG – GIÁP HỒI ĐẦY!`, 2.6); shake = .5; sfx('heavy'); fxDust(b.pos.x, b.pos.z, 20); }
+  if (R.myW < 6 && (R.myT -= dt) <= 0) { R.myT = 30; R.myW++; let k = 0; const n = 4 + (R.myW % 2) * 2;
     for (let j = 0; j < n && onField() < fieldCap(); j++) { const f = spawnSoldier(8 + j, true); f.pos.set(rand(-28, 28), 0, rand(22, 24)); k++; }
     if (k) banner(`📣 VIỆN BINH TA: ${k} anh em từ trường chạy ra phía đê!`, 2.2); }
 }
 function rvMember(side) { // lính địch theo trường đang kéo tới (65%) hoặc các trường đã tới trước
   const R = battle.rv, hc = Math.random() < .65 || R.seen.length < 2 ? R.cur : pick(R.seen), km = STYLE[hc.style].mem;
-  new Fighter({ team: 1, ...xz(eSpot(side)), st: scaleSt(MEMBER, gradeMul(hc.grade) * (km.hp || 1) * hardMul()), atks: km.atks, dodge: km.dodge, block: km.block,
+  new Fighter({ team: 1, ...xz(eSpot(side)), st: scaleSt(MEMBER, gradeMul(hc.grade) * (km.hp || 1) * hardMul() * 1.55), atks: km.atks, dodge: km.dodge, block: Math.min(.6, (km.block || 0) + .1), // bản 124: lính liên quân trâu hơn
     weapon: Math.random() < (km.weapon || 0) ? 'gay' : null, cd: [.85, 1.7], look: memberLook(hc) });
 }
 function finishRiver(win) {
