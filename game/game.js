@@ -4429,8 +4429,8 @@ function stepBattle(dt) {
   }
   const alive = fighters.filter((f) => f.team === 1 && !f.dead).length;
   if (battle.hub === 'heir') heirStep(dt);
-  if ((STU_KINDS.includes(battle.hub) || ['zone', 'press', 'mole', 'alley', 'bao2', 'favor', 'hire', 'lgfight', 'npress', 'heist', 'brawl', 'gprep', 'heir', 'homedef', 'sellout'].includes(battle.hub)) && !battle.over && alive === 0) { battle.over = true; sfx('win'); banner('XONG!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(true); }, 1300); }
-  if (battle.hub && !battle.over && alive === 0 && !battle.train && !['spar', 'dojo', 'tut', 'flash', 'gdx', 'sneak', 'long', 'quest'].includes(battle.hub)) { // bản 120: chốt an toàn – hết địch quá 8 giây mà trận chưa khép thì tính thắng, không kẹt
+  if ((STU_KINDS.includes(battle.hub) || ['zone', 'press', 'mole', 'alley', 'bao2', 'favor', 'hire', 'lgfight', 'npress', 'heist', 'brawl', 'gprep', 'heir', 'homedef', 'sellout'].includes(battle.hub) || (battle.hub === 'sneak' && !battle.bossF)) && !battle.over && alive === 0) { /* bản 123: bị lộ khi đột nhập/cứu người – không trùm, đánh hết là thoát */ battle.over = true; sfx('win'); banner('XONG!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(true); }, 1300); }
+  if (battle.hub && !battle.over && alive === 0 && !battle.train && !['spar', 'dojo', 'tut', 'flash', 'gdx', 'long', 'quest'].includes(battle.hub)) { // bản 120: chốt an toàn – hết địch quá 8 giây mà trận chưa khép thì tính thắng, không kẹt
     if ((battle.emptyT = (battle.emptyT || 0) + dt) > 8) { battle.over = true; sfx('win'); banner('XONG!', 1.5); setTimeout(() => { if (mode === 'battle') finishBattle(true); }, 1300); }
   } else if (battle.hub) battle.emptyT = 0;
   if ((battle.hub === 'long' || battle.hub === 'quest') && !battle.over && alive === 0) { // phá vòng vây / xong nhiệm vụ

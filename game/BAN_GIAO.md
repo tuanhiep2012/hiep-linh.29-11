@@ -1113,6 +1113,20 @@ Lựa chọn của người dùng:
 - bot 186: chiến thư hiện thông báo; vòng xanh ở cổng; menu xuất quân; toàn cảnh và bản đồ lớn hiển thị đúng. Không có lỗi.
 - FPS trong headless (render phần mềm) khoảng 17–18 với khoảng 190 người; máy có card đồ hoạ sẽ cao hơn.
 
+## 123. Sửa lỗi kẹt sau khi bị lộ lúc đột nhập căn cứ hội (kho nhà đa năng của Thượng Lưu)
+
+- **Lỗi:** khi đột nhập (`infil`) hoặc cứu người (`rescue`) mà bị lộ, trận `sneak` bắt đầu: Phong đánh một mình 4 đàn em và 1 phó tướng.
+  - Trận này không có trùm, lại không nằm trong danh sách "hạ hết địch = thắng", nên đánh hết vẫn treo, không về được.
+  - Bản 120 còn loại `sneak` khỏi chốt an toàn 8 giây.
+  - Riêng trận bám đuôi bị lộ có trùm (`spawnBoss`) nên vẫn kết thúc bình thường.
+- **Sửa:**
+  - danh sách thắng thêm `battle.hub === 'sneak' && !battle.bossF`;
+  - bỏ `sneak` khỏi danh sách loại trừ của chốt an toàn.
+- **Bot 187–192:**
+  - việc nhờ "Chặn tai mắt Hắc Long" và việc nhờ đánh trường ngoài, ép lớp 12A ở nhà đa năng, bắt quả tang côn đồ Khánh thuê: đều kết thúc và về sân bình thường;
+  - bị lộ trong kho nhà đa năng: trước khi sửa thì treo; sau khi sửa hiện "THOÁT ĐƯỢC!" rồi về sân, đi lại được.
+- **Ghi chú cho bot:** đặt `hp = 0` thôi thì địch chưa gục (chỉ kiểm tra ở trạng thái `down`). Phải `f.hp = 0; f.set('down')`.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
