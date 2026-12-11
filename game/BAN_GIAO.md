@@ -1127,6 +1127,21 @@ Lựa chọn của người dùng:
   - bị lộ trong kho nhà đa năng: trước khi sửa thì treo; sau khi sửa hiện "THOÁT ĐƯỢC!" rồi về sân, đi lại được.
 - **Ghi chú cho bot:** đặt `hp = 0` thôi thì địch chưa gục (chỉ kiểm tra ở trạng thái `down`). Phải `f.hp = 0; f.set('down')`.
 
+## 124. Đại chiến bãi sông dài gấp đôi
+- Hàng chờ địch `B.queue = (ours + 4) * (1.4 + .6 * số trường)`, số đợt viện binh `n = số trường * 2`, mỗi đợt nghỉ `R.hold = 8` giây có băng rôn.
+- Lính địch máu `* 1.55`, đỡ đòn +.1 (tối đa .6). Tổng tư lệnh máu x2 (`bossMul.hp: 2`), còn 50% máu thì pha 2: hồi giáp + 6 cận vệ ★★.
+- Mô phỏng sát thương 140/giây: bản cũ 97 giây → bản mới khoảng 190 giây (~x2).
+
+## 125. Nâng đồ hoạ + nút chất lượng
+- `GQ` 0 Thấp / 1 Vừa / 2 Cao, lưu `localStorage.bvGfx`; máy cảm ứng mặc định Thấp, máy tính mặc định Cao. Nút `#gfxBtn` dưới nút độ đông (cột zoom bên trái).
+- Độ phân giải: Thấp giữ như cũ (h/270), Vừa h/340, Cao h/420.
+- Bóng đổ: `sun` đổ bóng PCF, khung bóng đi theo `camLook` (Vừa ±18, map 1024, vẽ bóng cách 1 khung; Cao ±26, 2048). `gfxMark(group)` bật nhận/đổ bóng cho cả map (3 giây quét lại vật mới); nhân vật đổ bóng ngay trong `makeChar`. Đèn `gfxAmb` đỡ vùng râm khỏi đen. Hướng nắng theo buổi (`sunDir` lấy từ `todSet`).
+- Hậu kỳ (`gfxRender`): vẽ vào render target HalfFloat có mipmap → shader: bloom rẻ từ mipmap (đêm mạnh hơn), chỉnh màu ở không gian gamma (độ bão hoà, tương phản, ấm ban ngày / lạnh ban đêm, mưa thì xám), viền tối. Thấp thì vẽ thẳng như cũ.
+- Nhân vật (Vừa/Cao): lòng trắng mắt, lông mày, miệng; cổ áo, thắt lưng; Cao thêm cúc áo + túi. Miệng há khi đánh/bị đánh, mày nhíu khi đánh/đỡ, thở nhẹ khi đứng. Chỉ nhân vật tạo sau khi đổi mức mới có chi tiết mặt.
+- Cảnh vật: tán cây bàng/phượng đung đưa (`HUB.sway`, mưa thì mạnh hơn); lá rụng bay quanh chỗ đứng (`leaves`); mây vô hình chỉ đổ bóng loang trôi trên sân (`clouds`, chỉ Cao, ban ngày, ngoài trời).
+- Thời tiết: `wetDay()` ~18% số ngày (từ ngày 3) trời mưa ở sân trường: trời xám, nắng yếu, mưa rơi + vệt nước bắn (`splash`). Gọi trong `gfxWeather()` cuối `todSet`.
+- Test (swiftshader, không GPU): sân trường Thấp 13 / Vừa 10 / Cao 6.5 fps; bãi sông 13 / 9 / 7 fps, không lỗi.
+
 ## Các chỗ chính trong game.js
 
 - `CLASSES`: dữ liệu 9 lớp (id, khối, tên, đầu gấu, màu, style, desc, tip).
