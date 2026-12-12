@@ -187,8 +187,9 @@ export function buildPaint(L) {
   const fringe = (xs, y, len, tilt = 0) => xs.forEach((x, n) => { const m = new THREE.Mesh(F(new THREE.ConeGeometry(.05, len * (n % 2 ? .8 : 1), 4).scale(1, 1, .5).rotateX(Math.PI).translate(0, -len / 2, 0)), HM[n % 4]); m.position.set(x, acc.band ? ht - .085 : y + .03, .158); m.rotation.set(.3, 0, -x * 1.6 + tilt); m.scale.y = acc.band ? .5 : .85; head.add(m); });
   if (hs !== 'bald') {
     const thin = hs === 'buzz';
-    add(cyl(thin ? .17 : .175, thin ? .19 : .205, thin ? .12 : .16, 6).scale(1, 1, .9), hair, head, 0, ht - (thin ? .04 : .03), -.012);
-    add(cyl(thin ? .1 : .11, thin ? .17 : .175, thin ? .04 : .06, 6).scale(1, 1, .9), hair, head, 0, ht + (thin ? .04 : .08), -.012);
+    // mũ tóc tròn: nửa cầu 10 múi, vát nhẹ, dừng trên lông mày ở phía trước
+    add(new THREE.SphereGeometry(thin ? .195 : .215, 10, 5, 0, Math.PI * 2, 0, thin ? 1.4 : 1.45).scale(1, thin ? .9 : .95, .88), hair, head, 0, ht - (thin ? .09 : .1), -.012);
+    add(new THREE.SphereGeometry(thin ? .195 : .215, 10, 6, Math.PI * 1.05, Math.PI * .9, 0, thin ? 1.8 : 1.95).scale(1, thin ? .9 : .95, .88), hair, head, 0, ht - (thin ? .09 : .1), -.012); // nửa sau trùm thấp xuống gáy, hai bên
     add(box(thin ? .28 : .3, thin ? .2 : .26, .05), hair, head, 0, ht - (thin ? .1 : .13), -.15);
     if (!thin) for (const s of [-1, 1]) { add(box(.03, .11, .16), hair, head, s * .158, ht - .08, -.04); add(new THREE.ConeGeometry(.03, .07, 4).rotateX(Math.PI), hairD, head, s * .17, ht - .18, .02); } // tóc mai nhọn
   }
@@ -206,11 +207,11 @@ export function buildPaint(L) {
   if (hs === 'curly') for (let r2 = 0; r2 < 2; r2++) for (let n = 0; n < 10; n++) { const a = n / 10 * 6.28 + r2 * .3, rr = r2 ? .1 : .16; add(new THREE.IcosahedronGeometry(.065 - r2 * .005, 0), HM[(n + r2) % 4], head, Math.cos(a) * rr, ht + .0 + r2 * .07, Math.sin(a) * rr - .01); }
   if (hs === 'buzz') for (let n = 0; n < 6; n++) tuft(-2.6 + n * 1.05, .5, .05, .05, .5, .5, n);
   if (hs === 'bald') { for (const s of [-1, 1]) add(box(.04, .12, .22), hair, head, s * .16, ht - .17, -.04); add(box(.3, .1, .04), hair, head, 0, ht - .2, -.16); }
-  const hr = hs === 'bald' ? .175 : hs === 'buzz' ? .2 : .215;  // bán kính để mũ/băng trùm lên tóc
-  if (acc.band) { add(cyl(hr - .012, hr - .012, .05, 6).scale(1, 1, .95), mat(acc.band), head, 0, ht - .06, -.004); for (const r of [.5, .9]) add(box(.04, .16, .015).rotateZ(r), mat(acc.band), head, .06 + r * .05, ht - .13, -hr - .01); }
-  if (acc.cap) { add(cyl(hr * .7, hr + .01, .14, 6), mat(acc.cap), head, 0, ht + .02, 0); add(box(.28, .025, .18), mat(acc.cap), head, 0, ht - .05, hr + .05).rotation.x = -.1; }
+  const hr = hs === 'bald' ? .175 : hs === 'buzz' ? .2 : .222;  // bán kính để mũ/băng trùm lên tóc
+  if (acc.band) { add(cyl(hr - .012, hr - .012, .05, 10).scale(1, 1, .89), mat(acc.band), head, 0, ht - .06, -.012); for (const r of [.5, .9]) add(box(.04, .16, .015).rotateZ(r), mat(acc.band), head, .06 + r * .05, ht - .13, -hr - .01); }
+  if (acc.cap) { add(new THREE.SphereGeometry(hr + .01, 10, 4, 0, Math.PI * 2, 0, 1.5).scale(1, .8, .92), mat(acc.cap), head, 0, ht - .06, -.01); add(box(.28, .025, .18), mat(acc.cap), head, 0, ht - .05, hr + .05).rotation.x = -.1; }
   if (acc.helmet) { add(new THREE.SphereGeometry(hr + .03, 7, 3, 0, Math.PI * 2, 0, 1.45).scale(1, .9, 1.06), mat(acc.helmet, 'leather'), head, 0, ht - .1, 0); add(box(.3, .02, .08), mat(acc.helmet, 'leather'), head, 0, ht - .1, hr + .02); }
-  if (acc.goggles) { add(cyl(hr + .005, hr + .005, .04, 6), mat('#2a2018', 'leather'), head, 0, ht - .02, 0); for (const s of [-1, 1]) add(cyl(.045, .045, .04, 6).rotateX(Math.PI / 2), mat('#e8a040', 'metal'), head, s * .07, ht - .01, hr); }
+  if (acc.goggles) { add(cyl(hr - .005, hr - .005, .04, 10).scale(1, 1, .9), mat('#2a2018', 'leather'), head, 0, ht - .02, -.01); for (const s of [-1, 1]) add(cyl(.045, .045, .04, 6).rotateX(Math.PI / 2), mat('#e8a040', 'metal'), head, s * .07, ht - .01, hr); }
   if (acc.nonla) add(new THREE.ConeGeometry(.38, .2, 8), mat('#d8c48a', 'leather'), head, 0, ht + .02, 0);
   if (acc.glasses) for (const s of [-1, 1]) add(new THREE.TorusGeometry(.035, .008, 3, 6), mat('#1a1a1a', 'metal'), head, s * .068, ey, .16, 0);
   if (acc.mustache) add(box(.11, .025, .03), mat(dk(L.hair, .6), 'hair'), head, 0, .06 + headH * .3, .155);
