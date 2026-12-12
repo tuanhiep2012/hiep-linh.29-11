@@ -2,7 +2,7 @@
    tier: A đầy đủ · B vừa · C gọn.
    look (cùng khung người Bá Vương, cao 1 = ~1,75 m):
      h: hệ số cao · w: hệ số ngang (vai, bụng) · skin, hair: màu · hs: kiểu tóc
-       (short ngắn · spiky dựng · long dài · pony đuôi ngựa · bun búi · side rẽ ngôi · curly xoăn · bald hói · buzz cua · slick vuốt ngược dài)
+       (short ngắn · spiky dựng · long dài · pony đuôi ngựa · bun búi · side rẽ ngôi · curly xoăn · bald hói · buzz cua · slick vuốt ngược dài · undercut cạo hai bên, trên vuốt ngược)
      top: màu áo · topT: tee | shirt | tank | jacket | vest | coat | ao (áo cánh / áo chàm) · jk: màu áo khoác/ghi lê
      pants: màu quần · shorts: true = quần đùi · skirt: true = váy · shoes: màu giày
      acc: ['band:#c8141d','glasses','cam','scarf:#..','cap:#..','nonla','towel:#..','bag:#..','apron:#..','beard','mustache','scar','chain(:#.. màu)','watch(:#.. màu)','ring:#..','wrist:#..','tie:#..','helmet:#..','goggles','belly'
@@ -159,8 +159,8 @@ const CHARS = [
 
 { id:'long', tier:'A', g:'Đoàn chính', n:'Long', nick:'"Hắc Long"', age:19, from:'Phố', join:'Chặng 3 (4.4)',
   role:'Trùm trường cũ THPT Hắc Long, bị Phong hạ ở sân thượng. Con trai Chủ tịch Tập đoàn V, bỏ nhà đi ba tháng.',
-  look:{ h:1.12, w:1.02, skin:'#e0b08a', hair:'#141218', hs:'slick', top:'#7a2420', topT:'shirt', main:'#141218', pants:'#141218', shoes:'#141218', acc:['scar','chain:#e0dcd4','ring:#e0dcd4','watch:#e0dcd4'], pat:'plain', layer:['untuck','drape:#141218'] },
-  lookTxt:'Cao nhất đoàn trẻ, kiểu công tử nổi loạn. Tóc đen dài vuốt ngược, đuôi chấm vai, trán lộ. Sơ mi đỏ rượu bỏ ngoài quần, áo khoác da đen vắt một bên vai. Quần âu đen, giày da đen. Dây chuyền, nhẫn, đồng hồ bạc. Sẹo mờ trên lông mày. Mũ bảo hiểm fullface móc ở mô tô đen.',
+  look:{ h:1.12, w:1.02, skin:'#e0b08a', hair:'#141218', hs:'undercut', top:'#7a2420', topT:'shirt', main:'#141218', pants:'#141218', shoes:'#141218', acc:['scar','chain:#e0dcd4','ring:#e0dcd4','watch:#e0dcd4'], pat:'plain', layer:['untuck','drape:#141218'] },
+  lookTxt:'Cao nhất đoàn trẻ, kiểu công tử nổi loạn. Tóc undercut: hai bên và gáy cạo sát, phần trên dài vuốt ngược, trán lộ. Sơ mi đỏ rượu bỏ ngoài quần, áo khoác da đen vắt một bên vai. Quần âu đen, giày da đen. Dây chuyền, nhẫn, đồng hồ bạc. Sẹo mờ trên lông mày. Mũ bảo hiểm fullface móc ở mô tô đen.',
   pers:'Lạnh, kiêu, ít nói, nhưng trọng nghĩa. Ngại thừa nhận mình quan tâm ("Ngại ra mặt"). Mâu thuẫn với bố.',
   speech:{ xh:'tao – mày với Phong (đàn anh); "bố" với bố, "ông già tao" khi kể', catch:['"Đánh nhau xa nhà mà không rủ đàn anh à?"','"Tránh ra."','"Lần này đánh đúng người."'], style:'Trầm, ngắn, mỉa nhẹ; cười nửa miệng.' },
   fight:{ st:[200,14,10,13], talent:'Long Trảo: túm quật cả hàng.', combo:'Song Long – hai cú đấm đôi phá giáp trùm.', ai:'Tự tìm địch mạnh nhất (tay chân có tên / trùm).', road:'Mô tô (+4 ô túi), đi đầu đoàn; hay chạy quá rồi lạc (Đường 4).' },

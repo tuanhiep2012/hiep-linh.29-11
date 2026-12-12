@@ -306,7 +306,7 @@ Cảnh riêng: Đường 3: hỏi Phong học ngành gì · Đường 3: chạy 
 **19 tuổi · Phố · nhập đoàn: Chặng 3 (4.4)**  
 Trùm trường cũ THPT Hắc Long, bị Phong hạ ở sân thượng. Con trai Chủ tịch Tập đoàn V, bỏ nhà đi ba tháng.
 
-**Ngoại hình.** Cao nhất đoàn trẻ, kiểu công tử nổi loạn. Tóc đen dài vuốt ngược, đuôi chấm vai, trán lộ. Sơ mi đỏ rượu bỏ ngoài quần, áo khoác da đen vắt một bên vai. Quần âu đen, giày da đen. Dây chuyền, nhẫn, đồng hồ bạc. Sẹo mờ trên lông mày. Mũ bảo hiểm fullface móc ở mô tô đen.  
+**Ngoại hình.** Cao nhất đoàn trẻ, kiểu công tử nổi loạn. Tóc undercut: hai bên và gáy cạo sát, phần trên dài vuốt ngược, trán lộ. Sơ mi đỏ rượu bỏ ngoài quần, áo khoác da đen vắt một bên vai. Quần âu đen, giày da đen. Dây chuyền, nhẫn, đồng hồ bạc. Sẹo mờ trên lông mày. Mũ bảo hiểm fullface móc ở mô tô đen.  
 Khung: cao ×1.12, ngang ×1.02 · tóc undefined · áo shirt · phụ kiện: sẹo, dây chuyền, , đồng hồ · đồ nhận diện: undefined, undefined (Đen)  
 Bảng màu: Da Da hồng · Tóc Đen · Áo Đỏ sẫm · Quần Đen · Giày Đen · dây chuyền Tóc bạc · undefined Tóc bạc · đồng hồ Tóc bạc
 

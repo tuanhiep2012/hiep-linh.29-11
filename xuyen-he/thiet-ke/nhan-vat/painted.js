@@ -174,7 +174,7 @@ export function buildPaint(L) {
   // tóc: MỘT mũ tóc nhiều mặt ôm sọ, mép tóc rõ (đỉnh nhọn giữa trán, tóc mai, vòng trên tai, xuống gáy) + MỘT điểm nhấn theo kiểu
   const hs = L.hs, ht = .06 + headH, HY = ht - .13, HZ = -.015;
   const HL = [[0, 1.32], [.28, 1.2], [.85, 1.24], [1.1, 1.82], [1.34, 1.82], [1.46, 1.58], [1.9, 1.66], [2.45, 2.12], [Math.PI, 2.25]]; // góc quanh đầu -> góc mép tóc
-  const hl = (a) => { a = Math.abs(a); if (hs === 'slick' && a < 1.05) return 1.12 + a * .06; for (let i = 1; i < HL.length; i++) if (a <= HL[i][0]) { const [a0, t0] = HL[i - 1], [a1, t1] = HL[i]; return t0 + (t1 - t0) * (a - a0) / (a1 - a0); } return 2.2; };
+  const hl = (a) => { a = Math.abs(a); if ((hs === 'slick' || hs === 'undercut') && a < 1.05) return 1.12 + a * .06; for (let i = 1; i < HL.length; i++) if (a <= HL[i][0]) { const [a0, t0] = HL[i - 1], [a1, t1] = HL[i]; return t0 + (t1 - t0) * (a - a0) / (a1 - a0); } return 2.2; };
   const capGeo = (R, N = 24, M = 6) => {
     const P = (j, i) => { const a = (j / N) * Math.PI * 2 - Math.PI, t = hl(a) * i / M, k = t > 1.57 ? 1 - (t - 1.57) * .16 : 1;
       return [Math.sin(t) * Math.sin(a) * R * k, Math.cos(t) * R * (t < 1 ? 1.02 : 1), Math.sin(t) * Math.cos(a) * R * .95 * k]; };
@@ -188,7 +188,7 @@ export function buildPaint(L) {
   const piece = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = add(geo, m, head, x, y, z); o.rotation.set(rx, ry, rz); return o; };
   const wedge = (rad, len, flat = .6) => new THREE.CylinderGeometry(rad * .3, rad, len, 4, 1).rotateY(Math.PI / 4).scale(1, 1, flat).translate(0, len / 2, 0);
   const hatOn = acc.cap || acc.helmet || acc.nonla;
-  if (hs !== 'bald') add(capGeo(hs === 'buzz' ? .215 : .23).scale(hatOn ? .93 : 1, hatOn ? .78 : 1, hatOn ? .93 : 1), hair, head, 0, HY, HZ, .012);  // đội mũ: tóc ép dẹt dưới mũ
+  if (hs !== 'bald') add(capGeo(hs === 'buzz' || hs === 'undercut' ? .215 : .23).scale(hatOn ? .93 : 1, hatOn ? .78 : 1, hatOn ? .93 : 1), hs === 'undercut' ? mat('#' + hex(L.hair).lerp(hex('#8a8a92'), .35).getHexString(), 'hair') : hair, head, 0, HY, HZ, .012);  // đội mũ: tóc ép dẹt dưới mũ
   if (hs === 'spiky' && !hatOn) { // 6 mảng to vuốt ngược ra sau
     [[-.09, .1, .2, .1, -1.2, .2], [0, .12, .22, .11, -1.15, 0], [.09, .1, .2, .1, -1.2, -.2], [-.11, -.01, .19, .1, -1.4, .35], [.11, -.01, .19, .1, -1.4, -.35], [0, -.03, .2, .11, -1.5, 0]]
       .forEach(([x, z, len, rad, tx, tz], n) => piece(wedge(rad, len), [hair, hairL, hair, hairD][n % 4], x, HY + .2 - Math.abs(x) * .3, z, tx, 0, tz));
@@ -204,6 +204,14 @@ export function buildPaint(L) {
       .forEach(([x, z, len, rad, tx, tz], n) => piece(wedge(rad, len, .45), [hairL, hair, hairL, hairD][n], x, HY + .2 - Math.abs(x) * .25, z, tx, 0, tz));
     const g2 = new THREE.CylinderGeometry(.19, .16, .3, 8, 2, true, Math.PI * .66, Math.PI * 1.68); piece(g2, hair, 0, HY - .17, HZ - .015).material = hair.clone(); head.children[head.children.length - 1].material.side = THREE.DoubleSide;
     for (const [x, rz] of [[-.13, .5], [-.05, .15], [.05, -.15], [.13, -.5]]) piece(wedge(.05, .1, .5), hairD, x, HY - .3, -.14 - Math.abs(x) * .1 + .02, Math.PI - .5, 0, rz);
+  }
+  if (hs === 'undercut' && !hatOn) { // hai bên + gáy cạo sát (lớp xám), phần trên dài vuốt hết ra sau
+    add(new THREE.SphereGeometry(.235, 10, 4, 0, Math.PI * 2, 0, 1.05).scale(1, 1.05, 1.04), hair, head, 0, HY + .02, HZ - .01, .008);
+    for (const [n, x] of [-.11, -.055, 0, .055, .11].entries()) {   // các rãnh tóc chạy từ trán ra sau gáy
+      const R = Math.sqrt(.248 ** 2 - x * x) * 1.02, g2 = new THREE.TorusGeometry(R, .03, 3, 8, Math.PI * .64).scale(1, 1, .7).rotateZ(Math.PI * .26).rotateY(Math.PI / 2);
+      add(g2, n % 2 ? hairL : hair, head, x, HY + .02, HZ - .01, .006);
+    }
+    piece(wedge(.1, .12, .5), hairL, 0, HY + .2, .17, -.8);   // mái hất cao trước trán
   }
   if (hs === 'pony') { piece(wedge(.075, .38, .7), hairL, 0, HY + .02, -.2, 2.55); add(new THREE.IcosahedronGeometry(.04, 0), mat('#e8401c'), head, 0, HY + .02, -.2); }
   if (hs === 'bun' && !hatOn) { add(new THREE.IcosahedronGeometry(.09, 0), hairL, head, 0, HY + .2, -.1); add(cyl(.06, .07, .03, 6), hairD, head, 0, HY + .13, -.08); }
