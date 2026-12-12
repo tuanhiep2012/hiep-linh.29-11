@@ -408,11 +408,97 @@ Sau khi nhận giấy báo nhập học, Phong lái con Wave cùng Tùng, Long, 
 
 ---
 
-## 7. Hệ thống chơi tóm tắt
+## 7. Gameplay & quy mô trận đánh
+
+### 7.1 Điều khiển
+- **Giữ nguyên Bá Vương:** đi, đấm, đá, đỡ, né, đòn nặng, nộ (rage). Người chơi **chỉ điều khiển Phong**; cả đoàn do máy điều khiển.
+- **Thêm mới:**
+  - **Nút Phối hợp:** khi thanh **Ăn ý** đầy, bấm để đồng đội gần nhất ra chiêu đôi với Phong.
+  - **Đòn môi trường:** đòn nặng gần vật/mép thì thành đẩy, quật vào vật; đá vào vật dễ đổ thì đổ đè cả nhóm.
+  - **Túm & đẩy:** túm địch rồi đẩy theo hướng đi (vào sông, rơm, sạp hàng, lưới cá).
+- Phong **không bao giờ cầm vũ khí**; đồng đội cũng không (Mai chỉ dùng đèn flash máy ảnh).
+
+### 7.2 Đồng đội: tài trong trận + chiêu phối hợp
+Thanh **Ăn ý** đầy dần khi Phong đánh gần đồng đội và khi đồng đội cứu Phong. Đêm cắm trại nói chuyện riêng tăng tốc độ đầy thanh của người đó.
+
+| Đồng đội | Tài trong trận (tự động) | Chiêu phối hợp với Phong |
+|---|---|---|
+| Khải "Phù Sa" | Húc vai mở đường, phá hàng đỡ | **Song Sơn** – hai người cùng húc, hất văng cả hàng |
+| Khoa Kính | Hiện dấu "!" trên đầu địch sắp đánh lén Phong | **Kính Lúp** – chỉ điểm yếu: 3 đòn kế tiếp của Phong chí mạng |
+| Hùng "Trâu Cày" | Kéo đổ vật nặng, đẩy lùi nhóm | **Kéo Cày** – túm địch ném về phía Phong, Phong đá bay |
+| Đại "Lưu Ban" | Chịu đòn, kéo địch đánh mình thay Phong | **Ôm Lưu Ban** – ôm cứng trùm 3 giây cho Phong đánh |
+| Mai | Đèn flash làm choáng nhóm địch trước mặt | **Khoảnh Khắc** – chậm thời gian 3 giây, tự chụp ảnh vào nhật ký |
+| A Páo "Sơn Dương" | Leo lên chỗ cao, nhảy xuống đè địch | **Song Phi Dốc** – hai người bật nhảy đá từ trên cao |
+| Vy "Gió" | Chạy kéo đồng đội bị gục và dân ra khỏi trận | **Gió Lốc** – cả đoàn tăng tốc 8 giây |
+| Hắc Long | Long Trảo: túm quật cả hàng | **Song Long** – hai cú đấm đôi phá giáp trùm |
+| Hải "Cá Đuối" | Mạnh gấp rưỡi trên sàn ướt / nước nông | **Đuôi Cá Đuối** – quét chân vòng tròn rộng |
+| Minh "Máy Tính" | Đột nhập: tắt camera, mở cửa; trong trận đánh dấu trùm trên bản đồ | **Mất Điện** – tắt đèn khu vực, địch đánh nhầm nhau |
+| Trang "Lớp Trưởng" | Gom sinh viên khu trọ thành tuyến giữ | **Điểm Danh** – hồi máu đồng đội quanh Phong |
+| Quân "Shipper" | Dẫn viện binh vào sau lưng địch | **Giao Hàng Nhanh** – đưa Phong lướt ra sau lưng trùm |
+
+Đồng đội bị gục trong trận thì nằm lại tới hết trận, **không bị phạt về sau**.
+
+### 7.3 Đòn môi trường & địa hình theo vùng
+| Vùng | Đẩy vào / phá đè | Địa hình |
+|---|---|---|
+| Làng | Đẩy xuống sông, vào đống rơm, hàng rào tre; đá đổ bồ thóc | Ruộng bùn làm chậm cả hai bên; bãi bồi trơn khi mưa |
+| Núi | Đá lăn bao chè, đổ sạp chợ phiên, đẩy xuống ruộng bậc dưới | Dốc: đánh từ trên cao mạnh hơn; cầu treo rung, đứng giữa cầu dễ ngã |
+| Biển | Đẩy xuống nước, quấn lưới cá, đổ thùng cá, lật thuyền thúng | Triều lên thu hẹp cầu cảng; cát lún chậm; sàn ướt trơn |
+| Phố | Đổ giàn giáo, xe đẩy chợ đêm, đẩy vào bạt quán | Hẻm hẹp (đánh từng tốp); mưa đêm trơn ở trận cuối |
+
+### 7.4 Phát triển sức mạnh
+- **Cấp:** kinh nghiệm từ trận và nhiệm vụ → tăng máu, lực, thanh nộ.
+- **Học chiêu theo vùng** (từ người địa phương):
+  - Làng: **Kéo Lê** (Hùng – túm kéo địch đi một đoạn), **Đò Ngang** (Tèo – quét ngang 180°).
+  - Núi: **Thác Đổ** (Bảo – đòn nặng từ trên xuống), **Bật Dốc** (A Páo – nhảy xa né đòn).
+  - Biển: **Sóng Vỗ** (Hải – đẩy lùi cả nhóm), **Trảo Thủ** (Long – túm quật).
+  - Phố: **Bá Vương Xuyên Hè** – chiêu nộ tối thượng, mở sau đại chiến khu trọ.
+- Đồng đội lên cấp theo Phong.
+
+### 7.5 Quy mô trận (tăng dần theo chặng)
+Con số là **tổng người trên sân** (đoàn + dân giúp + địch). Nút **độ đông** như Bá Vương vẫn có để máy yếu giảm xuống.
+
+| Chặng | Trận đông nhất | Tối đa trên sân |
+|---|---|---|
+| Mở đầu | Tỉ thí Khải | 2 (+ người xem) |
+| Làng | Bãi bồi với Tèo | ~30 |
+| Núi | Giữ cầu treo | ~50 |
+| Biển | Cầu cảng lúc triều lên | ~80 |
+| Phố | Đại chiến khu trọ | 150–200 |
+
+### 7.6 Danh sách trận theo chặng
+| Chặng | Trận | Kiểu | Quy mô |
+|---|---|---|---|
+| Mở đầu | Tỉ thí Khải ở sân bóng | Tay đôi (hướng dẫn) | 1 vs 1 |
+| | Cứu Quân trong hẻm | Trận nhỏ | 1 vs 3 |
+| Làng | Giữ quán Bà Sáu | Giữ điểm, 3 đợt | 5 vs 12 |
+| | Chuồng trâu của công ty | Đột nhập lén → đánh | 5 vs 6 |
+| | Bãi bồi với Tèo | Trận lớn | 5 vs 25 |
+| | Cai Lực | Trùm 2 pha | 5 vs 15 + trùm |
+| Đường lên núi | Bị chặn đèo | Đánh trên xe / rượt đuổi | đoàn vs 8 xe |
+| Núi | Đua đèo + tay đôi với Sấm | Đua xe → tay đôi | 1 vs 1 |
+| | Chợ phiên lật mặt Lý Bạ | Trận lớn, dân chạy giữa sân (đừng đánh trúng) | 8 vs 35 |
+| | Giữ cầu treo qua đêm | Giữ điểm, 4 đợt (+đoàn Sấm đợt cuối) | ~50 |
+| | Kho chè | Đột nhập lén → Hắc Sa trùm 2 pha | 8 vs 20 + trùm |
+| | Rượt xe chở Tùng ra biển | Rượt đuổi (đến muộn một bước) | đoàn vs 6 xe |
+| Biển | Tay đôi với Na trên bãi cát | Thách đấu | 1 vs 1 |
+| | Cầu cảng lúc triều lên (Long tới) | Trận lớn, sàn thu hẹp | ~80 |
+| | Vựa cá Sáu Lò | Điều tra → trận | 10 vs 30 |
+| | Resort đang xây | Bà Tư Cảng trùm 3 pha | 11 vs 40 + trùm |
+| Phố | Chợ đêm với Tuấn | Tay đôi **hoặc** trận (nếu không thuyết phục được) | 1 vs 1 / 12 vs 50 |
+| | Văn phòng luật sư Khang | Đột nhập lén → rượt Khang qua hẻm bằng xe | đoàn vs 10 |
+| | Đại chiến khu trọ | Giữ điểm nhiều đợt + 4 đợt viện binh các vùng | 150–200 |
+| | Toà nhà đang xây | Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha | Phong + Long vs 30 + trùm |
+
+### 7.7 Độ khó & thua trận
+- **Thua thì đánh lại ngay, không mất gì** (không mất Quý mến, không mất đồ, cốt truyện không đổi).
+- Độ khó tự tăng theo độ đông của đoàn: đoàn càng đông, địch càng nhiều và trùm càng trâu.
+
+## 8. Hệ thống chơi tóm tắt
 
 | Hệ thống | Mô tả |
 |---|---|
-| **Đánh nhau** | Tay không như Bá Vương (Phong không cầm vũ khí). Mỗi chặng 1 trận đông người + 1 trùm vùng nhiều pha. Số địch tăng theo độ đông của đoàn. |
+| **Đánh nhau** | Xem mục 7: tay không như Bá Vương + phối hợp đồng đội + đòn môi trường; quy mô tăng dần ~30 → 200. |
 | **Đoàn xe** | Mỗi người nhập hội thêm 1 xe. 2 → 5 → 8 → 11 (+Tùng). Mỗi đồng đội có 1 tài đánh + 1 tài đi đường (Khoa đọc bản đồ, A Páo lối tắt núi, Hải đường biển, Quân hẻm phố, Minh camera/máy tính). |
 | **Xe Wave** | Xăng, độ hỏng, phụ tùng. Sự kiện đường: chó đuổi, mưa, đường lở, bị chặn đường. Đua đèo ở Chặng 2. |
 | **Không tiền – "Quý mến"** | Mỗi vùng có chỉ số Quý mến, tăng khi làm việc vặt/giúp dân. Đổi lấy xăng, chỗ ngủ, tin tức, tiếp tế, và số viện binh ở trận cuối. |
@@ -422,7 +508,7 @@ Sau khi nhận giấy báo nhập học, Phong lái con Wave cùng Tùng, Long, 
 | **Công an** | Không truy nã, không phạt khi đánh nhau. Công an từng vùng giao nhiệm vụ phụ (tìm nhân chứng, chứng cứ) và đến bắt bọn tay chân sau trận trùm vùng. Chặng 4 có đồng hồ **3 ngày** của Trung uý Đức. |
 | **Đêm cắm trại** | Mỗi chặng 1–2 đêm, nói chuyện riêng tăng thân thiết; Mai và Long có nhiều cảnh nhất. |
 
-## 8. Danh sách nhân vật
+## 9. Danh sách nhân vật
 
 **Đoàn chính:** Phong · Khải "Phù Sa" · Khoa Kính · Hùng "Trâu Cày" · Đại "Lưu Ban" · Mai · A Páo "Sơn Dương" · Vy "Gió" · Hắc Long · Hải "Cá Đuối" · Minh "Máy Tính" · Trang "Lớp Trưởng" · Quân "Shipper" · (Tùng)
 
