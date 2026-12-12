@@ -89,7 +89,7 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Loại | x | z | Điểm | Cảnh |
 |---|---|---|---|---|
 | Cắt cảnh | 33 | 122 | Nhà Phong – mở đầu, xe Wave | Cảnh 1.1 |
-| Nhiệm vụ | 46 | 112 | Chú hàng xóm – khuân xi măng đổi xăng (hướng dẫn) | Cảnh 1.1 |
+| Nhiệm vụ | 46 | 112 | Chú Bình hàng xóm – khuân xi măng đổi xăng (hướng dẫn) | Cảnh 1.1 |
 | Cắt cảnh | 100 | 22 | Cổng Bách Khoa – gặp Khải | Cảnh 1.2 |
 | Trận | 154 | 36 | Tỉ thí Khải (trận hướng dẫn) | Cảnh 1.3 |
 | Nhân vật | 94 | 44 | Quán trà đá cô Hạnh · chú Toàn | Cảnh 1.4, 5.4b |

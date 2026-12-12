@@ -103,7 +103,7 @@ Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) v�
 
 | Món | Của ai / ở đâu | Dùng làm gì | Tạo hình |
 |---|---|---|---|
-| **Trạm y tế** | Phố (trạm y tế phường, chị Nga), Làng (trạm y tế xã, cô Mận) | Điểm hồi máu: hồi cả đoàn miễn phí một lần mỗi ngày, mở sau nhiệm vụ phụ "Thuốc cho bà Chín" (Phố) / "Cụ Đồ say nắng" (Làng). Biển đổi chữ theo nơi đặt. | Nhà cấp bốn tường xanh nhạt, mái ngói đỏ nâu, hiên hai cột trắng, cửa gỗ, cửa sổ chấn song. Biển trắng chữ thập đỏ: "TRẠM Y TẾ – XÃ BẾN ĐÒ – Khám chữa bệnh ban đầu". Ghế chờ inox, hộp đèn chữ thập bên tường. Không logo công ty. |
+| **Trạm y tế** | Phố (trạm y tế phường, chị Nga), Làng (trạm y tế xã, cô Mận), Núi (trạm y tế Bản Mây: thêm pin mặt trời trên mái + bia V) | Điểm hồi máu: hồi cả đoàn miễn phí một lần mỗi ngày, mở sau nhiệm vụ phụ "Thuốc cho bà Chín" (Phố) / "Cụ Đồ say nắng" (Làng). Biển đổi chữ theo nơi đặt. | Nhà cấp bốn tường xanh nhạt, mái ngói đỏ nâu, hiên hai cột trắng, cửa gỗ, cửa sổ chấn song. Biển trắng chữ thập đỏ: "TRẠM Y TẾ – XÃ BẾN ĐÒ – Khám chữa bệnh ban đầu". Ghế chờ inox, hộp đèn chữ thập bên tường. Không logo công ty. |
 | **Bàn trà đá** | Phố | Quán chú Toàn, chỗ cả đoàn ngồi. | Bàn nhựa thấp, ghế nhựa đỏ xanh, cốc trà đá, ấm, đĩa hướng dương. |
 | **Cột điện** | Phố | Bày trí, mốc đường. | Cột bê tông, rối dây điện, hộp công tơ, tờ rơi dán. |
 | **Biển hiệu** | Phố | Bày trí. | Biển tôn sơn tay "SỬA XE", khung sắt, đèn tuýp. |

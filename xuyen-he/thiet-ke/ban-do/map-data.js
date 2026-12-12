@@ -24,7 +24,7 @@ const MAPS = {
     ],
     p: [
       { t: 'C', x: 33, z: 122, n: 'Nhà Phong – mở đầu, xe Wave', k: 'Cảnh 1.1' },
-      { t: 'Q', x: 46, z: 112, n: 'Chú hàng xóm – khuân xi măng đổi xăng (hướng dẫn)', k: 'Cảnh 1.1' },
+      { t: 'Q', x: 46, z: 112, n: 'Chú Bình hàng xóm – khuân xi măng đổi xăng (hướng dẫn)', k: 'Cảnh 1.1' },
       { t: 'C', x: 100, z: 22, n: 'Cổng Bách Khoa – gặp Khải', k: 'Cảnh 1.2' },
       { t: 'F', x: 154, z: 36, n: 'Tỉ thí Khải (trận hướng dẫn)', k: 'Cảnh 1.3' },
       { t: 'N', x: 94, z: 44, n: 'Quán trà đá cô Hạnh · chú Toàn', k: 'Cảnh 1.4, 5.4b' },
