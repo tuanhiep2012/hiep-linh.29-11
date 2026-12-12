@@ -65,7 +65,7 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 > **Mẹ Phong** *(từ bếp)*: Đỗ rồi thì hè này nghỉ cho đàng hoàng, đừng có đánh nhau nữa đấy!
 > **Phong:** Con chỉ đi… chơi thôi mẹ.
 
-*Phong dắt con Wave của bố ra sân. Xe nổ ba lần mới nổ.* → **Hướng dẫn lái xe, đổ xăng (đổi bằng việc vặt cho chú hàng xóm).**
+*Phong dắt con Wave của bố ra sân. Xe nổ ba lần mới nổ.* → **Hướng dẫn lái xe, đổ xăng (đổi bằng việc vặt cho chú hàng xóm: khuân bao xi măng vào sân).** Hướng dẫn chụp ảnh bằng điện thoại: Phong chụp con Wave làm ảnh đầu tiên của nhật ký.
 
 ### Cảnh 1.2 – Cổng Bách Khoa
 *Phong lên xem trường, hỏi khu trọ. Một bóng to lớn chắn trước cổng.*
@@ -136,29 +136,29 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 > **Bà Sáu:** Thằng bé tóc dựng, cười nhe răng, hay đeo máy ảnh hả? Nó đi đo đất cho công ty, ngủ ở lều ngoài bãi bồi. Có đêm bà nghe tiếng chạy rầm rập dọc bờ sông, sáng ra không thấy nó nữa. Bọn công ty bảo nó "nghỉ việc về quê".
 > **Khoa:** Nghỉ việc mà để lại cả ba lô ở lều à?
 
-**Phụ – "Giữ quán qua đêm":** bọn Ba Sẹo đến đập quán Bà Sáu lúc tối → đánh giữ quán.
+**Phụ – "Giữ quán qua đêm":** bọn Ba Sẹo đến đập quán Bà Sáu lúc tối → đánh giữ quán. Làm sớm thì đoàn mới 3 người, nên số địch theo số người trong đoàn (3 vs 10, 5 vs 12).
 
 **Phụ – "Ai đốt rơm?" (Anh Lành – công an xã):**
 > **Anh Lành:** Ba đêm cháy ba đống rơm. Ai cũng biết là bọn Ba Sẹo, nhưng hỏi thì không ai dám nói.
 - Hỏi 4 nhà bị cháy, đi theo vết dầu tới chuồng tạm của công ty, nhặt can dầu. Thuyết phục **Bà Sáu** đứng ra làm chứng (cần Quý mến làng đủ cao).
-- Xong → Anh Lành lập biên bản, Ba Sẹo bị gọi lên xã. *"Có người dám nói thì anh làm được."*
+- Xong → Anh Lành lập biên bản, gọi Ba Sẹo lên xã làm việc. Một người làm chứng chưa đủ căn cứ giữ người nên hắn được thả về, quay lại lều công ty càng hằn học (vì thế vẫn có mặt ở trận Cai Lực). *"Có người dám nói thì anh làm được. Thêm chứng cứ nữa là anh giữ được nó."*
 
-### Cảnh 2.3 – Tèo "Đò Ngang" và trai làng bên
+### Cảnh 2.3 – Hùng "Trâu Cày" và Đại "Lưu Ban"
+- **Hùng:** đang kéo cày thay trâu (trâu bị Ba Sẹo dắt đi). Nhiệm vụ phụ: tìm lại con trâu ở chuồng tạm của công ty → đánh 6 tên. Hùng: *"Tao chưa ra khỏi làng bao giờ. Cho tao đi theo!"* → **nhập đoàn**.
+- **Đại "Lưu Ban":** chăn vịt thuê ngoài đồng, đàn vịt bị bọn công ty đuổi chạy tán loạn → mini-game lùa vịt. *"Chăn vịt chán bỏ xừ. Có đánh nhau à? Tao đi!"* → **nhập đoàn**.
+
+### Cảnh 2.4 – Tèo "Đò Ngang" và trai làng bên
 *Đám trai làng bên do Tèo dẫn đang dọa dân ký giấy bán ruộng.*
 
 > **Tèo:** Người ngoài làng thì biến. Việc này có công ty trả công.
 > **Phong:** Trả công để đi bắt nạt bà con chính làng bên cạnh à?
 > **Tèo:** Nói nhiều. Xuống bãi bồi!
 
-**Trận bãi bồi** (đoàn 5 người vs 25). Thắng → cảnh sau trận:
+**Trận bãi bồi** (đoàn 5 người vs 25 – Hùng, Đại đã nhập đoàn ở cảnh 2.3). Thắng → cảnh sau trận:
 
 > **Tèo** *(lau máu mũi)*: …Công ty hứa trả lương. Ba tháng chưa thấy đồng nào. Tao cũng biết là bị lừa.
 > **Phong:** Thế thì giữ làng giùm tao. Bọn nó sẽ quay lại.
 > **Tèo:** Được. Từ giờ bãi bồi là của bọn tao. *(→ Tèo ở lại, dẫn nhóm làng giữ làng)*
-
-### Cảnh 2.4 – Hùng "Trâu Cày" và Đại "Lưu Ban"
-- **Hùng:** đang kéo cày thay trâu (trâu bị Ba Sẹo dắt đi). Nhiệm vụ phụ: tìm lại con trâu ở chuồng tạm của công ty → đánh 6 tên. Hùng: *"Tao chưa ra khỏi làng bao giờ. Cho tao đi theo!"* → **nhập đoàn**.
-- **Đại "Lưu Ban":** chăn vịt thuê ngoài đồng, đàn vịt bị bọn công ty đuổi chạy tán loạn → mini-game lùa vịt. *"Chăn vịt chán bỏ xừ. Có đánh nhau à? Tao đi!"* → **nhập đoàn**.
 
 ### Cảnh 2.5 – Ông Bảy thợ xe
 Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng đầu tiên.
@@ -202,7 +202,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 *Sáng sớm ở bến đò. Tèo và đám trai làng đứng thành hàng ở bãi bồi, Bà Sáu dúi cho mỗi đứa một gói xôi, Ông Bảy buộc thêm can xăng lên xe ba gác của Hùng.*
 > **Tèo:** Đi đi. Bãi bồi để bọn tao lo.
 > **Bà Sáu:** Tìm được thằng bé thì dắt nó về đây ăn xôi.
-*Đoàn 5 xe lăn bánh qua cánh đồng; Đại ngồi thùng xe ba gác của Hùng, ngoái lại vẫy đàn vịt.*
+*Đoàn 4 xe lăn bánh qua cánh đồng; Đại ngồi thùng xe ba gác của Hùng, ngoái lại vẫy đàn vịt.*
 
 ### 🛣️ ĐƯỜNG 2 – Làng → Bản Mây *(đường lên núi, đèo dốc, sương mù)*
 
@@ -237,7 +237,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 > **Mai:** Bạn đi xe vào ruộng người ta không xin phép à?
 > **Khoa** *(thì thầm)*: Áo bạn ấy in "Bách Khoa". Ông sắp có chị khoá trên rồi.
 
-→ **Mở tính năng Nhật ký ảnh.** Mai đi tình nguyện chụp ảnh tư liệu cho bản, biết **kho chè** của Đất Vàng nằm đâu.
+→ **Nâng cấp Nhật ký ảnh** (máy ảnh của Mai: ảnh nét, Mai đặt tên, chụp lại được ảnh mờ cũ). Mai đi tình nguyện chụp ảnh tư liệu cho bản, biết **kho chè** của Đất Vàng nằm đâu.
 
 ### Cảnh 3.3 – Bảo "Võ Đường" và Vy "Gió"
 - **Bảo:** đang luyện với sư phụ ở thác. Dạy cả đoàn **chiêu mới**. Bảo không đi: *"Sư phụ già rồi, tao ở lại. Nhưng học trò tao sẽ có mặt khi mày cần."* → **ở lại**.
@@ -424,6 +424,8 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 ### Cảnh 5.2 – Quân "Shipper"
 Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em bữa đó. Hẻm nào ở phố này em cũng thuộc."* → **nhập đoàn**, mở **đường vòng** trên bản đồ.
 
+> **Đoàn xe:** + Quân (xe giao hàng, chở Trang). **13 người, 9 xe.** Đoạn kết thêm Tùng ngồi sau xe Phong.
+
 ### Cảnh 5.3 – Tuấn "Chợ Đêm"
 - Trùm hẻm chợ đêm, được Đất Vàng hứa cho làm "quản lý chợ mới".
 - Hai cách: **thuyết phục** (đưa bằng chứng chợ cũng nằm trong quy hoạch giải toả) hoặc **đánh** (trận chợ đêm).
@@ -604,8 +606,8 @@ Con số là **tổng người trên sân**, phần lớn là **địch**: phe m
 |---|---|---|---|
 | Mở đầu | Tỉ thí Khải ở sân bóng | Tay đôi (hướng dẫn) | 1 vs 1 |
 | | Cứu Quân trong hẻm | Trận nhỏ | 1 vs 3 |
-| Làng | Giữ quán Bà Sáu | Giữ điểm, 3 đợt | 5 vs 12 |
-| | Chuồng trâu của công ty | Đột nhập lén → đánh | 5 vs 6 |
+| Làng | Giữ quán Bà Sáu | Giữ điểm, 3 đợt | 3 vs 10 (làm muộn: 5 vs 12) |
+| | Chuồng trâu của công ty | Đột nhập lén → đánh | 4 vs 6 (Hùng đi cùng) |
 | | Bãi bồi với Tèo | Trận lớn | 5 vs 25 |
 | | Cai Lực | Trùm 2 pha | 5 vs 15 + trùm |
 | Núi | Đua đèo + tay đôi với Sấm | Đua xe → tay đôi | 1 vs 1 |
@@ -646,12 +648,12 @@ Tất cả cắt cảnh dùng **camera động trong game** (nhân vật voxel, 
 | Hệ thống | Mô tả |
 |---|---|
 | **Đánh nhau** | Xem mục 7: tay không như Bá Vương + phối hợp đồng đội + đòn môi trường; quy mô tăng dần ~30 → 200. |
-| **Đoàn xe** | Đoàn đông dần, có người đèo nhau: 2 người/2 xe → 5/4 → 8/6 → 11/8 (+Tùng). Mỗi đồng đội có 1 tài đánh + 1 tài đi đường (Khoa đọc bản đồ, A Páo lối tắt núi, Hải đường biển, Quân hẻm phố, Minh camera/máy tính). |
+| **Đoàn xe** | Đoàn đông dần, có người đèo nhau: 2 người/2 xe → 5/4 → 8/6 → 11/8 → 13/9 ở phố (+Tùng ngồi sau Phong ở đoạn kết). Mỗi đồng đội có 1 tài đánh + 1 tài đi đường (Khoa đọc bản đồ, A Páo lối tắt núi, Hải đường biển, Quân hẻm phố, Minh camera/máy tính). |
 | **Xe Wave & đường đi** | Xăng, độ hỏng, phụ tùng. 4 quãng đường lái được (3–5 phút): sự cố xe/thời tiết, trạm dừng chân, trò chuyện trên xe (chọn người ngồi sau). Không đánh nhau trên đường. Đua đèo ở Chặng 2. |
 | **Không tiền – "Quý mến" + đổi đồ** | Mỗi vùng có chỉ số Quý mến, tăng khi làm việc vặt/giúp dân; mở chỗ ngủ, tin tức, người chịu đổi đồ, tiếp tế, và số viện binh ở trận cuối. **Túi đồ chung** của đoàn (đồ ăn, xăng dự trữ, phụ tùng, đặc sản); đặc sản vùng này đổi được nhiều thứ ở vùng khác. |
 | **Người ở lại** | Gửi tin (báo động bọn Đất Vàng di chuyển), gửi đồ (phụ tùng, gạo, cá khô) tới trạm xe khách; kéo lên phố ở Đại chiến khu trọ. |
 | **Bảng manh mối** | Ghép manh mối từng vùng → mở đường tới trùm vùng. Bản gốc chứng cứ do công an xã giữ, Phong mang ảnh chụp/bản sao; két hồ sơ ở phố là mảnh cuối để giải oan Tùng. |
-| **Nhật ký ảnh** | Mở ở Chặng 2 (Mai). ~8 cảnh đẹp mỗi vùng + ảnh đoạn kết. Chụp đủ mở thêm cảnh với Mai. |
+| **Nhật ký ảnh** | Từ đầu Phong chụp bằng điện thoại (ảnh nhỏ, hơi mờ). Từ Chặng 2 Mai nhập đoàn: ảnh đẹp hơn, Mai đặt tên, chụp lại được ảnh cũ khi quay về. Mỗi vùng 6 điểm chụp + 1 ảnh ẩn, cộng ảnh đoạn kết. Chụp đủ mở thêm cảnh với Mai. |
 | **Công an** | Không truy nã, không phạt khi đánh nhau. Công an từng vùng giao nhiệm vụ phụ (tìm nhân chứng, chứng cứ) và đến bắt bọn tay chân sau trận trùm vùng. Chặng 4 có đồng hồ **3 ngày** của Trung uý Đức. |
 | **Đêm cắm trại** | Mỗi chặng 1–2 đêm, nói chuyện riêng tăng thân thiết; Mai và Long có nhiều cảnh nhất. |
 

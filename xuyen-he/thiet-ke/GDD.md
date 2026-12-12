@@ -250,7 +250,8 @@ Một túi chung cho cả đoàn, xem ở trang **Túi đồ** trong Nhật ký.
 
 ## 9. Nhật ký ảnh
 
-- Mở ở Chặng 2 (Mai). Nút chụp hiện khi đứng ở **điểm chụp** (~8 mỗi vùng, có biểu tượng máy ảnh).
+- Mở ngay từ đầu: Phong chụp bằng **điện thoại** (ảnh nhỏ, hơi mờ). Từ Chặng 2 có **máy ảnh của Mai**: ảnh nét, Mai đặt tên; quay lại điểm cũ chụp lại được (đè ảnh mờ).
+- Nút chụp hiện khi đứng ở **điểm chụp**: **6 điểm mỗi vùng** (biểu tượng máy ảnh) + **1 ảnh ẩn** (góc bí mật, không có biểu tượng). Vị trí ở `BAN_DO.md`.
 - Ảnh = khung hình game tại lúc chụp, lưu kèm tên đặt sẵn (Mai đặt tên).
 - Chụp đủ một vùng → cảnh thêm với Mai. Ảnh đoạn kết đẹp/thiếu người theo Quý mến.
 - Lưu tối đa 40 ảnh (ảnh thu nhỏ trong ô lưu).
@@ -259,7 +260,11 @@ Một túi chung cho cả đoàn, xem ở trang **Túi đồ** trong Nhật ký.
 
 - Mỗi vùng có **ngày / chiều / tối / đêm**; thời gian **chỉ trôi theo cốt truyện** (xong nhiệm vụ mốc, đêm cắm trại), không trôi theo đồng hồ thật.
 - Ánh sáng theo buổi; mưa theo kịch bản (trận cầu treo, đường 4, trận cuối).
-- **Đồng hồ 3 ngày** (Chặng 4): hiện góc màn hình, trôi theo mốc cốt truyện (không thể thua vì hết giờ – chỉ tạo cảm giác gấp).
+- **Đồng hồ 3 ngày** (Chặng 4): hiện góc màn hình, chỉ nhảy ở **3 mốc cốt truyện**, không thể thua vì hết giờ:
+  - **Ngày 1** (đoàn về phố lúc nửa đêm → sáng): khu trọ, Quân, chợ đêm (5.1–5.3).
+  - **Ngày 2**: đột nhập văn phòng Khang, chú Toàn, gọi viện binh (5.4–5.4b); đêm: đại chiến khu trọ (5.5).
+  - **Ngày 3**: rạng sáng lệnh khám + trận toà nhà (5.6); sáng Tập đoàn V (5.7); chiều tối Đức đưa Tùng về (5.7b).
+  - Việc phụ không tốn ngày. Chuyển ngày có màn trang nhật ký "Còn 2 ngày" / "Ngày cuối"; trước mốc chuyển ngày, game nhắc "Còn việc chưa làm trong hôm nay?" để người chơi làm việc phụ trước.
 
 ## 11. Nhiệm vụ
 
@@ -360,4 +365,3 @@ xuyen-he/game/
 - Thời gian ra đòn chính xác (khung hình) và độ "nặng tay" khi trúng đòn.
 - Độ dài mỗi quãng đường (3 hay 5 phút) – xem có chán không.
 - Màn ra sân: tự bật lần đầu mỗi trận, lần sau tự bỏ qua?
-- Số điểm chụp ảnh mỗi vùng (6–10).

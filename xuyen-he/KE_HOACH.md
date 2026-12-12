@@ -28,7 +28,8 @@
 - [ ] **Bản thử đánh nhau + chiêu đôi:** sân trống, Phong + 2 bạn vs 20 lính; thanh Ăn ý, ảnh cắt cảnh chiêu đôi, đòn môi trường (đẩy vào vật, phá đè), lính phe mình yếu chỉ giữ tuyến.
 - [ ] **Bản thử lái xe + đoàn xe:** quãng đường ngắn; lái Wave, đoàn bám theo, thủng săm, hết xăng, trạm dừng, trò chuyện trên xe.
 - [ ] **Bản thử cắt cảnh camera động:** dựng cảnh "Rời phố" bằng công cụ cắt cảnh (camera bay, nhân vật diễn, hộp thoại, bỏ qua).
-- **Duyệt:** chơi thử 3 bản trên máy tính và điện thoại; chốt cảm giác đánh, lái, cắt cảnh.
+- [ ] **Đo rủi ro sớm:** (1) dựng sân 200 người voxel (lính đơn giản) đo khung hình trên điện thoại ở 3 mức độ đông; nếu dưới 30 khung/giây thì điện thoại tự hạ trần xuống 120 hoặc 60 và gom lính ở xa thành nhóm vẽ gộp. (2) AI đồng đội viết **một bộ khung chung** (bám Phong, chọn mục tiêu, né, cứu) + mỗi người chỉ thêm 1 tài và 1 chiêu đôi dạng dữ liệu, để 12 người không thành 12 hệ thống riêng; bản thử dùng 3 người khác kiểu (Khải, Mai, Vy).
+- **Duyệt:** chơi thử 3 bản trên máy tính và điện thoại; chốt cảm giác đánh, lái, cắt cảnh, và số người tối đa trên sân cho điện thoại.
 
 ## GĐ 3 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò
 - [ ] Bản đồ phố mở đầu: nhà Phong, cổng Bách Khoa, sân bóng, quán trà đá, hẻm.
@@ -73,7 +74,7 @@
 ## GĐ 7 – Đánh bóng & phát hành
 - [ ] Cân bằng độ khó, quy mô trận theo độ đông; thua là đánh lại.
 - [ ] Hiệu năng điện thoại (mặc định đồ hoạ Thấp), điều khiển cảm ứng.
-- [ ] Hoàn thiện nhạc và tiếng động; nhật ký ảnh đủ ~8 ảnh mỗi vùng.
+- [ ] Hoàn thiện nhạc và tiếng động; nhật ký ảnh đủ 6 điểm + 1 ảnh ẩn mỗi vùng.
 - [ ] Bot test chơi trọn game, sửa lỗi kẹt.
 - [ ] Bản phát hành chính thức trên artifact.
 

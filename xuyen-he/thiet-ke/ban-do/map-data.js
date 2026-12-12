@@ -24,6 +24,7 @@ const MAPS = {
     ],
     p: [
       { t: 'C', x: 33, z: 122, n: 'Nhà Phong – mở đầu, xe Wave', k: 'Cảnh 1.1' },
+      { t: 'Q', x: 46, z: 112, n: 'Chú hàng xóm – khuân xi măng đổi xăng (hướng dẫn)', k: 'Cảnh 1.1' },
       { t: 'C', x: 100, z: 22, n: 'Cổng Bách Khoa – gặp Khải', k: 'Cảnh 1.2' },
       { t: 'F', x: 154, z: 36, n: 'Tỉ thí Khải (trận hướng dẫn)', k: 'Cảnh 1.3' },
       { t: 'N', x: 94, z: 44, n: 'Quán trà đá cô Hạnh · chú Toàn', k: 'Cảnh 1.4, 5.4b' },
@@ -72,10 +73,10 @@ const MAPS = {
       { t: 'N', x: 112, z: 14, n: 'Trụ sở xã – anh Lành', k: '"Ai đốt rơm?"' },
       { t: 'Q', x: 50, z: 70, n: '4 đống rơm cháy', k: '"Ai đốt rơm?"' },
       { t: 'N', x: 34, z: 20, n: 'Nhà Ông Bảy – thợ xe', k: 'Cảnh 2.5' },
-      { t: 'N', x: 98, z: 90, n: 'Hùng cày ruộng', k: 'Cảnh 2.4' },
-      { t: 'F', x: 134, z: 38, n: 'Chuồng trâu – đột nhập lén', k: 'Cảnh 2.4' },
-      { t: 'Q', x: 54, z: 118, n: 'Đồng vịt – Đại (lùa vịt)', k: 'Cảnh 2.4' },
-      { t: 'F', x: 146, z: 120, n: 'Bãi bồi – trận với Tèo (5 vs 25)', k: 'Cảnh 2.3' },
+      { t: 'N', x: 98, z: 90, n: 'Hùng cày ruộng', k: 'Cảnh 2.3' },
+      { t: 'F', x: 134, z: 38, n: 'Chuồng trâu – đột nhập lén', k: 'Cảnh 2.3' },
+      { t: 'Q', x: 54, z: 118, n: 'Đồng vịt – Đại (lùa vịt)', k: 'Cảnh 2.3' },
+      { t: 'F', x: 146, z: 120, n: 'Bãi bồi – trận với Tèo (5 vs 25)', k: 'Cảnh 2.4' },
       { t: 'B', x: 150, z: 96, n: 'Lều công ty – Cai Lực 2 pha', k: 'Cảnh 2.6' },
       { t: 'S', x: 150, z: 30, n: 'Lửa trại bờ sông', k: 'Cảnh 2.7' },
       { t: 'P', x: 66, z: 22, n: 'Đình làng' },
@@ -188,8 +189,8 @@ const ADD = {
       { t: 'V', x: 112, z: 8, n: 'Việc nhỏ · bơm xe cho chú xe ôm → phụ tùng' },
       { t: 'V', x: 146, z: 24, n: 'Việc nhỏ · đá bóng với tụi nhỏ → XP, Quý mến Khải' }] },
   lang: { gates: [
-      ['Bãi bồi', 'Dây rào + biển "Công trường", lính gác', 'Cảnh 2.3'],
-      ['Chuồng trâu', 'Chó canh + đèn pha', 'Nhận việc của Hùng (2.4)'],
+      ['Bãi bồi', 'Dây rào + biển "Công trường", lính gác', 'Cảnh 2.4 (sau khi Hùng, Đại nhập đoàn)'],
+      ['Chuồng trâu', 'Chó canh + đèn pha', 'Nhận việc của Hùng (2.3)'],
       ['Lều công ty', 'Lính gác vòng trong', 'Cảnh 2.6'],
       ['Lối ra làng', 'Wave hỏng, Ông Bảy chưa sửa xong', 'Cảnh 2.5 + xong 2.6']],
     p: [

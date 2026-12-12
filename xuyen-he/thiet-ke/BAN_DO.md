@@ -14,7 +14,7 @@
 | Biên bản đồ | Biên tự nhiên: sông, khe núi, biển, tường nhà cao. Không có tường vô hình trơ trọi |
 | Lối ra | Mỗi vùng 1 lối ra chính nối với quãng đường lái xe. Đi ra lúc chưa xong việc cốt truyện → hỏi "Còn việc chưa làm, vẫn đi?" (trừ khi cốt truyện khoá) |
 | Mốc dẫn đường | Mỗi vùng có 1–2 vật cao nhìn từ xa: cổng Bách Khoa + cần cẩu (phố), cây gạo + đình (làng), thác + cầu treo (núi), cầu cảng + cần cẩu resort (biển) |
-| Điểm chụp ảnh | 6 điểm/vùng, có khung gợi ý khi đứng đúng chỗ, giờ đẹp riêng (sáng / chiều / đêm) |
+| Điểm chụp ảnh | 6 điểm/vùng + 1 ảnh ẩn, có khung gợi ý khi đứng đúng chỗ, giờ đẹp riêng (sáng / chiều / đêm). Chụp được từ đầu bằng điện thoại; từ Chặng 2 dùng máy ảnh của Mai, chụp lại được ảnh cũ |
 | Thời gian | Bản đồ có 4 trạng thái ánh sáng: sáng · chiều · tối · đêm (theo cốt truyện, GDD §10) |
 | Mở theo tiến độ | Khu chưa tới lượt bị chặn bằng thứ có lý do trong truyện (rào, chó canh, bảo vệ, cửa khoá, đường sạt) — không có tường vô hình. Bảng "Khu mở theo tiến độ" ở từng vùng |
 | Đi xe trong vùng | Lái Wave được trên đường rộng ≥ 4 m (cột "Xe" = ✓). Rẽ vào hẻm, chợ, ruộng là tự xuống dắt xe. Đang có vòng khoá trận thì không lên xe được |
@@ -88,6 +88,7 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Loại | x | z | Điểm | Cảnh |
 |---|---|---|---|---|
 | Cắt cảnh | 33 | 122 | Nhà Phong – mở đầu, xe Wave | Cảnh 1.1 |
+| Nhiệm vụ | 46 | 112 | Chú hàng xóm – khuân xi măng đổi xăng (hướng dẫn) | Cảnh 1.1 |
 | Cắt cảnh | 100 | 22 | Cổng Bách Khoa – gặp Khải | Cảnh 1.2 |
 | Trận | 154 | 36 | Tỉ thí Khải (trận hướng dẫn) | Cảnh 1.3 |
 | Nhân vật | 94 | 44 | Quán trà đá cô Hạnh · chú Toàn | Cảnh 1.4, 5.4b |
@@ -146,8 +147,8 @@ Làng đồng bằng. Đường đất vào từ phía tây, lõi làng (đình,
 
 | Khu | Chặn bằng | Mở sau |
 |---|---|---|
-| Bãi bồi | Dây rào + biển "Công trường", lính gác | Cảnh 2.3 |
-| Chuồng trâu | Chó canh + đèn pha | Nhận việc của Hùng (2.4) |
+| Bãi bồi | Dây rào + biển "Công trường", lính gác | Cảnh 2.4 (sau khi Hùng, Đại nhập đoàn) |
+| Chuồng trâu | Chó canh + đèn pha | Nhận việc của Hùng (2.3) |
 | Lều công ty | Lính gác vòng trong | Cảnh 2.6 |
 | Lối ra làng | Wave hỏng, Ông Bảy chưa sửa xong | Cảnh 2.5 + xong 2.6 |
 
@@ -162,10 +163,10 @@ Làng đồng bằng. Đường đất vào từ phía tây, lõi làng (đình,
 | Nhân vật | 112 | 14 | Trụ sở xã – anh Lành | "Ai đốt rơm?" |
 | Nhiệm vụ | 50 | 70 | 4 đống rơm cháy | "Ai đốt rơm?" |
 | Nhân vật | 34 | 20 | Nhà Ông Bảy – thợ xe | Cảnh 2.5 |
-| Nhân vật | 98 | 90 | Hùng cày ruộng | Cảnh 2.4 |
-| Trận | 134 | 38 | Chuồng trâu – đột nhập lén | Cảnh 2.4 |
-| Nhiệm vụ | 54 | 118 | Đồng vịt – Đại (lùa vịt) | Cảnh 2.4 |
-| Trận | 146 | 120 | Bãi bồi – trận với Tèo (5 vs 25) | Cảnh 2.3 |
+| Nhân vật | 98 | 90 | Hùng cày ruộng | Cảnh 2.3 |
+| Trận | 134 | 38 | Chuồng trâu – đột nhập lén | Cảnh 2.3 |
+| Nhiệm vụ | 54 | 118 | Đồng vịt – Đại (lùa vịt) | Cảnh 2.3 |
+| Trận | 146 | 120 | Bãi bồi – trận với Tèo (5 vs 25) | Cảnh 2.4 |
 | Trùm | 150 | 96 | Lều công ty – Cai Lực 2 pha | Cảnh 2.6 |
 | Trạm / nghỉ | 150 | 30 | Lửa trại bờ sông | Cảnh 2.7 |
 | Chụp ảnh | 66 | 22 | Đình làng |  |
