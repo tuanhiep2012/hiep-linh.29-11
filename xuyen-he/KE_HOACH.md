@@ -17,7 +17,7 @@
 - Sản phẩm: `xuyen-he/KICH_BAN.md`.
 
 ## GĐ 1 – Thiết kế (tài liệu, chưa code)
-- [ ] **GDD** – `xuyen-he/thiet-ke/GDD.md`: điều khiển (bàn phím + cảm ứng), chỉ số Phong/đồng đội/địch, thanh Ăn ý, chiêu đôi, đòn môi trường, cấp và chiêu học, Quý mến, xe (xăng, độ hỏng, phụ tùng), bảng manh mối, nhật ký ảnh, giao diện HUD và menu, lưu game, nút chất lượng đồ hoạ / độ đông.
+- [x] **GDD** *(viết xong, chờ duyệt)* – `xuyen-he/thiet-ke/GDD.md`: điều khiển (bàn phím + cảm ứng), chỉ số Phong/đồng đội/địch, thanh Ăn ý, chiêu đôi, đòn môi trường, cấp và chiêu học, Quý mến, xe (xăng, độ hỏng, phụ tùng), bảng manh mối, nhật ký ảnh, giao diện HUD và menu, lưu game, nút chất lượng đồ hoạ / độ đông.
 - [ ] **Bản đồ từng vùng** – `thiet-ke/BAN_DO.md`: sơ đồ mặt bằng Phố, Làng, Núi, Biển + 4 quãng đường; vị trí nhiệm vụ, trận, trạm dừng, cắt cảnh; kích thước (mét) để dựng voxel.
 - [ ] **Hồ sơ nhân vật** – `thiet-ke/NHAN_VAT.md`: ngoại hình voxel (màu áo, tóc, phụ kiện), tính cách, chỉ số, tài trong trận, chiêu đôi, câu ra sân, câu thoại trong trận; phản diện và công an.
 - [ ] **Kịch bản thoại đầy đủ** – `thiet-ke/THOAI.md`: toàn bộ thoại nhiệm vụ chính/phụ, dân, trò chuyện trên xe, đêm cắm trại, cắt cảnh.
