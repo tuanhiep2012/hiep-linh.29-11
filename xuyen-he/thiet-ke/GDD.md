@@ -204,6 +204,8 @@ Một túi chung cho cả đoàn, xem ở trang **Túi đồ** trong Nhật ký.
 | **Xăng dự trữ** | Can xăng 1 lít | Đổ khi hết xăng giữa đường |
 | **Phụ tùng** | Bugi, săm, xích, má phanh, bộ đồ nghề | Sửa xe, sửa thuyền ông Năm |
 | **Đặc sản đổi chác** | Gạo, chè Bản Mây, thổ cẩm, mật ong rừng, nước mắm, cá khô | Đổi lấy thứ khác ở vùng khác |
+
+**Trạm y tế** (không phải đồ trong túi): Phố – trạm y tế phường (chị Nga), Làng – trạm y tế xã (cô Mận), Núi – trạm y tế Bản Mây. Mở sau nhiệm vụ phụ ở vùng đó; hồi máu cả đoàn miễn phí, một lần mỗi ngày. Ngoài trạm thì hồi bằng đồ ăn, lửa trại, chỗ ngủ.
 | **Đồ cốt truyện** | Sổ chấm công (ảnh), nắp ống kính, phiếu xe tải… | Không đổi, không mất; hiện ở bảng manh mối |
 
 ### 6.2 Đổi đồ (thay cho mua bán)

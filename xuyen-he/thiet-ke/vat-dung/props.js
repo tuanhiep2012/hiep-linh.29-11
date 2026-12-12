@@ -471,6 +471,7 @@ const D = {   // các mặt in
     txt(c, 'Nhận hồ sơ tân sinh viên', W / 2, H * .79, H * .045, '#2a1d10', W * .9, 600); txt(c, 'Miễn học phí 4 năm', W / 2, H * .86, H * .05, '#c8141d', W * .9); },
   bia: (c, W, H) => { c.fillStyle = '#e8e4da'; c.fillRect(0, 0, W, H); c.strokeStyle = TV.navy; c.lineWidth = H * .03; c.strokeRect(H * .04, H * .04, W - H * .08, H * .92); logoV(c, W / 2, H * .24, H * .26); txt(c, 'ĐƯỜNG LÊN BẢN MÂY', W / 2, H * .5, H * .12, TV.navy, W * .86); txt(c, 'Tập đoàn V tài trợ', W / 2, H * .66, H * .09, '#2a1d10', W * .8, 600); txt(c, 'Xây cầu nối mọi miền', W / 2, H * .8, H * .07, TV.bien, W * .8, 600); },
   truong: (c, W, H) => { c.fillStyle = TV.bien; c.fillRect(0, 0, W, H); logoV(c, H * .5, H / 2, H * .7); c.fillStyle = '#fff'; txt(c, 'ĐIỂM TRƯỜNG BẢN MÂY', W * .56, H * .36, H * .32, '#fff', W * .76); txt(c, 'Quỹ học bổng V tài trợ', W * .56, H * .72, H * .22, TV.nhat, W * .7, 600); },
+  tramyte: (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#1f7a4a'; c.fillRect(0, H * .82, W, H * .18); const x = H * .5, y = H * .42, k = H * .5; c.fillStyle = '#d8201d'; c.fillRect(x - k * .17, y - k / 2, k * .34, k); c.fillRect(x - k / 2, y - k * .17, k, k * .34); txt(c, 'TRẠM Y TẾ', W * .57, H * .3, H * .3, '#1f7a4a', W * .7); txt(c, 'XÃ BẾN ĐÒ', W * .57, H * .62, H * .2, '#2a1d10', W * .7, 700); txt(c, 'Khám chữa bệnh ban đầu', W / 2, H * .91, H * .11, '#fff', W * .9, 600); },
   rao: (c, W, H) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#fff' : '#e8261d'; c.beginPath(); c.moveTo(W * i / 6 - W * .2, H); c.lineTo(W * (i + 1) / 6 - W * .2, H); c.lineTo(W * (i + 1) / 6, 0); c.lineTo(W * i / 6, 0); c.fill(); } },
 };
 function poles(g, xs, h, m = wood(C.kaki), r = .045) { for (const x of xs) rod(g, m, [x, 0, 0], [x, h, 0], r, 6); }
@@ -563,6 +564,21 @@ Object.assign(B, {
     panel(g, 3.2, .7, 0, .25 + Hh - .25, Dp / 2 + .05, paint(3.2, .7, D.truong, null, 512), C.tocbac, .04);
     for (let i = 0; i < 3; i++) { const sp = G(g, -2.2 + i * 1.3, .25 + Hh + .62, Dp * .27); sp.rotation.x = .42; add(box(1.1, .04, .7), plain('#1f3a6a'), sp, 0, .08, 0); for (let k = 1; k < 3; k++) add(box(1.1, .045, .015), metal(C.tocbac), sp, 0, .085, -.35 + k * .23); }
     const f = G(g, W / 2 + 1.0, 0, Dp / 2 + .8); rod(f, metal(C.tocbac), [0, 0, 0], [0, 5, 0], .04); add(box(.9, .6, .02), plain(C.do), f, .45, 4.65, 0); add(new THREE.CylinderGeometry(.4, .5, .25, 8), plain('#a8a49c'), f, 0, .12, 0);
+    return g;
+  },
+  tramyte() {
+    const g = new THREE.Group(), W = 6, Dp = 3.6, Hh = 2.6, wall = plain('#cfe6d8');
+    add(box(W + 1.6, .2, Dp + 1.8), plain('#b8b4ac'), g, 0, .1, .4);
+    add(box(W, Hh, Dp), wall, g, 0, .2 + Hh / 2, 0, .01);
+    add(box(W + .02, .45, Dp + .02), plain('#9cc8b0'), g, 0, .42, 0);
+    for (const s of [-1, 1]) { const r = add(box(W + .7, .12, Dp * .66), M('#a84a2a', 'metal'), g, 0, .2 + Hh + .5, s * Dp * .29); r.rotation.x = s * .4; }
+    add(box(.1, .9, Dp * .5), wall, g, -W / 2, .2 + Hh + .25, 0); add(box(.1, .9, Dp * .5), wall, g, W / 2, .2 + Hh + .25, 0);
+    add(box(W, .08, 1.2), plain('#9cc8b0'), g, 0, .2 + Hh - .1, Dp / 2 + .6); for (const x of [-W / 2 + .2, W / 2 - .2]) rod(g, plain('#f2f0ea'), [x, .2, Dp / 2 + 1.1], [x, .2 + Hh - .1, Dp / 2 + 1.1], .07);
+    add(box(1.0, 2.0, .06), wood(C.nauda), g, 0, .2 + 1.0, Dp / 2 + .02); add(box(.05, 2.0, .07), wood(C.nausam), g, 0, .2 + 1.0, Dp / 2 + .03);
+    for (const x of [-2.0, 2.0]) { add(box(1.1, .9, .05), plain('#6fa8c8'), g, x, 1.5, Dp / 2 + .02); for (let k = 0; k < 5; k++) add(box(.03, .9, .06), metal(C.tocbac), g, x - .44 + k * .22, 1.5, Dp / 2 + .04); }
+    panel(g, 2.8, .75, 0, .2 + Hh + .3, Dp / 2 + 1.22, paint(2.8, .75, D.tramyte, null, 512), C.tocbac, .04);
+    const ghe = G(g, -1.9, 0, Dp / 2 + .75); add(box(1.4, .05, .4), metal('#c8ccd0'), ghe, 0, .62, 0); add(box(1.4, .4, .04), metal('#c8ccd0'), ghe, 0, .85, -.18); for (const x of [-.6, .6]) rod(ghe, metal(C.tocbac), [x, .2, 0], [x, .62, 0], .03);
+    const den = G(g, W / 2 - .5, .2 + Hh - .9, Dp / 2 + .05); add(box(.5, .5, .1), plain('#fff'), den, 0, 0, 0); add(box(.12, .36, .02), plain('#d8201d'), den, 0, 0, .06, 0); add(box(.36, .12, .02), plain('#d8201d'), den, 0, 0, .06, 0);
     return g;
   },
   hocbongV() {

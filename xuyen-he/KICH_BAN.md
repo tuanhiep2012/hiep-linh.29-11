@@ -112,6 +112,7 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 **Nhiệm vụ mở đầu:**
 - Chính: Giúp cô Hạnh dán lại bảng tin khu trọ (biết tên Đất Vàng); chuẩn bị xe (bugi, xăng).
 - Phụ: Shipper Quân bị giật hàng ở hẻm → đánh 3 tên (Quân nhớ ơn, sẽ gặp lại ở Chặng 4).
+- Phụ: **"Thuốc cho bà Tư"** – chị Nga (y sĩ trạm y tế phường) nhờ mang thuốc huyết áp lên tầng 4 dãy trọ cũ cho bà Tư (tầng dưới bị dán giấy giải toả). Xong → mở **Trạm y tế phường**: hồi máu cả đoàn miễn phí, một lần mỗi ngày.
 
 > **Đoàn xe khi rời phố:** Phong (Wave), Khải (Dream). **2 người.**
 
@@ -151,6 +152,8 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 > **Khoa:** Nghỉ việc mà để lại cả ba lô ở lều à?
 
 **Phụ – "Giữ quán qua đêm":** bọn Ba Sẹo đến đập quán Bà Sáu lúc tối → đánh giữ quán. Làm sớm thì đoàn mới 3 người, nên số địch theo số người trong đoàn (3 vs 10, 5 vs 12).
+
+**Phụ – "Cụ Đồ say nắng":** cõng Cụ Đồ từ bờ ruộng về trạm y tế xã (cô Mận – y sĩ). Xong → mở **Trạm y tế xã** (hồi máu cả đoàn, một lần mỗi ngày); Cụ Đồ mở lời ngay ở "Ai đốt rơm?"; chọn đúng câu thì cô Mận kể Tùng từng vào xin thuốc đau đầu.
 
 **Phụ – "Ai đốt rơm?" (Anh Lành – công an xã):**
 > **Anh Lành:** Ba đêm cháy ba đống rơm. Ai cũng biết là bọn Ba Sẹo, nhưng hỏi thì không ai dám nói.

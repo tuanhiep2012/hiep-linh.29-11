@@ -216,6 +216,29 @@
 - **"Ừ. Lần sau mày đi đường lớn ấy."** → **Quân:** Đường lớn tắc lắm anh ơi. Thôi em đi đây! ⟨cờ: cuu_quan⟩
 - **"Mày lưu số tao đi."** → **Quân:** Dạ! *(bấm bấm)* Em lưu "Anh Cứu Bữa Nay". ⟨cờ: cuu_quan⟩ ⟨cờ: so_quan⟩ *(Quân nhắn tin 1 lần ở Đường 2)*
 
+### Nhiệm vụ phụ – "Thuốc cho bà Tư" (trạm y tế phường)
+*(Trạm y tế phường ở hẻm ngang, cách khu trọ một đoạn: nhà ống hai tầng sơn trắng, biển xanh chữ thập đỏ, hàng ghế chờ inox. Chị Nga – y sĩ trạm – vừa tiêm cho một em bé vừa nghe điện thoại.)*
+> **Chị Nga:** Vâng, vâng, cháu biết rồi bác ơi, nhưng trạm có mỗi cháu, cháu không bỏ đi được… *(cúp máy, thở dài)*
+> **Chị Nga:** Hai đứa là sinh viên khu trọ cô Hạnh à? Giúp chị một việc được không?
+> **Chị Nga:** Bà Tư ở tầng 4 dãy trọ cũ hết thuốc huyết áp. Thang bộ dốc, bà không xuống được, chị thì không đi được.
+▸ Chọn
+- **"Chị đưa thuốc đây, em mang lên."** → **Chị Nga:** Ngoan. Mỗi sáng một viên, nhắc bà uống sau ăn nhé. · **Khải:** Tầng 4 à… mày leo, tao canh xe.
+- **"Sao bà không chuyển xuống tầng dưới ạ?"** → **Chị Nga:** Tầng dưới người ta dán giấy giải toả rồi, chủ nhà không dám cho thuê nữa. Thôi, mang giúp chị lên. QM +2
+*(Leo thang bộ dãy trọ cũ. Hành lang dán chồng tờ giải toả. Bà Tư ngồi bên cửa sổ, quạt nan.)*
+> **Bà Tư:** Thuốc của cái Nga à? Cái con bé ấy, ngày nào cũng gọi điện hỏi bà ăn chưa.
+> **Bà Tư:** Cháu ngồi đây uống cốc nước đã. Leo bốn tầng mặt đỏ như gấc.
+> **Phong:** Cháu không sao ạ. Bà uống thuốc sau bữa sáng, chị Nga dặn thế ạ.
+> **Bà Tư:** Ừ. Bà ở đây ba mươi năm rồi. Giờ chúng nó bảo đi, bà biết đi đâu?
+> **Phong:** Bà cứ ở đây ạ. Chưa ai ký thì chưa ai được đuổi bà.
+*(Quay lại trạm.)*
+> **Chị Nga:** Bà uống chưa? Tốt quá. Cảm ơn hai đứa.
+> **Chị Nga:** Từ giờ có trầy xước gì thì cứ ghé, chị băng cho. Đánh nhau thì đừng, nhưng chị biết là kiểu gì các em cũng đánh.
+> **Khải:** Chị nói như mẹ em.
+> **Chị Nga:** Mẹ em nói đúng đấy.
+> **Gợi ý:** Mở **Trạm y tế phường** – hồi máu cả đoàn miễn phí (một lần mỗi ngày). QM +5 ⟨cờ: giup_chi_nga⟩
+
+> 🗨 Lặp **Chị Nga:** "Ngồi yên chị băng. Đừng có nhăn." · "Trạm mở đến tám giờ tối, sau đấy gõ cửa sau." · *(sau đại chiến khu trọ)* "Cả phường hôm nay vào trạm, chị băng hết hai cuộn gạc. Nhưng không ai phải chuyển đi đâu nữa."
+
 > 🗨 **Dân phố – Lặp**
 > - **Sinh viên:** "Khu trọ cô Hạnh rẻ nhất phường đấy, phá thì bọn em ra gầm cầu ở."
 > - **Bà bán xôi:** "Áo đen dán giấy suốt. Hỏi ai ký thì không ai biết."
@@ -395,6 +418,27 @@
 > **Bà Sáu:** Thôi, mấy đứa ngủ lại chõng sau quán, bà có chiếu. Mai bà nấu xôi.
 > QM +15 · Mở **Chỗ ngủ** ở làng.
 
+### Nhiệm vụ phụ – "Cụ Đồ say nắng" (trạm y tế xã)
+*(Trưa nắng. Giữa đồng, một cụ già ngồi bệt bên bờ ruộng, nón rơi, tay run. Chị Hoa đứng cạnh, cuống quýt.)*
+> **Chị Hoa:** Các em ơi! Cụ Đồ ra thăm ruộng, say nắng rồi! Trạm y tế ở cạnh trụ sở xã, em cõng không nổi!
+> **Khoa:** Say nắng thì phải đưa vào bóng râm, nới áo, cho uống nước từng ngụm nhỏ. Tớ đọc rồi.
+> **Phong:** Đọc thì để sau. Cụ ơi, cháu cõng cụ nhé.
+*(Phong cõng Cụ Đồ đi qua bờ ruộng về trạm – đi chậm thì không mất máu; đi nhanh quá cụ lả, phải dừng cho uống nước.)*
+*(Trạm y tế xã: nhà cấp bốn quét vôi xanh, sân có giàn mướp, cửa sổ chấn song, biển chữ thập đỏ. Cô Mận – y sĩ – chạy ra.)*
+> **Cô Mận:** Giời ạ, cụ lại ra đồng giữa trưa! Đặt cụ lên giường kia, nhẹ thôi.
+> **Cô Mận** *(chườm khăn, cho uống oresol)*: May mà các cháu đưa về sớm. Để lâu thì khổ.
+> **Cụ Đồ** *(tỉnh dần, nheo mắt)*: …Thằng nào cõng tao đấy?
+> **Phong:** Cháu ạ. Cháu ở phố về, tìm bạn.
+> **Cụ Đồ:** Phố về mà lưng khoẻ ra phết.
+> **Cô Mận:** Cả xã có mỗi cô với cái tủ thuốc này. Cháu nào ngã, đứt tay, đánh nhau sứt đầu – cô không hỏi, cô băng.
+> **Cô Mận:** Nhưng hỏi thật, mấy đứa định gây chuyện với bọn lều ngoài bãi bồi phải không?
+▸ Chọn
+- **"Bọn cháu chỉ tìm bạn thôi ạ."** → **Cô Mận:** Ừ, tìm bạn thì đánh ít thôi. Đánh nhiều thì ghé đây. QM +3
+- **"Nếu cần thì vâng ạ."** → **Cô Mận** *(im một lúc)*: Hôm trước có thằng bé làm cho công ty vào đây xin thuốc đau đầu. Tóc dựng, đeo máy ảnh. Nó bảo đêm không ngủ được. ⟨cờ: tung_o_tram⟩ *(Khải: "Tùng đấy.")*
+> **Gợi ý:** Mở **Trạm y tế xã** – hồi máu cả đoàn miễn phí (một lần mỗi ngày). QM +10 ⟨cờ: cuu_cu_do⟩ *(có cờ này thì ở "Ai đốt rơm?" Cụ Đồ mở lời ngay lần hỏi đầu)*
+
+> 🗨 Lặp **Cô Mận:** "Lại sứt đầu à? Ngồi xuống." · "Uống nước vào. Nắng thế này mà đánh nhau thì say nắng trước khi thắng." · *(sau trận Cai Lực)* "Cả lều công ty vào đây băng bó. Cô băng hết, rồi gọi anh Lành sang đón."
+
 ### Nhiệm vụ phụ – "Ai đốt rơm?"
 *(Gặp Anh Lành ở trụ sở xã – nhà cấp bốn quét vôi vàng, một chiếc bàn, một cái quạt.)*
 
@@ -413,7 +457,7 @@
 |---|---|---|
 | Bác Tình | "Cháy thì cháy, rơm ấy mà, không sao." | "Bác nghe tiếng xe máy, đèn tắt, chạy về phía bãi bồi." |
 | Chị Hoa | "Em không biết gì đâu, em đi ngủ sớm." *(che con)* | "Sáng ra em thấy vết dầu nhớt dọc bờ ruộng. Đừng nói em kể nhá." |
-| Cụ Đồ | "Già rồi, mắt kém, tai điếc." | "Cụ nhìn thấy cái can màu xanh. Mắt cụ kém chứ chưa mù." |
+| Cụ Đồ | "Già rồi, mắt kém, tai điếc." *(có cờ `cuu_cu_do`: bỏ qua, nói luôn câu lần 2)* | "Cụ nhìn thấy cái can màu xanh. Mắt cụ kém chứ chưa mù." |
 | Anh Lợi | "Đi đi! Hỏi nữa là nhà tôi cháy nốt!" | *(Không mở lời. QM ≥ 40 thì:)* "Nó doạ tao. Nó bảo ký bán ruộng thì khỏi cháy." |
 
 *(Đi theo vết dầu → chuồng tạm của công ty → nhặt **can dầu xanh**.)*

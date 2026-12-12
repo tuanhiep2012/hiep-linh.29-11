@@ -97,12 +97,13 @@ Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) v�
 | **Điểm trường Bản Mây** | Núi (giữa bản) | Lớp chữ của Vy (cảnh 3.3). Đoạn kết Vy quay lại dạy ở đây. | Nhà gạch hai phòng tường vàng kem, chân tường vàng đậm, mái tôn đỏ, ba tấm pin mặt trời trên mái, cửa gỗ, cửa sổ kính. Biển xanh: "ĐIỂM TRƯỜNG BẢN MÂY – Quỹ học bổng V tài trợ". Cột cờ bên sân. | Giữ nguyên |
 | **Bảng Quỹ học bổng V** | Phố (cổng Bách Khoa) | Bày trí cảnh 1.2. Sinh viên nhắc khi xem bản tin ở 1.4. | Bảng chữ A hai mặt: logo V, "QUỸ HỌC BỔNG V – Tiếp sức đến trường – Nhận hồ sơ tân sinh viên – Miễn học phí 4 năm". | Giữ nguyên |
 
-## Bày trí cảnh (16)
+## Bày trí cảnh (17)
 
 Đồ dựng cảnh theo 4 vùng: Phố, Làng, Núi, Biển. Khối lớn, ít chi tiết nhỏ.
 
 | Món | Của ai / ở đâu | Dùng làm gì | Tạo hình |
 |---|---|---|---|
+| **Trạm y tế** | Phố (trạm y tế phường, chị Nga), Làng (trạm y tế xã, cô Mận) | Điểm hồi máu: hồi cả đoàn miễn phí một lần mỗi ngày, mở sau nhiệm vụ phụ "Thuốc cho bà Tư" (Phố) / "Cụ Đồ say nắng" (Làng). Biển đổi chữ theo nơi đặt. | Nhà cấp bốn tường xanh nhạt, mái ngói đỏ nâu, hiên hai cột trắng, cửa gỗ, cửa sổ chấn song. Biển trắng chữ thập đỏ: "TRẠM Y TẾ – XÃ BẾN ĐÒ – Khám chữa bệnh ban đầu". Ghế chờ inox, hộp đèn chữ thập bên tường. Không logo công ty. |
 | **Bàn trà đá** | Phố | Quán chú Toàn, chỗ cả đoàn ngồi. | Bàn nhựa thấp, ghế nhựa đỏ xanh, cốc trà đá, ấm, đĩa hướng dương. |
 | **Cột điện** | Phố | Bày trí, mốc đường. | Cột bê tông, rối dây điện, hộp công tơ, tờ rơi dán. |
 | **Biển hiệu** | Phố | Bày trí. | Biển tôn sơn tay "SỬA XE", khung sắt, đèn tuýp. |

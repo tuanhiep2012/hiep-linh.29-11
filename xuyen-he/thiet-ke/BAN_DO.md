@@ -94,6 +94,7 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Trận | 154 | 36 | Tỉ thí Khải (trận hướng dẫn) | Cảnh 1.3 |
 | Nhân vật | 94 | 44 | Quán trà đá cô Hạnh · chú Toàn | Cảnh 1.4, 5.4b |
 | Trận | 62 | 92 | Hẻm vòng – cứu Quân | Mở đầu |
+| Trạm / nghỉ | 120 | 56 | Trạm y tế phường – chị Nga (hồi máu cả đoàn, 1 lần/ngày) | "Thuốc cho bà Tư" |
 | Cắt cảnh | 90 | 15 | Máy xúc đầu hẻm | CS Về lại phố |
 | Nhân vật | 76 | 70 | Sân khu trọ – Trang, căn cứ đoàn | Cảnh 5.1 |
 | Trận | 30 | 60 | Chợ đêm – Tuấn (tay đôi / trận) | Cảnh 5.3 |
@@ -168,6 +169,8 @@ Làng đồng bằng. Đường đất vào từ phía tây, lõi làng (đình,
 | Trận | 86 | 34 | Giữ quán qua đêm (3 đợt) | Cảnh 2.2 |
 | Nhân vật | 112 | 14 | Trụ sở xã – anh Lành | "Ai đốt rơm?" |
 | Nhiệm vụ | 50 | 70 | 4 đống rơm cháy | "Ai đốt rơm?" |
+| Trạm / nghỉ | 126 | 14 | Trạm y tế xã – cô Mận (hồi máu cả đoàn, 1 lần/ngày) | "Cụ Đồ say nắng" |
+| Nhiệm vụ | 76 | 104 | Bờ ruộng – Cụ Đồ say nắng, cõng về trạm | "Cụ Đồ say nắng" |
 | Nhân vật | 34 | 20 | Nhà Ông Bảy – thợ xe | Cảnh 2.5 |
 | Nhân vật | 98 | 90 | Hùng cày ruộng | Cảnh 2.3 |
 | Trận | 134 | 38 | Chuồng trâu – đột nhập lén | Cảnh 2.3 |
