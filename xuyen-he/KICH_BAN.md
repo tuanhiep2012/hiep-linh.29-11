@@ -410,6 +410,27 @@ Sau khi nhận giấy báo nhập học, Phong lái con Wave cùng Tùng, Long, 
 
 ## 7. Gameplay & quy mô trận đánh
 
+### 7.0 Trọng tâm: Phong và những người bạn
+Trận nào cũng phải thấy **Phong và đám bạn có tên** là người làm nên chuyện; lính phe mình chỉ là phụ.
+
+**Lính phe mình** (dân, trai làng, sinh viên, người theo các trùm trẻ):
+- **Ít:** tối đa ~1/4 số người trên sân.
+- **Yếu:** đánh nhẹ, gục nhanh, không có thanh máu nổi.
+- **Chỉ giữ tuyến:** đứng giữ điểm (cổng, cầu, đầu hẻm) và che cho dân. Không tự lao lên hạ địch; hạ địch là việc của Phong và đám bạn.
+
+**Người có tên** (Phong, 12 đồng đội, các trùm trẻ Tèo, Sấm, Na, Tuấn khi tới giúp):
+- **Một chọi một đám:** mỗi người tự lo được 5–10 lính địch.
+- Chỉ **tay chân có tên của Cả Hổ** và **trùm** mới đánh ngang tay.
+- Có thanh máu riêng trên HUD; Phong luôn mạnh nhất đoàn.
+
+**Trình diễn:**
+| Cách | Mô tả |
+|---|---|
+| **Màn ra sân** | Đầu mỗi trận lớn, từng người có tên bước ra trước hàng: khung tên + biệt danh + một câu (ví dụ Khải: *"Đếm đi, hôm nay tao hạ nhiều hơn."*; Đại: *"Đánh xong cho tao ngủ."*). Bấm để bỏ qua. |
+| **Ảnh cắt cảnh chiêu đôi** | Khi ra chiêu phối hợp: khung hình dừng nửa giây, hai khuôn mặt chéo màn hình kiểu truyện tranh + tên chiêu chữ lớn, rồi tung đòn. |
+| **Thoại trong trận** | Câu ngắn trên đầu nhân vật khi: cứu Phong (*Khoa: "Sau lưng mày kìa!"*), hạ tay chân có tên, bị gục (*Hùng: "Tao… nằm tí thôi…"*), Phong sắp hết máu, trùm vào pha mới. |
+| **Chỉ tiêu cuối trận** | Bảng "ai hạ nhiều nhất", "ai cứu nhiều nhất", "chiêu đôi đẹp nhất". Khải và Phong có bộ đếm riêng cà khịa nhau suốt game; cuối game có đoạn tổng kết ai thắng. |
+
 ### 7.1 Điều khiển
 - **Giữ nguyên Bá Vương:** đi, đấm, đá, đỡ, né, đòn nặng, nộ (rage). Người chơi **chỉ điều khiển Phong**; cả đoàn do máy điều khiển.
 - **Thêm mới:**
@@ -456,7 +477,7 @@ Thanh **Ăn ý** đầy dần khi Phong đánh gần đồng đội và khi đ�
 - Đồng đội lên cấp theo Phong.
 
 ### 7.5 Quy mô trận (tăng dần theo chặng)
-Con số là **tổng người trên sân** (đoàn + dân giúp + địch). Nút **độ đông** như Bá Vương vẫn có để máy yếu giảm xuống.
+Con số là **tổng người trên sân**, phần lớn là **địch**: phe mình gồm người có tên + lính phụ (tối đa ~1/4 sân). Đông là để Phong và đám bạn có cả đám địch mà quật. Nút **độ đông** như Bá Vương vẫn có để máy yếu giảm xuống.
 
 | Chặng | Trận đông nhất | Tối đa trên sân |
 |---|---|---|
@@ -487,7 +508,7 @@ Con số là **tổng người trên sân** (đoàn + dân giúp + địch). Nú
 | | Resort đang xây | Bà Tư Cảng trùm 3 pha | 11 vs 40 + trùm |
 | Phố | Chợ đêm với Tuấn | Tay đôi **hoặc** trận (nếu không thuyết phục được) | 1 vs 1 / 12 vs 50 |
 | | Văn phòng luật sư Khang | Đột nhập lén → rượt Khang qua hẻm bằng xe | đoàn vs 10 |
-| | Đại chiến khu trọ | Giữ điểm nhiều đợt + 4 đợt viện binh các vùng | 150–200 |
+| | Đại chiến khu trọ | Giữ điểm nhiều đợt + 4 đợt viện binh các vùng: mỗi đợt **do một trùm trẻ có tên dẫn** (Tèo, Sấm + học trò Bảo, Na, Tuấn) có màn ra sân riêng; người theo họ là lính phụ giữ tuyến | 150–200 (phe mình ≤ 50) |
 | | Toà nhà đang xây | Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha | Phong + Long vs 30 + trùm |
 
 ### 7.7 Độ khó & thua trận
