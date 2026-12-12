@@ -58,16 +58,17 @@ main{padding:16px}
 </div></header>
 <main class="wrap"><div class="grid">
   <div class="card"><ul class="list" id="list"></ul></div>
-  <div><div class="stage" id="stage"><div class="tools"><button id="pose">Tư thế: đứng</button><button id="spin">Tự xoay: bật</button></div><div class="hint">Kéo để xoay</div></div></div>
+  <div><div class="stage" id="stage"><div class="tools"><button id="pose">Tư thế: đứng</button><button id="spin">Tự xoay: bật</button><button id="reroll" hidden>Tạo người khác</button></div><div class="hint">Kéo để xoay</div></div></div>
   <div class="card info" id="info"></div>
 </div></main>
 <script src="chars-data.js"></script>
+<script src="extras-data.js"></script>
 <script type="module">
 import * as THREE from 'three';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GROUPS = [...new Set(CHARS.map((c) => c.g))];
-const TABS = [['line', 'Xếp hàng đoàn chính'], ...GROUPS.map((g) => [g, g])];
+const TABS = [['line', 'Xếp hàng đoàn chính'], ...GROUPS.map((g) => [g, g]), ['extra', 'Vai phụ']];
 const LAYER = { tied:'áo buộc hông', backpack:'ba lô / gùi', sling:'túi tote', pouch:'túi đeo hông', shoulder:'khăn vắt vai', sash:'thắt lưng vải', hood:'mũ áo trùm', vestover:'áo phản quang', gloves:'găng tay', kneepad:'băng gối', boots:'ủng', rolled:'xắn ống quần', flip:'dép tông', pocketsq:'khăn cài túi ngực', pen:'bút cài túi' };
 const ACC = { glasses:'kính', cam:'máy ảnh', scarf:'khăn quàng', cap:'mũ lưỡi trai', nonla:'nón lá', towel:'khăn vắt vai', bag:'túi', apron:'tạp dề', beard:'râu', mustache:'ria', scar:'sẹo', chain:'dây chuyền', watch:'đồng hồ', wrist:'băng cổ tay', tie:'cà vạt', helmet:'mũ bảo hộ', goggles:'kính bảo hộ', belly:'bụng to', band:'băng trán', badge:'phù hiệu' };
 
@@ -122,9 +123,9 @@ function frame() {
     m.base ??= m.body.position.y;
     const [aL, aR] = m.A, [l0, l1] = m.Lg;
     m.body.position.y = m.base + Math.sin(ph) * .008;
-    if (pose === 0) { aL.up.rotation.set(0, 0, -.12); aR.up.rotation.set(0, 0, .12); aL.lo.rotation.x = aR.lo.rotation.x = -.15; l0.th.rotation.x = l1.th.rotation.x = 0; l0.kn.rotation.x = l1.kn.rotation.x = 0; m.body.rotation.x = 0; }
-    if (pose === 1) { aL.up.rotation.set(-1.1, 0, -.35); aR.up.rotation.set(-1.3, 0, .25); aL.lo.rotation.x = -1.4; aR.lo.rotation.x = -1.6; l0.th.rotation.x = -.35; l1.th.rotation.x = .3; l0.kn.rotation.x = .35; l1.kn.rotation.x = .2; m.body.rotation.x = .1; m.body.position.y = m.base - .04; }
-    if (pose === 2) { const s = Math.sin(t * 9 + i); aL.up.rotation.set(s * 1.0, 0, -.12); aR.up.rotation.set(-s * 1.0, 0, .12); aL.lo.rotation.x = aR.lo.rotation.x = -1.2; l0.th.rotation.x = -s * .9; l1.th.rotation.x = s * .9; l0.kn.rotation.x = Math.max(0, s) * 1.2; l1.kn.rotation.x = Math.max(0, -s) * 1.2; m.body.rotation.x = .2; m.body.position.y = m.base + Math.abs(s) * .04; }
+    if (pose === 0) { aL.up.rotation.set(0, 0, -.12); aR.up.rotation.set(0, 0, .12); aL.lo.rotation.x = aR.lo.rotation.x = -.15; l0.th.rotation.x = l1.th.rotation.x = 0; l0.kn.rotation.x = l1.kn.rotation.x = 0; m.body.rotation.x = (m.lean || 0) + 0; }
+    if (pose === 1) { aL.up.rotation.set(-1.1, 0, -.35); aR.up.rotation.set(-1.3, 0, .25); aL.lo.rotation.x = -1.4; aR.lo.rotation.x = -1.6; l0.th.rotation.x = -.35; l1.th.rotation.x = .3; l0.kn.rotation.x = .35; l1.kn.rotation.x = .2; m.body.rotation.x = (m.lean || 0) + .1; m.body.position.y = m.base - .04; }
+    if (pose === 2) { const s = Math.sin(t * 9 + i); aL.up.rotation.set(s * 1.0, 0, -.12); aR.up.rotation.set(-s * 1.0, 0, .12); aL.lo.rotation.x = aR.lo.rotation.x = -1.2; l0.th.rotation.x = -s * .9; l1.th.rotation.x = s * .9; l0.kn.rotation.x = Math.max(0, s) * 1.2; l1.kn.rotation.x = Math.max(0, -s) * 1.2; m.body.rotation.x = (m.lean || 0) + .2; m.body.position.y = m.base + Math.abs(s) * .04; }
   }
   renderer.render(scene, cam); requestAnimationFrame(frame);
 }
@@ -135,8 +136,25 @@ let tab = 'line', cur = null;
 $('#tabs').innerHTML = TABS.map(([k, n]) => `<button role="tab" data-k="${esc(k)}">${esc(n)}</button>`).join('');
 $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) setTab(b.dataset.k); };
 const mainCol = (c) => c.look.main || ((c.look.topT === 'jacket' || c.look.topT === 'coat') ? c.look.jk : c.look.top);
+let exGroup = EXTRA_GROUPS[0].id, exSeed = 1;
+function showExtras() {
+  const G = EXTRA_GROUPS.find((x) => x.id === exGroup), per = G.types.length >= 5 ? 2 : 3;
+  const list = G.types.flatMap((t, ti) => Array.from({ length: per }, (_, n) => ({ n: t.n, look: makeExtra(t, exSeed * 97 + ti * 13 + n * 7 + 1) })));
+  stage.classList.add('line'); show(list); cur = exGroup; markList();
+  $('#info').innerHTML = `<h2>${esc(G.n)}</h2><p class="sub">Vai phụ không tên · ${G.types.length} khuôn, mỗi khuôn ${per} người mẫu</p><p>${esc(G.note)}</p>
+  <h3>Khuôn</h3><p>${G.types.map((t) => `<span class="tag">${esc(t.n)}</span>`).join(' ')}</p>
+  <h3>Cách tạo</h3><p>Mỗi khuôn giữ bộ đồ cố định (để nhận ra phe, vùng), phần còn lại ngẫu nhiên: dáng (gầy / vừa / to), màu da, tóc, phụ kiện, đồ nhận diện. Màu chỉ lấy từ bảng 32 màu. Bấm <b>Tạo người khác</b> để xem lứa mới.</p>`;
+  requestAnimationFrame(resize);
+}
+$('#reroll').onclick = () => { exSeed++; showExtras(); };
 function setTab(k) {
   tab = k; document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === k));
+  $('#reroll').hidden = k !== 'extra';
+  if (k === 'extra') {
+    $('#list').innerHTML = EXTRA_GROUPS.map((g) => `<li data-id="${g.id}"><span class="sw" style="background:${g.types[0].top[0]}"></span>${esc(g.n)}<small>${g.types.length}</small></li>`).join('');
+    $('#list').onclick = (e) => { const li = e.target.closest('li'); if (li) { exGroup = li.dataset.id; showExtras(); } };
+    showExtras(); return;
+  }
   const list = k === 'line' ? CHARS.filter((c) => c.tier === 'A') : CHARS.filter((c) => c.g === k);
   $('#list').innerHTML = list.map((c) => `<li data-id="${c.id}"><span class="sw" style="background:${mainCol(c)}"></span>${esc(c.n)} ${c.nick ? `<span style="color:var(--mute)">${esc(c.nick)}</span>` : ''}<small>${c.tier}</small></li>`).join('');
   $('#list').onclick = (e) => { const li = e.target.closest('li'); if (li) pickChar(li.dataset.id); };

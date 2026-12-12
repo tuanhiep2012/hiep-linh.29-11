@@ -43,11 +43,11 @@
 
 | Nhân vật | Màu chủ đạo | Dáng | Món nhận ra | Đồ nhận diện |
 |---|---|---|---|---|
-| Phong "Bá Vương" | Kem | cao ×1, ngang ×1 | băng trán, băng cổ tay | áo buộc hông (Đỏ Bá Vương) |
+| Phong "Bá Vương" | Kem | cao ×1, ngang ×1 | băng trán, băng cổ tay | undefined (Xanh xám), áo buộc hông (Đỏ Bá Vương) |
 | Tùng "Béo" | Xanh rêu | cao ×1.02, ngang ×1.12 | băng cổ tay, máy ảnh | ba lô / gùi (Navy) |
 | Khải "Phù Sa" | Nâu da | cao ×1.1, ngang ×1.2 | khăn vắt vai, dây chuyền | găng tay (Than), xắn ống quần |
-| Khoa "Kính" | Tóc bạc | cao ×0.96, ngang ×0.88 | kính, túi | ba lô / gùi (Xanh rêu) |
-| Hùng "Trâu Cày" | Xanh xám | cao ×1.06, ngang ×1.18 | khăn vắt vai, nón lá | khăn vắt vai (Kaki), dép tông |
+| Khoa "Kính" | Tóc bạc | cao ×0.96, ngang ×0.88 | kính, túi | undefined (Kaki), ba lô / gùi (Xanh rêu) |
+| Hùng "Trâu Cày" | Xanh xám | cao ×1.06, ngang ×1.18 | khăn vắt vai, nón lá | undefined (Kaki), khăn vắt vai (Kaki), dép tông |
 | Đại "Lưu Ban" | Vàng đồng | cao ×1.02, ngang ×1.3 | bụng to, nón lá | dép tông, túi đeo hông (Nâu da) |
 | Mai  | Xanh biển | cao ×0.94, ngang ×0.9 | máy ảnh, mũ lưỡi trai | túi đeo hông (Kaki) |
 | A Páo "Sơn Dương" | Chàm | cao ×0.88, ngang ×0.85 | khăn quàng, túi | thắt lưng vải (Đỏ Bá Vương), ba lô / gùi (Nâu da) |
@@ -66,7 +66,7 @@
 Nhân vật chính. Vừa tốt nghiệp THPT Hắc Long, đỗ Bách Khoa. Người chơi điều khiển.
 
 **Ngoại hình.** Cao vừa, dáng gọn. Tóc đen dựng. Khăn đỏ buộc trán (dấu hiệu từ Bá Vương). Áo phông trắng đã ngả màu, quần bò sẫm, giày vải trắng lấm bùn dần theo chặng. Băng cổ tay đỏ.  
-Khung: cao ×1, ngang ×1 · tóc dựng · áo tee · phụ kiện: băng trán, băng cổ tay · đồ nhận diện: áo buộc hông (Đỏ Bá Vương)  
+Khung: cao ×1, ngang ×1 · tóc dựng · áo tee · phụ kiện: băng trán, băng cổ tay · đồ nhận diện: undefined (Xanh xám), áo buộc hông (Đỏ Bá Vương)  
 Bảng màu: Da Da hồng · Tóc Đen · Áo Kem · Quần Chàm · Giày Kem · băng trán Đỏ Bá Vương · băng cổ tay Đỏ Bá Vương
 
 **Tính cách.** Ít nói, làm nhiều. Lì, không chịu bỏ bạn. Hài kiểu khô, đáp một câu ngắn là xong. Ghét bắt nạt, ghét người lớn ỷ thế. Không bao giờ cầm vũ khí.
@@ -145,7 +145,7 @@ Cảnh riêng: Đường 1: kể chuyện bỏ ăn hai ngày sau trận bãi sô
 Bạn cùng lớp 11D ở Bá Vương, về quê ngoại nghỉ hè. Người đọc giấy tờ của đoàn.
 
 **Ngoại hình.** Thấp, gầy. Tóc rẽ ngôi. Kính cận gọng đen. Sơ mi kẻ mờ cài kín cổ (kể cả giữa nắng), quần âu, dép quai hậu. Túi đeo chéo đựng sách.  
-Khung: cao ×0.96, ngang ×0.88 · tóc rẽ ngôi · áo shirt · phụ kiện: kính, túi · đồ nhận diện: ba lô / gùi (Xanh rêu)  
+Khung: cao ×0.96, ngang ×0.88 · tóc rẽ ngôi · áo shirt · phụ kiện: kính, túi · đồ nhận diện: undefined (Kaki), ba lô / gùi (Xanh rêu)  
 Bảng màu: Da Da hồng · Tóc Nâu sẫm · Áo Tóc bạc · Quần Xanh xám · Giày Xám nâu · túi Xanh lính
 
 **Tính cách.** Mọt sách, cẩn thận, hay lo, nói thẳng sự thật khó nghe. Sợ độ cao. Mê bắt lỗi chính tả – lý do phát hiện giấy tờ giả.
@@ -172,7 +172,7 @@ Cảnh riêng: Đường 2: sợ độ cao, Hùng cõng qua đoạn sạt · Đ�
 Trai làng khoẻ nhất xã, kéo cày thay trâu. Thợ sửa xe của đoàn (học Ông Bảy).
 
 **Ngoại hình.** Vạm vỡ, tay to. Da cháy nắng. Tóc ngắn. Áo cánh xanh bạc màu xắn tay, quần lửng, chân đất hoặc dép tổ ong. Khăn vắt vai, nón lá đeo lưng.  
-Khung: cao ×1.06, ngang ×1.18 · tóc ngắn · áo ao · quần đùi · phụ kiện: khăn vắt vai, nón lá · đồ nhận diện: khăn vắt vai (Kaki), dép tông  
+Khung: cao ×1.06, ngang ×1.18 · tóc ngắn · áo ao · quần đùi · phụ kiện: khăn vắt vai, nón lá · đồ nhận diện: undefined (Kaki), khăn vắt vai (Kaki), dép tông  
 Bảng màu: Da Da bánh mật · Tóc Đen · Áo Xanh xám · Quần Than · Giày Xám nâu · khăn vắt vai Kaki
 
 **Tính cách.** Chân chất, ít chữ, khoẻ và tốt bụng. Chưa ra khỏi làng bao giờ nên cái gì cũng lạ. Thích sửa máy.
@@ -442,7 +442,7 @@ Cảnh riêng: —
 
 **19 tuổi · Làng bên Bến Đò · Ở lại (viện binh đợt 1)** — Cầm đầu trai làng bên, bị Đất Vàng thuê dọa dân rồi quỵt lương.
 
-- **Ngoại hình:** Chắc người, tóc dựng, băng trán nâu đỏ, áo ba lỗ đỏ gạch, quần đùi, dép. (Khung: cao ×1.03, ngang ×1.05 · tóc dựng · áo tank · quần đùi · phụ kiện: băng trán · đồ nhận diện: áo buộc hông (Xanh xám), dép tông)
+- **Ngoại hình:** Chắc người, tóc dựng, băng trán nâu đỏ, áo ba lỗ đỏ gạch, quần đùi, dép. (Khung: cao ×1.03, ngang ×1.05 · tóc dựng · áo tank · quần đùi · phụ kiện: băng trán · đồ nhận diện: undefined (Nâu da), áo buộc hông (Xanh xám), dép tông)
 - **Bảng màu:** Da Da bánh mật · Tóc Đen · Áo Đỏ sẫm · Quần Than · Giày Xám nâu · băng trán Đỏ sẫm
 - **Tính cách / cách nói:** Nóng, sĩ, nhưng biết nhận sai. Giữ lời. Xưng tao – mày. Cộc, hét. — "Xuống bãi bồi!" · "Bãi bồi để bọn tao lo."
 - **Chiến đấu:** Máu 170 · Lực 12 · Tốc 10 · Lì 10. Trận 2.4: tay đôi giữa trận lớn, chiêu Đò Ngang (quét 180°). Dạy Phong chiêu Đò Ngang. AI: Viện binh: dẫn trai làng giữ cánh trái.
@@ -668,7 +668,55 @@ Bãi Gió — ~27 tuổi, nóng tính, hồi cấp 3 là dân đánh nhau. Giữ
 Ngoại hình: Quân phục xắn tay, đầu cua, sẹo cằm, khoanh tay. · Bảng màu: Da Da bánh mật · Tóc Đen · Áo Kaki · Quần Xanh lính · Giày Đen · mũ lưỡi trai Xanh lính  
 Câu: "Ba ngày." · "Đánh đúng người thì tao ghi là hỗ trợ bắt giữ."
 
-## 9. Quý mến từng người trong đoàn
+## 9. Vai phụ không tên
+
+Sinh từ `nhan-vat/extras-data.js`: mỗi **khuôn** giữ bộ đồ cố định để nhận ra phe / vùng, phần còn lại ngẫu nhiên theo hạt giống (dáng gầy / vừa / to, da, tóc, phụ kiện, đồ nhận diện). Màu chỉ lấy từ bảng 32 màu. Xem mẫu ở tab **Vai phụ** của trang hồ sơ.
+
+### Lính Đất Vàng
+
+Đồng phục vàng đất hoặc đen có in logo, quần than, giày đen. 3 dáng gầy / vừa / to. Đông nhất ở trận lớn; nhìn màu áo là biết phe.
+
+| Khuôn | Áo | Quần | Tóc | Phụ kiện có thể có | Đồ nhận diện có thể có |
+|---|---|---|---|---|---|
+| Lính áo vàng | tee Vàng đồng · print | Than, Đen | cua, ngắn, dựng | mũ lưỡi trai 40%, dây chuyền 30%, băng cổ tay 30%, sẹo 15% | găng tay 35% |
+| Lính áo đen | tee/tank Đen, Than · print | Than, Xám đậm | cua, ngắn, rẽ ngôi | dây chuyền 40%, mũ bảo hộ / bảo hiểm 25%, râu 20% | găng tay 40%, băng gối 20% |
+| Đội trưởng | jacket Vàng đồng · khoác Đen | Đen | cua, rẽ ngôi | dây chuyền 100%, đồng hồ 70%, ria 40%, sẹo 30% | găng tay 50% |
+
+### Đánh thuê theo vùng
+
+Mỗi vùng một kiểu đồ để người chơi biết đang ở đâu: phố áo đen dây chuyền, làng áo ba lỗ dép tông, đèo áo khoác xe độ, bến cá ủng và khăn rằn.
+
+| Khuôn | Áo | Quần | Tóc | Phụ kiện có thể có | Đồ nhận diện có thể có |
+|---|---|---|---|---|---|
+| Đầu gấu phố | tank/tee Đen, Đỏ sẫm, Than · print | Chàm, Than | dựng, rẽ ngôi | dây chuyền 60%, băng cổ tay 40%, sẹo 20% | túi đeo hông 30% |
+| Trai làng bên | tank/ao Đỏ sẫm, Xanh xám, Xám nâu | Than, Xanh lính (có thể quần đùi) | dựng, ngắn, cua | băng trán 30%, khăn vắt vai 30% | dép tông 80%, áo buộc hông 20% |
+| Xe độ trên đèo | jacket Đen, Than · khoác Đỏ Bá Vương, Đen, Navy | Đen | dựng, dài | kính bảo hộ 60% | găng tay 80%, băng gối 50% |
+| Đám dọn bến | tank Navy, Xám đậm, Kem · stripe | Navy, Xám đậm | cua, ngắn | khăn quàng 50%, mũ lưỡi trai 30%, bụng to 30% | ủng 50%, xắn ống quần 50% |
+
+### Dân 4 vùng
+
+Dân không đánh, đứng xem, chạy tránh, cổ vũ. Đồ theo vùng: phố áo hoa / áo khoác xe ôm, làng nón lá áo nâu, núi áo chàm thổ cẩm, biển áo sọc quần đùi.
+
+| Khuôn | Áo | Quần | Tóc | Phụ kiện có thể có | Đồ nhận diện có thể có |
+|---|---|---|---|---|---|
+| Phố – người bán hàng | ao Hồng, Tím nhạt, Xanh rêu · floral | Đen, Than | búi, đuôi ngựa | tạp dề 60%, mũ lưỡi trai 20% | dép tông 60% |
+| Phố – xe ôm | jacket Kem · khoác Xanh lính, Navy | Xám đậm | ngắn, rẽ ngôi | mũ bảo hộ / bảo hiểm 70%, ria 30% | dép tông 50% |
+| Làng – nông dân | ao Nâu da, Xanh xám, Kem | Xám đậm, Đen | ngắn, búi | nón lá 80%, khăn vắt vai 30% | xắn ống quần 70%, dép tông 80% |
+| Núi – người bản | ao Chàm · brocade/brocade | Chàm (có thể váy) | búi, ngắn, dài | khăn quàng 40% | thắt lưng vải 60%, ba lô / gùi 40% |
+| Biển – ngư dân | tank/ao Kem, Xanh biển · stripe | Navy (có thể quần đùi) | ngắn, cua | nón lá 50%, khăn vắt vai 30% | dép tông 80% |
+| Biển – người bán cá | ao Hồng, Xanh biển, Tím hồng · floral | Đen | búi | tạp dề 80%, nón lá 50% | ủng 70% |
+
+### Trẻ con và người già
+
+Trẻ con thấp, đầu to hơn, chạy theo đoàn xem đánh; người già lưng hơi còng, tóc bạc, đi dép tông. Không ai trong nhóm này bị đánh.
+
+| Khuôn | Áo | Quần | Tóc | Phụ kiện có thể có | Đồ nhận diện có thể có |
+|---|---|---|---|---|---|
+| Trẻ con (trẻ con) | tee Cam đỏ, Xanh lá, Xanh biển, Cam, Hồng · print/stripe | Navy, Xám đậm (có thể quần đùi) | ngắn, dựng, đuôi ngựa | mũ lưỡi trai 20% | dép tông 40%, ba lô / gùi 20% |
+| Ông già (người già, lưng còng) | ao Kem, Xanh xám, Nâu da | Xám đậm, Đen | cua, hói, ngắn | râu 50%, ria 30%, nón lá 30%, kính 30% | dép tông 80% |
+| Bà già (người già, lưng còng) | ao Tím hồng, Tím sẫm, Chàm · floral | Đen | búi | nón lá 30%, khăn quàng 30% | dép tông 80% |
+
+## 10. Quý mến từng người trong đoàn
 
 Mỗi người trong đoàn có độ thân riêng (khác Quý mến vùng ở GDD §6), tăng khi đánh cạnh nhau, ra chiêu đôi, chọn ngồi sau xe, nói chuyện đêm cắm trại.
 
@@ -679,7 +727,7 @@ Mỗi người trong đoàn có độ thân riêng (khác Quý mến vùng ở G
 | 3 | Cảnh riêng đêm cắm trại / trên xe |
 | 4 | Ảnh riêng trong nhật ký + câu tổng kết ở đoạn kết |
 
-## 10. Ghi chú cho GĐ2
+## 11. Ghi chú cho GĐ2
 
 - Bộ dựng `nhan-vat/painted.js` (low-poly tranh vẽ) là bản nháp của `render/charBuilder` trong game: cùng tham số `look` + `layer`. Vật liệu toon 3 bậc, texture 16×16 Nearest, viền sáng qua uniform chung.
 - Tay chân không tên dùng chung 3 khung (gầy, vừa, to) × 6 bộ màu áo Đất Vàng (vàng đất, đen) + phụ kiện ngẫu nhiên.

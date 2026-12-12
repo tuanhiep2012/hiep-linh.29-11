@@ -8,7 +8,9 @@
      acc: ['band:#c8141d','glasses','cam','scarf:#..','cap:#..','nonla','towel:#..','bag:#..','apron:#..','beard','mustache','scar','chain','watch','wrist:#..','tie:#..','helmet:#..','goggles','belly'
      layer (lớp áo nhận diện, kiểu low-poly tranh vẽ): tied:#.. áo buộc hông · backpack:#.. ba lô/gùi · sling:#.. túi tote · pouch:#.. túi đeo hông · shoulder:#.. khăn vắt vai
        sash:#.. thắt lưng vải/đai · hood:#.. mũ áo trùm sau gáy · vestover:#.. áo phản quang · gloves:#.. găng · kneepad:#.. băng gối · boots:#.. ủng
-       rolled xắn ống quần · flip dép tông · pocketsq:#.. khăn cài túi ngực · pen bút cài túi,'vest:#..','badge']
+       rolled xắn ống quần · flip dép tông · pocketsq:#.. khăn cài túi ngực · pen bút cài túi · patch:#.. miếng vá gối/khuỷu
+     pat (hoạ tiết áo): print:#.. hình in ngực · stripe:#.. sọc ngang · floral:#.. hoa nhí · brocade:#.. thổ cẩm · plaid ca rô
+     trim: màu viền cổ · hoodJk: áo khoác có mũ trùm,'vest:#..','badge']
 */
 /* Bảng màu chung của game (32 màu). Mọi màu trong look đều lấy từ đây; sắc đậm/nhạt ở gấu áo, nếp vải do texture tự sinh. */
 const PALETTE = [
@@ -49,7 +51,7 @@ const CHARS = [
 /* ================= ĐOÀN CHÍNH ================= */
 { id:'phong', tier:'A', g:'Đoàn chính', n:'Phong', nick:'"Bá Vương"', age:18, from:'Phố', join:'Từ đầu',
   role:'Nhân vật chính. Vừa tốt nghiệp THPT Hắc Long, đỗ Bách Khoa. Người chơi điều khiển.',
-  look:{ h:1, w:1, skin:'#e0b08a', hair:'#141218', hs:'spiky', top:'#f2ede0', topT:'tee', pants:'#1f2a4a', shoes:'#f2ede0', acc:['band:#c8141d','wrist:#c8141d'], layer:['tied:#c8141d'] },
+  look:{ h:1, w:1, skin:'#e0b08a', hair:'#141218', hs:'spiky', top:'#f2ede0', topT:'tee', pants:'#1f2a4a', shoes:'#f2ede0', acc:['band:#c8141d','wrist:#c8141d'], pat:'print:#c8141d', layer:['patch:#4f6b8a','tied:#c8141d'] },
   lookTxt:'Cao vừa, dáng gọn. Tóc đen dựng. Khăn đỏ buộc trán (dấu hiệu từ Bá Vương). Áo phông trắng đã ngả màu, quần bò sẫm, giày vải trắng lấm bùn dần theo chặng. Băng cổ tay đỏ.',
   pers:'Ít nói, làm nhiều. Lì, không chịu bỏ bạn. Hài kiểu khô, đáp một câu ngắn là xong. Ghét bắt nạt, ghét người lớn ỷ thế. Không bao giờ cầm vũ khí.',
   speech:{ xh:'tao – mày với bạn cùng tuổi; em – anh/chị với người lớn; con – mẹ', catch:['"Đánh đúng người."','"Thế thì đi."','"Giờ thì có rồi."'], style:'Câu ngắn, ít cảm thán. Khi tức thì càng nói ít.' },
@@ -61,7 +63,7 @@ const CHARS = [
 
 { id:'tung', tier:'A', g:'Đoàn chính', n:'Tùng', nick:'"Béo"', age:18, from:'Phố', join:'Đoạn kết (người được tìm)',
   role:'Bạn thân của Phong, người mất tích. Từ lớp trưởng phe 11D ở Bá Vương thành bạn thân sau khi thua Phong.',
-  look:{ h:1.02, w:1.12, skin:'#d9a77c', hair:'#141218', hs:'spiky', top:'#6f8f5a', topT:'tee', pants:'#5a5048', shoes:'#3a3a40', acc:['wrist:#c8141d','cam'], layer:['backpack:#2a3a5a'] },
+  look:{ h:1.02, w:1.12, skin:'#d9a77c', hair:'#141218', hs:'spiky', top:'#6f8f5a', topT:'tee', pants:'#5a5048', shoes:'#3a3a40', acc:['wrist:#c8141d','cam'], pat:'stripe:#f2ede0', layer:['backpack:#2a3a5a'] },
   lookTxt:'To ngang (gầy đi rõ sau ba tuần bị giữ – mô hình chặng biển dùng w 1,0). Tóc dựng, cười nhe răng. Áo phông xanh rêu công ty phát, quần kaki xám. Đeo máy ảnh cũ – lúc bị giữ thì không có.',
   pers:'Hiền, thật thà, ham ăn, hay đùa. Đánh nặng tay nhưng chậm, biết mình không phải đối thủ của Phong; không bao giờ bỏ chạy khi bạn cần. Đọc kỹ giấy tờ trước khi ký – lý do cả câu chuyện.',
   speech:{ xh:'tao – mày', catch:['"Tao đánh không lại bọn nó. Nhưng tao đứng đây."','"Ơ… sao đông thế này?"'], style:'Nói nhanh, hay hỏi lại, đùa chuyện ăn.' },
@@ -84,7 +86,7 @@ const CHARS = [
 
 { id:'khoa', tier:'A', g:'Đoàn chính', n:'Khoa', nick:'"Kính"', age:18, from:'Làng Bến Đò (quê ngoại)', join:'Chặng 1 (2.1)',
   role:'Bạn cùng lớp 11D ở Bá Vương, về quê ngoại nghỉ hè. Người đọc giấy tờ của đoàn.',
-  look:{ h:.96, w:.88, skin:'#e0b08a', hair:'#3a2a1a', hs:'side', top:'#e0dcd4', topT:'shirt', pants:'#4f6b8a', shoes:'#5a5048', acc:['glasses','bag:#3a4a2a'], layer:['backpack:#6f8f5a'] },
+  look:{ h:.96, w:.88, skin:'#e0b08a', hair:'#3a2a1a', hs:'side', top:'#e0dcd4', topT:'shirt', pants:'#4f6b8a', shoes:'#5a5048', acc:['glasses','bag:#3a4a2a'], layer:['patch:#c9b57a','backpack:#6f8f5a'] },
   lookTxt:'Thấp, gầy. Tóc rẽ ngôi. Kính cận gọng đen. Sơ mi kẻ mờ cài kín cổ (kể cả giữa nắng), quần âu, dép quai hậu. Túi đeo chéo đựng sách.',
   pers:'Mọt sách, cẩn thận, hay lo, nói thẳng sự thật khó nghe. Sợ độ cao. Mê bắt lỗi chính tả – lý do phát hiện giấy tờ giả.',
   speech:{ xh:'tớ – cậu với Phong (giữ từ Bá Vương), tao – mày khi bực', catch:['"Giấy tờ của bọn này sai lỗi chính tả."','"Hiểu rồi."','"Sau lưng mày kìa!"'], style:'Câu chính xác, hay đính chính, thì thầm bình luận.' },
@@ -96,7 +98,7 @@ const CHARS = [
 
 { id:'hung', tier:'A', g:'Đoàn chính', n:'Hùng', nick:'"Trâu Cày"', age:18, from:'Làng Bến Đò', join:'Chặng 1 (2.3)',
   role:'Trai làng khoẻ nhất xã, kéo cày thay trâu. Thợ sửa xe của đoàn (học Ông Bảy).',
-  look:{ h:1.06, w:1.18, skin:'#c98f5a', hair:'#141218', hs:'short', top:'#4f6b8a', topT:'ao', pants:'#2a2a2e', shorts:true, shoes:'#5a5048', acc:['towel:#c9b57a','nonla'], layer:['shoulder:#c9b57a','flip'] },
+  look:{ h:1.06, w:1.18, skin:'#c98f5a', hair:'#141218', hs:'short', top:'#4f6b8a', topT:'ao', pants:'#2a2a2e', shorts:true, shoes:'#5a5048', acc:['towel:#c9b57a','nonla'], layer:['patch:#c9b57a','shoulder:#c9b57a','flip'] },
   lookTxt:'Vạm vỡ, tay to. Da cháy nắng. Tóc ngắn. Áo cánh xanh bạc màu xắn tay, quần lửng, chân đất hoặc dép tổ ong. Khăn vắt vai, nón lá đeo lưng.',
   pers:'Chân chất, ít chữ, khoẻ và tốt bụng. Chưa ra khỏi làng bao giờ nên cái gì cũng lạ. Thích sửa máy.',
   speech:{ xh:'tao – mày, gọi Phong là "ông" khi trêu', catch:['"Tao chưa ra khỏi làng bao giờ."','"Tao… nằm tí thôi…"','"Để tao."'], style:'Giọng quê, chậm, chắc.' },
@@ -108,7 +110,7 @@ const CHARS = [
 
 { id:'dai', tier:'A', g:'Đoàn chính', n:'Đại', nick:'"Lưu Ban"', age:19, from:'Làng Bến Đò', join:'Chặng 1 (2.3)',
   role:'Chăn vịt thuê, lưu ban hai năm. Cái khiên thịt của đoàn.',
-  look:{ h:1.02, w:1.3, skin:'#c98f5a', hair:'#141218', hs:'curly', top:'#c9a23a', topT:'tee', pants:'#3a3a40', shorts:true, shoes:'#8a6a4a', acc:['belly','nonla'], layer:['flip','pouch:#8a6a4a'] },
+  look:{ h:1.02, w:1.3, skin:'#c98f5a', hair:'#141218', hs:'curly', top:'#c9a23a', topT:'tee', pants:'#3a3a40', shorts:true, shoes:'#8a6a4a', acc:['belly','nonla'], pat:'print:#7a2420', layer:['flip','pouch:#8a6a4a'] },
   lookTxt:'To béo nhất đoàn, bụng phệ. Tóc xoăn rối. Áo phông vàng chật, quần đùi, dép lê. Nón lá rách vành.',
   pers:'Lười, ham ngủ, ham ăn, nhưng khi đánh thì lì nhất. Hài nhất đoàn. Không ngại bị chê học dốt.',
   speech:{ xh:'tao – mày', catch:['"Đánh xong cho tao ngủ."','"Có đánh nhau à? Tao đi!"','"Bơi thi không?"'], style:'Lè nhè, nói trống không, đùa đúng lúc căng thẳng.' },
@@ -120,7 +122,7 @@ const CHARS = [
 
 { id:'mai', tier:'A', g:'Đoàn chính', n:'Mai', nick:'', age:20, from:'Phố (sinh viên Bách Khoa)', join:'Chặng 2 (3.2)',
   role:'Sinh viên năm hai Bách Khoa, đi tình nguyện chụp ảnh tư liệu ở Bản Mây. Người giữ nhật ký ảnh.',
-  look:{ h:.94, w:.9, skin:'#f0c9a0', hair:'#2a1c14', hs:'pony', top:'#2f74a8', topT:'tee', jk:'#e0dcd4', pants:'#2a3a5a', shoes:'#f2ede0', acc:['cam','cap:#e8501c'], layer:['pouch:#c9b57a'] },
+  look:{ h:.94, w:.9, skin:'#f0c9a0', hair:'#2a1c14', hs:'pony', top:'#2f74a8', topT:'tee', jk:'#e0dcd4', pants:'#2a3a5a', shoes:'#f2ede0', acc:['cam','cap:#e8501c'], pat:'print:#f2ede0', hoodJk:true, layer:['pouch:#c9b57a'] },
   lookTxt:'Nhỏ người. Tóc buộc đuôi ngựa, mũ lưỡi trai đỏ cam. Áo phông xanh in "Bách Khoa", sơ mi kem khoác ngoài, quần dài túi hộp, giày vải trắng. Máy ảnh đeo cổ không bao giờ rời.',
   pers:'Nhanh mồm, tinh nghịch, thích đặt tên ảnh. Bên trong nhạy cảm, từng mất liên lạc một người bạn năm nhất. Hiểu đoàn hơn ai hết qua ống kính.',
   speech:{ xh:'mình – bạn với Phong lúc đầu, sau thành "tớ – cậu"; gọi cả đoàn là "các bạn"', catch:['"Đứng yên! … Rồi, đẹp."','"Tấm này đặt tên gì?"','"…Ảnh đẹp mà."'], style:'Hỏi vặn, đặt tên ảnh dí dỏm, lúc lắng nói chậm hẳn.' },
@@ -132,7 +134,7 @@ const CHARS = [
 
 { id:'apao', tier:'A', g:'Đoàn chính', n:'A Páo', nick:'"Sơn Dương"', age:16, from:'Bản Mây', join:'Chặng 2 (3.5)',
   role:'Cháu Bà Mế, nhỏ tuổi nhất đoàn. Leo trèo như sơn dương. Dẫn đường núi.',
-  look:{ h:.88, w:.85, skin:'#c98f5a', hair:'#141218', hs:'short', top:'#1f2a4a', topT:'ao', pants:'#1f2a4a', shoes:'#3a3a40', acc:['scarf:#c8141d','bag:#e8501c'], layer:['sash:#c8141d','backpack:#8a6a4a'] },
+  look:{ h:.88, w:.85, skin:'#c98f5a', hair:'#141218', hs:'short', top:'#1f2a4a', topT:'ao', pants:'#1f2a4a', shoes:'#3a3a40', acc:['scarf:#c8141d','bag:#e8501c'], pat:'brocade:#c8141d', layer:['sash:#c8141d','backpack:#8a6a4a'] },
   lookTxt:'Nhỏ, nhanh nhẹn. Tóc ngắn. Áo chàm thêu viền đỏ, quần chàm, giày vải. Túi thổ cẩm Bà Mế dệt, khăn đỏ quấn cổ.',
   pers:'Hồn nhiên, tò mò, hăng hái. Gọi ai cũng "anh/chị". Ước mơ duy nhất: được thấy biển.',
   speech:{ xh:'em – anh/chị', catch:['"Em chưa thấy biển bao giờ."','"…To thế này à."','"Lối này nhanh hơn!"'], style:'Câu ngắn, hào hứng, lơ lớ giọng bản.' },
@@ -144,7 +146,7 @@ const CHARS = [
 
 { id:'vy', tier:'A', g:'Đoàn chính', n:'Vy', nick:'"Gió"', age:19, from:'Phố (sinh viên sư phạm)', join:'Chặng 2 (3.3)',
   role:'Sinh viên sư phạm năm nhất đi mùa hè xanh, dạy chữ trẻ bản. Chạy nhanh nhất đoàn.',
-  look:{ h:.97, w:.82, skin:'#f0c9a0', hair:'#141218', hs:'bun', top:'#2f9e4e', topT:'tee', pants:'#2a2a2e', shoes:'#e8501c', acc:['band:#2f9e4e'], layer:['backpack:#e87a9a','rolled'] },
+  look:{ h:.97, w:.82, skin:'#f0c9a0', hair:'#141218', hs:'bun', top:'#2f9e4e', topT:'tee', pants:'#2a2a2e', shoes:'#e8501c', acc:['band:#2f9e4e'], pat:'print:#f2ede0', layer:['backpack:#e87a9a','rolled'] },
   lookTxt:'Mảnh, chân dài. Tóc búi cao. Áo xanh mùa hè xanh, quần thể thao, giày chạy đỏ. Băng trán xanh.',
   pers:'Năng động, thẳng tính, thích lo cho người khác. Không chịu ngồi yên. Hay hỏi chuyện tương lai.',
   speech:{ xh:'tớ – cậu', catch:['"Đi với các ông cho vui."','"Tớ chạy đi gọi!"','"Cậu định học ngành gì?"'], style:'Nói nhanh như chạy, giọng cô giáo khi ra lệnh.' },
@@ -168,7 +170,7 @@ const CHARS = [
 
 { id:'hai', tier:'A', g:'Đoàn chính', n:'Hải', nick:'"Cá Đuối"', age:17, from:'Bãi Gió', join:'Chặng 3 (4.3)',
   role:'Cháu ông Năm Lưới, lớn lên trên thuyền. Bơi lặn giỏi nhất vùng.',
-  look:{ h:1.0, w:1.0, skin:'#a8703f', hair:'#2a1c14', hs:'short', top:'#e8501c', topT:'tank', pants:'#2a3a5a', shorts:true, shoes:'#3a3a40', acc:['towel:#e0dcd4','wrist:#c9a23a'], layer:['flip'] },
+  look:{ h:1.0, w:1.0, skin:'#a8703f', hair:'#2a1c14', hs:'short', top:'#e8501c', topT:'tank', pants:'#2a3a5a', shorts:true, shoes:'#3a3a40', acc:['towel:#e0dcd4','wrist:#c9a23a'], pat:'stripe:#f2ede0', layer:['flip'] },
   lookTxt:'Dáng thể thao, da đen cháy nắng biển, tóc ngắn bạc nắng ở ngọn. Áo ba lỗ cam đỏ (dễ thấy giữa biển), quần đùi, dép tông. Vòng tay dây thừng vàng.',
   pers:'Ít nói, trầm, thương ông. Sợ phố đông. Giận thì im, rồi đánh.',
   speech:{ xh:'tôi – anh (lịch sự, giọng biển)', catch:['"Tôi đi với các anh tới tận ông trùm."','"Gió đổi rồi."'], style:'Giọng miền biển, câu cụt.' },
@@ -204,7 +206,7 @@ const CHARS = [
 
 { id:'quan', tier:'A', g:'Đoàn chính', n:'Quân', nick:'"Shipper"', age:19, from:'Phố', join:'Chặng 4 (5.2)',
   role:'Shipper giao hàng, được Phong cứu ở hẻm lúc mở đầu. Thuộc mọi hẻm phố.',
-  look:{ h:.98, w:.95, skin:'#d9a77c', hair:'#141218', hs:'short', top:'#f0a020', topT:'jacket', jk:'#f0a020', pants:'#2a2a2e', shoes:'#3a3a40', acc:['cap:#f0a020','bag:#f0a020'], layer:['gloves:#2a2a2e'] },
+  look:{ h:.98, w:.95, skin:'#d9a77c', hair:'#141218', hs:'short', top:'#f0a020', topT:'jacket', jk:'#f0a020', pants:'#2a2a2e', shoes:'#3a3a40', acc:['cap:#f0a020','bag:#f0a020'], trim:'#141218', layer:['gloves:#2a2a2e'] },
   lookTxt:'Dáng gọn. Áo khoác giao hàng cam, mũ lưỡi trai cùng màu, quần bò đen, thùng hàng sau lưng (khi xuống xe đeo túi).',
   pers:'Nhanh nhảu, biết ơn, lắm chuyện đường phố. Đi đâu cũng tính đường tắt.',
   speech:{ xh:'em – anh', catch:['"Anh cứu em bữa đó."','"Hẻm nào ở phố này em cũng thuộc."','"Giao hàng nhanh!"'], style:'Nói nhanh, chêm địa chỉ, giọng phố.' },
@@ -217,14 +219,14 @@ const CHARS = [
 /* ================= TRÙM TRẺ Ở LẠI ================= */
 { id:'teo', tier:'B', g:'Trùm trẻ ở lại', n:'Tèo', nick:'"Đò Ngang"', age:19, from:'Làng bên Bến Đò', join:'Ở lại (viện binh đợt 1)',
   role:'Cầm đầu trai làng bên, bị Đất Vàng thuê dọa dân rồi quỵt lương.',
-  look:{ h:1.03, w:1.05, skin:'#c98f5a', hair:'#141218', hs:'spiky', top:'#7a2420', topT:'tank', pants:'#2a2a2e', shorts:true, shoes:'#5a5048', acc:['band:#7a2420'], layer:['tied:#4f6b8a','flip'] },
+  look:{ h:1.03, w:1.05, skin:'#c98f5a', hair:'#141218', hs:'spiky', top:'#7a2420', topT:'tank', pants:'#2a2a2e', shorts:true, shoes:'#5a5048', acc:['band:#7a2420'], layer:['patch:#8a6a4a','tied:#4f6b8a','flip'] },
   lookTxt:'Chắc người, tóc dựng, băng trán nâu đỏ, áo ba lỗ đỏ gạch, quần đùi, dép.',
   pers:'Nóng, sĩ, nhưng biết nhận sai. Giữ lời.', speech:{ xh:'tao – mày', catch:['"Xuống bãi bồi!"','"Bãi bồi để bọn tao lo."'], style:'Cộc, hét.' },
   fight:{ st:[170,12,10,10], talent:'Trận 2.4: tay đôi giữa trận lớn, chiêu Đò Ngang (quét 180°). Dạy Phong chiêu Đò Ngang.', combo:'—', ai:'Viện binh: dẫn trai làng giữ cánh trái.', road:'Xe ba gác chở cháo Bà Sáu lên phố.' },
   arc:'Đối thủ → người giữ làng → viện binh đợt 1.' },
 { id:'sam', tier:'B', g:'Trùm trẻ ở lại', n:'Sấm', nick:'"Đèo"', age:19, from:'Bản Mây', join:'Ở lại (viện binh đợt 2, nếu thắng)',
   role:'Thủ lĩnh đám xe độ trên đèo. Ghét bị người lớn sai bảo.',
-  look:{ h:1.0, w:.95, skin:'#c98f5a', hair:'#e8501c', hs:'spiky', top:'#141218', topT:'jacket', jk:'#c8141d', pants:'#141218', shoes:'#141218', acc:['goggles'], layer:['gloves:#141218','kneepad:#141218'] },
+  look:{ h:1.0, w:.95, skin:'#c98f5a', hair:'#e8501c', hs:'spiky', top:'#141218', topT:'jacket', jk:'#c8141d', pants:'#141218', shoes:'#141218', acc:['goggles'], pat:'print:#c8141d', hoodJk:true, layer:['gloves:#141218','kneepad:#141218'] },
   lookTxt:'Tóc nhuộm cam dựng, kính bảo hộ trên trán, áo khoác đỏ đen kiểu đua xe.',
   pers:'Ngông, mê tốc độ, sòng phẳng.', speech:{ xh:'tao – mày', catch:['"Đèo này của bọn tao."','"Lần sau lên, đua lại!"'], style:'Rú ga trước khi nói.' },
   fight:{ st:[160,11,13,9], talent:'Đua đèo (lái xe) rồi tay đôi; đòn nhanh, đá xoay.', combo:'—', ai:'Viện binh: đoàn đua chạy vòng sau lưng địch.', road:'Xe côn tay độ.' },
@@ -238,14 +240,14 @@ const CHARS = [
   arc:'Người thầy ở lại. Đoạn kết khai lớp võ.' },
 { id:'na', tier:'B', g:'Trùm trẻ ở lại', n:'Na', nick:'"Sóng Dữ"', age:18, from:'Bãi Gió', join:'Ở lại (viện binh đợt 3)',
   role:'Đầu nhóm thanh niên bến cá. Bị ngư dân nghi bán bến (thủ phạm thật là Sáu Lò).',
-  look:{ h:.98, w:.95, skin:'#a8703f', hair:'#141218', hs:'pony', top:'#e8501c', topT:'tank', pants:'#2a3a5a', shoes:'#3a3a40', acc:['scarf:#2f74a8','wrist:#2f74a8'], layer:['rolled','flip'] },
+  look:{ h:.98, w:.95, skin:'#a8703f', hair:'#141218', hs:'pony', top:'#e8501c', topT:'tank', pants:'#2a3a5a', shoes:'#3a3a40', acc:['scarf:#2f74a8','wrist:#2f74a8'], pat:'stripe:#2f74a8', layer:['rolled','flip'] },
   lookTxt:'Da nắng, tóc đuôi ngựa buộc cao, áo ba lỗ đỏ, quần lửng, khăn xanh quấn cổ tay và cổ.',
   pers:'Dữ, nghi người lạ, nhận lỗi dứt khoát.', speech:{ xh:'tao – mày', catch:['"Muốn tao nói thì thắng tao một trận trên bãi cát đã."','"Bọn tao đi xe khách 8 tiếng. Đánh xong thì bao ăn đấy nhé."'], style:'Giọng biển, dằn.' },
   fight:{ st:[150,11,13,9], talent:'Tay đôi trên cát (cát lún chậm Phong, Na không bị).', combo:'—', ai:'Viện binh: giữ chỗ ướt cùng Hải.', road:'Xe khách lên phố.' },
   arc:'Thách đấu → xin lỗi → giữ bến → viện binh. Đoạn kết dạy trẻ bến học bơi.' },
 { id:'tuan', tier:'B', g:'Trùm trẻ ở lại', n:'Tuấn', nick:'"Chợ Đêm"', age:22, from:'Phố', join:'Ở lại (viện binh đợt 4, tuỳ chọn)',
   role:'Trùm hẻm chợ đêm, được Đất Vàng hứa làm "quản lý chợ mới".',
-  look:{ h:1.04, w:1.1, skin:'#d9a77c', hair:'#141218', hs:'side', top:'#5a2a6a', topT:'shirt', pants:'#141218', shoes:'#8a6a4a', acc:['chain','watch'], layer:['pouch:#141218'] },
+  look:{ h:1.04, w:1.1, skin:'#d9a77c', hair:'#141218', hs:'side', top:'#5a2a6a', topT:'shirt', pants:'#141218', shoes:'#8a6a4a', acc:['chain','watch'], pat:'floral:#c9a23a', layer:['pouch:#141218'] },
   lookTxt:'Sơ mi tím hoa văn mở hai cúc, dây chuyền vàng, đồng hồ to, tóc vuốt ngược.',
   pers:'Khôn, thực dụng, giữ chợ như giữ nhà.', speech:{ xh:'anh – chú em', catch:['"Bọn nó định phá luôn chợ của tao?"','"Ok."'], style:'Mặc cả, chậm rãi.' },
   fight:{ st:[170,12,10,11], talent:'Nếu không thuyết phục được: trận chợ đêm 12 vs 50 rồi tay đôi.', combo:'—', ai:'Viện binh: người chợ đêm chặn hẻm ngang.', road:'—' },
@@ -268,7 +270,7 @@ const CHARS = [
   fight:{ st:'Trùm 500%', talent:'Pha 1 đánh nặng bằng tay · Pha 2 gọi thêm người, quăng bao xi măng (vật môi trường).', combo:'—', ai:'—', road:'—' }, arc:'Bị Hùng ghì xuống đất, anh Lành đưa về xã.' },
 { id:'baseo', tier:'B', g:'Phản diện', n:'Ba Sẹo', nick:'', age:30, from:'Làng Bến Đò', join:'Tay chân (2.2, 2.6)',
   role:'Tay chân của Cai Lực, đốt rơm dọa dân. Trốn thoát, gọi báo Cả Hổ.',
-  look:{ h:1.0, w:1.0, skin:'#c98f5a', hair:'#141218', hs:'short', top:'#2a2a2e', topT:'tee', pants:'#3a3a40', shoes:'#2a2a2e', acc:['scar'], layer:['hood:#2a2a2e'] },
+  look:{ h:1.0, w:1.0, skin:'#c98f5a', hair:'#141218', hs:'short', top:'#2a2a2e', topT:'tee', pants:'#3a3a40', shoes:'#2a2a2e', acc:['scar'], pat:'print:#5a5048', layer:['hood:#2a2a2e'] },
   lookTxt:'Gầy đét, ba vết sẹo trên má, áo đen.', pers:'Lươn, hèn, chạy giỏi.', speech:{ xh:'tao – mày; "anh" với Cả Hổ', catch:['"Cai Lực bị bắt rồi anh ơi…"'], style:'Thở dốc, lấm lét.' },
   fight:{ st:'Tay chân 200%', talent:'Chiêu riêng: ném can dầu tạo vũng trơn.', combo:'—', ai:'Bỏ chạy khi còn 30% máu.', road:'—' }, arc:'Gọi điện (CS phản diện 1), biến mất – tuỳ ý xuất hiện lại ở đại chiến.' },
 { id:'hacsa', tier:'B', g:'Phản diện', n:'Hắc Sa', nick:'', age:35, from:'Bản Mây', join:'Trùm vùng 2 (3.7)',
@@ -282,7 +284,7 @@ const CHARS = [
   fight:{ st:'Không đánh, hô bảo kê', talent:'—', combo:'—', ai:'Chạy giữa sân chợ.', road:'—' }, arc:'Bị chị Ban lật mặt.' },
 { id:'batu', tier:'B', g:'Phản diện', n:'Bà Tư Cảng', nick:'', age:50, from:'Bãi Gió', join:'Trùm vùng 3 (4.6)',
   role:'Bà trùm bến cảng, ép ngư dân dời bến làm resort.',
-  look:{ h:.98, w:1.2, skin:'#c98f5a', hair:'#141218', hs:'bun', top:'#7a2420', topT:'ao', pants:'#141218', shoes:'#c9a23a', acc:['chain','watch'], layer:['shoulder:#c9a23a'] },
+  look:{ h:.98, w:1.2, skin:'#c98f5a', hair:'#141218', hs:'bun', top:'#7a2420', topT:'ao', pants:'#141218', shoes:'#c9a23a', acc:['chain','watch'], pat:'floral:#c9a23a', layer:['shoulder:#c9a23a'] },
   lookTxt:'Đậm người, tóc búi cao, áo lụa đỏ, quần đen, vòng vàng, kính râm.', pers:'Sắc sảo, đanh đá, coi tiền là luật.', speech:{ xh:'bà – chúng mày', catch:['"Còn bọn đi xe máy?"'], style:'Mỉa mai, cười khẩy.' },
   fight:{ st:'Trùm 650%', talent:'Pha 1 cận vệ kép đỡ đòn · Pha 2 tự đánh, quét chân · Pha 3 trên mép hồ bơi cạn, đẩy người xuống.', combo:'—', ai:'Đứng sau cận vệ, đổi vị trí khi bị áp sát.', road:'—' }, arc:'Đức còng ở resort.' },
 { id:'cuong', tier:'C', g:'Phản diện', n:'Cường Mập', nick:'', age:32, from:'Bãi Gió', join:'Tay chân (4.4)', role:'Dẫn đám "dọn bến" trên cầu cảng.',
@@ -303,14 +305,14 @@ const CHARS = [
   fight:{ st:'Tay chân 300% (mini-trùm)', talent:'Húc lao thẳng (né sang bên để nó đâm vào cột).', combo:'—', ai:'—', road:'—' }, arc:'Gục ở tầng 3.' },
 
 /* ================= NGƯỜI Ở LẠI & DÂN ================= */
-{ id:'basau', tier:'C', g:'Người ở lại & dân', n:'Bà Sáu', from:'Làng Bến Đò', role:'Bán nước chè đầu đình, biết hết chuyện làng. Nhân chứng vụ đốt rơm.', look:{ h:.88, w:.95, skin:'#c98f5a', hair:'#e0dcd4', hs:'bun', top:'#5a5048', topT:'ao', pants:'#141218', shoes:'#5a5048', acc:['nonla'], layer:['shoulder:#c9b57a','flip'] }, lookTxt:'Bà cụ tóc bạc búi, áo cánh tím than, nón lá.', speech:{ catch:['"Tìm được thằng bé thì dắt nó về đây ăn xôi."'] } },
+{ id:'basau', tier:'C', g:'Người ở lại & dân', n:'Bà Sáu', from:'Làng Bến Đò', role:'Bán nước chè đầu đình, biết hết chuyện làng. Nhân chứng vụ đốt rơm.', look:{ h:.88, w:.95, skin:'#c98f5a', hair:'#e0dcd4', hs:'bun', top:'#5a5048', topT:'ao', pants:'#141218', shoes:'#5a5048', acc:['nonla'], pat:'floral:#b8a0d8', layer:['shoulder:#c9b57a','flip'] }, lookTxt:'Bà cụ tóc bạc búi, áo cánh tím than, nón lá.', speech:{ catch:['"Tìm được thằng bé thì dắt nó về đây ăn xôi."'] } },
 { id:'ongbay', tier:'C', g:'Người ở lại & dân', n:'Ông Bảy', from:'Làng Bến Đò', role:'Thợ xe già, dạy sửa xe, gửi phụ tùng theo xe khách.', look:{ h:.94, w:.95, skin:'#c98f5a', hair:'#e0dcd4', hs:'buzz', top:'#4f6b8a', topT:'ao', pants:'#3a3a40', shoes:'#3a3a40', acc:['apron:#3a3a40','beard'], layer:['rolled','pouch:#5a5048'] }, lookTxt:'Ông cụ tóc bạc ngắn, râu bạc, tạp dề dính dầu.', speech:{ catch:['"Xe cũ như người già – chăm thì nó đi cả đời."'] } },
-{ id:'bame', tier:'C', g:'Người ở lại & dân', n:'Bà Mế', from:'Bản Mây', role:'Thợ dệt thổ cẩm, bà A Páo. Bị Lý Bạ lừa mất sổ đỏ.', look:{ h:.86, w:.9, skin:'#c98f5a', hair:'#2a2a2e', hs:'bun', top:'#1f2a4a', topT:'ao', pants:'#1f2a4a', skirt:true, shoes:'#2a2a2e', acc:['scarf:#c8141d'], layer:['sash:#c8141d'] }, lookTxt:'Váy chàm, khăn đội đầu thêu đỏ.', speech:{ catch:['(quàng dải thổ cẩm cho Phong, không nói)'] } },
+{ id:'bame', tier:'C', g:'Người ở lại & dân', n:'Bà Mế', from:'Bản Mây', role:'Thợ dệt thổ cẩm, bà A Páo. Bị Lý Bạ lừa mất sổ đỏ.', look:{ h:.86, w:.9, skin:'#c98f5a', hair:'#2a2a2e', hs:'bun', top:'#1f2a4a', topT:'ao', pants:'#1f2a4a', skirt:true, shoes:'#2a2a2e', acc:['scarf:#c8141d'], pat:'brocade:#c8141d', layer:['sash:#c8141d'] }, lookTxt:'Váy chàm, khăn đội đầu thêu đỏ.', speech:{ catch:['(quàng dải thổ cẩm cho Phong, không nói)'] } },
 { id:'gialu', tier:'C', g:'Người ở lại & dân', n:'Già Lù', from:'Bản Mây', role:'Ông già gác cầu treo, gõ mõ tiễn khách.', look:{ h:.9, w:.88, skin:'#a8703f', hair:'#e0dcd4', hs:'long', top:'#1f2a4a', topT:'ao', pants:'#1f2a4a', shoes:'#3a3a40', acc:['beard'], layer:['sash:#8a6a4a','flip'] }, lookTxt:'Ông già râu tóc bạc dài, áo chàm, gậy gỗ (không dùng đánh).', speech:{ catch:['"Cầu mất thì bản thành đảo."'] } },
 { id:'sutu', tier:'C', g:'Người ở lại & dân', n:'Sư phụ (thầy Bảo)', from:'Bản Mây', role:'Thầy võ già ở thác.', look:{ h:.92, w:.9, skin:'#c98f5a', hair:'#f2ede0', hs:'bald', top:'#f2ede0', topT:'ao', pants:'#141218', shoes:'#141218', acc:['beard'], layer:['sash:#141218','flip'] }, lookTxt:'Đầu hói, râu dài, áo võ.', speech:{ catch:['(cười, chỉ tay về thác)'] } },
 { id:'ongnam', tier:'C', g:'Người ở lại & dân', n:'Ông Năm Lưới', from:'Bãi Gió', role:'Ngư dân già, ông nội Hải. Gửi gạo, cá khô cho trận cuối.', look:{ h:.92, w:.95, skin:'#a8703f', hair:'#e0dcd4', hs:'short', top:'#e0dcd4', topT:'ao', pants:'#2a3a5a', shorts:true, shoes:'#3a3a40', acc:['nonla','beard'], layer:['flip'] }, lookTxt:'Da đen bóng, râu bạc, áo bà ba bạc màu, quần lửng, nón lá.', speech:{ catch:['"Bến này ông đánh cá từ hồi tụi bây chưa đẻ."'] } },
-{ id:'cout', tier:'C', g:'Người ở lại & dân', n:'Cô Út', from:'Bãi Gió', role:'Bán bánh căn, nhân chứng thấy Tùng bị đưa lên đồn.', look:{ h:.92, w:1.0, skin:'#c98f5a', hair:'#141218', hs:'bun', top:'#e87a9a', topT:'ao', pants:'#141218', shoes:'#e0dcd4', acc:['apron:#f2ede0'], layer:['flip','pouch:#e87a9a'] }, lookTxt:'Áo bà ba hồng, tạp dề trắng.', speech:{ catch:['"Ăn đi rồi đánh, đói thì thua."'] } },
-{ id:'cohanh', tier:'C', g:'Người ở lại & dân', n:'Cô Hạnh', from:'Phố', role:'Chủ khu trọ và quán trà đá. Nhà sắp bị giải toả.', look:{ h:.92, w:1.05, skin:'#e0b08a', hair:'#2a1c14', hs:'bun', top:'#6f8f5a', topT:'ao', pants:'#2a2a2e', shoes:'#5a5048', acc:['apron:#c9a23a'], layer:['flip','pouch:#8a6a4a'] }, lookTxt:'Áo hoa xanh, tạp dề, búi tóc kẹp càng cua.', speech:{ catch:['"Thế đợi họ phá xong mới chứng minh à chú?"'] } },
+{ id:'cout', tier:'C', g:'Người ở lại & dân', n:'Cô Út', from:'Bãi Gió', role:'Bán bánh căn, nhân chứng thấy Tùng bị đưa lên đồn.', look:{ h:.92, w:1.0, skin:'#c98f5a', hair:'#141218', hs:'bun', top:'#e87a9a', topT:'ao', pants:'#141218', shoes:'#e0dcd4', acc:['apron:#f2ede0'], pat:'floral:#f2ede0', layer:['flip','pouch:#e87a9a'] }, lookTxt:'Áo bà ba hồng, tạp dề trắng.', speech:{ catch:['"Ăn đi rồi đánh, đói thì thua."'] } },
+{ id:'cohanh', tier:'C', g:'Người ở lại & dân', n:'Cô Hạnh', from:'Phố', role:'Chủ khu trọ và quán trà đá. Nhà sắp bị giải toả.', look:{ h:.92, w:1.05, skin:'#e0b08a', hair:'#2a1c14', hs:'bun', top:'#6f8f5a', topT:'ao', pants:'#2a2a2e', shoes:'#5a5048', acc:['apron:#c9a23a'], pat:'floral:#f2ede0', layer:['flip','pouch:#8a6a4a'] }, lookTxt:'Áo hoa xanh, tạp dề, búi tóc kẹp càng cua.', speech:{ catch:['"Thế đợi họ phá xong mới chứng minh à chú?"'] } },
 { id:'mephong', tier:'C', g:'Người ở lại & dân', n:'Mẹ Phong', from:'Phố', role:'Chỉ xuất hiện ở mở đầu và gọi điện vài lần.', look:{ h:.9, w:.95, skin:'#e0b08a', hair:'#141218', hs:'bun', top:'#8a5a7a', topT:'shirt', pants:'#2a2a2e', shoes:'#3a3a40', acc:['apron:#e0dcd4'], layer:['flip'] }, lookTxt:'Áo sơ mi tím nhạt, tạp dề bếp.', speech:{ catch:['"Đỗ rồi thì hè này nghỉ cho đàng hoàng, đừng có đánh nhau nữa đấy!"'] } },
 { id:'bolong', tier:'C', g:'Người ở lại & dân', n:'Bố Long', from:'Phố', role:'Chủ tịch Tập đoàn V. Xử lý pháp lý ở 5.7, lập quỹ học bổng.', look:{ h:1.04, w:1.0, skin:'#e0b08a', hair:'#9a9a9a', hs:'side', top:'#f2ede0', topT:'coat', jk:'#141218', pants:'#141218', shoes:'#141218', acc:['tie:#2a3a5a','watch'], layer:['pocketsq:#f2ede0'] }, lookTxt:'Tóc hoa râm, vest xanh đen, cà vạt xanh, dáng thẳng như Long.', speech:{ catch:['"Bố sai khi chỉ nhìn con là đứa phá phách."'] } },
 
