@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bá Vương Xuyên Hè — Bản đồ từng vùng</title>
+<meta name="claude:search" content="Bá Vương Xuyên Hè bản đồ thiết kế vùng phố làng núi biển quãng đường sơ đồ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e6,#1a1410);--ink:light-dark(#2a1d10,#f6ead2);--card:light-dark(#fffdf6,#251c15);--line:light-dark(#ecdcb8,#3d2f22);--mute:light-dark(#7a6248,#b9a283);--acc:#e8401c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:#ffb43a;color:#2a1d10;padding:22px 16px 0}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+header p{margin:6px 0 14px;max-width:72ch}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:600 15px "Be Vietnam Pro",sans-serif;border:0;border-radius:10px 10px 0 0;padding:9px 14px;background:#ffd27a;color:#2a1d10;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:18px 16px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.lead{margin:0 0 10px;color:var(--mute)}
+svg{width:100%;height:auto;display:block;border-radius:10px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.pt{cursor:pointer}
+.pt circle{stroke:#fff;stroke-width:.7}
+.pt.on circle{stroke:#000;stroke-width:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.legend i.sq{border-radius:3px}
+.list{max-height:640px;overflow:auto;margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:7px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.list li:hover,.list li.on{background:light-dark(#fff1cf,#33261b)}
+.list b{display:block;font-weight:600}
+.list small{color:var(--mute)}
+.dot{width:20px;height:20px;border-radius:50%;color:#fff;font:700 11px/20px sans-serif;text-align:center}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters label{font-size:13px;display:inline-flex;gap:4px;align-items:center;padding:3px 8px;border:1px solid var(--line);border-radius:20px;cursor:pointer}
+.road{margin:0 0 22px}
+.road h3{font-size:22px}
+.strip{position:relative;height:90px;border-radius:12px;overflow:hidden;display:flex;margin:10px 0 0}
+.strip div{flex:1}
+.strip .lane{position:absolute;left:0;right:0;top:40px;height:12px;background:#3a3430}
+.strip .lane::after{content:"";position:absolute;left:0;right:0;top:5px;border-top:2px dashed #f6ead2}
+.ev{position:absolute;top:30px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;border:2px solid #fff;color:#fff;font:700 12px/26px sans-serif;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.rules h3{font-size:18px;margin-bottom:4px}
+.rules p{margin:0;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Bản đồ từng vùng</h1>
+<p>Bá Vương Xuyên Hè · GĐ1 tài liệu 2. Mỗi vùng là một bản đồ liền 200 × 150 m, đi bộ hết 2–3 phút. Nhà, kho, văn phòng có bản đồ trong nhà riêng. Trận lớn đánh ngay trên bản đồ vùng, khoá vòng quanh chỗ đánh. Bấm vào một điểm để xem chi tiết.</p>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<script src="map-data.js"></script>
+<script>
+const TYPES={C:['Cắt cảnh','#7a4fd6'],Q:['Nhiệm vụ','#1f8fd1'],F:['Trận','#e8401c'],B:['Trùm','#8a0f0f'],I:['Vào trong','#2a1d10'],N:['Nhân vật','#d98a00'],S:['Trạm / nghỉ','#2f8f4e'],P:['Chụp ảnh','#e0569b'],X:['Lối ra','#555']};
+const AREA={road:['#b9ad9c','Đường'],plaza:['#ead9b0','Sân / chợ'],build:['#d7b58f','Nhà cửa'],field:['#a8d47a','Ruộng / cỏ'],site:['#c9c2b6','Công trường'],water:['#6db4e0','Nước'],sand:['#f2dca0','Cát'],mud:['#8f7350','Bùn'],hill:['#8fb06a','Đồi dốc'],terrace:['#b7d86b','Ruộng bậc thang'],gorge:['#5a4a3a','Khe sâu'],tea:['#5f9e4a','Đồi chè'],pier:['#9a6b3f','Cầu cảng']};
+const LINE={road:'#8d8172',bridge:'#9a6b3f',dike:'#a39a8a'};
+const BAND={city:'#b9ad9c',field:'#a8d47a',river:'#6db4e0',hill:'#8fb06a',mist:'#c9d6d0',sand:'#f2dca0',sea:'#4a9bd0',night:'#2b3a5a'};
+const EVC={'Sự cố':'#e8401c','Trạm':'#2f8f4e','Trò chuyện':'#7a4fd6','Đích':'#2a1d10'};
+const tabs=[...Object.keys(MAPS).map(k=>[k,MAPS[k].n]),['roads','4 quãng đường'],['rules','Quy ước + trong nhà']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=location.hash.slice(1)||'pho';
+$('#tabs').innerHTML=tabs.map(([k,n])=>`<button role="tab" data-k="${k}">${esc(n)}</button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
+function show(k){cur=k;history.replaceState(null,'','#'+k);
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  if(MAPS[k])drawMap(k);else if(k==='roads')drawRoads();else drawRules();}
+function drawMap(k){const m=MAPS[k];const used=[...new Set(m.a.map(a=>a.c))];
+  let s=`<svg viewBox="-13 -7 ${m.w+17} ${m.h+11}" role="img" aria-label="Sơ đồ ${esc(m.n)}"><rect x="-13" y="-7" width="${m.w+17}" height="${m.h+11}" fill="#cfe3a6"/>`;
+  for(let x=0;x<=m.w;x+=50)s+=`<line x1="${x}" y1="0" x2="${x}" y2="${m.h}" stroke="#0002" stroke-width=".3"/><text x="${x}" y="-1.5" font-size="3.5" text-anchor="middle" fill="#0008">${x}</text>`;
+  for(let z=0;z<=m.h;z+=50)s+=`<line x1="0" y1="${z}" x2="${m.w}" y2="${z}" stroke="#0002" stroke-width=".3"/><text x="-1.5" y="${z+1}" font-size="3.5" text-anchor="end" fill="#0008">${z}</text>`;
+  for(const a of m.a)s+=`<rect x="${a.x}" y="${a.z}" width="${a.w}" height="${a.h}" rx="1.5" fill="${AREA[a.c][0]}" stroke="#0003" stroke-width=".4"><title>${esc(a.n)}</title></rect>`;
+  for(const l of m.l)s+=`<polyline points="${l.pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${LINE[l.c]||'#8d8172'}" stroke-width="${l.w}" stroke-linecap="round" stroke-linejoin="round"><title>${esc(l.n)}</title></polyline>`;
+  for(const a of m.a)if(a.w>=20)s+=`<text x="${a.x+2}" y="${a.z+4.5}" font-size="3.6" font-weight="600" fill="#2a1d10cc">${esc(a.n)}</text>`;
+  m.p.forEach((p,i)=>s+=`<g class="pt" data-i="${i}" tabindex="0"><circle cx="${p.x}" cy="${p.z}" r="3.2" fill="${TYPES[p.t][1]}"/><text x="${p.x}" y="${p.z+1.3}" font-size="3.4" font-weight="700" text-anchor="middle" fill="#fff" pointer-events="none">${p.t}</text><title>${esc(p.n)}</title></g>`);
+  s+=`<text x="${m.w-2}" y="${m.h-2}" font-size="4" text-anchor="end" fill="#0009">B ↑ · 50 m/ô</text></svg>`;
+  const types=[...new Set(m.p.map(p=>p.t))];
+  $('#main').innerHTML=`<div class="grid"><div class="card"><h2>${esc(m.n)} <small style="font-size:16px;color:var(--mute)">· ${esc(m.dung)}</small></h2><p class="lead">${esc(m.tom)}</p>${s}
+  <div class="legend">${used.map(c=>`<span><i class="sq" style="background:${AREA[c][0]}"></i>${AREA[c][1]}</span>`).join('')}</div>
+  <div class="legend">${types.map(t=>`<span><i style="background:${TYPES[t][1]}"></i>${t} ${TYPES[t][0]}</span>`).join('')}</div></div>
+  <div class="card"><h3 style="font-size:20px;margin-bottom:8px">${m.p.length} điểm</h3><div class="filters">${types.map(t=>`<label><input type="checkbox" checked value="${t}">${TYPES[t][0]}</label>`).join('')}</div>
+  <ul class="list">${m.p.map((p,i)=>`<li data-i="${i}" data-t="${p.t}"><span class="dot" style="background:${TYPES[p.t][1]}">${p.t}</span><span><b>${esc(p.n)}</b><small>${TYPES[p.t][0]} · (${p.x}, ${p.z})${p.k?' · '+esc(p.k):''}</small></span></li>`).join('')}</ul></div></div>`;
+  const pick=i=>{document.querySelectorAll('.pt,.list li').forEach(e=>e.classList.toggle('on',e.dataset.i==i));const li=document.querySelector(`.list li[data-i="${i}"]`);li&&li.scrollIntoView({block:'nearest'})};
+  document.querySelectorAll('.pt,.list li').forEach(e=>{e.onclick=()=>pick(e.dataset.i);e.onkeydown=ev=>{if(ev.key==='Enter')pick(e.dataset.i)}});
+  document.querySelectorAll('.filters input').forEach(c=>c.onchange=()=>{const on=new Set([...document.querySelectorAll('.filters input:checked')].map(x=>x.value));
+    document.querySelectorAll('.pt').forEach(g=>g.style.display=on.has(m.p[g.dataset.i].t)?'':'none');
+    document.querySelectorAll('.list li').forEach(li=>li.style.display=on.has(li.dataset.t)?'':'none')});
+}
+function drawRoads(){
+  $('#main').innerHTML=`<p class="lead">Mỗi quãng lái 3–5 phút, cảnh vật đổi dần từ trái sang phải. Không đánh nhau trên đường; trạm dừng là chỗ duy nhất xuống xe.</p><div class="legend" style="margin-bottom:16px">${Object.entries(EVC).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>`+
+  ROADS.map(r=>`<section class="card road"><h3>${esc(r.n)}</h3><p class="lead" style="margin:2px 0 0">${esc(r.d)} · ~${r.km} km</p>
+  <div class="strip">${r.band.map(b=>`<div style="background:${BAND[b]}"></div>`).join('')}<span class="lane"></span>${r.ev.map((e,i)=>`<span class="ev" style="left:${e[0]}%;background:${EVC[e[1]]}" title="${esc(e[2])}">${i+1}</span>`).join('')}</div>
+  <table><tr><th>#</th><th>%</th><th>Loại</th><th>Sự kiện</th></tr>${r.ev.map((e,i)=>`<tr><td>${i+1}</td><td>${e[0]}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join('')}</table></section>`).join('');
+}
+function drawRules(){
+  const R=[['Kích thước','200 × 150 m mỗi vùng. Đi bộ 1,4 m/s, chạy 4 m/s; đi chéo hết 2–3 phút. 1 ô voxel = 0,5 m.'],['Vào trong nhà','Màn chuyển ≤1 s (đen + tiếng cửa) sang bản đồ trong nhà riêng.'],['Trận lớn','Đánh ngay trên bản đồ vùng. Vòng khoá bán kính 25–40 m dựng bằng lính phe kia, xe chắn, dây phơi; mở lại khi xong trận.'],['Biên bản đồ','Luôn là biên tự nhiên: sông, khe núi, biển, nhà cao. Không có tường vô hình trơ trọi.'],['Lối ra','1 lối ra mỗi vùng nối với quãng đường. Còn việc chưa làm thì hỏi lại trước khi đi.'],['Mốc dẫn đường','Phố: cổng trường, cần cẩu · Làng: cây gạo, đình · Núi: thác, cầu treo · Biển: cầu cảng, cần cẩu resort.'],['Chụp ảnh','6 điểm mỗi vùng, khung gợi ý khi đứng đúng chỗ, có giờ đẹp riêng.'],['Phố dùng 2 lần','Mở đầu và chặng 4 dùng chung bản đồ; chặng 4 thêm máy xúc, rào tôn, lính gác.']];
+  $('#main').innerHTML=`<div class="rules">${R.map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}</div>
+  <div class="card" style="margin-top:18px"><h2 style="font-size:24px">Bản đồ trong nhà</h2><table><tr><th>Nơi</th><th>Kích thước</th><th>Dùng cho</th></tr>${INTERIORS.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>
+  <p class="lead" style="margin-top:10px">Toà nhà đang xây: T1 sảnh vật liệu → T2 giàn giáo hẹp → T3 sàn trống (Bò Tót) → T4 cầu thang (rượt Khang) → sân thượng (Cả Hổ 3 pha).</p></div>`;
+}
+show(tabs.some(t=>t[0]===cur)?cur:'pho');
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+# Bá Vương Xuyên Hè — Bản đồ từng vùng
+
+> GĐ1 · tài liệu 2. Đi kèm `GDD.md` và `../KICH_BAN.md`.
+> Sơ đồ vẽ màu xem ở trang artifact (file `ban-do/index.html`, dữ liệu `ban-do/map-data.js`). Bảng dưới đây sinh từ cùng dữ liệu đó, nên sửa toạ độ thì sửa trong `map-data.js` rồi chạy lại.
+
+## 1. Quy ước chung
+
+| Mục | Quy ước |
+|---|---|
+| Kích thước vùng | 200 × 150 m. Đi bộ chéo bản đồ ~2–3 phút (đi bộ 1,4 m/s, chạy 4 m/s) |
+| Hệ toạ độ | x: tây → đông (0–200), z: bắc → nam (0–150). 1 ô voxel = 0,5 m |
+| Cấu trúc | Một bản đồ liền ngoài trời mỗi vùng. Vào nhà / kho / văn phòng = màn chuyển ngắn (≤1 s, che bằng màn đen + tiếng cửa) sang bản đồ trong nhà |
+| Trận lớn | Đánh ngay trên bản đồ vùng. Khi trận bắt đầu, dựng "vòng khoá" bán kính 25–40 m (hàng rào lính phe kia, xe chắn, dây phơi…) — không đi ra được tới khi trận xong |
+| Biên bản đồ | Biên tự nhiên: sông, khe núi, biển, tường nhà cao. Không có tường vô hình trơ trọi |
+| Lối ra | Mỗi vùng 1 lối ra chính nối với quãng đường lái xe. Đi ra lúc chưa xong việc cốt truyện → hỏi "Còn việc chưa làm, vẫn đi?" (trừ khi cốt truyện khoá) |
+| Mốc dẫn đường | Mỗi vùng có 1–2 vật cao nhìn từ xa: cổng Bách Khoa + cần cẩu (phố), cây gạo + đình (làng), thác + cầu treo (núi), cầu cảng + cần cẩu resort (biển) |
+| Điểm chụp ảnh | 6 điểm/vùng, có khung gợi ý khi đứng đúng chỗ, giờ đẹp riêng (sáng / chiều / đêm) |
+| Thời gian | Bản đồ có 4 trạng thái ánh sáng: sáng · chiều · tối · đêm (theo cốt truyện, GDD §10) |
+
+### Loại điểm (ký hiệu trên sơ đồ)
+
+| Ký hiệu | Nghĩa |
+|---|---|
+| Q | Nhiệm vụ |
+| F | Trận |
+| B | Trùm |
+| I | Vào trong |
+| N | Nhân vật |
+| S | Trạm / nghỉ |
+| P | Chụp ảnh |
+| C | Cắt cảnh |
+| X | Lối ra |
+
+### Vật môi trường dùng trong trận (theo vùng)
+
+| Vùng | Đẩy vào | Phá / đè | Địa hình |
+|---|---|---|---|
+| Phố | xe máy dựng, thùng rác, quầy hàng | giàn giáo, biển quảng cáo, kệ hàng chợ | cầu thang, mái tôn, hẻm hẹp (đánh 1 hướng) |
+| Làng | đống rơm, chuồng gà, xe bò | cột lều, giàn mướp | ruộng bùn (chậm), bờ ruộng hẹp, sông cạn |
+| Núi | thúng ngô, sạp chợ phiên | bao chè chồng, cột nhà sàn | dốc (lăn đá), cầu treo (rung), bờ ruộng bậc thang |
+| Biển | thuyền thúng, thùng đá cá | giàn giáo resort, lưới phơi | cát lún nhẹ, cầu cảng (rơi xuống nước = ra khỏi trận), triều lên thu hẹp sân |
+
+## 2. Phố Bách Khoa (Mở đầu + Chặng 4)
+
+Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh ở giữa với hẻm chính chạy bắc–nam, chợ đêm phía tây, văn phòng Khang và toà nhà Đất Vàng đang xây phía đông nam. Quốc lộ ra khỏi phố ở góc đông bắc.
+
+### Khu vực
+
+| Khu | x | z | Rộng × sâu (m) |
+|---|---|---|---|
+| Đại lộ | 0 | 0 | 200 × 12 |
+| Cổng Bách Khoa | 80 | 12 | 40 × 18 |
+| Sân bóng khu trọ | 130 | 18 | 48 × 36 |
+| Khu trọ cô Hạnh | 58 | 40 | 62 × 58 |
+| Chợ đêm | 12 | 38 | 40 × 46 |
+| Văn phòng luật sư Khang | 148 | 66 | 30 × 18 |
+| Toà nhà Đất Vàng đang xây | 136 | 94 | 56 × 48 |
+| Khu dân cư (nhà Phong) | 8 | 104 | 50 × 40 |
+| Dãy nhà phố | 66 | 108 | 54 × 36 |
+
+### Đường chính
+
+| Đường | Rộng (m) | Đi qua |
+|---|---|---|
+| Hẻm chính | 4 | (90,12) → (90,100) → (90,145) |
+| Hẻm ngang | 3 | (52,62) → (130,62) → (148,75) |
+| Hẻm sau | 3 | (58,100) → (130,100) → (136,112) |
+| Đường nhà Phong | 4 | (33,104) → (33,90) → (90,90) |
+| Hẻm vòng (Quân) | 2.5 | (52,84) → (60,100) → (60,145) |
+
+### Điểm
+
+| Loại | x | z | Điểm | Cảnh |
+|---|---|---|---|---|
+| Cắt cảnh | 33 | 122 | Nhà Phong – mở đầu, xe Wave | Cảnh 1.1 |
+| Cắt cảnh | 100 | 22 | Cổng Bách Khoa – gặp Khải | Cảnh 1.2 |
+| Trận | 154 | 36 | Tỉ thí Khải (trận hướng dẫn) | Cảnh 1.3 |
+| Nhân vật | 94 | 44 | Quán trà đá cô Hạnh · chú Toàn | Cảnh 1.4, 5.4b |
+| Trận | 62 | 92 | Hẻm vòng – cứu Quân | Mở đầu |
+| Cắt cảnh | 90 | 15 | Máy xúc đầu hẻm | CS Về lại phố |
+| Nhân vật | 76 | 70 | Sân khu trọ – Trang, căn cứ đoàn | Cảnh 5.1 |
+| Trận | 30 | 60 | Chợ đêm – Tuấn (tay đôi / trận) | Cảnh 5.3 |
+| Vào trong | 162 | 75 | Văn phòng Khang – đột nhập | Cảnh 5.4 |
+| Trận | 90 | 34 | Đại chiến khu trọ – điểm giữ 1: đầu hẻm bắc | Cảnh 5.5 |
+| Trận | 56 | 62 | Đại chiến – điểm giữ 2: ngã ba chợ | Cảnh 5.5 |
+| Trận | 96 | 100 | Đại chiến – điểm giữ 3: cổng sau | Cảnh 5.5 |
+| Trùm | 164 | 118 | Toà nhà – Bò Tót, Khang, Cả Hổ (5 tầng) | Cảnh 5.6 |
+| Cắt cảnh | 110 | 18 | Ảnh cổng trường – đoạn kết | Đoạn kết |
+| Chụp ảnh | 104 | 28 | Cổng trường buổi sáng |  |
+| Chụp ảnh | 24 | 46 | Chợ đêm lên đèn |  |
+| Chụp ảnh | 82 | 54 | Mái trọ và dây phơi |  |
+| Chụp ảnh | 170 | 30 | Sân bóng chiều |  |
+| Chụp ảnh | 140 | 96 | Cần cẩu trên nền trời |  |
+| Chụp ảnh | 44 | 120 | Ngõ nhà Phong |  |
+| Lối ra | 198 | 6 | Quốc lộ → Đường 1 / về từ Đường 4 |  |
+
+## 3. Làng Bến Đò (Chặng 1)
+
+Làng đồng bằng. Đường đất vào từ phía tây, lõi làng (đình, quán Bà Sáu, chợ) ở phía bắc, đồng lúa rộng ở giữa và nam, sông chảy dọc phía đông với bãi bồi và lều công ty Đất Vàng. Cột mốc "BẾN ĐÒ" ở bến sông.
+
+### Khu vực
+
+| Khu | x | z | Rộng × sâu (m) |
+|---|---|---|---|
+| Sông | 168 | 0 | 32 × 150 |
+| Bãi bồi | 132 | 58 | 36 × 86 |
+| Lõi làng | 26 | 8 | 100 × 46 |
+| Đình làng | 56 | 16 | 24 × 16 |
+| Chợ quê | 30 | 36 | 22 × 14 |
+| Đồng lúa | 30 | 62 | 98 × 82 |
+| Ruộng bùn (Hùng cày) | 84 | 78 | 30 × 26 |
+| Chuồng trâu tạm (Đất Vàng) | 124 | 30 | 20 × 18 |
+| Bờ sông cắm trại | 136 | 18 | 30 × 26 |
+
+### Đường chính
+
+| Đường | Rộng (m) | Đi qua |
+|---|---|---|
+| Đường đất vào làng | 5 | (0,30) → (26,30) → (126,30) → (160,48) |
+| Bờ ruộng | 3 | (78,54) → (78,144) |
+| Đường ra bãi bồi | 3 | (126,30) → (140,70) → (150,100) |
+| Bờ sông (đêm Tùng chạy) | 2 | (166,140) → (166,48) |
+
+### Điểm
+
+| Loại | x | z | Điểm | Cảnh |
+|---|---|---|---|---|
+| Cắt cảnh | 164 | 50 | Cột mốc "BẾN ĐÒ" (bến đò) | CS Đến làng |
+| Nhân vật | 18 | 30 | Gốc gạo – Khoa Kính | Cảnh 2.1 |
+| Trạm / nghỉ | 84 | 26 | Quán nước chè Bà Sáu | Cảnh 2.2 |
+| Trận | 86 | 34 | Giữ quán qua đêm (3 đợt) | Cảnh 2.2 |
+| Nhân vật | 112 | 14 | Trụ sở xã – anh Lành | "Ai đốt rơm?" |
+| Nhiệm vụ | 50 | 70 | 4 đống rơm cháy | "Ai đốt rơm?" |
+| Nhân vật | 34 | 20 | Nhà Ông Bảy – thợ xe | Cảnh 2.5 |
+| Nhân vật | 98 | 90 | Hùng cày ruộng | Cảnh 2.4 |
+| Trận | 134 | 38 | Chuồng trâu – đột nhập lén | Cảnh 2.4 |
+| Nhiệm vụ | 54 | 118 | Đồng vịt – Đại (lùa vịt) | Cảnh 2.4 |
+| Trận | 146 | 120 | Bãi bồi – trận với Tèo (5 vs 25) | Cảnh 2.3 |
+| Trùm | 150 | 96 | Lều công ty – Cai Lực 2 pha | Cảnh 2.6 |
+| Trạm / nghỉ | 150 | 30 | Lửa trại bờ sông | Cảnh 2.7 |
+| Chụp ảnh | 66 | 22 | Đình làng |  |
+| Chụp ảnh | 110 | 130 | Đồng lúa chín |  |
+| Chụp ảnh | 172 | 60 | Đò ngang |  |
+| Chụp ảnh | 40 | 42 | Chợ quê sáng sớm |  |
+| Chụp ảnh | 62 | 112 | Đàn vịt |  |
+| Chụp ảnh | 140 | 24 | Hoàng hôn bờ sông |  |
+| Lối ra | 2 | 30 | Đường đất ← Đường 1 / → Đường 2 |  |
+
+## 4. Bản Mây (Chặng 2)
+
+Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây nam (cũng là đường đua), ruộng bậc thang ở nam, bản và chợ phiên ở giữa–bắc, thác ở tây bắc. Một khe sâu chạy dọc phía đông, cầu treo nối sang đồi chè và kho chè Đất Vàng.
+
+### Khu vực
+
+| Khu | x | z | Rộng × sâu (m) |
+|---|---|---|---|
+| Đèo (đường đua) | 0 | 96 | 46 × 54 |
+| Thác – chỗ Bảo luyện võ | 18 | 0 | 40 × 32 |
+| Ruộng bậc thang | 50 | 78 | 92 × 68 |
+| Bản Mây | 66 | 14 | 82 × 52 |
+| Chợ phiên | 92 | 36 | 28 × 20 |
+| Khe sâu | 148 | 0 | 14 × 150 |
+| Đồi chè | 162 | 20 | 38 × 110 |
+| Kho chè Đất Vàng | 174 | 88 | 22 × 22 |
+
+### Đường chính
+
+| Đường | Rộng (m) | Đi qua |
+|---|---|---|
+| Đường đèo | 5 | (0,146) → (30,130) → (12,112) → (40,100) → (70,70) → (92,46) |
+| Cầu treo | 2 | (146,66) → (164,66) |
+| Lối mòn tắt (A Páo) | 3 | (120,30) → (136,16) → (146,10) |
+| Đường xe tải (cổng sau kho) | 4 | (186,110) → (186,150) |
+
+### Điểm
+
+| Loại | x | z | Điểm | Cảnh |
+|---|---|---|---|---|
+| Trận | 20 | 124 | Đua đèo + tay đôi Sấm | Cảnh 3.1 |
+| Cắt cảnh | 62 | 76 | Ruộng bậc thang tan sương | CS Đến núi |
+| Nhân vật | 86 | 98 | Mai chụp ảnh trên bờ ruộng | Cảnh 3.2 |
+| Nhân vật | 32 | 14 | Thác – Bảo và sư phụ (dạy Thác Đổ) | Cảnh 3.3 |
+| Nhiệm vụ | 72 | 50 | Lớp chữ – Vy, tìm trẻ lạc | Cảnh 3.3 |
+| Trận | 106 | 46 | Chợ phiên – lật mặt Lý Bạ (8 vs 35) | Cảnh 3.4 |
+| Nhân vật | 74 | 22 | Trụ sở xã – chị Ban | Cảnh 3.4 |
+| Nhân vật | 128 | 24 | Nhà Bà Mế – A Páo | Cảnh 3.5 |
+| Nhiệm vụ | 146 | 10 | Nhà Lý Bạ (lấy sổ đỏ) | Cảnh 3.5 |
+| Trận | 155 | 66 | Giữ cầu treo qua đêm (4 đợt) | Cảnh 3.6 |
+| Trùm | 185 | 99 | Kho chè – Hắc Sa 2 pha | Cảnh 3.7 |
+| Trận | 186 | 140 | Rượt xe tải đổ đèo (ra khỏi bản đồ) | Cảnh 3.7 |
+| Trạm / nghỉ | 176 | 40 | Đêm trên đồi chè (Mai) | Cảnh 3.8 |
+| Chụp ảnh | 96 | 120 | Ruộng bậc thang |  |
+| Chụp ảnh | 28 | 6 | Thác nước |  |
+| Chụp ảnh | 104 | 40 | Chợ phiên đông người |  |
+| Chụp ảnh | 155 | 72 | Cầu treo trong sương |  |
+| Chụp ảnh | 182 | 30 | Đồi chè buổi sáng |  |
+| Chụp ảnh | 8 | 104 | Khúc cua đèo |  |
+| Lối ra | 2 | 146 | Đường đèo ← Đường 2 / → Đường 3 |  |
+
+## 5. Bãi Gió (Chặng 3)
+
+Làng chài ven biển. Đường vào từ phía bắc, làng chài và trụ sở xã ở tây bắc, bến cá–chợ hải sản–vựa cá ở tây nam, cầu cảng đâm ra biển. Đê kè chạy ngang giữa làng và bãi cát. Resort Đất Vàng đang xây chiếm phía đông, bãi biển du lịch trước resort.
+
+### Khu vực
+
+| Khu | x | z | Rộng × sâu (m) |
+|---|---|---|---|
+| Biển | 0 | 118 | 200 × 32 |
+| Bãi cát | 0 | 96 | 200 × 22 |
+| Cầu cảng | 38 | 100 | 8 × 46 |
+| Làng chài | 4 | 14 | 92 × 50 |
+| Bến cá – chợ hải sản | 8 | 66 | 72 × 22 |
+| Vựa cá Sáu Lò | 82 | 70 | 20 × 16 |
+| Resort Đất Vàng đang xây | 118 | 14 | 78 × 74 |
+| Hồ bơi chưa có nước | 150 | 56 | 22 × 16 |
+
+### Đường chính
+
+| Đường | Rộng (m) | Đi qua |
+|---|---|---|
+| Đường vào làng | 5 | (100,0) → (100,40) → (60,40) |
+| Đê kè | 4 | (0,92) → (200,92) |
+| Đường ra bến | 3 | (60,40) → (40,66) → (42,100) |
+
+### Điểm
+
+| Loại | x | z | Điểm | Cảnh |
+|---|---|---|---|---|
+| Cắt cảnh | 100 | 104 | Biển hiện ra – A Páo chạy xuống nước | Cảnh 4.1 |
+| Nhân vật | 124 | 22 | Lễ tân resort – Minh | Cảnh 4.2 |
+| Trận | 108 | 108 | Tay đôi Na trên bãi cát | Cảnh 4.3 |
+| Nhiệm vụ | 22 | 76 | Thuyền ông Năm – sửa thuyền, ra khơi | Cảnh 4.3 |
+| Nhân vật | 20 | 56 | Nhà ông Năm – Hải | Cảnh 4.3 |
+| Trận | 42 | 126 | Cầu cảng lúc triều lên (~80) | Cảnh 4.4 |
+| Cắt cảnh | 60 | 92 | Long trên đê | Cảnh 4.4 |
+| Nhân vật | 112 | 90 | Quán bánh căn Cô Út | Cảnh 4.5 |
+| Trận | 92 | 78 | Vựa cá – Sáu Lò lộ mặt (10 vs 30) | Cảnh 4.5 |
+| Vào trong | 50 | 24 | Trụ sở xã – Trung uý Đức, gặp Tùng | Cảnh 4.5b, 4.7 |
+| Trùm | 160 | 40 | Resort – Bà Tư Cảng 3 pha | Cảnh 4.6 |
+| Vào trong | 136 | 30 | Phòng máy chủ (ảnh gốc) | Cảnh 4.6 |
+| Trạm / nghỉ | 150 | 106 | Đêm bãi biển (Long) | Cảnh 4.8 |
+| Chụp ảnh | 44 | 146 | Đầu cầu cảng |  |
+| Chụp ảnh | 30 | 80 | Thuyền thúng ở bến |  |
+| Chụp ảnh | 180 | 110 | Bình minh trên biển |  |
+| Chụp ảnh | 140 | 60 | Giàn giáo resort |  |
+| Chụp ảnh | 70 | 92 | Đê kè chiều |  |
+| Chụp ảnh | 20 | 70 | Chợ hải sản |  |
+| Lối ra | 100 | 2 | Đường vào ← Đường 3 / → Đường 4 |  |
+
+## 6. Bốn quãng đường lái xe
+
+Mỗi quãng là một dải đường dài lái 3–5 phút (cảnh vật đổi dần theo "dải cảnh"), sự kiện đặt theo % quãng. Không có đánh nhau trên đường. Trạm dừng là nơi duy nhất xuống xe đi bộ.
+
+### Đường 1 · Phố → Làng Bến Đò
+
+Quốc lộ ra ngoại thành, đồng lúa hai bên · ~3.2 km trong game · dải cảnh: city → field → field → river
+
+| % | Loại | Sự kiện |
+|---|---|---|
+| 18 | Sự cố | Nắng gắt, xe nóng máy – nghỉ dưới gốc cây |
+| 42 | Sự cố | Wave thủng săm giữa cánh đồng – dắt bộ |
+| 55 | Trạm | Quán nước bà cụ đầu cầu – vá săm, hỏi đường |
+| 70 | Trò chuyện | Phong – Khải: bãi sông, bảng đếm |
+| 96 | Đích | Cắt cảnh đến làng |
+
+### Đường 2 · Làng → Bản Mây
+
+Đường lên núi, đèo dốc, sương mù · ~4.5 km trong game · dải cảnh: field → hill → hill → mist
+
+| % | Loại | Sự kiện |
+|---|---|---|
+| 22 | Sự cố | Xe ba gác của Hùng không leo nổi dốc – cả đoàn đẩy |
+| 40 | Sự cố | Mưa rừng – trú dưới mái lán |
+| 55 | Trạm | Tiệm sửa xe chân đèo – má phanh, gói phụ tùng Ông Bảy |
+| 72 | Sự cố | Đường lở – dắt từng xe qua |
+| 80 | Trò chuyện | Khoa (sợ độ cao) · Đại · Hùng |
+| 96 | Đích | Cắt cảnh đến núi |
+
+### Đường 3 · Bản Mây → Bãi Gió
+
+Đổ đèo xuống đồng bằng ven biển · ~4 km trong game · dải cảnh: hill → field → sand → sea
+
+| % | Loại | Sự kiện |
+|---|---|---|
+| 15 | Sự cố | Đổ đèo nóng phanh – dội nước |
+| 45 | Sự cố | Hết xăng giữa đường cát – Vy chạy gọi giúp |
+| 58 | Trạm | Cây xăng ven biển – đổi chè lấy xăng, tin Bà Sáu |
+| 75 | Sự cố | Gió biển thổi ngang |
+| 82 | Trò chuyện | Mai · A Páo · Vy |
+| 96 | Đích | Cắt cảnh đến biển |
+
+### Đường 4 · Bãi Gió → Phố
+
+Quốc lộ dài, chạy đêm, đồng hồ 3 ngày · ~5 km trong game · dải cảnh: sea → field → night → city
+
+| % | Loại | Sự kiện |
+|---|---|---|
+| 20 | Sự cố | Mưa giông đêm – trú dưới trạm cân |
+| 38 | Sự cố | Xích xe Minh tuột – Hùng sửa |
+| 52 | Trạm | Quán cơm bụi 24 giờ – mâm cơm góp, gạo ông Năm |
+| 66 | Trò chuyện | Long gọi bố · Hải · Minh · Khải |
+| 78 | Sự cố | Long rồ ga lạc đường, quay lại |
+| 96 | Đích | Cắt cảnh về lại phố |
+
+## 7. Bản đồ trong nhà
+
+| Nơi | Kích thước | Dùng cho |
+|---|---|---|
+| Lều công ty (Làng) | 20×14 m, 1 tầng; bàn giấy tờ, két nhỏ, giường tạm | Cai Lực pha 2 |
+| Kho chè (Núi) | 30×22 m; giá bao chè đổ được, sàn gỗ, cổng sau ra đường xe tải | Hắc Sa |
+| Trụ sở xã Bãi Gió | 16×12 m; phòng trực, phòng thăm gặp | Đức, gặp Tùng |
+| Phòng máy chủ resort | 12×10 m; tủ máy, bàn Minh | Lấy ảnh gốc |
+| Văn phòng Khang (Phố) | 24×16 m, 2 tầng; hành lang camera, phòng hồ sơ | Đột nhập lén |
+| Toà nhà đang xây (Phố) | 5 tầng giàn giáo + sân thượng 40×30 m | Bò Tót (T3) → rượt Khang → Cả Hổ (sân thượng) |
+
+Toà nhà đang xây (phố) chia tầng: T1 sảnh vật liệu (lính thường) → T2 giàn giáo hẹp (đánh 1 hướng) → T3 sàn trống (Bò Tót) → T4 cầu thang bộ (rượt Khang, không đánh) → sân thượng (Cả Hổ 3 pha, gió mạnh, mép không lan can có rào tạm).
+
+## 8. Ghi chú cho GĐ2–3
+
+- Dữ liệu `map-data.js` dùng thẳng làm nguồn đặt điểm khi dựng bản đồ voxel (x, z → ô voxel ×2).
+- Vòng khoá trận: tâm = điểm F/B, bán kính mặc định 30 m; đại chiến khu trọ dùng 3 tâm (3 điểm giữ) nối nhau.
+- Bản đồ phố dùng chung cho mở đầu và chặng 4, khác nhau ở trạng thái: chặng 4 có máy xúc, rào tôn, lính Đất Vàng đứng gác.
