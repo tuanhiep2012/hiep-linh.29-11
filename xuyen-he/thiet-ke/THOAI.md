@@ -459,22 +459,32 @@
 > QM +10
 
 ### Đại – lùa vịt
-*(Ngoài đồng, một đàn vịt chạy tán loạn, quạc quạc. Hai tên công ty phóng xe máy đuổi vịt cho vui. Một cậu to béo cầm sào ngồi bệt bờ ruộng.)*
+*(Ngoài đồng, một đàn vịt chạy tán loạn, quạc quạc. Hai tên công ty phóng xe máy đuổi vịt cho vui. Một gã to béo đội nón lá rách vành cầm sào ngồi bệt bờ ruộng.)*
 > **Đại** *(ngáp)*: Ê. Đuổi vịt tao thì đuổi luôn vào chuồng giùm.
 > **Tên công ty:** Thằng lưu ban câm mồm!
 > **Đại:** Lưu ban hai năm chứ không phải câm.
-*(Hai tên chạy khi đoàn tới.)*
-> **Đại:** Thôi. Bọn mày đuổi được chúng nó thì giúp tao lùa vịt nốt. Ba mươi con. Thiếu một con là chủ trừ tiền.
+*(Hai tên chạy khi đoàn tới. Đại hất nón lên, nheo mắt nhìn.)*
+> **Đại:** …Cái khăn đỏ trên trán kia. Thằng Bá Vương?
+> **Phong:** Anh Đại?
+> **Đại:** Anh anh cái gì. Ra trường rồi, mày tao cho nhanh. *(đứng dậy, phủi đít)* Năm ngoái mày bảo "năm nay anh tốt nghiệp nhé, tôi tiễn". Mày tiễn thật. Tao ra trường thật.
+> **Khoa:** Anh Đại 12C! Anh ở làng này à?
+> **Đại:** Thằng Kính. Vẫn chưa vỡ kính à? *(chỉ Hùng)* Quê tao đây. Tao với thằng Hùng tắm chung một con mương từ bé.
+> **Hùng:** Thằng Đại học trên phố, Tết mới về. Về là ăn hết xôi nhà tao.
+> **Khải:** Hoá ra là người quen. Tao tưởng có mỗi tao bị thằng này đánh.
+> **Đại:** Cả trường Hắc Long bị nó đánh. Mày xếp hàng sau.
+> **Đại:** Thôi. Bọn mày đuổi được hai thằng kia thì giúp tao lùa vịt nốt. Ba mươi con. Thiếu một con là chủ trừ tiền.
 > **Gợi ý:** Mini-game **lùa vịt**: đi vòng phía sau đàn để lùa vào chuồng tre. 90 giây.
 *(Xong.)*
 > **Đại:** Đủ ba mươi. Ba mươi mốt. Ơ, con nào lạ thế này?
 > **Hùng:** Vịt nhà bà Sáu đấy.
-> **Đại:** Thế trả bà. *(nhìn đoàn)* Mà bọn mày đi đâu đông thế? Có đánh nhau à?
-> **Khải:** Có. Nhiều là đằng khác.
-> **Đại:** Chăn vịt chán bỏ xừ. Có đánh nhau à? Tao đi!
-> **Khoa:** Cậu lưu ban hai năm vì…
-> **Đại:** Vì ngủ. Đánh xong cho tao ngủ là được.
+> **Đại:** Thế trả bà. *(nhìn đoàn)* Mà thằng Bá Vương về tận đây làm gì? Có đánh nhau à?
+> **Phong:** Thằng Tùng mất tích. Bọn công ty đất giữ nó.
+> **Đại** *(hết ngáp)*: …Thằng Tùng béo? Thằng hay cho tao chép bài hồi tao ngồi lớp 12 năm thứ ba ấy à?
+> **Đại:** Nó cho tao chép bài cả năm, không lấy của tao cái gì. *(cắm sào xuống ruộng)* Chăn vịt chán bỏ xừ. Tao đi.
+> **Khải:** Có đánh nhau đấy. Nhiều là đằng khác.
+> **Đại:** Thế càng tốt. Đánh xong cho tao ngủ là được.
 > **Gợi ý:** **Đại nhập đoàn.** Tài: chịu đòn thay Phong. Đại ngồi thùng ba gác của Hùng.
+> **Đại** *(trèo lên thùng ba gác)*: Hồi ở trường, thằng Hùng Sẹo 11A bảo tao là "cái khiên thịt". Giờ nó đi làm bảo vệ siêu thị rồi, còn tao vẫn là khiên. Đời công bằng thật.
 > QM +10
 
 > 🗨 Lặp (trong làng) **Đại:** "Tao đói rồi." · "Cho tao ngủ tí đã." · "Bơi thi không?" **Hùng:** "Để tao." · "Xe kêu lạ, để tao xem." · "Cái gì đây? À, tao chưa thấy bao giờ."
@@ -747,7 +757,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 # PHẦN 2 – ĐƯỜNG 2 + CHẶNG 2: BẢN MÂY
 
 > Giọng vùng núi **chấm phá nhẹ**: câu chuẩn, chỉ vài từ *mế, không có đâu, đi rồi, cái này, ăn cơm chưa*. Người già nói chậm, câu ngắn. Không nói ngọng, không làm trò cười giọng nói.
-> **Mai** xưng *mình – bạn* lúc gặp, gọi cả đoàn là *các bạn*. Khải, Khoa biết Mai là khoá trên thì trêu gọi *chị*. Từ đêm đồi chè (3.8), Mai và Phong chuyển sang *tớ – cậu*. **Vy:** *tớ – cậu*. **A Páo:** *em – anh/chị*. **Chị Ban:** *chị – các em*.
+> **Mai** xưng *mình – bạn* lúc gặp, gọi cả đoàn là *các bạn*. Khải, Khoa biết Mai là khoá trên thì trêu gọi *chị*. Từ đêm đồi chè (3.8), Mai và Phong chuyển sang *tớ – cậu*. **Vy** (đàn em cùng trường cũ, trùm 10C năm xưa): *tớ – cậu*, gọi Khoa, Tùng, Đại, Bảo là *anh*. **Bảo, Đại, Sơn** (trùm lớp cũ): *tao – mày* với Phong; Đại, Sơn gọi Phong là *đại ca* khi trêu. **A Páo:** *em – anh/chị*. **Chị Ban:** *chị – các em*.
 
 ---
 
@@ -823,10 +833,10 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 - **"Giờ mày đang ở đây rồi còn gì."** → **Khoa:** Ừ. Ở đây, trên một con đèo, sau xe một thằng đánh nhau. Mẹ tớ mà biết… TT Khoa +1 *(thêm)*
 
 **Đại – "Lưu ban"**
-> **Đại:** Ê. Bọn mày nghĩ tao lưu ban vì ngủ thật à?
-> **Phong:** Mày bảo thế mà.
-> **Đại:** Tao bảo thế cho nhanh. Bố tao mất năm tao lớp mười. Tao đi bốc vác chợ đêm nuôi hai đứa em. Sáng lên lớp thì ngủ gục.
-> **Đại:** Hai năm như thế. Giờ em tao lớn rồi, tao mới đi chăn vịt cho người ta, nhàn hơn.
+> **Đại:** Ê. Hồi ở trường, cả trường bảo tao lưu ban vì lười. Mày cũng nghĩ thế à?
+> **Phong:** Anh… mày ngủ gục suốt mà.
+> **Đại:** Tao ngủ gục vì đêm nào cũng bốc vác ở chợ đêm. Bố tao mất năm tao lớp mười. Tiền gửi về quê nuôi hai đứa em.
+> **Đại:** Hai năm như thế. Giờ em tao lớn rồi, tao mới về chăn vịt cho người ta, nhàn hơn.
 > **Phong:** …Sao mày không kể?
 > **Đại:** Kể thì bọn mày lại nhìn tao như mày đang nhìn bây giờ. *(ngáp)* Thôi, tao ngủ đây.
 > ⟨cờ: dai_ke_chuyen⟩ TT Đại +1 *(thêm)*
@@ -918,13 +928,19 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 *(Lối mòn lên thác. Dưới thác, một thanh niên áo võ trắng đứng tấn trong làn nước. Ông thầy già ngồi trên tảng đá.)*
 > **Bảo** *(không quay lại)*: Người lạ đi lên thác phải đi nhẹ. Đá trơn.
 > **Khải:** Ông biết bọn tao đến à?
-> **Bảo:** Tiếng xe Wave nghe từ chân đèo. *(quay lại)* Mày là Bá Vương? Sấm kể rồi.
-> **Phong:** Bọn tao đi tìm bạn. Bọn Hắc Sa giữ nó ở kho chè.
+> **Bảo:** Sấm kể có thằng đeo khăn đỏ trên trán, đi con Wave đạp ba phát mới nổ. *(quay lại)* Cả nước có mỗi một thằng như thế.
+> **Phong:** Bảo 11B?
+> **Bảo:** Phong. *(chắp tay)* Thế thủ của tao thủng một lần rồi. Lần đó là mày.
+> **Khoa:** Anh Bảo! Hồi đó cậu ấy đá vỡ thế thủ của anh, tớ đứng ngoài ghi chép mất ba trang.
+> **Bảo:** Tao biết. Mày đưa tao xem ba trang đó. Tao đọc hai tháng mới hiểu mình thua ở đâu.
+> **Đại:** Lại người quen. Thằng Bá Vương đi đến đâu cũng gặp đứa nó từng đánh.
+> **Bảo:** Hè nào tao cũng lên đây luyện với sư phụ. Năm nay tao thi xong là lên luôn.
+> **Phong:** Bọn tao đi tìm thằng Tùng. Bọn Hắc Sa giữ nó ở kho chè.
 > **Bảo:** Hắc Sa có ba mươi đứa. Đánh trên đất bằng thì mày thắng. Đánh trên dốc thì mày ngã.
 > **Bảo:** Sư phụ tao dạy một đòn cho người đánh ở chỗ cao. Học không?
 ▸ Chọn
 - **"Học. Cảm ơn mày."** → **Bảo:** Đừng cảm ơn tao. Cảm ơn sư phụ. *(Sư phụ cười, chỉ tay về thác.)* TT Bảo +1
-- **"Sao mày giúp bọn tao?"** → **Bảo:** Hắc Sa bắt học trò tao đi canh kho. Đứa nào không đi thì nhà nó mất đất. Thế thôi.
+- **"Sao mày giúp bọn tao?"** → **Bảo:** Năm đó thua mày, tao học được một điều: thế thủ mà chỉ đứng yên thì sớm muộn cũng thủng. Hắc Sa bắt học trò tao đi canh kho. Đứa nào không đi thì nhà nó mất đất. Tao không đứng yên nữa.
 
 **Học chiêu – Thác Đổ**
 > **Bảo:** Nước thác không đánh ngang. Nó rơi từ trên xuống, nặng bằng cả ngọn núi.
@@ -939,7 +955,11 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 *(Lớp chữ dựng tạm bằng tre giữa bản. Một cô gái áo xanh tình nguyện đứng giữa sân, hét to.)*
 > **Vy:** Ai thấy bọn trẻ đâu không? Sáu đứa! Bọn áo rằn ri vào bản, chúng nó sợ, chạy lên đồi hết rồi!
 > **Phong:** Bọn tao giúp tìm.
-> **Vy:** Cậu là ai? Thôi, không quan trọng. Chia nhau ra! Đứa nào thấy trẻ thì gọi to, đừng đuổi, chúng nó chạy tiếp đấy!
+> **Vy** *(quay phắt lại)*: …Phong? Phong 11D?! Cậu làm gì ở đây?
+> **Phong:** Vy 10C.
+> **Vy:** Giờ hết lớp 11 rồi nhé, đừng gọi 10C nữa. *(nhìn cả đoàn)* Khoa Kính, anh Đại 12C, anh Bảo… Cả trường mình lên núi à?
+> **Đại:** Tao ra trường rồi. Không tính.
+> **Vy:** Thôi, chuyện cũ để sau! Chia nhau ra! Đứa nào thấy trẻ thì gọi to, đừng đuổi, chúng nó chạy tiếp đấy!
 > **Gợi ý:** Tìm **6 đứa trẻ** trên đồi (trốn sau đá, trong bụi, trên cây). Đến gần thì **đi chậm** (không chạy) để không làm chúng sợ.
 
 | Đứa trẻ | Câu khi tìm thấy |
@@ -955,12 +975,13 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Vy** *(đếm)*: Một, hai… sáu. Đủ rồi. *(thở ra)* Cảm ơn các cậu.
 > **Vy:** Bọn áo rằn ri hỏi nhà nào có sổ đỏ. Bọn trẻ nghe thấy thế thì chạy. Trẻ con ở đây biết sổ đỏ là gì đấy, vì bố mẹ chúng nó lo suốt.
 > **Khoa:** Hắc Sa hỏi sổ đỏ, Lý Bạ phát giấy. Một đứa doạ, một đứa lừa.
-> **Vy:** Các cậu đi tìm bạn à? Đi đâu?
-> **Phong:** Lên kho chè, rồi chưa biết. Có khi ra tận biển.
-> **Vy:** Đợt tình nguyện của tớ xong tuần này rồi. Tớ đi với các ông cho vui. Tớ chạy nhanh lắm.
+> **Vy:** Thế các cậu lên đây làm gì? Đừng bảo là đi du lịch.
+> **Phong:** Thằng Tùng mất tích. Bọn tao theo dấu nó lên kho chè, rồi chưa biết. Có khi ra tận biển.
+> **Vy:** Anh Tùng béo hay chụp ảnh văn nghệ cho lớp tớ ấy à? *(im một lúc)* Năm đó tớ bảo cậu "đánh trúng được tớ thì nói chuyện tiếp".
+> **Vy:** Giờ nói chuyện tiếp nhé: đợt tình nguyện của Đoàn trường xong tuần này rồi. Tớ đi với các ông cho vui. Tớ chạy nhanh lắm, cậu biết rồi đấy.
 ▸ Chọn
 - **"Đi thì đi."** → **Vy:** Tớ hỏi cho có thôi, tớ quyết rồi. TT Vy +1
-- **"Còn lớp chữ thì sao?"** → **Vy:** Lớp chữ có người thay rồi. Mà tìm được bạn cậu xong, tớ quay lại dạy tiếp. Hứa đấy. ⟨cờ: vy_hua_quay_lai⟩
+- **"Còn lớp chữ thì sao?"** → **Vy:** Lớp chữ có bạn khác trong Đoàn trường thay rồi. Mà tìm được anh Tùng xong, tớ quay lại dạy tiếp. Hứa đấy. ⟨cờ: vy_hua_quay_lai⟩
 > **Mai:** Vy đi thì mình cũng đi. Xe đạp điện của Vy chở được hai người.
 > **Gợi ý:** **Vy nhập đoàn** – tài: kéo đồng đội gục và dân ra khỏi trận. **Mai nhập đoàn** – tài: đèn flash làm choáng nhóm địch. Xe: **xe đạp điện** của Vy chở Mai (sạc ở trạm).
 > QM +10
@@ -990,6 +1011,19 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Khải:** Nói ngắn thôi: lừa đảo.
 > **Khoa:** Nói ngắn thì không lập biên bản được.
 
+*(Cạnh xe tải chở chè, một gã to như hộ pháp vác hai bao chè một lúc. Thấy đoàn, gã đứng sững, bao chè tuột khỏi vai.)*
+> **Sơn "Núi":** …Đại ca Phong?!
+> **Đại:** Thằng Sơn 12B! Mày làm gì ở cái chợ này?
+> **Sơn:** Ra trường không đỗ, tao đi bốc vác thuê. Ở đâu có hàng nặng là có tao. Hè này công ty chè trả công theo bao.
+> **Phong:** Công ty chè là Đất Vàng. Mày bốc hàng cho bọn giữ thằng Tùng đấy.
+> **Sơn** *(nhìn bao chè dưới chân)*: …Thằng Tùng béo? *(hạ giọng)* Đêm qua tao bốc chè lên xe tải ở kho, trong thùng có một thằng béo ngồi co ro. Nó xin tao chai nước.
+> **Sơn:** Tao đưa nước rồi. Tao tưởng nó là công nhân ốm.
+> **Phong:** Nó có nói gì không?
+> **Sơn:** Nó hỏi "đây là đâu". Tao bảo "Bản Mây". Nó cười, bảo "xa nhà thật".
+> **Khải:** Vậy là nó còn ở đây. Đêm qua vẫn còn.
+> **Sơn** *(ném cái khăn vắt vai xuống)*: Năm đó tao bảo "Sơn này từ nay làm khiên cho mày". Tao chưa làm được ngày nào. Hôm nay làm.
+> ⟨cờ: gap_son⟩ *(Sơn đánh cùng ở trận chợ phiên rồi ở lại chợ; Sơn nhắc tin "Khánh lớp trưởng đang học luật", "Cường Bầy Đàn mở quán trà sữa".)*
+
 *(Một chị mặc quân phục, đội mũ lưỡi trai, dắt xe máy qua chợ.)*
 > **Phong:** Chị ơi. Chị là công an xã ạ?
 > **Chị Ban:** Ừ. Chị Ban. Các em ở đâu lên? Bùn từ dưới xuôi bám đầy xe kia kìa.
@@ -1011,6 +1045,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Khải:** Đếm đi, hôm nay tao hạ nhiều hơn.
 > **Mai:** Cười lên nào – à thôi, đánh đi.
 > **Vy:** Ai gục thì gọi tớ! Bà con lùi ra sau tớ!
+> **Sơn:** Đứa nào lại gần sạp, tao quật! *(Sơn đánh cùng đoàn – tài: tóm và quật.)*
 > **Gợi ý:** Có **dân trong chợ**. Đánh trúng dân thì mất Quý mến. Vy tự kéo dân kẹt ra ngoài.
 *(Hết 3 đợt. Tiếng còi. Chị Ban và dân quân tới.)*
 > **Chị Ban:** Tám phút. *(nhìn quanh)* Sạp đổ ba cái. Thôi, chấp nhận được.
@@ -1018,6 +1053,9 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Lý Bạ:** Các người không biết tôi làm cho ai đâu! Anh Hắc Sa mà biết…
 > **Chị Ban:** Biết thì bảo anh ấy xuống xã mà nói chuyện với chị.
 > QM +15 · ⟨cờ: ly_ba_bi_bat⟩
+> **Sơn** *(nhặt lại bao chè, vác lên vai)*: Tao ở lại chợ. Bốc vác cho bà con thì không lấy công. Bọn Đất Vàng thì tao không bốc nữa.
+> **Sơn:** Mà này đại ca. Thằng Khánh lớp trưởng giờ học luật rồi đấy. Thằng Cường Bầy Đàn mở quán trà sữa, bốn chục đứa ngày xưa giờ ngồi uống ở đấy. Có việc gì to thì gọi, cả trường cũ vẫn nghe mày.
+> **Phong:** Ừ. Nhớ rồi.
 
 > **Gợi ý:** Dựng lại 3 sạp đổ (việc vặt) → QM +5.
 
@@ -1189,7 +1227,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 **Vy**
 > **Vy:** Cậu biết vì sao tớ chạy nhanh không?
 > **Phong:** Mày tập à?
-> **Vy:** Nhà tớ cách trường bảy cây, không có xe. Ngày nào cũng chạy. Chạy đến lớp mười hai thì thành vô địch tỉnh.
+> **Vy:** Nhà tớ cách trường bảy cây, không có xe. Ngày nào cũng chạy. Chạy đến lớp mười thì né được cả đòn của cả trường. Trừ cậu.
 > **Vy:** Bọn trẻ ở bản đi học còn xa hơn thế. Thế nên tớ lên đây.
 > **Phong:** Mai mày cần chạy đi gọi ai thì bảo tao đi cùng.
 > **Vy:** Tớ chạy nhanh hơn cậu mà. Cậu cần gì thì gọi tớ mới đúng.

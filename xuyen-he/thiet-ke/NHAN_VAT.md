@@ -12,7 +12,7 @@
 | Đồ nhận diện | Mỗi người 1–2 lớp áo/đồ riêng (áo buộc hông, ba lô, dép tông, găng…), không vũ khí — nhìn bóng dáng là biết ai |
 | Khung người | Cao 1 ≈ 1,75 m. Mỗi người có **hệ số cao (h)** và **hệ số ngang (w)** riêng: thân, vai, bụng giãn theo w; chân, thân dài theo h. Đầu giữ nguyên cỡ để mặt dễ đọc |
 | Nhận diện từ xa | Mỗi người trong đoàn có **một màu chủ đạo** và **một dáng** khác nhau: Khải to vai, Đại béo, Vy mảnh cao, A Páo nhỏ, Long cao đen. Không hai người cùng màu áo chủ đạo |
-| Từ Bá Vương | Phong giữ khăn đỏ trán; Tùng "Béo" và Khoa "Kính" là bạn 11D; Long "Hắc Long" là trùm trường cũ; Khải "Phù Sa" là trùm THPT Bãi Bồi |
+| Từ Bá Vương | Phong giữ khăn đỏ trán; Tùng "Béo" và Khoa "Kính" là bạn 11D; Long "Hắc Long" là trùm trường cũ; ba trùm lớp cũ Bá Vương đã theo phe Phong: Đại "Lưu Ban" (12C), Bảo "Võ Đường" (11B), Vy "Gió" (10C), cameo Sơn "Núi" (12B); Minh "Máy Tính" (lớp chuyên tin); Khải "Phù Sa" là trùm THPT Bãi Bồi. Nhắc tên qua thoại: Hùng "Sẹo" (11A), Cường "Bầy Đàn" (11C), Khánh "Lớp Trưởng" (12A), Tuấn "Sút" (10B) |
 | Phong luôn mạnh nhất | Chỉ số đồng đội không ai vượt Phong ở Lực + Máu cùng lúc (Long gần nhất) |
 | Không vũ khí | Không ai trong đoàn cầm vũ khí. Đèn flash của Mai, laptop của Minh là đồ nghề, không gây sát thương |
 | Mức chi tiết | **A** đầy đủ (đoàn chính + Tùng) · **B** vừa (trùm trẻ ở lại, trùm và tay chân chính) · **C** gọn (dân, công an, tay chân phụ) |
@@ -195,8 +195,8 @@ Cảnh riêng: Đêm bờ sông: hỏi Phong về Tùng · Đường 4: sửa x�
 
 ### Đại "Lưu Ban"
 
-**19 tuổi · Làng Bến Đò · nhập đoàn: Chặng 1 (2.3)**  
-Chăn vịt thuê, lưu ban hai năm. Cái khiên thịt của đoàn.
+**20 tuổi · Làng Bến Đò · nhập đoàn: Chặng 1 (2.3)**  
+Trùm lớp 12C cũ ở THPT Hắc Long (Bá Vương), ngồi lớp 12 ba năm, bị Phong "tiễn tốt nghiệp". Quê Bến Đò, lên phố ở nhờ đi học; lưu ban vì đêm bốc vác chợ đêm gửi tiền nuôi hai em. Ra trường về làng chăn vịt thuê. Cái khiên thịt của đoàn.
 
 **Ngoại hình.** To béo nhất đoàn, bụng phệ. Tóc xoăn rối. Áo phông vàng chật, quần đùi, dép lê. Nón lá rách vành.  
 Khung: cao ×1.02, ngang ×1.3 · tóc xoăn · áo tee · quần đùi · phụ kiện: bụng to, nón lá · đồ nhận diện: dép tông, túi đeo hông (Nâu da)  
@@ -215,7 +215,7 @@ Câu cửa miệng: "Đánh xong cho tao ngủ." · "Có đánh nhau à? Tao đi
 
 **Thoại trong trận.** Ra sân: "Đánh xong cho tao ngủ." · Cứu Phong / đồng đội: "Đánh tao này, đánh nó làm gì!" · Bị gục: "Thôi… ngủ luôn đây…" · Hạ tay chân có tên: "Ai bảo đứng gần tao."
 
-**Quan hệ.** Hùng – bạn từ bé · Khải – thi ăn · A Páo – dạy A Páo bơi (dở)
+**Quan hệ.** Phong – trùm cũ bị Phong hạ, đi theo từ Bá Vương · Khoa – bạn cùng trường cũ, hay xin chép bài · Hùng – bạn từ bé · Khải – thi ăn · A Páo – dạy A Páo bơi (dở)
 
 **Mạch riêng.** Đứa bị coi là vô dụng → người đứng mũi chịu sào ở mọi trận giữ điểm. Đoạn kết đi thi lại lần ba, đỗ.  
 Cảnh riêng: Đêm bờ sông: ngủ gật · Đến biển: rủ bơi thi
@@ -276,8 +276,8 @@ Cảnh riêng: Đường 3: tưởng tượng biển · Đêm bãi biển: ngủ
 
 ### Vy "Gió"
 
-**19 tuổi · Phố (sinh viên sư phạm) · nhập đoàn: Chặng 2 (3.3)**  
-Sinh viên sư phạm năm nhất đi mùa hè xanh, dạy chữ trẻ bản. Chạy nhanh nhất đoàn.
+**17 tuổi · Phố (THPT Hắc Long) · nhập đoàn: Chặng 2 (3.3)**  
+Trùm lớp 10C cũ ở THPT Hắc Long (Bá Vương), né đòn giỏi nhất trường, từng thua Phong. Vừa hết lớp 11, đi mùa hè xanh với Đoàn trường, dạy chữ trẻ bản. Chạy nhanh nhất đoàn.
 
 **Ngoại hình.** Mảnh, chân dài. Tóc búi cao. Áo xanh mùa hè xanh, quần thể thao, giày chạy đỏ. Băng trán xanh.  
 Khung: cao ×0.97, ngang ×0.82 · tóc búi · áo tee · phụ kiện: băng trán · đồ nhận diện: ba lô / gùi (Hồng), xắn ống quần  
@@ -296,7 +296,7 @@ Câu cửa miệng: "Đi với các ông cho vui." · "Tớ chạy đi gọi!" �
 
 **Thoại trong trận.** Ra sân: "Ai gục thì gọi tớ!" · Cứu Phong / đồng đội: "Tớ kéo cậu ra!" · Bị gục: "Chân… chuột rút…" · Hạ tay chân có tên: "Nhanh hơn gió!"
 
-**Quan hệ.** Mai – chị em chung xe · Phong – hỏi chuyện ngành học · Trang – hai "lớp trưởng" cãi nhau ở phố
+**Quan hệ.** Phong – đàn anh cùng trường, từng thua Phong; hỏi chuyện ngành học vì năm sau đến lượt mình thi · Mai – chị em chung xe · Trang – hai "lớp trưởng" cãi nhau ở phố
 
 **Mạch riêng.** Người tình nguyện dọn đường cho người khác. Cuối game quay lại bản dạy tiếp lớp chữ.  
 Cảnh riêng: Đường 3: hỏi Phong học ngành gì · Đường 3: chạy đi gọi giúp khi hết xăng
@@ -460,11 +460,11 @@ Cảnh riêng: —
 
 ### Bảo "Võ Đường"
 
-**20 tuổi · Bản Mây · Ở lại (học trò lên viện binh)** — Luyện võ với sư phụ ở thác. Dạy cả đoàn chiêu Thác Đổ.
+**18 tuổi · Phố (THPT Hắc Long) · hè lên Bản Mây · Ở lại (học trò lên viện binh)** — Trùm lớp 11B cũ ở THPT Hắc Long (Bá Vương), thế thủ bất bại cho tới khi thua Phong. Cùng khoá Phong. Hè lên Bản Mây luyện võ với sư phụ ở thác. Dạy cả đoàn chiêu Thác Đổ.
 
 - **Ngoại hình:** Tóc búi tó, áo võ trắng, quần đen, đai đen quấn trán. (Khung: cao ×1.02, ngang ×1 · tóc búi · áo ao · phụ kiện: băng trán · đồ nhận diện: thắt lưng vải (Đỏ Bá Vương))
 - **Bảng màu:** Da Da bánh mật · Tóc Đen · Áo Kem · Quần Đen · Giày Đen · băng trán Đen
-- **Tính cách / cách nói:** Điềm tĩnh, ít lời, trọng thầy. Xưng tao – mày. Chậm, như dạy. — "Học trò tao sẽ có mặt khi mày cần."
+- **Tính cách / cách nói:** Điềm tĩnh, ít lời, trọng thầy. Vẫn nhớ trận thua Phong như một bài học. Xưng tao – mày. Chậm, như dạy. — "Học trò tao sẽ có mặt khi mày cần." · "Thế thủ của tao thủng một lần rồi."
 - **Chiến đấu:** Không vào trận. Không đánh với Phong; dạy Thác Đổ (đòn nặng từ trên xuống). AI: Học trò Bảo: lính phụ giữ tuyến ở đợt 2.
 - **Mạch:** Người thầy ở lại. Đoạn kết khai lớp võ.
 
@@ -600,6 +600,12 @@ Bản Mây — Thợ dệt thổ cẩm, bà A Páo. Bị Lý Bạ lừa mất s�
 Ngoại hình: Váy chàm, khăn đội đầu thêu đỏ. · Bảng màu: Da Da bánh mật · Tóc Than · Áo Chàm · Quần Chàm · Giày Than · khăn quàng Đỏ Bá Vương  
 Câu: (quàng dải thổ cẩm cho Phong, không nói)
 
+### Sơn "Núi"
+
+Phố (THPT Hắc Long) · hè bốc vác ở Bản Mây — Trùm lớp 12B cũ ở Bá Vương, từng quật ngã thầy thể dục, thua Phong rồi "làm khiên" cho Phong. Ra trường đi bốc vác thuê. Cameo ở chợ phiên (3.4): đứng về phe Phong, kể thấy Tùng trên xe tải.  
+Ngoại hình: To như hộ pháp, đầu húi cua, áo ba lỗ nâu xám, khăn vắt vai cam, vai đeo đòn gánh trống. · Bảng màu: Da Da rám · Tóc Đen · Áo Xám nâu · Quần Xám đậm · Giày Than · khăn quàng Cam đỏ  
+Câu: "Núi này… à, núi kia thì không đổ được. Tao thì đổ một lần rồi." · "Đại ca Phong!"
+
 ### Già Lù
 
 Bản Mây — Ông già gác cầu treo, gõ mõ tiễn khách.  
@@ -638,7 +644,7 @@ Câu: "Đỗ rồi thì hè này nghỉ cho đàng hoàng, đừng có đánh nh
 
 ### Bố Long
 
-Phố — Chủ tịch Tập đoàn V. Xử lý pháp lý ở 5.7, lập quỹ học bổng.  
+Phố — Chủ tịch Tập đoàn V. Xử lý pháp lý ở 5.7, mở rộng Quỹ học bổng V.  
 Ngoại hình: Tóc hoa râm, vest xanh đen, cà vạt xanh, dáng thẳng như Long. · Bảng màu: Da Da hồng · Tóc Xám bạc · Áo Kem · Khoác Đen · Quần Đen · Giày Đen · cà vạt Navy  
 Câu: "Bố sai khi chỉ nhìn con là đứa phá phách."
 

@@ -160,6 +160,7 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 ### Cảnh 2.3 – Hùng "Trâu Cày" và Đại "Lưu Ban"
 - **Hùng:** đang kéo cày thay trâu (trâu bị Ba Sẹo dắt đi). Nhiệm vụ phụ: tìm lại con trâu ở chuồng tạm của công ty → đánh 6 tên. Hùng: *"Tao chưa ra khỏi làng bao giờ. Cho tao đi theo!"* → **nhập đoàn**.
 - **Đại "Lưu Ban":** chăn vịt thuê ngoài đồng, đàn vịt bị bọn công ty đuổi chạy tán loạn → mini-game lùa vịt. *"Chăn vịt chán bỏ xừ. Có đánh nhau à? Tao đi!"* → **nhập đoàn**.
+  *Đại là trùm 12C cũ ở THPT Hắc Long (game Bá Vương), ngồi lớp 12 ba năm, bị Phong "tiễn tốt nghiệp". Quê Bến Đò, bạn từ bé của Hùng. Gặp lại: nhận ra Phong qua khăn đỏ trán, mừng rỡ cà khịa; nghe Tùng mất tích (Tùng từng cho Đại chép bài cả năm) thì đi ngay.*
 
 ### Cảnh 2.4 – Tèo "Đò Ngang" và trai làng bên
 *Đám trai làng bên do Tèo dẫn đang dọa dân ký giấy bán ruộng.*
@@ -256,11 +257,14 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 
 ### Cảnh 3.3 – Bảo "Võ Đường" và Vy "Gió"
 - **Bảo:** đang luyện với sư phụ ở thác. Dạy cả đoàn **chiêu mới**. Bảo không đi: *"Sư phụ già rồi, tao ở lại. Nhưng học trò tao sẽ có mặt khi mày cần."* → **ở lại**.
+  *Bảo là trùm 11B cũ ở THPT Hắc Long, cùng khoá Phong, thua Phong rồi bái phục; hè lên Bản Mây luyện võ. Gặp lại: "Thế thủ của tao thủng một lần rồi. Lần đó là mày."*
 - **Vy "Gió":** đi mùa hè xanh, đang dạy chữ cho trẻ bản. Nhiệm vụ phụ: tìm lũ trẻ chạy lạc lên đồi lúc bọn Hắc Sa đến. → **nhập đoàn** (*"Đợt tình nguyện xong rồi. Đi với các ông cho vui."*).
+  *Vy là trùm 10C cũ ở THPT Hắc Long, kém Phong một khoá, vừa hết lớp 11, đi mùa hè xanh với Đoàn trường. Gặp lại: nhận ra ngay, nhắc câu cũ "đánh trúng được tớ thì nói chuyện tiếp".*
 
 ### Cảnh 3.4 – Chợ phiên
 - Lý Bạ (mặc áo cán bộ) đứng giữa chợ, dưới băng rôn "ĐẤT VÀNG – VÙNG CHÈ SẠCH BẢN MÂY", mời dân "ký giấy nhận hỗ trợ giống chè".
 - **Điều tra:** hỏi 4 người trong chợ → phát hiện giấy là giấy **ủy quyền bán đất**.
+- **Cameo – Sơn "Núi"** (trùm 12B cũ ở Bá Vương): đang bốc vác thuê cho xe tải chè của Đất Vàng. Kể đêm qua đưa nước cho "một thằng béo ngồi co ro trong thùng xe" – xác nhận Tùng còn ở Bản Mây. Đánh cùng đoàn ở trận chợ phiên, rồi ở lại chợ. Nhắc tin người cũ: Khánh "Lớp Trưởng" học luật, Cường "Bầy Đàn" mở quán trà sữa.
 - **Chị Ban** (công an xã) đi tuần chợ phiên, Phong đưa xem tờ giấy:
 > **Chị Ban:** Lý Bạ nào? Xã này không có cán bộ nào tên đó. *(nhìn sang)* À. Thằng cò đất mặc áo mượn.
 > **Chị Ban:** Chị bắt nó thì bọn bảo kê kéo cả chục người. Các em giữ chân bọn chúng, chị gọi dân quân.
