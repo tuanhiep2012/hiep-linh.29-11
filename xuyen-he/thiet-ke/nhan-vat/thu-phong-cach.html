@@ -41,12 +41,12 @@ th{color:var(--mute);font-weight:600}
 <body>
 <header><div class="wrap">
 <h1>Thử phong cách đồ hoạ</h1>
-<p>Phong, Mai, Ông Cả Hổ đứng trong cùng một góc sân khu trọ, đổi qua 5 kiểu dựng nhân vật để so. Điều khiển Phong: phím W A S D / mũi tên (giữ Shift để chạy), hoặc chạm vào mặt đất. Kéo bằng chuột phải / hai ngón để xoay camera, lăn chuột để phóng to.</p>
+<p>Phong, Mai, Ông Cả Hổ đứng trong cùng một góc sân khu trọ, đổi qua 6 kiểu dựng nhân vật để so. Điều khiển Phong: phím W A S D / mũi tên (giữ Shift để chạy), hoặc chạm vào mặt đất. Kéo bằng chuột phải / hai ngón để xoay camera, lăn chuột để phóng to.</p>
 </div></header>
 <main class="wrap">
   <div class="bar">
     <span class="lab">Kiểu</span>
-    <span class="seg" id="style"><button data-v="pixel" aria-pressed="true">Pixel chibi (HD-2D)</button><button data-v="facet">Low-poly góc cạnh</button><button data-v="facetTex">Low-poly + texture pixel</button><button data-v="soft">Low-poly mềm</button><button data-v="voxel">Voxel cũ</button></span>
+    <span class="seg" id="style"><button data-v="pixel" aria-pressed="true">Pixel chibi (HD-2D)</button><button data-v="facet">Low-poly góc cạnh</button><button data-v="facetTex">Low-poly + texture pixel</button><button data-v="paint">Low-poly tranh vẽ</button><button data-v="soft">Low-poly mềm</button><button data-v="voxel">Voxel cũ</button></span>
   </div>
   <div class="bar">
     <span class="lab">Động tác</span>
@@ -58,12 +58,13 @@ th{color:var(--mute);font-weight:600}
   <div class="stage" id="stage"><div class="hud" id="hud"></div></div>
   <div class="grid">
     <div class="card">
-      <h2>So 5 kiểu</h2>
+      <h2>So 6 kiểu</h2>
       <table>
         <tr><th>Kiểu</th><th>Hợp với</th><th>Đánh đổi</th></tr>
         <tr><td><b>Pixel chibi (HD-2D)</b></td><td>Dễ thương, rõ mặt; trận 200 người nhẹ nhất (mỗi người 1 tấm hình); giữ bản đồ 3D, ánh sáng, bóng</td><td>Chỉ có 4 hướng nhìn; xoay camera nhiều thấy "giấy dựng"; vẽ bằng code nét đơn giản hơn tranh vẽ tay</td></tr>
         <tr><td><b>Low-poly góc cạnh</b></td><td>Khối chắc, đầu to dễ nhận; hợp đánh nhau; đổ bóng đẹp</td><td>Mặt đơn giản; cần chăm ánh sáng mới đẹp</td></tr>
         <tr><td><b>Low-poly + texture pixel</b></td><td>Lai giữa hai kiểu trên: khối 3D nhưng bề mặt pixel, hợp với cảnh voxel</td><td>Texture nhỏ có thể nhoè khi đứng xa</td></tr>
+        <tr><td><b>Low-poly tranh vẽ</b></td><td>Theo ảnh mẫu: 5 đầu, đứng dạng chân, áo nhiều lớp (áo buộc hông, ve áo, dây đeo), tô bóng 3 bậc như tranh, viền gấu đậm</td><td>Nhiều khối hơn nên nặng hơn chút; cần bảng màu chặt cho cả 43 người</td></tr>
         <tr><td><b>Low-poly mềm</b></td><td>Tròn trịa, "thật" hơn</td><td>Dễ thành búp bê; tốn công nhất để đẹp</td></tr>
         <tr><td><b>Voxel cũ</b></td><td>Giống Bá Vương, nhẹ</td><td>Ít biểu cảm</td></tr>
       </table>
@@ -77,6 +78,7 @@ import * as THREE from 'three';
 import { buildLow, makePost, RIM } from './lowpoly.js';
 import { buildVoxel, setVoxelMaterial } from './voxel.js';
 import { buildFacet } from './faceted.js';
+import { buildPaint } from './painted.js';
 import { makeSheet, FW, FH, COLS, ACTIONS } from './pixel.js';
 const $ = (s) => document.querySelector(s);
 const IDS = ['phong', 'mai', 'caho'], CH = IDS.map((id) => CHARS.find((c) => c.id === id));
@@ -159,11 +161,11 @@ function makeView(a) {
     const blob = new THREE.Mesh(new THREE.CircleGeometry(.32, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .25, depthWrite: false })); blob.position.y = .01; g.add(blob);
     return { g, sprite: m, tex: t };
   }
-  const m = style === 'soft' ? buildLow(L) : style === 'voxel' ? (() => { const v = buildVoxel(L); const s = .7; v.g.scale.setScalar(s); return { g: v.g, body: v.body, A: [{ up: v.armL }, { up: v.armR }], Lg: v.legs.map((l) => ({ th: l })), vox: true }; })() : buildFacet(L, style === 'facetTex', heads);
+  const m = style === 'soft' ? buildLow(L) : style === 'voxel' ? (() => { const v = buildVoxel(L); const s = .7; v.g.scale.setScalar(s); return { g: v.g, body: v.body, A: [{ up: v.armL }, { up: v.armR }], Lg: v.legs.map((l) => ({ th: l })), vox: true }; })() : style === 'paint' ? buildPaint(L) : buildFacet(L, style === 'facetTex', heads);
   m.base = m.body.position.y; m.g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return m;
 }
-function rebuild() { for (const a of actors) { if (a.view) root.remove(a.view.g); a.view = makeView(a); root.add(a.view.g); } $('#hud').textContent = { pixel: 'Pixel chibi 32×48, HD-2D', facet: 'Low-poly góc cạnh', facetTex: 'Low-poly + texture pixel', soft: 'Low-poly mềm', voxel: 'Voxel cũ' }[style]; }
+function rebuild() { for (const a of actors) { if (a.view) root.remove(a.view.g); a.view = makeView(a); root.add(a.view.g); } $('#hud').textContent = { pixel: 'Pixel chibi 32×48, HD-2D', facet: 'Low-poly góc cạnh', facetTex: 'Low-poly + texture pixel', paint: 'Low-poly tranh vẽ (5 đầu, nhiều lớp áo)', soft: 'Low-poly mềm', voxel: 'Voxel cũ' }[style]; }
 
 // tư thế cho nhân vật 3D
 function pose3D(v, act, t, k) {

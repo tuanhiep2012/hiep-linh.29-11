@@ -1,0 +1,175 @@
+/* Low-poly "tranh vẽ": ~5 đầu, đứng chân rộng, vai to, quần áo nhiều lớp.
+   Mặt cắt thô (đỉnh xê dịch nhẹ), tô bóng theo 3 bậc (toon), texture 16×16 có viền gấu đậm + vệt kẻ ô pixel.
+   Khung khớp giống faceted/lowpoly: { g, body, head, A[{up,lo}], Lg[{th,kn}], top }. */
+import * as THREE from 'three';
+import { RIM } from './lowpoly.js';
+
+const cache = {};
+const hex = (c) => new THREE.Color(c);
+const sh = (c, d) => { const k = hex(c); k.offsetHSL(0, d < 0 ? .03 : -.02, d); return '#' + k.getHexString(); };
+let GRAD;
+function grad() {
+  if (GRAD) return GRAD;
+  GRAD = new THREE.DataTexture(new Uint8Array([70, 150, 255]), 3, 1, THREE.RedFormat);
+  GRAD.magFilter = GRAD.minFilter = THREE.NearestFilter; GRAD.needsUpdate = true; return GRAD;
+}
+// texture: thân màu gốc, gấu dưới đậm, mép trên sáng, kẻ ô theo loại
+function tex(color, kind) {
+  const k = color + kind; if (cache['t' + k]) return cache['t' + k];
+  const cv = document.createElement('canvas'); cv.width = cv.height = 16; const x = cv.getContext('2d');
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) {
+    let d = 0;
+    if (kind !== 'skin' && kind !== 'metal') { if (j >= 13) d = -.12; else if (j === 0) d = .06; }
+    if (kind === 'plaid' && j < 13) d += (j % 6 < 2 ? -.07 : 0) + (i % 6 < 2 ? -.05 : 0) + ((j % 6 < 2) && (i % 6 < 2) ? .02 : 0);
+    if (kind === 'cloth' && j >= 9 && j < 11) d += (i % 4 < 2) ? -.06 : .03;       // một dải ô gần gấu
+    if (kind === 'denim') d += i % 4 === 0 ? -.05 : 0;
+    if (kind === 'hair') d = (i + j * 3) % 7 === 0 ? .07 : (i % 5 === 0 ? -.06 : 0);
+    if (kind === 'leather' && j < 3) d += .07;
+    x.fillStyle = sh(color, d); x.fillRect(i, j, 1, 1);
+  }
+  const t = new THREE.CanvasTexture(cv); t.magFilter = t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return (cache['t' + k] = t);
+}
+function mat(color, kind = 'cloth') {
+  const k = color + kind; if (cache[k]) return cache[k];
+  const m = new THREE.MeshToonMaterial({ map: tex(color, kind), gradientMap: grad() });
+  m.onBeforeCompile = (s) => { s.uniforms.uRim = RIM; s.fragmentShader = 'uniform float uRim;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{ float fr = step(.62, 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0)); totalEmissiveRadiance += uRim * .55 * fr * vec3(1.0,.8,.55); }'); };
+  return (cache[k] = m);
+}
+// mặt cắt thô: tách đỉnh, xê dịch nhẹ theo hạt giống, pháp tuyến theo mặt
+let seed = 1;
+function F(geo, j = .006) {
+  const g = geo.index ? geo.toNonIndexed() : geo, p = g.attributes.position, mp = new Map();
+  for (let i = 0; i < p.count; i++) {
+    const key = p.getX(i).toFixed(3) + ',' + p.getY(i).toFixed(3) + ',' + p.getZ(i).toFixed(3);
+    if (!mp.has(key)) { seed = (seed * 16807) % 2147483647; const r = seed / 2147483647; mp.set(key, [(r - .5) * j, ((r * 7) % 1 - .5) * j, ((r * 13) % 1 - .5) * j]); }
+    const o = mp.get(key); p.setXYZ(i, p.getX(i) + o[0], p.getY(i) + o[1], p.getZ(i) + o[2]);
+  }
+  g.computeVertexNormals(); return g;
+}
+const cyl = (rt, rb, h, seg = 6, open = false, ts = 0, tl = Math.PI * 2) => new THREE.CylinderGeometry(rt, rb, h, seg, 1, open, ts, tl).rotateY(Math.PI / seg);
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+function chunk(w, h, d, top = .85) {
+  const g = new THREE.BoxGeometry(w, h, d, 1, 2, 1), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = y > h * .2 ? top : y < -h * .3 ? .88 : 1.05; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * (y > h * .2 ? (top + 1) / 2 : 1)); }
+  return g;
+}
+function add(geo, m, p, x = 0, y = 0, z = 0, j) { const o = new THREE.Mesh(F(geo, j), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; }
+const dk = (c, k = .7) => '#' + hex(c).multiplyScalar(k).getHexString();
+
+export function buildPaint(L) {
+  seed = 7 + L.skin.length * 31 + L.top.charCodeAt(1);
+  const g = new THREE.Group(), h = 1 + (L.h - 1) * 1.8, w = 1 + (L.w - 1) * 1.8;
+  const acc = Object.fromEntries(L.acc.map((a) => { const [k, c] = a.split(':'); return [k, c || true]; }));
+  const belly = acc.belly ? 1 : 0, coatLong = L.topT === 'coat';
+  const skin = mat(L.skin, 'skin'), hair = mat(L.hair, 'hair');
+  const topM = mat(L.top, L.topT === 'shirt' ? 'plaid' : 'cloth');
+  const jkM = L.jk ? mat(L.jk, hex(L.jk).getHSL({}).l < .15 ? 'leather' : 'cloth') : null;
+  const pantsM = mat(L.pants, 'denim'), shoeM = mat(L.shoes, 'leather'), soleM = mat('#ece4d4', 'skin');
+  const legLen = .74 * h, torH = .56 * (1 + (h - 1) * .6);
+  const body = new THREE.Group(); body.position.y = legLen; g.add(body);
+  const zs = .72 + belly * .22;
+  // hông + thắt lưng có khoá
+  add(cyl(.2 * w, .18 * w, .16, 6).scale(1, 1, zs), pantsM, body, 0, .04);
+  add(cyl(.205 * w, .205 * w, .055, 6).scale(1, 1, zs + .02), mat('#3a2618', 'leather'), body, 0, .12);
+  add(box(.07, .05, .02), mat('#d8b04a', 'metal'), body, 0, .12, .205 * w * (zs + .02) * .9);
+  // thân: vai rộng hơn eo
+  add(cyl(.27 * w, .2 * w + belly * .05, torH, 6).scale(1, 1, zs), topM, body, 0, .14 + torH / 2);
+  if (belly) add(new THREE.IcosahedronGeometry(.17 * w, 0).scale(1.2, .9, 1), topM, body, 0, .14 + torH * .32, .08);
+  add(cyl(.09, .11, .06, 6), topM, body, 0, .14 + torH + .01); // cổ áo
+  // lớp ngoài: áo khoác / áo vest hở trước, có ve áo; áo dài vạt xuống đùi
+  if (jkM) {
+    const tl = Math.PI * 2 - 1.0;
+    const j = add(cyl(.285 * w, .215 * w + belly * .05, torH * 1.02, 6, true, .5, tl).scale(1, 1, zs + .03), jkM, body, 0, .14 + torH / 2);
+    j.material = j.material.clone(); j.material.side = THREE.DoubleSide;
+    for (const s of [-1, 1]) add(box(.07, torH * .45, .025).rotateZ(s * .35), jkM, body, s * .085, .14 + torH * .74, .27 * w * (zs + .03) * .86).rotation.x = -.15;
+    if (coatLong) { const c = add(cyl(.22 * w + belly * .05, .27 * w, .36, 6, true, .5, tl).scale(1, 1, zs + .05), jkM, body, 0, -.06); c.material = j.material; }
+  } else if (!L.skirt) {
+    // áo khoác buộc ngang hông, 2 tay áo thắt nút phía trước
+    const tc = acc.band || dk(L.pants, 1.6);
+    const tm = mat(tc, 'plaid');
+    const r = add(cyl(.225 * w, .25 * w, .12, 6, true).scale(1, 1, zs + .06), tm, body, 0, .02); r.material = tm.clone(); r.material.side = THREE.DoubleSide;
+    for (const s of [-1, 1]) add(box(.07, .2, .05).rotateZ(s * .5), tm, body, s * .05, -.02, .2 * w * (zs + .06));
+    add(box(.09, .07, .07), tm, body, 0, .07, .2 * w * (zs + .06) + .01);
+    add(box(.22 * w, .26, .04), tm, body, .02, -.06, -.2 * w * (zs + .06)).rotation.z = .08; // vạt áo sau
+  }
+  // dây đeo chéo (máy ảnh / túi)
+  if (acc.cam || acc.bag) {
+    const fz = .27 * w * zs * .88;
+    add(box(.035, torH * 1.25, .015).rotateZ(.62), mat('#2a2018', 'leather'), body, 0, .14 + torH * .55, fz + .015);
+    if (acc.cam) { add(box(.15, .1, .08), mat('#2a2a2a', 'leather'), body, .1, .14 + torH * .25, fz + .02); add(cyl(.035, .035, .05, 6).rotateX(Math.PI / 2), mat('#9aa0a8', 'metal'), body, .1, .14 + torH * .25, fz + .08); }
+    if (acc.bag) add(box(.2, .16, .07), mat(acc.bag), body, -.2 * w, .05, .08);
+  }
+  if (acc.tie) add(box(.055, torH * .5, .02), mat(acc.tie, 'leather'), body, 0, .14 + torH * .63, .27 * w * zs * .86 + .01).rotation.x = -.1;
+  if (acc.scarf || acc.towel) { const c = acc.scarf || acc.towel; add(cyl(.14, .17, .08, 6), mat(c), body, 0, .14 + torH + .01); add(box(.07, .2, .03), mat(c), body, .07, .14 + torH * .8, .2).rotation.z = .2; }
+  if (acc.chain) add(new THREE.TorusGeometry(.09, .01, 3, 8).rotateX(Math.PI / 2 - .5), mat('#e8d070', 'metal'), body, 0, .14 + torH * .9, .06);
+  if (acc.apron) add(box(.3 * w, .4, .02), mat(acc.apron), body, 0, -.05, .2 * w * zs);
+
+  // đầu: khối vát, hàm vuông, mắt xếch
+  const headH = .36;
+  const head = new THREE.Group(); head.position.y = .14 + torH + .03; body.add(head);
+  add(cyl(.055, .065, .08, 6), skin, head, 0, .02);
+  add(chunk(.3, headH, .3, .88), skin, head, 0, .06 + headH / 2);
+  add(chunk(.22, .1, .26, .9), skin, head, 0, .09, .015);
+  add(box(.05, .08, .06), skin, head, 0, .06 + headH * .42, .155).rotation.x = .3;
+  const ey = .06 + headH * .53;
+  for (const s of [-1, 1]) {
+    add(box(.06, .028, .02).rotateZ(s * -.18), mat('#1a1414', 'skin'), head, s * .068, ey, .148, 0);
+    add(box(.075, .02, .025).rotateZ(s * -.3), hair, head, s * .068, ey + .045, .15, 0);
+    add(box(.03, .07, .05), skin, head, s * .155, .06 + headH * .45, 0);
+  }
+  add(box(.06, .014, .02), mat('#6a2a24', 'skin'), head, 0, .06 + headH * .22, .145, 0);
+  // tóc: khối to, nhiều mảng
+  const hs = L.hs, ht = .06 + headH;
+  if (hs !== 'bald') add(new THREE.SphereGeometry(.19, 6, 3, 0, Math.PI * 2, 0, hs === 'buzz' ? 1.0 : 1.3).scale(1.02, .95, 1.04), hair, head, 0, ht - .13, -.01);
+  if (hs !== 'bald' && hs !== 'buzz') add(box(.32, .24, .1), hair, head, 0, ht - .16, -.13);
+  if (hs === 'spiky') for (const [x, y, z, rx, rz, s] of [[-.12, 0, .07, .6, .7, 1], [-.03, .03, .09, .7, .15, 1.2], [.08, .02, .08, .6, -.5, 1.1], [.15, -.04, -.02, 0, -1.1, .9], [-.15, -.04, -.03, 0, 1.1, .9], [-.07, .02, -.1, -.6, .4, 1], [.06, .02, -.1, -.6, -.4, 1], [0, .04, -.02, -.1, 0, 1.3]]) add(new THREE.ConeGeometry(.065 * s, .18 * s, 4), hair, head, x, ht + y, z).rotation.set(rx, 0, rz);
+  if (hs === 'side') { add(box(.26, .08, .22).rotateZ(.3), hair, head, -.05, ht - .02, .06); add(box(.06, .14, .18), hair, head, .15, ht - .12, .02); }
+  if (hs === 'short') add(box(.28, .07, .1).rotateZ(-.1), hair, head, 0, ht - .05, .12);
+  if (hs === 'long') add(box(.34, .4, .1), hair, head, 0, ht - .3, -.14);
+  if (hs === 'pony') { add(new THREE.ConeGeometry(.07, .34, 5).rotateX(Math.PI), hair, head, 0, ht - .2, -.23).rotation.x = .55; add(new THREE.IcosahedronGeometry(.045, 0), mat('#e8401c'), head, 0, ht - .05, -.2); for (const s of [-1, 1]) add(box(.05, .16, .05), hair, head, s * .13, ht - .2, .12); }
+  if (hs === 'bun') add(new THREE.IcosahedronGeometry(.08, 0), hair, head, 0, ht + .04, -.06);
+  if (hs === 'curly') for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; add(new THREE.IcosahedronGeometry(.065, 0), hair, head, Math.cos(a) * .12, ht - .02, Math.sin(a) * .12); }
+  if (hs === 'bald') for (const s of [-1, 1]) add(box(.035, .1, .2), hair, head, s * .155, ht - .18, -.03);
+  if (acc.band) { add(cyl(.183, .183, .05, 6), mat(acc.band), head, 0, ht - .1, 0); for (const r of [.5, .9]) add(box(.04, .16, .015).rotateZ(r), mat(acc.band), head, .06 + r * .05, ht - .17, -.19); }
+  if (acc.cap) { add(new THREE.SphereGeometry(.2, 6, 3, 0, Math.PI * 2, 0, 1.3).scale(1, .85, 1.04), mat(acc.cap), head, 0, ht - .1, 0); add(box(.26, .025, .17), mat(acc.cap), head, 0, ht - .09, .18).rotation.x = -.1; }
+  if (acc.nonla) add(new THREE.ConeGeometry(.38, .2, 8), mat('#d8c48a', 'leather'), head, 0, ht + .02, 0);
+  if (acc.glasses) for (const s of [-1, 1]) add(new THREE.TorusGeometry(.035, .008, 3, 6), mat('#1a1a1a', 'metal'), head, s * .068, ey, .16, 0);
+  if (acc.mustache) add(box(.11, .025, .03), mat(dk(L.hair, .6), 'hair'), head, 0, .06 + headH * .3, .155);
+  if (acc.beard) add(chunk(.24, .11, .1, .8), mat(dk(L.hair, .8), 'hair'), head, 0, .1, .12);
+  if (acc.scar) add(box(.01, .07, .01), mat('#a0504a', 'skin'), head, .09, ey + .03, .16, 0).rotation.z = .3;
+
+  // tay: bắp tay to, ống tay xắn, nắm tay lớn
+  const shY = .14 + torH * .86, shX = .27 * w + .04;
+  const sleeveM = L.topT === 'tank' ? skin : (jkM && L.topT !== 'vest') ? jkM : topM;
+  const longS = ['shirt', 'jacket', 'coat'].includes(L.topT) || !!jkM && L.topT !== 'vest';
+  const r = .07 * (1 + (w - 1) * .7);
+  const A = [-1, 1].map((s) => {
+    const up = new THREE.Group(); up.position.set(s * shX, shY, 0); body.add(up);
+    add(new THREE.IcosahedronGeometry(r * 1.35, 0).scale(1, .85, 1), sleeveM, up, s * .01, .01);
+    add(cyl(r * 1.05, r * .9, .26, 5), L.topT === 'tank' ? skin : sleeveM, up, 0, -.13);
+    if (!longS && L.topT !== 'tank') add(cyl(r * 1.18, r * 1.12, .05, 5), mat(dk(L.top, .85)), up, 0, -.08); // gấu tay xắn
+    const lo = new THREE.Group(); lo.position.y = -.26; up.add(lo);
+    add(cyl(r * .92, r * .8, .22, 5), longS ? sleeveM : skin, lo, 0, -.11);
+    if (longS) add(cyl(r * 1.0, r * 1.0, .045, 5), mat(dk(jkM ? L.jk : L.top, .75)), lo, 0, -.2);
+    if (acc.wrist) add(cyl(r * .95, r * .95, .04, 5), mat(acc.wrist), lo, 0, -.2);
+    if (acc.watch && s < 0) add(cyl(r * .95, r * .95, .035, 6), mat('#c9a23a', 'metal'), lo, 0, -.2);
+    add(chunk(.11, .12, .1, .8), skin, lo, 0, -.28);
+    return { up, lo };
+  });
+  // chân: ống quần rộng, xoè gấu, cổ chân bó, giày to đế sáng; đứng dạng chân
+  const lr = .09 * (1 + (w - 1) * .6);
+  const Lg = [-1, 1].map((s) => {
+    const th = new THREE.Group(); th.position.set(s * .1 * w, .03, 0); body.add(th);
+    const tw = new THREE.Group(); tw.rotation.z = s * .07; th.add(tw);
+    add(cyl(lr * 1.1, lr, legLen * .5, 5), pantsM, tw, 0, -legLen * .25);
+    const kn = new THREE.Group(); kn.position.y = -legLen * .5; tw.add(kn);
+    if (L.shorts) { add(cyl(lr * 1.2, lr * 1.25, legLen * .16, 5), pantsM, tw, 0, -legLen * .42); add(cyl(lr * .75, lr * .65, legLen * .44, 5), skin, kn, 0, -legLen * .22); }
+    else { add(cyl(lr * 1.0, lr * 1.22, legLen * .36, 5), pantsM, kn, 0, -legLen * .18); add(cyl(lr * .7, lr * .7, legLen * .1, 5), mat(dk(L.pants, .7)), kn, 0, -legLen * .41); }
+    add(chunk(.15, .09, .25, .72).translate(0, .01, .05), shoeM, kn, 0, -legLen * .5 + .045);
+    add(box(.15, .025, .25).translate(0, 0, .05), soleM, kn, 0, -legLen * .5 + .0125);
+    return { th, kn };
+  });
+  if (L.skirt) add(cyl(.2 * w, .3 * w, .38, 7), mat(L.skirt === true ? L.pants : L.skirt), body, 0, -.1);
+  return { g, body, head, A, Lg, top: legLen + .14 + torH + .5 };
+}
