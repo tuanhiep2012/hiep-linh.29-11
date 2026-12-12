@@ -22,7 +22,7 @@
 - [x] **Phong cách đồ hoạ** – chốt **low-poly tranh vẽ** sau trang thử 6 kiểu; bảng màu chung 32 màu; đồ nhận diện cho 43 người (GDD §16).
 - [x] **Hồ sơ nhân vật** (chờ duyệt, 43 người, mô hình low-poly tranh vẽ 3D) – `thiet-ke/NHAN_VAT.md`: ngoại hình (màu áo theo bảng 32 màu, tóc, phụ kiện, đồ nhận diện), tính cách, chỉ số, tài trong trận, chiêu đôi, câu ra sân, câu thoại trong trận; phản diện và công an.
 - [x] **Bộ vật dụng** (chờ duyệt, 60 mô hình low-poly tranh vẽ 3D) – `thiet-ke/VAT_DUNG.md` + trang xem `thiet-ke/vat-dung/`: 10 xe của đoàn (Wave, Dream, Cub, ba gác, xe đạp điện, xe số, mô tô, xe ga, thuyền ông Năm, xe tải Đất Vàng), vật trong trận (đẩy vào / đá đổ), đồ trong túi (đồ ăn, phụ tùng, đặc sản, bằng chứng), bày trí cảnh 4 vùng.
-- [ ] **Kịch bản thoại đầy đủ** – `thiet-ke/THOAI.md`: toàn bộ thoại nhiệm vụ chính/phụ, dân, trò chuyện trên xe, đêm cắm trại, cắt cảnh.
+- [ ] **Kịch bản thoại đầy đủ** *(viết từng chặng; phần 1 Mở đầu + Đường 1 + Làng Bến Đò xong, chờ duyệt giọng văn)* – `thiet-ke/THOAI.md`: toàn bộ thoại nhiệm vụ chính/phụ, dân, trò chuyện trên xe, đêm cắm trại, cắt cảnh.
 - **Duyệt:** bạn đọc 5 tài liệu, góp ý, mình sửa.
 
 ## GĐ 2 – Nền móng + 3 bản thử lõi
