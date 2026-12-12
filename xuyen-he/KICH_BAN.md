@@ -112,7 +112,7 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 **Nhiệm vụ mở đầu:**
 - Chính: Giúp cô Hạnh dán lại bảng tin khu trọ (biết tên Đất Vàng); chuẩn bị xe (bugi, xăng).
 - Phụ: Shipper Quân bị giật hàng ở hẻm → đánh 3 tên (Quân nhớ ơn, sẽ gặp lại ở Chặng 4).
-- Phụ: **"Thuốc cho bà Tư"** – chị Nga (y sĩ trạm y tế phường) nhờ mang thuốc huyết áp lên tầng 4 dãy trọ cũ cho bà Tư (tầng dưới bị dán giấy giải toả). Xong → mở **Trạm y tế phường**: hồi máu cả đoàn miễn phí, một lần mỗi ngày.
+- Phụ: **"Thuốc cho bà Chín"** – chị Nga (y sĩ trạm y tế phường) nhờ mang thuốc huyết áp lên tầng 4 dãy trọ cũ cho bà Chín (tầng dưới bị dán giấy giải toả). Xong → mở **Trạm y tế phường**: hồi máu cả đoàn miễn phí, một lần mỗi ngày.
 
 > **Đoàn xe khi rời phố:** Phong (Wave), Khải (Dream). **2 người.**
 

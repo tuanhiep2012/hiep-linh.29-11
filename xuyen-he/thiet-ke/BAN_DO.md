@@ -94,7 +94,7 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Trận | 154 | 36 | Tỉ thí Khải (trận hướng dẫn) | Cảnh 1.3 |
 | Nhân vật | 94 | 44 | Quán trà đá cô Hạnh · chú Toàn | Cảnh 1.4, 5.4b |
 | Trận | 62 | 92 | Hẻm vòng – cứu Quân | Mở đầu |
-| Trạm / nghỉ | 120 | 56 | Trạm y tế phường – chị Nga (hồi máu cả đoàn, 1 lần/ngày) | "Thuốc cho bà Tư" |
+| Trạm / nghỉ | 120 | 56 | Trạm y tế phường – chị Nga (hồi máu cả đoàn, 1 lần/ngày) | "Thuốc cho bà Chín" |
 | Cắt cảnh | 90 | 15 | Máy xúc đầu hẻm | CS Về lại phố |
 | Nhân vật | 76 | 70 | Sân khu trọ – Trang, căn cứ đoàn | Cảnh 5.1 |
 | Trận | 30 | 60 | Chợ đêm – Tuấn (tay đôi / trận) | Cảnh 5.3 |

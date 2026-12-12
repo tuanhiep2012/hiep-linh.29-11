@@ -154,6 +154,7 @@ export function buildPaint(L) {
   if (acc.scarf) { const c = mat(acc.scarf, 'stripe|' + dk(acc.scarf, .6)); add(cyl(.145, .175, .07, 6), c, body, 0, .14 + torH + .0); add(cyl(.13, .16, .06, 6), c, body, 0, .14 + torH + .055).rotation.y = .4; add(box(.075, .22, .03), c, body, .07, .14 + torH * .78, .2).rotation.z = .15; add(box(.07, .16, .03), c, body, .02, .14 + torH * .82, .21).rotation.z = -.2; }
   if (acc.towel) { const c = mat(acc.towel); add(cyl(.14, .17, .06, 6), c, body, 0, .14 + torH + .01); for (const s2 of [-1, 1]) add(box(.08, .2, .03), c, body, s2 * .1, .14 + torH * .8, .2); }
   if (acc.chain) add(new THREE.TorusGeometry(.09, .01, 3, 8).rotateX(Math.PI / 2 - .5), mat(acc.chain === true ? '#e8d070' : acc.chain, 'metal'), body, 0, .14 + torH * .9, .06);
+  if (acc.stetho) { const c = mat('#3a3a40', 'leather'); add(new THREE.TorusGeometry(.13, .012, 3, 10).rotateX(Math.PI / 2 - .45), c, body, 0, .14 + torH * .9, .05); for (const sx of [-1, 1]) add(box(.018, torH * .32, .018), c, body, sx * .1, .14 + torH * .62, fz + .01); add(cyl(.03, .03, .015, 8).rotateX(Math.PI / 2), mat('#c8ccd0', 'metal'), body, .1, .14 + torH * .44, fz + .02); }
   if (acc.apron) add(box(.3 * w, .4, .02), mat(acc.apron), body, 0, -.05, .2 * w * zs);
 
   // đầu: khối vát, hàm vuông, mắt xếch
@@ -228,6 +229,7 @@ export function buildPaint(L) {
   if (acc.nonla) add(new THREE.ConeGeometry(.38, .2, 8), mat('#d8c48a', 'leather'), head, 0, ht + .02, 0);
   if (acc.glasses) for (const s of [-1, 1]) add(new THREE.TorusGeometry(.035, .008, 3, 6), mat('#1a1a1a', 'metal'), head, s * .068, ey, .16, 0);
   if (acc.mustache) add(box(.11, .025, .03), mat(dk(L.hair, .6), 'hair'), head, 0, .06 + headH * .3, .155);
+  if (acc.mask) { add(box(.2, .07, .05), mat('#a8d8e8'), head, 0, .085, .14); for (const sx of [-1, 1]) add(box(.012, .012, .14), mat('#f2ede0'), head, sx * .15, .12, .06); }
   if (acc.beard) add(chunk(.24, .11, .1, .8), mat(dk(L.hair, .8), 'hair'), head, 0, .1, .12);
   if (acc.scar) add(box(.01, .07, .01), mat('#a0504a', 'skin'), head, .09, ey + .03, .16, 0).rotation.z = .3;
 

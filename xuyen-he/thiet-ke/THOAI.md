@@ -216,19 +216,19 @@
 - **"Ừ. Lần sau mày đi đường lớn ấy."** → **Quân:** Đường lớn tắc lắm anh ơi. Thôi em đi đây! ⟨cờ: cuu_quan⟩
 - **"Mày lưu số tao đi."** → **Quân:** Dạ! *(bấm bấm)* Em lưu "Anh Cứu Bữa Nay". ⟨cờ: cuu_quan⟩ ⟨cờ: so_quan⟩ *(Quân nhắn tin 1 lần ở Đường 2)*
 
-### Nhiệm vụ phụ – "Thuốc cho bà Tư" (trạm y tế phường)
+### Nhiệm vụ phụ – "Thuốc cho bà Chín" (trạm y tế phường)
 *(Trạm y tế phường ở hẻm ngang, cách khu trọ một đoạn: nhà ống hai tầng sơn trắng, biển xanh chữ thập đỏ, hàng ghế chờ inox. Chị Nga – y sĩ trạm – vừa tiêm cho một em bé vừa nghe điện thoại.)*
 > **Chị Nga:** Vâng, vâng, cháu biết rồi bác ơi, nhưng trạm có mỗi cháu, cháu không bỏ đi được… *(cúp máy, thở dài)*
 > **Chị Nga:** Hai đứa là sinh viên khu trọ cô Hạnh à? Giúp chị một việc được không?
-> **Chị Nga:** Bà Tư ở tầng 4 dãy trọ cũ hết thuốc huyết áp. Thang bộ dốc, bà không xuống được, chị thì không đi được.
+> **Chị Nga:** Bà Chín ở tầng 4 dãy trọ cũ hết thuốc huyết áp. Thang bộ dốc, bà không xuống được, chị thì không đi được.
 ▸ Chọn
 - **"Chị đưa thuốc đây, em mang lên."** → **Chị Nga:** Ngoan. Mỗi sáng một viên, nhắc bà uống sau ăn nhé. · **Khải:** Tầng 4 à… mày leo, tao canh xe.
 - **"Sao bà không chuyển xuống tầng dưới ạ?"** → **Chị Nga:** Tầng dưới người ta dán giấy giải toả rồi, chủ nhà không dám cho thuê nữa. Thôi, mang giúp chị lên. QM +2
-*(Leo thang bộ dãy trọ cũ. Hành lang dán chồng tờ giải toả. Bà Tư ngồi bên cửa sổ, quạt nan.)*
-> **Bà Tư:** Thuốc của cái Nga à? Cái con bé ấy, ngày nào cũng gọi điện hỏi bà ăn chưa.
-> **Bà Tư:** Cháu ngồi đây uống cốc nước đã. Leo bốn tầng mặt đỏ như gấc.
+*(Leo thang bộ dãy trọ cũ. Hành lang dán chồng tờ giải toả. Bà Chín ngồi bên cửa sổ, quạt nan.)*
+> **Bà Chín:** Thuốc của cái Nga à? Cái con bé ấy, ngày nào cũng gọi điện hỏi bà ăn chưa.
+> **Bà Chín:** Cháu ngồi đây uống cốc nước đã. Leo bốn tầng mặt đỏ như gấc.
 > **Phong:** Cháu không sao ạ. Bà uống thuốc sau bữa sáng, chị Nga dặn thế ạ.
-> **Bà Tư:** Ừ. Bà ở đây ba mươi năm rồi. Giờ chúng nó bảo đi, bà biết đi đâu?
+> **Bà Chín:** Ừ. Bà ở đây ba mươi năm rồi. Giờ chúng nó bảo đi, bà biết đi đâu?
 > **Phong:** Bà cứ ở đây ạ. Chưa ai ký thì chưa ai được đuổi bà.
 *(Quay lại trạm.)*
 > **Chị Nga:** Bà uống chưa? Tốt quá. Cảm ơn hai đứa.

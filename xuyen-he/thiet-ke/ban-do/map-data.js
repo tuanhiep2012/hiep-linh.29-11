@@ -29,7 +29,7 @@ const MAPS = {
       { t: 'F', x: 154, z: 36, n: 'Tỉ thí Khải (trận hướng dẫn)', k: 'Cảnh 1.3' },
       { t: 'N', x: 94, z: 44, n: 'Quán trà đá cô Hạnh · chú Toàn', k: 'Cảnh 1.4, 5.4b' },
       { t: 'F', x: 62, z: 92, n: 'Hẻm vòng – cứu Quân', k: 'Mở đầu' },
-      { t: 'S', x: 120, z: 56, n: 'Trạm y tế phường – chị Nga (hồi máu cả đoàn, 1 lần/ngày)', k: '"Thuốc cho bà Tư"' },
+      { t: 'S', x: 120, z: 56, n: 'Trạm y tế phường – chị Nga (hồi máu cả đoàn, 1 lần/ngày)', k: '"Thuốc cho bà Chín"' },
       { t: 'C', x: 90, z: 15, n: 'Máy xúc đầu hẻm', k: 'CS Về lại phố' },
       { t: 'N', x: 76, z: 70, n: 'Sân khu trọ – Trang, căn cứ đoàn', k: 'Cảnh 5.1' },
       { t: 'F', x: 30, z: 60, n: 'Chợ đêm – Tuấn (tay đôi / trận)', k: 'Cảnh 5.3' },

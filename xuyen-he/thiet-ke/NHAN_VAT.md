@@ -648,6 +648,42 @@ Phố — Chủ tịch Tập đoàn V. Xử lý pháp lý ở 5.7, mở rộng Q
 Ngoại hình: Tóc hoa râm, vest xanh đen, cà vạt xanh, dáng thẳng như Long. · Bảng màu: Da Da hồng · Tóc Xám bạc · Áo Kem · Khoác Đen · Quần Đen · Giày Đen · cà vạt Navy  
 Câu: "Bố sai khi chỉ nhìn con là đứa phá phách."
 
+### Chị Nga
+
+Phố — Y sĩ trạm y tế phường, trực một mình. Nhờ đoàn mang thuốc cho bà Chín ("Thuốc cho bà Chín"), mở Trạm y tế phường – hồi máu cả đoàn mỗi ngày một lần.  
+Ngoại hình: Trẻ, tóc buộc đuôi ngựa, blouse trắng, ống nghe quàng cổ, khẩu trang kéo xuống cằm, giày trắng. · Bảng màu: Da Da sáng · Tóc Đen · Áo Kem · Khoác Kem · Quần Xanh xám · Giày Kem  
+Câu: "Đánh nhau thì đừng, nhưng chị biết là kiểu gì các em cũng đánh."
+
+### Cô Mận
+
+Làng Bến Đò — Y sĩ trạm y tế xã, cả xã có mỗi cô với cái tủ thuốc. Mở Trạm y tế xã sau "Cụ Đồ say nắng"; từng gặp Tùng vào xin thuốc đau đầu.  
+Ngoại hình: Trung niên, người tròn, búi tóc, blouse trắng khoác ngoài áo cánh hoa, dép, túi thuốc đỏ bên hông. · Bảng màu: Da Da vừa · Tóc Nâu đen · Áo Kem · Khoác Kem · Quần Xám đậm · Giày Xám nâu  
+Câu: "Cô không hỏi, cô băng."
+
+### Bà Chín
+
+Phố — Bà cụ ở tầng 4 dãy trọ cũ ba mươi năm, huyết áp cao, không xuống được thang bộ. Tầng dưới đã bị dán giấy giải toả.  
+Ngoại hình: Bà cụ nhỏ người, tóc bạc búi, áo cánh tím hoa nhỏ. · Bảng màu: Da Da hồng · Tóc Tóc bạc · Áo Tím nhạt · Quần Đen · Giày Xám nâu  
+Câu: "Bà ở đây ba mươi năm rồi. Giờ chúng nó bảo đi, bà biết đi đâu?"
+
+### Cụ Đồ
+
+Làng Bến Đò — Cụ già làng, nhà bị đốt rơm. Say nắng ngoài đồng, được Phong cõng về trạm. Nhân chứng thấy can dầu xanh.  
+Ngoại hình: Ông cụ gầy, đầu hói, râu bạc dài, kính lão, áo cánh trắng, quần nâu, nón lá. · Bảng màu: Da Da bánh mật · Tóc Kem · Áo Kem · Quần Nâu da · Giày Xám nâu  
+Câu: "Mắt cụ kém chứ chưa mù."
+
+### Bà cụ đầu cầu
+
+Đường 1 (cầu Bãi Sậy) — Bán nước vối, ngô luộc ở quán đầu cầu. Nấu nước cho thợ V làm cầu nửa năm; không bán vườn cho Đất Vàng. Kể thấy xe tải vàng chở thanh niên đi Bến Đò.  
+Ngoại hình: Bà cụ áo nâu, nón lá, khăn vắt vai, ngồi cạnh nồi ngô. · Bảng màu: Da Da bánh mật · Tóc Tóc bạc · Áo Nâu da · Quần Đen · Giày Xám nâu  
+Câu: "Từ ngày có cầu bà mới mở được quán đấy."
+
+### Chú Bình
+
+Phố (hàng xóm nhà Phong) — Hàng xóm, khuân xi măng ở cảnh 1.1 (hướng dẫn), cho Phong can xăng thừa.  
+Ngoại hình: Trung niên bụng phệ, áo ba lỗ trắng dính bụi xi măng, khăn mặt vắt cổ, quần lính. · Bảng màu: Da Da vừa · Tóc Xám đậm · Áo Kem · Quần Xanh lính · Giày Xám nâu · khăn vắt vai Xanh xám  
+Câu: "Chú không lấy tiền đâu, lấy tiền thì chú thành người xấu à."
+
 ## 8. Công an
 
 ### Chú Toàn
