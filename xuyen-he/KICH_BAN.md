@@ -399,7 +399,7 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 **Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
 
 - **Sự cố:** mưa giông đêm trên quốc lộ, cả đoàn trú dưới mái trạm cân · xích xe Minh tuột → Hùng sửa · Long rồ ga chạy trước rồi phải quay lại vì lạc.
-- **Trạm dừng:** *Quán cơm bụi 24 giờ* – cả đoàn 11 người ăn chung một mâm; nhận **gạo và cá khô Ông Năm gửi** cho trận cuối. (Cảnh lắng: cả đoàn đếm lại 3 mảnh bằng chứng đã có.)
+- **Trạm dừng:** *Quán cơm bụi 24 giờ* – chủ quán đổi một mâm cơm lấy chè Bản Mây và cá khô; cả đoàn **góp đồ trong túi** (xôi Bà Sáu còn sót, cơm lam, bánh căn Cô Út) bày thêm vào mâm, 11 người ăn chung. Nhận **gạo và cá khô Ông Năm gửi** cho trận cuối. (Cảnh lắng: cả đoàn đếm lại 3 mảnh bằng chứng đã có.)
 - **Trò chuyện trên xe:** Phong – Long (vì sao Long bỏ nhà đi; cuối cuộc nói chuyện Long dừng xe bên đường, **gọi điện cho bố** lần đầu sau ba tháng: *"Bố. Con cần bố giúp một việc. Việc tử tế."*); Phong – Hải (Hải sợ lên phố); Phong – Minh (Minh kể kế hoạch đột nhập); Phong – Khải (bảng đếm đang hoà).
 
 ### 🎬 CS – Về lại phố
@@ -648,7 +648,7 @@ Tất cả cắt cảnh dùng **camera động trong game** (nhân vật voxel, 
 | **Đánh nhau** | Xem mục 7: tay không như Bá Vương + phối hợp đồng đội + đòn môi trường; quy mô tăng dần ~30 → 200. |
 | **Đoàn xe** | Đoàn đông dần, có người đèo nhau: 2 người/2 xe → 5/4 → 8/6 → 11/8 (+Tùng). Mỗi đồng đội có 1 tài đánh + 1 tài đi đường (Khoa đọc bản đồ, A Páo lối tắt núi, Hải đường biển, Quân hẻm phố, Minh camera/máy tính). |
 | **Xe Wave & đường đi** | Xăng, độ hỏng, phụ tùng. 4 quãng đường lái được (3–5 phút): sự cố xe/thời tiết, trạm dừng chân, trò chuyện trên xe (chọn người ngồi sau). Không đánh nhau trên đường. Đua đèo ở Chặng 2. |
-| **Không tiền – "Quý mến"** | Mỗi vùng có chỉ số Quý mến, tăng khi làm việc vặt/giúp dân. Đổi lấy xăng, chỗ ngủ, tin tức, tiếp tế, và số viện binh ở trận cuối. |
+| **Không tiền – "Quý mến" + đổi đồ** | Mỗi vùng có chỉ số Quý mến, tăng khi làm việc vặt/giúp dân; mở chỗ ngủ, tin tức, người chịu đổi đồ, tiếp tế, và số viện binh ở trận cuối. **Túi đồ chung** của đoàn (đồ ăn, xăng dự trữ, phụ tùng, đặc sản); đặc sản vùng này đổi được nhiều thứ ở vùng khác. |
 | **Người ở lại** | Gửi tin (báo động bọn Đất Vàng di chuyển), gửi đồ (phụ tùng, gạo, cá khô) tới trạm xe khách; kéo lên phố ở Đại chiến khu trọ. |
 | **Bảng manh mối** | Ghép manh mối từng vùng → mở đường tới trùm vùng. Bản gốc chứng cứ do công an xã giữ, Phong mang ảnh chụp/bản sao; két hồ sơ ở phố là mảnh cuối để giải oan Tùng. |
 | **Nhật ký ảnh** | Mở ở Chặng 2 (Mai). ~8 cảnh đẹp mỗi vùng + ảnh đoạn kết. Chụp đủ mở thêm cảnh với Mai. |

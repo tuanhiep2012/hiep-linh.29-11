@@ -187,13 +187,35 @@ Mỗi cấp: Máu +6%, Lực/Tốc/Lì +4% (Phong +5%). Đồng đội lên cấ
 
 | Mốc | Mở |
 |---|---|
-| 20 | Chỗ ngủ miễn phí, đổ xăng ở vùng |
-| 40 | Tin tức (manh mối phụ), chỗ sửa xe |
-| 60 | Tiếp tế gửi theo trên đường (phụ tùng, đồ ăn hồi máu) |
+| 20 | Chỗ ngủ, vài người trong vùng chịu đổi đồ |
+| 40 | Tin tức (manh mối phụ), chỗ sửa xe, tỷ lệ đổi đồ tốt hơn |
+| 60 | Tiếp tế gửi theo trên đường (phụ tùng, đồ ăn), mở người đổi món hiếm |
 | 80 | Viện binh ở trận cuối đủ người |
 | 100 | Ảnh đoạn kết của vùng đầy đủ + cảnh thêm |
 
 - **Viện binh trận cuối:** số người của đợt = `Quý mến/100 × tối đa đợt` (tối thiểu: trùm trẻ tự đến một mình).
+
+### 6.1 Túi đồ của đoàn
+Một túi chung cho cả đoàn, xem ở trang **Túi đồ** trong Nhật ký. Có giới hạn theo xe: mỗi xe chở thêm 6 ô (xe ba gác của Hùng +12, mô tô của Long +4).
+
+| Nhóm | Ví dụ | Dùng để |
+|---|---|---|
+| **Đồ ăn** | Xôi Bà Sáu, bánh chưng, cơm lam, cá khô, bánh căn, cháo | Hồi máu ngoài trận (cả đoàn), mang vào trận tối đa 3 món (bấm hồi máu Phong) |
+| **Xăng dự trữ** | Can xăng 1 lít | Đổ khi hết xăng giữa đường |
+| **Phụ tùng** | Bugi, săm, xích, má phanh, bộ đồ nghề | Sửa xe, sửa thuyền ông Năm |
+| **Đặc sản đổi chác** | Gạo, chè Bản Mây, thổ cẩm, mật ong rừng, nước mắm, cá khô | Đổi lấy thứ khác ở vùng khác |
+| **Đồ cốt truyện** | Sổ chấm công (ảnh), nắp ống kính, phiếu xe tải… | Không đổi, không mất; hiện ở bảng manh mối |
+
+### 6.2 Đổi đồ (thay cho mua bán)
+- Không có tiền. Muốn có thứ gì thì **làm việc vặt để được tặng** hoặc **đổi bằng đồ đang có**.
+- **Đặc sản vùng này quý ở vùng khác:** chè Bản Mây đổi được nhiều xăng ở biển; cá khô Bãi Gió được quý ở phố; gạo làng quý trên núi. Người chơi có lý do mang đồ theo suốt hành trình.
+- **Mỗi người đổi đồ có danh sách riêng** (ví dụ cây xăng ven biển: nhận chè, cá khô, phụ tùng; đổi ra xăng, can xăng, săm). Tỷ lệ đổi tốt hơn khi Quý mến vùng cao.
+- **Quý mến mở người đổi đồ:** Quý mến càng cao, càng nhiều người trong vùng chịu đổi và đổi món hiếm (lốp gai, bình xăng lớn).
+- Hội thoại đổi đồ ngắn, có giọng từng người (*Bà Sáu: "Chè trên núi à? Đưa đây, bà cho hẳn ba gói xôi."*).
+
+### 6.3 Áp lực đi đường
+- Hết xăng, hết đồ ăn, hết phụ tùng giữa quãng đường là chuyện có thể xảy ra → phải xoay: đẩy xe, Vy chạy đi gọi giúp, đổi đồ với người đi đường.
+- Không bao giờ kẹt hẳn: trạm dừng luôn có ít nhất một việc vặt đổi được xăng.
 
 ---
 
@@ -207,13 +229,13 @@ Mỗi cấp: Máu +6%, Lực/Tốc/Lì +4% (Phong +5%). Đồng đội lên cấ
 | **Phụ tùng** | Bugi, săm, xích, má phanh. Nhặt, được tặng, tiếp tế |
 
 - **Sửa xe:** mini-game ngắn (chọn đúng phụ tùng, bấm theo nhịp), 10–20 giây.
-- **Đổ xăng:** không tiền – đổi bằng việc vặt ở cây xăng / trạm, hoặc Quý mến vùng ≥ 20.
+- **Đổ xăng:** không tiền – làm việc vặt ở cây xăng / trạm, hoặc **đổi đồ** (đặc sản, phụ tùng), hoặc dùng can xăng dự trữ trong túi đồ.
 - Nâng cấp (do người ở lại tặng): bình xăng lớn (Ông Bảy), lốp gai (Sấm), đèn pha (Long).
 
 ### Quãng đường
 - Bản đồ đường dài một chiều có rẽ ngắn, lái 3–5 phút. Đoàn xe chạy theo sau Phong (đội hình hàng dọc, có giãn).
 - **Sự cố** (2–3 mỗi quãng, đặt sẵn theo kịch bản + 1 ngẫu nhiên): thủng săm, hết xăng, nóng máy / nóng phanh, mưa (đường trơn, tầm nhìn giảm), đường lở (xuống dắt xe), xe đồng đội hỏng.
-- **Trạm dừng chân:** nói chuyện, sửa xe, đổ xăng, nhận tiếp tế, **đổi người ngồi sau** (chọn ai trò chuyện trên xe đoạn tới).
+- **Trạm dừng chân:** nói chuyện, sửa xe, đổ xăng, **đổi đồ**, nhận tiếp tế vào túi đồ, **đổi người ngồi sau** (chọn ai trò chuyện trên xe đoạn tới).
 - **Trò chuyện trên xe:** đoạn hội thoại chạy trong lúc lái, tăng thân thiết với người ngồi sau. Mỗi cặp có 1–3 đoạn theo quãng.
 - **Không đánh nhau trên đường.**
 - **Đua đèo** (Chặng 2): đường đua riêng, đối thủ AI, chạm vạch về trước là thắng.
@@ -275,6 +297,7 @@ Mỗi cấp: Máu +6%, Lực/Tốc/Lì +4% (Phong +5%). Đồng đội lên cấ
 |---|---|
 | Đoàn xe | Ảnh dán từng người, chỉ số, thân thiết, tài, chiêu đôi |
 | Chiêu | Gắn chiêu học được vào ô |
+| Túi đồ | Đồ ăn, xăng dự trữ, phụ tùng, đặc sản; chỗ trống theo số xe |
 | Nhiệm vụ | Danh sách chính / phụ theo vùng |
 | Manh mối | Bảng ghim ảnh nối dây đỏ |
 | Ảnh | Album nhật ký ảnh |
@@ -320,7 +343,7 @@ xuyen-he/game/
     ai/               – đồng đội, lính phe mình, địch theo bậc
     vehicle/          – xe, đoàn xe, sự cố, đua đèo
     cutscene/         – chạy kịch bản cắt cảnh, hộp thoại, màn ra sân
-    quest/            – nhiệm vụ, manh mối, Quý mến, cờ cốt truyện
+    quest/            – nhiệm vụ, manh mối, Quý mến, túi đồ, đổi đồ, cờ cốt truyện
     ui/               – HUD, Nhật ký phượt, menu
     audio/            – nhạc và tiếng động WebAudio
     data/             – nhân vật, chiêu, trận, thoại, cắt cảnh, bản đồ (thuần dữ liệu)
