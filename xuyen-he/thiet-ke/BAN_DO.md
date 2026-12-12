@@ -36,6 +36,7 @@
 | X | Lối ra |
 | K | Góc bí mật |
 | V | Việc nhỏ |
+| A | Quảng cáo (Đất Vàng: bị dân xé, bôi sau khi hạ trùm vùng · Tập đoàn V: giữ nguyên). Mô hình: `VAT_DUNG.md`, thoại: `THOAI.md` |
 
 ### Vật môi trường dùng trong trận (theo vùng)
 
@@ -115,6 +116,11 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Việc nhỏ | 24 | 76 | Việc nhỏ · dọn hàng chợ đêm → đồ ăn, Quý mến Trang |  |
 | Việc nhỏ | 112 | 8 | Việc nhỏ · bơm xe cho chú xe ôm → phụ tùng |  |
 | Việc nhỏ | 146 | 24 | Việc nhỏ · đá bóng với tụi nhỏ → XP, Quý mến Khải |  |
+| Quảng cáo | 84 | 26 | Quảng cáo · quầy tuyển thời vụ Đất Vàng có ô dù (cổng trường) | Cảnh 1.2 |
+| Quảng cáo | 114 | 30 | Quảng cáo · bảng Quỹ học bổng V (cổng trường) | Cảnh 1.2 |
+| Quảng cáo | 100 | 50 | Quảng cáo · thông báo giải toả + tờ rơi tuyển thời vụ trên cột điện trước quán trà đá | Cảnh 1.4 |
+| Quảng cáo | 70 | 64 | Quảng cáo · băng rôn Đất Vàng cổng khu trọ | Cảnh 1.4, 5.1 |
+| Quảng cáo | 148 | 104 | Quảng cáo · pano Tập đoàn V cạnh toà nhà Đất Vàng đang xây |  |
 
 ## 3. Làng Bến Đò (Chặng 1)
 
@@ -182,6 +188,11 @@ Làng đồng bằng. Đường đất vào từ phía tây, lõi làng (đình,
 | Việc nhỏ | 64 | 98 | Việc nhỏ · thả diều với Đại → ảnh, Quý mến Đại |  |
 | Việc nhỏ | 104 | 60 | Việc nhỏ · bắt cá mương → đồ ăn |  |
 | Việc nhỏ | 40 | 96 | Việc nhỏ · phơi rơm giúp bà con → gạo nếp (đặc sản) |  |
+| Quảng cáo | 10 | 36 | Quảng cáo · dây cờ đuôi nheo Đất Vàng đường vào làng | CS Đến làng |
+| Quảng cáo | 72 | 30 | Quảng cáo · băng rôn Đất Vàng đầu đình | Cảnh 2.2 |
+| Quảng cáo | 48 | 48 | Quảng cáo · quầy tuyển thời vụ ở chợ làng | Cảnh 2.1 |
+| Quảng cáo | 132 | 108 | Quảng cáo · biển tôn "Đất dự án – cấm xâm phạm" dọc bãi bồi | Cảnh 2.4 |
+| Quảng cáo | 128 | 128 | Quảng cáo · giấy giải toả trên tường nhà anh Lợi | Cảnh 2.4 |
 
 ## 4. Bản Mây (Chặng 2)
 
@@ -326,10 +337,14 @@ Quốc lộ ra ngoại thành, đồng lúa hai bên · ~3.2 km trong game · d�
 
 | % | Loại | Sự kiện |
 |---|---|---|
+| 12 | Quảng cáo | Pano Đất Vàng "Khu sinh thái Bến Đò – sắp khởi công" |
 | 18 | Sự cố | Nắng gắt, xe nóng máy – nghỉ dưới gốc cây |
 | 42 | Sự cố | Wave thủng săm giữa cánh đồng – dắt bộ |
-| 55 | Trạm | Quán nước bà cụ đầu cầu – vá săm, hỏi đường |
+| 52 | Quảng cáo | Biển công trình cầu Bãi Sậy – Tập đoàn V |
+| 55 | Trạm | Quán nước bà cụ đầu cầu – sửa quạt, hỏi đường |
+| 68 | Quảng cáo | Pano Tập đoàn V – Phong & Khải nói chuyện |
 | 70 | Trò chuyện | Phong – Khải: bãi sông, bảng đếm |
+| 85 | Quảng cáo | Dây cờ Đất Vàng đường vào làng |
 | 96 | Đích | Cắt cảnh đến làng |
 
 ### Đường 2 · Làng → Bản Mây

@@ -55,7 +55,7 @@ const CHARS = [
   look:{ h:1, w:1, skin:'#e0b08a', hair:'#141218', hs:'spiky', top:'#f2ede0', topT:'tee', pants:'#1f2a4a', shoes:'#f2ede0', acc:['band:#c8141d','wrist:#c8141d'], pat:'print:#c8141d', layer:['patch:#4f6b8a','tied:#c8141d'] },
   lookTxt:'Cao vừa, dáng gọn. Tóc đen dựng. Khăn đỏ buộc trán (dấu hiệu từ Bá Vương). Áo phông trắng đã ngả màu, quần bò sẫm, giày vải trắng lấm bùn dần theo chặng. Băng cổ tay đỏ.',
   pers:'Ít nói, làm nhiều. Lì, không chịu bỏ bạn. Hài kiểu khô, đáp một câu ngắn là xong. Ghét bắt nạt, ghét người lớn ỷ thế. Không bao giờ cầm vũ khí.',
-  speech:{ xh:'tao – mày với bạn cùng tuổi; em – anh/chị với người lớn; con – mẹ', catch:['"Đánh đúng người."','"Thế thì đi."','"Giờ thì có rồi."'], style:'Câu ngắn, ít cảm thán. Khi tức thì càng nói ít.' },
+  speech:{ xh:'tao – mày với bạn cùng tuổi; cháu – chú/cô/bác/ông/bà; em – anh/chị; con – bố mẹ', catch:['"Đánh đúng người."','"Thế thì đi."','"Giờ thì có rồi."'], style:'Câu ngắn, ít cảm thán. Khi tức thì càng nói ít.' },
   fight:{ st:[160,12,11,10], talent:'Toàn diện: combo 3 đòn, đá nặng, túm, đỡ/né; nộ Lốc Xoáy; tối thượng Bá Vương Xuyên Hè (mở sau đại chiến).', combo:'Chiêu đôi với mọi đồng đội (xem từng người).', ai:'Người chơi điều khiển.', road:'Lái Wave của bố – xe chậm nhưng bền, sửa được dọc đường.' },
   rel:[['Tùng','bạn thân nhất từ lớp 11'],['Khải','đối thủ cũ thành bạn, cà khịa bảng đếm'],['Long','đàn anh cũ, từng đánh bại ở sân thượng'],['Mai','chị khoá trên, dần thân'],['Mẹ Phong','sợ con đánh nhau, Phong nói dối "đi chơi"']],
   arc:'Đi tìm bạn → học cách dựa vào người khác. Mở đầu định đi một mình; cuối game đứng giữa 13 người và cả bốn vùng. Câu chốt ở đoạn kết: "Hè này đánh đúng người."',

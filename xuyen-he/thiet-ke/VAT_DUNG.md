@@ -78,6 +78,23 @@ Hiện ở trang Túi đồ và khi nhặt / được tặng. Mô hình nhỏ, x
 | **Ảnh gốc của Tùng** | Bằng chứng 3 · Biển | Ảnh Tùng chụp được, lấy lại ở Bãi Gió. Đưa Trung uý Đức xem thì đoàn được 3 ngày. | Thẻ nhớ máy ảnh trong túi nilon buộc chun. |
 | **Phiếu xuất hàng** | Cốt truyện (kho chè) | Manh mối: xe tải chở Tùng đi Bãi Gió. | Tờ phiếu gấp đôi, dấu đỏ, nét chữ xanh. |
 
+## Quảng cáo & băng rôn (10)
+
+Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) và Tập đoàn V (xanh lam, logo chữ V). Chữ in đủ dấu. Quảng cáo Đất Vàng bị dân xé, bôi sau khi hạ trùm vùng đó; của Tập đoàn V giữ nguyên.
+
+| Món | Của ai / ở đâu | Dùng làm gì | Tạo hình | Sau khi hạ trùm |
+|---|---|---|---|---|
+| **Băng rôn Đất Vàng** | Phố (cổng khu trọ), Làng (đầu đình), Núi, Biển | Bày trí. Phong – Khải bình luận khi đi qua lần đầu. | Băng vải cam 4 m căng giữa hai cột tre, viền xanh lá, logo bông lúa: "ĐẤT VÀNG – Gieo đất vàng – Gặt tương lai". | Rách đôi: nửa trái xệ, nửa phải rủ dọc cột, sơn đỏ gạch chéo "LỪA ĐẢO". |
+| **Pano Đất Vàng ven quốc lộ** | Đường 1 (12%), Đường 2, Đường 3 | Mốc đường. Pano Đường 1 ghi đúng tên làng sắp tới – Phong nhận ra manh mối. | Pano 5 × 2,4 m trên hai chân thép, tranh cánh đồng vàng, nhà sinh thái: "KHU SINH THÁI BẾN ĐÒ – SẮP KHỞI CÔNG", dải xanh "Nông nghiệp sạch · Khu sinh thái". | Sơn đỏ gạch chéo, chữ "LỪA ĐẢO" to giữa pano, vết bùn ném. |
+| **Tờ rơi tuyển thời vụ trên cột** | Phố (cột điện, cổng trường), Làng | Bày trí. Giống tờ rơi trong phòng Phong và ví Khải. | Tờ vàng khổ A3 dán chồng hai tờ: "ĐẤT VÀNG TUYỂN THỜI VỤ HÈ – BAO ĂN Ở – Lương tuần · Đi ngay – KÝ LÀ ĐI!", chân xé số điện thoại. | Bị bóc, còn mẩu đầu tờ dính cột, mảnh giấy rơi dưới chân. |
+| **Biển tôn "Đất dự án"** | Làng (bãi bồi), Núi (đồi chè), Biển (bãi Gió) | Đánh dấu đất công ty chiếm. Đứng gần: thoại dân. | Biển tôn trắng viền đỏ trên hai cọc gỗ: "ĐẤT DỰ ÁN – CẤM XÂM PHẠM – Công ty Đất Vàng". | Bị nhổ, nằm nghiêng dưới đất, cọc gãy, sơn đỏ "ĐẤT CỦA DÂN". |
+| **Thông báo giải toả trên tường** | Phố (khu trọ, chợ), Làng (nhà anh Lợi) | Việc cảnh 1.4: bóc 5 tờ giải toả trên bảng tin khu trọ. | Ba tờ A4 trắng dán lệch trên tường vôi vàng: "THÔNG BÁO – GIẢI TOẢ MẶT BẰNG", logo bông lúa, dấu tròn đỏ "ĐẤT VÀNG". | Bị xé, còn mép giấy; tường viết than "KHÔNG KÝ!". |
+| **Quầy tuyển thời vụ có ô dù** | Phố (cổng Bách Khoa, chợ), Làng (chợ) | Nơi người làm thời vụ ký hợp đồng. Bấm E: nhân viên mời ký – Phong từ chối. | Bàn gấp phủ băng xanh "ĐĂNG KÝ THỜI VỤ HÈ – Bao ăn ở · Ký là đi", ô dù cam xanh, hai ghế nhựa đỏ, standee "TUYỂN 500 BẠN TRẺ". | Bàn lật nghiêng, ô dù đổ, standee nằm sấp, sơn "LỪA ĐẢO". |
+| **Dây cờ đuôi nheo Đất Vàng** | Đường vào làng, chợ phiên Núi, cầu cảng Biển | Bày trí, báo hiệu đất công ty đã tới. | Dây cờ tam giác cam – xanh xen kẽ, logo bông lúa, căng giữa hai cột sắt 3,2 m. | Một cột bị kéo đổ, dây chùng, cờ rủ lộn xộn. |
+| **Pano Tập đoàn V** | Phố (cạnh toà nhà Đất Vàng đang xây), Đường 1 (68%) | Mốc đường. Phong – Khải trò chuyện về Tập đoàn V. | Pano xanh lam trên trụ bê tông, hình cầu vòm mờ, ô vuông chữ V trắng: "TẬP ĐOÀN V – Xây cầu nối mọi miền", dải trắng "Cầu · Đường · Công trình · Quỹ học bổng V". | Giữ nguyên |
+| **Biển công trình cầu Bãi Sậy** | Đường 1 (52%), đầu cầu cạnh quán bà cụ | Bày trí trạm dừng. Bà cụ kể V làm cầu. | Biển trắng đầu xanh trên khung thép: "BIỂN BÁO CÔNG TRÌNH – CẦU BÃI SẬY – Chủ đầu tư: TẬP ĐOÀN V", hai rào chắn sọc đỏ trắng, hai cọc tiêu. | Giữ nguyên |
+| **Bảng Quỹ học bổng V** | Phố (cổng Bách Khoa) | Bày trí cảnh 1.2. Sinh viên nhắc khi xem bản tin ở 1.4. | Bảng chữ A hai mặt: logo V, "QUỸ HỌC BỔNG V – Tiếp sức đến trường – Nhận hồ sơ tân sinh viên – Miễn học phí 4 năm". | Giữ nguyên |
+
 ## Bày trí cảnh (16)
 
 Đồ dựng cảnh theo 4 vùng: Phố, Làng, Núi, Biển. Khối lớn, ít chi tiết nhỏ.

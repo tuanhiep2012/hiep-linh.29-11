@@ -65,11 +65,11 @@ th{font-weight:600;color:var(--mute)}
 <main class="wrap" id="main"></main>
 <script src="map-data.js"></script>
 <script>
-const TYPES={C:['Cắt cảnh','#7a4fd6'],Q:['Nhiệm vụ','#1f8fd1'],F:['Trận','#e8401c'],B:['Trùm','#8a0f0f'],I:['Vào trong','#2a1d10'],N:['Nhân vật','#d98a00'],S:['Trạm / nghỉ','#2f8f4e'],P:['Chụp ảnh','#e0569b'],X:['Lối ra','#555'],K:['Góc bí mật','#0f9e9e'],V:['Việc nhỏ','#7f9c1a']};
+const TYPES={C:['Cắt cảnh','#7a4fd6'],Q:['Nhiệm vụ','#1f8fd1'],F:['Trận','#e8401c'],B:['Trùm','#8a0f0f'],I:['Vào trong','#2a1d10'],N:['Nhân vật','#d98a00'],S:['Trạm / nghỉ','#2f8f4e'],P:['Chụp ảnh','#e0569b'],X:['Lối ra','#555'],K:['Góc bí mật','#0f9e9e'],V:['Việc nhỏ','#7f9c1a'],A:['Quảng cáo','#f0a020']};
 const AREA={road:['#b9ad9c','Đường'],plaza:['#ead9b0','Sân / chợ'],build:['#d7b58f','Nhà cửa'],field:['#a8d47a','Ruộng / cỏ'],site:['#c9c2b6','Công trường'],water:['#6db4e0','Nước'],sand:['#f2dca0','Cát'],mud:['#8f7350','Bùn'],hill:['#8fb06a','Đồi dốc'],terrace:['#b7d86b','Ruộng bậc thang'],gorge:['#5a4a3a','Khe sâu'],tea:['#5f9e4a','Đồi chè'],pier:['#9a6b3f','Cầu cảng']};
 const LINE={road:'#8d8172',bridge:'#9a6b3f',dike:'#a39a8a'};
 const BAND={city:'#b9ad9c',field:'#a8d47a',river:'#6db4e0',hill:'#8fb06a',mist:'#c9d6d0',sand:'#f2dca0',sea:'#4a9bd0',night:'#2b3a5a'};
-const EVC={'Sự cố':'#e8401c','Trạm':'#2f8f4e','Trò chuyện':'#7a4fd6','Đích':'#2a1d10'};
+const EVC={'Sự cố':'#e8401c','Trạm':'#2f8f4e','Trò chuyện':'#7a4fd6','Đích':'#2a1d10','Quảng cáo':'#f0a020'};
 const tabs=[...Object.keys(MAPS).map(k=>[k,MAPS[k].n]),['roads','4 quãng đường'],['rules','Quy ước + trong nhà']];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

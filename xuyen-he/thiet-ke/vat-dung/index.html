@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bá Vương Xuyên Hè — Bộ vật dụng</title>
-<meta name="claude:search" content="Bá Vương Xuyên Hè bộ vật dụng low-poly tranh vẽ 3D xe Wave Dream ba gác mô tô thuyền vật trong trận đồ trong túi bày trí cảnh">
+<meta name="claude:search" content="Bá Vương Xuyên Hè bộ vật dụng low-poly tranh vẽ 3D xe Wave Dream ba gác mô tô thuyền quảng cáo băng rôn Đất Vàng Tập đoàn V vật trong trận đồ trong túi bày trí cảnh">
 <!-- Trang đăng kèm: painted.js, lowpoly.js, chars-data.js (từ ../nhan-vat) và three.module.js, three.core.js (từ game/lib), cùng thư mục với trang. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
@@ -47,12 +47,12 @@ main{padding:16px}
 <body>
 <header><div class="wrap">
 <h1>Bộ vật dụng</h1>
-<p>Bá Vương Xuyên Hè · GĐ1. Xe, vật trong trận, đồ trong túi và đồ bày cảnh, dựng cùng kiểu low-poly tranh vẽ với nhân vật (tô bóng 3 bậc, texture vẽ tay, bảng 32 màu). Kích thước theo mét; bật "So với Phong" để xem tỉ lệ.</p>
+<p>Bá Vương Xuyên Hè · GĐ1. Xe, vật trong trận, đồ trong túi, quảng cáo – băng rôn và đồ bày cảnh, dựng cùng kiểu low-poly tranh vẽ với nhân vật (tô bóng 3 bậc, texture vẽ tay, bảng 32 màu). Kích thước theo mét; bật "So với Phong" để xem tỉ lệ.</p>
 <nav id="tabs" role="tablist"></nav>
 </div></header>
 <main class="wrap"><div class="grid">
   <div class="card"><ul class="list" id="list"></ul></div>
-  <div><div class="stage" id="stage"><div class="tools"><button id="cmp" title="Đồ trong túi luôn xem riêng">So với Phong: bật</button><button id="spin">Tự xoay: bật</button></div><div class="hint">Kéo để xoay · lăn chuột để gần / xa</div></div></div>
+  <div><div class="stage" id="stage"><div class="tools"><button id="cmp" title="Đồ trong túi luôn xem riêng">So với Phong: bật</button><button id="hu" hidden>Sau khi hạ trùm: tắt</button><button id="spin">Tự xoay: bật</button></div><div class="hint">Kéo để xoay · lăn chuột để gần / xa</div></div></div>
   <div class="card info" id="info"></div>
 </div></main>
 <script src="chars-data.js"></script>
@@ -86,6 +86,7 @@ stage.addEventListener('pointermove', (e) => { if (!drag) return; rotY += (e.cli
 stage.addEventListener('pointerup', () => { drag = null; stage.style.cursor = ''; });
 stage.addEventListener('wheel', (e) => { e.preventDefault(); dist = Math.max(.3, Math.min(120, dist * (1 + Math.sign(e.deltaY) * .1))); }, { passive: false });
 $('#spin').onclick = () => { spin = !spin; $('#spin').textContent = 'Tự xoay: ' + (spin ? 'bật' : 'tắt'); };
+let hu = false; $('#hu').onclick = () => { hu = !hu; $('#hu').textContent = 'Sau khi hạ trùm: ' + (hu ? 'bật' : 'tắt'); render(); };
 $('#cmp').onclick = () => { cmp = !cmp; $('#cmp').textContent = 'So với Phong: ' + (cmp ? 'bật' : 'tắt'); render(); };
 function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(stage);
@@ -100,7 +101,7 @@ function addPhong(x) { if (!phong) phong = CHARS.find((c) => c.id === 'phong'); 
 function clear() { root.clear(); }
 function showOne(p) {
   clear();
-  const m = buildProp(p.id); root.add(m.g);
+  const m = buildProp(p.id, { hu }); root.add(m.g);
   let w = m.size.x, h = m.h, d = m.size.z;
   if (cmp && p.g !== 'tui') { const ph = addPhong(-(m.size.x / 2 + .55)); m.g.position.x = .25; w = m.size.x + 1.3; h = Math.max(h, ph.top); }
   root.position.set(0, 0, 0);
@@ -108,7 +109,7 @@ function showOne(p) {
 }
 function showAll(gid) {
   clear();
-  const items = PROPS.filter((p) => p.g === gid), ms = items.map((p) => { const m = buildProp(p.id); if (gid === 'xe') { m.g.rotation.y = Math.PI / 2; m.size.set(m.size.z, m.size.y, m.size.x); } return m; });
+  const items = PROPS.filter((p) => p.g === gid), ms = items.map((p) => { const m = buildProp(p.id, { hu }); if (gid === 'xe') { m.g.rotation.y = Math.PI / 2; m.size.set(m.size.z, m.size.y, m.size.x); } return m; });
   // xếp theo hàng: mỗi món chiếm đúng bề rộng của nó, xuống hàng khi quá rộng
   const gap = gid === 'tui' ? .12 : .5, area = ms.reduce((a, m) => a + (m.size.x + gap) * (m.size.z + gap), 0), rowW = Math.sqrt(area) * 1.7;
   const rows = [[]]; let x = 0;
@@ -142,6 +143,7 @@ $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { tab
 $('#list').onclick = (e) => { const li = e.target.closest('li'); if (li) { cur = li.dataset.id; render(); } };
 function render() {
   for (const b of $('#tabs').children) b.setAttribute('aria-selected', b.dataset.k === tab);
+  $('#hu').hidden = tab !== 'qc';
   const G = PROP_GROUPS.find((g) => g.id === tab), items = PROPS.filter((p) => p.g === tab);
   $('#list').innerHTML = `<li class="all" data-id="all" aria-current="${cur === 'all'}">▶ Xem cả nhóm</li>` + items.map((p) => `<li data-id="${p.id}" aria-current="${cur === p.id}">${esc(p.n)}${p.t ? `<small>${TACT[p.t][1]}</small>` : ''}</li>`).join('');
   if (cur === 'all') {
@@ -149,11 +151,11 @@ function render() {
     $('#info').innerHTML = `<h2>${esc(G.n)}</h2><p class="sub">${items.length} món</p><p>${esc(G.d)}</p>` + (tab === 'tran' ? '<h3>Cách dùng trong trận</h3><p><span class="tag day">Đẩy vào</span> đòn đẩy trúng địch gần vật → địch đập vào, ×1,5 sát thương, nằm 2 giây.</p><p><span class="tag do">Đá đổ</span> Phong đá vật → đè mọi địch trong vùng rơi, 40 sát thương.</p>' : '') + '<h3>Chọn một món ở danh sách để xem riêng.</h3>';
   } else {
     const p = PROPS.find((x) => x.id === cur); showOne(p);
-    $('#info').innerHTML = `<h2>${esc(p.n)}</h2><p class="sub">${esc(G.n)} · ${esc(p.o)}</p>${p.t ? `<span class="tag ${TACT[p.t][0]}">${TACT[p.t][1]}</span>` : ''}<h3>Dùng làm gì</h3><p>${esc(p.u)}</p><h3>Tạo hình</h3><p>${esc(p.d)}</p>`;
+    $('#info').innerHTML = `<h2>${esc(p.n)}</h2><p class="sub">${esc(G.n)} · ${esc(p.o)}</p>${p.t ? `<span class="tag ${TACT[p.t][0]}">${TACT[p.t][1]}</span>` : ''}<h3>Dùng làm gì</h3><p>${esc(p.u)}</p><h3>Tạo hình</h3><p>${esc(p.d)}</p>${p.g === 'qc' ? `<h3>Sau khi hạ trùm</h3><p>${esc(p.hu || 'Giữ nguyên – Tập đoàn V không dính tới Đất Vàng.')}</p>` : ''}`;
   }
 }
-render();
-window.__vd = { tab: (k, id = 'all') => { tab = k; cur = id; render(); }, cmp: (v) => { cmp = v; render(); }, spin: (v) => { spin = v; }, rot: (y, x) => { rotY = y; if (x !== undefined) rotX = x; }, zoom: (k) => { dist *= k; } };
+document.fonts.ready.then(render, render);
+window.__vd = { hu: (v) => { hu = v; $('#hu').textContent = 'Sau khi hạ trùm: ' + (hu ? 'bật' : 'tắt'); render(); }, tab: (k, id = 'all') => { tab = k; cur = id; render(); }, cmp: (v) => { cmp = v; render(); }, spin: (v) => { spin = v; }, rot: (y, x) => { rotY = y; if (x !== undefined) rotX = x; }, zoom: (k) => { dist *= k; } };
 </script>
 </body>
 </html>

@@ -21,6 +21,17 @@
 | Bãi Gió | Bà Tư Cảng, Cường Mập, Sáu Lò | Ép ngư dân dời bến làm resort, mua chuộc chủ vựa |
 | Phố Bách Khoa | Luật sư Khang, Bò Tót, **Ông Cả Hổ** | Giấy tờ giả, giải toả khu trọ sinh viên |
 
+**Hai công ty (nhận diện):**
+| | Công ty Đất Vàng | Tập đoàn V |
+|---|---|---|
+| Là gì | Mới nổi 2 năm, tự nhận "nông nghiệp sạch, khu sinh thái". Mua đất khắp nơi (ruộng ven sông, đồi chè, bãi biển), tuyển thời vụ hè ồ ạt | Tập đoàn đa ngành lâu năm: xây cầu, làm đường, công trình; có Quỹ học bổng V. Tiếng tốt |
+| Màu, logo | Cam vàng + xanh lá; bông lúa vàng trong vòng tròn xanh | Xanh lam đậm; ô vuông chữ V trắng |
+| Khẩu hiệu | "Gieo đất vàng – Gặt tương lai" · "Nông nghiệp sạch · Khu sinh thái" · tờ rơi "Bao ăn ở – Ký là đi!" | "Xây cầu nối mọi miền" · "Tiếp sức đến trường" |
+| Quảng cáo trong game | Băng rôn, pano ven quốc lộ, tờ rơi trên cột, biển tôn "Đất dự án – cấm xâm phạm", giấy giải toả, quầy tuyển có ô dù, dây cờ đuôi nheo. **Bị dân xé, bôi, nhổ sau khi hạ trùm vùng đó** | Pano, biển công trình cầu, bảng Quỹ học bổng. Giữ nguyên |
+| Người chơi biết lúc nào | Cảnh 1.4: quảng cáo TV + cả quán bàn tán | Cảnh 1.4: bản tin TV (V từ chối một đối tác; con trai Chủ tịch bỏ nhà 3 tháng) · Đường 1: cầu Bãi Sậy, pano V |
+
+Thoại đầy đủ, chữ trên từng biển: `thiet-ke/THOAI.md` mục "Quảng cáo & băng rôn". Mô hình: `thiet-ke/VAT_DUNG.md`. Vị trí: `thiet-ke/BAN_DO.md` (loại điểm A).
+
 **Bằng chứng (4 mảnh):** Sổ chấm công (làng) · Xấp giấy ủy quyền giả (núi) · Ảnh gốc của Tùng (biển) · Két hồ sơ gốc + hoá đơn máy ảnh (phố).
 Bản gốc 3 mảnh đầu do **công an xã từng vùng giữ và lập biên bản**; Phong mang theo ảnh chụp/bản sao. Cuối game luật sư Tập đoàn V gom biên bản 3 xã + ảnh gốc + két hồ sơ thành một bộ hồ sơ hoàn chỉnh.
 
@@ -84,7 +95,7 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 > **Khải** *(ngồi bệt)*: Vẫn lì như hồi đó. Thôi, tao khao trà đá.
 
 ### Cảnh 1.4 – Quán trà đá cô Hạnh
-*Phong kể chuyện Tùng. Khải im lặng. Mấy gã áo đen dán giấy "THÔNG BÁO GIẢI TOẢ – ĐẤT VÀNG" lên cột điện trước khu trọ. Cô Hạnh (chủ trọ) xé xuống.*
+*TV trong quán chiếu quảng cáo Đất Vàng; cô Hạnh, chú Toàn và sinh viên khu trọ bàn tán: công ty mới nổi hai năm, mua đất khắp nơi, tuyển thời vụ, hợp đồng dài ba trang chữ nhỏ. Phong kể chuyện Tùng. Khải im lặng. Mấy gã áo đen dán giấy "THÔNG BÁO GIẢI TOẢ – ĐẤT VÀNG" lên cột điện trước khu trọ. Cô Hạnh (chủ trọ) xé xuống.*
 
 > **Cô Hạnh:** Đất Vàng, Đất Vàng… tháng này ba lần rồi.
 > **Chú Toàn** *(công an khu vực, ngồi bàn bên cạnh, đặt cốc trà xuống)*: Chú biết. Nhưng giấy của họ có dấu, có chữ ký chủ cũ. Chưa ai chứng minh được là giả thì chú chưa làm gì được.
@@ -95,6 +106,8 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 > **Khải:** Biết nó ở đâu chưa?
 > **Phong:** Cột mốc trong ảnh là cột mốc đường sông, ghi "BẾN ĐÒ".
 > **Khải** *(đứng dậy, phủi quần)*: Đi một mình thì mày ngu. Tao đi. Con Dream của tao còn chạy tốt hơn con Wave của mày.
+
+*TV chuyển sang bản tin: Tập đoàn V khánh thành cầu thứ mười hai trong năm; V từ chối hợp tác với một công ty bất động sản – nông nghiệp ("V không làm ăn với người không rõ ràng"); con trai ông Chủ tịch rời nhà ba tháng nay. Sinh viên khoe đang nộp Quỹ học bổng V. (Gieo trước cho Long và cảnh 5.7.)*
 
 **Nhiệm vụ mở đầu:**
 - Chính: Giúp cô Hạnh dán lại bảng tin khu trọ (biết tên Đất Vàng); chuẩn bị xe (bugi, xăng).
@@ -109,7 +122,8 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 
 **Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
 
-- **Sự cố:** Wave thủng săm giữa cánh đồng (dắt bộ tới chỗ vá) · nắng gắt, xe nóng máy phải nghỉ dưới gốc cây.
+- **Sự cố:** nắng gắt, xe nóng máy phải nghỉ dưới gốc cây · Wave thủng săm giữa cánh đồng (dắt bộ tới chỗ vá).
+- **Quảng cáo dọc đường:** pano Đất Vàng "Khu sinh thái Bến Đò – sắp khởi công" (Phong nhận ra công ty đang lấy đất đúng nơi mình đến) · biển công trình cầu Bãi Sậy của Tập đoàn V cạnh quán bà cụ · pano Tập đoàn V (Phong – Khải nói chuyện V xây cầu, Đất Vàng dán giấy) · dây cờ Đất Vàng đường vào làng.
 - **Trạm dừng:** *Quán nước bà cụ đầu cầu* – vá săm hộ bà cái quạt, bà chỉ đường "Bến Đò cứ theo con sông mà đi".
 - **Trò chuyện trên xe (Phong – Khải):** chuyện trận bãi sông; Khải thú thật hồi đó thua xong bỏ ăn hai ngày; hai đứa lập "bảng đếm" ai hạ nhiều hơn.
 
@@ -512,7 +526,7 @@ Còn mấy ngày nữa mới nhập học. Phong lái con Wave cùng Tùng, Long
 3. **Bãi Gió** – bến cá làm mới, ông Năm ra khơi; Na dẫn đám trẻ bến học bơi.
 4. **Phố Bách Khoa** – khu trọ không bị phá; cô Hạnh treo bảng "Trọ Bá Vương".
 
-**Tập đoàn V** lập quỹ học bổng cho thanh niên bốn vùng. Tùng là người đầu tiên nhận, và cũng vào Bách Khoa.
+**Tập đoàn V** mở rộng Quỹ học bổng V cho thanh niên bốn vùng. Tùng là người đầu tiên nhận, và cũng vào Bách Khoa.
 
 **Cảnh cuối:** ngày nhập học, cả đoàn chụp ảnh ở cổng trường. Mai chỉnh máy hẹn giờ rồi chạy vào đứng cạnh Phong. Long đứng ngoài khung ảnh, tựa mô tô cười.
 > **Mai:** Tấm này đặt tên gì?

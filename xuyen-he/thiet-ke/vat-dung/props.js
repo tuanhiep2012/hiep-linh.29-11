@@ -402,9 +402,159 @@ const B = {
   },
 };
 
-export function buildProp(id) {
+// ---------- quảng cáo & băng rôn: chữ vẽ lên canvas (đủ dấu tiếng Việt) ----------
+const GRD = (() => { const t = new THREE.DataTexture(new Uint8Array([90, 170, 255]), 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const FONT = "'Baloo 2','Be Vietnam Pro',system-ui,sans-serif";
+const DV = { cam: '#f0a020', la: '#2f7a3e', ladam: '#1f5a2a', vang: '#ffd23a', kem: '#fff6dc' }, TV = { navy: '#1f3a6a', bien: '#2f74c8', nhat: '#bcd8ff' };
+// vẽ: draw(ctx, W, H); u0,u1 = cắt ngang một phần ảnh (băng rôn rách)
+function paint(wm, hm, draw, hu, px = 512) {
+  const W = px, H = Math.max(48, Math.round(px * hm / wm)), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'); c.textBaseline = 'middle'; c.textAlign = 'center'; draw(c, W, H); if (hu) spray(c, W, H, hu);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const tmat = (t) => new THREE.MeshToonMaterial({ map: t, gradientMap: GRD, side: THREE.DoubleSide });
+function txt(c, s, x, y, size, col, maxW, w = 800) {
+  let f = size; c.font = `${w} ${f}px ${FONT}`; while (c.measureText(s).width > maxW && f > 8) { f -= 1; c.font = `${w} ${f}px ${FONT}`; }
+  c.fillStyle = col; c.fillText(s, x, y);
+}
+function logoLua(c, x, y, r) {      // bông lúa vàng trong vòng xanh
+  c.save(); c.translate(x, y); c.fillStyle = DV.la; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.strokeStyle = DV.vang; c.lineWidth = r * .08; c.stroke();
+  c.strokeStyle = DV.vang; c.lineWidth = r * .07; c.beginPath(); c.moveTo(-r * .1, r * .7); c.quadraticCurveTo(r * .05, 0, r * .45, -r * .55); c.stroke();
+  c.fillStyle = DV.vang; for (let i = 0; i < 6; i++) { const k = i / 6, px = -r * .05 + k * r * .42, py = r * .35 - k * r * .85; for (const s of [-1, 1]) { c.save(); c.translate(px + s * r * .12, py); c.rotate(s * .6 - .5); c.beginPath(); c.ellipse(0, 0, r * .07, r * .15, 0, 0, 7); c.fill(); c.restore(); } }
+  c.restore();
+}
+function logoV(c, x, y, s) {        // chữ V trắng trên ô xanh
+  c.fillStyle = TV.bien; c.fillRect(x - s / 2, y - s / 2, s, s); c.fillStyle = '#fff'; c.beginPath();
+  c.moveTo(x - s * .36, y - s * .3); c.lineTo(x - s * .16, y - s * .3); c.lineTo(x, y + s * .12); c.lineTo(x + s * .16, y - s * .3); c.lineTo(x + s * .36, y - s * .3); c.lineTo(x + s * .06, y + s * .32); c.lineTo(x - s * .06, y + s * .32); c.closePath(); c.fill();
+}
+function spray(c, W, H, s) {        // dân bôi sơn: gạch chéo + chữ
+  c.save(); c.strokeStyle = '#c8141d'; c.lineCap = 'round'; c.lineWidth = Math.min(W, H) * .07; c.globalAlpha = .9;
+  c.beginPath(); c.moveTo(W * .08, H * .15); c.lineTo(W * .92, H * .85); c.moveTo(W * .9, H * .12); c.lineTo(W * .12, H * .88); c.stroke();
+  c.translate(W / 2, H / 2); c.rotate(-.12); c.shadowColor = '#c8141d'; c.shadowBlur = 6; txt(c, typeof s === 'string' ? s : 'LỪA ĐẢO', 0, 0, H * .42, '#e8261d', W * .8);
+  c.restore();
+  c.fillStyle = '#5a504888'; for (let i = 0; i < 14; i++) { c.beginPath(); c.arc((i * 73) % W, (i * 41) % H, 3 + (i % 4) * 3, 0, 7); c.fill(); }
+}
+// tấm có mặt in: nền khung + mặt trước, trả về group (tâm giữa tấm)
+function panel(p, w, h, x, y, z, t, frame = C.bac, d = .06, u = [0, 1]) {
+  const g = G(p, x, y, z); if (frame) add(box(w + .08, h + .08, d), metal(frame), g, 0, 0, 0, 0);
+  const pg = new THREE.PlaneGeometry(w, h), uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, u[0] + uv.getX(i) * (u[1] - u[0]));
+  add(pg, tmat(t), g, 0, 0, d / 2 + .004, 0); return g;
+}
+const D = {   // các mặt in
+  bangron: (c, W, H) => { c.fillStyle = DV.cam; c.fillRect(0, 0, W, H); c.fillStyle = DV.la; c.fillRect(0, 0, W, H * .08); c.fillRect(0, H * .92, W, H * .08); logoLua(c, H * .55, H / 2, H * .34); txt(c, 'ĐẤT VÀNG', W * .56, H * .36, H * .34, DV.ladam, W * .7); txt(c, 'Gieo đất vàng – Gặt tương lai', W * .56, H * .7, H * .2, '#2a1d10', W * .74, 600); },
+  panoDV: (c, W, H) => {
+    const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#9ad4ff'); sky.addColorStop(.55, '#e8f6ff'); c.fillStyle = sky; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#f0c030'; c.beginPath(); c.moveTo(0, H * .62); for (let i = 0; i <= 8; i++) c.lineTo(W * i / 8, H * (.6 + (i % 2) * .03)); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+    c.fillStyle = '#6fbf5a'; c.fillRect(0, H * .82, W, H * .18); c.fillStyle = '#ffffffcc'; c.fillRect(W * .52, H * .44, W * .2, H * .18); c.fillStyle = '#c8501c'; c.beginPath(); c.moveTo(W * .5, H * .45); c.lineTo(W * .62, H * .34); c.lineTo(W * .74, H * .45); c.fill();
+    c.fillStyle = DV.la; c.fillRect(0, 0, W, H * .2); logoLua(c, H * .12, H * .1, H * .085); txt(c, 'ĐẤT VÀNG', W * .2, H * .1, H * .12, DV.vang, W * .25); txt(c, 'Nông nghiệp sạch · Khu sinh thái', W * .66, H * .1, H * .075, '#fff', W * .6, 600);
+    txt(c, 'KHU SINH THÁI BẾN ĐÒ', W / 2, H * .3, H * .13, DV.ladam, W * .9); txt(c, 'SẮP KHỞI CÔNG', W * .25, H * .48, H * .1, '#c8501c', W * .4);
+    c.fillStyle = DV.la; c.fillRect(0, H * .86, W, H * .14); txt(c, 'Gieo đất vàng – Gặt tương lai', W / 2, H * .93, H * .085, '#fff', W * .9, 700);
+  },
+  toroi: (c, W, H) => { c.fillStyle = DV.vang; c.fillRect(0, 0, W, H); c.fillStyle = DV.la; c.fillRect(0, 0, W, H * .2); logoLua(c, W * .14, H * .1, H * .08); txt(c, 'ĐẤT VÀNG', W * .58, H * .1, H * .1, DV.vang, W * .7); txt(c, 'TUYỂN', W / 2, H * .3, H * .1, '#c8141d', W * .9); txt(c, 'THỜI VỤ HÈ', W / 2, H * .42, H * .12, '#c8141d', W * .9); txt(c, 'BAO ĂN Ở', W / 2, H * .56, H * .09, '#2a1d10', W * .9); txt(c, 'Lương tuần · Đi ngay', W / 2, H * .66, H * .055, '#2a1d10', W * .9, 600); c.fillStyle = '#2a1d10'; c.fillRect(W * .15, H * .74, W * .7, H * .1); txt(c, 'KÝ LÀ ĐI!', W / 2, H * .79, H * .07, DV.vang, W * .65); for (let i = 0; i < 8; i++) { c.save(); c.translate(W * (i + .5) / 8, H * .94); c.rotate(PI / 2); txt(c, '09xx', 0, 0, H * .03, '#2a1d10', H * .1, 600); c.restore(); } },
+  bienton: (c, W, H) => { c.fillStyle = '#f2f0ea'; c.fillRect(0, 0, W, H); c.strokeStyle = '#c8141d'; c.lineWidth = H * .05; c.strokeRect(H * .05, H * .05, W - H * .1, H * .9); txt(c, 'ĐẤT DỰ ÁN', W / 2, H * .3, H * .2, '#c8141d', W * .85); txt(c, 'CẤM XÂM PHẠM', W / 2, H * .55, H * .17, '#c8141d', W * .85); txt(c, 'Công ty Đất Vàng', W / 2, H * .78, H * .1, DV.ladam, W * .7, 700); },
+  giaitoa: (c, W, H) => { c.fillStyle = '#fbfaf4'; c.fillRect(0, 0, W, H); c.fillStyle = '#2a1d10'; txt(c, 'THÔNG BÁO', W / 2, H * .1, H * .07, '#c8141d', W * .8); txt(c, 'GIẢI TOẢ MẶT BẰNG', W / 2, H * .18, H * .06, '#c8141d', W * .86); for (let i = 0; i < 9; i++) c.fillRect(W * .1, H * (.28 + i * .055), W * (i % 3 === 2 ? .5 : .8), H * .012); logoLua(c, W * .22, H * .86, H * .07); c.strokeStyle = '#c8141d'; c.lineWidth = 4; c.beginPath(); c.arc(W * .7, H * .84, H * .08, 0, 7); c.stroke(); txt(c, 'ĐẤT VÀNG', W * .7, H * .84, H * .025, '#c8141d', H * .14); },
+  quay: (c, W, H) => { c.fillStyle = DV.la; c.fillRect(0, 0, W, H); logoLua(c, H * .5, H / 2, H * .36); txt(c, 'ĐĂNG KÝ THỜI VỤ HÈ', W * .56, H * .38, H * .26, DV.vang, W * .74); txt(c, 'Bao ăn ở · Ký là đi', W * .56, H * .72, H * .17, '#fff', W * .7, 600); },
+  standee: (c, W, H) => { c.fillStyle = DV.cam; c.fillRect(0, 0, W, H); c.fillStyle = DV.la; c.fillRect(0, 0, W, H * .16); logoLua(c, W / 2, H * .08, H * .065); txt(c, 'TUYỂN', W / 2, H * .25, H * .07, '#fff', W * .9); txt(c, '500', W / 2, H * .38, H * .15, DV.ladam, W * .9); txt(c, 'BẠN TRẺ', W / 2, H * .5, H * .07, '#fff', W * .9); c.fillStyle = '#f0c030'; c.fillRect(0, H * .6, W, H * .22); c.fillStyle = '#6fbf5a'; c.fillRect(0, H * .74, W, H * .08); txt(c, 'Gieo đất vàng', W / 2, H * .88, H * .045, '#2a1d10', W * .9, 700); txt(c, 'Gặt tương lai', W / 2, H * .94, H * .045, '#2a1d10', W * .9, 700); },
+  co: (c, W, H) => { c.fillStyle = DV.cam; c.fillRect(0, 0, W, H); logoLua(c, W / 2, H * .3, W * .3); },
+  co2: (c, W, H) => { c.fillStyle = DV.la; c.fillRect(0, 0, W, H); logoLua(c, W / 2, H * .3, W * .3); },
+  panoV: (c, W, H) => {
+    const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, TV.navy); g.addColorStop(1, '#2a5290'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = '#ffffff22'; c.lineWidth = H * .03; c.beginPath(); c.moveTo(W * .35, H * .9); c.quadraticCurveTo(W * .67, H * .3, W, H * .9); c.stroke(); for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(W * (.42 + i * .1), H * .9); c.lineTo(W * (.42 + i * .1), H * (.62 - Math.sin((i + .5) / 6 * PI) * .15)); c.stroke(); }
+    logoV(c, H * .5, H * .5, H * .62); txt(c, 'TẬP ĐOÀN V', W * .6, H * .32, H * .2, '#fff', W * .6); txt(c, 'Xây cầu nối mọi miền', W * .6, H * .55, H * .12, TV.nhat, W * .6, 600);
+    c.fillStyle = '#ffffff'; c.fillRect(0, H * .82, W, H * .18); txt(c, 'Cầu · Đường · Công trình · Quỹ học bổng V', W / 2, H * .91, H * .08, TV.navy, W * .9, 700);
+  },
+  congtrinh: (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = TV.bien; c.fillRect(0, 0, W, H * .2); logoV(c, H * .1, H * .1, H * .15); txt(c, 'BIỂN BÁO CÔNG TRÌNH', W * .55, H * .1, H * .1, '#fff', W * .75); txt(c, 'CẦU BÃI SẬY', W / 2, H * .34, H * .14, TV.navy, W * .9);
+    const r = [['Chủ đầu tư:', 'TẬP ĐOÀN V'], ['Thi công:', 'Công ty Cầu đường V'], ['Thời gian:', '18 tháng'], ['Ghi chú:', 'Vì an toàn, xin đi chậm']]; r.forEach(([a, b], i) => { c.textAlign = 'left'; txt(c, a, W * .06, H * (.52 + i * .1), H * .06, '#555', W * .3, 600); txt(c, b, W * .36, H * (.52 + i * .1), H * .065, TV.navy, W * .6, 700); c.textAlign = 'center'; });
+    c.fillStyle = '#f0a020'; c.fillRect(0, H * .92, W, H * .08); },
+  hocbong: (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = TV.navy; c.fillRect(0, 0, W, H * .3); logoV(c, W / 2, H * .13, W * .3); txt(c, 'TẬP ĐOÀN V', W / 2, H * .26, H * .045, '#fff', W * .8); txt(c, 'QUỸ HỌC BỔNG V', W / 2, H * .38, H * .07, TV.navy, W * .92); txt(c, 'Tiếp sức đến trường', W / 2, H * .46, H * .05, TV.bien, W * .9, 600);
+    for (let i = 0; i < 3; i++) { c.fillStyle = TV.nhat; c.beginPath(); c.arc(W * (.25 + i * .25), H * .6, W * .09, 0, 7); c.fill(); c.fillStyle = TV.navy; c.fillRect(W * (.25 + i * .25) - W * .07, H * .64, W * .14, H * .07); }
+    txt(c, 'Nhận hồ sơ tân sinh viên', W / 2, H * .79, H * .045, '#2a1d10', W * .9, 600); txt(c, 'Miễn học phí 4 năm', W / 2, H * .86, H * .05, '#c8141d', W * .9); },
+  rao: (c, W, H) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#fff' : '#e8261d'; c.beginPath(); c.moveTo(W * i / 6 - W * .2, H); c.lineTo(W * (i + 1) / 6 - W * .2, H); c.lineTo(W * (i + 1) / 6, 0); c.lineTo(W * i / 6, 0); c.fill(); } },
+};
+function poles(g, xs, h, m = wood(C.kaki), r = .045) { for (const x of xs) rod(g, m, [x, 0, 0], [x, h, 0], r, 6); }
+Object.assign(B, {
+  bangronDV(hu) {
+    const g = new THREE.Group(), w = 4, h = .8, y = 2.6; poles(g, [-w / 2 - .05, w / 2 + .05], 3.3, straw(C.reu));
+    const t = paint(w, h, D.bangron, hu && 'LỪA ĐẢO');
+    if (!hu) { panel(g, w, h, 0, y, 0, t, null, 0); for (const s of [-1, 1]) for (const k of [-1, 1]) rod(g, plain(C.kaki), [s * w / 2, y + k * h / 2, 0], [s * (w / 2 + .05), y + k * h / 2 + .05, 0], .008, 3); }
+    else { // rách giữa: nửa trái còn treo xệ, nửa phải rủ dọc cột
+      const L = panel(g, w / 2, h, -w / 4, y - .05, 0, t, null, 0, [0, .5]); L.rotation.z = -.06;
+      const R = G(g, w / 2, y + h / 2, 0); panel(R, w / 2, h, -w / 4, -h / 2, 0, t, null, 0, [.5, 1]); R.rotation.z = 1.4;
+    }
+    return g;
+  },
+  panoDV(hu) {
+    const g = new THREE.Group(), w = 5, h = 2.4, y = 3.3; for (const x of [-1.5, 1.5]) add(box(.18, y, .18), metal(C.xamdam), g, x, y / 2 - .2, -.12);
+    for (const x of [-1.5, 1.5]) rod(g, metal(C.xamdam), [x, 1.2, -.12], [x, 0, -1.1], .04);
+    panel(g, w, h, 0, y, 0, paint(w, h, D.panoDV, hu && 'LỪA ĐẢO', 768), C.bac, .12);
+    add(box(w, .06, .4), metal(C.xamdam), g, 0, y - h / 2 - .1, .12);
+    for (const x of [-1.6, 0, 1.6]) { const l = G(g, x, y + h / 2 + .08, .1); add(box(.3, .08, .12), metal(C.than), l); }
+    return g;
+  },
+  toroiDV(hu) {
+    const g = new THREE.Group(); add(cyl(.11, .14, 3.2, 6), plain('#a8a49c'), g, 0, 1.6, 0, .02);
+    const t = paint(.42, .6, D.toroi, null, 384);
+    if (!hu) { for (const [x, y, r] of [[0, 1.55, .04], [-.04, 1.0, -.07]]) panel(g, .42, .6, x, y, .15, t, null, 0).rotation.z = r; }
+    else { panel(g, .42, .16, 0, 1.78, .15, paint(.42, .16, (c, W, H) => { D.toroi(c, W, H * 3.75); }, null, 384), null, 0).rotation.z = .05; for (const [x, z, r] of [[.4, .3, .4], [-.3, .5, 2], [.1, .7, 1]]) { const s = panel(g, .14, .1, x, .01, z, t, null, 0, [.3, .6]); s.rotation.set(-PI / 2, 0, r); } }
+    return g;
+  },
+  bientonDV(hu) {
+    const g = new THREE.Group(), t = paint(1.6, .9, D.bienton, hu && 'ĐẤT CỦA DÂN');
+    if (!hu) { poles(g, [-.6, .6], 1.6, wood(C.nausam), .04); panel(g, 1.6, .9, 0, 1.2, .06, t, '#b8bcc0', .03); }
+    else { rod(g, wood(C.nausam), [-.6, 0, 0], [-.6, .5, 0], .04); rod(g, wood(C.nausam), [.6, 0, 0], [.6, .35, 0], .04); const s = panel(g, 1.6, .9, .1, .12, .8, t, '#b8bcc0', .03); s.rotation.set(-PI / 2 + .15, 0, .2); }
+    return g;
+  },
+  giaitoaDV(hu) {
+    const g = new THREE.Group(); add(box(2.2, 1.9, .22), plain('#e8d48a'), g, 0, .95, 0); add(box(2.3, .08, .3), plain('#a8a49c'), g, 0, 1.92, 0);
+    const t = paint(.32, .45, D.giaitoa, null, 320);
+    if (!hu) for (const [x, y, r] of [[-.55, 1.2, .03], [0, 1.25, -.02], [.5, 1.15, .05]]) panel(g, .32, .45, x, y, .11, t, null, 0).rotation.z = r;
+    else { panel(g, 1.1, .4, 0, .75, .11, paint(1.1, .4, (c, W, H) => { c.clearRect(0, 0, W, H); c.fillStyle = '#e8d48a'; c.fillRect(0, 0, W, H); c.strokeStyle = '#2a2a2e'; c.lineWidth = 5; c.lineCap = 'round'; txt(c, 'KHÔNG KÝ!', W / 2, H / 2, H * .55, '#2a2a2e', W * .9, 800); }, null, 512), null, 0);
+      for (const [x, y] of [[-.55, 1.38], [0, 1.43], [.5, 1.33]]) panel(g, .2, .08, x, y, .11, t, null, 0, [.2, .7]).rotation.z = .2 * x; }
+    return g;
+  },
+  quayDV(hu) {
+    const g = new THREE.Group(), T = G(g, 0, 0, 0), sk = paint(1.4, .6, D.quay, hu && 'LỪA ĐẢO');
+    add(box(1.4, .04, .6), plain(C.kem), T, 0, .75, 0); for (const x of [-.65, .65]) for (const z of [-.25, .25]) rod(T, metal(C.bac), [x, 0, z], [x, .74, z], .015);
+    panel(T, 1.4, .6, 0, .44, .3, sk, null, 0); add(box(.3, .02, .22), plain('#fff'), T, -.3, .78, 0); add(box(.12, .02, .03), plain(C.bien), T, .2, .78, .05);
+    const U = G(g, .9, 0, -.4); rod(U, metal(C.bac), [0, 0, 0], [0, 2.3, 0], .02); add(new THREE.ConeGeometry(1.2, .45, 8, 1, true), M(DV.cam, 'cloth'), U, 0, 2.35, 0, .02).material.side = THREE.DoubleSide;
+    for (let i = 0; i < 4; i++) add(new THREE.ConeGeometry(1.21, .45, 2, 1, true, i * PI / 2, PI / 4), M(DV.la, 'cloth'), U, 0, 2.35, 0, 0).material.side = THREE.DoubleSide;
+    for (const x of [-.4, .3]) { const s = G(g, x, 0, -.6); add(cyl(.17, .14, .42, 8), plain(C.do), s, 0, .21, 0); }
+    const st = G(g, -1.2, 0, .1); panel(st, .6, 1.6, 0, .85, 0, paint(.6, 1.6, D.standee, hu && 'LỪA ĐẢO', 256), C.xamdam, .03); rod(st, metal(C.xamdam), [0, .5, -.02], [0, 0, -.4], .015);
+    if (hu) { T.rotation.z = PI / 2; T.position.set(.75, .3, 0); U.rotation.z = 1.45; U.position.set(1.0, .05, -.4); st.rotation.x = -PI / 2 + .04; st.position.set(-1.3, .03, .9); }
+    return g;
+  },
+  coDV(hu) {
+    const g = new THREE.Group(), A = [-2.5, 3.2], Bp = hu ? [1.6, .7] : [2.5, 3.2];
+    rod(g, metal(C.bac), [-2.5, 0, 0], [-2.5, 3.2, 0], .03); rod(g, metal(C.bac), [2.5, 0, 0], [Bp[0], Bp[1], 0], .03);
+    const tA = paint(.3, .45, D.co, null, 128), tB = paint(.3, .45, D.co2, null, 128), N = 11, P = (f) => [A[0] + (Bp[0] - A[0]) * f, A[1] + (Bp[1] - A[1]) * f - Math.sin(f * PI) * (hu ? .2 : .45)];
+    for (let i = 0; i < N; i++) { const a = P(i / N), b = P((i + 1) / N); rod(g, plain(C.kem), [a[0], a[1], 0], [b[0], b[1], 0], .006, 3);
+      const f = (i + .5) / N, m = P(f), geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([-.15, 0, 0, .15, 0, 0, 0, -.45, 0], 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, .5, 0], 2));
+      const o = add(geo, tmat(i % 2 ? tB : tA), g, m[0], m[1], 0, 0); o.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]) * .6 + (hu ? (i % 3 - 1) * .3 : 0); }
+    return g;
+  },
+  panoV() {
+    const g = new THREE.Group(), w = 5, h = 2.4, y = 3.3; add(box(.5, y - h / 2, .5), plain('#a8a49c'), g, 0, (y - h / 2) / 2, -.1); add(box(1.4, .2, 1.0), plain('#a8a49c'), g, 0, .1, -.1);
+    panel(g, w, h, 0, y, 0, paint(w, h, D.panoV, null, 768), C.tocbac, .14); for (const x of [-1.6, 0, 1.6]) add(box(.3, .08, .12), metal(C.than), g, x, y + h / 2 + .1, .12);
+    return g;
+  },
+  congtrinhV() {
+    const g = new THREE.Group(); for (const x of [-1, 1]) add(box(.1, 2.6, .1), metal(TV.bien), g, x, 1.3, 0);
+    panel(g, 2.4, 1.6, 0, 1.9, .06, paint(2.4, 1.6, D.congtrinh, null, 512), TV.bien, .04);
+    const tr = paint(1.6, .3, D.rao, null, 256); for (const [x, z, r] of [[-1.6, 1.0, .2], [1.4, 1.1, -.15]]) { const b = G(g, x, 0, z, r); for (const s of [-1, 1]) { rod(b, metal(C.bac), [s * .7, 0, -.15], [s * .7, .9, 0], .02); rod(b, metal(C.bac), [s * .7, 0, .15], [s * .7, .9, 0], .02); } panel(b, 1.6, .3, 0, .75, .02, tr, null, 0); }
+    for (const x of [-.4, .5]) { const k = G(g, x, 0, 1.4); add(new THREE.ConeGeometry(.15, .55, 8), plain(C.camdo), k, 0, .3, 0, .02); add(cyl(.12, .12, .06, 8), plain('#fff'), k, 0, .32, 0); add(box(.36, .04, .36), plain(C.den), k, 0, .02, 0); }
+    return g;
+  },
+  hocbongV() {
+    const g = new THREE.Group(), t = paint(.8, 1.5, D.hocbong, null, 320);
+    const F1 = G(g, 0, 0, .25); F1.rotation.x = -.16; panel(F1, .8, 1.5, 0, .82, 0, t, C.tocbac, .03);
+    const F2 = G(g, 0, 0, -.25, PI); F2.rotation.x = -.16; panel(F2, .8, 1.5, 0, .82, 0, t, C.tocbac, .03);
+    return g;
+  },
+});
+
+export function buildProp(id, opt = {}) {
   const fn = B[id]; if (!fn) throw new Error('Không có mô hình ' + id);
-  const inner = fn(), g = new THREE.Group(); inner.scale.setScalar(S); g.add(inner);
+  const inner = fn(!!opt.hu), g = new THREE.Group(); inner.scale.setScalar(S); g.add(inner);
   inner.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
   const bb = new THREE.Box3().setFromObject(g), size = bb.getSize(new THREE.Vector3());
   inner.position.y -= bb.min.y;

@@ -1,11 +1,13 @@
 /* Bộ vật dụng – Bá Vương Xuyên Hè (GĐ1).
    Mỗi món: id (khớp hàm dựng trong props.js) · g: nhóm · n: tên · o: của ai / ở đâu · u: dùng làm gì · d: tạo hình
+   hu (chỉ nhóm "qc"): tạo hình sau khi hạ trùm vùng – dân xé, bôi, nhổ biển (chỉ quảng cáo Đất Vàng; Tập đoàn V giữ nguyên)
    t (chỉ nhóm "tran"): 'day' = đẩy địch vào vật (×1,5, nằm 2 giây) · 'do' = đá đổ đè địch (40 sát thương) · 'chan' = chắn / leo
    Kích thước dựng theo mét (1 m ≈ 1,28 đơn vị nhân vật; Phong cao 1,68 m). Màu lấy từ bảng 32 màu. */
 var PROP_GROUPS = [
   { id: 'xe', n: 'Xe của đoàn', d: 'Xe nào cũng nhìn ra chủ từ xa: màu, dáng, đồ buộc kèm. Không logo hãng thật.' },
   { id: 'tran', n: 'Vật trong trận', d: 'Vật đánh dấu cho đòn môi trường. Viền nhấp nháy khi Phong đứng gần (GDD §4.4).' },
   { id: 'tui', n: 'Đồ trong túi', d: 'Hiện ở trang Túi đồ và khi nhặt / được tặng. Mô hình nhỏ, xoay được (GDD §6.1).' },
+  { id: 'qc', n: 'Quảng cáo & băng rôn', d: 'Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) và Tập đoàn V (xanh lam, logo chữ V). Chữ in đủ dấu. Quảng cáo Đất Vàng bị dân xé, bôi sau khi hạ trùm vùng đó; của Tập đoàn V giữ nguyên.' },
   { id: 'canh', n: 'Bày trí cảnh', d: 'Đồ dựng cảnh theo 4 vùng: Phố, Làng, Núi, Biển. Khối lớn, ít chi tiết nhỏ.' },
 ];
 var PROPS = [
@@ -56,6 +58,17 @@ var PROPS = [
   { id: 'giayuyquyen', g: 'tui', n: 'Xấp giấy uỷ quyền giả', o: 'Bằng chứng 2 · Núi', u: 'Lấy được ở kho chè cùng sổ đỏ của Bà Mế. Chị Ban giữ bản gốc, đoàn mang ảnh chụp.', d: 'Xấp giấy kẹp ghim, dấu đỏ mờ, chữ ký nguệch ngoạc.' },
   { id: 'anhgoc', g: 'tui', n: 'Ảnh gốc của Tùng', o: 'Bằng chứng 3 · Biển', u: 'Ảnh Tùng chụp được, lấy lại ở Bãi Gió. Đưa Trung uý Đức xem thì đoàn được 3 ngày.', d: 'Thẻ nhớ máy ảnh trong túi nilon buộc chun.' },
   { id: 'phieuxetai', g: 'tui', n: 'Phiếu xuất hàng', o: 'Cốt truyện (kho chè)', u: 'Manh mối: xe tải chở Tùng đi Bãi Gió.', d: 'Tờ phiếu gấp đôi, dấu đỏ, nét chữ xanh.' },
+  // ---------- quảng cáo & băng rôn ----------
+  { id: 'bangronDV', g: 'qc', n: 'Băng rôn Đất Vàng', o: 'Phố (cổng khu trọ), Làng (đầu đình), Núi, Biển', u: 'Bày trí. Phong – Khải bình luận khi đi qua lần đầu.', d: 'Băng vải cam 4 m căng giữa hai cột tre, viền xanh lá, logo bông lúa: "ĐẤT VÀNG – Gieo đất vàng – Gặt tương lai".', hu: 'Rách đôi: nửa trái xệ, nửa phải rủ dọc cột, sơn đỏ gạch chéo "LỪA ĐẢO".' },
+  { id: 'panoDV', g: 'qc', n: 'Pano Đất Vàng ven quốc lộ', o: 'Đường 1 (12%), Đường 2, Đường 3', u: 'Mốc đường. Pano Đường 1 ghi đúng tên làng sắp tới – Phong nhận ra manh mối.', d: 'Pano 5 × 2,4 m trên hai chân thép, tranh cánh đồng vàng, nhà sinh thái: "KHU SINH THÁI BẾN ĐÒ – SẮP KHỞI CÔNG", dải xanh "Nông nghiệp sạch · Khu sinh thái".', hu: 'Sơn đỏ gạch chéo, chữ "LỪA ĐẢO" to giữa pano, vết bùn ném.' },
+  { id: 'toroiDV', g: 'qc', n: 'Tờ rơi tuyển thời vụ trên cột', o: 'Phố (cột điện, cổng trường), Làng', u: 'Bày trí. Giống tờ rơi trong phòng Phong và ví Khải.', d: 'Tờ vàng khổ A3 dán chồng hai tờ: "ĐẤT VÀNG TUYỂN THỜI VỤ HÈ – BAO ĂN Ở – Lương tuần · Đi ngay – KÝ LÀ ĐI!", chân xé số điện thoại.', hu: 'Bị bóc, còn mẩu đầu tờ dính cột, mảnh giấy rơi dưới chân.' },
+  { id: 'bientonDV', g: 'qc', n: 'Biển tôn "Đất dự án"', o: 'Làng (bãi bồi), Núi (đồi chè), Biển (bãi Gió)', u: 'Đánh dấu đất công ty chiếm. Đứng gần: thoại dân.', d: 'Biển tôn trắng viền đỏ trên hai cọc gỗ: "ĐẤT DỰ ÁN – CẤM XÂM PHẠM – Công ty Đất Vàng".', hu: 'Bị nhổ, nằm nghiêng dưới đất, cọc gãy, sơn đỏ "ĐẤT CỦA DÂN".' },
+  { id: 'giaitoaDV', g: 'qc', n: 'Thông báo giải toả trên tường', o: 'Phố (khu trọ, chợ), Làng (nhà anh Lợi)', u: 'Việc cảnh 1.4: bóc 5 tờ giải toả trên bảng tin khu trọ.', d: 'Ba tờ A4 trắng dán lệch trên tường vôi vàng: "THÔNG BÁO – GIẢI TOẢ MẶT BẰNG", logo bông lúa, dấu tròn đỏ "ĐẤT VÀNG".', hu: 'Bị xé, còn mép giấy; tường viết than "KHÔNG KÝ!".' },
+  { id: 'quayDV', g: 'qc', n: 'Quầy tuyển thời vụ có ô dù', o: 'Phố (cổng Bách Khoa, chợ), Làng (chợ)', u: 'Nơi người làm thời vụ ký hợp đồng. Bấm E: nhân viên mời ký – Phong từ chối.', d: 'Bàn gấp phủ băng xanh "ĐĂNG KÝ THỜI VỤ HÈ – Bao ăn ở · Ký là đi", ô dù cam xanh, hai ghế nhựa đỏ, standee "TUYỂN 500 BẠN TRẺ".', hu: 'Bàn lật nghiêng, ô dù đổ, standee nằm sấp, sơn "LỪA ĐẢO".' },
+  { id: 'coDV', g: 'qc', n: 'Dây cờ đuôi nheo Đất Vàng', o: 'Đường vào làng, chợ phiên Núi, cầu cảng Biển', u: 'Bày trí, báo hiệu đất công ty đã tới.', d: 'Dây cờ tam giác cam – xanh xen kẽ, logo bông lúa, căng giữa hai cột sắt 3,2 m.', hu: 'Một cột bị kéo đổ, dây chùng, cờ rủ lộn xộn.' },
+  { id: 'panoV', g: 'qc', n: 'Pano Tập đoàn V', o: 'Phố (cạnh toà nhà Đất Vàng đang xây), Đường 1 (68%)', u: 'Mốc đường. Phong – Khải trò chuyện về Tập đoàn V.', d: 'Pano xanh lam trên trụ bê tông, hình cầu vòm mờ, ô vuông chữ V trắng: "TẬP ĐOÀN V – Xây cầu nối mọi miền", dải trắng "Cầu · Đường · Công trình · Quỹ học bổng V".' },
+  { id: 'congtrinhV', g: 'qc', n: 'Biển công trình cầu Bãi Sậy', o: 'Đường 1 (52%), đầu cầu cạnh quán bà cụ', u: 'Bày trí trạm dừng. Bà cụ kể V làm cầu.', d: 'Biển trắng đầu xanh trên khung thép: "BIỂN BÁO CÔNG TRÌNH – CẦU BÃI SẬY – Chủ đầu tư: TẬP ĐOÀN V", hai rào chắn sọc đỏ trắng, hai cọc tiêu.' },
+  { id: 'hocbongV', g: 'qc', n: 'Bảng Quỹ học bổng V', o: 'Phố (cổng Bách Khoa)', u: 'Bày trí cảnh 1.2. Sinh viên nhắc khi xem bản tin ở 1.4.', d: 'Bảng chữ A hai mặt: logo V, "QUỸ HỌC BỔNG V – Tiếp sức đến trường – Nhận hồ sơ tân sinh viên – Miễn học phí 4 năm".' },
   // ---------- bày trí cảnh ----------
   { id: 'tradda', g: 'canh', n: 'Bàn trà đá', o: 'Phố', u: 'Quán chú Toàn, chỗ cả đoàn ngồi.', d: 'Bàn nhựa thấp, ghế nhựa đỏ xanh, cốc trà đá, ấm, đĩa hướng dương.' },
   { id: 'cotdien', g: 'canh', n: 'Cột điện', o: 'Phố', u: 'Bày trí, mốc đường.', d: 'Cột bê tông, rối dây điện, hộp công tơ, tờ rơi dán.' },

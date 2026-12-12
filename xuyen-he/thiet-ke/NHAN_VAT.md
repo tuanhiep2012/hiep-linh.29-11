@@ -71,7 +71,7 @@ Bảng màu: Da Da hồng · Tóc Đen · Áo Kem · Quần Chàm · Giày Kem �
 
 **Tính cách.** Ít nói, làm nhiều. Lì, không chịu bỏ bạn. Hài kiểu khô, đáp một câu ngắn là xong. Ghét bắt nạt, ghét người lớn ỷ thế. Không bao giờ cầm vũ khí.
 
-**Cách nói.** Xưng hô: tao – mày với bạn cùng tuổi; em – anh/chị với người lớn; con – mẹ. Câu ngắn, ít cảm thán. Khi tức thì càng nói ít.  
+**Cách nói.** Xưng hô: tao – mày với bạn cùng tuổi; cháu – chú/cô/bác/ông/bà; em – anh/chị; con – bố mẹ. Câu ngắn, ít cảm thán. Khi tức thì càng nói ít.  
 Câu cửa miệng: "Đánh đúng người." · "Thế thì đi." · "Giờ thì có rồi."
 
 **Chiến đấu.**

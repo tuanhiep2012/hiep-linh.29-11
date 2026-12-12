@@ -187,7 +187,12 @@ const ADD = {
       { t: 'K', x: 92, z: 128, n: 'Bí mật · xôi xéo bà Tám (chỉ đêm) – đặc sản hiếm, đổi giá cao ở biển' },
       { t: 'V', x: 24, z: 76, n: 'Việc nhỏ · dọn hàng chợ đêm → đồ ăn, Quý mến Trang' },
       { t: 'V', x: 112, z: 8, n: 'Việc nhỏ · bơm xe cho chú xe ôm → phụ tùng' },
-      { t: 'V', x: 146, z: 24, n: 'Việc nhỏ · đá bóng với tụi nhỏ → XP, Quý mến Khải' }] },
+      { t: 'V', x: 146, z: 24, n: 'Việc nhỏ · đá bóng với tụi nhỏ → XP, Quý mến Khải' },
+      { t: 'A', x: 84, z: 26, n: 'Quảng cáo · quầy tuyển thời vụ Đất Vàng có ô dù (cổng trường)' },
+      { t: 'A', x: 114, z: 30, n: 'Quảng cáo · bảng Quỹ học bổng V (cổng trường)' },
+      { t: 'A', x: 100, z: 50, n: 'Quảng cáo · thông báo giải toả + tờ rơi tuyển thời vụ trên cột điện trước quán trà đá' },
+      { t: 'A', x: 70, z: 64, n: 'Quảng cáo · băng rôn Đất Vàng cổng khu trọ' },
+      { t: 'A', x: 148, z: 104, n: 'Quảng cáo · pano Tập đoàn V cạnh toà nhà Đất Vàng đang xây' }] },
   lang: { gates: [
       ['Bãi bồi', 'Dây rào + biển "Công trường", lính gác', 'Cảnh 2.4 (sau khi Hùng, Đại nhập đoàn)'],
       ['Chuồng trâu', 'Chó canh + đèn pha', 'Nhận việc của Hùng (2.3)'],
@@ -199,7 +204,12 @@ const ADD = {
       { t: 'K', x: 40, z: 140, n: 'Bí mật · ảnh ẩn: đàn cò trắng lúc bình minh (bò nấp sau bờ ruộng)' },
       { t: 'V', x: 64, z: 98, n: 'Việc nhỏ · thả diều với Đại → ảnh, Quý mến Đại' },
       { t: 'V', x: 104, z: 60, n: 'Việc nhỏ · bắt cá mương → đồ ăn' },
-      { t: 'V', x: 40, z: 96, n: 'Việc nhỏ · phơi rơm giúp bà con → gạo nếp (đặc sản)' }] },
+      { t: 'V', x: 40, z: 96, n: 'Việc nhỏ · phơi rơm giúp bà con → gạo nếp (đặc sản)' },
+      { t: 'A', x: 10, z: 36, n: 'Quảng cáo · dây cờ đuôi nheo Đất Vàng đường vào làng' },
+      { t: 'A', x: 72, z: 30, n: 'Quảng cáo · băng rôn Đất Vàng đầu đình' },
+      { t: 'A', x: 48, z: 48, n: 'Quảng cáo · quầy tuyển thời vụ ở chợ làng' },
+      { t: 'A', x: 132, z: 108, n: 'Quảng cáo · biển tôn "Đất dự án – cấm xâm phạm" dọc bãi bồi' },
+      { t: 'A', x: 128, z: 128, n: 'Quảng cáo · giấy giải toả trên tường nhà anh Lợi' }] },
   nui: { gates: [
       ['Thác', 'Lối mòn sạt', 'Bảo dẫn đường (3.3)'],
       ['Nhà Lý Bạ', 'Người nhà canh cửa', 'Cảnh 3.5 (A Páo dẫn lối tắt)'],
@@ -232,7 +242,7 @@ for (const k in ADD) { const m = MAPS[k], a = ADD[k]; m.gates = a.gates; m.p.pus
 /* 4 quãng đường: lái 3–5 phút, vẽ như dải đường. at: vị trí theo % quãng. */
 const ROADS = [
   { n: 'Đường 1 · Phố → Làng Bến Đò', d: 'Quốc lộ ra ngoại thành, đồng lúa hai bên', km: 3.2, band: ['city', 'field', 'field', 'river'],
-    ev: [[18, 'Sự cố', 'Nắng gắt, xe nóng máy – nghỉ dưới gốc cây'], [42, 'Sự cố', 'Wave thủng săm giữa cánh đồng – dắt bộ'], [55, 'Trạm', 'Quán nước bà cụ đầu cầu – vá săm, hỏi đường'], [70, 'Trò chuyện', 'Phong – Khải: bãi sông, bảng đếm'], [96, 'Đích', 'Cắt cảnh đến làng']] },
+    ev: [[12, 'Quảng cáo', 'Pano Đất Vàng "Khu sinh thái Bến Đò – sắp khởi công"'], [18, 'Sự cố', 'Nắng gắt, xe nóng máy – nghỉ dưới gốc cây'], [42, 'Sự cố', 'Wave thủng săm giữa cánh đồng – dắt bộ'], [52, 'Quảng cáo', 'Biển công trình cầu Bãi Sậy – Tập đoàn V'], [55, 'Trạm', 'Quán nước bà cụ đầu cầu – sửa quạt, hỏi đường'], [68, 'Quảng cáo', 'Pano Tập đoàn V – Phong & Khải nói chuyện'], [70, 'Trò chuyện', 'Phong – Khải: bãi sông, bảng đếm'], [85, 'Quảng cáo', 'Dây cờ Đất Vàng đường vào làng'], [96, 'Đích', 'Cắt cảnh đến làng']] },
   { n: 'Đường 2 · Làng → Bản Mây', d: 'Đường lên núi, đèo dốc, sương mù', km: 4.5, band: ['field', 'hill', 'hill', 'mist'],
     ev: [[22, 'Sự cố', 'Xe ba gác của Hùng không leo nổi dốc – cả đoàn đẩy'], [40, 'Sự cố', 'Mưa rừng – trú dưới mái lán'], [55, 'Trạm', 'Tiệm sửa xe chân đèo – má phanh, gói phụ tùng Ông Bảy'], [72, 'Sự cố', 'Đường lở – dắt từng xe qua'], [80, 'Trò chuyện', 'Khoa (sợ độ cao) · Đại · Hùng'], [96, 'Đích', 'Cắt cảnh đến núi']] },
   { n: 'Đường 3 · Bản Mây → Bãi Gió', d: 'Đổ đèo xuống đồng bằng ven biển', km: 4.0, band: ['hill', 'field', 'sand', 'sea'],
