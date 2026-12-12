@@ -142,8 +142,11 @@ export function buildPaint(L) {
   const headH = .36;
   const head = new THREE.Group(); head.position.y = .14 + torH + .03; body.add(head);
   add(cyl(.085, .1, .12, 6), skin, head, 0, .0);
-  add(chunk(.3, headH, .3, .88), skin, head, 0, .06 + headH / 2);
-  add(chunk(.22, .1, .26, .9), skin, head, 0, .09, .015);
+  // đầu: rộng nhất ở gò má, thu gọn dần về cằm (cằm hẹp, hơi nhô trước)
+  const hg = new THREE.BoxGeometry(.3, headH, .3, 1, 4, 1), hp = hg.attributes.position;
+  const ROW = { 2: [.86, .9, 0], 1: [1, 1, 0], 0: [1, 1, 0], '-1': [.8, .94, .008], '-2': [.48, .74, .022] };
+  for (let i = 0; i < hp.count; i++) { const [kx, kz, dz] = ROW[Math.round(hp.getY(i) / (headH / 4))]; hp.setX(i, hp.getX(i) * kx); hp.setZ(i, hp.getZ(i) * kz + dz); }
+  add(hg, skin, head, 0, .06 + headH / 2);
   add(box(.05, .08, .06), skin, head, 0, .06 + headH * .42, .155).rotation.x = .3;
   const ey = .06 + headH * .53;
   for (const s of [-1, 1]) {
