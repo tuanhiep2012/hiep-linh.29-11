@@ -1,6 +1,6 @@
 // Đổi THOAI.md thành trang đọc: node md2html.js ../THOAI.md ../thoai.html (cần: npm i marked@12)
 const {marked}=require('marked');const fs=require('fs');
-let md=fs.readFileSync(process.argv[2],'utf8');md=md.replace(/^(> .*)\n(?=> )/gm,'$1\n>\n').replace(/^(> .*)\n(?=> )/gm,'$1\n>\n').replace(/\n▸ Chọn/g,'\n\n**▸ Chọn**');
+let md=fs.readFileSync(process.argv[2],'utf8');md=md.replace(/^(> .*)\n(?=> )/gm,'$1\n>\n').replace(/^(> .*)\n(?=> )/gm,'$1\n>\n').replace(/\n▸ Chọn/g,'\n\n**▸ Chọn**').replace(/^(> .*)\n(?=[^>\n])/gm,'$1\n\n');
 let body=marked.parse(md);
 const toc=[...md.matchAll(/^(#{1,2}) (.+)$/gm)].filter(m=>!/^Kịch bản thoại/.test(m[2])).map(m=>m[2]);
 body=body.replace(/<h([12])>(.*?)<\/h\1>/g,(a,l,t)=>{const id='s'+Math.abs([...t].reduce((h,c)=>h*31+c.charCodeAt(0)|0,7));return `<h${l} id="${id}">${t}</h${l}>`});

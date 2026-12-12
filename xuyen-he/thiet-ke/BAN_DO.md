@@ -243,7 +243,7 @@ Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây n
 | Trận | 106 | 46 | Chợ phiên – lật mặt Lý Bạ (8 vs 35) | Cảnh 3.4 |
 | Nhân vật | 74 | 22 | Trụ sở xã – chị Ban | Cảnh 3.4 |
 | Nhân vật | 128 | 24 | Nhà Bà Mế – A Páo | Cảnh 3.5 |
-| Nhiệm vụ | 146 | 10 | Nhà Lý Bạ (lấy sổ đỏ) | Cảnh 3.5 |
+| Nhiệm vụ | 146 | 10 | Nhà Lý Bạ (sổ đỏ đã chuyển sang kho chè) | Cảnh 3.5 |
 | Trận | 137 | 66 | Bãi đầu cầu tây – giữ cầu qua đêm (4 đợt, địch dồn qua cầu) | Cảnh 3.6 |
 | Trùm | 185 | 99 | Kho chè – Hắc Sa 2 pha | Cảnh 3.7 |
 | Trận | 186 | 140 | Rượt xe tải đổ đèo (ra khỏi bản đồ) | Cảnh 3.7 |
@@ -261,6 +261,10 @@ Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây n
 | Việc nhỏ | 60 | 90 | Việc nhỏ · gùi ngô lên bản → ngô (đặc sản) |  |
 | Việc nhỏ | 176 | 66 | Việc nhỏ · hái chè cùng chị em → chè, Quý mến Mai |  |
 | Việc nhỏ | 126 | 112 | Việc nhỏ · tìm dê lạc → Quý mến A Páo |  |
+| Quảng cáo | 100 | 30 | Quảng cáo · băng rôn "Vùng chè sạch Bản Mây" + bàn giấy Lý Bạ ở chợ phiên | Cảnh 3.4 |
+| Quảng cáo | 88 | 46 | Quảng cáo · dây cờ đuôi nheo Đất Vàng cổng chợ phiên | Cảnh 3.4 |
+| Quảng cáo | 170 | 52 | Quảng cáo · biển tôn "Đất dự án" dọc hàng chè | Cảnh 3.7 |
+| Quảng cáo | 178 | 78 | Quảng cáo · biển tôn quanh kho chè | Cảnh 3.7 |
 
 ## 5. Bãi Gió (Chặng 3)
 
@@ -353,9 +357,12 @@ Quốc lộ ra ngoại thành, đồng lúa hai bên · ~3.2 km trong game · d�
 
 | % | Loại | Sự kiện |
 |---|---|---|
+| 10 | Trò chuyện | Tin nhắn Quân (nếu đã lưu số) |
 | 22 | Sự cố | Xe ba gác của Hùng không leo nổi dốc – cả đoàn đẩy |
+| 30 | Sự cố | Xe tải vàng Đất Vàng vượt mặt |
 | 40 | Sự cố | Mưa rừng – trú dưới mái lán |
 | 55 | Trạm | Tiệm sửa xe chân đèo – má phanh, gói phụ tùng Ông Bảy |
+| 65 | Quảng cáo | Pano Đất Vàng "Homestay sinh thái Bản Mây" |
 | 72 | Sự cố | Đường lở – dắt từng xe qua |
 | 80 | Trò chuyện | Khoa (sợ độ cao) · Đại · Hùng |
 | 96 | Đích | Cắt cảnh đến núi |

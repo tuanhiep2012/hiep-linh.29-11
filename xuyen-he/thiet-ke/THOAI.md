@@ -1,7 +1,7 @@
 # Kịch bản thoại – Bá Vương Xuyên Hè
 
-> GĐ1 tài liệu 5. Viết **từng chặng, duyệt dần**. Phần này: **Phần 1 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò** (đủ cho GĐ3).
-> Phần 2–4 (Bản Mây, Bãi Gió, Phố Bách Khoa + đoạn kết) viết sau khi bạn duyệt giọng văn phần này.
+> GĐ1 tài liệu 5. Viết **từng chặng, duyệt dần**. Đã có: **Phần 1 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò** · **Phần 2 – Đường 2 + Chặng 2 Bản Mây**.
+> Phần 3–4 (Đường 3 + Bãi Gió, Đường 4 + Phố Bách Khoa + đoạn kết) viết sau khi bạn duyệt phần 2.
 > Đi kèm: `KICH_BAN.md` (cảnh, cốt truyện) · `NHAN_VAT.md` (cách xưng hô, câu cửa miệng, câu trong trận) · `GDD.md` §6 Quý mến, §7 trò chuyện trên xe.
 
 ## Quy ước
@@ -744,4 +744,529 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 
 ---
 
-*Hết phần 1. Phần 2 – Đường 2 + Bản Mây – viết sau khi bạn duyệt giọng văn phần này.*
+# PHẦN 2 – ĐƯỜNG 2 + CHẶNG 2: BẢN MÂY
+
+> Giọng vùng núi **chấm phá nhẹ**: câu chuẩn, chỉ vài từ *mế, không có đâu, đi rồi, cái này, ăn cơm chưa*. Người già nói chậm, câu ngắn. Không nói ngọng, không làm trò cười giọng nói.
+> **Mai** xưng *mình – bạn* lúc gặp, gọi cả đoàn là *các bạn*. Khải, Khoa biết Mai là khoá trên thì trêu gọi *chị*. Từ đêm đồi chè (3.8), Mai và Phong chuyển sang *tớ – cậu*. **Vy:** *tớ – cậu*. **A Páo:** *em – anh/chị*. **Chị Ban:** *chị – các em*.
+
+---
+
+## 🛣️ Đường 2 – Làng Bến Đò → Bản Mây
+
+*(Thứ tự theo `BAN_DO.md` §6: 10% tin nhắn Quân · 22% ba gác không leo nổi dốc · 30% xe tải vàng vượt mặt · 40% mưa rừng · 55% trạm sửa xe chân đèo · 65% pano Đất Vàng "Homestay sinh thái" · 72% đường lở · 80% trò chuyện · 96% đích.)*
+
+### Tin nhắn Quân *(10%, chỉ khi có cờ so_quan)*
+> **Tin nhắn – Quân:** Anh Cứu Bữa Nay ơi! Em giao hàng qua văn phòng Đất Vàng trên phố, nghe bọn nó bảo "bọn nhóc xe Wave lên núi rồi". Anh cẩn thận nhá!!!
+> **Phong:** *(gõ)* Cảm ơn mày. Mày cũng đừng lảng vảng quanh đấy.
+> **Tin nhắn – Quân:** Em giao hàng mà anh, chỗ nào chả phải đến 😅
+> ⟨cờ: quan_bao_tin⟩
+
+### Sự cố 1 – Ba gác không leo nổi dốc *(22%)*
+*(Xe ba gác của Hùng gầm lên, lùi dần xuống dốc. Đại vẫn ngủ trong thùng.)*
+> **Hùng:** Không lên được! Thùng nặng quá!
+> **Khải:** Thùng nặng là do thằng Đại.
+> **Đại** *(mắt nhắm)*: Tao nặng nhưng tao không xuống.
+> **Gợi ý:** Cả đoàn xuống xe. Đứng sau thùng ba gác, **giữ E để đẩy** khi Hùng rồ ga (bấm theo nhịp tiếng máy).
+*(Xong.)*
+> **Khoa** *(thở dốc)*: Theo tính toán của tớ, đoạn đèo này còn mười bốn con dốc như thế.
+> **Khải:** Mày im đi thì tao còn sống được đến con dốc thứ hai.
+
+### Xe tải vàng vượt mặt *(30%)*
+*(Một xe tải cabin vàng cam, thùng phủ bạt xanh, rú còi vượt sát đoàn rồi mất hút sau khúc cua.)*
+> **Khải:** Xe vàng vàng. Bà cụ đầu cầu bảo đúng xe như thế.
+> **Phong:** Nó đi lên núi, cùng đường với mình.
+> **Khoa:** Biển số dính bùn kín. Tớ thề là bùn trát bằng tay.
+
+### Sự cố 2 – Mưa rừng *(40%)*
+> **Gợi ý:** Mưa to! Đường trơn, phanh yếu. Tấp vào **mái lán** ven đường chờ tạnh (đỗ xe dưới lán).
+*(Dưới lán: cả đoàn ướt như chuột, Hùng vắt áo, Đại ngồi ngủ tiếp.)*
+> **Khải:** Mẹ Phong bảo mang áo mưa. Ai mang?
+> **Phong:** Tao mang. Một cái.
+> **Khải:** Một cái cho năm đứa?
+> **Phong:** Cho cái máy ảnh của thằng Tùng khi tìm được nó.
+> **Khải:** …Thôi, tao ướt cũng được.
+
+### Trạm dừng – Tiệm sửa xe chân đèo *(55%)*
+*(Tiệm gỗ ven đèo, lốp treo trên vách, bếp củi đun nước. Chú chủ tiệm người Kinh lên núi đã lâu.)*
+> **Chú chủ tiệm:** Đổ đèo bằng má phanh mòn thế kia là xuống tận suối đấy các cháu ạ.
+> **Phong:** Chú cho cháu mượn đồ thay má phanh được không ạ?
+> **Chú chủ tiệm:** Mượn thì mượn, tự thay. Thay xong chẻ giúp chú bó củi.
+*(Việc vặt: chẻ củi → mượn đồ, thay má phanh. Gợi ý hướng dẫn thay má phanh.)*
+> **Chú chủ tiệm:** À, có gói đồ xe khách gửi cho "thằng đi xe Wave đỏ". Người gửi là ông Bảy Bến Đò.
+> **Hùng:** Ông Bảy đấy! *(mở gói)* Bugi, săm, cả gói xôi Bà Sáu gói kèm nữa.
+> **Gợi ý:** Nhận **Gói phụ tùng Ông Bảy** (Bugi ×1, Má phanh ×1, Săm ×1) + **Xôi Bà Sáu ×2**. *(Cần QM Làng ≥ 60; nếu chưa đủ: chỉ có Bugi.)*
+> **Chú chủ tiệm:** Mà này, mấy cái xe tải vàng sáng nay đổ đầy dầu ở đây, không trả tiền. Bảo "ghi sổ cho công ty". Sổ chú dày lắm rồi.
+
+### Pano Đất Vàng trên đèo *(65%)*
+*(Pano cùng kiểu với pano Đường 1, tranh khác: nhà gỗ trên mây, đồi chè xanh. "HOMESTAY SINH THÁI BẢN MÂY – Nghỉ dưỡng trên mây". Dải dưới: "Gieo đất vàng – Gặt tương lai".)*
+> **Khải:** Hôm trước là khu sinh thái Bến Đò, giờ là homestay Bản Mây. Đất ở đâu cũng sinh thái được.
+> **Khoa:** Đồi chè trong tranh là đồi chè thật đấy. Họ chụp trước, rồi mới hỏi mua.
+> **Phong:** Hỏi mua, hay là lấy?
+> **Khoa:** …Câu đấy để tớ trả lời sau khi đọc giấy tờ.
+
+### Sự cố 3 – Đường lở *(72%)*
+> **Gợi ý:** Đường lở một nửa! **Dắt từng xe qua** sát vách núi (đi chậm, không chạm mép).
+> **Khoa** *(dắt xe, mặt tái)*: Tớ không nhìn xuống. Tớ không nhìn xuống. Tớ nhìn xuống rồi.
+> **Hùng:** Đưa xe đây, tao dắt hộ. Mày đi bám vách.
+> **Khoa:** Cảm ơn. Đây là lần đầu tiên tớ thấy cơ bắp có ích hơn sách.
+
+### Trò chuyện trên xe *(80% – chọn ai ngồi sau xe Phong; mỗi người TT +1)*
+
+**Khoa – "Sợ độ cao"**
+> **Khoa:** Tớ nói chuyện liên tục nhé. Nói thì tớ quên là bên phải không có gì ngoài mây.
+> **Phong:** Mày cứ nói đi.
+> **Khoa:** Đèo này dài mười bảy cây. Độ dốc trung bình tám phần trăm. Xác suất trượt bánh khi trời ướt là… thôi, tớ không nói đoạn này nữa.
+> **Phong:** Thế mày nói đoạn khác đi.
+> **Khoa:** Hồi lớp mười một, cậu đánh Hắc Long Hội, tớ trốn trong thư viện. Tớ vẫn nghĩ là mình hèn.
+▸ Chọn
+- **"Mày ở thư viện thì mới đọc được giấy tờ của bọn này."** → **Khoa:** …Nghe cậu nói thế, tớ thấy đèo bớt cao một chút. TT Khoa +1 *(thêm)*
+- **"Giờ mày đang ở đây rồi còn gì."** → **Khoa:** Ừ. Ở đây, trên một con đèo, sau xe một thằng đánh nhau. Mẹ tớ mà biết… TT Khoa +1 *(thêm)*
+
+**Đại – "Lưu ban"**
+> **Đại:** Ê. Bọn mày nghĩ tao lưu ban vì ngủ thật à?
+> **Phong:** Mày bảo thế mà.
+> **Đại:** Tao bảo thế cho nhanh. Bố tao mất năm tao lớp mười. Tao đi bốc vác chợ đêm nuôi hai đứa em. Sáng lên lớp thì ngủ gục.
+> **Đại:** Hai năm như thế. Giờ em tao lớn rồi, tao mới đi chăn vịt cho người ta, nhàn hơn.
+> **Phong:** …Sao mày không kể?
+> **Đại:** Kể thì bọn mày lại nhìn tao như mày đang nhìn bây giờ. *(ngáp)* Thôi, tao ngủ đây.
+> ⟨cờ: dai_ke_chuyen⟩ TT Đại +1 *(thêm)*
+
+**Hùng – "Núi"**
+> **Hùng:** Núi to thật. Ở làng tao, cái gò cao nhất bằng nóc nhà.
+> **Phong:** Lên đến đỉnh mày còn thấy mây ở dưới chân.
+> **Hùng:** Mây ở dưới chân thì đứng lên mây được không?
+> **Phong:** Không được đâu.
+> **Hùng:** Tao biết. Tao hỏi cho mày nói nhiều thêm một câu thôi. *(cười)*
+
+---
+
+## 🎬 CS – Đến Bản Mây
+
+*(Hết đèo, sương tan dần: ruộng bậc thang hiện ra như cầu thang khổng lồ. Cả đoàn tắt máy, đứng im.)*
+> **Hùng:** …
+> **Khải:** Thằng Hùng im lâu nhất từ hôm gặp nó đến giờ.
+> **Hùng:** Ruộng xếp thành bậc. Ai nghĩ ra cái này giỏi thật.
+*(Tiếng xe độ rú ga phía sau. Đám của Sấm vượt qua sát sạt, đất bắn lên người Khải.)*
+> **Khải:** Ê! Thằng kia!
+
+---
+
+# PHẦN 2 – CHẶNG 2: BẢN MÂY
+
+## 3.1 Lên đèo – Sấm "Đèo"
+
+*(Khúc cua đèo trước bản. Năm chiếc xe độ chắn ngang, ống pô rú liên hồi. Sấm ngồi trên yên, kính bảo hộ đẩy lên trán.)*
+> **Sấm** *(rú ga)*: Đèo này của bọn tao. Muốn vào bản thì đua một vòng. Thua thì quay đầu.
+> **Khải:** Bọn tao đi tìm người, không rảnh đua.
+> **Sấm:** Tìm người thì càng phải đua. Trên núi này, chạy chậm là mất dấu.
+> **Phong:** Đua đến đâu?
+> **Sấm:** Từ đây lên cột cây số đầu bản. Đứa nào chạm vạch trước thì thắng.
+> **Hùng:** Con Wave của mày đua với xe độ á?
+> **Phong:** Nó vẫn đi tốt mà.
+
+**Đua đèo** *(mini-game lái xe; GDD §7)*
+> **Gợi ý:** Đua với Sấm. Vào cua **nhả ga sớm**, ra cua mới tăng tốc. Chạm vách thì mất tốc.
+
+*Khi Phong thua (vẫn vào bản được):*
+> **Sấm** *(quay đầu xe)*: Xe mày kêu như ông già ho. Lúc nào muốn đua lại thì ra đây, bọn tao ở đèo cả ngày.
+> **Gợi ý:** Có thể **thách đua lại** ở chân đèo bất cứ lúc nào khi còn ở Bản Mây.
+
+*Khi Phong thắng:*
+> **Sấm** *(tháo kính)*: …Con xe cà tàng mà vào cua gọn thế. Mày ăn may thôi.
+> **Sấm:** Xuống xe. Đua bằng xe thì mày ăn may, đấu tay đôi mới biết thật giả.
+*(Tay đôi với Sấm: đòn nhanh, đá xoay. Gợi ý: Sấm đá xoay ba nhịp – đỡ nhịp thứ ba thì hắn mất thăng bằng.)*
+> **Sấm** *(ngồi bệt, cười)*: Được. Phục. Bọn tao ghét bị người lớn sai bảo, nhưng thua thì phục.
+> **Sấm:** Trên đèo có chuyện gì thì gọi bọn tao. Xe tải vàng chạy lên chạy xuống ngày ba chuyến, bọn tao nhìn mãi rồi.
+> ⟨cờ: thang_sam⟩ *(Sấm đến giúp ở cầu treo 3.6, có mặt ở CS rời bản, là viện binh đợt 2)*
+
+> 🗨 Lặp **Sấm** *(chưa thắng)*: "Đua không? Không thì tránh đường." · *(đã thắng)* "Xe mày lại kêu kìa. Thay bugi đi." · "Đèo hôm nay trơn, chạy chậm thôi."
+
+---
+
+## 3.2 Gặp Mai ở ruộng bậc thang
+
+*(Đoàn xe bùn bê bết dừng bên ruộng bậc thang. Một cô gái đeo máy ảnh đứng trên bờ ruộng, chĩa ống kính về phía đoàn.)*
+> **Mai:** Đứng yên! … Rồi, đẹp. Tấm này đặt tên "Tám bánh xe và một đám ngố".
+> **Phong:** Bạn chụp người ta mà không xin phép à?
+> **Mai:** Thế các bạn đi xe vào bờ ruộng người ta có xin phép không?
+> **Hùng** *(nhìn xuống bánh xe ba gác đang lún bùn)*: …Không.
+> **Khoa** *(thì thầm với Phong)*: Áo bạn ấy in "Bách Khoa". Cậu sắp có chị khoá trên rồi đấy.
+> **Mai:** Mình nghe thấy đấy nhé. Mình là Mai, năm hai Bách Khoa. Lên đây tình nguyện chụp ảnh tư liệu cho bản.
+> **Khải:** Năm hai thì là chị rồi. Chào chị Mai ạ!
+> **Mai:** Gọi chị nữa là mình đặt tên ảnh bạn là "Thằng em ngố nhất đoàn".
+> **Khải:** …Chào Mai.
+
+*(Phong đưa điện thoại: ảnh mờ của Tùng.)*
+> **Phong:** Bạn đi chụp khắp bản. Có thấy cậu này không? Béo, tóc dựng, đeo máy ảnh.
+> **Mai** *(nhìn lâu)*: Không thấy mặt. Nhưng tuần trước mình chụp được cái này.
+*(Mai mở máy ảnh: một xe tải phủ bạt đỗ trước nhà kho trên đồi chè, cổng sơn vàng.)*
+> **Mai:** Kho chè của Đất Vàng, bên kia cầu treo. Đêm nào cũng có xe ra vào. Mình định chụp gần hơn thì có người ra đuổi.
+> **Phong:** Nó ở đó.
+> **Mai:** Bạn chắc không?
+> **Phong:** Không chắc. Nhưng xe tải vàng ở đâu thì người làm thời vụ ở đó.
+> **Mai:** Ảnh của bạn mờ quá. *(cầm điện thoại Phong)* Ảnh mờ thế này thì đi tìm người kiểu gì. Để mình chụp lại cho các bạn.
+> **Gợi ý:** **Nâng cấp Nhật ký ảnh** – máy ảnh của Mai: ảnh nét hơn, Mai đặt tên ảnh, **chụp lại được ảnh mờ cũ** ở đúng điểm chụp. *(Mai chưa nhập đoàn; đi theo đến hết 3.3.)*
+> ⟨cờ: biet_kho_che⟩
+
+> 🗨 Lặp **Mai:** "Đứng yên! … Thôi, mất khoảnh khắc rồi." · "Tấm này đặt tên gì nhỉ? 'Năm đứa và một con vịt'? À không, không có vịt." · "Ảnh đẹp không phải vì cảnh đẹp đâu, vì người đứng trong ảnh."
+
+---
+
+## 3.3 Bảo "Võ Đường" và Vy "Gió"
+
+### Bảo – thác nước
+*(Lối mòn lên thác. Dưới thác, một thanh niên áo võ trắng đứng tấn trong làn nước. Ông thầy già ngồi trên tảng đá.)*
+> **Bảo** *(không quay lại)*: Người lạ đi lên thác phải đi nhẹ. Đá trơn.
+> **Khải:** Ông biết bọn tao đến à?
+> **Bảo:** Tiếng xe Wave nghe từ chân đèo. *(quay lại)* Mày là Bá Vương? Sấm kể rồi.
+> **Phong:** Bọn tao đi tìm bạn. Bọn Hắc Sa giữ nó ở kho chè.
+> **Bảo:** Hắc Sa có ba mươi đứa. Đánh trên đất bằng thì mày thắng. Đánh trên dốc thì mày ngã.
+> **Bảo:** Sư phụ tao dạy một đòn cho người đánh ở chỗ cao. Học không?
+▸ Chọn
+- **"Học. Cảm ơn mày."** → **Bảo:** Đừng cảm ơn tao. Cảm ơn sư phụ. *(Sư phụ cười, chỉ tay về thác.)* TT Bảo +1
+- **"Sao mày giúp bọn tao?"** → **Bảo:** Hắc Sa bắt học trò tao đi canh kho. Đứa nào không đi thì nhà nó mất đất. Thế thôi.
+
+**Học chiêu – Thác Đổ**
+> **Bảo:** Nước thác không đánh ngang. Nó rơi từ trên xuống, nặng bằng cả ngọn núi.
+> **Gợi ý:** Mini-trận trên tảng đá: đứng chỗ cao, **giữ K rồi thả khi địch tới gần** – đòn nặng từ trên xuống, phá giáp.
+*(Đánh trúng 3 lần.)*
+> **Bảo:** Được. Giờ mày đánh được người đứng thấp hơn mày. Còn người đứng cao hơn thì… tự lo.
+> **Gợi ý:** Học được **Thác Đổ** – đòn nặng từ trên xuống, phá giáp.
+> **Bảo:** Tao không đi với mày. Sư phụ già rồi, tao ở lại. Nhưng học trò tao sẽ có mặt khi mày cần.
+> **Gợi ý:** **Bảo ở lại.** *(Học trò Bảo là viện binh đợt 2 ở đại chiến cuối game.)*
+
+### Vy – lớp chữ và lũ trẻ chạy lạc
+*(Lớp chữ dựng tạm bằng tre giữa bản. Một cô gái áo xanh tình nguyện đứng giữa sân, hét to.)*
+> **Vy:** Ai thấy bọn trẻ đâu không? Sáu đứa! Bọn áo rằn ri vào bản, chúng nó sợ, chạy lên đồi hết rồi!
+> **Phong:** Bọn tao giúp tìm.
+> **Vy:** Cậu là ai? Thôi, không quan trọng. Chia nhau ra! Đứa nào thấy trẻ thì gọi to, đừng đuổi, chúng nó chạy tiếp đấy!
+> **Gợi ý:** Tìm **6 đứa trẻ** trên đồi (trốn sau đá, trong bụi, trên cây). Đến gần thì **đi chậm** (không chạy) để không làm chúng sợ.
+
+| Đứa trẻ | Câu khi tìm thấy |
+|---|---|
+| Sau tảng đá | "Anh không phải người áo rằn ri à?" |
+| Trên cây | "Em không xuống đâu. … Thôi được, anh đỡ em." |
+| Trong bụi | "Em đang chơi trốn tìm mà." |
+| Bên suối | "Cô Vy có mắng không anh?" |
+| Trong chuồng dê | "Dê nhà em ở đây, em phải trông." |
+| Cuối cùng *(có Mai đi cùng)* | **Mai:** "Đứng yên! … Rồi. Tấm này đặt tên 'Đứa thứ sáu'." |
+
+*(Về lớp.)*
+> **Vy** *(đếm)*: Một, hai… sáu. Đủ rồi. *(thở ra)* Cảm ơn các cậu.
+> **Vy:** Bọn áo rằn ri hỏi nhà nào có sổ đỏ. Bọn trẻ nghe thấy thế thì chạy. Trẻ con ở đây biết sổ đỏ là gì đấy, vì bố mẹ chúng nó lo suốt.
+> **Khoa:** Hắc Sa hỏi sổ đỏ, Lý Bạ phát giấy. Một đứa doạ, một đứa lừa.
+> **Vy:** Các cậu đi tìm bạn à? Đi đâu?
+> **Phong:** Lên kho chè, rồi chưa biết. Có khi ra tận biển.
+> **Vy:** Đợt tình nguyện của tớ xong tuần này rồi. Tớ đi với các ông cho vui. Tớ chạy nhanh lắm.
+▸ Chọn
+- **"Đi thì đi."** → **Vy:** Tớ hỏi cho có thôi, tớ quyết rồi. TT Vy +1
+- **"Còn lớp chữ thì sao?"** → **Vy:** Lớp chữ có người thay rồi. Mà tìm được bạn cậu xong, tớ quay lại dạy tiếp. Hứa đấy. ⟨cờ: vy_hua_quay_lai⟩
+> **Mai:** Vy đi thì mình cũng đi. Xe đạp điện của Vy chở được hai người.
+> **Gợi ý:** **Vy nhập đoàn** – tài: kéo đồng đội gục và dân ra khỏi trận. **Mai nhập đoàn** – tài: đèn flash làm choáng nhóm địch. Xe: **xe đạp điện** của Vy chở Mai (sạc ở trạm).
+> QM +10
+
+> 🗨 Lặp **Vy:** "Ai gục thì gọi tớ!" · "Cậu định học ngành gì?" · "Bọn trẻ bảo cậu trông dữ nhưng hiền."
+
+---
+
+## 3.4 Chợ phiên
+
+*(Chợ phiên đông: thổ cẩm, ngô, mật ong, măng khô. Giữa chợ căng băng rôn mới: "ĐẤT VÀNG – VÙNG CHÈ SẠCH BẢN MÂY – HỖ TRỢ GIỐNG CHÈ CHO BÀ CON". Dưới băng rôn, một người mặc áo cán bộ rộng thùng thình đứng trên ghế, cầm loa.)*
+> **Lý Bạ:** Ký giấy nhận hỗ trợ nào bà con! Ký là có giống chè mới, có phân bón, công ty bao tiêu hết!
+> **Lý Bạ:** Ai chưa ký thì ký nhanh, hết suất là không có đâu!
+> **Khoa** *(cầm một tờ trên bàn)*: …Tờ này không phải "giấy nhận hỗ trợ". Dòng đầu ghi "Giấy uỷ quyền".
+> **Khoa:** Chữ "uỷ quyền" in nhỏ hơn chữ "hỗ trợ" ba cỡ. Cố tình đấy.
+
+**Điều tra – hỏi 4 người trong chợ** *(hỏi đủ 4 người mới mở lời chị Ban)*
+
+| Người | Câu |
+|---|---|
+| Chị bán măng | "Chị ký rồi. Cán bộ bảo ký thì được giống chè. Chị không đọc được chữ to thế kia đâu, chữ bé thì càng không." |
+| Ông bán mật ong | "Ông không ký. Cán bộ xã thì ông biết hết mặt. Thằng này ông chưa thấy bao giờ." |
+| Cô bán thổ cẩm | "Nó bảo ký xong thì đưa sổ đỏ cho nó mang lên huyện đóng dấu. Bà Mế đưa rồi, đến giờ chưa thấy trả." |
+| Anh thồ ngô | "Hôm trước có người không ký, đêm đó bọn áo rằn ri đến đứng trước nhà. Không đánh, chỉ đứng thôi. Thế là sáng ra ký." |
+
+> **Khoa:** Tớ tổng hợp: giấy uỷ quyền đội lốt giấy hỗ trợ, cán bộ không ai biết mặt, lấy luôn sổ đỏ, ai không ký thì có người đến đứng trước nhà.
+> **Khải:** Nói ngắn thôi: lừa đảo.
+> **Khoa:** Nói ngắn thì không lập biên bản được.
+
+*(Một chị mặc quân phục, đội mũ lưỡi trai, dắt xe máy qua chợ.)*
+> **Phong:** Chị ơi. Chị là công an xã ạ?
+> **Chị Ban:** Ừ. Chị Ban. Các em ở đâu lên? Bùn từ dưới xuôi bám đầy xe kia kìa.
+> **Phong:** Bọn em tìm bạn. Chị xem cái giấy này. Người phát nó tự xưng là cán bộ.
+> **Chị Ban** *(đọc)*: Lý Bạ nào? Xã này không có cán bộ nào tên đó. *(nhìn sang)* À. Thằng cò đất mặc áo mượn.
+> **Chị Ban:** Chị bắt nó thì bọn bảo kê kéo cả chục người ra. Một mình chị không giữ được chợ.
+> **Chị Ban:** Các em giữ chân bọn chúng, đừng để ai bị thương. Chị gọi dân quân, mười phút.
+▸ Chọn
+- **"Vâng ạ. Bọn em giữ chợ."** → **Chị Ban:** Nhớ: giữ, không phải đập phá. Sạp của bà con đấy. QM +3
+- **"Mười phút thì lâu lắm chị ạ."** → **Chị Ban:** Đường núi mà em. *(lên xe)* Chín phút!
+
+**Lật mặt Lý Bạ**
+> **Phong** *(đứng trước bàn)*: Anh là cán bộ xã nào?
+> **Lý Bạ:** Cán… cán bộ huyện! Cậu là ai mà hỏi?
+> **Phong:** Chị Ban bảo xã không có ai tên anh. Huyện chắc cũng không có.
+> **Lý Bạ** *(nhảy xuống ghế, hét)*: Anh em đâu! Có đứa phá chợ!
+
+### Trận chợ phiên *(đông; sạp hàng là vật đẩy vào)*
+> **Khải:** Đếm đi, hôm nay tao hạ nhiều hơn.
+> **Mai:** Cười lên nào – à thôi, đánh đi.
+> **Vy:** Ai gục thì gọi tớ! Bà con lùi ra sau tớ!
+> **Gợi ý:** Có **dân trong chợ**. Đánh trúng dân thì mất Quý mến. Vy tự kéo dân kẹt ra ngoài.
+*(Hết 3 đợt. Tiếng còi. Chị Ban và dân quân tới.)*
+> **Chị Ban:** Tám phút. *(nhìn quanh)* Sạp đổ ba cái. Thôi, chấp nhận được.
+> **Chị Ban** *(còng tay Lý Bạ)*: Áo này của ai? Trả người ta đi.
+> **Lý Bạ:** Các người không biết tôi làm cho ai đâu! Anh Hắc Sa mà biết…
+> **Chị Ban:** Biết thì bảo anh ấy xuống xã mà nói chuyện với chị.
+> QM +15 · ⟨cờ: ly_ba_bi_bat⟩
+
+> **Gợi ý:** Dựng lại 3 sạp đổ (việc vặt) → QM +5.
+
+---
+
+## 3.5 A Páo "Sơn Dương" và Bà Mế
+
+*(Nhà sàn Bà Mế, khung dệt kê dưới gầm sàn. Bà ngồi dệt, không ngẩng lên. Một cậu bé nhỏ thó đu trên xà nhà.)*
+> **A Páo** *(nhảy xuống)*: Anh là người đánh bọn Lý Bạ ở chợ à? Cả bản kể rồi!
+> **Phong:** Bà em mất sổ đỏ phải không?
+> **A Páo:** Mế đưa cho nó mang lên huyện đóng dấu. Đi rồi, không thấy về.
+> **Bà Mế** *(tay vẫn đưa thoi)*: Sổ đỏ… đồi chè của ông nó để lại. Mế không đọc được chữ. Nó bảo ký thì được giống chè.
+> **Bà Mế:** Mế ký rồi. Cái tay này ký rồi.
+> **Phong:** Bà ơi, cháu sẽ mang sổ về cho bà.
+> **Bà Mế** *(dừng thoi, nhìn Phong lâu)*: …Ăn cơm chưa?
+> **A Páo:** Mế hỏi thế là quý anh đấy.
+> **A Páo:** Nhà Lý Bạ ở bên kia đồi. Đường lớn có người canh. Em biết lối tắt, dê nhà em đi lối đấy!
+> **Gợi ý:** A Páo dẫn đường – **lối mòn tắt** (leo, nhảy bậc đá).
+
+### Nhà Lý Bạ
+*(Nhà gạch mới, cửa khoá. Hai tên canh ngồi đánh bài ở sân.)*
+> **A Páo:** Em nhảy trước nhé!
+*(A Páo nhảy từ mỏm đá xuống đè một tên. Trận nhỏ: 4 tên.)*
+*(Trong nhà: tủ sắt mở toang, trống trơn. Một tờ giấy ghi tay dán trên cửa tủ.)*
+> **Khoa** *(đọc)*: "Sổ + giấy đã ký: chuyển kho chè. – H.S."
+> **Khoa:** H.S. Hắc Sa. Họ gom hết về kho chè.
+> **A Páo:** Kho chè ở bên kia cầu treo. Người của nó canh cầu, không ai qua được đâu.
+> **A Páo:** Anh cho em đi theo. Em chỉ đường núi cho. Mà… em chưa thấy biển bao giờ. Nghe bảo các anh còn ra biển.
+▸ Chọn
+- **"Hỏi bà em đã."** → **Bà Mế** *(khi về nhà)*: Đi đi. Mang sổ về cho mế. *(quay vào dệt tiếp)* TT A Páo +1
+- **"Đi thì phải theo sát tao."** → **A Páo:** Em đi trước anh mới đúng chứ, đường núi mà!
+> **Gợi ý:** **A Páo nhập đoàn** – tài: leo chỗ cao, nhảy xuống đè địch. Xe: **xe số cũ** của bố A Páo. Chiêu đôi: Song Phi Dốc.
+> QM +10
+
+---
+
+## 3.6 Giữ cầu treo *(trận đêm)*
+
+*(Chạng vạng. Cầu treo bắc qua khe sâu, sương bò dưới chân cầu. Ông già râu bạc ngồi ở đầu cầu, cạnh cái mõ gỗ.)*
+> **Già Lù:** Bọn trẻ dưới xuôi lên. Định qua cầu à?
+> **Phong:** Vâng ạ. Bọn cháu sang kho chè.
+> **Già Lù:** Tối nay không qua được đâu. Bọn Hắc Sa bảo đêm nay chúng nó cắt cầu.
+> **Khải:** Cắt cầu làm gì hả ông?
+> **Già Lù:** Cầu mất thì bản thành đảo. Không ai xuống chợ, không ai lên kho. Bản không ra được thì phải bán đất.
+> **Già Lù:** Ông gác cầu này bốn mươi năm. Già rồi, chỉ gõ mõ được thôi.
+> **Phong:** Thế đêm nay để bọn cháu gác cùng ông.
+> **Già Lù** *(gõ mõ một tiếng)*: …Ừ. Gác đến sáng thì cầu còn.
+
+> **Khoa** *(nhìn xuống khe)*: Tớ đứng ở đầu cầu bên này. Chỉ bên này thôi. Hoàn toàn bên này.
+
+### Trận giữ cầu *(4 đợt, địch dồn qua cầu từ bờ đông)*
+> **Gợi ý:** Giữ **đầu cầu tây**. Địch đứng trên cầu bị rung lắc – **đẩy vào dây cáp** thì chúng mất thăng bằng. Đừng để quá 3 tên cùng chặt cáp.
+| Đợt | Thoại |
+|---|---|
+| 1 | **Tay chân Hắc Sa:** "Cầu này đêm nay xuống suối!" · **Hùng:** "Để tao." |
+| 2 | **A Páo:** "Em lên cột cầu nhé!" · **Già Lù** *(gõ mõ)*: "Còn đứng thì còn cầu!" |
+| 3 | **Mai:** "Nhắm mắt lại!" *(flash)* · **Đại:** "Lạnh. Đánh nhanh còn ngủ." |
+| 4 *(nếu có cờ thang_sam)* | *(Tiếng xe độ rú từ đường đèo, đèn pha quét qua khe.)* **Sấm:** "Bọn tao ghét bị người lớn sai bảo! Đèo là của bọn tao, cầu cũng thế!" |
+| 4 *(nếu không)* | **Khải:** "Đợt cuối rồi! Đếm đi!" *(đợt 4 đông hơn 30%)* |
+
+*(Trời hửng. Đám tay chân rút qua cầu.)*
+> **Già Lù** *(gõ mõ ba tiếng dài)*: Sáng rồi. Cầu còn.
+> *(Nếu có cờ thang_sam)* **Sấm:** Bọn tao giữ đèo, chúng mày lo phần còn lại. Xe tải vàng mà xuống đèo, bọn tao biết đầu tiên. *(→ ở lại)*
+> QM +20 · Mở **đồi chè + kho chè** (bờ đông).
+
+---
+
+## 3.7 Trùm vùng – Hắc Sa *(kho chè)*
+
+### Đến kho
+*(Kho chè gạch xám trên đồi, cổng sơn vàng, biển tôn "ĐẤT DỰ ÁN – CẤM XÂM PHẠM" cắm dọc hàng chè. Đèn pha quét sân. Một xe tải phủ bạt đỗ ở cổng sau.)*
+> **Mai** *(nhìn qua ống kính)*: Đúng cái xe trong ảnh mình chụp.
+> **Gợi ý:** Chọn cách vào: **đi lén** (theo A Páo vòng sau, né đèn pha – đánh ít trận hơn) hoặc **đánh thẳng** cổng chính.
+
+### Trong kho
+*(Gian sau kho: giường tạm còn ấm, chăn mỏng. Một chiếc áo khoác xanh treo trên đinh, ngực áo in "CLB ẢNH".)*
+> **Phong** *(cầm áo)*: …Áo câu lạc bộ ảnh. Nó mặc suốt năm lớp mười hai.
+> **Khải:** Giường còn ấm. Nó vừa ở đây.
+> **Khoa** *(nhặt tờ giấy trên bàn)*: Phiếu xuất hàng. "Xe 2 – 1 người – chuyển Bãi Gió". Ngày hôm nay.
+*(Ngoài sân, tiếng xe tải nổ máy.)*
+> **Đại:** Xe đi kìa!
+> **Hắc Sa** *(bước ra từ sau giá chè)*: Trên núi này không ai đi đâu mà tao không biết. Kể cả bọn mày.
+
+### Hắc Sa – pha 1
+> **Hắc Sa:** Lý Bạ là thằng ngu. Nhưng thằng ngu thì làm được việc. Còn bọn mày thì làm hỏng việc.
+> **Phong:** Người trên xe là bạn tao.
+> **Hắc Sa:** Trên xe là hàng. Hàng thì đi theo phiếu.
+> **Phong:** …Tránh ra.
+*(Pha 1: đánh trên sàn kho. Gợi ý: đẩy Hắc Sa vào **chồng bao chè** để đè.)*
+> **Hắc Sa** *(câu trong trận)*: "Núi này của tao!" · "Chạy đi đâu?" · "Đứng im."
+
+### Hắc Sa – pha 2 *(còn 50% máu)*
+*(Hắc Sa nhảy lên giá chè cao, đạp đổ từng tầng.)*
+> **Gợi ý:** Hắc Sa đứng trên cao. Leo lên giá đối diện rồi dùng **Thác Đổ**, hoặc để **A Páo** nhảy từ trên xuống.
+> **A Páo:** Như đuổi dê!
+
+### Sau trận
+> **Hắc Sa** *(nằm giữa đống bao chè)*: Đuổi đi. Xe đi được mười phút rồi. Đèo này xe tải chạy nhanh hơn xe máy.
+*(Khoa và Mai lục két sắt.)*
+> **Khoa:** Sổ đỏ. Mười một cuốn. Có cuốn của Bà Mế, tên ông A Páo.
+> **Khoa:** Còn đây: xấp giấy uỷ quyền, chữ ký giả. Nét chữ ký của mười người mà giống hệt nhau. Ai ký hộ cũng lười đổi nét.
+> **Gợi ý:** Nhận **Sổ đỏ của Bà Mế** · **Xấp giấy uỷ quyền giả** (Bằng chứng 2/4).
+
+### Rượt xe tải đổ đèo
+> **Phong:** Lên xe.
+> **Gợi ý:** **Rượt xe tải!** Bám theo trên đường đèo, giữ khoảng cách dưới 50 m. Xe tải ôm cua rộng – vượt ở cua trong.
+*(Giữa đèo: bạt sau thùng xe tải phất lên trong gió. Một bàn tay bám mép bạt, một chiếc giày thể thao, một gương mặt tròn nhòe sau lớp bụi.)*
+> **Phong:** TÙNG!
+> **Khải:** Là nó! Là thằng béo!
+*(Bạt sập xuống. Xe tải rẽ vào đường mỏ, ngã ba bụi mù. Đoàn xe dừng.)*
+> **Khoa:** Ba ngã rẽ. Không có vết bánh nào rõ cả.
+> **Phong** *(đứng im, nắm chặt tay lái)*: …
+> **Mai** *(khẽ)*: Mình chụp được rồi. *(giơ máy)* Bàn tay ở mép bạt. Nét.
+> **Phong:** …Nó còn sống. Thế là đủ.
+> ⟨cờ: thay_tung⟩ · Nhật ký: ảnh **"Bàn tay ở mép bạt"** (Mai đặt tên).
+
+### Chị Ban đến
+*(Chị Ban và dân quân lên kho. Hắc Sa bị đưa ra xe.)*
+> **Chị Ban:** Xấp giấy này chị giữ làm chứng cứ, lập biên bản. Các em chụp lại mà mang theo.
+> **Gợi ý:** Chụp ảnh **Xấp giấy uỷ quyền giả** (E). Bằng chứng 2/4.
+> **Chị Ban:** Sổ đỏ của bà con thì trả ngay tại đây. Nhà nào nhà nấy lên nhận.
+> **Phong:** Chị ơi, xe tải đi đâu?
+> **Chị Ban** *(xem phiếu xuất hàng)*: Ra biển à? Công an xã ngoài đó là thằng Đức – nóng như lửa nhưng ngay thẳng. Gặp nó thì nói chị Ban gửi.
+> **Gợi ý:** Manh mối: **Phiếu xuất hàng – "chuyển Bãi Gió"**.
+
+### Trả sổ đỏ
+*(Bà Mế lên kho cùng A Páo. Phong đưa cuốn sổ đỏ.)*
+> **Bà Mế** *(lật từng trang, vuốt cái tên)*: …Tên ông nó đây.
+> **Bà Mế:** Cái tay này ký rồi. Giờ thì không sao nữa.
+> **A Páo:** Mế cảm ơn anh đấy. Mế không nói cảm ơn bao giờ đâu, mế chỉ nấu cơm thôi.
+> QM +20
+
+---
+
+## 🎬 CS phản diện 2 – "Đổ oan"
+
+*(Resort Bãi Gió, đêm. Phòng kính nhìn ra biển. Bà Tư Cảng ngồi trước một chiếc máy ảnh cũ dán chữ "T" ở nắp. Trên màn hình điện thoại: luật sư Khang gọi video từ phố.)*
+> **Khang:** Ảnh chép vào máy chủ rồi chứ? Xoá thẻ nhớ đi.
+> **Bà Tư Cảng:** Thằng nhóc không chịu im. Cứ hỏi "máy ảnh của em đâu".
+> **Khang:** Không chịu im thì cho nó thành kẻ trộm. Máy ảnh này là "tài sản công ty". Viết đơn, mang lên xã.
+> **Bà Tư Cảng:** Còn bọn đi xe máy? Hắc Sa vừa bị bắt.
+> **Khang** *(im một lúc)*: Ông Cả Hổ bảo: đến biển thì cho chúng ướt.
+*(Bà Tư Cảng gập máy ảnh lại. Ngoài cửa kính, sóng đập vào chân giàn giáo resort.)*
+
+---
+
+## 3.8 Đêm trên đồi chè *(cảnh lắng – Mai)*
+
+*(Lửa nhỏ giữa đồi chè. Cả đoàn ngủ quanh lửa. Mai ngồi xem lại ảnh trên máy. Phong ngồi cạnh, cầm áo CLB ảnh của Tùng.)*
+> **Mai:** Sao lại đi xa thế chỉ vì một đứa bạn?
+> **Phong:** Vì nếu tao mất tích, nó cũng sẽ đi tìm tao.
+> **Mai:** Chắc không?
+> **Phong:** Chắc. Nó béo, chạy chậm, đánh không lại ai. Nhưng nó vẫn đi.
+> **Mai** *(im một lúc)*: …Hồi năm nhất mình cũng có một đứa bạn như thế. Cùng phòng, cùng đi chụp ảnh.
+> **Mai:** Hè năm ngoái nó về quê, rồi không liên lạc được nữa. Mình gọi mấy lần, rồi thôi. Mình bảo chắc nó bận.
+> **Mai:** Đến giờ mình vẫn không biết là nó bận thật, hay là mình đã không đi tìm.
+> **Phong:** …Thế thì đi tìm đi.
+> **Mai:** *(cười)* Bạn nói như thể dễ lắm.
+> **Phong:** Không dễ. Nhưng đi rồi thì không phải nghĩ nữa.
+> **Mai** *(giơ máy ảnh)*: Nhìn đây. *(chụp)* …Tấm này không phải ngố đâu.
+> **Mai:** Đằng nào tớ cũng phải về Bách Khoa. Cho tớ đi cùng, tớ chụp hết đường đi. Lúc tìm được bạn cậu, phải có người chụp lại chứ.
+> **Phong:** Cậu đi cùng thì Vy sẽ đi nhanh hơn. Nó chở cậu mà.
+> **Mai:** Đấy là cậu đồng ý theo kiểu của cậu à?
+> **Phong:** Ừ.
+> ⟨cờ: mai_to_cau⟩ *(từ đây Mai và Phong xưng tớ – cậu)* TT Mai +2
+
+**Trò chuyện quanh lửa** *(chọn thêm 1 người – TT +2)*
+
+**Vy**
+> **Vy:** Cậu biết vì sao tớ chạy nhanh không?
+> **Phong:** Mày tập à?
+> **Vy:** Nhà tớ cách trường bảy cây, không có xe. Ngày nào cũng chạy. Chạy đến lớp mười hai thì thành vô địch tỉnh.
+> **Vy:** Bọn trẻ ở bản đi học còn xa hơn thế. Thế nên tớ lên đây.
+> **Phong:** Mai mày cần chạy đi gọi ai thì bảo tao đi cùng.
+> **Vy:** Tớ chạy nhanh hơn cậu mà. Cậu cần gì thì gọi tớ mới đúng.
+
+**A Páo**
+> **A Páo:** Anh ơi, biển có sóng thật à? Sóng có to bằng đồi chè không?
+> **Phong:** Có hôm to, có hôm nhỏ.
+> **A Páo:** Em sẽ nhảy qua sóng. Như nhảy qua bậc ruộng ấy.
+> **Đại** *(mắt nhắm)*: Nhảy qua sóng thì phải biết bơi đã. Tao dạy cho.
+> ⟨cờ: dai_day_boi⟩
+
+**Khải**
+> **Khải:** Hôm nay mày hét to nhất từ hồi tao biết mày.
+> **Phong:** Tao thấy nó.
+> **Khải:** Tao cũng thấy. *(ném que củi vào lửa)* Mặt nó vẫn tròn. Thế là chúng nó vẫn cho nó ăn. Bảng đếm hôm nay: mày hơn tao hai. Tao không cãi.
+
+> **Gợi ý:** Mở **Lưu game ở lửa trại** · Hồi máu cả đoàn · Đổi chiêu trong Nhật ký.
+
+---
+
+## 🎬 CS – Rời Bản Mây
+
+*(Sáng ở chân cầu treo vừa giữ được. Già Lù gõ ba tiếng mõ tiễn khách. Bà Mế quàng cho Phong một dải thổ cẩm, không nói gì. Bảo đứng trên tảng đá ở thác, chắp tay.)*
+> **Già Lù:** Đi đi. Cầu còn đây, lúc nào về cũng qua được.
+> **Bà Mế** *(với A Páo)*: Ăn cơm đúng bữa. Đừng trèo cao.
+> **A Páo:** Biển thì không có chỗ cao đâu mế!
+> **Chị Ban:** Ra biển thì nhớ: gặp thằng Đức, nói chị Ban gửi.
+*(Nếu có cờ thang_sam: Sấm và đoàn đua chạy kèm đoàn xe tới hết đèo rồi rẽ ngang, bấm còi ba hồi.)*
+> **Sấm:** Lần sau lên, đua lại!
+*(Mai ngồi sau xe Vy, giơ máy ảnh chụp ngược lại bản làng.)*
+> **Mai:** Tấm này đặt tên "Đi rồi".
+> **Gợi ý:** **Người ở lại:** Bảo (dạy học trò) · Sấm (giữ đèo, nếu thắng) · Bà Mế · Già Lù · chị Ban. **Đoàn:** + Mai, Vy, A Páo – **8 người, 6 xe.** Nhận **Chè Bản Mây ×5** (đặc sản – đổi giá cao ở biển), **Dải thổ cẩm** (vật kỷ niệm).
+
+---
+
+## Thoại chung của dân Bản Mây *(bấm nói chuyện, chọn ngẫu nhiên)*
+
+| Lúc | Câu |
+|---|---|
+| Trước khi hạ Hắc Sa | "Người dưới xuôi lên à? Ăn cơm chưa?" · "Đừng ra kho chè, bọn áo rằn ri không cho ai lại gần đâu." · "Cái giấy hỗ trợ ấy, nhà tôi chưa ký. Chưa ký thì đêm có người đứng trước cửa." · "Đi rồi thì về. Đường đèo tối nhanh lắm." |
+| Sau khi lật mặt Lý Bạ | "Thằng cán bộ giả bị bắt rồi! Cái áo nó mặc là áo của ông chủ tịch xã cũ, nó mượn mà không trả." · "Chị Ban bảo đừng ký gì nữa." |
+| QM ≥ 40 | "Cầm mấy bắp ngô mà ăn." · "Mai chụp ảnh nhà tôi rồi. Đẹp hơn nhà thật." · "Thằng Páo đi với các cháu à? Nó leo nhanh hơn dê." |
+| Sau khi hạ Hắc Sa | "Sổ đỏ về rồi! Mười một nhà, đủ cả." · "Biển tôn trên đồi chè nhổ hết rồi. Thằng Sấm buộc vào xe kéo đi, kêu loảng xoảng cả đèo." · "Lần sau lên, ở lại ăn tết nhé." |
+| Trẻ con *(lớp chữ)* | "Cô Vy đi thật à? Cô có về không?" · "Anh Phong ơi, anh dữ nhưng hiền!" · "Anh có kẹo không?" |
+
+## Thoại đổi đồ (Núi)
+
+| Người | Nhận | Đổi ra | Câu |
+|---|---|---|---|
+| Ông bán mật ong | gạo nếp, xôi, việc vặt | mật ong | "Gạo nếp dưới xuôi à? Đưa đây, ông đổi hũ mật ong rừng." |
+| Cô bán thổ cẩm | đồ ăn, việc vặt | khăn thổ cẩm (đặc sản) | "Khăn này mế dệt nửa tháng. Đổi cho cháu vì cháu giúp chợ." |
+| Chú chủ tiệm chân đèo | đồ ăn, việc vặt | má phanh, xích, xăng | "Chẻ củi thì có má phanh. Đơn giản thế thôi." |
+| Chị bán măng | cá khô, mật ong hoa nhãn | măng khô, chè | "Mật ong hoa nhãn dưới làng à? Trên này hiếm lắm." |
+
+## Quảng cáo Đất Vàng ở Bản Mây
+
+Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổi mặt in. Sau khi hạ Hắc Sa: dân nhổ, xé, bôi như phần 1.
+
+| Biển | Ở đâu | Chữ trên biển | Đi qua lần đầu | Sau khi hạ Hắc Sa |
+|---|---|---|---|---|
+| Pano Đất Vàng | Đường 2 (65%) | HOMESTAY SINH THÁI BẢN MÂY · Nghỉ dưỡng trên mây · Gieo đất vàng – Gặt tương lai | (cảnh Đường 2, ở trên) | Sơn đỏ "LỪA ĐẢO". **Sấm:** "Bọn tao vẽ đấy. Nét đua xe." |
+| Băng rôn Đất Vàng | Chợ phiên | ĐẤT VÀNG – VÙNG CHÈ SẠCH BẢN MÂY – Hỗ trợ giống chè cho bà con | (cảnh 3.4, ở trên) | Rách đôi. **Cô bán thổ cẩm:** "Vải băng rôn tốt đấy, mế lấy về lót khung dệt." |
+| Tờ "giấy nhận hỗ trợ" | Bàn Lý Bạ ở chợ, dán cột nhà văn hoá | GIẤY NHẬN HỖ TRỢ GIỐNG CHÈ (dòng nhỏ: Giấy uỷ quyền) | **Khoa:** "Chữ 'uỷ quyền' nhỏ hơn ba cỡ. Cố tình." | Bóc sạch. **Vy:** "Bọn trẻ lớp tớ lấy mặt sau tập viết." |
+| Biển tôn "Đất dự án" | Đồi chè (dọc hàng chè, quanh kho) | ĐẤT DỰ ÁN · CẤM XÂM PHẠM · Công ty Đất Vàng | **A Páo:** "Đồi chè của ông em mà thành đất dự án." | Nhổ hết, buộc sau xe Sấm kéo đi. |
+| Dây cờ đuôi nheo | Cổng chợ phiên | (logo bông lúa) | **Mai:** "Cờ cam xanh trên nền núi, chụp lên lại đẹp. Đáng ghét thật." | Trẻ con lấy làm diều. |
+
+## Thoại trong trận – người mới (bổ sung cho NHAN_VAT.md)
+
+| Người | Bắt đầu trận | Khi đồng đội gục | Khi hạ trùm | Khi đánh trúng dân (xin lỗi) |
+|---|---|---|---|---|
+| Mai | "Cười lên nào – à thôi, đánh đi." | "Nhắm mắt lại!" | "Tấm này đặt tên 'Gục'." | "Cháu xin lỗi! Cháu không nhìn thấy, cháu đang nhìn qua ống kính!" |
+| Vy | "Ai gục thì gọi tớ!" | "Tớ kéo cậu ra!" | "Nhanh hơn gió!" | "Cháu xin lỗi ạ! Cháu đưa bác ra chỗ an toàn!" |
+| A Páo | "Em nhảy trước nhé!" | "Anh ơi trên này!" | "Như đuổi dê!" | "Cháu xin lỗi! Cháu nhảy nhầm chỗ!" |
+| Sấm *(viện binh)* | "Đèo này của bọn tao!" | — | "Đua lại không?" | — |
+| Hắc Sa *(trùm)* | "Trên núi này không ai đi đâu mà tao không biết." | — | *(khi thua)* "Đuổi đi. Xe đi mười phút rồi." | — |
+
+---
+
+*Hết phần 2. Phần 3 – Đường 3 + Bãi Gió – viết sau khi bạn duyệt.*
+

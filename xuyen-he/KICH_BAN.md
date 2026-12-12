@@ -223,6 +223,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 **Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
 
 - **Sự cố:** xe ba gác của Hùng không leo nổi dốc → cả đoàn xuống đẩy · mưa rừng bất chợt, trú dưới mái lán · đường lở một đoạn, dắt xe qua từng chiếc.
+- **Dọc đường:** xe tải vàng của Đất Vàng vượt mặt đoàn · pano Đất Vàng "Homestay sinh thái Bản Mây – Nghỉ dưỡng trên mây" · (nếu đã lưu số) tin nhắn Quân báo Đất Vàng biết đoàn lên núi.
 - **Trạm dừng:** *Tiệm sửa xe chân đèo* – ông chủ cho mượn đồ thay má phanh để đổ đèo; nhận **gói phụ tùng Ông Bảy gửi** qua xe khách.
 - **Trò chuyện trên xe:** Phong – Khoa (Khoa sợ độ cao, nói liên tục cho đỡ sợ); Phong – Đại (Đại kể ở lại lớp vì đi làm nuôi em); Phong – Hùng (lần đầu Hùng thấy núi).
 
@@ -258,7 +259,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 - **Vy "Gió":** đi mùa hè xanh, đang dạy chữ cho trẻ bản. Nhiệm vụ phụ: tìm lũ trẻ chạy lạc lên đồi lúc bọn Hắc Sa đến. → **nhập đoàn** (*"Đợt tình nguyện xong rồi. Đi với các ông cho vui."*).
 
 ### Cảnh 3.4 – Chợ phiên
-- Lý Bạ (mặc áo cán bộ) đứng giữa chợ mời dân "ký giấy nhận hỗ trợ".
+- Lý Bạ (mặc áo cán bộ) đứng giữa chợ, dưới băng rôn "ĐẤT VÀNG – VÙNG CHÈ SẠCH BẢN MÂY", mời dân "ký giấy nhận hỗ trợ giống chè".
 - **Điều tra:** hỏi 4 người trong chợ → phát hiện giấy là giấy **ủy quyền bán đất**.
 - **Chị Ban** (công an xã) đi tuần chợ phiên, Phong đưa xem tờ giấy:
 > **Chị Ban:** Lý Bạ nào? Xã này không có cán bộ nào tên đó. *(nhìn sang)* À. Thằng cò đất mặc áo mượn.
@@ -266,7 +267,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 - Lật mặt Lý Bạ → hắn hô bọn bảo kê → **trận chợ phiên** (đông, có sạp hàng làm vật cản).
 
 ### Cảnh 3.5 – A Páo "Sơn Dương" và Bà Mế
-- **Bà Mế** (thợ dệt thổ cẩm): sổ đỏ đồi chè bị Lý Bạ "mượn" mất. Phụ: lấy lại sổ đỏ.
+- **Bà Mế** (thợ dệt thổ cẩm): sổ đỏ đồi chè bị Lý Bạ "mượn" mất. Đến nhà Lý Bạ thì tủ trống: sổ đỏ và giấy đã ký bị chuyển sang kho chè (giấy ghi "H.S.") → sổ đỏ lấy lại ở 3.7.
 - **A Páo** (cháu Bà Mế): dẫn đoàn theo lối mòn tắt lên nhà Lý Bạ, đánh bằng những cú nhảy từ dốc.
 > **A Páo:** Em chưa thấy biển bao giờ. Anh cho em đi theo, em chỉ đường núi cho.
 → **nhập đoàn**.
