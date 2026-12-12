@@ -134,22 +134,33 @@ export function buildPaint(L) {
     add(box(.03, .07, .05), skin, head, s * .155, .06 + headH * .45, 0);
   }
   add(box(.06, .014, .02), mat('#6a2a24', 'skin'), head, 0, .06 + headH * .22, .145, 0);
-  // tóc: khối to, nhiều mảng
+  // tóc: mũ tóc 6 cạnh trùm kín đỉnh đầu + mái lọn nhọn phía trước + tóc mai + gáy
   const hs = L.hs, ht = .06 + headH;
-  if (hs !== 'bald') add(new THREE.SphereGeometry(.19, 6, 3, 0, Math.PI * 2, 0, hs === 'buzz' ? 1.0 : 1.3).scale(1.02, .95, 1.04), hair, head, 0, ht - .13, -.01);
-  if (hs !== 'bald' && hs !== 'buzz') add(box(.32, .24, .1), hair, head, 0, ht - .16, -.13);
-  if (hs === 'spiky') for (const [x, y, z, rx, rz, s] of [[-.12, 0, .07, .6, .7, 1], [-.03, .03, .09, .7, .15, 1.2], [.08, .02, .08, .6, -.5, 1.1], [.15, -.04, -.02, 0, -1.1, .9], [-.15, -.04, -.03, 0, 1.1, .9], [-.07, .02, -.1, -.6, .4, 1], [.06, .02, -.1, -.6, -.4, 1], [0, .04, -.02, -.1, 0, 1.3]]) add(new THREE.ConeGeometry(.065 * s, .18 * s, 4), hair, head, x, ht + y, z).rotation.set(rx, 0, rz);
-  if (hs === 'side') { add(box(.26, .08, .22).rotateZ(.3), hair, head, -.05, ht - .02, .06); add(box(.06, .14, .18), hair, head, .15, ht - .12, .02); }
-  if (hs === 'short') add(box(.28, .07, .1).rotateZ(-.1), hair, head, 0, ht - .05, .12);
-  if (hs === 'long') add(box(.34, .4, .1), hair, head, 0, ht - .3, -.14);
-  if (hs === 'pony') { add(new THREE.ConeGeometry(.07, .34, 5).rotateX(Math.PI), hair, head, 0, ht - .2, -.23).rotation.x = .55; add(new THREE.IcosahedronGeometry(.045, 0), mat('#e8401c'), head, 0, ht - .05, -.2); for (const s of [-1, 1]) add(box(.05, .16, .05), hair, head, s * .13, ht - .2, .12); }
-  if (hs === 'bun') add(new THREE.IcosahedronGeometry(.08, 0), hair, head, 0, ht + .04, -.06);
-  if (hs === 'curly') for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; add(new THREE.IcosahedronGeometry(.065, 0), hair, head, Math.cos(a) * .12, ht - .02, Math.sin(a) * .12); }
-  if (hs === 'bald') for (const s of [-1, 1]) add(box(.035, .1, .2), hair, head, s * .155, ht - .18, -.03);
-  if (acc.band) { add(cyl(.183, .183, .05, 6), mat(acc.band), head, 0, ht - .1, 0); for (const r of [.5, .9]) add(box(.04, .16, .015).rotateZ(r), mat(acc.band), head, .06 + r * .05, ht - .17, -.19); }
-  if (acc.cap) { add(new THREE.SphereGeometry(.2, 6, 3, 0, Math.PI * 2, 0, 1.3).scale(1, .85, 1.04), mat(acc.cap), head, 0, ht - .1, 0); add(box(.26, .025, .17), mat(acc.cap), head, 0, ht - .09, .18).rotation.x = -.1; }
-  if (acc.helmet) { add(new THREE.SphereGeometry(.21, 7, 3, 0, Math.PI * 2, 0, 1.45).scale(1, .9, 1.06), mat(acc.helmet, 'leather'), head, 0, ht - .12, 0); add(box(.28, .02, .08), mat(acc.helmet, 'leather'), head, 0, ht - .12, .2); }
-  if (acc.goggles) { add(cyl(.186, .186, .04, 6), mat('#2a2018', 'leather'), head, 0, ht - .07, 0); for (const s of [-1, 1]) add(cyl(.045, .045, .04, 6).rotateX(Math.PI / 2), mat('#e8a040', 'metal'), head, s * .07, ht - .06, .17); }
+  const lock = (x, y, z, rx, rz, len = .12, rad = .045, m = hair) => (acc.band && z > .15 && (y -= .04, len *= .75), add(new THREE.ConeGeometry(rad, len, 4).rotateX(Math.PI), m, head, x, y, z).rotation.set(rx, 0, rz)); // lọn chĩa xuống (mái nằm dưới băng trán)
+  const spike = (x, y, z, rx, rz, s = 1) => add(new THREE.ConeGeometry(.075 * s, .22 * s, 4), hair, head, x, y, z).rotation.set(rx, 0, rz);
+  if (hs !== 'bald') {
+    const thin = hs === 'buzz';
+    add(cyl(thin ? .17 : .175, thin ? .19 : .205, thin ? .12 : .16, 6), hair, head, 0, ht - (thin ? .04 : .03), -.005);   // vành
+    add(cyl(thin ? .1 : .11, thin ? .17 : .175, thin ? .04 : .06, 6), hair, head, 0, ht + (thin ? .04 : .08), -.005);     // đỉnh vát
+    add(box(thin ? .3 : .34, thin ? .2 : .28, .05), hair, head, 0, ht - (thin ? .1 : .14), -.16);                       // gáy
+    if (!thin) for (const s of [-1, 1]) add(box(.04, .13, .2), hair, head, s * .168, ht - .09, -.03);                    // tóc mai
+  }
+  if (hs === 'spiky') {
+    for (const [x, z, rx, rz, s] of [[0, .02, -.25, 0, 1.25], [-.1, .03, -.15, .55, 1.05], [.1, .03, -.15, -.55, 1.05], [-.05, -.08, -.75, .3, 1.1], [.06, -.08, -.75, -.3, 1.1], [0, -.12, -1.1, 0, 1], [-.16, -.04, -.3, 1.15, .85], [.16, -.04, -.3, -1.15, .85]]) spike(x, ht + .1, z, rx, rz, s);
+    for (const [x, rz] of [[-.11, .25], [-.04, .08], [.04, -.08], [.11, -.25]]) lock(x, ht - .1, .17, .35, rz, .13, .045);
+  }
+  if (hs === 'short') { add(box(.3, .06, .08).rotateZ(-.08), hair, head, 0, ht - .04, .15); for (const [x, rz] of [[-.09, .15], [0, 0], [.09, -.15]]) lock(x, ht - .09, .175, .3, rz, .08, .04); }
+  if (hs === 'side') { add(box(.3, .1, .2).rotateZ(.22), hair, head, -.03, ht + .03, .06); for (const [x, l] of [[-.12, .16], [-.05, .12], [.03, .09]]) lock(x, ht - .09, .17, .3, .35, l, .05); }
+  if (hs === 'long') { add(box(.36, .46, .07), hair, head, 0, ht - .32, -.15); for (const s of [-1, 1]) { add(box(.05, .36, .12), hair, head, s * .175, ht - .26, .02); lock(s * .175, ht - .48, .02, 0, 0, .1, .05); } for (const [x, rz] of [[-.07, .2], [.02, -.05], [.1, -.25]]) lock(x, ht - .1, .17, .3, rz, .12, .045); }
+  if (hs === 'pony') { add(new THREE.ConeGeometry(.075, .36, 5).rotateX(Math.PI), hair, head, 0, ht - .2, -.25).rotation.x = .55; add(new THREE.IcosahedronGeometry(.045, 0), mat('#e8401c'), head, 0, ht - .03, -.21); for (const s of [-1, 1]) lock(s * .14, ht - .17, .13, .1, s * -.15, .2, .04); for (const [x, rz] of [[-.06, .2], [.04, -.1]]) lock(x, ht - .1, .17, .3, rz, .11, .045); }
+  if (hs === 'bun') { add(new THREE.IcosahedronGeometry(.085, 0), hair, head, 0, ht + .1, -.1); for (const s of [-1, 1]) lock(s * .13, ht - .15, .14, .1, s * -.1, .16, .035); }
+  if (hs === 'curly') for (let i = 0; i < 11; i++) { const a = i / 11 * 6.28; add(new THREE.IcosahedronGeometry(.07, 0), hair, head, Math.cos(a) * .15, ht + .02 + (i % 2) * .04, Math.sin(a) * .15); }
+  if (hs === 'bald') { for (const s of [-1, 1]) add(box(.04, .12, .22), hair, head, s * .16, ht - .17, -.04); add(box(.3, .1, .04), hair, head, 0, ht - .2, -.16); }
+  const hr = hs === 'bald' ? .175 : hs === 'buzz' ? .2 : .215;  // bán kính để mũ/băng trùm lên tóc
+  if (acc.band) { add(cyl(hr, hr, .05, 6), mat(acc.band), head, 0, ht - .06, 0); for (const r of [.5, .9]) add(box(.04, .16, .015).rotateZ(r), mat(acc.band), head, .06 + r * .05, ht - .13, -hr - .01); }
+  if (acc.cap) { add(cyl(hr * .7, hr + .01, .14, 6), mat(acc.cap), head, 0, ht + .02, 0); add(box(.28, .025, .18), mat(acc.cap), head, 0, ht - .05, hr + .05).rotation.x = -.1; }
+  if (acc.helmet) { add(new THREE.SphereGeometry(hr + .03, 7, 3, 0, Math.PI * 2, 0, 1.45).scale(1, .9, 1.06), mat(acc.helmet, 'leather'), head, 0, ht - .1, 0); add(box(.3, .02, .08), mat(acc.helmet, 'leather'), head, 0, ht - .1, hr + .02); }
+  if (acc.goggles) { add(cyl(hr + .005, hr + .005, .04, 6), mat('#2a2018', 'leather'), head, 0, ht - .02, 0); for (const s of [-1, 1]) add(cyl(.045, .045, .04, 6).rotateX(Math.PI / 2), mat('#e8a040', 'metal'), head, s * .07, ht - .01, hr); }
   if (acc.nonla) add(new THREE.ConeGeometry(.38, .2, 8), mat('#d8c48a', 'leather'), head, 0, ht + .02, 0);
   if (acc.glasses) for (const s of [-1, 1]) add(new THREE.TorusGeometry(.035, .008, 3, 6), mat('#1a1a1a', 'metal'), head, s * .068, ey, .16, 0);
   if (acc.mustache) add(box(.11, .025, .03), mat(dk(L.hair, .6), 'hair'), head, 0, .06 + headH * .3, .155);
