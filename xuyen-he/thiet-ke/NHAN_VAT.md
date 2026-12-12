@@ -1,0 +1,662 @@
+# Bá Vương Xuyên Hè — Hồ sơ nhân vật
+
+> GĐ1 · tài liệu 3. Đi kèm `GDD.md`, `BAN_DO.md`, `../KICH_BAN.md`.
+> Mô hình voxel 3D xoay được xem ở trang artifact (`nhan-vat/index.html`). Bảng dưới sinh từ `nhan-vat/chars-data.js` – sửa ở đó rồi chạy lại.
+
+## 1. Quy ước
+
+| Mục | Quy ước |
+|---|---|
+| Khung người | Giữ khung khối của Bá Vương (đầu 0,46 · thân 0,72 × 0,8 · tay 0,6 · chân 0,83; cao 1 ≈ 1,75 m). Mỗi người có **hệ số cao (h)** và **hệ số ngang (w)** riêng: thân, vai, bụng giãn theo w; chân, thân dài theo h. Đầu giữ nguyên cỡ để mặt dễ đọc |
+| Nhận diện từ xa | Mỗi người trong đoàn có **một màu chủ đạo** và **một dáng** khác nhau: Khải to vai, Đại béo, Vy mảnh cao, A Páo nhỏ, Long cao đen. Không hai người cùng màu áo chủ đạo |
+| Từ Bá Vương | Phong giữ khăn đỏ trán; Tùng "Béo" và Khoa "Kính" là bạn 11D; Long "Hắc Long" là trùm trường cũ; Khải "Phù Sa" là trùm THPT Bãi Bồi |
+| Phong luôn mạnh nhất | Chỉ số đồng đội không ai vượt Phong ở Lực + Máu cùng lúc (Long gần nhất) |
+| Không vũ khí | Không ai trong đoàn cầm vũ khí. Đèn flash của Mai, laptop của Minh là đồ nghề, không gây sát thương |
+| Mức chi tiết | **A** đầy đủ (đoàn chính + Tùng) · **B** vừa (trùm trẻ ở lại, trùm và tay chân chính) · **C** gọn (dân, công an, tay chân phụ) |
+| Áo kiểu | tee áo phông · shirt sơ mi · tank ba lỗ · jacket áo khoác · coat vest · ao áo cánh / áo chàm / bà ba |
+
+## 2. Bảng nhận diện nhanh (đoàn chính)
+
+| Nhân vật | Màu chủ đạo | Dáng | Món nhận ra |
+|---|---|---|---|
+| Phong "Bá Vương" | `#f2f2f2` | cao ×1, ngang ×1 | băng trán, băng cổ tay |
+| Tùng "Béo" | `#6f8f5a` | cao ×1.02, ngang ×1.12 | băng cổ tay, máy ảnh |
+| Khải "Phù Sa" | `#8a7a3a` | cao ×1.1, ngang ×1.2 | khăn vắt vai, dây chuyền |
+| Khoa "Kính" | `#e8e4d8` | cao ×0.96, ngang ×0.88 | kính, túi |
+| Hùng "Trâu Cày" | `#4f6b8a` | cao ×1.06, ngang ×1.18 | khăn vắt vai, nón lá |
+| Đại "Lưu Ban" | `#c9a23a` | cao ×1.02, ngang ×1.3 | bụng to, nón lá |
+| Mai  | `#2f6f9f` | cao ×0.94, ngang ×0.9 | máy ảnh, mũ lưỡi trai |
+| A Páo "Sơn Dương" | `#1f2a4a` | cao ×0.88, ngang ×0.85 | khăn quàng, túi |
+| Vy "Gió" | `#2f9e4e` | cao ×0.97, ngang ×0.82 | băng trán |
+| Long "Hắc Long" | `#18181c` | cao ×1.12, ngang ×1.05 | mũ bảo hộ / bảo hiểm, sẹo |
+| Hải "Cá Đuối" | `#2a7ab0` | cao ×1, ngang ×1 | khăn vắt vai, băng cổ tay |
+| Minh "Máy Tính" | `#2a3a5a` | cao ×0.98, ngang ×0.92 | kính, thẻ / phù hiệu |
+| Trang "Lớp Trưởng" | `#b8a0d8` | cao ×0.96, ngang ×0.92 | kính, đồng hồ |
+| Quân "Shipper" | `#f0a020` | cao ×0.98, ngang ×0.95 | mũ lưỡi trai, túi |
+
+## 3. Đoàn chính
+
+### Phong "Bá Vương"
+
+**18 tuổi · Phố · nhập đoàn: Từ đầu**  
+Nhân vật chính. Vừa tốt nghiệp THPT Hắc Long, đỗ Bách Khoa. Người chơi điều khiển.
+
+**Ngoại hình.** Cao vừa, dáng gọn. Tóc đen dựng. Khăn đỏ buộc trán (dấu hiệu từ Bá Vương). Áo phông trắng đã ngả màu, quần bò sẫm, giày vải trắng lấm bùn dần theo chặng. Băng cổ tay đỏ.  
+Khung: cao ×1, ngang ×1 · tóc dựng · áo tee · phụ kiện: băng trán, băng cổ tay  
+Bảng màu: Da `#e8b98f` · Tóc `#111111` · Áo `#f2f2f2` · Quần `#1b2233` · Giày `#e8e8e8` · băng trán `#c8141d` · băng cổ tay `#c8141d`
+
+**Tính cách.** Ít nói, làm nhiều. Lì, không chịu bỏ bạn. Hài kiểu khô, đáp một câu ngắn là xong. Ghét bắt nạt, ghét người lớn ỷ thế. Không bao giờ cầm vũ khí.
+
+**Cách nói.** Xưng hô: tao – mày với bạn cùng tuổi; em – anh/chị với người lớn; con – mẹ. Câu ngắn, ít cảm thán. Khi tức thì càng nói ít.  
+Câu cửa miệng: "Đánh đúng người." · "Thế thì đi." · "Giờ thì có rồi."
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 160 · Lực 12 · Tốc 11 · Lì 10 | Toàn diện: combo 3 đòn, đá nặng, túm, đỡ/né; nộ Lốc Xoáy; tối thượng Bá Vương Xuyên Hè (mở sau đại chiến). | Chiêu đôi với mọi đồng đội (xem từng người). | Người chơi điều khiển. | Lái Wave của bố – xe chậm nhưng bền, sửa được dọc đường. |
+
+**Thoại trong trận.** Ra sân: "Đánh đúng người thôi." · Cứu Phong / đồng đội: "Tao đây." · Bị gục: "…Chưa xong đâu." · Hạ tay chân có tên: "Một."
+
+**Quan hệ.** Tùng – bạn thân nhất từ lớp 11 · Khải – đối thủ cũ thành bạn, cà khịa bảng đếm · Long – đàn anh cũ, từng đánh bại ở sân thượng · Mai – chị khoá trên, dần thân · Mẹ Phong – sợ con đánh nhau, Phong nói dối "đi chơi"
+
+**Mạch riêng.** Đi tìm bạn → học cách dựa vào người khác. Mở đầu định đi một mình; cuối game đứng giữa 13 người và cả bốn vùng. Câu chốt ở đoạn kết: "Hè này đánh đúng người."  
+Cảnh riêng: Đêm bờ sông (làng): kể chuyện Tùng, hồi tưởng sân trường · Đêm đồi chè (núi): với Mai · Đêm bãi biển: với Long
+
+### Tùng "Béo"
+
+**18 tuổi · Phố · nhập đoàn: Đoạn kết (người được tìm)**  
+Bạn thân của Phong, người mất tích. Từ lớp trưởng phe 11D ở Bá Vương thành bạn thân sau khi thua Phong.
+
+**Ngoại hình.** To ngang (gầy đi rõ sau ba tuần bị giữ – mô hình chặng biển dùng w 1,0). Tóc dựng, cười nhe răng. Áo phông xanh rêu công ty phát, quần kaki xám. Đeo máy ảnh cũ – lúc bị giữ thì không có.  
+Khung: cao ×1.02, ngang ×1.12 · tóc dựng · áo tee · phụ kiện: băng cổ tay, máy ảnh  
+Bảng màu: Da `#d9a77c` · Tóc `#111111` · Áo `#6f8f5a` · Quần `#4a4a52` · Giày `#3a3a3a` · băng cổ tay `#c8141d`
+
+**Tính cách.** Hiền, thật thà, ham ăn, hay đùa. Đánh nặng tay nhưng chậm, biết mình không phải đối thủ của Phong; không bao giờ bỏ chạy khi bạn cần. Đọc kỹ giấy tờ trước khi ký – lý do cả câu chuyện.
+
+**Cách nói.** Xưng hô: tao – mày. Nói nhanh, hay hỏi lại, đùa chuyện ăn.  
+Câu cửa miệng: "Tao đánh không lại bọn nó. Nhưng tao đứng đây." · "Ơ… sao đông thế này?"
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Không vào trận | Không vào trận (bị giữ suốt game). Ở đoạn kết đi cùng đoàn, ngồi sau xe Phong. | — | — | Ngồi sau Phong ở đoạn kết, chụp ảnh từng vùng. |
+
+**Quan hệ.** Phong – bạn thân · Trung uý Đức – người giữ rồi thả, chở lên phố · Cả Hổ – kẻ đổ oan
+
+**Mạch riêng.** Xuất hiện qua manh mối (ảnh cột mốc, nắp ống kính, áo ở kho chè), hồi tưởng, gặp 10 phút ở đồn (4.7), được giải oan (5.7b). Nhận học bổng đầu tiên của quỹ Tập đoàn V, vào Bách Khoa.  
+Cảnh riêng: —
+
+### Khải "Phù Sa"
+
+**18 tuổi · Phố (THPT Bãi Bồi cũ) · nhập đoàn: Mở đầu (1.4)**  
+Trùm THPT Bãi Bồi thời Bá Vương, thua Phong ở đại chiến bãi sông. Cũng đỗ Bách Khoa.
+
+**Ngoại hình.** To, cao, vai rộng nhất đoàn trẻ. Tóc húi cua. Da rám nắng. Áo ba lỗ màu phù sa (màu trường cũ), quần kaki, khăn vắt vai. Dây chuyền bạc.  
+Khung: cao ×1.1, ngang ×1.2 · tóc cua · áo tank · phụ kiện: khăn vắt vai, dây chuyền  
+Bảng màu: Da `#c9935f` · Tóc `#1a1410` · Áo `#8a7a3a` · Quần `#3d3a2e` · Giày `#2a2a2a` · khăn vắt vai `#e8e2cf`
+
+**Tính cách.** Ồn ào, hiếu thắng, sĩ diện nhưng thẳng tính. Thua là nhận. Coi Phong là đối thủ suốt đời và bạn tốt nhất (không bao giờ nói ra).
+
+**Cách nói.** Xưng hô: tao – mày; gọi Phong là "thằng Bá Vương". Nói to, khoe, cà khịa; cuối câu hay cười khẩy.  
+Câu cửa miệng: "Đếm đi, hôm nay tao hạ nhiều hơn." · "Đi một mình thì mày ngu." · "Về đúng lúc."
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 190 · Lực 13 · Tốc 7 · Lì 13 | Húc vai mở đường, phá hàng đỡ của lính khá. | Song Sơn – hai người cùng húc, hất văng cả hàng. | Lao lên đầu, nhắm chỗ đông nhất. | Con Dream "nổ phát ăn ngay"; chở đồ nặng. |
+
+**Thoại trong trận.** Ra sân: "Đếm đi, hôm nay tao hạ nhiều hơn." · Cứu Phong / đồng đội: "Nằm xuống, thằng Bá Vương!" · Bị gục: "Tao… chỉ trượt chân thôi…" · Hạ tay chân có tên: "Cộng một vào bảng!"
+
+**Quan hệ.** Phong – bảng đếm ai hạ nhiều hơn (bộ đếm riêng cả game) · Đại – hai đứa to xác, thi ăn · Long – nể nhưng không chịu nhận
+
+**Mạch riêng.** Từ "đi theo để chứng minh tao hơn mày" thành người giữ lưng Phong. Cuối game tổng kết bảng đếm: chênh đúng 1 – Khải đòi đánh lại.  
+Cảnh riêng: Đường 1: kể chuyện bỏ ăn hai ngày sau trận bãi sông · Đêm bờ sông: chen ngang cảnh cảm động "Mai tao vẫn hạ nhiều hơn mày"
+
+### Khoa "Kính"
+
+**18 tuổi · Làng Bến Đò (quê ngoại) · nhập đoàn: Chặng 1 (2.1)**  
+Bạn cùng lớp 11D ở Bá Vương, về quê ngoại nghỉ hè. Người đọc giấy tờ của đoàn.
+
+**Ngoại hình.** Thấp, gầy. Tóc rẽ ngôi. Kính cận gọng đen. Sơ mi kẻ mờ cài kín cổ (kể cả giữa nắng), quần âu, dép quai hậu. Túi đeo chéo đựng sách.  
+Khung: cao ×0.96, ngang ×0.88 · tóc rẽ ngôi · áo shirt · phụ kiện: kính, túi  
+Bảng màu: Da `#e8b98f` · Tóc `#3a2a1a` · Áo `#e8e4d8` · Quần `#5a6a7a` · Giày `#6a4a2a` · túi `#3a5a3a`
+
+**Tính cách.** Mọt sách, cẩn thận, hay lo, nói thẳng sự thật khó nghe. Sợ độ cao. Mê bắt lỗi chính tả – lý do phát hiện giấy tờ giả.
+
+**Cách nói.** Xưng hô: tớ – cậu với Phong (giữ từ Bá Vương), tao – mày khi bực. Câu chính xác, hay đính chính, thì thầm bình luận.  
+Câu cửa miệng: "Giấy tờ của bọn này sai lỗi chính tả." · "Hiểu rồi." · "Sau lưng mày kìa!"
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 110 · Lực 8 · Tốc 10 · Lì 7 | Hiện dấu "!" trên đầu địch sắp đánh lén Phong. | Kính Lúp – 3 đòn kế tiếp của Phong chí mạng. | Đứng sau Phong 3–4 m, né là chính, đánh lính đã ngã. | Đọc bản đồ: hiện đường ngắn nhất ở quãng đường. |
+
+**Thoại trong trận.** Ra sân: "Tớ đứng sau. Nhưng tớ thấy hết." · Cứu Phong / đồng đội: "Sau lưng mày kìa!" · Bị gục: "Kính… kính tao đâu…" · Hạ tay chân có tên: "Đúng như tớ tính."
+
+**Quan hệ.** Phong – bạn cũ, cố vấn · Minh – hai bộ óc, hay cãi chuyện máy tính vs sách · Hùng – kèm Hùng đọc chữ trên xe
+
+**Mạch riêng.** Từ người đứng ngoài thành người tìm ra mấu chốt (tờ ủy quyền trống ở 2.6). Ở núi vượt sợ độ cao để qua cầu treo.  
+Cảnh riêng: Đường 2: sợ độ cao, Hùng cõng qua đoạn sạt · Đêm bờ sông: giải thích "đừng ký gì hết"
+
+### Hùng "Trâu Cày"
+
+**18 tuổi · Làng Bến Đò · nhập đoàn: Chặng 1 (2.3)**  
+Trai làng khoẻ nhất xã, kéo cày thay trâu. Thợ sửa xe của đoàn (học Ông Bảy).
+
+**Ngoại hình.** Vạm vỡ, tay to. Da cháy nắng. Tóc ngắn. Áo cánh xanh bạc màu xắn tay, quần lửng, chân đất hoặc dép tổ ong. Khăn vắt vai, nón lá đeo lưng.  
+Khung: cao ×1.06, ngang ×1.18 · tóc ngắn · áo ao · quần đùi · phụ kiện: khăn vắt vai, nón lá  
+Bảng màu: Da `#b97f4f` · Tóc `#151515` · Áo `#4f6b8a` · Quần `#2e3a2a` · Giày `#5a4a3a` · khăn vắt vai `#c9b58a`
+
+**Tính cách.** Chân chất, ít chữ, khoẻ và tốt bụng. Chưa ra khỏi làng bao giờ nên cái gì cũng lạ. Thích sửa máy.
+
+**Cách nói.** Xưng hô: tao – mày, gọi Phong là "ông" khi trêu. Giọng quê, chậm, chắc.  
+Câu cửa miệng: "Tao chưa ra khỏi làng bao giờ." · "Tao… nằm tí thôi…" · "Để tao."
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 180 · Lực 12 · Tốc 8 · Lì 12 | Kéo đổ vật nặng, đẩy lùi cả nhóm. | Kéo Cày – túm địch ném về phía Phong, Phong đá bay. | Giữ cạnh Phong, ưu tiên vật môi trường gần nhất. | Xe ba gác (+12 ô túi đồ, chở Đại); sửa xe nhanh gấp đôi. |
+
+**Thoại trong trận.** Ra sân: "Cày xong ruộng rồi, giờ cày bọn này." · Cứu Phong / đồng đội: "Để tao!" · Bị gục: "Tao… nằm tí thôi…" · Hạ tay chân có tên: "Nhẹ như bao thóc."
+
+**Quan hệ.** Đại – bạn từ bé, chở Đại trên ba gác · Ông Bảy – thầy sửa xe · Khoa – học chữ
+
+**Mạch riêng.** Lần đầu xa làng → thấy biển, thấy phố. Cuối game về làng, mở tiệm sửa xe cạnh nhà Ông Bảy.  
+Cảnh riêng: Đêm bờ sông: hỏi Phong về Tùng · Đường 4: sửa xích xe Minh dưới mưa
+
+### Đại "Lưu Ban"
+
+**19 tuổi · Làng Bến Đò · nhập đoàn: Chặng 1 (2.3)**  
+Chăn vịt thuê, lưu ban hai năm. Cái khiên thịt của đoàn.
+
+**Ngoại hình.** To béo nhất đoàn, bụng phệ. Tóc xoăn rối. Áo phông vàng chật, quần đùi, dép lê. Nón lá rách vành.  
+Khung: cao ×1.02, ngang ×1.3 · tóc xoăn · áo tee · quần đùi · phụ kiện: bụng to, nón lá  
+Bảng màu: Da `#c98f5a` · Tóc `#1a1a1a` · Áo `#c9a23a` · Quần `#3a3a3a` · Giày `#8a6a4a`
+
+**Tính cách.** Lười, ham ngủ, ham ăn, nhưng khi đánh thì lì nhất. Hài nhất đoàn. Không ngại bị chê học dốt.
+
+**Cách nói.** Xưng hô: tao – mày. Lè nhè, nói trống không, đùa đúng lúc căng thẳng.  
+Câu cửa miệng: "Đánh xong cho tao ngủ." · "Có đánh nhau à? Tao đi!" · "Bơi thi không?"
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 210 · Lực 9 · Tốc 7 · Lì 15 | Chịu đòn: kéo địch đánh mình thay Phong. | Ôm Lưu Ban – ôm cứng trùm 3 giây cho Phong đánh. | Chen vào giữa Phong và nhóm địch đông nhất. | Ngồi thùng ba gác; lùa vịt / gia súc chặn đường. |
+
+**Thoại trong trận.** Ra sân: "Đánh xong cho tao ngủ." · Cứu Phong / đồng đội: "Đánh tao này, đánh nó làm gì!" · Bị gục: "Thôi… ngủ luôn đây…" · Hạ tay chân có tên: "Ai bảo đứng gần tao."
+
+**Quan hệ.** Hùng – bạn từ bé · Khải – thi ăn · A Páo – dạy A Páo bơi (dở)
+
+**Mạch riêng.** Đứa bị coi là vô dụng → người đứng mũi chịu sào ở mọi trận giữ điểm. Đoạn kết đi thi lại lần ba, đỗ.  
+Cảnh riêng: Đêm bờ sông: ngủ gật · Đến biển: rủ bơi thi
+
+### Mai
+
+**20 tuổi · Phố (sinh viên Bách Khoa) · nhập đoàn: Chặng 2 (3.2)**  
+Sinh viên năm hai Bách Khoa, đi tình nguyện chụp ảnh tư liệu ở Bản Mây. Người giữ nhật ký ảnh.
+
+**Ngoại hình.** Nhỏ người. Tóc buộc đuôi ngựa, mũ lưỡi trai đỏ cam. Áo phông xanh in "Bách Khoa", sơ mi kem khoác ngoài, quần dài túi hộp, giày vải trắng. Máy ảnh đeo cổ không bao giờ rời.  
+Khung: cao ×0.94, ngang ×0.9 · tóc đuôi ngựa · áo tee · phụ kiện: máy ảnh, mũ lưỡi trai  
+Bảng màu: Da `#efc9a4` · Tóc `#2a1a12` · Áo `#2f6f9f` · Khoác `#e8e2cf` · Quần `#3a4a5a` · Giày `#f2f2f2` · mũ lưỡi trai `#e8401c`
+
+**Tính cách.** Nhanh mồm, tinh nghịch, thích đặt tên ảnh. Bên trong nhạy cảm, từng mất liên lạc một người bạn năm nhất. Hiểu đoàn hơn ai hết qua ống kính.
+
+**Cách nói.** Xưng hô: mình – bạn với Phong lúc đầu, sau thành "tớ – cậu"; gọi cả đoàn là "các bạn". Hỏi vặn, đặt tên ảnh dí dỏm, lúc lắng nói chậm hẳn.  
+Câu cửa miệng: "Đứng yên! … Rồi, đẹp." · "Tấm này đặt tên gì?" · "…Ảnh đẹp mà."
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 100 · Lực 6 · Tốc 12 · Lì 6 | Đèn flash làm choáng nhóm địch trước mặt (không phải vũ khí). | Khoảnh Khắc – chậm thời gian 3 giây, tự chụp ảnh vào nhật ký. | Giữ khoảng cách 5–6 m, chọn góc có nhiều địch để flash, chạy khi bị áp sát. | Ngồi sau xe Vy; đặt tên mọi ảnh, chụp lại ảnh mờ. |
+
+**Thoại trong trận.** Ra sân: "Cười lên nào – à thôi, đánh đi." · Cứu Phong / đồng đội: "Nhắm mắt lại!" · Bị gục: "Máy ảnh… đừng vỡ…" · Hạ tay chân có tên: "Tấm này đặt tên "Gục"."
+
+**Quan hệ.** Phong – dần thân, nhiều cảnh nhất cùng Long · Vy – đi chung xe, thân như chị em · Long – ảnh của Mai dẫn Long tới (4.4)
+
+**Mạch riêng.** Người ngoài cuộc thành người kể lại chuyến đi. Ảnh "Tám bánh xe và một đám ngố" là mắt xích đưa Long tới. Cảnh cuối chỉnh máy hẹn giờ, chạy vào đứng cạnh Phong.  
+Cảnh riêng: Đêm đồi chè: đứa bạn năm nhất, xin đi cùng · Đường 3: vì sao thích chụp ảnh · Đủ ảnh một vùng: cảnh thêm
+
+### A Páo "Sơn Dương"
+
+**16 tuổi · Bản Mây · nhập đoàn: Chặng 2 (3.5)**  
+Cháu Bà Mế, nhỏ tuổi nhất đoàn. Leo trèo như sơn dương. Dẫn đường núi.
+
+**Ngoại hình.** Nhỏ, nhanh nhẹn. Tóc ngắn. Áo chàm thêu viền đỏ, quần chàm, giày vải. Túi thổ cẩm Bà Mế dệt, khăn đỏ quấn cổ.  
+Khung: cao ×0.88, ngang ×0.85 · tóc ngắn · áo ao · phụ kiện: khăn quàng, túi  
+Bảng màu: Da `#c98f5a` · Tóc `#0f0f0f` · Áo `#1f2a4a` · Quần `#1f2a4a` · Giày `#3a3a3a` · khăn quàng `#c8141d` · túi `#c84a2a`
+
+**Tính cách.** Hồn nhiên, tò mò, hăng hái. Gọi ai cũng "anh/chị". Ước mơ duy nhất: được thấy biển.
+
+**Cách nói.** Xưng hô: em – anh/chị. Câu ngắn, hào hứng, lơ lớ giọng bản.  
+Câu cửa miệng: "Em chưa thấy biển bao giờ." · "…To thế này à." · "Lối này nhanh hơn!"
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 120 · Lực 10 · Tốc 13 · Lì 8 | Leo lên chỗ cao, nhảy xuống đè địch. | Song Phi Dốc – hai người bật nhảy đá từ trên cao. | Tìm chỗ cao gần nhất (thùng, bậc, mái), nhảy xuống nhóm địch. | Lối tắt núi; xe số cũ. |
+
+**Thoại trong trận.** Ra sân: "Em nhảy trước nhé!" · Cứu Phong / đồng đội: "Anh ơi trên này!" · Bị gục: "Dốc trơn quá…" · Hạ tay chân có tên: "Như đuổi dê!"
+
+**Quan hệ.** Bà Mế – bà · Đại – học bơi · Hải – dạy A Páo chèo thúng
+
+**Mạch riêng.** Thấy biển lần đầu (4.1) – một trong những khoảnh khắc lắng nhất game. Cuối game về bản, dẫn khách lên đèo.  
+Cảnh riêng: Đường 3: tưởng tượng biển · Đêm bãi biển: ngủ ngoài cát, không chịu vào lều
+
+### Vy "Gió"
+
+**19 tuổi · Phố (sinh viên sư phạm) · nhập đoàn: Chặng 2 (3.3)**  
+Sinh viên sư phạm năm nhất đi mùa hè xanh, dạy chữ trẻ bản. Chạy nhanh nhất đoàn.
+
+**Ngoại hình.** Mảnh, chân dài. Tóc búi cao. Áo xanh mùa hè xanh, quần thể thao, giày chạy đỏ. Băng trán xanh.  
+Khung: cao ×0.97, ngang ×0.82 · tóc búi · áo tee · phụ kiện: băng trán  
+Bảng màu: Da `#efc9a4` · Tóc `#1a1210` · Áo `#2f9e4e` · Quần `#2a2a3a` · Giày `#e8401c` · băng trán `#2f9e4e`
+
+**Tính cách.** Năng động, thẳng tính, thích lo cho người khác. Không chịu ngồi yên. Hay hỏi chuyện tương lai.
+
+**Cách nói.** Xưng hô: tớ – cậu. Nói nhanh như chạy, giọng cô giáo khi ra lệnh.  
+Câu cửa miệng: "Đi với các ông cho vui." · "Tớ chạy đi gọi!" · "Cậu định học ngành gì?"
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 110 · Lực 8 · Tốc 15 · Lì 7 | Chạy kéo đồng đội bị gục và dân ra khỏi trận. | Gió Lốc – cả đoàn tăng tốc 8 giây. | Chạy vòng ngoài, ưu tiên cứu người gục / dân kẹt. | Xe đạp điện chở Mai; chạy bộ đi gọi giúp khi hết xăng. |
+
+**Thoại trong trận.** Ra sân: "Ai gục thì gọi tớ!" · Cứu Phong / đồng đội: "Tớ kéo cậu ra!" · Bị gục: "Chân… chuột rút…" · Hạ tay chân có tên: "Nhanh hơn gió!"
+
+**Quan hệ.** Mai – chị em chung xe · Phong – hỏi chuyện ngành học · Trang – hai "lớp trưởng" cãi nhau ở phố
+
+**Mạch riêng.** Người tình nguyện dọn đường cho người khác. Cuối game quay lại bản dạy tiếp lớp chữ.  
+Cảnh riêng: Đường 3: hỏi Phong học ngành gì · Đường 3: chạy đi gọi giúp khi hết xăng
+
+### Long "Hắc Long"
+
+**19 tuổi · Phố · nhập đoàn: Chặng 3 (4.4)**  
+Trùm trường cũ THPT Hắc Long, bị Phong hạ ở sân thượng. Con trai Chủ tịch Tập đoàn V, bỏ nhà đi ba tháng.
+
+**Ngoại hình.** Cao nhất đoàn trẻ. Tóc đen dài ngang vai. Áo khoác da đen, áo trong đỏ rượu, quần đen, bốt. Sẹo mờ trên lông mày. Mũ bảo hiểm fullface cầm tay. Mô tô đen.  
+Khung: cao ×1.12, ngang ×1.05 · tóc dài · áo jacket · phụ kiện: mũ bảo hộ / bảo hiểm, sẹo, dây chuyền  
+Bảng màu: Da `#e0b08a` · Tóc `#0d0d0d` · Áo `#4a1c1c` · Khoác `#18181c` · Quần `#1a1a1a` · Giày `#111111` · mũ bảo hộ / bảo hiểm `#141414`
+
+**Tính cách.** Lạnh, kiêu, ít nói, nhưng trọng nghĩa. Ngại thừa nhận mình quan tâm ("Ngại ra mặt"). Mâu thuẫn với bố.
+
+**Cách nói.** Xưng hô: tao – mày với Phong (đàn anh); "bố" với bố, "ông già tao" khi kể. Trầm, ngắn, mỉa nhẹ; cười nửa miệng.  
+Câu cửa miệng: "Đánh nhau xa nhà mà không rủ đàn anh à?" · "Tránh ra." · "Lần này đánh đúng người."
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 200 · Lực 14 · Tốc 10 · Lì 13 | Long Trảo: túm quật cả hàng. | Song Long – hai cú đấm đôi phá giáp trùm. | Tự tìm địch mạnh nhất (tay chân có tên / trùm). | Mô tô (+4 ô túi), đi đầu đoàn; hay chạy quá rồi lạc (Đường 4). |
+
+**Thoại trong trận.** Ra sân: "Tránh ra." · Cứu Phong / đồng đội: "Đứng sau tao." · Bị gục: "…Lâu rồi mới ngã." · Hạ tay chân có tên: "Hắc Long vẫn là Hắc Long."
+
+**Quan hệ.** Phong – từng thua, nay đứng ngang · Bố Long – ba tháng không nói chuyện, gọi lại ở Đường 4 · Mai – theo ảnh của Mai tìm tới
+
+**Mạch riêng.** Đứa con phá phách → nhờ bố "một việc tử tế" → bố nhận sai, Long tự lập quỹ cho bốn vùng. Đoạn kết đứng ngoài khung ảnh, tựa mô tô cười.  
+Cảnh riêng: Đêm bãi biển: "đối tác" của Tập đoàn V · Đường 4: gọi điện cho bố
+
+### Hải "Cá Đuối"
+
+**17 tuổi · Bãi Gió · nhập đoàn: Chặng 3 (4.3)**  
+Cháu ông Năm Lưới, lớn lên trên thuyền. Bơi lặn giỏi nhất vùng.
+
+**Ngoại hình.** Dáng thể thao, da đen cháy nắng biển, tóc ngắn bạc nắng ở ngọn. Áo ba lỗ xanh biển, quần đùi, dép tổ ong. Vòng tay dây thừng vàng.  
+Khung: cao ×1, ngang ×1 · tóc ngắn · áo tank · quần đùi · phụ kiện: khăn vắt vai, băng cổ tay  
+Bảng màu: Da `#a8703f` · Tóc `#2a1a10` · Áo `#2a7ab0` · Quần `#1f3a5a` · Giày `#3a3a3a` · khăn vắt vai `#e8e2cf` · băng cổ tay `#c9a23a`
+
+**Tính cách.** Ít nói, trầm, thương ông. Sợ phố đông. Giận thì im, rồi đánh.
+
+**Cách nói.** Xưng hô: tôi – anh (lịch sự, giọng biển). Giọng miền biển, câu cụt.  
+Câu cửa miệng: "Tôi đi với các anh tới tận ông trùm." · "Gió đổi rồi."
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 150 · Lực 11 · Tốc 10 · Lì 10 | Mạnh gấp rưỡi trên sàn ướt / nước nông. | Đuôi Cá Đuối – quét chân vòng tròn rộng. | Ưu tiên kéo địch về chỗ ướt; giữ mép nước / cầu cảng. | Đường biển; ngồi sau xe Minh. |
+
+**Thoại trong trận.** Ra sân: "Sóng lên rồi." · Cứu Phong / đồng đội: "Anh lùi lại, để tôi." · Bị gục: "Không phải nước… khó đứng…" · Hạ tay chân có tên: "Xuống biển mà tỉnh."
+
+**Quan hệ.** Ông Năm – ông nội · Na – bạn cùng bến, hay cãi · A Páo – dạy chèo thúng
+
+**Mạch riêng.** Rời biển lần đầu, sợ phố. Ở đại chiến khu trọ đứng giữ cổng sau – trận trên cạn đầu tiên. Về bến làm thuyền mới với ông.  
+Cảnh riêng: Đường 4: sợ lên phố · Ra khơi với ông Năm
+
+### Minh "Máy Tính"
+
+**18 tuổi · Phố (làm thêm ở Bãi Gió) · nhập đoàn: Chặng 3 (4.2)**  
+Bạn cùng khoá THPT Hắc Long (lớp chuyên tin), đỗ Công nghệ thông tin. Làm thêm hè lễ tân resort Đất Vàng.
+
+**Ngoại hình.** Gầy, hơi gù vì ngồi máy. Tóc rẽ ngôi gọn. Kính gọng mảnh. Sơ mi trắng + ghi lê xanh đồng phục resort (bỏ thẻ nhân viên ở 4.2), quần âu, giày da. Ba lô laptop.  
+Khung: cao ×0.98, ngang ×0.92 · tóc rẽ ngôi · áo vest · phụ kiện: kính, thẻ / phù hiệu, túi  
+Bảng màu: Da `#e8c2a0` · Tóc `#1a1a1a` · Áo `#f2f2f2` · Khoác `#2a3a5a` · Quần `#2a2a2a` · Giày `#1a1a1a` · túi `#2a2a2a`
+
+**Tính cách.** Nhanh trí, nói nhanh, khoái thể hiện. Nhát đánh nhau nhưng liều khi cần. Bỏ việc ngay khi biết sự thật.
+
+**Cách nói.** Xưng hô: tao – mày. Nói như đọc dữ liệu, chêm từ máy tính.  
+Câu cửa miệng: "Ảnh mờ à? Đưa đây." · "Tao nghỉ việc. Từ bây giờ." · "Ba giây nữa camera tắt."
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 100 · Lực 7 · Tốc 9 · Lì 7 | Đột nhập: tắt camera, mở cửa; trong trận đánh dấu trùm trên bản đồ. | Mất Điện – tắt đèn khu vực, địch đánh nhầm nhau. | Đứng xa, né, chỉ đánh địch đang ngã. | Xe ga chở Hải; mở khoá / tắt camera ở cảnh đột nhập. |
+
+**Thoại trong trận.** Ra sân: "Ba giây nữa camera tắt." · Cứu Phong / đồng đội: "Trùm ở hướng ba giờ!" · Bị gục: "Lỗi hệ thống…" · Hạ tay chân có tên: "Xoá khỏi bộ nhớ."
+
+**Quan hệ.** Khoa – cãi nhau sách vs máy · Hải – chở Hải · Long – sợ Long từ thời đi học
+
+**Mạch riêng.** Lấy được ảnh gốc (4.6) – mảnh bằng chứng quyết định. Đột nhập văn phòng Khang (5.4).  
+Cảnh riêng: Đường 4: kể kế hoạch lập trình app cho chợ đêm
+
+### Trang "Lớp Trưởng"
+
+**21 tuổi · Phố (khu trọ cô Hạnh) · nhập đoàn: Chặng 4 (5.1)**  
+Sinh viên năm ba ở khu trọ cô Hạnh, người gom sinh viên giữ khu trọ.
+
+**Ngoại hình.** Tóc dài thẳng, kính gọng tròn. Sơ mi tím nhạt sơ vin, quần âu xanh than, giày búp bê. Đồng hồ đeo tay. Cầm sổ danh sách.  
+Khung: cao ×0.96, ngang ×0.92 · tóc dài · áo shirt · phụ kiện: kính, đồng hồ  
+Bảng màu: Da `#efc9a4` · Tóc `#1a1210` · Áo `#b8a0d8` · Quần `#1f2a44` · Giày `#2a2a2a`
+
+**Tính cách.** Nghiêm, có tổ chức, quen ra lệnh. Lúc đầu sợ (không ai dám đứng ra), sau thành chỉ huy hậu phương.
+
+**Cách nói.** Xưng hô: chị – các em. Rõ ràng, liệt kê, ra lệnh.  
+Câu cửa miệng: "Còn bọn em. Nhưng không ai dám đứng ra." · "Điểm danh!" · "Từng ấy người đi xa thế… vì một khu trọ không phải của họ?"
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 110 · Lực 7 · Tốc 10 · Lì 8 | Gom sinh viên khu trọ thành tuyến giữ. | Điểm Danh – hồi máu đồng đội quanh Phong. | Đứng sau tuyến lính phụ, chỉ giữ điểm. | Ngồi sau xe Quân. |
+
+**Thoại trong trận.** Ra sân: "Điểm danh! Không ai được vắng." · Cứu Phong / đồng đội: "Lùi về tuyến, chị lo!" · Bị gục: "Chị… vẫn đứng được…" · Hạ tay chân có tên: "Ghi tên vào sổ."
+
+**Quan hệ.** Cô Hạnh – chủ trọ, như mẹ · Vy – cãi chuyện ai là lớp trưởng · Phong – ngồi bậc thềm gọi viện binh
+
+**Mạch riêng.** Không dám đứng ra → đứng giữa sân khu trọ. Đoạn kết treo bảng "Trọ Bá Vương" cùng cô Hạnh.  
+Cảnh riêng: Gọi viện binh (bậc thềm khu trọ)
+
+### Quân "Shipper"
+
+**19 tuổi · Phố · nhập đoàn: Chặng 4 (5.2)**  
+Shipper giao hàng, được Phong cứu ở hẻm lúc mở đầu. Thuộc mọi hẻm phố.
+
+**Ngoại hình.** Dáng gọn. Áo khoác giao hàng cam, mũ lưỡi trai cùng màu, quần bò đen, thùng hàng sau lưng (khi xuống xe đeo túi).  
+Khung: cao ×0.98, ngang ×0.95 · tóc ngắn · áo jacket · phụ kiện: mũ lưỡi trai, túi  
+Bảng màu: Da `#d9a77c` · Tóc `#1a1a1a` · Áo `#f0a020` · Khoác `#f0a020` · Quần `#2a2a2a` · Giày `#3a3a3a` · mũ lưỡi trai `#f0a020` · túi `#f0a020`
+
+**Tính cách.** Nhanh nhảu, biết ơn, lắm chuyện đường phố. Đi đâu cũng tính đường tắt.
+
+**Cách nói.** Xưng hô: em – anh. Nói nhanh, chêm địa chỉ, giọng phố.  
+Câu cửa miệng: "Anh cứu em bữa đó." · "Hẻm nào ở phố này em cũng thuộc." · "Giao hàng nhanh!"
+
+**Chiến đấu.**
+
+| Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
+|---|---|---|---|---|
+| Máu 120 · Lực 9 · Tốc 14 · Lì 8 | Dẫn viện binh vào sau lưng địch. | Giao Hàng Nhanh – đưa Phong lướt ra sau lưng trùm. | Lách sau lưng địch, đánh tên đang đánh đồng đội. | Xe giao hàng chở Trang; mở đường vòng trên bản đồ phố. |
+
+**Thoại trong trận.** Ra sân: "Giao hàng tận nơi!" · Cứu Phong / đồng đội: "Em ra sau lưng nó!" · Bị gục: "Hỏng xe rồi…" · Hạ tay chân có tên: "Đơn này xong."
+
+**Quan hệ.** Phong – mang ơn · Tuấn – quen từ chợ đêm · Trang – chở Trang
+
+**Mạch riêng.** Từ người được cứu ở mở đầu thành người dẫn đường ở chặng cuối – món nợ được trả.  
+Cảnh riêng: —
+
+## 4. Trùm trẻ ở lại
+
+### Tèo "Đò Ngang"
+
+**19 tuổi · Làng bên Bến Đò · Ở lại (viện binh đợt 1)** — Cầm đầu trai làng bên, bị Đất Vàng thuê dọa dân rồi quỵt lương.
+
+- **Ngoại hình:** Chắc người, tóc dựng, băng trán nâu đỏ, áo ba lỗ đỏ gạch, quần đùi, dép. (Khung: cao ×1.03, ngang ×1.05 · tóc dựng · áo tank · quần đùi · phụ kiện: băng trán)
+- **Bảng màu:** Da `#b97f4f` · Tóc `#151515` · Áo `#8a3a2a` · Quần `#2a2a2a` · Giày `#5a4a3a` · băng trán `#8a3a2a`
+- **Tính cách / cách nói:** Nóng, sĩ, nhưng biết nhận sai. Giữ lời. Xưng tao – mày. Cộc, hét. — "Xuống bãi bồi!" · "Bãi bồi để bọn tao lo."
+- **Chiến đấu:** Máu 170 · Lực 12 · Tốc 10 · Lì 10. Trận 2.4: tay đôi giữa trận lớn, chiêu Đò Ngang (quét 180°). Dạy Phong chiêu Đò Ngang. AI: Viện binh: dẫn trai làng giữ cánh trái.
+- **Mạch:** Đối thủ → người giữ làng → viện binh đợt 1.
+
+### Sấm "Đèo"
+
+**19 tuổi · Bản Mây · Ở lại (viện binh đợt 2, nếu thắng)** — Thủ lĩnh đám xe độ trên đèo. Ghét bị người lớn sai bảo.
+
+- **Ngoại hình:** Tóc nhuộm cam dựng, kính bảo hộ trên trán, áo khoác đỏ đen kiểu đua xe. (Khung: cao ×1, ngang ×0.95 · tóc dựng · áo jacket · phụ kiện: kính bảo hộ)
+- **Bảng màu:** Da `#c98f5a` · Tóc `#c8641a` · Áo `#1a1a1a` · Khoác `#c8141d` · Quần `#1a1a1a` · Giày `#1a1a1a`
+- **Tính cách / cách nói:** Ngông, mê tốc độ, sòng phẳng. Xưng tao – mày. Rú ga trước khi nói. — "Đèo này của bọn tao." · "Lần sau lên, đua lại!"
+- **Chiến đấu:** Máu 160 · Lực 11 · Tốc 13 · Lì 9. Đua đèo (lái xe) rồi tay đôi; đòn nhanh, đá xoay. AI: Viện binh: đoàn đua chạy vòng sau lưng địch.
+- **Mạch:** Thua đua + tay đôi → giúp giữ cầu treo → viện binh. Không thắng thì không xuất hiện.
+
+### Bảo "Võ Đường"
+
+**20 tuổi · Bản Mây · Ở lại (học trò lên viện binh)** — Luyện võ với sư phụ ở thác. Dạy cả đoàn chiêu Thác Đổ.
+
+- **Ngoại hình:** Tóc búi tó, áo võ trắng, quần đen, đai đen quấn trán. (Khung: cao ×1.02, ngang ×1 · tóc búi · áo ao · phụ kiện: băng trán)
+- **Bảng màu:** Da `#c98f5a` · Tóc `#111111` · Áo `#f2f2f2` · Quần `#1a1a1a` · Giày `#1a1a1a` · băng trán `#1a1a1a`
+- **Tính cách / cách nói:** Điềm tĩnh, ít lời, trọng thầy. Xưng tao – mày. Chậm, như dạy. — "Học trò tao sẽ có mặt khi mày cần."
+- **Chiến đấu:** Không vào trận. Không đánh với Phong; dạy Thác Đổ (đòn nặng từ trên xuống). AI: Học trò Bảo: lính phụ giữ tuyến ở đợt 2.
+- **Mạch:** Người thầy ở lại. Đoạn kết khai lớp võ.
+
+### Na "Sóng Dữ"
+
+**18 tuổi · Bãi Gió · Ở lại (viện binh đợt 3)** — Đầu nhóm thanh niên bến cá. Bị ngư dân nghi bán bến (thủ phạm thật là Sáu Lò).
+
+- **Ngoại hình:** Da nắng, tóc đuôi ngựa buộc cao, áo ba lỗ đỏ, quần lửng, khăn xanh quấn cổ tay và cổ. (Khung: cao ×0.98, ngang ×0.95 · tóc đuôi ngựa · áo tank · phụ kiện: khăn quàng, băng cổ tay)
+- **Bảng màu:** Da `#a8703f` · Tóc `#1a1210` · Áo `#e8401c` · Quần `#2a3a4a` · Giày `#3a3a3a` · khăn quàng `#2a7ab0` · băng cổ tay `#2a7ab0`
+- **Tính cách / cách nói:** Dữ, nghi người lạ, nhận lỗi dứt khoát. Xưng tao – mày. Giọng biển, dằn. — "Muốn tao nói thì thắng tao một trận trên bãi cát đã." · "Bọn tao đi xe khách 8 tiếng. Đánh xong thì bao ăn đấy nhé."
+- **Chiến đấu:** Máu 150 · Lực 11 · Tốc 13 · Lì 9. Tay đôi trên cát (cát lún chậm Phong, Na không bị). AI: Viện binh: giữ chỗ ướt cùng Hải.
+- **Mạch:** Thách đấu → xin lỗi → giữ bến → viện binh. Đoạn kết dạy trẻ bến học bơi.
+
+### Tuấn "Chợ Đêm"
+
+**22 tuổi · Phố · Ở lại (viện binh đợt 4, tuỳ chọn)** — Trùm hẻm chợ đêm, được Đất Vàng hứa làm "quản lý chợ mới".
+
+- **Ngoại hình:** Sơ mi tím hoa văn mở hai cúc, dây chuyền vàng, đồng hồ to, tóc vuốt ngược. (Khung: cao ×1.04, ngang ×1.1 · tóc rẽ ngôi · áo shirt · phụ kiện: dây chuyền, đồng hồ)
+- **Bảng màu:** Da `#d9a77c` · Tóc `#1a1a1a` · Áo `#5a2a6a` · Quần `#1a1a1a` · Giày `#8a6a4a`
+- **Tính cách / cách nói:** Khôn, thực dụng, giữ chợ như giữ nhà. Xưng anh – chú em. Mặc cả, chậm rãi. — "Bọn nó định phá luôn chợ của tao?" · "Ok."
+- **Chiến đấu:** Máu 170 · Lực 12 · Tốc 10 · Lì 11. Nếu không thuyết phục được: trận chợ đêm 12 vs 50 rồi tay đôi. AI: Viện binh: người chợ đêm chặn hẻm ngang.
+- **Mạch:** Thuyết phục hoặc đánh → viện binh.
+
+## 5. Phản diện
+
+### Ông Cả Hổ
+
+**55 tuổi · Phố · Trùm cuối (5.6)** — Chủ Công ty Đất Vàng. Đứng sau toàn bộ đường dây cưỡng ép đất bốn vùng.
+
+- **Ngoại hình:** To béo, tóc hoa râm vuốt ngược, ria mép. Vest nâu đậm, cà vạt vàng, đồng hồ vàng. Pha 3 cởi áo vest, xắn tay áo sơ mi. (Khung: cao ×1.08, ngang ×1.25 · tóc rẽ ngôi · áo coat · phụ kiện: cà vạt, đồng hồ, bụng to, ria)
+- **Bảng màu:** Da `#d9a77c` · Tóc `#8a8a8a` · Áo `#f2f2f2` · Khoác `#3a2a1a` · Quần `#3a2a1a` · Giày `#1a1a1a` · cà vạt `#c9a23a`
+- **Tính cách / cách nói:** Bình thản, khinh người, tin tiền và quan hệ mua được mọi thứ. Không bao giờ ra mặt cho tới trận cuối. Xưng tao – mày, gọi đoàn là "lũ trẻ ranh". Chậm, nhỏ giọng, không bao giờ quát (trừ pha 3). — "Mày biết tao quen ai không?" · "Đến biển thì cho chúng ướt."
+- **Chiến đấu:** Trùm 800%. Pha 1 một mình, đánh nặng · Pha 2 gọi cận vệ, hồi giáp · Pha 3 mưa, sàn trơn, liều mạng (đòn lao + túm quật). AI: Pha 3 cố chạy tới thùng đốt két – phải chặn.
+- **Mạch:** Chỉ xuất hiện qua 3 cắt cảnh phản diện, ra mặt ở sân thượng.
+
+### Cai Lực
+
+**40 tuổi · Làng Bến Đò · Trùm vùng 1 (2.6)** — Cai công trường của Đất Vàng ở làng. Đóng dấu giả – cảnh Tùng chụp được.
+
+- **Ngoại hình:** Chắc nịch, đầu đinh, mũ bảo hộ vàng, sơ mi công trường ngả vàng, ria. (Khung: cao ×1.04, ngang ×1.2 · tóc cua · áo shirt · phụ kiện: mũ bảo hộ / bảo hiểm, ria)
+- **Bảng màu:** Da `#b97f4f` · Tóc `#1a1a1a` · Áo `#c9a23a` · Quần `#3a3a2a` · Giày `#2a2a2a` · mũ bảo hộ / bảo hiểm `#f0c020`
+- **Tính cách / cách nói:** Hách dịch, ăn nói chợ búa. Xưng tao – chúng mày. Quát. — "Bọn mày đuổi tới đâu, thằng nhóc kia bị chuyển đi tới đó."
+- **Chiến đấu:** Trùm 500%. Pha 1 đánh nặng bằng tay · Pha 2 gọi thêm người, quăng bao xi măng (vật môi trường).
+- **Mạch:** Bị Hùng ghì xuống đất, anh Lành đưa về xã.
+
+### Ba Sẹo
+
+**30 tuổi · Làng Bến Đò · Tay chân (2.2, 2.6)** — Tay chân của Cai Lực, đốt rơm dọa dân. Trốn thoát, gọi báo Cả Hổ.
+
+- **Ngoại hình:** Gầy đét, ba vết sẹo trên má, áo đen. (Khung: cao ×1, ngang ×1 · tóc ngắn · áo tee · phụ kiện: sẹo)
+- **Bảng màu:** Da `#b97f4f` · Tóc `#1a1a1a` · Áo `#2a2a2a` · Quần `#3a3a3a` · Giày `#2a2a2a`
+- **Tính cách / cách nói:** Lươn, hèn, chạy giỏi. Xưng tao – mày; "anh" với Cả Hổ. Thở dốc, lấm lét. — "Cai Lực bị bắt rồi anh ơi…"
+- **Chiến đấu:** Tay chân 200%. Chiêu riêng: ném can dầu tạo vũng trơn. AI: Bỏ chạy khi còn 30% máu.
+- **Mạch:** Gọi điện (CS phản diện 1), biến mất – tuỳ ý xuất hiện lại ở đại chiến.
+
+### Hắc Sa
+
+**35 tuổi · Bản Mây · Trùm vùng 2 (3.7)** — Trùm bảo kê đèo, canh kho chè giữ Tùng.
+
+- **Ngoại hình:** Cao to, tóc dài buộc thấp, râu quai nón, áo khoác rằn ri. (Khung: cao ×1.1, ngang ×1.15 · tóc dài · áo jacket · phụ kiện: râu, khăn quàng)
+- **Bảng màu:** Da `#a8703f` · Tóc `#111111` · Áo `#3a3a3a` · Khoác `#3a4a2a` · Quần `#2a2a2a` · Giày `#1a1a1a` · khăn quàng `#3a4a2a`
+- **Tính cách / cách nói:** Lạnh, tàn nhẫn. Xưng tao – mày. Ít lời. — "Trên núi này không ai đi đâu mà tao không biết."
+- **Chiến đấu:** Trùm 600%. Pha 1 đánh trên sàn kho, đẩy bao chè · Pha 2 nhảy lên giá chè, đạp đổ giá.
+- **Mạch:** Chị Ban đưa đi.
+
+### Lý Bạ
+
+Bản Mây — Cò đất mặc áo cán bộ mượn, lừa dân ký giấy ủy quyền.  
+Ngoại hình: Áo cán bộ xanh lá sẫm rộng thùng thình, cặp da, thẻ đeo giả. · Bảng màu: Da `#c98f5a` · Tóc `#2a2a2a` · Áo `#5a6a4a` · Quần `#3a3a2a` · Giày `#1a1a1a` · túi `#3a2a1a`  
+Câu: "Ký giấy nhận hỗ trợ nào bà con!"
+
+### Bà Tư Cảng
+
+**50 tuổi · Bãi Gió · Trùm vùng 3 (4.6)** — Bà trùm bến cảng, ép ngư dân dời bến làm resort.
+
+- **Ngoại hình:** Đậm người, tóc búi cao, áo lụa đỏ, quần đen, vòng vàng, kính râm. (Khung: cao ×0.98, ngang ×1.2 · tóc búi · áo ao · phụ kiện: dây chuyền, đồng hồ)
+- **Bảng màu:** Da `#c98f5a` · Tóc `#1a1a1a` · Áo `#a01818` · Quần `#1a1a1a` · Giày `#c9a23a`
+- **Tính cách / cách nói:** Sắc sảo, đanh đá, coi tiền là luật. Xưng bà – chúng mày. Mỉa mai, cười khẩy. — "Còn bọn đi xe máy?"
+- **Chiến đấu:** Trùm 650%. Pha 1 cận vệ kép đỡ đòn · Pha 2 tự đánh, quét chân · Pha 3 trên mép hồ bơi cạn, đẩy người xuống. AI: Đứng sau cận vệ, đổi vị trí khi bị áp sát.
+- **Mạch:** Đức còng ở resort.
+
+### Cường Mập
+
+Bãi Gió — Dẫn đám "dọn bến" trên cầu cảng.  
+Ngoại hình: Béo to, đầu cạo, ba lỗ đen, dây xích vàng. · Bảng màu: Da `#c98f5a` · Tóc `#111111` · Áo `#2a2a2a` · Quần `#2a3a4a` · Giày `#2a2a2a`  
+Câu: "Dọn sạch cầu!"  
+Trận: Tay chân 200%. Chiêu riêng: lao thân hất người xuống nước.
+
+### Sáu Lò
+
+Bãi Gió — Chủ vựa cá nhận tiền Đất Vàng, đổ tội cho Na.  
+Ngoại hình: Hói, tạp dề cao su xanh, ủng. · Bảng màu: Da `#b97f4f` · Tóc `#5a5a5a` · Áo `#e8e2cf` · Quần `#3a3a3a` · Giày `#2a5a2a` · tạp dề `#2a5a6a`  
+Câu: "Tôi có biết gì đâu."  
+Trận: Tay chân 200%. Chiêu riêng: hắt nước đá, trơn sàn.
+
+### Luật sư Khang
+
+**42 tuổi · Phố · Tay chân (5.4, 5.6)** — Luật sư của Đất Vàng, làm giấy tờ giả, nghĩ ra trò đổ oan Tùng.
+
+- **Ngoại hình:** Gầy, vest xám than, cà vạt đỏ, kính gọng kim loại, cặp da. (Khung: cao ×1, ngang ×0.9 · tóc rẽ ngôi · áo coat · phụ kiện: kính, cà vạt, túi)
+- **Bảng màu:** Da `#e8c2a0` · Tóc `#1a1a1a` · Áo `#f2f2f2` · Khoác `#2a2a3a` · Quần `#2a2a3a` · Giày `#1a1a1a` · cà vạt `#a01818` · túi `#3a2a1a`
+- **Tính cách / cách nói:** Lạnh, tính toán, hèn khi bị dồn. Xưng tôi – các cậu. Từ ngữ pháp lý, giọng đều. — "Thằng nhóc không chịu im thì cho nó thành kẻ trộm."
+- **Chiến đấu:** Không đánh. Rượt đuổi: ôm két chạy qua hẻm (5.4) và giàn giáo (5.6). AI: Chạy, ném đồ cản đường.
+- **Mạch:** Bị bắt cùng Cả Hổ.
+
+### Bò Tót
+
+**30 tuổi · Phố · Tay chân (5.4, 5.6)** — Đầu gấu số một của Cả Hổ, giữ tầng 3 toà nhà.
+
+- **Ngoại hình:** Khổng lồ, đầu cua, râu, ba lỗ đỏ sẫm, băng tay đen. (Khung: cao ×1.15, ngang ×1.35 · tóc cua · áo tank · phụ kiện: râu, băng cổ tay)
+- **Bảng màu:** Da `#b97f4f` · Tóc `#111111` · Áo `#5a1a1a` · Quần `#2a2a2a` · Giày `#1a1a1a` · băng cổ tay `#1a1a1a`
+- **Tính cách / cách nói:** Hung hãn, ngu trung. Xưng tao – mày. Gầm. — "Qua được tao đã!"
+- **Chiến đấu:** Tay chân 300% (mini-trùm). Húc lao thẳng (né sang bên để nó đâm vào cột).
+- **Mạch:** Gục ở tầng 3.
+
+## 6. Người ở lại & dân
+
+### Bà Sáu
+
+Làng Bến Đò — Bán nước chè đầu đình, biết hết chuyện làng. Nhân chứng vụ đốt rơm.  
+Ngoại hình: Bà cụ tóc bạc búi, áo cánh tím than, nón lá. · Bảng màu: Da `#c98f5a` · Tóc `#d8d8d8` · Áo `#5a4a6a` · Quần `#1a1a1a` · Giày `#5a4a3a`  
+Câu: "Tìm được thằng bé thì dắt nó về đây ăn xôi."
+
+### Ông Bảy
+
+Làng Bến Đò — Thợ xe già, dạy sửa xe, gửi phụ tùng theo xe khách.  
+Ngoại hình: Ông cụ tóc bạc ngắn, râu bạc, tạp dề dính dầu. · Bảng màu: Da `#b97f4f` · Tóc `#e0e0e0` · Áo `#4a5a6a` · Quần `#3a3a3a` · Giày `#3a3a3a` · tạp dề `#3a3a3a`  
+Câu: "Xe cũ như người già – chăm thì nó đi cả đời."
+
+### Bà Mế
+
+Bản Mây — Thợ dệt thổ cẩm, bà A Páo. Bị Lý Bạ lừa mất sổ đỏ.  
+Ngoại hình: Váy chàm, khăn đội đầu thêu đỏ. · Bảng màu: Da `#b97f4f` · Tóc `#2a2a2a` · Áo `#1f2a4a` · Quần `#1f2a4a` · Giày `#2a2a2a` · khăn quàng `#c8141d`  
+Câu: (quàng dải thổ cẩm cho Phong, không nói)
+
+### Già Lù
+
+Bản Mây — Ông già gác cầu treo, gõ mõ tiễn khách.  
+Ngoại hình: Ông già râu tóc bạc dài, áo chàm, gậy gỗ (không dùng đánh). · Bảng màu: Da `#a8703f` · Tóc `#e0e0e0` · Áo `#1f2a4a` · Quần `#1f2a4a` · Giày `#3a3a3a`  
+Câu: "Cầu mất thì bản thành đảo."
+
+### Sư phụ (thầy Bảo)
+
+Bản Mây — Thầy võ già ở thác.  
+Ngoại hình: Đầu hói, râu dài, áo võ. · Bảng màu: Da `#c98f5a` · Tóc `#f0f0f0` · Áo `#f2f2f2` · Quần `#1a1a1a` · Giày `#1a1a1a`  
+Câu: (cười, chỉ tay về thác)
+
+### Ông Năm Lưới
+
+Bãi Gió — Ngư dân già, ông nội Hải. Gửi gạo, cá khô cho trận cuối.  
+Ngoại hình: Da đen bóng, râu bạc, áo bà ba bạc màu, quần lửng, nón lá. · Bảng màu: Da `#a8703f` · Tóc `#d0d0d0` · Áo `#e8e2cf` · Quần `#2a3a4a` · Giày `#3a3a3a`  
+Câu: "Bến này ông đánh cá từ hồi tụi bây chưa đẻ."
+
+### Cô Út
+
+Bãi Gió — Bán bánh căn, nhân chứng thấy Tùng bị đưa lên đồn.  
+Ngoại hình: Áo bà ba hồng, tạp dề trắng. · Bảng màu: Da `#c98f5a` · Tóc `#1a1a1a` · Áo `#e87a9a` · Quần `#1a1a1a` · Giày `#e8e2cf` · tạp dề `#f2f2f2`  
+Câu: "Ăn đi rồi đánh, đói thì thua."
+
+### Cô Hạnh
+
+Phố — Chủ khu trọ và quán trà đá. Nhà sắp bị giải toả.  
+Ngoại hình: Áo hoa xanh, tạp dề, búi tóc kẹp càng cua. · Bảng màu: Da `#e0b08a` · Tóc `#2a1a12` · Áo `#6a8a5a` · Quần `#2a2a2a` · Giày `#5a4a3a` · tạp dề `#c9a23a`  
+Câu: "Thế đợi họ phá xong mới chứng minh à chú?"
+
+### Mẹ Phong
+
+Phố — Chỉ xuất hiện ở mở đầu và gọi điện vài lần.  
+Ngoại hình: Áo sơ mi tím nhạt, tạp dề bếp. · Bảng màu: Da `#e8b98f` · Tóc `#1a1210` · Áo `#8a5a7a` · Quần `#2a2a3a` · Giày `#3a3a3a` · tạp dề `#e8e2cf`  
+Câu: "Đỗ rồi thì hè này nghỉ cho đàng hoàng, đừng có đánh nhau nữa đấy!"
+
+### Bố Long
+
+Phố — Chủ tịch Tập đoàn V. Xử lý pháp lý ở 5.7, lập quỹ học bổng.  
+Ngoại hình: Tóc hoa râm, vest xanh đen, cà vạt xanh, dáng thẳng như Long. · Bảng màu: Da `#e0b08a` · Tóc `#9a9a9a` · Áo `#f2f2f2` · Khoác `#1a1a2a` · Quần `#1a1a2a` · Giày `#1a1a1a` · cà vạt `#2a3a6a`  
+Câu: "Bố sai khi chỉ nhìn con là đứa phá phách."
+
+## 7. Công an
+
+### Chú Toàn
+
+Phố — Công an khu vực phường. Uống trà đá mỗi sáng. Dẫn người giữ khu trọ cuối đại chiến.  
+Ngoại hình: Bụng hơi phệ, quân phục vàng nhạt, mũ kê-pi xanh. · Bảng màu: Da `#d9a77c` · Tóc `#3a3a3a` · Áo `#c9b57a` · Quần `#3a4a2a` · Giày `#1a1a1a` · mũ lưỡi trai `#3a4a2a`  
+Câu: "Lúc chúng mày giữ được tới lúc chú đến."
+
+### Anh Lành
+
+Làng Bến Đò — Công an xã, người làng, một mình quản cả xã.  
+Ngoại hình: Quân phục, dép tổ ong (chạy ruộng), nụ cười hiền. · Bảng màu: Da `#b97f4f` · Tóc `#1a1a1a` · Áo `#c9b57a` · Quần `#3a4a2a` · Giày `#1a1a1a` · mũ lưỡi trai `#3a4a2a`  
+Câu: "Có người dám nói thì anh làm được."
+
+### Chị Ban
+
+Bản Mây — Công an xã người bản, chạy xe máy khắp các bản. Lật mặt Lý Bạ.  
+Ngoại hình: Quân phục, tóc buộc gọn, da nắng, ủng cao su. · Bảng màu: Da `#c98f5a` · Tóc `#111111` · Áo `#c9b57a` · Quần `#3a4a2a` · Giày `#1a1a1a` · mũ lưỡi trai `#3a4a2a`  
+Câu: "Thằng cò đất mặc áo mượn."
+
+### Trung uý Đức "Lửa"
+
+Bãi Gió — ~27 tuổi, nóng tính, hồi cấp 3 là dân đánh nhau. Giữ Tùng, cho đoàn 3 ngày.  
+Ngoại hình: Quân phục xắn tay, đầu cua, sẹo cằm, khoanh tay. · Bảng màu: Da `#c98f5a` · Tóc `#111111` · Áo `#c9b57a` · Quần `#3a4a2a` · Giày `#1a1a1a` · mũ lưỡi trai `#3a4a2a`  
+Câu: "Ba ngày." · "Đánh đúng người thì tao ghi là hỗ trợ bắt giữ."
+
+## 8. Quý mến từng người trong đoàn
+
+Mỗi người trong đoàn có độ thân riêng (khác Quý mến vùng ở GDD §6), tăng khi đánh cạnh nhau, ra chiêu đôi, chọn ngồi sau xe, nói chuyện đêm cắm trại.
+
+| Mốc | Mở |
+|---|---|
+| 1 | Câu thoại trong trận riêng với Phong |
+| 2 | Chiêu đôi nhanh đầy thanh Ăn ý hơn 15% |
+| 3 | Cảnh riêng đêm cắm trại / trên xe |
+| 4 | Ảnh riêng trong nhật ký + câu tổng kết ở đoạn kết |
+
+## 9. Ghi chú cho GĐ2
+
+- Bộ dựng mô hình trên trang artifact (`nhan-vat/index.html`) là bản nháp của `render/charBuilder` trong game: cùng tham số `look`.
+- Tay chân không tên dùng chung 3 khung (gầy, vừa, to) × 6 bộ màu áo Đất Vàng (vàng đất, đen) + phụ kiện ngẫu nhiên.
+- Mặt: dùng mắt, lông mày, miệng đổi trạng thái của Bá Vương bản 125.

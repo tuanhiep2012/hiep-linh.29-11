@@ -187,11 +187,11 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 
 ### Cảnh 2.7 – Đêm cắm trại bờ sông *(cảnh lắng)*
 > **Hùng:** Thằng Tùng là bạn thân mày à?
-> **Phong:** Hồi lớp 10, cả trường quay lưng với tao, nó là đứa duy nhất đứng cạnh.
+> **Phong:** Hồi tao mới chuyển vào trường Hắc Long, nó là đứa đầu tiên chặn tao. Thua xong, nó thành đứa duy nhất đứng cạnh tao.
 
-> ### 🎬 CS hồi tưởng 1 – "Lớp 10, sân sau"
-> *Màu ảnh ngả vàng. Phong lớp 10 bị vây ở sân sau trường. Một thằng tóc dựng chạy tới, đứng cạnh Phong, run run giơ nắm đấm.*
-> **Tùng (lớp 10):** Tao… tao không biết đánh. Nhưng tao đứng đây.
+> ### 🎬 CS hồi tưởng 1 – "Lớp 11, sân sau"
+> *Màu ảnh ngả vàng. Lớp 11, mấy ngày sau khi Phong chuyển trường: Hắc Long Hội vây Phong ở sân sau. Một thằng béo tóc dựng – Tùng, vừa thua Phong hôm trước – chạy tới, đứng cạnh Phong, run run giơ nắm đấm.*
+> **Tùng (lớp 11):** Tao… tao đánh không lại bọn nó. Nhưng thua mày thì mày là người của 11D. Tao đứng đây.
 > *Cắt về hiện tại: lửa trại lách tách.*
 > **Khải:** …Nghe cảm động thế. Mai tao vẫn hạ nhiều hơn mày.
 
@@ -452,7 +452,7 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 
 ### Cảnh 5.5 – Đại chiến khu trọ *(trận lớn nhiều đợt)*
 Đêm trước ngày phá dỡ, Đất Vàng kéo cả trăm người đến khu trọ. (Đồng hồ 3 ngày của Trung uý Đức đang đếm ngược.)
-- **Đợt 0:** đoàn 11 người + sinh viên khu trọ giữ hẻm.
+- **Đợt 0:** đoàn 13 người + sinh viên khu trọ giữ hẻm.
 - **Viện binh – người ở lại các vùng kéo lên** (số người theo độ Quý mến từng vùng):
   1. **Tèo** + trai làng (xe ba gác, Bà Sáu gửi kèm nồi cháo).
   2. **Sấm** + đoàn đua đèo, theo sau là **học trò Bảo**.
@@ -637,7 +637,7 @@ Tất cả cắt cảnh dùng **camera động trong game** (nhân vật voxel, 
 | **Đến vùng** (4) | Cột mốc Bến Đò · Ruộng bậc thang tan sương · Biển hiện ra + resort giữa làng chài · Máy xúc đầu hẻm khu trọ |
 | **Nhập đoàn** (12) | Khải (sau trà đá, đứng dậy phủi quần) · Khoa (gập sách dưới gốc gạo) · Hùng (buông dây cày, dắt trâu về) · Đại (lùa vịt xong, ném nón) · Mai (chụp đoàn xe bùn bê bết) · A Páo (nhảy từ mỏm đá xuống trước xe) · Vy (dạy chữ xong, lũ trẻ vẫy chào) · Long (tháo mũ bảo hiểm trên đê) · Hải (kéo thuyền của ông lên bờ) · Minh (tháo thẻ nhân viên resort ném lên bàn) · Trang (đứng lên giữa sân khu trọ) · Quân (phanh xe giao hàng trước mặt Phong) |
 | **Phản diện** (4) | "Một cuộc gọi" (sau Cai Lực) · "Đổ oan" (sau Hắc Sa) · "Dọn dẹp" (sau Bà Tư Cảng) · Cả Hổ ra sân thượng trước trận cuối |
-| **Hồi tưởng** (3) | Lớp 10 sân sau (Phong – Tùng) · Đêm bờ sông (Tùng bị đuổi) · Bãi sông (Khải) |
+| **Hồi tưởng** (3) | Lớp 11 sân sau (Phong – Tùng) · Đêm bờ sông (Tùng bị đuổi) · Bãi sông (Khải) |
 | **Màn ra sân** | Đầu mỗi trận lớn (xem 7.0) |
 | **Chiêu đôi** | Ảnh cắt cảnh nửa giây (xem 7.0) |
 | **Gọi viện binh** (1) | Màn hình chia 4 ô: Tèo, Sấm & Bảo, Na, Tuấn nhận tin |
