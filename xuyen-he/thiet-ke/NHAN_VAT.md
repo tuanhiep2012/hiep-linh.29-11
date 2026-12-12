@@ -684,6 +684,12 @@ Phố (hàng xóm nhà Phong) — Hàng xóm, khuân xi măng ở cảnh 1.1 (h�
 Ngoại hình: Trung niên bụng phệ, áo ba lỗ trắng dính bụi xi măng, khăn mặt vắt cổ, quần lính. · Bảng màu: Da Da vừa · Tóc Xám đậm · Áo Kem · Quần Xanh lính · Giày Xám nâu · khăn vắt vai Xanh xám  
 Câu: "Chú không lấy tiền đâu, lấy tiền thì chú thành người xấu à."
 
+### Anh Seo
+
+Bản Mây — Y sĩ trạm y tế Bản Mây, người bản, học y dưới xuôi ba năm rồi về. Đi xe máy khám tận nhà. Nhờ đoàn mang vắc-xin lên Bản Cao ("Hộp vắc-xin lên Bản Cao"), mở trạm – hồi máu cả đoàn mỗi ngày một lần.  
+Ngoại hình: Thanh niên người bản, da nắng, tóc ngắn, blouse trắng khoác ngoài áo chàm viền thổ cẩm, ống nghe, ủng cao su, túi cứu thương đỏ. · Bảng màu: Da Da rám · Tóc Đen · Áo Chàm · Khoác Kem · Quần Chàm · Giày Xám đậm  
+Câu: "Ở lại thì ai khám cho mế?" · "Cái này không có xếp hàng đâu."
+
 ## 8. Công an
 
 ### Chú Toàn

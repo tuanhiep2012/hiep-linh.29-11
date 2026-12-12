@@ -1115,7 +1115,47 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Gợi ý:** Dựng lại 3 sạp đổ (việc vặt) → QM +5.
 > **Chị Ban:** Ai bị xước thì sang trạm y tế đầu bản. Có pin mặt trời V lắp, đêm vẫn sáng đèn, tủ thuốc vẫn lạnh.
 > **Vy:** Để tớ đưa bà con sang. Trạm y tế với điểm trường là hai chỗ tớ chạy qua lại nhiều nhất.
-> **Gợi ý:** Mở **Trạm y tế Bản Mây** – hồi máu cả đoàn miễn phí (một lần mỗi ngày).
+
+### Nhiệm vụ phụ – "Hộp vắc-xin lên Bản Cao" (trạm y tế Bản Mây)
+*(Trạm y tế đầu bản: nhà cấp bốn tường xanh, ba tấm pin mặt trời trên mái, bia V cạnh cổng. Một thanh niên người bản mặc blouse trắng ngoài áo chàm đang buộc thùng xốp lên yên xe máy.)*
+> **Vy:** Anh Seo! Bọn em đưa bà con bị xước sang đây.
+> **Anh Seo:** Ngồi hết vào ghế. Ai chảy máu trước thì vào trước, cái này không có xếp hàng đâu.
+> **Vy:** Anh Seo người bản mình đấy. Học y dưới xuôi ba năm, xong là về ngay, không ở lại thành phố.
+> **Anh Seo:** Ở lại thì ai khám cho mế? *(cười)* Dưới xuôi nhiều bác sĩ rồi.
+*(Băng bó xong. Anh Seo nhìn thùng xốp, nhíu mày.)*
+> **Anh Seo:** Mấy đứa khoẻ chân không? Anh nhờ một việc.
+> **Anh Seo:** Bản Cao trên đỉnh đồi có chín đứa trẻ chưa tiêm. Vắc-xin phải giữ lạnh, cả bản chỉ tủ của trạm là lạnh được.
+> **Anh Seo:** Đường lên lở từ trận mưa hôm trước, xe máy không lên được. Anh đi bộ thì trạm không còn ai.
+> **Khoa:** Thùng đá giữ lạnh được bao lâu ạ?
+> **Anh Seo:** Bốn mươi phút. Quá là hỏng, không có tiêm được đâu.
+> **Khải:** Bốn mươi phút leo núi. Được. Tao chạy nhanh hơn thằng Phong.
+▸ Chọn
+- **"Anh đưa thùng đây, bọn em đi ngay."** → **Anh Seo:** Đi lối bờ suối, đừng đi đường lớn. Gần đây có người lạ hay đứng ở khúc cua. QM +3
+- **"Sao Bản Cao không xuống trạm ạ?"** → **Anh Seo:** Bản Cao là mấy nhà không chịu ký giấy cho Lý Bạ. Từ hôm đó có người chặn đường, ai xuống chợ cũng bị hỏi. Mế ở đấy sợ, không dám cho con xuống. ⟨cờ: biet_ban_cao⟩
+
+**Lên Bản Cao** *(đi bộ, đồng hồ thùng đá 40 phút trên góc màn hình; ai vác thùng thì không đánh được, đổi người vác bằng nút đổi nhân vật)*
+*(Khúc cua lưng chừng đồi. Ba tên áo đen ngồi trên đá, xe máy dựng ngang đường.)*
+> **Tên chặn đường:** Đi đâu đấy? Thùng gì? Mở ra.
+> **Phong:** Thuốc cho trẻ con. Tránh ra.
+> **Tên chặn đường:** Lý Bạ bị bắt rồi chứ anh Hắc Sa chưa bị bắt. Bản Cao chưa ký thì chưa ai được lên.
+> **Đại:** Lắm lời. *(đặt thùng xuống)* Ai cầm hộ tao cái thùng với.
+*(Trận nhỏ: 5 tên. Thùng đặt giữa đường – địch đá trúng thùng thì mất 5 phút lạnh.)*
+> **Tên chặn đường** *(chạy)*: Bọn mày nhớ đấy!
+> **Hùng:** Nhớ rồi. Mặt mày dễ nhớ lắm.
+
+*(Bản Cao: năm nóc nhà sàn, sương dày. Một bà mế bế con đứng ở đầu bản, nhìn đoàn không chớp mắt.)*
+> **Vy** *(nói tiếng bản, rồi dịch)*: Tớ bảo mế là anh Seo gửi thuốc. Mế hỏi các cậu có phải người công ty không.
+> **Phong:** Không ạ. Bọn cháu là bạn của Vy, dưới xuôi lên tìm bạn.
+> **Mế ở Bản Cao:** …Người công ty không có xách thuốc lên. Người công ty xách giấy lên.
+*(Anh Seo tới sau, thở dốc – đi đường vòng bằng xe máy rồi leo nốt đoạn cuối. Tiêm cho chín đứa trẻ. Đứa nhỏ nhất khóc to nhất.)*
+> **Anh Seo:** Kịp. Còn mười hai phút lạnh. *(tuỳ thời gian người chơi)*
+> **Anh Seo:** Từ giờ đứa nào trong đoàn bị đánh thì về trạm anh. Không mất gì. Mất một cái là phải kể anh nghe đánh ai.
+> **Gợi ý:** Mở **Trạm y tế Bản Mây** – hồi máu cả đoàn miễn phí (một lần mỗi ngày). QM +10 ⟨cờ: vac_xin_ban_cao⟩ *(có cờ này: ở cảnh 3.6, ba thanh niên Bản Cao xuống giữ cầu cùng đoàn)*
+**Nếu quá 40 phút:**
+> **Anh Seo** *(mở thùng, im lặng)*: …Hỏng rồi. Không sao. Tuần sau anh xin đợt khác. Cảm ơn mấy đứa đã lên.
+> **Gợi ý:** Vẫn mở trạm. QM +3. Không có cờ.
+
+> 🗨 Lặp **Anh Seo:** "Ngồi xuống. Cái này đau một tí thôi." · "Tủ thuốc chạy pin mặt trời, mưa ba ngày là anh lo." · *(sau trận cầu treo)* "Đêm qua anh khâu cho bốn đứa. Đứa nào cũng bảo bị ngã."
 
 ---
 
@@ -1173,6 +1213,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 |---|---|
 | 1 | **Tay chân Hắc Sa:** "Cầu này đêm nay xuống suối!" · **Hùng:** "Để tao." |
 | 2 | **A Páo:** "Em lên cột cầu nhé!" · **Già Lù** *(gõ mõ)*: "Còn đứng thì còn cầu!" |
+| 2 *(nếu có cờ vac_xin_ban_cao)* | *(Ba thanh niên Bản Cao cầm gậy chạy xuống, đứng sau đoàn – lính phụ phe mình.)* **Thanh niên Bản Cao:** "Anh Seo bảo đoàn này lên cứu bọn trẻ. Cầu này bọn em giữ cùng." |
 | 3 | **Mai:** "Nhắm mắt lại!" *(flash)* · **Đại:** "Lạnh. Đánh nhanh còn ngủ." |
 | 4 *(nếu có cờ thang_sam)* | *(Tiếng xe độ rú từ đường đèo, đèn pha quét qua khe.)* **Sấm:** "Bọn tao ghét bị người lớn sai bảo! Đèo là của bọn tao, cầu cũng thế!" |
 | 4 *(nếu không)* | **Khải:** "Đợt cuối rồi! Đếm đi!" *(đợt 4 đông hơn 30%)* |
@@ -1180,6 +1221,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 *(Trời hửng. Đám tay chân rút qua cầu.)*
 > **Già Lù** *(gõ mõ ba tiếng dài)*: Sáng rồi. Cầu còn.
 > *(Nếu có cờ thang_sam)* **Sấm:** Bọn tao giữ đèo, chúng mày lo phần còn lại. Xe tải vàng mà xuống đèo, bọn tao biết đầu tiên. *(→ ở lại)*
+> *(Nếu có cờ vac_xin_ban_cao)* **Anh Seo** *(đến với hộp cứu thương)*: Ai bị thương ngồi xuống. Không ai ngã đâu, anh biết rồi.
 > QM +20 · Mở **đồi chè + kho chè** (bờ đông).
 
 ---

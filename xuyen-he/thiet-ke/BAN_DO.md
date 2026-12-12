@@ -245,6 +245,9 @@ Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây n
 | Nhiệm vụ | 72 | 50 | Lớp chữ – Vy, tìm trẻ lạc | Cảnh 3.3 |
 | Trận | 106 | 46 | Chợ phiên – lật mặt Lý Bạ (8 vs 35) | Cảnh 3.4 |
 | Nhân vật | 74 | 22 | Trụ sở xã – chị Ban | Cảnh 3.4 |
+| Trạm / nghỉ | 48 | 24 | Trạm y tế Bản Mây – anh Seo (hồi máu cả đoàn, 1 lần/ngày) | "Hộp vắc-xin lên Bản Cao" |
+| Trận | 24 | 42 | Khúc cua lưng đồi – tay chân Hắc Sa chặn đường (5 tên) | "Hộp vắc-xin lên Bản Cao" |
+| Nhiệm vụ | 12 | 56 | Bản Cao – tiêm cho 9 đứa trẻ (thùng đá 40 phút) | "Hộp vắc-xin lên Bản Cao" |
 | Nhân vật | 128 | 24 | Nhà Bà Mế – A Páo | Cảnh 3.5 |
 | Nhiệm vụ | 146 | 10 | Nhà Lý Bạ (sổ đỏ đã chuyển sang kho chè) | Cảnh 3.5 |
 | Trận | 137 | 66 | Bãi đầu cầu tây – giữ cầu qua đêm (4 đợt, địch dồn qua cầu) | Cảnh 3.6 |

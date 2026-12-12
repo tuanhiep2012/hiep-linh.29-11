@@ -273,6 +273,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 > **Chị Ban:** Lý Bạ nào? Xã này không có cán bộ nào tên đó. *(nhìn sang)* À. Thằng cò đất mặc áo mượn.
 > **Chị Ban:** Chị bắt nó thì bọn bảo kê kéo cả chục người. Các em giữ chân bọn chúng, chị gọi dân quân.
 - Lật mặt Lý Bạ → hắn hô bọn bảo kê → **trận chợ phiên** (đông, có sạp hàng làm vật cản).
+- **Phụ – "Hộp vắc-xin lên Bản Cao":** anh Seo (y sĩ người bản, học y dưới xuôi rồi về) nhờ đoàn đi bộ mang thùng vắc-xin lên Bản Cao – mấy nhà không ký giấy cho Lý Bạ, bị chặn đường. Thùng đá giữ lạnh 40 phút; đánh 5 tên chặn ở khúc cua. Kịp giờ → mở **Trạm y tế Bản Mây**, và ba thanh niên Bản Cao xuống giữ cầu cùng đoàn ở 3.6.
 
 ### Cảnh 3.5 – A Páo "Sơn Dương" và Bà Mế
 - **Bà Mế** (thợ dệt thổ cẩm): sổ đỏ đồi chè bị Lý Bạ "mượn" mất. Đến nhà Lý Bạ thì tủ trống: sổ đỏ và giấy đã ký bị chuyển sang kho chè (giấy ghi "H.S.") → sổ đỏ lấy lại ở 3.7.

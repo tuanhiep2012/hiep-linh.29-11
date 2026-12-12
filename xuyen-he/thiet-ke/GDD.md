@@ -205,7 +205,7 @@ Một túi chung cho cả đoàn, xem ở trang **Túi đồ** trong Nhật ký.
 | **Phụ tùng** | Bugi, săm, xích, má phanh, bộ đồ nghề | Sửa xe, sửa thuyền ông Năm |
 | **Đặc sản đổi chác** | Gạo, chè Bản Mây, thổ cẩm, mật ong rừng, nước mắm, cá khô | Đổi lấy thứ khác ở vùng khác |
 
-**Trạm y tế** (không phải đồ trong túi): Phố – trạm y tế phường (chị Nga), Làng – trạm y tế xã (cô Mận), Núi – trạm y tế Bản Mây. Phố và Làng mở sau nhiệm vụ phụ ("Thuốc cho bà Chín", "Cụ Đồ say nắng"), Bản Mây mở ở cảnh 3.4 (chị Ban chỉ chỗ); hồi máu cả đoàn miễn phí, một lần mỗi ngày. Ngoài trạm thì hồi bằng đồ ăn, lửa trại, chỗ ngủ.
+**Trạm y tế** (không phải đồ trong túi): Phố – trạm y tế phường (chị Nga), Làng – trạm y tế xã (cô Mận), Núi – trạm y tế Bản Mây (anh Seo). Mỗi trạm mở sau một nhiệm vụ phụ ("Thuốc cho bà Chín", "Cụ Đồ say nắng", "Hộp vắc-xin lên Bản Cao"); hồi máu cả đoàn miễn phí, một lần mỗi ngày. Ngoài trạm thì hồi bằng đồ ăn, lửa trại, chỗ ngủ.
 | **Đồ cốt truyện** | Sổ chấm công (ảnh), nắp ống kính, phiếu xe tải… | Không đổi, không mất; hiện ở bảng manh mối |
 
 ### 6.2 Đổi đồ (thay cho mua bán)
