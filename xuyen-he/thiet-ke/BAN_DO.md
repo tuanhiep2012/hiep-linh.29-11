@@ -16,6 +16,10 @@
 | Mốc dẫn đường | Mỗi vùng có 1–2 vật cao nhìn từ xa: cổng Bách Khoa + cần cẩu (phố), cây gạo + đình (làng), thác + cầu treo (núi), cầu cảng + cần cẩu resort (biển) |
 | Điểm chụp ảnh | 6 điểm/vùng, có khung gợi ý khi đứng đúng chỗ, giờ đẹp riêng (sáng / chiều / đêm) |
 | Thời gian | Bản đồ có 4 trạng thái ánh sáng: sáng · chiều · tối · đêm (theo cốt truyện, GDD §10) |
+| Mở theo tiến độ | Khu chưa tới lượt bị chặn bằng thứ có lý do trong truyện (rào, chó canh, bảo vệ, cửa khoá, đường sạt) — không có tường vô hình. Bảng "Khu mở theo tiến độ" ở từng vùng |
+| Đi xe trong vùng | Lái Wave được trên đường rộng ≥ 4 m (cột "Xe" = ✓). Rẽ vào hẻm, chợ, ruộng là tự xuống dắt xe. Đang có vòng khoá trận thì không lên xe được |
+| Góc bí mật (K) | 3 mỗi vùng: 1 lối tắt, 1 đặc sản hiếm (đổi đồ giá cao ở vùng khác), 1 ảnh ẩn. Không có dấu trên bản đồ nhật ký tới khi tìm thấy; dân làng thỉnh thoảng nói bóng gió |
+| Việc nhỏ (V) | 3 mỗi vùng, 1–2 phút, không bắt buộc. Thưởng đồ ăn / đặc sản / Quý mến / XP. Lấp chỗ trống giữa các điểm cốt truyện |
 
 ### Loại điểm (ký hiệu trên sơ đồ)
 
@@ -30,6 +34,8 @@
 | P | Chụp ảnh |
 | C | Cắt cảnh |
 | X | Lối ra |
+| K | Góc bí mật |
+| V | Việc nhỏ |
 
 ### Vật môi trường dùng trong trận (theo vùng)
 
@@ -60,13 +66,22 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 
 ### Đường chính
 
-| Đường | Rộng (m) | Đi qua |
+| Đường | Rộng (m) | Xe | Đi qua |
+|---|---|---|---|
+| Hẻm chính | 4 | ✓ | (90,12) → (90,100) → (90,145) |
+| Hẻm ngang | 3 |  | (52,62) → (130,62) → (148,75) |
+| Hẻm sau | 3 |  | (58,100) → (130,100) → (136,112) |
+| Đường nhà Phong | 4 | ✓ | (33,104) → (33,90) → (90,90) |
+| Hẻm vòng (Quân) | 2.5 |  | (52,84) → (60,100) → (60,145) |
+
+### Khu mở theo tiến độ
+
+| Khu | Chặn bằng | Mở sau |
 |---|---|---|
-| Hẻm chính | 4 | (90,12) → (90,100) → (90,145) |
-| Hẻm ngang | 3 | (52,62) → (130,62) → (148,75) |
-| Hẻm sau | 3 | (58,100) → (130,100) → (136,112) |
-| Đường nhà Phong | 4 | (33,104) → (33,90) → (90,90) |
-| Hẻm vòng (Quân) | 2.5 | (52,84) → (60,100) → (60,145) |
+| Lối ra quốc lộ | Khải chặn xe: "Đánh với tao đã" | Cảnh 1.3–1.4 (Khải nhập đoàn) |
+| Chợ đêm | Sạp đóng, ban ngày vắng | Chặng 4, buổi tối (cảnh 5.3) |
+| Văn phòng Khang | Cửa khoá + bảo vệ | Cảnh 5.4 |
+| Toà nhà Đất Vàng | Rào tôn + lính gác | Cảnh 5.6 (sau đại chiến) |
 
 ### Điểm
 
@@ -93,6 +108,12 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Chụp ảnh | 140 | 96 | Cần cẩu trên nền trời |  |
 | Chụp ảnh | 44 | 120 | Ngõ nhà Phong |  |
 | Lối ra | 198 | 6 | Quốc lộ → Đường 1 / về từ Đường 4 |  |
+| Góc bí mật | 126 | 70 | Bí mật · lối tắt mái tôn khu trọ → sau văn phòng Khang | Dùng được ở 5.4 |
+| Góc bí mật | 86 | 14 | Bí mật · ảnh ẩn: nóc cổng trường lúc bình minh (leo cây bàng) |  |
+| Góc bí mật | 92 | 128 | Bí mật · xôi xéo bà Tám (chỉ đêm) – đặc sản hiếm, đổi giá cao ở biển |  |
+| Việc nhỏ | 24 | 76 | Việc nhỏ · dọn hàng chợ đêm → đồ ăn, Quý mến Trang |  |
+| Việc nhỏ | 112 | 8 | Việc nhỏ · bơm xe cho chú xe ôm → phụ tùng |  |
+| Việc nhỏ | 146 | 24 | Việc nhỏ · đá bóng với tụi nhỏ → XP, Quý mến Khải |  |
 
 ## 3. Làng Bến Đò (Chặng 1)
 
@@ -114,12 +135,21 @@ Làng đồng bằng. Đường đất vào từ phía tây, lõi làng (đình,
 
 ### Đường chính
 
-| Đường | Rộng (m) | Đi qua |
+| Đường | Rộng (m) | Xe | Đi qua |
+|---|---|---|---|
+| Đường đất vào làng | 5 | ✓ | (0,30) → (26,30) → (126,30) → (160,48) |
+| Bờ ruộng | 3 |  | (78,54) → (78,144) |
+| Đường ra bãi bồi | 3 |  | (126,30) → (140,70) → (150,100) |
+| Bờ sông (đêm Tùng chạy) | 2 |  | (166,140) → (166,48) |
+
+### Khu mở theo tiến độ
+
+| Khu | Chặn bằng | Mở sau |
 |---|---|---|
-| Đường đất vào làng | 5 | (0,30) → (26,30) → (126,30) → (160,48) |
-| Bờ ruộng | 3 | (78,54) → (78,144) |
-| Đường ra bãi bồi | 3 | (126,30) → (140,70) → (150,100) |
-| Bờ sông (đêm Tùng chạy) | 2 | (166,140) → (166,48) |
+| Bãi bồi | Dây rào + biển "Công trường", lính gác | Cảnh 2.3 |
+| Chuồng trâu | Chó canh + đèn pha | Nhận việc của Hùng (2.4) |
+| Lều công ty | Lính gác vòng trong | Cảnh 2.6 |
+| Lối ra làng | Wave hỏng, Ông Bảy chưa sửa xong | Cảnh 2.5 + xong 2.6 |
 
 ### Điểm
 
@@ -145,6 +175,12 @@ Làng đồng bằng. Đường đất vào từ phía tây, lõi làng (đình,
 | Chụp ảnh | 62 | 112 | Đàn vịt |  |
 | Chụp ảnh | 140 | 24 | Hoàng hôn bờ sông |  |
 | Lối ra | 2 | 30 | Đường đất ← Đường 1 / → Đường 2 |  |
+| Góc bí mật | 126 | 58 | Bí mật · lối tắt cống dưới đường đất → bãi bồi |  |
+| Góc bí mật | 70 | 9 | Bí mật · mật ong hoa nhãn (vườn sau đình) – đặc sản hiếm |  |
+| Góc bí mật | 40 | 140 | Bí mật · ảnh ẩn: đàn cò trắng lúc bình minh (bò nấp sau bờ ruộng) |  |
+| Việc nhỏ | 64 | 98 | Việc nhỏ · thả diều với Đại → ảnh, Quý mến Đại |  |
+| Việc nhỏ | 104 | 60 | Việc nhỏ · bắt cá mương → đồ ăn |  |
+| Việc nhỏ | 40 | 96 | Việc nhỏ · phơi rơm giúp bà con → gạo nếp (đặc sản) |  |
 
 ## 4. Bản Mây (Chặng 2)
 
@@ -152,25 +188,36 @@ Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây n
 
 ### Khu vực
 
-| Khu | x | z | Rộng × sâu (m) |
-|---|---|---|---|
-| Đèo (đường đua) | 0 | 96 | 46 × 54 |
-| Thác – chỗ Bảo luyện võ | 18 | 0 | 40 × 32 |
-| Ruộng bậc thang | 50 | 78 | 92 × 68 |
-| Bản Mây | 66 | 14 | 82 × 52 |
-| Chợ phiên | 92 | 36 | 28 × 20 |
-| Khe sâu | 148 | 0 | 14 × 150 |
-| Đồi chè | 162 | 20 | 38 × 110 |
-| Kho chè Đất Vàng | 174 | 88 | 22 × 22 |
+| Khu | x | z | Rộng × sâu (m) | Độ cao (m) |
+|---|---|---|---|---|
+| Đèo (đường đua) | 0 | 96 | 46 × 54 | 0 → +8 (dốc) |
+| Thác – chỗ Bảo luyện võ | 18 | 0 | 40 × 32 | +18 (đáy thác +8) |
+| Ruộng bậc thang | 50 | 78 | 92 × 68 | +2 → +11, 6 bậc × 1,5 m |
+| Bản Mây | 66 | 14 | 82 × 52 | +10 |
+| Chợ phiên | 92 | 36 | 28 × 20 | +10 |
+| Bãi đầu cầu tây | 128 | 56 | 18 × 22 | +10 |
+| Bãi đầu cầu đông | 162 | 56 | 16 × 22 | +10 |
+| Khe sâu | 148 | 0 | 14 × 150 | −6 (đáy suối; rơi = ra khỏi trận) |
+| Đồi chè | 162 | 20 | 38 × 110 | +10 → +16 |
+| Kho chè Đất Vàng | 174 | 88 | 22 × 22 | +12 |
 
 ### Đường chính
 
-| Đường | Rộng (m) | Đi qua |
+| Đường | Rộng (m) | Xe | Đi qua |
+|---|---|---|---|
+| Đường đèo | 5 | ✓ | (0,146) → (30,130) → (12,112) → (40,100) → (70,70) → (92,46) |
+| Cầu treo | 2 |  | (146,66) → (164,66) |
+| Lối mòn tắt (A Páo) | 3 |  | (120,30) → (136,16) → (146,10) |
+| Đường xe tải (cổng sau kho) | 4 | ✓ | (186,110) → (186,150) |
+
+### Khu mở theo tiến độ
+
+| Khu | Chặn bằng | Mở sau |
 |---|---|---|
-| Đường đèo | 5 | (0,146) → (30,130) → (12,112) → (40,100) → (70,70) → (92,46) |
-| Cầu treo | 2 | (146,66) → (164,66) |
-| Lối mòn tắt (A Páo) | 3 | (120,30) → (136,16) → (146,10) |
-| Đường xe tải (cổng sau kho) | 4 | (186,110) → (186,150) |
+| Thác | Lối mòn sạt | Bảo dẫn đường (3.3) |
+| Nhà Lý Bạ | Người nhà canh cửa | Cảnh 3.5 (A Páo dẫn lối tắt) |
+| Đồi chè + kho chè | Người Lý Bạ canh cầu treo | Cảnh 3.6 |
+| Lối ra | Đường đèo sạt sau mưa | Rượt xe tải 3.7 – ra luôn bằng đường xe tải |
 
 ### Điểm
 
@@ -185,7 +232,7 @@ Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây n
 | Nhân vật | 74 | 22 | Trụ sở xã – chị Ban | Cảnh 3.4 |
 | Nhân vật | 128 | 24 | Nhà Bà Mế – A Páo | Cảnh 3.5 |
 | Nhiệm vụ | 146 | 10 | Nhà Lý Bạ (lấy sổ đỏ) | Cảnh 3.5 |
-| Trận | 155 | 66 | Giữ cầu treo qua đêm (4 đợt) | Cảnh 3.6 |
+| Trận | 137 | 66 | Bãi đầu cầu tây – giữ cầu qua đêm (4 đợt, địch dồn qua cầu) | Cảnh 3.6 |
 | Trùm | 185 | 99 | Kho chè – Hắc Sa 2 pha | Cảnh 3.7 |
 | Trận | 186 | 140 | Rượt xe tải đổ đèo (ra khỏi bản đồ) | Cảnh 3.7 |
 | Trạm / nghỉ | 176 | 40 | Đêm trên đồi chè (Mai) | Cảnh 3.8 |
@@ -196,6 +243,12 @@ Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây n
 | Chụp ảnh | 182 | 30 | Đồi chè buổi sáng |  |
 | Chụp ảnh | 8 | 104 | Khúc cua đèo |  |
 | Lối ra | 2 | 146 | Đường đèo ← Đường 2 / → Đường 3 |  |
+| Góc bí mật | 58 | 28 | Bí mật · hang sau thác thông xuống bản (lối tắt) |  |
+| Góc bí mật | 194 | 24 | Bí mật · cây chè shan tuyết cổ thụ – đặc sản hiếm |  |
+| Góc bí mật | 30 | 106 | Bí mật · ảnh ẩn: biển mây từ mỏm đá đèo lúc 5 giờ sáng |  |
+| Việc nhỏ | 60 | 90 | Việc nhỏ · gùi ngô lên bản → ngô (đặc sản) |  |
+| Việc nhỏ | 176 | 66 | Việc nhỏ · hái chè cùng chị em → chè, Quý mến Mai |  |
+| Việc nhỏ | 126 | 112 | Việc nhỏ · tìm dê lạc → Quý mến A Páo |  |
 
 ## 5. Bãi Gió (Chặng 3)
 
@@ -216,11 +269,20 @@ Làng chài ven biển. Đường vào từ phía bắc, làng chài và trụ s
 
 ### Đường chính
 
-| Đường | Rộng (m) | Đi qua |
+| Đường | Rộng (m) | Xe | Đi qua |
+|---|---|---|---|
+| Đường vào làng | 5 | ✓ | (100,0) → (100,40) → (60,40) |
+| Đê kè | 4 | ✓ | (0,92) → (200,92) |
+| Đường ra bến | 3 |  | (60,40) → (40,66) → (42,100) |
+
+### Khu mở theo tiến độ
+
+| Khu | Chặn bằng | Mở sau |
 |---|---|---|
-| Đường vào làng | 5 | (100,0) → (100,40) → (60,40) |
-| Đê kè | 4 | (0,92) → (200,92) |
-| Đường ra bến | 3 | (60,40) → (40,66) → (42,100) |
+| Resort – sảnh | Bảo vệ cổng | Cảnh 4.2 (Minh cho vào) |
+| Resort – khu sau + phòng máy | Rào + bảo vệ đêm | Cảnh 4.6 |
+| Vựa cá | Cửa cuốn đóng | Cảnh 4.5 |
+| Lối ra | Chưa đón được Tùng | Cảnh 4.7–4.8 (bắt đầu đồng hồ 3 ngày) |
 
 ### Điểm
 
@@ -246,6 +308,12 @@ Làng chài ven biển. Đường vào từ phía bắc, làng chài và trụ s
 | Chụp ảnh | 70 | 92 | Đê kè chiều |  |
 | Chụp ảnh | 20 | 70 | Chợ hải sản |  |
 | Lối ra | 100 | 2 | Đường vào ← Đường 3 / → Đường 4 |  |
+| Góc bí mật | 176 | 92 | Bí mật · cống thoát nước bãi cát → sân sau resort (lối tắt 4.6) |  |
+| Góc bí mật | 12 | 30 | Bí mật · chum nước mắm nhĩ của ông Năm – đặc sản hiếm |  |
+| Góc bí mật | 194 | 104 | Bí mật · ảnh ẩn: rùa biển lên đẻ trứng (đêm) |  |
+| Việc nhỏ | 70 | 110 | Việc nhỏ · kéo lưới rùng sáng sớm → cá khô (đặc sản) |  |
+| Việc nhỏ | 56 | 74 | Việc nhỏ · vá lưới → Quý mến Hải |  |
+| Việc nhỏ | 130 | 112 | Việc nhỏ · nhặt rác bãi biển với Na → Quý mến Na |  |
 
 ## 6. Bốn quãng đường lái xe
 
@@ -319,4 +387,6 @@ Toà nhà đang xây (phố) chia tầng: T1 sảnh vật liệu (lính thườn
 
 - Dữ liệu `map-data.js` dùng thẳng làm nguồn đặt điểm khi dựng bản đồ voxel (x, z → ô voxel ×2).
 - Vòng khoá trận: tâm = điểm F/B, bán kính mặc định 30 m; đại chiến khu trọ dùng 3 tâm (3 điểm giữ) nối nhau.
+- Núi dựng theo cột "Độ cao": bậc ruộng 1,5 m mỗi bậc; khe sâu là biên tự nhiên, rơi xuống = ra khỏi trận (về lại mép, mất 10% máu).
+- Trận giữ cầu treo đánh trên bãi đầu cầu tây (18 × 22 m), cầu chỉ là chỗ địch dồn qua, đủ chỗ cho 8 người.
 - Bản đồ phố dùng chung cho mở đầu và chặng 4, khác nhau ở trạng thái: chặng 4 có máy xúc, rào tôn, lính Đất Vàng đứng gác.

@@ -94,6 +94,8 @@ const MAPS = {
       { x: 50, z: 78, w: 92, h: 68, c: 'terrace', n: 'Ruộng bậc thang' },
       { x: 66, z: 14, w: 82, h: 52, c: 'build', n: 'Bản Mây' },
       { x: 92, z: 36, w: 28, h: 20, c: 'plaza', n: 'Chợ phiên' },
+      { x: 128, z: 56, w: 18, h: 22, c: 'plaza', n: 'Bãi đầu cầu tây' },
+      { x: 162, z: 56, w: 16, h: 22, c: 'plaza', n: 'Bãi đầu cầu đông' },
       { x: 148, z: 0, w: 14, h: 150, c: 'gorge', n: 'Khe sâu' },
       { x: 162, z: 20, w: 38, h: 110, c: 'tea', n: 'Đồi chè' },
       { x: 174, z: 88, w: 22, h: 22, c: 'build', n: 'Kho chè Đất Vàng' }
@@ -114,7 +116,7 @@ const MAPS = {
       { t: 'N', x: 74, z: 22, n: 'Trụ sở xã – chị Ban', k: 'Cảnh 3.4' },
       { t: 'N', x: 128, z: 24, n: 'Nhà Bà Mế – A Páo', k: 'Cảnh 3.5' },
       { t: 'Q', x: 146, z: 10, n: 'Nhà Lý Bạ (lấy sổ đỏ)', k: 'Cảnh 3.5' },
-      { t: 'F', x: 155, z: 66, n: 'Giữ cầu treo qua đêm (4 đợt)', k: 'Cảnh 3.6' },
+      { t: 'F', x: 137, z: 66, n: 'Bãi đầu cầu tây – giữ cầu qua đêm (4 đợt, địch dồn qua cầu)', k: 'Cảnh 3.6' },
       { t: 'B', x: 185, z: 99, n: 'Kho chè – Hắc Sa 2 pha', k: 'Cảnh 3.7' },
       { t: 'F', x: 186, z: 140, n: 'Rượt xe tải đổ đèo (ra khỏi bản đồ)', k: 'Cảnh 3.7' },
       { t: 'S', x: 176, z: 40, n: 'Đêm trên đồi chè (Mai)', k: 'Cảnh 3.8' },
@@ -166,6 +168,66 @@ const MAPS = {
       { t: 'X', x: 100, z: 2, n: 'Đường vào ← Đường 3 / → Đường 4' }
     ] }
 };
+
+/* ===== Bổ sung sau rà soát bản đồ =====
+   gates: khu khoá theo tiến độ [khu, chặn bằng gì, mở sau]
+   lv (núi): độ cao so với chân đèo, mét
+   ride: đường đi xe được trong vùng (rộng ≥ 4 m hoặc vùng đường) – rẽ khỏi là tự xuống dắt xe; tắt khi đang có vòng khoá trận
+   Điểm mới: K góc bí mật (3/vùng) · V việc nhỏ (đổi đồ / Quý mến) */
+const ADD = {
+  pho: { gates: [
+      ['Lối ra quốc lộ', 'Khải chặn xe: "Đánh với tao đã"', 'Cảnh 1.3–1.4 (Khải nhập đoàn)'],
+      ['Chợ đêm', 'Sạp đóng, ban ngày vắng', 'Chặng 4, buổi tối (cảnh 5.3)'],
+      ['Văn phòng Khang', 'Cửa khoá + bảo vệ', 'Cảnh 5.4'],
+      ['Toà nhà Đất Vàng', 'Rào tôn + lính gác', 'Cảnh 5.6 (sau đại chiến)']],
+    p: [
+      { t: 'K', x: 126, z: 70, n: 'Bí mật · lối tắt mái tôn khu trọ → sau văn phòng Khang', k: 'Dùng được ở 5.4' },
+      { t: 'K', x: 86, z: 14, n: 'Bí mật · ảnh ẩn: nóc cổng trường lúc bình minh (leo cây bàng)' },
+      { t: 'K', x: 92, z: 128, n: 'Bí mật · xôi xéo bà Tám (chỉ đêm) – đặc sản hiếm, đổi giá cao ở biển' },
+      { t: 'V', x: 24, z: 76, n: 'Việc nhỏ · dọn hàng chợ đêm → đồ ăn, Quý mến Trang' },
+      { t: 'V', x: 112, z: 8, n: 'Việc nhỏ · bơm xe cho chú xe ôm → phụ tùng' },
+      { t: 'V', x: 146, z: 24, n: 'Việc nhỏ · đá bóng với tụi nhỏ → XP, Quý mến Khải' }] },
+  lang: { gates: [
+      ['Bãi bồi', 'Dây rào + biển "Công trường", lính gác', 'Cảnh 2.3'],
+      ['Chuồng trâu', 'Chó canh + đèn pha', 'Nhận việc của Hùng (2.4)'],
+      ['Lều công ty', 'Lính gác vòng trong', 'Cảnh 2.6'],
+      ['Lối ra làng', 'Wave hỏng, Ông Bảy chưa sửa xong', 'Cảnh 2.5 + xong 2.6']],
+    p: [
+      { t: 'K', x: 126, z: 58, n: 'Bí mật · lối tắt cống dưới đường đất → bãi bồi' },
+      { t: 'K', x: 70, z: 9, n: 'Bí mật · mật ong hoa nhãn (vườn sau đình) – đặc sản hiếm' },
+      { t: 'K', x: 40, z: 140, n: 'Bí mật · ảnh ẩn: đàn cò trắng lúc bình minh (bò nấp sau bờ ruộng)' },
+      { t: 'V', x: 64, z: 98, n: 'Việc nhỏ · thả diều với Đại → ảnh, Quý mến Đại' },
+      { t: 'V', x: 104, z: 60, n: 'Việc nhỏ · bắt cá mương → đồ ăn' },
+      { t: 'V', x: 40, z: 96, n: 'Việc nhỏ · phơi rơm giúp bà con → gạo nếp (đặc sản)' }] },
+  nui: { gates: [
+      ['Thác', 'Lối mòn sạt', 'Bảo dẫn đường (3.3)'],
+      ['Nhà Lý Bạ', 'Người nhà canh cửa', 'Cảnh 3.5 (A Páo dẫn lối tắt)'],
+      ['Đồi chè + kho chè', 'Người Lý Bạ canh cầu treo', 'Cảnh 3.6'],
+      ['Lối ra', 'Đường đèo sạt sau mưa', 'Rượt xe tải 3.7 – ra luôn bằng đường xe tải']],
+    lv: { 'Đèo (đường đua)': '0 → +8 (dốc)', 'Thác – chỗ Bảo luyện võ': '+18 (đáy thác +8)', 'Ruộng bậc thang': '+2 → +11, 6 bậc × 1,5 m', 'Bản Mây': '+10', 'Chợ phiên': '+10', 'Bãi đầu cầu tây': '+10', 'Khe sâu': '−6 (đáy suối; rơi = ra khỏi trận)', 'Bãi đầu cầu đông': '+10', 'Đồi chè': '+10 → +16', 'Kho chè Đất Vàng': '+12' },
+    p: [
+      { t: 'K', x: 58, z: 28, n: 'Bí mật · hang sau thác thông xuống bản (lối tắt)' },
+      { t: 'K', x: 194, z: 24, n: 'Bí mật · cây chè shan tuyết cổ thụ – đặc sản hiếm' },
+      { t: 'K', x: 30, z: 106, n: 'Bí mật · ảnh ẩn: biển mây từ mỏm đá đèo lúc 5 giờ sáng' },
+      { t: 'V', x: 60, z: 90, n: 'Việc nhỏ · gùi ngô lên bản → ngô (đặc sản)' },
+      { t: 'V', x: 176, z: 66, n: 'Việc nhỏ · hái chè cùng chị em → chè, Quý mến Mai' },
+      { t: 'V', x: 126, z: 112, n: 'Việc nhỏ · tìm dê lạc → Quý mến A Páo' }] },
+  bien: { gates: [
+      ['Resort – sảnh', 'Bảo vệ cổng', 'Cảnh 4.2 (Minh cho vào)'],
+      ['Resort – khu sau + phòng máy', 'Rào + bảo vệ đêm', 'Cảnh 4.6'],
+      ['Vựa cá', 'Cửa cuốn đóng', 'Cảnh 4.5'],
+      ['Lối ra', 'Chưa đón được Tùng', 'Cảnh 4.7–4.8 (bắt đầu đồng hồ 3 ngày)']],
+    p: [
+      { t: 'K', x: 176, z: 92, n: 'Bí mật · cống thoát nước bãi cát → sân sau resort (lối tắt 4.6)' },
+      { t: 'K', x: 12, z: 30, n: 'Bí mật · chum nước mắm nhĩ của ông Năm – đặc sản hiếm' },
+      { t: 'K', x: 194, z: 104, n: 'Bí mật · ảnh ẩn: rùa biển lên đẻ trứng (đêm)' },
+      { t: 'V', x: 70, z: 110, n: 'Việc nhỏ · kéo lưới rùng sáng sớm → cá khô (đặc sản)' },
+      { t: 'V', x: 56, z: 74, n: 'Việc nhỏ · vá lưới → Quý mến Hải' },
+      { t: 'V', x: 130, z: 112, n: 'Việc nhỏ · nhặt rác bãi biển với Na → Quý mến Na' }] }
+};
+for (const k in ADD) { const m = MAPS[k], a = ADD[k]; m.gates = a.gates; m.p.push(...a.p);
+  if (a.lv) m.a.forEach(r => { if (a.lv[r.n]) r.lv = a.lv[r.n]; });
+  m.l.forEach(l => { if (l.w >= 4) l.ride = true; }); }
 /* 4 quãng đường: lái 3–5 phút, vẽ như dải đường. at: vị trí theo % quãng. */
 const ROADS = [
   { n: 'Đường 1 · Phố → Làng Bến Đò', d: 'Quốc lộ ra ngoại thành, đồng lúa hai bên', km: 3.2, band: ['city', 'field', 'field', 'river'],
