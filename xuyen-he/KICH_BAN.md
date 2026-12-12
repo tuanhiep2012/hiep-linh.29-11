@@ -27,7 +27,7 @@
 | Là gì | Mới nổi 2 năm, tự nhận "nông nghiệp sạch, khu sinh thái". Mua đất khắp nơi (ruộng ven sông, đồi chè, bãi biển), tuyển thời vụ hè ồ ạt | Tập đoàn đa ngành lâu năm: xây cầu, làm đường, công trình; có Quỹ học bổng V. Tiếng tốt |
 | Màu, logo | Cam vàng + xanh lá; bông lúa vàng trong vòng tròn xanh | Xanh lam đậm; ô vuông chữ V trắng |
 | Khẩu hiệu | "Gieo đất vàng – Gặt tương lai" · "Nông nghiệp sạch · Khu sinh thái" · tờ rơi "Bao ăn ở – Ký là đi!" | "Xây cầu nối mọi miền" · "Tiếp sức đến trường" |
-| Quảng cáo trong game | Băng rôn, pano ven quốc lộ, tờ rơi trên cột, biển tôn "Đất dự án – cấm xâm phạm", giấy giải toả, quầy tuyển có ô dù, dây cờ đuôi nheo. **Bị dân xé, bôi, nhổ sau khi hạ trùm vùng đó** | Pano, biển công trình cầu, bảng Quỹ học bổng. Giữ nguyên |
+| Quảng cáo trong game | Băng rôn, pano ven quốc lộ, tờ rơi trên cột, biển tôn "Đất dự án – cấm xâm phạm", giấy giải toả, quầy tuyển có ô dù, dây cờ đuôi nheo. **Bị dân xé, bôi, nhổ sau khi hạ trùm vùng đó** | Pano, biển công trình cầu, bảng Quỹ học bổng. Ở Bản Mây: đường bê tông lên bản, cáp mới cho cầu treo, điểm trường (Quỹ học bổng V), pin mặt trời cho trạm y tế – mỗi nơi một bia "Tập đoàn V tài trợ". Giữ nguyên |
 | Người chơi biết lúc nào | Cảnh 1.4: quảng cáo TV + cả quán bàn tán | Cảnh 1.4: bản tin TV (V từ chối một đối tác; con trai Chủ tịch bỏ nhà 3 tháng) · Đường 1: cầu Bãi Sậy, pano V |
 
 Thoại đầy đủ, chữ trên từng biển: `thiet-ke/THOAI.md` mục "Quảng cáo & băng rôn". Mô hình: `thiet-ke/VAT_DUNG.md`. Vị trí: `thiet-ke/BAN_DO.md` (loại điểm A).
@@ -224,6 +224,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 **Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
 
 - **Sự cố:** xe ba gác của Hùng không leo nổi dốc → cả đoàn xuống đẩy · mưa rừng bất chợt, trú dưới mái lán · đường lở một đoạn, dắt xe qua từng chiếc.
+- **Cuối đèo:** đoạn đường bê tông lên bản có bia "Tập đoàn V tài trợ" – Phong: "Một bên làm đường lên bản, một bên dựng pano đòi lấy đồi chè."
 - **Dọc đường:** xe tải vàng của Đất Vàng vượt mặt đoàn · pano Đất Vàng "Homestay sinh thái Bản Mây – Nghỉ dưỡng trên mây" · (nếu đã lưu số) tin nhắn Quân báo Đất Vàng biết đoàn lên núi.
 - **Trạm dừng:** *Tiệm sửa xe chân đèo* – ông chủ cho mượn đồ thay má phanh để đổ đèo; nhận **gói phụ tùng Ông Bảy gửi** qua xe khách.
 - **Trò chuyện trên xe:** Phong – Khoa (Khoa sợ độ cao, nói liên tục cho đỡ sợ); Phong – Đại (Đại kể ở lại lớp vì đi làm nuôi em); Phong – Hùng (lần đầu Hùng thấy núi).

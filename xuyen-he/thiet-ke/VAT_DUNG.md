@@ -78,7 +78,7 @@ Hiện ở trang Túi đồ và khi nhặt / được tặng. Mô hình nhỏ, x
 | **Ảnh gốc của Tùng** | Bằng chứng 3 · Biển | Ảnh Tùng chụp được, lấy lại ở Bãi Gió. Đưa Trung uý Đức xem thì đoàn được 3 ngày. | Thẻ nhớ máy ảnh trong túi nilon buộc chun. |
 | **Phiếu xuất hàng** | Cốt truyện (kho chè) | Manh mối: xe tải chở Tùng đi Bãi Gió. | Tờ phiếu gấp đôi, dấu đỏ, nét chữ xanh. |
 
-## Quảng cáo & băng rôn (10)
+## Quảng cáo & băng rôn (12)
 
 Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) và Tập đoàn V (xanh lam, logo chữ V). Chữ in đủ dấu. Quảng cáo Đất Vàng bị dân xé, bôi sau khi hạ trùm vùng đó; của Tập đoàn V giữ nguyên.
 
@@ -93,6 +93,8 @@ Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) v�
 | **Dây cờ đuôi nheo Đất Vàng** | Đường vào làng, chợ phiên Núi, cầu cảng Biển | Bày trí, báo hiệu đất công ty đã tới. | Dây cờ tam giác cam – xanh xen kẽ, logo bông lúa, căng giữa hai cột sắt 3,2 m. | Một cột bị kéo đổ, dây chùng, cờ rủ lộn xộn. |
 | **Pano Tập đoàn V** | Phố (cạnh toà nhà Đất Vàng đang xây), Đường 1 (68%) | Mốc đường. Phong – Khải trò chuyện về Tập đoàn V. | Pano xanh lam trên trụ bê tông, hình cầu vòm mờ, ô vuông chữ V trắng: "TẬP ĐOÀN V – Xây cầu nối mọi miền", dải trắng "Cầu · Đường · Công trình · Quỹ học bổng V". | Giữ nguyên |
 | **Biển công trình cầu Bãi Sậy** | Đường 1 (52%), đầu cầu cạnh quán bà cụ | Bày trí trạm dừng. Bà cụ kể V làm cầu. | Biển trắng đầu xanh trên khung thép: "BIỂN BÁO CÔNG TRÌNH – CẦU BÃI SẬY – Chủ đầu tư: TẬP ĐOÀN V", hai rào chắn sọc đỏ trắng, hai cọc tiêu. | Giữ nguyên |
+| **Bia "Tập đoàn V tài trợ"** | Núi: đầu đường bê tông lên bản, chân cột cầu treo, trạm y tế | Đánh dấu công trình V làm cho bản. Đổi dòng chữ giữa theo nơi đặt (ĐƯỜNG LÊN BẢN MÂY / CẦU TREO / TRẠM Y TẾ). | Bia đá xám trên bệ, mặt bia đá trắng viền xanh, ô chữ V: "ĐƯỜNG LÊN BẢN MÂY – Tập đoàn V tài trợ – Xây cầu nối mọi miền". | Giữ nguyên |
+| **Điểm trường Bản Mây** | Núi (giữa bản) | Lớp chữ của Vy (cảnh 3.3). Đoạn kết Vy quay lại dạy ở đây. | Nhà gạch hai phòng tường vàng kem, chân tường vàng đậm, mái tôn đỏ, ba tấm pin mặt trời trên mái, cửa gỗ, cửa sổ kính. Biển xanh: "ĐIỂM TRƯỜNG BẢN MÂY – Quỹ học bổng V tài trợ". Cột cờ bên sân. | Giữ nguyên |
 | **Bảng Quỹ học bổng V** | Phố (cổng Bách Khoa) | Bày trí cảnh 1.2. Sinh viên nhắc khi xem bản tin ở 1.4. | Bảng chữ A hai mặt: logo V, "QUỸ HỌC BỔNG V – Tiếp sức đến trường – Nhận hồ sơ tân sinh viên – Miễn học phí 4 năm". | Giữ nguyên |
 
 ## Bày trí cảnh (16)

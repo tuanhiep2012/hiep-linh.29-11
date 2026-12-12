@@ -36,7 +36,7 @@
 | X | Lối ra |
 | K | Góc bí mật |
 | V | Việc nhỏ |
-| A | Quảng cáo (Đất Vàng: bị dân xé, bôi sau khi hạ trùm vùng · Tập đoàn V: giữ nguyên). Mô hình: `VAT_DUNG.md`, thoại: `THOAI.md` |
+| A | Quảng cáo & công trình (Đất Vàng: bị dân xé, bôi sau khi hạ trùm vùng · Tập đoàn V: giữ nguyên). Mô hình: `VAT_DUNG.md`, thoại: `THOAI.md` |
 
 ### Vật môi trường dùng trong trận (theo vùng)
 
@@ -265,6 +265,10 @@ Bản trên núi, địa hình cao thấp. Đường đèo vào từ góc tây n
 | Quảng cáo | 88 | 46 | Quảng cáo · dây cờ đuôi nheo Đất Vàng cổng chợ phiên | Cảnh 3.4 |
 | Quảng cáo | 170 | 52 | Quảng cáo · biển tôn "Đất dự án" dọc hàng chè | Cảnh 3.7 |
 | Quảng cáo | 178 | 78 | Quảng cáo · biển tôn quanh kho chè | Cảnh 3.7 |
+| Quảng cáo | 66 | 44 | Tập đoàn V · điểm trường Bản Mây (Quỹ học bổng V tài trợ, pin mặt trời) – lớp chữ của Vy | Cảnh 3.3 |
+| Quảng cáo | 56 | 18 | Tập đoàn V · trạm y tế bản, pin mặt trời V lắp – hồi máu miễn phí mỗi ngày | Cảnh 3.4 |
+| Quảng cáo | 142 | 62 | Tập đoàn V · bia "Cầu treo – Tập đoàn V tài trợ" (V thay cáp 2 năm trước) | Cảnh 3.6 |
+| Quảng cáo | 6 | 138 | Tập đoàn V · bia đầu đường bê tông lên bản | Đường 2 |
 
 ## 5. Bãi Gió (Chặng 3)
 
@@ -365,6 +369,7 @@ Quốc lộ ra ngoại thành, đồng lúa hai bên · ~3.2 km trong game · d�
 | 65 | Quảng cáo | Pano Đất Vàng "Homestay sinh thái Bản Mây" |
 | 72 | Sự cố | Đường lở – dắt từng xe qua |
 | 80 | Trò chuyện | Khoa (sợ độ cao) · Đại · Hùng |
+| 88 | Quảng cáo | Đường bê tông lên bản – bia Tập đoàn V tài trợ |
 | 96 | Đích | Cắt cảnh đến núi |
 
 ### Đường 3 · Bản Mây → Bãi Gió

@@ -469,6 +469,8 @@ const D = {   // các mặt in
   hocbong: (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = TV.navy; c.fillRect(0, 0, W, H * .3); logoV(c, W / 2, H * .13, W * .3); txt(c, 'TẬP ĐOÀN V', W / 2, H * .26, H * .045, '#fff', W * .8); txt(c, 'QUỸ HỌC BỔNG V', W / 2, H * .38, H * .07, TV.navy, W * .92); txt(c, 'Tiếp sức đến trường', W / 2, H * .46, H * .05, TV.bien, W * .9, 600);
     for (let i = 0; i < 3; i++) { c.fillStyle = TV.nhat; c.beginPath(); c.arc(W * (.25 + i * .25), H * .6, W * .09, 0, 7); c.fill(); c.fillStyle = TV.navy; c.fillRect(W * (.25 + i * .25) - W * .07, H * .64, W * .14, H * .07); }
     txt(c, 'Nhận hồ sơ tân sinh viên', W / 2, H * .79, H * .045, '#2a1d10', W * .9, 600); txt(c, 'Miễn học phí 4 năm', W / 2, H * .86, H * .05, '#c8141d', W * .9); },
+  bia: (c, W, H) => { c.fillStyle = '#e8e4da'; c.fillRect(0, 0, W, H); c.strokeStyle = TV.navy; c.lineWidth = H * .03; c.strokeRect(H * .04, H * .04, W - H * .08, H * .92); logoV(c, W / 2, H * .24, H * .26); txt(c, 'ĐƯỜNG LÊN BẢN MÂY', W / 2, H * .5, H * .12, TV.navy, W * .86); txt(c, 'Tập đoàn V tài trợ', W / 2, H * .66, H * .09, '#2a1d10', W * .8, 600); txt(c, 'Xây cầu nối mọi miền', W / 2, H * .8, H * .07, TV.bien, W * .8, 600); },
+  truong: (c, W, H) => { c.fillStyle = TV.bien; c.fillRect(0, 0, W, H); logoV(c, H * .5, H / 2, H * .7); c.fillStyle = '#fff'; txt(c, 'ĐIỂM TRƯỜNG BẢN MÂY', W * .56, H * .36, H * .32, '#fff', W * .76); txt(c, 'Quỹ học bổng V tài trợ', W * .56, H * .72, H * .22, TV.nhat, W * .7, 600); },
   rao: (c, W, H) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#fff' : '#e8261d'; c.beginPath(); c.moveTo(W * i / 6 - W * .2, H); c.lineTo(W * (i + 1) / 6 - W * .2, H); c.lineTo(W * (i + 1) / 6, 0); c.lineTo(W * i / 6, 0); c.fill(); } },
 };
 function poles(g, xs, h, m = wood(C.kaki), r = .045) { for (const x of xs) rod(g, m, [x, 0, 0], [x, h, 0], r, 6); }
@@ -542,6 +544,25 @@ Object.assign(B, {
     panel(g, 2.4, 1.6, 0, 1.9, .06, paint(2.4, 1.6, D.congtrinh, null, 512), TV.bien, .04);
     const tr = paint(1.6, .3, D.rao, null, 256); for (const [x, z, r] of [[-1.6, 1.0, .2], [1.4, 1.1, -.15]]) { const b = G(g, x, 0, z, r); for (const s of [-1, 1]) { rod(b, metal(C.bac), [s * .7, 0, -.15], [s * .7, .9, 0], .02); rod(b, metal(C.bac), [s * .7, 0, .15], [s * .7, .9, 0], .02); } panel(b, 1.6, .3, 0, .75, .02, tr, null, 0); }
     for (const x of [-.4, .5]) { const k = G(g, x, 0, 1.4); add(new THREE.ConeGeometry(.15, .55, 8), plain(C.camdo), k, 0, .3, 0, .02); add(cyl(.12, .12, .06, 8), plain('#fff'), k, 0, .32, 0); add(box(.36, .04, .36), plain(C.den), k, 0, .02, 0); }
+    return g;
+  },
+  biaV() {
+    const g = new THREE.Group(); add(box(1.0, .3, .5), plain('#a8a49c'), g, 0, .15, 0); add(box(.8, .9, .22), plain('#b8b4ac'), g, 0, .75, 0, .01);
+    panel(g, .7, .8, 0, .75, .11, paint(.7, .8, D.bia, null, 320), null, 0);
+    return g;
+  },
+  diemtruongV() {
+    const g = new THREE.Group(), W = 7, Dp = 4, Hh = 2.8;
+    add(box(W + .4, .25, Dp + .4), plain('#a8a49c'), g, 0, .12, 0);
+    add(box(W, Hh, Dp), plain('#f2e6c0'), g, 0, .25 + Hh / 2, 0, .01);
+    add(box(W + .02, .5, Dp + .02), plain('#e8d48a'), g, 0, .5, 0);
+    for (const s of [-1, 1]) { const r = add(box(W + .6, .1, Dp * .62), M('#c8501c', 'metal'), g, 0, .25 + Hh + .55, s * Dp * .27); r.rotation.x = s * .42; }
+    add(box(.1, 1.0, Dp * .5), plain('#f2e6c0'), g, -W / 2, .25 + Hh + .3, 0); add(box(.1, 1.0, Dp * .5), plain('#f2e6c0'), g, W / 2, .25 + Hh + .3, 0);
+    for (const x of [-1.6, 1.6]) { add(box(.9, 1.9, .06), wood(C.nauda), g, x, .25 + .95, Dp / 2 + .02); add(box(.05, 1.9, .07), wood(C.nausam), g, x, .25 + .95, Dp / 2 + .03); }
+    for (const x of [-3.0, 0, 3.0]) { add(box(.9, .8, .05), plain('#6fa8c8'), g, x === 0 ? 0 : x, 1.75, Dp / 2 + .02); add(box(.95, .06, .08), plain('#fff'), g, x, 1.75, Dp / 2 + .03); }
+    panel(g, 3.2, .7, 0, .25 + Hh - .25, Dp / 2 + .05, paint(3.2, .7, D.truong, null, 512), C.tocbac, .04);
+    for (let i = 0; i < 3; i++) { const sp = G(g, -2.2 + i * 1.3, .25 + Hh + .62, Dp * .27); sp.rotation.x = .42; add(box(1.1, .04, .7), plain('#1f3a6a'), sp, 0, .08, 0); for (let k = 1; k < 3; k++) add(box(1.1, .045, .015), metal(C.tocbac), sp, 0, .085, -.35 + k * .23); }
+    const f = G(g, W / 2 + 1.0, 0, Dp / 2 + .8); rod(f, metal(C.tocbac), [0, 0, 0], [0, 5, 0], .04); add(box(.9, .6, .02), plain(C.do), f, .45, 4.65, 0); add(new THREE.CylinderGeometry(.4, .5, .25, 8), plain('#a8a49c'), f, 0, .12, 0);
     return g;
   },
   hocbongV() {

@@ -763,7 +763,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 
 ## 🛣️ Đường 2 – Làng Bến Đò → Bản Mây
 
-*(Thứ tự theo `BAN_DO.md` §6: 10% tin nhắn Quân · 22% ba gác không leo nổi dốc · 30% xe tải vàng vượt mặt · 40% mưa rừng · 55% trạm sửa xe chân đèo · 65% pano Đất Vàng "Homestay sinh thái" · 72% đường lở · 80% trò chuyện · 96% đích.)*
+*(Thứ tự theo `BAN_DO.md` §6: 10% tin nhắn Quân · 22% ba gác không leo nổi dốc · 30% xe tải vàng vượt mặt · 40% mưa rừng · 55% trạm sửa xe chân đèo · 65% pano Đất Vàng "Homestay sinh thái" · 72% đường lở · 80% trò chuyện · 88% đường bê tông Tập đoàn V · 96% đích.)*
 
 ### Tin nhắn Quân *(10%, chỉ khi có cờ so_quan)*
 > **Tin nhắn – Quân:** Anh Cứu Bữa Nay ơi! Em giao hàng qua văn phòng Đất Vàng trên phố, nghe bọn nó bảo "bọn nhóc xe Wave lên núi rồi". Anh cẩn thận nhá!!!
@@ -847,6 +847,14 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Hùng:** Mây ở dưới chân thì đứng lên mây được không?
 > **Phong:** Không được đâu.
 > **Hùng:** Tao biết. Tao hỏi cho mày nói nhiều thêm một câu thôi. *(cười)*
+
+### Đường bê tông lên bản *(88%)*
+*(Hết đoạn đất lở, mặt đường bỗng phẳng lì, bê tông mới, có cọc tiêu sơn trắng đỏ. Đầu đoạn đường: một tấm bia nhỏ bằng đá, ô vuông chữ V xanh: "ĐƯỜNG LÊN BẢN MÂY – Tập đoàn V tài trợ – Xây cầu nối mọi miền".)*
+> **Khải** *(thả tay lái một bên)*: Ơ, êm thế. Lần đầu tiên từ sáng tao thấy mông mình còn sống.
+> **Khoa:** Bia ghi "Tập đoàn V tài trợ". Cái V xây cầu Bãi Sậy, có quỹ học bổng ở cổng trường mình ấy.
+> **Hùng:** Đường tốt thế này thì xe ba gác của tao leo được cả ngày.
+> **Phong:** Một bên làm đường lên bản. Một bên dựng pano đòi lấy đồi chè.
+> **Khoa:** Cùng một con đèo, hai cái biển. Tớ nghĩ người trong bản phân biệt được.
 
 ---
 
@@ -952,7 +960,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Gợi ý:** **Bảo ở lại.** *(Học trò Bảo là viện binh đợt 2 ở đại chiến cuối game.)*
 
 ### Vy – lớp chữ và lũ trẻ chạy lạc
-*(Lớp chữ dựng tạm bằng tre giữa bản. Một cô gái áo xanh tình nguyện đứng giữa sân, hét to.)*
+*(Điểm trường giữa bản: nhà gạch hai phòng, mái tôn đỏ, mấy tấm pin mặt trời trên mái. Biển xanh trên cửa: "ĐIỂM TRƯỜNG BẢN MÂY – Quỹ học bổng V tài trợ". Một cô gái áo xanh tình nguyện đứng giữa sân, hét to.)*
 > **Vy:** Ai thấy bọn trẻ đâu không? Sáu đứa! Bọn áo rằn ri vào bản, chúng nó sợ, chạy lên đồi hết rồi!
 > **Phong:** Bọn tao giúp tìm.
 > **Vy** *(quay phắt lại)*: …Phong? Phong 11D?! Cậu làm gì ở đây?
@@ -975,6 +983,9 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Vy** *(đếm)*: Một, hai… sáu. Đủ rồi. *(thở ra)* Cảm ơn các cậu.
 > **Vy:** Bọn áo rằn ri hỏi nhà nào có sổ đỏ. Bọn trẻ nghe thấy thế thì chạy. Trẻ con ở đây biết sổ đỏ là gì đấy, vì bố mẹ chúng nó lo suốt.
 > **Khoa:** Hắc Sa hỏi sổ đỏ, Lý Bạ phát giấy. Một đứa doạ, một đứa lừa.
+> **Khoa** *(nhìn biển trên cửa)*: Quỹ học bổng V. Cái bảng ở cổng Bách Khoa cũng tên này.
+> **Vy:** Điểm trường này V xây năm ngoái. Trước học dưới mái lá, mưa là nghỉ. Giờ có điện mặt trời, tối tớ còn dạy được cả người lớn.
+> **Khải:** Đi đâu cũng gặp V. Mà gặp V thì toàn chuyện tử tế.
 > **Vy:** Thế các cậu lên đây làm gì? Đừng bảo là đi du lịch.
 > **Phong:** Thằng Tùng mất tích. Bọn tao theo dấu nó lên kho chè, rồi chưa biết. Có khi ra tận biển.
 > **Vy:** Anh Tùng béo hay chụp ảnh văn nghệ cho lớp tớ ấy à? *(im một lúc)* Năm đó tớ bảo cậu "đánh trúng được tớ thì nói chuyện tiếp".
@@ -1058,6 +1069,9 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Phong:** Ừ. Nhớ rồi.
 
 > **Gợi ý:** Dựng lại 3 sạp đổ (việc vặt) → QM +5.
+> **Chị Ban:** Ai bị xước thì sang trạm y tế đầu bản. Có pin mặt trời V lắp, đêm vẫn sáng đèn, tủ thuốc vẫn lạnh.
+> **Vy:** Để tớ đưa bà con sang. Trạm y tế với điểm trường là hai chỗ tớ chạy qua lại nhiều nhất.
+> **Gợi ý:** Mở **Trạm y tế Bản Mây** – hồi máu cả đoàn miễn phí (một lần mỗi ngày).
 
 ---
 
@@ -1100,7 +1114,10 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Già Lù:** Tối nay không qua được đâu. Bọn Hắc Sa bảo đêm nay chúng nó cắt cầu.
 > **Khải:** Cắt cầu làm gì hả ông?
 > **Già Lù:** Cầu mất thì bản thành đảo. Không ai xuống chợ, không ai lên kho. Bản không ra được thì phải bán đất.
-> **Già Lù:** Ông gác cầu này bốn mươi năm. Già rồi, chỉ gõ mõ được thôi.
+> **Già Lù:** Ông gác cầu này bốn mươi năm. Hai năm trước cáp mục, người của V lên thay cáp mới, không lấy của bản đồng nào. *(chỉ tấm bia nhỏ chữ V ở chân cột)*
+> **Già Lù:** Cáp mới chắc lắm. Thế nên bọn nó phải mang cưa máy lên.
+> **Khoa:** Một bên bỏ tiền nối cầu, một bên bỏ tiền thuê người cắt cầu.
+> **Già Lù:** Già rồi, ông chỉ gõ mõ được thôi.
 > **Phong:** Thế đêm nay để bọn cháu gác cùng ông.
 > **Già Lù** *(gõ mõ một tiếng)*: …Ừ. Gác đến sáng thì cầu còn.
 
@@ -1251,7 +1268,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 ## 🎬 CS – Rời Bản Mây
 
 *(Sáng ở chân cầu treo vừa giữ được. Già Lù gõ ba tiếng mõ tiễn khách. Bà Mế quàng cho Phong một dải thổ cẩm, không nói gì. Bảo đứng trên tảng đá ở thác, chắp tay.)*
-> **Già Lù:** Đi đi. Cầu còn đây, lúc nào về cũng qua được.
+> **Già Lù** *(lau tấm bia chữ V ở chân cột cầu)*: Đi đi. Cầu còn đây, lúc nào về cũng qua được.
 > **Bà Mế** *(với A Páo)*: Ăn cơm đúng bữa. Đừng trèo cao.
 > **A Páo:** Biển thì không có chỗ cao đâu mế!
 > **Chị Ban:** Ra biển thì nhớ: gặp thằng Đức, nói chị Ban gửi.
@@ -1271,6 +1288,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 | Sau khi lật mặt Lý Bạ | "Thằng cán bộ giả bị bắt rồi! Cái áo nó mặc là áo của ông chủ tịch xã cũ, nó mượn mà không trả." · "Chị Ban bảo đừng ký gì nữa." |
 | QM ≥ 40 | "Cầm mấy bắp ngô mà ăn." · "Mai chụp ảnh nhà tôi rồi. Đẹp hơn nhà thật." · "Thằng Páo đi với các cháu à? Nó leo nhanh hơn dê." |
 | Sau khi hạ Hắc Sa | "Sổ đỏ về rồi! Mười một nhà, đủ cả." · "Biển tôn trên đồi chè nhổ hết rồi. Thằng Sấm buộc vào xe kéo đi, kêu loảng xoảng cả đèo." · "Lần sau lên, ở lại ăn tết nhé." |
+| Về Tập đoàn V | "Đường bê tông lên bản V làm đấy, trước đi chợ mất nửa ngày." · "Con tôi học điểm trường V xây, giờ đọc được cả giấy tờ, ông Lý Bạ không lừa được nó." · "Trạm y tế có đèn suốt đêm. Hôm trước vợ tôi đẻ ở đấy." · "Công ty V làm xong thì đi, không đòi đất của ai." |
 | Trẻ con *(lớp chữ)* | "Cô Vy đi thật à? Cô có về không?" · "Anh Phong ơi, anh dữ nhưng hiền!" · "Anh có kẹo không?" |
 
 ## Thoại đổi đồ (Núi)
@@ -1282,7 +1300,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 | Chú chủ tiệm chân đèo | đồ ăn, việc vặt | má phanh, xích, xăng | "Chẻ củi thì có má phanh. Đơn giản thế thôi." |
 | Chị bán măng | cá khô, mật ong hoa nhãn | măng khô, chè | "Mật ong hoa nhãn dưới làng à? Trên này hiếm lắm." |
 
-## Quảng cáo Đất Vàng ở Bản Mây
+## Quảng cáo Đất Vàng và công trình Tập đoàn V ở Bản Mây
 
 Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổi mặt in. Sau khi hạ Hắc Sa: dân nhổ, xé, bôi như phần 1.
 
@@ -1292,6 +1310,8 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 | Băng rôn Đất Vàng | Chợ phiên | ĐẤT VÀNG – VÙNG CHÈ SẠCH BẢN MÂY – Hỗ trợ giống chè cho bà con | (cảnh 3.4, ở trên) | Rách đôi. **Cô bán thổ cẩm:** "Vải băng rôn tốt đấy, mế lấy về lót khung dệt." |
 | Tờ "giấy nhận hỗ trợ" | Bàn Lý Bạ ở chợ, dán cột nhà văn hoá | GIẤY NHẬN HỖ TRỢ GIỐNG CHÈ (dòng nhỏ: Giấy uỷ quyền) | **Khoa:** "Chữ 'uỷ quyền' nhỏ hơn ba cỡ. Cố tình." | Bóc sạch. **Vy:** "Bọn trẻ lớp tớ lấy mặt sau tập viết." |
 | Biển tôn "Đất dự án" | Đồi chè (dọc hàng chè, quanh kho) | ĐẤT DỰ ÁN · CẤM XÂM PHẠM · Công ty Đất Vàng | **A Páo:** "Đồi chè của ông em mà thành đất dự án." | Nhổ hết, buộc sau xe Sấm kéo đi. |
+| Bia "Tập đoàn V tài trợ" | Đầu đường bê tông (Đường 2, 88%) · chân cột cầu treo · trạm y tế | ĐƯỜNG LÊN BẢN MÂY / CẦU TREO BẢN MÂY / TRẠM Y TẾ BẢN MÂY – Tập đoàn V tài trợ | (cảnh Đường 2, 3.6, 3.4) | Giữ nguyên. **Già Lù** lau bia trước khi tiễn đoàn. |
+| Điểm trường V | Giữa bản | ĐIỂM TRƯỜNG BẢN MÂY – Quỹ học bổng V tài trợ | (cảnh 3.3) | Giữ nguyên. Đoạn kết: Vy quay lại dạy ở đây. |
 | Dây cờ đuôi nheo | Cổng chợ phiên | (logo bông lúa) | **Mai:** "Cờ cam xanh trên nền núi, chụp lên lại đẹp. Đáng ghét thật." | Trẻ con lấy làm diều. |
 
 ## Thoại trong trận – người mới (bổ sung cho NHAN_VAT.md)
