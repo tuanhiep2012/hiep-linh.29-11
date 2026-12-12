@@ -176,34 +176,40 @@ export function buildPaint(L) {
   // tóc: mũ tóc 6 cạnh trùm đầu + nhiều lọn dẹt xếp 2–3 lớp, xen lọn sáng / tối
   const hs = L.hs, ht = .06 + headH, HC = new THREE.Vector3(0, ht - .07, -.01), UP = new THREE.Vector3(0, 1, 0);
   const HM = [hair, hairL, hair, hairD];
+  const blunt = (rad, len) => { const g = new THREE.CylinderGeometry(rad * .38, rad, len, 4, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (Math.abs(p.getY(i)) < .001) { p.setX(i, p.getX(i) * 1.12); p.setZ(i, p.getZ(i) * 1.12); } return g.scale(1, 1, .55); };
   // lọn tại góc (θ quanh đầu, 0 = trước; φ từ đỉnh xuống), chĩa theo pháp tuyến + kéo xuống (g) + ra sau (b)
   const tuft = (th, ph, len, rad, g = .3, b = .2, k = 0, R = .2) => {
+    if ((acc.cap || acc.helmet || acc.nonla) && ph < 1.2) return new THREE.Object3D();   // đội mũ: bỏ lọn đỉnh
     const d = new THREE.Vector3(Math.sin(ph) * Math.sin(th), Math.cos(ph), Math.sin(ph) * Math.cos(th));
     const ax = d.clone().add(new THREE.Vector3(0, -g, -b)).normalize();
-    const m = new THREE.Mesh(F(new THREE.ConeGeometry(rad, len, 4).scale(1, 1, .55).translate(0, len / 2, 0)), HM[k % 4]);
+    const m = new THREE.Mesh(F(blunt(rad, len).translate(0, len / 2, 0)), HM[k % 4]);
     m.quaternion.setFromUnitVectors(UP, ax); m.rotateY(th);
     m.position.copy(HC).addScaledVector(d, R * .78); m.castShadow = true; head.add(m); return m;
   };
-  const fringe = (xs, y, len, tilt = 0) => xs.forEach((x, n) => { const m = new THREE.Mesh(F(new THREE.ConeGeometry(.05, len * (n % 2 ? .8 : 1), 4).scale(1, 1, .5).rotateX(Math.PI).translate(0, -len / 2, 0)), HM[n % 4]); m.position.set(x, acc.band ? ht - .085 : y + .03, .158); m.rotation.set(.3, 0, -x * 1.6 + tilt); m.scale.y = acc.band ? .5 : .85; head.add(m); });
+  const fringe = (xs, y, len, tilt = 0) => xs.forEach((x, n) => { const m = new THREE.Mesh(F(blunt(.055, len * (n % 2 ? .8 : 1)).rotateX(Math.PI).translate(0, -len / 2, 0)), HM[n % 4]); m.position.set(x, acc.band ? ht - .085 : y + .03, .158); m.rotation.set(.3, 0, -x * 1.6 + tilt); m.scale.y = acc.band ? .5 : .85; head.add(m); });
   if (hs !== 'bald') {
     const thin = hs === 'buzz';
     // mũ tóc tròn: nửa cầu 10 múi, vát nhẹ, dừng trên lông mày ở phía trước
     add(new THREE.SphereGeometry(thin ? .195 : .215, 10, 5, 0, Math.PI * 2, 0, thin ? 1.4 : 1.45).scale(1, thin ? .9 : .95, .88), hair, head, 0, ht - (thin ? .09 : .1), -.012);
     add(new THREE.SphereGeometry(thin ? .195 : .215, 10, 6, Math.PI * 1.05, Math.PI * .9, 0, thin ? 1.8 : 1.95).scale(1, thin ? .9 : .95, .88), hair, head, 0, ht - (thin ? .09 : .1), -.012); // nửa sau trùm thấp xuống gáy, hai bên
-    add(box(thin ? .28 : .3, thin ? .2 : .26, .05), hair, head, 0, ht - (thin ? .1 : .13), -.15);
-    if (!thin) for (const s of [-1, 1]) { add(box(.03, .11, .16), hair, head, s * .158, ht - .08, -.04); add(new THREE.ConeGeometry(.03, .07, 4).rotateX(Math.PI), hairD, head, s * .17, ht - .18, .02); } // tóc mai nhọn
+    if (thin) add(box(.28, .2, .05), hair, head, 0, ht - .1, -.15);
+    else {
+      for (let n = 0; n < 9; n++) tuft(Math.PI - 1.7 + n * .425, 1.5, .13, .06, 1.6, .15, n, .205);   // hàng gáy trên
+      for (let n = 0; n < 7; n++) tuft(Math.PI - 1.3 + n * .43, 1.75, .11, .055, 2.2, .1, n + 1, .19); // hàng gáy dưới, rủ thẳng
+    }
+    if (!thin) for (const s of [-1, 1]) { add(box(.03, .11, .16), hair, head, s * .158, ht - .08, -.04); add(blunt(.03, .07).rotateX(Math.PI), hairD, head, s * .17, ht - .18, .02); } // tóc mai nhọn
   }
   if (hs === 'spiky') {
-    for (let n = 0; n < 7; n++) tuft(-1.5 + n * .5, .3, .18, .06, -.15, .45, n);           // lớp đỉnh: dựng, ngả sau
-    for (let n = 0; n < 8; n++) tuft(-2.5 + n * .72, .85, .13, .05, .35, .45, n + 1);      // lớp giữa: ôm đầu, xoè nhẹ
+    for (let n = 0; n < 7; n++) tuft(-1.5 + n * .5, .5 + (n % 2) * .12, .14, .07, .2, 1.2, n);           // lớp đỉnh: dựng, ngả sau
+    for (let n = 0; n < 8; n++) tuft(-2.5 + n * .72, .85, .12, .065, .5, .5, n + 1);      // lớp giữa: ôm đầu, xoè nhẹ
     for (let n = 0; n < 5; n++) tuft(2.55 + n * .3, 1.25, .14, .05, .8, .3, n + 2);       // lớp gáy: chĩa xuống sau
     fringe([-.12, -.06, 0, .06, .12], ht - .08, .13);
   }
   if (hs === 'short') { for (let n = 0; n < 10; n++) tuft(-2.8 + n * .62, .7 + (n % 2) * .3, .12, .05, .6, .5, n); fringe([-.1, -.03, .04, .11], ht - .07, .08, .15); }
   if (hs === 'side') { for (let n = 0; n < 8; n++) tuft(-1.2 + n * .55, .6 + (n % 2) * .2, .17, .055, .2, .1, n).rotateZ(-.4); add(box(.3, .1, .2).rotateZ(.22), hairL, head, -.03, ht + .03, .06); fringe([-.13, -.08, -.03, .03], ht - .07, .15, .45); }
-  if (hs === 'long') { add(box(.36, .46, .07), hair, head, 0, ht - .32, -.15); for (let n = 0; n < 7; n++) { const m = new THREE.Mesh(F(new THREE.ConeGeometry(.055, .2, 4).scale(1, 1, .5).rotateX(Math.PI)), HM[n % 4]); m.position.set(-.15 + n * .05, ht - .6, -.16); head.add(m); } for (const s of [-1, 1]) { add(box(.05, .36, .12), hair, head, s * .175, ht - .26, .02); add(new THREE.ConeGeometry(.05, .14, 4).rotateX(Math.PI), hairD, head, s * .175, ht - .5, .02); } for (let n = 0; n < 8; n++) tuft(-2.6 + n * .7, .8, .14, .05, .5, .3, n); fringe([-.11, -.05, .02, .09], ht - .08, .13, .2); }
-  if (hs === 'pony') { for (let n = 0; n < 3; n++) { const m = new THREE.Mesh(F(new THREE.ConeGeometry(.06 - n * .008, .34, 4).scale(1, 1, .6).rotateX(Math.PI)), HM[n]); m.position.set(-.03 + n * .03, ht - .2, -.25 - n * .01); m.rotation.set(.55, 0, (n - 1) * .2); head.add(m); } add(new THREE.IcosahedronGeometry(.045, 0), mat('#e8401c'), head, 0, ht - .03, -.21); for (let n = 0; n < 8; n++) tuft(-2.2 + n * .63, .7, .12, .05, .7, .6, n); for (const s of [-1, 1]) { const m = new THREE.Mesh(F(new THREE.ConeGeometry(.04, .2, 4).rotateX(Math.PI)), hairL); m.position.set(s * .14, ht - .17, .13); m.rotation.z = s * -.15; head.add(m); } fringe([-.07, 0, .07], ht - .07, .11, .1); }
-  if (hs === 'bun') { add(new THREE.IcosahedronGeometry(.085, 0), hair, head, 0, ht + .1, -.1); for (let n = 0; n < 4; n++) { const m = new THREE.Mesh(F(new THREE.TorusGeometry(.07, .018, 3, 6, 3)), HM[n]); m.position.set(0, ht + .1, -.1); m.rotation.set(n * .8, n, 0); head.add(m); } for (let n = 0; n < 8; n++) tuft(-2.6 + n * .7, .9, .1, .045, .8, .8, n); for (const s of [-1, 1]) { const m = new THREE.Mesh(F(new THREE.ConeGeometry(.035, .16, 4).rotateX(Math.PI)), hairL); m.position.set(s * .13, ht - .15, .14); head.add(m); } }
+  if (hs === 'long') { for (let n = 0; n < 9; n++) { const a = Math.PI - 1.4 + n * .35, m = new THREE.Mesh(F(blunt(.07, .42).rotateX(Math.PI)), HM[n % 4]); m.position.set(Math.sin(a) * .16, ht - .3, Math.cos(a) * .15 - .02); m.rotation.y = a; m.rotation.x = -.08; head.add(m); } for (const s of [-1, 1]) { add(box(.05, .36, .12), hair, head, s * .175, ht - .26, .02); add(blunt(.05, .14).rotateX(Math.PI), hairD, head, s * .175, ht - .5, .02); } for (let n = 0; n < 8; n++) tuft(-2.6 + n * .7, .8, .14, .05, .5, .3, n); fringe([-.11, -.05, .02, .09], ht - .08, .13, .2); }
+  if (hs === 'pony') { for (let n = 0; n < 3; n++) { const m = new THREE.Mesh(F(blunt(.06 - n * .008, .34).rotateX(Math.PI)), HM[n]); m.position.set(-.03 + n * .03, ht - .2, -.25 - n * .01); m.rotation.set(.55, 0, (n - 1) * .2); head.add(m); } add(new THREE.IcosahedronGeometry(.045, 0), mat('#e8401c'), head, 0, ht - .03, -.21); for (let n = 0; n < 8; n++) tuft(-2.2 + n * .63, .7, .12, .05, .7, .6, n); for (const s of [-1, 1]) { const m = new THREE.Mesh(F(blunt(.04, .2).rotateX(Math.PI)), hairL); m.position.set(s * .14, ht - .17, .13); m.rotation.z = s * -.15; head.add(m); } fringe([-.07, 0, .07], ht - .07, .11, .1); }
+  if (hs === 'bun') { add(new THREE.IcosahedronGeometry(.085, 0), hair, head, 0, ht + .1, -.1); for (let n = 0; n < 4; n++) { const m = new THREE.Mesh(F(new THREE.TorusGeometry(.07, .018, 3, 6, 3)), HM[n]); m.position.set(0, ht + .1, -.1); m.rotation.set(n * .8, n, 0); head.add(m); } for (let n = 0; n < 8; n++) tuft(-2.6 + n * .7, .9, .1, .045, .8, .8, n); for (const s of [-1, 1]) { const m = new THREE.Mesh(F(blunt(.035, .16).rotateX(Math.PI)), hairL); m.position.set(s * .13, ht - .15, .14); head.add(m); } }
   if (hs === 'curly') for (let r2 = 0; r2 < 2; r2++) for (let n = 0; n < 10; n++) { const a = n / 10 * 6.28 + r2 * .3, rr = r2 ? .1 : .16; add(new THREE.IcosahedronGeometry(.065 - r2 * .005, 0), HM[(n + r2) % 4], head, Math.cos(a) * rr, ht + .0 + r2 * .07, Math.sin(a) * rr - .01); }
   if (hs === 'buzz') for (let n = 0; n < 6; n++) tuft(-2.6 + n * 1.05, .5, .05, .05, .5, .5, n);
   if (hs === 'bald') { for (const s of [-1, 1]) add(box(.04, .12, .22), hair, head, s * .16, ht - .17, -.04); add(box(.3, .1, .04), hair, head, 0, ht - .2, -.16); }
