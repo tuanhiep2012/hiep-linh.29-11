@@ -73,6 +73,9 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 > **Phong:** Khải bãi sông. Còn đau vai không?
 > **Khải:** Vai tao lành lâu rồi. Cái tự ái thì chưa. Ra sân bóng khu trọ, đấu lại một trận – giao hữu thôi.
 
+> ### 🎬 CS hồi tưởng 3 – "Bãi sông"
+> *Vài giây chớp nhoáng từ Đại chiến bãi sông thời Bá Vương: Khải "Phù Sa" dẫn liên quân, bị Phong quật ngã giữa bãi cát. Khải nằm ngửa nhìn trời, cười.*
+
 ### Cảnh 1.3 – Trận tỉ thí ở sân bóng khu trọ *(trận hướng dẫn)*
 - Dạy: đấm, đá, đỡ, né, đòn nặng. Khải đánh kiểu lực sĩ: chậm, nặng, có đòn húc vai.
 - Sinh viên khu trọ đứng xem, hò reo. Thua cũng được tiếp tục (giao hữu).
@@ -97,6 +100,20 @@ Mỗi vùng có một công an xã/phường. Họ là người tốt nhưng **�
 - Phụ: Shipper Quân bị giật hàng ở hẻm → đánh 3 tên (Quân nhớ ơn, sẽ gặp lại ở Chặng 4).
 
 > **Đoàn xe khi rời phố:** Phong (Wave), Khải (Dream). **2 người.**
+
+### 🎬 CS – Rời phố
+*Sáng sớm, phố còn sương. Cô Hạnh đứng đầu hẻm vẫy tay, chú Toàn bưng cốc trà đá nhìn theo. Con Wave nổ ba lần mới nổ; con Dream của Khải nổ ngay, Khải cười khẩy. Camera bay lên cao: hai chiếc xe nhỏ xíu rẽ ra quốc lộ, nắng lên.*
+
+### 🛣️ ĐƯỜNG 1 – Phố → Làng Bến Đò *(quốc lộ ra ngoại thành, đồng lúa hai bên)*
+
+**Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
+
+- **Sự cố:** Wave thủng săm giữa cánh đồng (dắt bộ tới chỗ vá) · nắng gắt, xe nóng máy phải nghỉ dưới gốc cây.
+- **Trạm dừng:** *Quán nước bà cụ đầu cầu* – vá săm hộ bà cái quạt, bà chỉ đường "Bến Đò cứ theo con sông mà đi".
+- **Trò chuyện trên xe (Phong – Khải):** chuyện trận bãi sông; Khải thú thật hồi đó thua xong bỏ ăn hai ngày; hai đứa lập "bảng đếm" ai hạ nhiều hơn.
+
+### 🎬 CS – Đến Làng Bến Đò
+*Đường đất dẫn vào làng, đồng lúa vàng hai bên, cột mốc "Bến Đò – 3 km" hiện ra – y hệt trong ảnh Tùng. Phong dừng xe, giơ điện thoại so: cùng một cột. Xa xa, mấy tấm bạt xanh "ĐẤT VÀNG" dựng ngoài bãi bồi.*
 
 ---
 
@@ -161,13 +178,40 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 
 *(Từ đây: mỗi khi hạ một trùm vùng, Tùng bị chuyển gấp – đoàn luôn đến muộn một bước.)*
 
+### 🎬 CS phản diện 1 – "Một cuộc gọi"
+*Văn phòng tầng cao trên phố, đêm. Ông Cả Hổ đứng bên cửa kính, điện thoại áp tai. Đầu dây là tiếng Cai Lực thở dốc từ trụ sở xã.*
+> **Cả Hổ:** Một thằng nhóc đi xe Wave? … Thằng nhóc chụp ảnh kia đang ở đâu? … Chuyển lên kho chè. Tối nay.
+*Hắn cúp máy, nhìn tấm ảnh dán trên bàn: Phong, chụp lén ở bãi bồi.*
+
 ### Cảnh 2.7 – Đêm cắm trại bờ sông *(cảnh lắng)*
 > **Hùng:** Thằng Tùng là bạn thân mày à?
 > **Phong:** Hồi lớp 10, cả trường quay lưng với tao, nó là đứa duy nhất đứng cạnh.
+
+> ### 🎬 CS hồi tưởng 1 – "Lớp 10, sân sau"
+> *Màu ảnh ngả vàng. Phong lớp 10 bị vây ở sân sau trường. Một thằng tóc dựng chạy tới, đứng cạnh Phong, run run giơ nắm đấm.*
+> **Tùng (lớp 10):** Tao… tao không biết đánh. Nhưng tao đứng đây.
+> *Cắt về hiện tại: lửa trại lách tách.*
 > **Khải:** …Nghe cảm động thế. Mai tao vẫn hạ nhiều hơn mày.
 
 > **Người ở lại:** Tèo (giữ làng) · Bà Sáu (gom tin) · Ông Bảy (gửi phụ tùng).
 > **Đoàn xe:** Phong, Khải, Khoa, Hùng (xe ba gác), Đại. **5 người.**
+
+### 🎬 CS – Rời Làng Bến Đò
+*Sáng sớm ở bến đò. Tèo và đám trai làng đứng thành hàng ở bãi bồi, Bà Sáu dúi cho mỗi đứa một gói xôi, Ông Bảy buộc thêm can xăng lên xe ba gác của Hùng.*
+> **Tèo:** Đi đi. Bãi bồi để bọn tao lo.
+> **Bà Sáu:** Tìm được thằng bé thì dắt nó về đây ăn xôi.
+*Đoàn 5 xe lăn bánh qua cánh đồng; Đại ngoái lại vẫy đàn vịt.*
+
+### 🛣️ ĐƯỜNG 2 – Làng → Bản Mây *(đường lên núi, đèo dốc, sương mù)*
+
+**Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
+
+- **Sự cố:** xe ba gác của Hùng không leo nổi dốc → cả đoàn xuống đẩy · mưa rừng bất chợt, trú dưới mái lán · đường lở một đoạn, dắt xe qua từng chiếc.
+- **Trạm dừng:** *Tiệm sửa xe chân đèo* – ông chủ cho mượn đồ thay má phanh để đổ đèo; nhận **gói phụ tùng Ông Bảy gửi** qua xe khách.
+- **Trò chuyện trên xe:** Phong – Khoa (Khoa sợ độ cao, nói liên tục cho đỡ sợ); Phong – Đại (Đại kể ở lại lớp vì đi làm nuôi em); Phong – Hùng (lần đầu Hùng thấy núi).
+
+### 🎬 CS – Đến Bản Mây
+*Hết đèo, sương tan dần: ruộng bậc thang hiện ra như cầu thang khổng lồ. Cả đoàn tắt máy, đứng im. Rồi tiếng xe độ rú ga phía sau – đám của Sấm vượt qua sát sạt.*
 
 ---
 
@@ -222,6 +266,12 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 - Chị Ban tới cùng dân quân, đưa Hắc Sa đi. Trả sổ đỏ cho Bà Mế ngay tại kho.
 > **Chị Ban:** Vé xe ra biển à? Công an xã ngoài đó là thằng Đức – nóng như lửa nhưng ngay thẳng. Gặp nó thì nói chị Ban gửi.
 
+### 🎬 CS phản diện 2 – "Đổ oan"
+*Resort Bãi Gió, đêm. Bà Tư Cảng và luật sư Khang (gọi video từ phố) ngồi trước một chiếc máy ảnh cũ.*
+> **Khang:** Thằng nhóc không chịu im. Thì cho nó thành kẻ trộm. Máy ảnh này là "tài sản công ty". Viết đơn, mang lên xã.
+> **Bà Tư Cảng:** Còn bọn đi xe máy?
+> **Khang:** Ông Cả Hổ bảo: đến biển thì cho chúng ướt.
+
 ### Cảnh 3.8 – Đêm trên đồi chè *(cảnh lắng – Mai)*
 > **Mai:** Sao lại đi xa thế chỉ vì một đứa bạn?
 > **Phong:** Vì nếu tao mất tích, nó cũng sẽ đi.
@@ -230,6 +280,22 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 
 > **Người ở lại:** Bảo (luyện võ, dạy học trò) · Sấm (giữ đèo) · Bà Mế · Già Lù.
 > **Đoàn xe:** + Mai, A Páo, Vy. **8 người.**
+
+### 🎬 CS – Rời Bản Mây
+*Sáng ở chân cầu treo vừa giữ được. Già Lù gõ ba tiếng mõ tiễn khách. Bà Mế quàng cho Phong một dải thổ cẩm. Bảo đứng trên tảng đá ở thác, chắp tay. Sấm và đoàn đua chạy kèm đoàn xe tới hết đèo rồi rẽ ngang, bấm còi ba hồi.*
+> **Sấm:** Lần sau lên, đua lại!
+*Mai ngồi sau xe Vy, giơ máy ảnh chụp ngược lại bản làng.*
+
+### 🛣️ ĐƯỜNG 3 – Bản Mây → Bãi Gió *(đổ đèo xuống đồng bằng ven biển, nắng gió)*
+
+**Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
+
+- **Sự cố:** đổ đèo nóng phanh phải dừng dội nước · hết xăng giữa đường cát → Vy chạy đi gọi giúp · gió biển thổi ngang, xe chao đảo.
+- **Trạm dừng:** *Cây xăng ven biển* – đổi việc khuân két nước lấy xăng; nhận **tin nhắn Bà Sáu**: "bọn công ty vừa chở mấy thanh niên ra phía biển".
+- **Trò chuyện trên xe:** Phong – Mai (vì sao Mai thích chụp ảnh; Mai kể đứa bạn năm nhất); Phong – A Páo (tưởng tượng biển); Phong – Vy (Vy hỏi Phong định học ngành gì).
+
+### 🎬 CS – Đến Bãi Gió
+*Đường cát mở ra một dải xanh. A Páo nhảy khỏi xe chạy xuống mép nước. (Nối vào Cảnh 4.1.) Xa xa, giàn giáo resort Đất Vàng mọc giữa làng chài.*
 
 ---
 
@@ -292,11 +358,18 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 > **Đức:** …Ảnh chụp ban đêm, có ngày giờ trong máy. Cái máy ảnh "tang vật" này đúng là của thằng Tùng. Nhưng đơn tố cáo vẫn còn đó, muốn huỷ phải có hoá đơn và hồ sơ gốc.
 > **Đức:** Tao giữ hồ sơ vụ này **3 ngày** chưa chuyển lên huyện. Trong 3 ngày, chúng mày mang được két của Đất Vàng về đây thì thằng bạn chúng mày ra. Quá 3 ngày, tao hết cách.
 
+### 🎬 CS phản diện 3 – "Dọn dẹp"
+*Văn phòng Đất Vàng trên phố. Cả Hổ ném điện thoại xuống bàn.*
+> **Cả Hổ:** Ba vùng. Ba vùng mất vì một lũ trẻ ranh. *(quay sang Khang)* Chuyển két vào toà nhà mới. Gọi Bò Tót. Đêm thứ ba, phá khu trọ – xong cái đó, không còn ai làm chứng gì nữa.
+
 ### Cảnh 4.7 – Gặp Tùng *(cảnh lắng)*
 *Phòng thăm gặp ở trụ sở xã (Đức cho gặp 10 phút, đứng gác ngoài cửa). Tùng gầy đi, vẫn cười nhe răng.*
 > **Tùng:** Mày đi xe máy từ nhà ra đây á? Điên à?
 > **Phong:** Mày nhắn "đừng ký gì hết" rồi tắt máy. Ai mà không điên.
 > **Tùng:** Tao thấy chúng đóng dấu giả, chụp được mấy tấm thì bị phát hiện. Chạy ra tới bờ sông thì chỉ kịp nhắn mày một tin. Sau đó chúng giữ tao, chuyển lên núi, rồi ra đây.
+
+> ### 🎬 CS hồi tưởng 2 – "Đêm bờ sông"
+> *Đêm ở Làng Bến Đò, 9 ngày trước khi game bắt đầu. Tùng ôm máy ảnh chạy dọc bờ sông, đèn pin quét sau lưng. Tới cột mốc, Tùng dừng, giơ điện thoại – ảnh mờ, rung. Gõ "Đừng ký gì hết". Gửi. Một bàn tay túm vai. Nắp ống kính rơi xuống cỏ.*
 > **Tùng:** Ra đây chúng bảo tao trộm máy ảnh của công ty, rồi giao tao cho đồn. Máy của tao, tao mua từ hồi lớp 11. Nhưng ba lô có hoá đơn bị chúng thu, giờ nằm trong két văn phòng chúng trên phố. Cùng với hồ sơ gốc.
 > **Phong:** Thế thì lên phố lấy.
 
@@ -307,6 +380,24 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 
 > **Người ở lại:** Na (giữ bến) · Ông Năm (gửi gạo, cá khô) · Cô Út (nhân chứng).
 > **Đoàn xe:** + Long (mô tô), Hải, Minh. **11 người.**
+
+### 🎬 CS – Rời Bãi Gió
+*Bình minh trên bến cá. Ông Năm Lưới đứng trên mũi thuyền, Na và đám thanh niên bến xếp hàng dọc cầu cảng. Cô Út gói bánh căn cho cả đoàn. Trung uý Đức đứng ở cổng trụ sở xã, giơ ba ngón tay.*
+> **Đức:** Ba ngày.
+> **Na:** Lên phố có đánh to thì gọi. Bọn tao đi xe khách.
+*Mười một chiếc xe nổ máy; mô tô của Long gầm lên đi đầu.*
+
+### 🛣️ ĐƯỜNG 4 – Bãi Gió → Phố *(quốc lộ dài, chạy đêm về phố, đồng hồ 3 ngày đang đếm)*
+
+**Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
+
+- **Sự cố:** mưa giông đêm trên quốc lộ, cả đoàn trú dưới mái trạm cân · xích xe Hải tuột → Hùng sửa · Long rồ ga chạy trước rồi phải quay lại vì lạc.
+- **Trạm dừng:** *Quán cơm bụi 24 giờ* – cả đoàn 11 người ăn chung một mâm; nhận **gạo và cá khô Ông Năm gửi** cho trận cuối. (Cảnh lắng: cả đoàn đếm lại 3 mảnh bằng chứng đã có.)
+- **Trò chuyện trên xe:** Phong – Long (vì sao Long bỏ nhà đi); Phong – Hải (Hải sợ lên phố); Phong – Minh (Minh kể kế hoạch đột nhập); Phong – Khải (bảng đếm đang hoà).
+
+### 🎬 CS – Về lại phố
+*Ánh đèn phố từ xa. Đoàn xe đi qua cổng Bách Khoa lúc nửa đêm. Đầu hẻm khu trọ: một chiếc máy xúc đậu sẵn, giấy "GIẢI TOẢ" dán kín tường. Phong tắt máy.*
+> **Khải:** Về đúng lúc.
 
 ---
 
@@ -496,7 +587,6 @@ Con số là **tổng người trên sân**, phần lớn là **địch**: phe m
 | | Chuồng trâu của công ty | Đột nhập lén → đánh | 5 vs 6 |
 | | Bãi bồi với Tèo | Trận lớn | 5 vs 25 |
 | | Cai Lực | Trùm 2 pha | 5 vs 15 + trùm |
-| Đường lên núi | Bị chặn đèo | Đánh trên xe / rượt đuổi | đoàn vs 8 xe |
 | Núi | Đua đèo + tay đôi với Sấm | Đua xe → tay đôi | 1 vs 1 |
 | | Chợ phiên lật mặt Lý Bạ | Trận lớn, dân chạy giữa sân (đừng đánh trúng) | 8 vs 35 |
 | | Giữ cầu treo qua đêm | Giữ điểm, 4 đợt (+đoàn Sấm đợt cuối) | ~50 |
@@ -515,13 +605,27 @@ Con số là **tổng người trên sân**, phần lớn là **địch**: phe m
 - **Thua thì đánh lại ngay, không mất gì** (không mất Quý mến, không mất đồ, cốt truyện không đổi).
 - Độ khó tự tăng theo độ đông của đoàn: đoàn càng đông, địch càng nhiều và trùm càng trâu.
 
+## 7.8 Danh sách cắt cảnh
+Tất cả cắt cảnh dùng **camera động trong game** (nhân vật voxel, camera bay, hộp thoại), bấm để bỏ qua. 🎬 trong kịch bản đánh dấu cắt cảnh.
+
+| Nhóm | Cắt cảnh |
+|---|---|
+| **Rời vùng** (4) | Rời phố · Rời Làng Bến Đò · Rời Bản Mây · Rời Bãi Gió – chia tay người ở lại, đoàn xe lăn bánh, camera bay lên |
+| **Đến vùng** (4) | Cột mốc Bến Đò · Ruộng bậc thang tan sương · Biển hiện ra + resort giữa làng chài · Máy xúc đầu hẻm khu trọ |
+| **Nhập đoàn** (12) | Khải (sau trà đá, đứng dậy phủi quần) · Khoa (gập sách dưới gốc gạo) · Hùng (buông dây cày, dắt trâu về) · Đại (lùa vịt xong, ném nón) · Mai (chụp đoàn xe bùn bê bết) · A Páo (nhảy từ mỏm đá xuống trước xe) · Vy (dạy chữ xong, lũ trẻ vẫy chào) · Long (tháo mũ bảo hiểm trên đê) · Hải (kéo thuyền của ông lên bờ) · Minh (tháo thẻ nhân viên resort ném lên bàn) · Trang (đứng lên giữa sân khu trọ) · Quân (phanh xe giao hàng trước mặt Phong) |
+| **Phản diện** (4) | "Một cuộc gọi" (sau Cai Lực) · "Đổ oan" (sau Hắc Sa) · "Dọn dẹp" (sau Bà Tư Cảng) · Cả Hổ ra sân thượng trước trận cuối |
+| **Hồi tưởng** (3) | Lớp 10 sân sau (Phong – Tùng) · Đêm bờ sông (Tùng bị đuổi) · Bãi sông (Khải) |
+| **Màn ra sân** | Đầu mỗi trận lớn (xem 7.0) |
+| **Chiêu đôi** | Ảnh cắt cảnh nửa giây (xem 7.0) |
+| **Cảnh lắng** | Đêm cắm trại mỗi chặng · gặp Tùng · cha con nhà Long · đoạn kết thăm lại 4 vùng |
+
 ## 8. Hệ thống chơi tóm tắt
 
 | Hệ thống | Mô tả |
 |---|---|
 | **Đánh nhau** | Xem mục 7: tay không như Bá Vương + phối hợp đồng đội + đòn môi trường; quy mô tăng dần ~30 → 200. |
 | **Đoàn xe** | Mỗi người nhập hội thêm 1 xe. 2 → 5 → 8 → 11 (+Tùng). Mỗi đồng đội có 1 tài đánh + 1 tài đi đường (Khoa đọc bản đồ, A Páo lối tắt núi, Hải đường biển, Quân hẻm phố, Minh camera/máy tính). |
-| **Xe Wave** | Xăng, độ hỏng, phụ tùng. Sự kiện đường: chó đuổi, mưa, đường lở, bị chặn đường. Đua đèo ở Chặng 2. |
+| **Xe Wave & đường đi** | Xăng, độ hỏng, phụ tùng. 4 quãng đường lái được (3–5 phút): sự cố xe/thời tiết, trạm dừng chân, trò chuyện trên xe (chọn người ngồi sau). Không đánh nhau trên đường. Đua đèo ở Chặng 2. |
 | **Không tiền – "Quý mến"** | Mỗi vùng có chỉ số Quý mến, tăng khi làm việc vặt/giúp dân. Đổi lấy xăng, chỗ ngủ, tin tức, tiếp tế, và số viện binh ở trận cuối. |
 | **Người ở lại** | Gửi tin (báo động bọn Đất Vàng di chuyển), gửi đồ (phụ tùng, gạo, cá khô) tới trạm xe khách; kéo lên phố ở Đại chiến khu trọ. |
 | **Bảng manh mối** | Ghép manh mối từng vùng → mở đường tới trùm vùng. 4 mảnh bằng chứng là điều kiện giải oan Tùng. |
