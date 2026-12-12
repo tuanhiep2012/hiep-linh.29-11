@@ -9,7 +9,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| Thể loại | Đánh nhau tay không + phiêu lưu, thế giới mở theo chặng, đồ hoạ voxel 3D |
+| Thể loại | Đánh nhau tay không + phiêu lưu, thế giới mở theo chặng, đồ hoạ 3D low-poly tranh vẽ |
 | Góc nhìn | Camera trên cao chếch từ phía nam (như Bá Vương), zoom được |
 | Nền tảng | Trình duyệt (artifact web), máy tính và điện thoại |
 | Độ dài | ~6–8 giờ chơi cốt truyện, ~10 giờ nếu làm hết phụ |
@@ -275,7 +275,7 @@ Một túi chung cho cả đoàn, xem ở trang **Túi đồ** trong Nhật ký.
 ## 12. Cắt cảnh
 
 - Dùng **camera động trong game**: kịch bản cắt cảnh viết dạng dữ liệu (danh sách bước: di chuyển nhân vật, quay mặt, hoạt cảnh, camera tới vị trí, thoại, chờ, hiệu ứng).
-- Hộp thoại có tên + khuôn mặt voxel; bấm để tiếp; nút **Bỏ qua** góc phải.
+- Hộp thoại có tên + khuôn mặt nhân vật (ảnh chụp từ mô hình low-poly); bấm để tiếp; nút **Bỏ qua** góc phải.
 - Hồi tưởng: lọc màu ngả vàng, viền mờ.
 - Ảnh cắt cảnh chiêu đôi và màn ra sân dùng chung bộ công cụ.
 
@@ -327,10 +327,16 @@ Một túi chung cho cả đoàn, xem ở trang **Túi đồ** trong Nhật ký.
 
 ## 16. Đồ hoạ và hiệu năng
 
-- Voxel, mang sang kinh nghiệm nâng đồ hoạ của Bá Vương (bản 125): **3 mức Thấp / Vừa / Cao** (độ phân giải, bóng đổ, hậu kỳ, mây, lá bay); điện thoại mặc định Thấp.
+- **Kiểu đồ hoạ: low-poly tranh vẽ** (chốt sau trang thử 6 kiểu: pixel chibi HD-2D, low-poly góc cạnh, góc cạnh + texture pixel, tranh vẽ, low-poly mềm, voxel cũ).
+  - Nhân vật khoảng 5 đầu, đứng dạng chân, vai rộng, nắm tay và giày to; quần áo nhiều lớp, mỗi người 1–2 đồ nhận diện (xem `NHAN_VAT.md`). Không vũ khí.
+  - Mặt cắt thô (đỉnh xê dịch nhẹ), vật liệu toon **tô bóng 3 bậc**, texture 16×16 lọc Nearest: gấu áo viền đậm, sơ mi kẻ ô pixel, tóc có lọn. Viền sáng ấm dạng vệt khi chiều tối/đêm.
+  - **Bảng màu chung 32 màu** (NHAN_VAT.md mục 2) dùng cho cả nhân vật lẫn cảnh; không thêm màu ngoài bảng.
+  - Cảnh cùng kiểu: khối lớn mặt cắt, cùng vật liệu toon và bảng màu; kích thước bản đồ giữ theo `BAN_DO.md` (mét).
+  - Bộ dựng mẫu: `nhan-vat/painted.js` (cùng khung khớp body / head / tay 2 đốt / chân 2 đốt để dùng chung hoạt ảnh).
+- Mang sang kinh nghiệm nâng đồ hoạ của Bá Vương (bản 125): **3 mức Thấp / Vừa / Cao** (độ phân giải, bóng đổ, hậu kỳ AO + bloom, mây, lá bay); điện thoại mặc định Thấp.
 - Mục tiêu: 60 khung hình/giây trên máy tính ở Cao; ≥ 30 trên điện thoại tầm trung ở Thấp, độ đông Gọn.
 - Nhân vật có mặt chi tiết (mắt, mày, miệng đổi theo trạng thái) ở Vừa/Cao.
-- Gộp khối voxel tĩnh của bản đồ thành ít lưới để giảm lệnh vẽ; nhân vật dùng chung vật liệu theo màu.
+- Gộp khối tĩnh của bản đồ thành ít lưới để giảm lệnh vẽ; vật liệu dùng chung theo màu bảng (tối đa 32 × vài loại vải), lính ở xa gộp thành nhóm vẽ chung.
 
 ## 17. Kiến trúc kỹ thuật
 
@@ -343,7 +349,7 @@ xuyen-he/game/
     main.js           – khởi động, vòng lặp, chuyển cảnh
     core/             – input (phím, cảm ứng), thời gian, sự kiện, lưu game
     render/           – renderer, camera, ánh sáng, đồ hoạ 3 mức, hậu kỳ
-    world/            – dựng bản đồ voxel từ dữ liệu, va chạm, vật môi trường
+    world/            – dựng bản đồ low-poly từ dữ liệu, va chạm, vật môi trường
     combat/           – đòn, sát thương, Nộ, Ăn ý, chiêu đôi, trùm
     ai/               – đồng đội, lính phe mình, địch theo bậc
     vehicle/          – xe, đoàn xe, sự cố, đua đèo

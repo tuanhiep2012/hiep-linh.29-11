@@ -19,16 +19,17 @@
 ## GĐ 1 – Thiết kế (tài liệu, chưa code)
 - [x] **GDD** *(viết xong, chờ duyệt)* – `xuyen-he/thiet-ke/GDD.md`: điều khiển (bàn phím + cảm ứng), chỉ số Phong/đồng đội/địch, thanh Ăn ý, chiêu đôi, đòn môi trường, cấp và chiêu học, Quý mến, xe (xăng, độ hỏng, phụ tùng), bảng manh mối, nhật ký ảnh, giao diện HUD và menu, lưu game, nút chất lượng đồ hoạ / độ đông.
 - [x] **Bản đồ từng vùng** (chờ duyệt) – `thiet-ke/BAN_DO.md`: sơ đồ mặt bằng Phố, Làng, Núi, Biển + 4 quãng đường; khu mở theo tiến độ, đi xe trong vùng, góc bí mật, việc nhỏ, độ cao núi; vị trí nhiệm vụ, trận, trạm dừng, cắt cảnh; kích thước (mét) để dựng voxel.
-- [x] **Hồ sơ nhân vật** (chờ duyệt, 43 người, mô hình voxel 3D) – `thiet-ke/NHAN_VAT.md`: ngoại hình voxel (màu áo, tóc, phụ kiện), tính cách, chỉ số, tài trong trận, chiêu đôi, câu ra sân, câu thoại trong trận; phản diện và công an.
+- [x] **Phong cách đồ hoạ** – chốt **low-poly tranh vẽ** sau trang thử 6 kiểu; bảng màu chung 32 màu; đồ nhận diện cho 43 người (GDD §16).
+- [x] **Hồ sơ nhân vật** (chờ duyệt, 43 người, mô hình low-poly tranh vẽ 3D) – `thiet-ke/NHAN_VAT.md`: ngoại hình (màu áo theo bảng 32 màu, tóc, phụ kiện, đồ nhận diện), tính cách, chỉ số, tài trong trận, chiêu đôi, câu ra sân, câu thoại trong trận; phản diện và công an.
 - [ ] **Kịch bản thoại đầy đủ** – `thiet-ke/THOAI.md`: toàn bộ thoại nhiệm vụ chính/phụ, dân, trò chuyện trên xe, đêm cắm trại, cắt cảnh.
 - **Duyệt:** bạn đọc 4 tài liệu, góp ý, mình sửa.
 
 ## GĐ 2 – Nền móng + 3 bản thử lõi
-- [ ] Khung dự án: `xuyen-he/game/` – `index.html`, `src/core` (vòng lặp, input, lưu game), `src/render` (renderer, đồ hoạ 3 mức, hậu kỳ), `src/world` (dựng voxel, va chạm), `src/combat`, `src/ai`, `src/vehicle`, `src/cutscene`, `src/ui`, `src/audio`, `src/data` (nhân vật, thoại, trận), `test/` (bot).
+- [ ] Khung dự án: `xuyen-he/game/` – `index.html`, `src/core` (vòng lặp, input, lưu game), `src/render` (renderer, đồ hoạ 3 mức, hậu kỳ), `src/world` (dựng cảnh low-poly, va chạm), `src/combat`, `src/ai`, `src/vehicle`, `src/cutscene`, `src/ui`, `src/audio`, `src/data` (nhân vật, thoại, trận), `test/` (bot).
 - [ ] **Bản thử đánh nhau + chiêu đôi:** sân trống, Phong + 2 bạn vs 20 lính; thanh Ăn ý, ảnh cắt cảnh chiêu đôi, đòn môi trường (đẩy vào vật, phá đè), lính phe mình yếu chỉ giữ tuyến.
 - [ ] **Bản thử lái xe + đoàn xe:** quãng đường ngắn; lái Wave, đoàn bám theo, thủng săm, hết xăng, trạm dừng, trò chuyện trên xe.
 - [ ] **Bản thử cắt cảnh camera động:** dựng cảnh "Rời phố" bằng công cụ cắt cảnh (camera bay, nhân vật diễn, hộp thoại, bỏ qua).
-- [ ] **Đo rủi ro sớm:** (1) dựng sân 200 người voxel (lính đơn giản) đo khung hình trên điện thoại ở 3 mức độ đông; nếu dưới 30 khung/giây thì điện thoại tự hạ trần xuống 120 hoặc 60 và gom lính ở xa thành nhóm vẽ gộp. (2) AI đồng đội viết **một bộ khung chung** (bám Phong, chọn mục tiêu, né, cứu) + mỗi người chỉ thêm 1 tài và 1 chiêu đôi dạng dữ liệu, để 12 người không thành 12 hệ thống riêng; bản thử dùng 3 người khác kiểu (Khải, Mai, Vy).
+- [ ] **Đo rủi ro sớm:** (1) dựng sân 200 người low-poly (lính đơn giản) đo khung hình trên điện thoại ở 3 mức độ đông; nếu dưới 30 khung/giây thì điện thoại tự hạ trần xuống 120 hoặc 60 và gom lính ở xa thành nhóm vẽ gộp. (2) AI đồng đội viết **một bộ khung chung** (bám Phong, chọn mục tiêu, né, cứu) + mỗi người chỉ thêm 1 tài và 1 chiêu đôi dạng dữ liệu, để 12 người không thành 12 hệ thống riêng; bản thử dùng 3 người khác kiểu (Khải, Mai, Vy).
 - **Duyệt:** chơi thử 3 bản trên máy tính và điện thoại; chốt cảm giác đánh, lái, cắt cảnh, và số người tối đa trên sân cho điện thoại.
 
 ## GĐ 3 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò
