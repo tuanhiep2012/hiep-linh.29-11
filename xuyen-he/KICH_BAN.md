@@ -23,15 +23,32 @@
 
 **Bằng chứng (4 mảnh):** Sổ chấm công (làng) · Sổ đỏ gốc + giấy ủy quyền giả (núi) · Ảnh gốc của Tùng (biển) · Két hồ sơ gốc (phố).
 
+### Chuyện gì đã xảy ra với Tùng (trước khi game bắt đầu)
+1. Đầu hè, Đất Vàng phát tờ rơi tuyển học sinh vừa tốt nghiệp làm **thời vụ hè** (đo đất, hái chè, phụ xây). Hợp đồng có kẹp một tờ **giấy ủy quyền** để người làm ký mà không đọc. Tùng nhận việc đo đất ở **Làng Bến Đò**, đọc kỹ hợp đồng nên không ký tờ đó.
+2. Một đêm trong lều công ty ngoài bãi bồi, Tùng thấy Cai Lực **đóng dấu giả** lên giấy tờ bán ruộng của dân và chụp lại bằng **máy ảnh riêng** (mua từ hồi lớp 11).
+3. Tùng bị phát hiện. Trong lúc bị đuổi dọc bờ sông, Tùng chỉ kịp chụp vội bằng điện thoại **cảnh cột mốc nơi mình đang đứng** và gửi Phong kèm dòng *"Đừng ký gì hết"*. Ý Tùng là cảnh báo bạn bè đừng ký hợp đồng thời vụ của Đất Vàng.
+4. Điện thoại bị thu. **Máy ảnh có ảnh gốc** cũng bị lấy; ảnh được chép vào **máy chủ ở resort Bãi Gió** (Đất Vàng giữ lại để tống tiền dân nếu cần).
+5. Từ đó Tùng bị **giữ và chuyển đi có chủ đích** để không ai tìm ra: làng → kho chè Bản Mây → Bãi Gió. Cuối cùng chúng **đổ oan Tùng trộm máy ảnh của công ty** để Tùng không ai tin và để giấu luôn bằng chứng.
+
+### Lý do di chuyển giữa các vùng
+Phong **lần theo dấu Tùng**; mỗi vùng để lại một manh mối chỉ tới vùng sau. Mỗi lần Phong hạ một trùm vùng, tin báo về cho Cả Hổ và Tùng bị **chuyển gấp** sang vùng tiếp theo, nên Phong luôn đến muộn một bước cho tới khi gặp Tùng ở biển.
+
+| Chặng | Manh mối |
+|---|---|
+| Phố → Làng Bến Đò | Ảnh Tùng gửi có cột mốc **"Bến Đò – 3 km"** |
+| Làng → Bản Mây | **Sổ chấm công** của Cai Lực: *"chuyển lên Bản Mây – kho chè"* |
+| Bản Mây → Bãi Gió | Ở kho chè còn áo của Tùng và một **vé xe khách ra Bãi Gió** |
+| Bãi Gió → Phố | Tùng bị tạm giữ vì bị đổ oan; muốn giải oan cần **két hồ sơ gốc + hoá đơn máy ảnh** ở văn phòng Đất Vàng trên phố; khu trọ cô Hạnh sắp bị phá |
+
 ---
 
 ## 1. MỞ ĐẦU – PHỐ: "Trà đá và một tin nhắn"
 
 ### Cảnh 1.1 – Nhà Phong, sáng đầu hè
-*Phong cầm giấy báo đỗ Bách Khoa. Điện thoại rung: tin nhắn cuối của Tùng từ 9 ngày trước – một tấm ảnh mờ chụp cột mốc ven sông, kèm dòng chữ.*
+*Phong cầm giấy báo đỗ Bách Khoa. Trên bàn là tờ rơi "Đất Vàng tuyển thời vụ hè – bao ăn ở" Phong nhận ở cổng trường tuần trước. Phong mở lại tin nhắn cuối của Tùng từ 9 ngày trước – một tấm ảnh chụp vội, mờ nhoè, cảnh cột mốc ven sông lúc trời tối, kèm dòng chữ.*
 
-> **Tin nhắn Tùng:** Đừng ký gì hết.
-> **Phong** *(gọi lại, thuê bao)*: …Thằng này lại bày trò gì.
+> **Tin nhắn Tùng (23:47):** Đừng ký gì hết.
+> **Phong** *(gọi lại, thuê bao)*: Chín ngày rồi vẫn thuê bao. Nó đi làm thời vụ gì mà mất hút luôn thế…
 > **Mẹ Phong** *(từ bếp)*: Đỗ rồi thì hè này nghỉ cho đàng hoàng, đừng có đánh nhau nữa đấy!
 > **Phong:** Con chỉ đi… chơi thôi mẹ.
 
@@ -54,8 +71,10 @@
 *Phong kể chuyện Tùng. Khải im lặng. Mấy gã áo đen dán giấy "THÔNG BÁO GIẢI TOẢ – ĐẤT VÀNG" lên cột điện trước khu trọ. Cô Hạnh (chủ trọ) xé xuống.*
 
 > **Cô Hạnh:** Đất Vàng, Đất Vàng… tháng này ba lần rồi.
-> **Phong** *(nhìn tờ giấy, rồi nhìn ảnh Tùng gửi – cùng logo)*: Khải. Tùng đi làm cho đúng cái công ty này.
-> **Khải:** Biết đi đâu chưa?
+> **Phong** *(nhìn tờ giấy, rồi nhìn tờ rơi tuyển thời vụ trong túi – cùng logo)*: Khải. Tùng đi làm thời vụ cho đúng cái công ty này.
+> **Khải** *(rút trong ví ra một tờ rơi y hệt)*: …Suýt nữa tao cũng đi làm cho chúng. Bao ăn ở, ký là đi luôn.
+> **Phong:** Nó nhắn tao "đừng ký gì hết".
+> **Khải:** Biết nó ở đâu chưa?
 > **Phong:** Cột mốc trong ảnh ghi "Bến Đò – 3 km".
 > **Khải** *(đứng dậy, phủi quần)*: Đi một mình thì mày ngu. Tao đi. Con Dream của tao còn chạy tốt hơn con Wave của mày.
 
@@ -82,7 +101,8 @@
 → **Khoa nhập đoàn** (lý do đi: "Giấy tờ đất của bọn này sai lỗi chính tả, tao muốn biết còn sai gì nữa").
 
 ### Cảnh 2.2 – Quán nước chè Bà Sáu
-> **Bà Sáu:** Thằng bé tóc dựng, cười nhe răng, hay chụp ảnh hả? Nó ngủ ở lều công ty ngoài bãi bồi. Hôm nọ nó cãi nhau với ông Cai Lực, xong không thấy nữa.
+> **Bà Sáu:** Thằng bé tóc dựng, cười nhe răng, hay đeo máy ảnh hả? Nó đi đo đất cho công ty, ngủ ở lều ngoài bãi bồi. Có đêm bà nghe tiếng chạy rầm rập dọc bờ sông, sáng ra không thấy nó nữa. Bọn công ty bảo nó "nghỉ việc về quê".
+> **Khoa:** Nghỉ việc mà để lại cả ba lô ở lều à?
 
 **Phụ – "Giữ quán qua đêm":** bọn Ba Sẹo đến đập quán Bà Sáu lúc tối → đánh giữ quán.
 
@@ -109,10 +129,15 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 
 ### Cảnh 2.6 – Trùm vùng: Cai Lực *(lều công ty ngoài bãi bồi)*
 - Đánh tốp ngoài (Ba Sẹo + 10 tên) → vào lều, Cai Lực 2 pha (pha 2 gọi thêm người).
-- Thắng → Khoa lục được **Sổ chấm công**: tên Tùng, dòng cuối ghi *"chuyển lên Bản Mây – kho chè"*.
+- Thắng → Khoa lục được **Sổ chấm công**: tên Tùng, dòng cuối ghi *"chuyển lên Bản Mây – kho chè"*, cạnh đó một tờ hợp đồng của Tùng – **tờ giấy ủy quyền kẹp bên trong còn trống, chưa ký**.
+- Phong ra bờ sông, đứng đúng chỗ cột mốc trong ảnh: dấu giày, một nắp ống kính máy ảnh rơi trong cỏ.
 
-> **Cai Lực:** Bọn mày tưởng thắng tao là xong à? Ông Cả Hổ có người ở khắp nơi.
+> **Khoa** *(giơ tờ giấy trống)*: Hiểu rồi. Nó không ký cái này. Thế nên "đừng ký gì hết".
+
+> **Cai Lực:** Bọn mày tưởng thắng tao là xong à? Ông Cả Hổ có người ở khắp nơi. Tao gọi một cuộc là thằng nhóc kia bị chuyển đi chỗ khác.
 > **Khải:** Thế thì đi khắp nơi đánh.
+
+*(Từ đây: mỗi khi hạ một trùm vùng, Tùng bị chuyển gấp – đoàn luôn đến muộn một bước.)*
 
 ### Cảnh 2.7 – Đêm cắm trại bờ sông *(cảnh lắng)*
 > **Hùng:** Thằng Tùng là bạn thân mày à?
@@ -166,7 +191,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 > **Sấm:** Tao ghét bị bọn người lớn sai bảo. Bọn tao giữ đèo, chúng mày lo phần còn lại. *(→ ở lại)*
 
 ### Cảnh 3.7 – Trùm vùng: Hắc Sa *(kho chè)*
-- Đột nhập kho (đi lén / đánh thẳng). Bên trong có giường tạm, áo của Tùng, một **vé xe khách ra Bãi Gió**.
+- Đột nhập kho (đi lén / đánh thẳng). Bên trong có giường tạm còn ấm, áo của Tùng, một **vé xe khách ra Bãi Gió** xé vội – Tùng vừa bị đưa đi sáng nay.
 - Hắc Sa: đánh trên sàn kho chè, đẩy được bao chè đè địch.
 - Thắng → lấy **sổ đỏ gốc + xấp giấy ủy quyền giả**.
 
@@ -195,10 +220,12 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 
 ### Cảnh 4.2 – Minh "Máy Tính" ở resort
 *Minh làm thêm lễ tân resort, đang ngồi gõ máy.*
-> **Minh:** Phong?! Ảnh mờ à? Đưa đây. *(gõ phím)* … Khôi phục được 60%. Đây là cổng sau của… chính cái resort tao đang làm.
+> **Minh:** Phong?! Ảnh mờ à? Đưa đây. *(gõ phím)* … Ảnh chụp điện thoại, rung tay, ban đêm. Chỉ có cái cột mốc thôi. Nhưng… máy ảnh của thằng Tùng là loại gì?
+> **Phong:** Máy cũ, nó mua từ hồi lớp 11. Nó chụp cái gì cũng bằng máy đó.
+> **Minh** *(mở một thư mục trên máy chủ resort)*: Tuần trước sếp tao bắt chép một thẻ nhớ vào máy chủ, dặn "cất kỹ". Toàn ảnh ban đêm trong một cái lều… người ta đang đóng dấu lên giấy tờ.
 > **Minh:** Resort này của Đất Vàng. Tao nghỉ việc. Từ bây giờ.
 
-→ **nhập đoàn**. Ảnh khôi phục cho thấy Tùng chụp cảnh bọn công ty đóng dấu giả lên giấy tờ.
+→ **nhập đoàn**. Biết **ảnh gốc** nằm trong máy chủ resort, nhưng phòng máy chủ do người của Bà Tư Cảng canh.
 
 ### Cảnh 4.3 – Na "Sóng Dữ" và bến cá
 > **Na:** Lại thêm bọn thành phố đến "giúp đỡ". Biến.
@@ -231,7 +258,8 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 *Phòng thăm gặp ở đồn. Tùng gầy đi, vẫn cười nhe răng.*
 > **Tùng:** Mày đi xe máy từ nhà ra đây á? Điên à?
 > **Phong:** Mày nhắn "đừng ký gì hết" rồi tắt máy. Ai mà không điên.
-> **Tùng:** Bọn chúng bảo tao trộm máy ảnh của công ty. Máy của tao, tao mua từ hồi lớp 11. Nhưng hoá đơn nằm trong két văn phòng chúng trên phố. Cùng với hồ sơ gốc.
+> **Tùng:** Tao thấy chúng đóng dấu giả, chụp được mấy tấm thì bị phát hiện. Chạy ra tới bờ sông thì chỉ kịp nhắn mày một tin. Sau đó chúng giữ tao, chuyển lên núi, rồi ra đây.
+> **Tùng:** Ra đây chúng bảo tao trộm máy ảnh của công ty, rồi giao tao cho đồn. Máy của tao, tao mua từ hồi lớp 11. Nhưng ba lô có hoá đơn bị chúng thu, giờ nằm trong két văn phòng chúng trên phố. Cùng với hồ sơ gốc.
 > **Phong:** Thế thì lên phố lấy.
 
 ### Cảnh 4.8 – Đêm bãi biển *(cảnh lắng – Long)*
