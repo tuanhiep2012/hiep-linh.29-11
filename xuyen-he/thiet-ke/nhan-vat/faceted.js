@@ -43,16 +43,19 @@ function chunk(w, h, d, taper = .85, seed = 0) {
   g.computeVertexNormals(); return g;
 }
 
-export function buildFacet(L, tex = false) {
-  const g = new THREE.Group(), h = L.h, w = L.w;
+// heads: tỉ lệ cao/đầu – 3 (chibi), 4 (vừa), 5.5 (cân đối). Cao/thấp, gầy/to theo hồ sơ được phóng đại ×1.8 cho dễ phân biệt.
+const RATIO = { 3: { hs: 1.6, leg: .36, tor: .42, arm: .8 }, 4: { hs: 1.35, leg: .5, tor: .5, arm: 1 }, 5.5: { hs: 1.02, leg: .8, tor: .6, arm: 1.3 } };
+export function buildFacet(L, tex = false, heads = 4) {
+  const R = RATIO[heads] || RATIO[4];
+  const g = new THREE.Group(), h = 1 + (L.h - 1) * 1.8, w = 1 + (L.w - 1) * 1.8;
   const acc = Object.fromEntries(L.acc.map((a) => { const [k, c] = a.split(':'); return [k, c || true]; }));
   const belly = acc.belly ? 1 : 0;
   const M = (c, k = 'cloth') => mat(c, k, tex);
   const skin = M(L.skin, 'skin'), hair = M(L.hair, 'hair');
   const darkJk = L.jk && hex(L.jk).getHSL({}).l < .15;
   const topM = M(L.top), jkM = L.jk ? M(L.jk, darkJk ? 'leather' : 'cloth') : topM, pantsM = M(L.pants, 'denim'), shoeM = M(L.shoes, 'leather');
-  // tỉ lệ chibi vừa: đầu to, chân ngắn
-  const legLen = .5 * h, torH = .5 * (1 + (h - 1) * .6);
+  // tỉ lệ theo R (số đầu)
+  const legLen = R.leg * h, torH = R.tor * (1 + (h - 1) * .6);
   const body = new THREE.Group(); body.position.y = legLen; g.add(body);
   add(cyl(.17 * w, .15 * w, .14).scale(1, 1, .72 + belly * .15), pantsM, body, 0, .04);
   add(cyl(.175 * w, .175 * w, .05).scale(1, 1, .74 + belly * .15), M('#2a2018', 'leather'), body, 0, .11);
@@ -69,7 +72,7 @@ export function buildFacet(L, tex = false) {
   if (acc.chain) add(new THREE.TorusGeometry(.08, .008, 3, 8).rotateX(Math.PI / 2 - .5), mat('#e8d070', 'metal', false), body, 0, .11 + torH * .9, .05);
   // đầu to
   const headH = .42;
-  const head = new THREE.Group(); head.position.y = .11 + torH + .02; head.scale.setScalar(1.35); body.add(head);
+  const head = new THREE.Group(); head.position.y = .11 + torH + .02; head.scale.setScalar(R.hs); body.add(head);
   add(cyl(.06, .07, .08, 6), skin, head, 0, .02);
   const hg = add(chunk(.34, headH, .34, .9), skin, head, 0, .06 + headH / 2);
   add(chunk(.24, .12, .3, .9).translate(0, 0, .02), skin, head, 0, .1, .01); // hàm
@@ -108,12 +111,13 @@ export function buildFacet(L, tex = false) {
     const up = new THREE.Group(); up.position.set(s * shX, shY, 0); body.add(up);
     const r = .065 * (1 + (w - 1) * .7);
     add(new THREE.IcosahedronGeometry(r * 1.15, 0), sleeveM, up);
-    add(cyl(r, r * .9, .2, 5), L.topT === 'tank' ? skin : sleeveM, up, 0, -.1);
-    const lo = new THREE.Group(); lo.position.y = -.2; up.add(lo);
-    add(cyl(r * .9, r * .8, .18, 5), longS ? sleeveM : skin, lo, 0, -.09);
-    if (acc.wrist) add(cyl(r * .95, r * .95, .035, 5), M(acc.wrist), lo, 0, -.17);
-    if (acc.watch && s < 0) add(cyl(r * .95, r * .95, .03, 6), mat('#c9a23a', 'metal', false), lo, 0, -.17);
-    add(chunk(.1, .11, .08, .8), skin, lo, 0, -.24);
+    const a1 = .2 * R.arm, a2 = .18 * R.arm;
+    add(cyl(r, r * .9, a1, 5), L.topT === 'tank' ? skin : sleeveM, up, 0, -a1 / 2);
+    const lo = new THREE.Group(); lo.position.y = -a1; up.add(lo);
+    add(cyl(r * .9, r * .8, a2, 5), longS ? sleeveM : skin, lo, 0, -a2 / 2);
+    if (acc.wrist) add(cyl(r * .95, r * .95, .035, 5), M(acc.wrist), lo, 0, -a2 + .01);
+    if (acc.watch && s < 0) add(cyl(r * .95, r * .95, .03, 6), mat('#c9a23a', 'metal', false), lo, 0, -a2 + .01);
+    add(chunk(.1, .11, .08, .8), skin, lo, 0, -a2 - .06);
     return { up, lo };
   };
   const A = [arm(-1), arm(1)];
@@ -129,5 +133,5 @@ export function buildFacet(L, tex = false) {
   };
   const Lg = [leg(-1), leg(1)];
   if (L.skirt) add(cyl(.18 * w, .26 * w, .36, 7), pantsM, body, 0, -.1);
-  return { g, body, head, A, Lg, top: legLen + .11 + torH + .66 };
+  return { g, body, head, A, Lg, top: legLen + .11 + torH + .5 * R.hs };
 }

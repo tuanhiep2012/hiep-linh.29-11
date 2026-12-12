@@ -51,6 +51,7 @@ th{color:var(--mute);font-weight:600}
   <div class="bar">
     <span class="lab">Động tác</span>
     <span class="seg" id="act"><button data-v="free" aria-pressed="true">Tự do</button><button data-v="idle">Đứng</button><button data-v="walk">Đi</button><button data-v="run">Chạy</button><button data-v="jump">Nhảy</button><button data-v="punch">Đấm</button><button data-v="kick">Đá</button><button data-v="hit">Bị đánh</button><button data-v="down">Gục</button></span>
+    <span class="lab">Tỉ lệ (2 kiểu góc cạnh)</span><span class="seg" id="ratio"><button data-v="3">3 đầu</button><button data-v="4" aria-pressed="true">4 đầu</button><button data-v="5.5">5,5 đầu</button></span>
     <span class="lab">Giờ</span><span class="seg" id="tod"><button data-v="day" aria-pressed="true">Trưa</button><button data-v="dusk">Hoàng hôn</button><button data-v="night">Đêm</button></span>
     <span class="lab">Đồ hoạ</span><span class="seg" id="gq"><button data-v="0">Thấp</button><button data-v="1">Vừa</button><button data-v="2" aria-pressed="true">Cao</button></span>
   </div>
@@ -145,7 +146,7 @@ function setTod(k) {
 const sheets = Object.fromEntries(CH.map((c) => [c.id, makeSheet(c.look)]));
 const SHEET_TEX = Object.fromEntries(CH.map((c) => { const t = new THREE.CanvasTexture(sheets[c.id].canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; return [c.id, t]; }));
 const actors = CH.map((c, i) => ({ c, x: [-1.2, .6, 2.2][i], z: [0.5, 1.2, -.4][i], face: 0, tx: null, tz: null, spd: 0, moving: false, act: 'idle', at: 0, view: null }));
-let style = 'pixel', forced = 'free';
+let style = 'pixel', forced = 'free', heads = 4;
 const root = new THREE.Group(); scene.add(root);
 function makeView(a) {
   const L = a.c.look;
@@ -158,7 +159,7 @@ function makeView(a) {
     const blob = new THREE.Mesh(new THREE.CircleGeometry(.32, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .25, depthWrite: false })); blob.position.y = .01; g.add(blob);
     return { g, sprite: m, tex: t };
   }
-  const m = style === 'soft' ? buildLow(L) : style === 'voxel' ? (() => { const v = buildVoxel(L); const s = .7; v.g.scale.setScalar(s); return { g: v.g, body: v.body, A: [{ up: v.armL }, { up: v.armR }], Lg: v.legs.map((l) => ({ th: l })), vox: true }; })() : buildFacet(L, style === 'facetTex');
+  const m = style === 'soft' ? buildLow(L) : style === 'voxel' ? (() => { const v = buildVoxel(L); const s = .7; v.g.scale.setScalar(s); return { g: v.g, body: v.body, A: [{ up: v.armL }, { up: v.armR }], Lg: v.legs.map((l) => ({ th: l })), vox: true }; })() : buildFacet(L, style === 'facetTex', heads);
   m.base = m.body.position.y; m.g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return m;
 }
@@ -206,6 +207,7 @@ stage.addEventListener('pointerup', (e) => { if (drag && drag.moved < 8 && drag.
 stage.addEventListener('wheel', (e) => { e.preventDefault(); camDist = Math.max(4, Math.min(22, camDist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
 function seg(id, fn) { $(id).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }; }
 seg('#style', (v) => { style = v; rebuild(); });
+seg('#ratio', (v) => { heads = +v; if (style.startsWith('facet')) rebuild(); });
 seg('#act', (v) => { forced = v; for (const a of actors) a.at = 0; });
 seg('#tod', setTod);
 seg('#gq', (v) => { GQ = +v; renderer.shadowMap.type = GQ ? THREE.VSMShadowMap : THREE.PCFShadowMap; sun.shadow.radius = GQ ? 5 : 1; sun.shadow.blurSamples = 10; RIM.value = GQ ? TOD[tod].rim : 0; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); resize(); });
@@ -246,7 +248,7 @@ function frame() {
   requestAnimationFrame(frame);
 }
 setTod('day'); rebuild(); resize(); requestAnimationFrame(frame);
-window.__pc = { style: (v) => { style = v; rebuild(); }, act: (v) => { forced = v; }, tod: setTod, yaw: (v) => { camYaw = v; }, dist: (v) => { camDist = v; }, fps: () => fpsTxt };
+window.__pc = { heads: (v) => { heads = v; rebuild(); }, style: (v) => { style = v; rebuild(); }, act: (v) => { forced = v; }, tod: setTod, yaw: (v) => { camYaw = v; }, dist: (v) => { camDist = v; }, fps: () => fpsTxt };
 </script>
 </body>
 </html>
