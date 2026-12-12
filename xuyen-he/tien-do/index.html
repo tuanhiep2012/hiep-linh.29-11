@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiến độ Bá Vương Xuyên Hè</title>
+<meta name="claude:search" content="Trang theo dõi tiến độ làm game Bá Vương Xuyên Hè, chia thành 8 giai đoạn từ kịch bản tới phát hành. Một con đường mùa hè với các trạm dừng cho thấy dự án đang ở đâu, bên dưới là danh sách việc của từng giai đoạn kèm đánh dấu xong. Giống một bảng lộ trình hay roadmap dự án.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e6,#1a1410);--ink:light-dark(#2a1d10,#f6ead2);--sky:light-dark(#ffb43a,#7a3f12);--road:#3a3430;--acc:#e8401c;--ok:#2f8f4e;--card:light-dark(#fffdf6,#251c15);--line:light-dark(#ecdcb8,#3d2f22);--mute:light-dark(#7a6248,#b9a283)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+.hero{background:var(--sky);padding:28px 16px 0;color:#2a1d10}
+:root[data-theme=dark] .hero,.hero{}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#f6ead2}}
+:root[data-theme=dark] .hero{color:#f6ead2}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+.sub{margin:8px 0 18px;max-width:70ch;font-size:17px}
+.stat{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px}
+.stat b{font:800 34px/1 "Baloo 2",sans-serif;display:block}
+.road{position:relative;background:var(--road);padding:46px 16px 30px;overflow-x:auto}
+.lane{position:absolute;left:0;right:0;top:50%;border-top:4px dashed #f3d36b;opacity:.7}
+.stops{position:relative;display:grid;grid-template-columns:repeat(8,minmax(92px,1fr));gap:8px;max-width:1240px;margin:0 auto;min-width:760px}
+.stop{text-align:center;color:#f6ead2;font-size:13px;position:relative}
+.dot{width:28px;height:28px;border-radius:50%;margin:0 auto 8px;background:#6d625a;border:3px solid #f6ead2;display:grid;place-items:center;font:800 13px "Baloo 2",sans-serif;color:#2a1d10}
+.stop.done .dot{background:var(--ok);color:#fff}
+.stop.now .dot{background:var(--acc);color:#fff;transform:scale(1.25)}
+.stop.now::before{content:"";position:absolute;left:50%;top:-40px;width:44px;height:26px;margin-left:-22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 26'%3E%3Ccircle cx='9' cy='19' r='6' fill='%23111'/%3E%3Ccircle cx='35' cy='19' r='6' fill='%23111'/%3E%3Cpath d='M9 18 L17 9 H27 L33 17 Z' fill='%23e8401c'/%3E%3Crect x='14' y='3' width='9' height='7' fill='%23ffd23a'/%3E%3Crect x='17' y='0' width='5' height='4' fill='%23ffe0b0'/%3E%3C/svg%3E")}
+main{padding:28px 16px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;max-width:1240px;margin:0 auto}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.ph.now{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.ph h2{font-size:24px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;margin:6px 0 4px;background:var(--line)}
+.ph.done .tag{background:var(--ok);color:#fff}.ph.now .tag{background:var(--acc);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 10px}.bar i{display:block;height:100%;background:var(--ok)}
+ul{list-style:none;padding:0;margin:0}
+li{padding:5px 0 5px 26px;position:relative;border-top:1px dashed var(--line);font-size:15px}
+li::before{content:"";position:absolute;left:2px;top:10px;width:14px;height:14px;border:2px solid var(--mute);border-radius:3px}
+li.x::before{background:var(--ok);border-color:var(--ok)}
+li.x{color:var(--mute)}
+.ok{font-size:14px;color:var(--mute);margin-top:8px}
+.rules{max-width:1240px;margin:28px auto 0;font-size:15px;color:var(--mute)}
+</style>
+</head>
+<body>
+<section class="hero"><div class="wrap">
+<h1>Bá Vương Xuyên Hè</h1>
+<p class="sub">Kịch bản đã xong. Bước tiếp theo là viết 4 tài liệu thiết kế, rồi làm 3 bản thử lõi: đánh nhau, lái xe, cắt cảnh.</p>
+<div class="stat" id="stat"></div>
+</div></section>
+<div class="road"><div class="lane"></div><div class="stops" id="stops"></div></div>
+<main><div class="grid" id="grid"></div>
+<p class="rules">Hết mỗi giai đoạn: bot test → bản chơi thử → bạn duyệt → mới sang giai đoạn sau. Nền: viết mới bằng Three.js, chia nhiều file, đăng bản chơi thử dạng artifact web. Luật game: Phong không cầm vũ khí · không tiền · không tàu hoả.</p></main>
+<script>
+{
+const P=[
+{n:"Kịch bản",d:[["Ý tưởng, nhân vật, 4 vùng, phản diện, công an",1],["Đường đi giữa các vùng, cắt cảnh",1],["Gameplay và quy mô trận",1],["Rà soát logic (18 điểm)",1]],ok:"Đã duyệt"},
+{n:"Thiết kế",d:[["GDD: điều khiển, chỉ số, hệ thống, giao diện, lưu game",0],["Bản đồ từng vùng + 4 quãng đường",0],["Hồ sơ nhân vật: ngoại hình voxel, chiêu, câu thoại",0],["Kịch bản thoại đầy đủ",0]],ok:"Duyệt: bạn đọc 4 tài liệu"},
+{n:"Nền móng + bản thử",d:[["Khung dự án chia module",0],["Bản thử đánh nhau + chiêu đôi",0],["Bản thử lái xe + đoàn xe",0],["Bản thử cắt cảnh camera động",0]],ok:"Duyệt: chơi thử 3 bản trên máy tính và điện thoại"},
+{n:"Phố + Chặng 1 Làng",d:[["Mở đầu ở phố: tỉ thí Khải, trà đá",0],["Đường 1",0],["Làng Bến Đò: 4 trận, Cai Lực",0],["Quý mến, manh mối, sửa xe, cắm trại",0],["Cắt cảnh, nhạc, lưu game",0]],ok:"Duyệt: chơi từ đầu tới rời làng"},
+{n:"Chặng 2 Bản Mây",d:[["Đường 2",0],["Đua đèo + tay đôi Sấm",0],["Chợ phiên, cầu treo, kho chè, rượt xe tải",0],["Mai, nhật ký ảnh; cắt cảnh, nhạc",0]],ok:"Duyệt: chơi tới rời núi"},
+{n:"Chặng 3 Bãi Gió",d:[["Đường 3",0],["Tay đôi Na, sửa thuyền ra khơi",0],["Cầu cảng ~80 người, Long xuất hiện",0],["Vựa cá, resort, Bà Tư Cảng 3 pha",0],["Trung uý Đức, gặp Tùng; cắt cảnh, nhạc",0]],ok:"Duyệt: chơi tới rời biển"},
+{n:"Chặng 4 Phố + kết",d:[["Đường 4",0],["Chợ đêm, văn phòng Khang, gọi viện binh",0],["Đại chiến khu trọ 150–200 người",0],["Toà nhà, Cả Hổ 3 pha",0],["Tập đoàn V, đoạn kết thăm 4 vùng",0]],ok:"Duyệt: chơi trọn game"},
+{n:"Đánh bóng",d:[["Cân bằng độ khó, quy mô trận",0],["Hiệu năng và điều khiển điện thoại",0],["Nhạc, tiếng động, nhật ký ảnh",0],["Bot chơi trọn game, sửa lỗi",0],["Phát hành chính thức",0]],ok:"Phát hành"}
+];
+const st=p=>{const k=p.d.filter(x=>x[1]).length;return k===p.d.length?"done":k?"now":"todo"};
+let cur=P.findIndex(p=>st(p)!=="done");if(cur<0)cur=P.length-1;
+const cls=(p,i)=>st(p)==="done"?"done":i===cur?"now":"";
+const all=P.flatMap(p=>p.d),dn=all.filter(x=>x[1]).length;
+document.getElementById("stat").innerHTML=`<div><b>GĐ ${cur}</b>đang làm: ${P[cur].n}</div><div><b>${P.filter(p=>st(p)==="done").length}/${P.length}</b>giai đoạn xong</div><div><b>${dn}/${all.length}</b>việc xong</div>`;
+document.getElementById("stops").innerHTML=P.map((p,i)=>`<div class="stop ${cls(p,i)}"><div class="dot">${i}</div>${p.n}</div>`).join("");
+document.getElementById("grid").innerHTML=P.map((p,i)=>{const k=p.d.filter(x=>x[1]).length,c=cls(p,i);return `<section class="ph ${c}"><h2>GĐ ${i} · ${p.n}</h2><span class="tag">${c==="done"?"Xong":c==="now"?"Đang làm":"Chưa bắt đầu"}</span><div class="bar"><i style="width:${Math.round(k/p.d.length*100)}%"></i></div><ul>${p.d.map(x=>`<li class="${x[1]?"x":""}">${x[0]}</li>`).join("")}</ul><p class="ok">${p.ok}</p></section>`}).join("");
+}
+</script>
+</body>
+</html>

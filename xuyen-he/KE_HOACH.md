@@ -1,0 +1,82 @@
+# BÁ VƯƠNG XUYÊN HÈ – Kế hoạch dự án
+
+**Cách làm đã chốt**
+- Nền: **viết mới sạch** bằng Three.js, chia nhiều file (ES modules), không dùng lại `game/game.js`. Có thể tham khảo lối đánh, đồ hoạ voxel và bot test của Bá Vương.
+- Phát hành: **artifact web** như Bá Vương. Mỗi giai đoạn đăng một bản chơi thử lên link riêng của Xuyên Hè.
+- Chia giai đoạn **theo chặng chơi được**. Hết mỗi giai đoạn: bot test → bản chơi thử → báo cáo → **bạn duyệt** → mới sang giai đoạn sau.
+- Âm thanh: **tự tạo bằng code** (WebAudio), mỗi vùng một giai điệu.
+- Theo dõi tiến độ: **trang tiến độ (artifact)**, cập nhật mỗi lần giao.
+- Luật game giữ nguyên: Phong không cầm vũ khí · không tiền · không tàu hoả · thầy cô gần như không can thiệp.
+
+---
+
+## GĐ 0 – Kịch bản *(xong)*
+- [x] Ý tưởng, nhân vật, 4 vùng, phản diện, công an, đường đi, cắt cảnh.
+- [x] Gameplay và quy mô trận.
+- [x] Rà soát logic (18 điểm).
+- Sản phẩm: `xuyen-he/KICH_BAN.md`.
+
+## GĐ 1 – Thiết kế (tài liệu, chưa code)
+- [ ] **GDD** – `xuyen-he/thiet-ke/GDD.md`: điều khiển (bàn phím + cảm ứng), chỉ số Phong/đồng đội/địch, thanh Ăn ý, chiêu đôi, đòn môi trường, cấp và chiêu học, Quý mến, xe (xăng, độ hỏng, phụ tùng), bảng manh mối, nhật ký ảnh, giao diện HUD và menu, lưu game, nút chất lượng đồ hoạ / độ đông.
+- [ ] **Bản đồ từng vùng** – `thiet-ke/BAN_DO.md`: sơ đồ mặt bằng Phố, Làng, Núi, Biển + 4 quãng đường; vị trí nhiệm vụ, trận, trạm dừng, cắt cảnh; kích thước (mét) để dựng voxel.
+- [ ] **Hồ sơ nhân vật** – `thiet-ke/NHAN_VAT.md`: ngoại hình voxel (màu áo, tóc, phụ kiện), tính cách, chỉ số, tài trong trận, chiêu đôi, câu ra sân, câu thoại trong trận; phản diện và công an.
+- [ ] **Kịch bản thoại đầy đủ** – `thiet-ke/THOAI.md`: toàn bộ thoại nhiệm vụ chính/phụ, dân, trò chuyện trên xe, đêm cắm trại, cắt cảnh.
+- **Duyệt:** bạn đọc 4 tài liệu, góp ý, mình sửa.
+
+## GĐ 2 – Nền móng + 3 bản thử lõi
+- [ ] Khung dự án: `xuyen-he/game/` – `index.html`, `src/core` (vòng lặp, input, lưu game), `src/render` (renderer, đồ hoạ 3 mức, hậu kỳ), `src/world` (dựng voxel, va chạm), `src/combat`, `src/ai`, `src/vehicle`, `src/cutscene`, `src/ui`, `src/audio`, `src/data` (nhân vật, thoại, trận), `test/` (bot).
+- [ ] **Bản thử đánh nhau + chiêu đôi:** sân trống, Phong + 2 bạn vs 20 lính; thanh Ăn ý, ảnh cắt cảnh chiêu đôi, đòn môi trường (đẩy vào vật, phá đè), lính phe mình yếu chỉ giữ tuyến.
+- [ ] **Bản thử lái xe + đoàn xe:** quãng đường ngắn; lái Wave, đoàn bám theo, thủng săm, hết xăng, trạm dừng, trò chuyện trên xe.
+- [ ] **Bản thử cắt cảnh camera động:** dựng cảnh "Rời phố" bằng công cụ cắt cảnh (camera bay, nhân vật diễn, hộp thoại, bỏ qua).
+- **Duyệt:** chơi thử 3 bản trên máy tính và điện thoại; chốt cảm giác đánh, lái, cắt cảnh.
+
+## GĐ 3 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò
+- [ ] Bản đồ phố mở đầu: nhà Phong, cổng Bách Khoa, sân bóng, quán trà đá, hẻm.
+- [ ] Tỉ thí Khải (trận hướng dẫn), cứu Quân, cảnh trà đá, nhập đoàn Khải.
+- [ ] Đường 1 (sự cố, quán nước đầu cầu, trò chuyện Phong – Khải).
+- [ ] Bản đồ Làng Bến Đò; Khoa, Hùng, Đại nhập đoàn; Tèo, Bà Sáu, Ông Bảy, anh Lành.
+- [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".
+- [ ] Hệ thống: Quý mến, bảng manh mối, sửa xe, đêm cắm trại, màn ra sân, chỉ số cuối trận.
+- [ ] Cắt cảnh: rời phố, đến làng, nhập đoàn ×4, phản diện 1, hồi tưởng 1 và 3, rời làng.
+- [ ] Nhạc phố + làng; lưu game.
+- **Duyệt:** chơi trọn từ đầu tới rời làng (~1–1,5 giờ chơi).
+
+## GĐ 4 – Đường 2 + Chặng 2 Bản Mây
+- [ ] Đường 2 (đèo, xe ba gác không leo nổi, tiệm sửa xe chân đèo).
+- [ ] Bản đồ Bản Mây: đèo, ruộng bậc thang, chợ phiên, đồi chè, cầu treo, kho chè.
+- [ ] Đua đèo + tay đôi Sấm; Mai (mở nhật ký ảnh), A Páo, Vy; Bảo dạy chiêu; chị Ban.
+- [ ] Trận: chợ phiên, giữ cầu treo qua đêm, kho chè + Hắc Sa, rượt xe tải đổ đèo.
+- [ ] Cắt cảnh: đến núi, nhập đoàn ×3, phản diện 2, đêm đồi chè (Mai), rời núi.
+- [ ] Nhạc núi.
+- **Duyệt:** chơi từ rời làng tới rời núi.
+
+## GĐ 5 – Đường 3 + Chặng 3 Bãi Gió
+- [ ] Đường 3 (đổ đèo nóng phanh, hết xăng đường cát, cây xăng ven biển).
+- [ ] Bản đồ Bãi Gió: bến cá, cầu cảng (triều lên), vựa cá, resort đang xây, trụ sở xã.
+- [ ] Minh, Hải nhập đoàn; tay đôi Na; sửa thuyền và ra khơi với ông Năm.
+- [ ] Trận: cầu cảng + Long xuất hiện (~80 người), vựa cá Sáu Lò, resort + Bà Tư Cảng 3 pha.
+- [ ] Trung uý Đức, gặp Tùng, đồng hồ 3 ngày.
+- [ ] Cắt cảnh: đến biển, Long tháo mũ, phản diện 3, hồi tưởng 2, đêm bãi biển (Long), rời biển.
+- [ ] Nhạc biển.
+- **Duyệt:** chơi từ rời núi tới rời biển.
+
+## GĐ 6 – Đường 4 + Chặng 4 Phố Bách Khoa + Đoạn kết
+- [ ] Đường 4 (mưa giông đêm, quán cơm bụi 24 giờ, Long gọi bố).
+- [ ] Bản đồ phố đầy đủ: khu trọ, chợ đêm, hẻm, văn phòng Khang, toà nhà đang xây.
+- [ ] Trang, Quân nhập đoàn; Tuấn (thuyết phục hoặc đánh); chú Toàn.
+- [ ] Đột nhập văn phòng Khang + rượt qua hẻm; cắt cảnh "Gọi viện binh".
+- [ ] **Đại chiến khu trọ** 150–200 người, 4 đợt viện binh theo Quý mến.
+- [ ] Toà nhà: Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha (mưa đêm).
+- [ ] Tập đoàn V, cha con nhà Long, Đức chở Tùng lên, đoạn kết thăm lại 4 vùng, ảnh cổng trường, tổng kết bảng đếm Phong – Khải.
+- **Duyệt:** chơi trọn game từ đầu tới cuối.
+
+## GĐ 7 – Đánh bóng & phát hành
+- [ ] Cân bằng độ khó, quy mô trận theo độ đông; thua là đánh lại.
+- [ ] Hiệu năng điện thoại (mặc định đồ hoạ Thấp), điều khiển cảm ứng.
+- [ ] Hoàn thiện nhạc và tiếng động; nhật ký ảnh đủ ~8 ảnh mỗi vùng.
+- [ ] Bot test chơi trọn game, sửa lỗi kẹt.
+- [ ] Bản phát hành chính thức trên artifact.
+
+---
+
+**Quy trình mỗi lần giao (như Bá Vương):** bot test → ghi `xuyen-he/BAN_GIAO.md` → commit/push → đăng bản chơi thử → cập nhật trang tiến độ → báo cáo tiếng Việt.
