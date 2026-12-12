@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bá Vương Xuyên Hè — Thử đồ hoạ low-poly</title>
+<meta name="claude:search" content="Bá Vương Xuyên Hè thử đồ hoạ low-poly nhân vật Phong Mai Cả Hổ so sánh voxel ánh sáng">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e6,#1a1410);--ink:light-dark(#2a1d10,#f6ead2);--card:light-dark(#fffdf6,#251c15);--line:light-dark(#ecdcb8,#3d2f22);--mute:light-dark(#7a6248,#b9a283)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:#ffb43a;color:#2a1d10;padding:20px 16px 16px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800}
+header p{margin:4px 0 0;max-width:80ch}
+main{padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;padding:7px 12px;font:600 14px "Be Vietnam Pro",sans-serif;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:#e8401c;color:#fff}
+.lab{font-size:13px;color:var(--mute)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;touch-action:none;cursor:grab;background:#e9c27a}
+.stage canvas{display:block;width:100%;height:100%}
+.names{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:space-around;pointer-events:none;font:700 15px "Baloo 2",sans-serif;color:#2a1d10}.names span{background:#fffdf6cc;padding:0 10px;border-radius:8px}
+.fps{position:absolute;right:10px;top:8px;font-size:12px;background:#fffdf6cc;color:#2a1d10;padding:2px 8px;border-radius:8px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card h2{font-size:19px;margin-bottom:4px}
+.card p{margin:0;font-size:14px}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Thử đồ hoạ: low-poly mềm</h1>
+<p>Ba nhân vật mẫu — Phong, Mai, Ông Cả Hổ — dựng lại bằng khối tròn low-poly, chất liệu riêng, bóng mềm, che khuất góc, ánh viền và bloom. Bật "So với voxel" để đặt bản cũ đứng cạnh. Kéo để xoay, lăn chuột để phóng to.</p>
+</div></header>
+<main class="wrap">
+  <div class="bar">
+    <span class="lab">Kiểu</span><span class="seg" id="kind"><button data-v="low" aria-pressed="true">Low-poly</button><button data-v="both">So với voxel</button><button data-v="vox">Voxel cũ</button></span>
+    <span class="lab">Đồ hoạ</span><span class="seg" id="gq"><button data-v="0">Thấp</button><button data-v="1">Vừa</button><button data-v="2" aria-pressed="true">Cao</button></span>
+    <span class="lab">Ánh sáng</span><span class="seg" id="tod"><button data-v="day" aria-pressed="true">Trưa</button><button data-v="dusk">Hoàng hôn</button><button data-v="night">Đêm</button></span>
+    <span class="lab">Tư thế</span><span class="seg" id="pose"><button data-v="0" aria-pressed="true">Đứng</button><button data-v="1">Thủ thế</button><button data-v="2">Chạy</button></span>
+  </div>
+  <div class="stage" id="stage"><div class="fps" id="fps"></div><div class="names" id="names"></div></div>
+  <div class="notes">
+    <div class="card"><h2>Hình khối</h2><p>Thân tiện tròn có vai, eo, bụng; tay chân có khuỷu, gối; bàn tay có ngón cái; mặt có tròng mắt, ánh mắt, mũi, tai. Cùng tham số hồ sơ (cao, ngang, kiểu tóc, phụ kiện) nên 43 người dựng được bằng cùng bộ.</p></div>
+    <div class="card"><h2>Chất liệu</h2><p>Vải nhám, da người mềm, da thuộc bóng (áo khoác, cà vạt), kim loại phản chiếu (máy ảnh của Mai, đồng hồ Cả Hổ), cao su đế giày.</p></div>
+    <div class="card"><h2>Ánh sáng & hậu kỳ</h2><p>Bóng mềm; che khuất góc (tối nhẹ ở nách, cổ, kẽ chân); ánh viền khi ngược nắng; bloom cho đèn đêm và mặt trời; tông màu phim. Mức Thấp tắt hết để điện thoại chạy nhẹ.</p></div>
+    <div class="card"><h2>Ba mức đồ hoạ</h2><p><b>Thấp</b>: không hậu kỳ, bóng cứng. <b>Vừa</b>: bóng mềm, ánh viền, bloom nhẹ. <b>Cao</b>: thêm che khuất góc, bloom đầy, siêu lấy mẫu chống răng cưa.</p></div>
+  </div>
+</main>
+<script src="chars-data.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { buildLow, makePost, RIM, mat as lowMat } from './lowpoly.js';
+import { buildVoxel, setVoxelMaterial } from './voxel.js';
+const $ = (s) => document.querySelector(s);
+const PICK = ['phong', 'mai', 'caho'].map((id) => CHARS.find((c) => c.id === id));
+const vmats = {};
+setVoxelMaterial((c) => vmats[c] ??= new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: .9 }));
+
+const stage = $('#stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true;
+stage.prepend(renderer.domElement);
+const post = makePost(renderer);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(28, 16 / 9, .1, 60);
+// môi trường cho phản chiếu (bầu trời dải màu)
+function skyTex(top, mid, bot) { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, top); g.addColorStop(.55, mid); g.addColorStop(1, bot); x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 24, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false }));
+scene.add(sky);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshStandardMaterial({ color: 0xd8b070, roughness: .95 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const hemi = new THREE.HemisphereLight(0xfff1d6, 0x8a6a3a, 1.1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 4, bottom: -2, near: .5, far: 30 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+scene.add(sun, sun.target);
+const back = new THREE.DirectionalLight(0xbcd4ff, 1.2); back.position.set(-3, 4, -6); scene.add(back);
+const lamp = new THREE.PointLight(0xffb060, 0, 8, 1.6); lamp.position.set(3.4, 2.4, -1.4); scene.add(lamp);
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(.08, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffd8a0 })); bulb.position.copy(lamp.position); scene.add(bulb);
+const post2 = new THREE.Mesh(new THREE.CylinderGeometry(.03, .04, 2.4, 8), new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: .5, metalness: .6 })); post2.position.set(3.4, 1.2, -1.4); post2.castShadow = true; scene.add(post2);
+const TOD = {
+  day: { rim: .4, sky: ['#7fb8e8', '#cfe3f0', '#f0dcb0'], sun: [0xfff4e0, 2.6], pos: [4, 7, 5], hemi: 1.1, back: 1.0, lamp: 0, exp: 1.05, ground: 0xd8b070 },
+  dusk: { rim: .6, sky: ['#3a4a8a', '#f08a5a', '#ffd08a'], sun: [0xffa060, 2.4], pos: [-5, 2.2, -4], hemi: .55, back: .3, lamp: 6, exp: 1.15, ground: 0xc89860 },
+  night: { rim: .18, sky: ['#05070f', '#141c38', '#2a2a40'], sun: [0x7a90d0, .55], pos: [3, 6, -4], hemi: .18, back: .25, lamp: 14, exp: 1.25, ground: 0x6a5a48 },
+};
+let tod = 'day', GQ = 2, kind = 'low', pose = 0;
+function setTod(k) {
+  tod = k; const T = TOD[k];
+  sky.material.map = skyTex(...T.sky); sky.material.needsUpdate = true;
+  sun.color.set(T.sun[0]); sun.intensity = T.sun[1]; sun.position.set(...T.pos);
+  hemi.intensity = T.hemi; back.intensity = T.back; lamp.intensity = T.lamp; bulb.visible = T.lamp > 0; renderer.toneMappingExposure = T.exp;
+  ground.material.color.set(T.ground); RIM.value = GQ ? T.rim : 0;
+  const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(5, 16, 8), new THREE.MeshBasicMaterial({ side: THREE.BackSide, map: sky.material.map })));
+  scene.environment = pmrem.fromScene(es, .04).texture; scene.environmentIntensity = k === 'night' ? .25 : .6;
+}
+const root = new THREE.Group(); scene.add(root);
+let models = [];
+function rebuild() {
+  for (const m of models) root.remove(m.g); models = [];
+  const list = [];
+  for (const c of PICK) { if (kind !== 'vox') list.push({ c, low: true }); if (kind !== 'low') list.push({ c, low: false }); }
+  const gap = kind === 'both' ? 1.0 : 1.35; let x = -(list.length - 1) * gap / 2;
+  if (kind === 'both') x = -(list.length - 1) * gap / 2;
+  list.forEach((e, i) => {
+    let m;
+    if (e.low) m = buildLow(e.c.look);
+    else { const v = buildVoxel(e.c.look); m = { g: v.g, body: v.body, A: [{ up: v.armL, lo: null }, { up: v.armR, lo: null }], Lg: v.legs.map((l) => ({ th: l, kn: null })), vox: true, base: v.body.position.y }; m.g.scale.setScalar(.84 * buildLow(e.c.look).top / v.top); m.g.traverse((o) => { if (o.isMesh) o.receiveShadow = true; }); }
+    m.g.position.x = x + (kind === 'both' && i % 2 ? -.12 : 0); x += gap + (kind === 'both' && i % 2 ? .35 : 0);
+    if (!m.base) m.base = m.body.position.y;
+    root.add(m.g); models.push(m);
+  });
+  const w = Math.abs(models[0].g.position.x) + .6;
+  dist = Math.max(5.2, w * 2.9);
+  $('#names').innerHTML = PICK.map((c) => `<span>${c.n}</span>`).join('');
+}
+function applyGQ() {
+  renderer.shadowMap.type = GQ ? THREE.VSMShadowMap : THREE.PCFShadowMap; renderer.shadowMap.needsUpdate = true;
+  sun.shadow.radius = GQ ? 6 : 1; sun.shadow.blurSamples = 12; RIM.value = GQ ? TOD[tod].rim : 0;
+  scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
+  resize();
+}
+function seg(id, fn) { $(id).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }; }
+seg('#kind', (v) => { kind = v; rebuild(); });
+seg('#gq', (v) => { GQ = +v; applyGQ(); });
+seg('#tod', (v) => setTod(v));
+seg('#pose', (v) => { pose = +v; });
+let rotY = 0, rotX = .1, dist = 6, drag = null;
+stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', (e) => { if (!drag) return; rotY += (e.clientX - drag.x) * .008; rotX = Math.max(-.1, Math.min(.7, rotX + (e.clientY - drag.y) * .005)); drag = { x: e.clientX, y: e.clientY }; });
+stage.addEventListener('pointerup', () => { drag = null; });
+stage.addEventListener('wheel', (e) => { e.preventDefault(); dist = Math.max(2, Math.min(16, dist * (1 + Math.sign(e.deltaY) * .08))); }, { passive: false });
+function resize() { const r = stage.getBoundingClientRect(); const pr = Math.min(2, devicePixelRatio) * (GQ === 0 ? .75 : 1); renderer.setPixelRatio(pr); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); post.size(r.width * pr, r.height * pr, GQ === 2 ? 1.5 : 1); }
+new ResizeObserver(resize).observe(stage);
+let last = performance.now(), t = 0; let fc = 0, ft = 0;
+function frame() {
+  const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+  cam.position.set(Math.sin(rotY) * dist * Math.cos(rotX), 1.0 + Math.sin(rotX) * dist, Math.cos(rotY) * dist * Math.cos(rotX)); cam.lookAt(0, .95, 0);
+  models.forEach((m, i) => {
+    const br = Math.sin(t * 2 + i) * .006; m.body.position.y = m.base + br;
+    const [L, R] = m.A, [l1, l2] = m.Lg, s = Math.sin(t * 9 + i);
+    const set = (o, x, z) => { if (o) { o.rotation.x = x; o.rotation.z = z; } };
+    if (pose === 0) { set(L.up, 0, m.vox ? .06 : -.2); set(R.up, 0, m.vox ? -.06 : .2); set(L.lo, -.15, 0); set(R.lo, -.15, 0); set(l1.th, 0, 0); set(l2.th, 0, 0); set(l1.kn, 0, 0); set(l2.kn, 0, 0); m.body.rotation.x = 0; }
+    if (pose === 1) { set(L.up, -.9, .35); set(R.up, -1.2, -.3); set(L.lo, -1.5, 0); set(R.lo, -1.3, 0); set(l1.th, -.35, 0); set(l2.th, .3, 0); set(l1.kn, .3, 0); set(l2.kn, .25, 0); m.body.rotation.x = .1; }
+    if (pose === 2) { set(L.up, s * .9, .12); set(R.up, -s * .9, -.12); set(L.lo, -1.1, 0); set(R.lo, -1.1, 0); set(l1.th, -s * .8, 0); set(l2.th, s * .8, 0); set(l1.kn, Math.max(0, s) * 1.1, 0); set(l2.kn, Math.max(0, -s) * 1.1, 0); m.body.rotation.x = .18; }
+  });
+  if (GQ === 0) renderer.render(scene, cam); else post.render(scene, cam, GQ === 2 ? 1 : 0, GQ === 2 ? 1 : .5);
+  fc++; ft += dt; if (ft > 1) { $('#fps').textContent = Math.round(fc / ft) + ' khung/giây'; fc = 0; ft = 0; }
+  requestAnimationFrame(frame);
+}
+setTod('day'); rebuild(); applyGQ(); requestAnimationFrame(frame);
+window.__thu = { set: (k, v) => ({ kind: () => { kind = v; rebuild(); }, gq: () => { GQ = v; applyGQ(); }, tod: () => setTod(v), pose: () => { pose = v; }, rot: () => { rotY = v; }, dist: () => { dist = v; } })[k]() };
+</script>
+</body>
+</html>
