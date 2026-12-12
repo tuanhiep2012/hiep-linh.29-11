@@ -31,6 +31,8 @@ function tex(color, kind) {
     if (kind === 'denim') d += i % 4 === 0 ? -.05 : 0;
     if (kind === 'hair') d = (i + j * 3) % 7 === 0 ? .07 : (i % 5 === 0 ? -.06 : 0);
     if (kind === 'leather' && j < 3) d += .07;
+    if (kind === 'wood') d += ((j * 3 + (i >> 2) * 5) % 7 === 0 ? -.08 : 0) + (i % 8 === 0 ? -.04 : 0);   // thớ gỗ
+    if (kind === 'straw') d += ((i * 7 + j * 3) % 5 === 0 ? .09 : (i + j) % 4 === 0 ? -.07 : 0);       // rơm, mây tre
     x.fillStyle = sh(color, d); x.fillRect(i, j, 1, 1);
   }
   const t = new THREE.CanvasTexture(cv); t.magFilter = t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -297,3 +299,6 @@ export function buildPaint(L) {
   if (L.skirt) add(cyl(.2 * w, .3 * w, .38, 7), mat(L.skirt === true ? L.pants : L.skirt), body, 0, -.1);
   return { g, body, head, A, Lg, lean: L.old ? .24 : 0, top: legLen + .14 + torH + .52 * HS };
 }
+
+// bộ dụng cụ dùng chung cho mô hình vật dụng (cùng chất liệu, cùng mặt cắt với nhân vật)
+export const KIT = { THREE, mat, add, box, cyl, chunk, dk, sh, hex, F };

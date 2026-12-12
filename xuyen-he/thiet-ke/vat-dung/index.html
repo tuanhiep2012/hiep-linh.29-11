@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bá Vương Xuyên Hè — Bộ vật dụng</title>
+<meta name="claude:search" content="Bá Vương Xuyên Hè bộ vật dụng low-poly tranh vẽ 3D xe Wave Dream ba gác mô tô thuyền vật trong trận đồ trong túi bày trí cảnh">
+<!-- Trang đăng kèm: painted.js, lowpoly.js, chars-data.js (từ ../nhan-vat) và three.module.js, three.core.js (từ game/lib), cùng thư mục với trang. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e6,#1a1410);--ink:light-dark(#2a1d10,#f6ead2);--card:light-dark(#fffdf6,#251c15);--line:light-dark(#ecdcb8,#3d2f22);--mute:light-dark(#7a6248,#b9a283);--acc:#e8401c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+header{background:#ffb43a;color:#2a1d10;padding:20px 16px 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800}
+header p{margin:4px 0 12px;max-width:80ch}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:600 15px "Be Vietnam Pro",sans-serif;border:0;border-radius:10px 10px 0 0;padding:9px 14px;background:#ffd27a;color:#2a1d10;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:16px}
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(280px,380px);gap:16px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.list{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto}
+.list li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.list li:hover{background:light-dark(#fff1cf,#33261b)}
+.list li[aria-current=true]{background:light-dark(#ffe2a6,#4a3520);font-weight:600}
+.list li.all{font-weight:600;color:var(--acc)}
+.list small{color:var(--mute);margin-left:auto;font-size:12px;white-space:nowrap}
+.stage{position:relative;aspect-ratio:4/3;max-height:640px;width:100%;border-radius:14px;overflow:hidden;background:linear-gradient(#ffe3a8,#f6c66e 70%,#d9a24a);touch-action:none;cursor:grab}
+.stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#2a1d10aa}
+.tools{position:absolute;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tools button{border:0;border-radius:8px;padding:5px 10px;font:600 13px "Be Vietnam Pro",sans-serif;background:#fffdf6dd;color:#2a1d10;cursor:pointer}
+.info h2{font-size:26px}
+.info .sub{color:var(--mute);margin:2px 0 8px}
+.info h3{font-size:17px;margin:12px 0 2px}
+.info p{margin:0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--line);margin:0 4px 4px 0}
+.tag.day{background:#ffd27a;color:#2a1d10}.tag.do{background:#e8501c;color:#fff}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Bộ vật dụng</h1>
+<p>Bá Vương Xuyên Hè · GĐ1. Xe, vật trong trận, đồ trong túi và đồ bày cảnh, dựng cùng kiểu low-poly tranh vẽ với nhân vật (tô bóng 3 bậc, texture vẽ tay, bảng 32 màu). Kích thước theo mét; bật "So với Phong" để xem tỉ lệ.</p>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+<main class="wrap"><div class="grid">
+  <div class="card"><ul class="list" id="list"></ul></div>
+  <div><div class="stage" id="stage"><div class="tools"><button id="cmp" title="Đồ trong túi luôn xem riêng">So với Phong: bật</button><button id="spin">Tự xoay: bật</button></div><div class="hint">Kéo để xoay · lăn chuột để gần / xa</div></div></div>
+  <div class="card info" id="info"></div>
+</div></main>
+<script src="chars-data.js"></script>
+<script src="props-data.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { buildPaint } from './painted.js';
+import { RIM } from './lowpoly.js';
+import { buildProp, S } from './props.js';
+RIM.value = .22;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const TACT = { day: ['day', 'Đẩy vào'], do: ['do', 'Đá đổ'] };
+
+const stage = $('#stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(30, 1, .02, 400);
+scene.add(new THREE.HemisphereLight(0xfff4dc, 0x8a6a3a, 1.3));
+const sun = new THREE.DirectionalLight(0xfff0dc, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); scene.add(sun, sun.target);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshLambertMaterial({ color: 0xd9a24a }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const root = new THREE.Group(); scene.add(root);
+
+let rotY = .7, rotX = .32, dist = 6, spin = true, cmp = true, focus = new THREE.Vector3(0, 1, 0), drag = null, phong = null;
+stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; });
+stage.addEventListener('pointermove', (e) => { if (!drag) return; rotY += (e.clientX - drag.x) * .01; rotX = Math.max(-.1, Math.min(1.3, rotX + (e.clientY - drag.y) * .006)); drag = { x: e.clientX, y: e.clientY }; });
+stage.addEventListener('pointerup', () => { drag = null; stage.style.cursor = ''; });
+stage.addEventListener('wheel', (e) => { e.preventDefault(); dist = Math.max(.3, Math.min(120, dist * (1 + Math.sign(e.deltaY) * .1))); }, { passive: false });
+$('#spin').onclick = () => { spin = !spin; $('#spin').textContent = 'Tự xoay: ' + (spin ? 'bật' : 'tắt'); };
+$('#cmp').onclick = () => { cmp = !cmp; $('#cmp').textContent = 'So với Phong: ' + (cmp ? 'bật' : 'tắt'); render(); };
+function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage);
+
+function frameTo(w, h, d) {          // khung hình vừa vật (rộng w, cao h, sâu d)
+  const r = Math.max(w * .45, h * .72, d * .35, .12);
+  dist = r / Math.tan(cam.fov * Math.PI / 360) * 1.25; focus.set(0, h * .45, 0);
+  const sc = Math.max(4, w, h, d) * 1.3; Object.assign(sun.shadow.camera, { left: -sc, right: sc, top: sc, bottom: -sc, near: .1, far: sc * 6 }); sun.shadow.camera.updateProjectionMatrix();
+  sun.position.set(sc * .8, sc * 1.6, sc); sun.shadow.bias = -.0005;
+}
+function addPhong(x) { if (!phong) phong = CHARS.find((c) => c.id === 'phong'); const m = buildPaint(phong.look); m.g.position.x = x; root.add(m.g); return m; }
+function clear() { root.clear(); }
+function showOne(p) {
+  clear();
+  const m = buildProp(p.id); root.add(m.g);
+  let w = m.size.x, h = m.h, d = m.size.z;
+  if (cmp && p.g !== 'tui') { const ph = addPhong(-(m.size.x / 2 + .55)); m.g.position.x = .25; w = m.size.x + 1.3; h = Math.max(h, ph.top); }
+  root.position.set(0, 0, 0);
+  frameTo(w, h, d);
+}
+function showAll(gid) {
+  clear();
+  const items = PROPS.filter((p) => p.g === gid), ms = items.map((p) => { const m = buildProp(p.id); if (gid === 'xe') { m.g.rotation.y = Math.PI / 2; m.size.set(m.size.z, m.size.y, m.size.x); } return m; });
+  // xếp theo hàng: mỗi món chiếm đúng bề rộng của nó, xuống hàng khi quá rộng
+  const gap = gid === 'tui' ? .12 : .5, area = ms.reduce((a, m) => a + (m.size.x + gap) * (m.size.z + gap), 0), rowW = Math.sqrt(area) * 1.7;
+  const rows = [[]]; let x = 0;
+  for (const m of ms) { if (x + m.size.x > rowW && rows.at(-1).length) { rows.push([]); x = 0; } rows.at(-1).push(m); x += m.size.x + gap; }
+  let z = 0, maxH = 0, W = 0;
+  for (const r of rows) {
+    const rw = r.reduce((a, m) => a + m.size.x + gap, -gap), rd = Math.max(...r.map((m) => m.size.z)); let cx = -rw / 2; W = Math.max(W, rw);
+    for (const m of r) { m.g.position.set(cx + m.size.x / 2, 0, z - rd / 2); cx += m.size.x + gap; root.add(m.g); maxH = Math.max(maxH, m.h); }
+    z -= rd + gap;
+  }
+  if (cmp && gid !== 'tui') addPhong(-W / 2 - .6).g.position.z = -(rows[0].length ? Math.max(...rows[0].map((m) => m.size.z)) / 2 : 0);
+  root.position.z = -z / 2;
+  frameTo(W + (cmp && gid !== 'tui' ? 1.4 : 0), maxH, -z);
+  rotY = 0; rotX = .5;
+}
+
+let last = performance.now(), t = 0;
+function frame() {
+  const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+  if (spin && !drag) rotY += dt * .35;
+  cam.position.set(focus.x + Math.sin(rotY) * dist * Math.cos(rotX), focus.y + Math.sin(rotX) * dist, focus.z + Math.cos(rotY) * dist * Math.cos(rotX));
+  cam.lookAt(focus);
+  renderer.render(scene, cam); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------- giao diện ----------
+let tab = PROP_GROUPS[0].id, cur = 'all';
+$('#tabs').innerHTML = PROP_GROUPS.map((g) => `<button role="tab" data-k="${g.id}">${esc(g.n)} <small>(${PROPS.filter((p) => p.g === g.id).length})</small></button>`).join('');
+$('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; cur = 'all'; render(); } };
+$('#list').onclick = (e) => { const li = e.target.closest('li'); if (li) { cur = li.dataset.id; render(); } };
+function render() {
+  for (const b of $('#tabs').children) b.setAttribute('aria-selected', b.dataset.k === tab);
+  const G = PROP_GROUPS.find((g) => g.id === tab), items = PROPS.filter((p) => p.g === tab);
+  $('#list').innerHTML = `<li class="all" data-id="all" aria-current="${cur === 'all'}">▶ Xem cả nhóm</li>` + items.map((p) => `<li data-id="${p.id}" aria-current="${cur === p.id}">${esc(p.n)}${p.t ? `<small>${TACT[p.t][1]}</small>` : ''}</li>`).join('');
+  if (cur === 'all') {
+    showAll(tab);
+    $('#info').innerHTML = `<h2>${esc(G.n)}</h2><p class="sub">${items.length} món</p><p>${esc(G.d)}</p>` + (tab === 'tran' ? '<h3>Cách dùng trong trận</h3><p><span class="tag day">Đẩy vào</span> đòn đẩy trúng địch gần vật → địch đập vào, ×1,5 sát thương, nằm 2 giây.</p><p><span class="tag do">Đá đổ</span> Phong đá vật → đè mọi địch trong vùng rơi, 40 sát thương.</p>' : '') + '<h3>Chọn một món ở danh sách để xem riêng.</h3>';
+  } else {
+    const p = PROPS.find((x) => x.id === cur); showOne(p);
+    $('#info').innerHTML = `<h2>${esc(p.n)}</h2><p class="sub">${esc(G.n)} · ${esc(p.o)}</p>${p.t ? `<span class="tag ${TACT[p.t][0]}">${TACT[p.t][1]}</span>` : ''}<h3>Dùng làm gì</h3><p>${esc(p.u)}</p><h3>Tạo hình</h3><p>${esc(p.d)}</p>`;
+  }
+}
+render();
+window.__vd = { tab: (k, id = 'all') => { tab = k; cur = id; render(); }, cmp: (v) => { cmp = v; render(); }, spin: (v) => { spin = v; }, rot: (y, x) => { rotY = y; if (x !== undefined) rotX = x; }, zoom: (k) => { dist *= k; } };
+</script>
+</body>
+</html>
