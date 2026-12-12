@@ -69,8 +69,8 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GROUPS = [...new Set(CHARS.map((c) => c.g))];
 const TABS = [['line', 'Xếp hàng đoàn chính'], ...GROUPS.map((g) => [g, g]), ['extra', 'Vai phụ']];
-const LAYER = { tied:'áo buộc hông', backpack:'ba lô / gùi', sling:'túi tote', pouch:'túi đeo hông', shoulder:'khăn vắt vai', sash:'thắt lưng vải', hood:'mũ áo trùm', vestover:'áo phản quang', gloves:'găng tay', kneepad:'băng gối', boots:'ủng', rolled:'xắn ống quần', flip:'dép tông', pocketsq:'khăn cài túi ngực', pen:'bút cài túi' };
-const ACC = { glasses:'kính', cam:'máy ảnh', scarf:'khăn quàng', cap:'mũ lưỡi trai', nonla:'nón lá', towel:'khăn vắt vai', bag:'túi', apron:'tạp dề', beard:'râu', mustache:'ria', scar:'sẹo', chain:'dây chuyền', watch:'đồng hồ', wrist:'băng cổ tay', tie:'cà vạt', helmet:'mũ bảo hộ', goggles:'kính bảo hộ', belly:'bụng to', band:'băng trán', badge:'phù hiệu' };
+const LAYER = { untuck:'áo bỏ ngoài', drape:'áo khoác vắt vai', tied:'áo buộc hông', backpack:'ba lô / gùi', sling:'túi tote', pouch:'túi đeo hông', shoulder:'khăn vắt vai', sash:'thắt lưng vải', hood:'mũ áo trùm', vestover:'áo phản quang', gloves:'găng tay', kneepad:'băng gối', boots:'ủng', rolled:'xắn ống quần', flip:'dép tông', pocketsq:'khăn cài túi ngực', pen:'bút cài túi' };
+const ACC = { ring:'nhẫn', glasses:'kính', cam:'máy ảnh', scarf:'khăn quàng', cap:'mũ lưỡi trai', nonla:'nón lá', towel:'khăn vắt vai', bag:'túi', apron:'tạp dề', beard:'râu', mustache:'ria', scar:'sẹo', chain:'dây chuyền', watch:'đồng hồ', wrist:'băng cổ tay', tie:'cà vạt', helmet:'mũ bảo hộ', goggles:'kính bảo hộ', belly:'bụng to', band:'băng trán', badge:'phù hiệu' };
 
 // ---------- three ----------
 const stage = $('#stage');

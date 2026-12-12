@@ -52,7 +52,7 @@
 | Mai  | Xanh biển | cao ×0.94, ngang ×0.9 | máy ảnh, mũ lưỡi trai | túi đeo hông (Kaki) |
 | A Páo "Sơn Dương" | Chàm | cao ×0.88, ngang ×0.85 | khăn quàng, túi | thắt lưng vải (Đỏ Bá Vương), ba lô / gùi (Nâu da) |
 | Vy "Gió" | Xanh lá | cao ×0.97, ngang ×0.82 | băng trán | ba lô / gùi (Hồng), xắn ống quần |
-| Long "Hắc Long" | Đen | cao ×1.12, ngang ×1.05 | mũ bảo hộ / bảo hiểm, sẹo | găng tay (Đen) |
+| Long "Hắc Long" | Đen | cao ×1.12, ngang ×1.02 | sẹo, dây chuyền | undefined, undefined (Đen) |
 | Hải "Cá Đuối" | Cam đỏ | cao ×1, ngang ×1 | khăn vắt vai, băng cổ tay | dép tông |
 | Minh "Máy Tính" | Navy | cao ×0.98, ngang ×0.92 | kính, thẻ / phù hiệu | ba lô / gùi (Navy) |
 | Trang "Lớp Trưởng" | Tím nhạt | cao ×0.96, ngang ×0.92 | kính, đồng hồ | túi tote (Nâu da) |
@@ -306,9 +306,9 @@ Cảnh riêng: Đường 3: hỏi Phong học ngành gì · Đường 3: chạy 
 **19 tuổi · Phố · nhập đoàn: Chặng 3 (4.4)**  
 Trùm trường cũ THPT Hắc Long, bị Phong hạ ở sân thượng. Con trai Chủ tịch Tập đoàn V, bỏ nhà đi ba tháng.
 
-**Ngoại hình.** Cao nhất đoàn trẻ. Tóc đen dài ngang vai. Áo khoác da đen, áo trong đỏ rượu, quần đen, bốt. Sẹo mờ trên lông mày. Mũ bảo hiểm fullface cầm tay. Mô tô đen.  
-Khung: cao ×1.12, ngang ×1.05 · tóc dài · áo jacket · phụ kiện: mũ bảo hộ / bảo hiểm, sẹo, dây chuyền · đồ nhận diện: găng tay (Đen)  
-Bảng màu: Da Da hồng · Tóc Đen · Áo Đỏ sẫm · Khoác Đen · Quần Đen · Giày Đen · mũ bảo hộ / bảo hiểm Đen
+**Ngoại hình.** Cao nhất đoàn trẻ, kiểu công tử nổi loạn. Tóc đen dài vuốt ngược, đuôi chấm vai, trán lộ. Sơ mi đỏ rượu bỏ ngoài quần, áo khoác da đen vắt một bên vai. Quần âu đen, giày da đen. Dây chuyền, nhẫn, đồng hồ bạc. Sẹo mờ trên lông mày. Mũ bảo hiểm fullface móc ở mô tô đen.  
+Khung: cao ×1.12, ngang ×1.02 · tóc undefined · áo shirt · phụ kiện: sẹo, dây chuyền, , đồng hồ · đồ nhận diện: undefined, undefined (Đen)  
+Bảng màu: Da Da hồng · Tóc Đen · Áo Đỏ sẫm · Quần Đen · Giày Đen · dây chuyền Tóc bạc · undefined Tóc bạc · đồng hồ Tóc bạc
 
 **Tính cách.** Lạnh, kiêu, ít nói, nhưng trọng nghĩa. Ngại thừa nhận mình quan tâm ("Ngại ra mặt"). Mâu thuẫn với bố.
 
