@@ -162,7 +162,7 @@ const MAPS = {
       { t: 'C', x: 60, z: 92, n: 'Long trên đê', k: 'Cảnh 4.4' },
       { t: 'N', x: 112, z: 90, n: 'Quán bánh căn Cô Út', k: 'Cảnh 4.5' },
       { t: 'F', x: 92, z: 78, n: 'Vựa cá – Sáu Lò lộ mặt (11 vs 30)', k: 'Cảnh 4.5' },
-      { t: 'I', x: 50, z: 24, n: 'Trụ sở xã – Trung uý Đức, gặp Tùng', k: 'Cảnh 4.5b, 4.7' },
+      { t: 'I', x: 50, z: 24, n: 'Trụ sở xã – Trung uý Đức, gặp Tùng · màn 5.5b đội Thạch giữ Tùng', k: 'Cảnh 4.5b, 4.7, 5.5b' },
       { t: 'S', x: 34, z: 32, n: 'Trạm y tế xã Bãi Gió – chị Thơm (hồi máu cả đoàn, 1 lần/ngày)', k: '"Dòng rút trước resort"' },
       { t: 'Q', x: 160, z: 126, n: 'Bãi tắm trước resort – dòng rút, Hải cứu thằng Bin', k: '"Dòng rút trước resort"' },
       { t: 'B', x: 160, z: 40, n: 'Resort – Bà Tư Cảng 3 pha', k: 'Cảnh 4.6' },

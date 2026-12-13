@@ -105,7 +105,7 @@ Câu cửa miệng: "Tao đánh không lại bọn nó. Nhưng tao đứng đây
 
 | Chỉ số cấp 1 | Tài trong trận | Chiêu đôi | Kiểu AI | Đi đường |
 |---|---|---|---|---|
-| Không vào trận | Không vào trận (bị giữ suốt game). Ở đoạn kết đi cùng đoàn, ngồi sau xe Phong. | — | — | Ngồi sau Phong ở đoạn kết, chụp ảnh từng vùng. |
+| Không vào trận | Không vào trận (bị giữ suốt game). Riêng màn 5.5b đứng giữ khung cửa phòng tạm giữ (tự động). Ở đoạn kết đi cùng đoàn, ngồi sau xe Phong. | — | — | Ngồi sau Phong ở đoạn kết, chụp ảnh từng vùng. |
 
 **Quan hệ.** Phong – bạn thân · Trung uý Đức – người giữ rồi thả, chở lên phố · Cả Hổ – kẻ đổ oan
 
@@ -656,9 +656,15 @@ Câu: "Đỗ rồi thì hè này nghỉ cho đàng hoàng, đừng có đánh nh
 
 ### Bố Long
 
-Phố — Chủ tịch Tập đoàn V. Xử lý pháp lý ở 5.7, mở rộng Quỹ học bổng V.  
+Phố — Chủ tịch Tập đoàn V. Sau cuộc gọi của Long (Đường 4) cử đội bảo vệ của đội trưởng Thạch ra Bãi Gió canh Tùng. Xử lý pháp lý ở 5.7, cho đội Thạch đón Tùng về phố, mở rộng Quỹ học bổng V.  
 Ngoại hình: Tóc hoa râm, vest xanh đen, cà vạt xanh, dáng thẳng như Long. · Bảng màu: Da Da hồng · Tóc Xám bạc · Áo Kem · Khoác Đen · Quần Đen · Giày Đen · cà vạt Navy  
 Câu: "Bố sai khi chỉ nhìn con là đứa phá phách."
+
+### Đội trưởng Thạch
+
+Phố (Tập đoàn V) — Đội trưởng bảo vệ Tập đoàn V. Bố Long cử ra Bãi Gió canh Tùng từ hôm Long gọi điện (Đường 4). Màn chơi ngắn 5.5b: người chơi điều khiển Thạch giữ cửa phòng tạm giữ cùng Đức. 5.7b đưa Tùng và Đức về phố.  
+Ngoại hình: Đồng phục xanh lam đậm, ngực thêu chữ V trắng nhỏ, đầu đinh, tai đeo bộ đàm, găng tay đen. Đánh tay không: khoá tay, quật ngã. · Bảng màu: Da Da bánh mật · Tóc Đen · Áo ? · Quần ? · Giày Đen  
+Câu: "Tập đoàn V. Ở đây có người chủ tịch dặn đưa về nguyên vẹn." · "Đêm nay xong thật. Không phải cho các anh." · "Việc của đội."
 
 ### Chị Nga
 

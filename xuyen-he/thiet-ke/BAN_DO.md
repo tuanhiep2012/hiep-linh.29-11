@@ -324,7 +324,7 @@ Làng chài ven biển. Đường vào từ phía bắc, làng chài và trụ s
 | Cắt cảnh | 60 | 92 | Long trên đê | Cảnh 4.4 |
 | Nhân vật | 112 | 90 | Quán bánh căn Cô Út | Cảnh 4.5 |
 | Trận | 92 | 78 | Vựa cá – Sáu Lò lộ mặt (11 vs 30) | Cảnh 4.5 |
-| Vào trong | 50 | 24 | Trụ sở xã – Trung uý Đức, gặp Tùng | Cảnh 4.5b, 4.7 |
+| Vào trong | 50 | 24 | Trụ sở xã – Trung uý Đức, gặp Tùng · màn 5.5b đội Thạch giữ Tùng | Cảnh 4.5b, 4.7, 5.5b |
 | Trạm / nghỉ | 34 | 32 | Trạm y tế xã Bãi Gió – chị Thơm (hồi máu cả đoàn, 1 lần/ngày) | "Dòng rút trước resort" |
 | Nhiệm vụ | 160 | 126 | Bãi tắm trước resort – dòng rút, Hải cứu thằng Bin | "Dòng rút trước resort" |
 | Trùm | 160 | 40 | Resort – Bà Tư Cảng 3 pha | Cảnh 4.6 |

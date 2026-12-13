@@ -431,7 +431,7 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 
 - **Sự cố:** mưa giông đêm trên quốc lộ, cả đoàn trú dưới mái trạm cân · xe ga Minh tuột dây curoa → Hùng sửa · Long rồ ga chạy trước rồi phải quay lại vì lạc.
 - **Trạm dừng:** *Quán cơm bụi 24 giờ* – chủ quán đổi một mâm cơm lấy chè Bản Mây và cá khô; cả đoàn **góp đồ trong túi** (xôi Bà Sáu còn sót, cơm lam, bánh căn Cô Út) bày thêm vào mâm, 11 người ăn chung. Nhận **gạo và cá khô Ông Năm gửi** cho trận cuối. (Cảnh lắng: cả đoàn đếm lại 3 mảnh bằng chứng đã có.)
-- **Trò chuyện trên xe:** Phong – Long (vì sao Long bỏ nhà đi; cuối cuộc nói chuyện Long dừng xe bên đường, **gọi điện cho bố** lần đầu sau ba tháng: *"Bố. Con cần bố giúp một việc. Việc tử tế."*); Phong – Hải (Hải sợ lên phố); Phong – Minh (Minh kể kế hoạch đột nhập); Phong – Khải (bảng đếm đang sát nút). *(Thoại đầy đủ: `THOAI.md` Phần 4.)*
+- **Trò chuyện trên xe:** Phong – Long (vì sao Long bỏ nhà đi; cuối cuộc nói chuyện Long dừng xe bên đường, **gọi điện cho bố** lần đầu sau ba tháng: *"Bố. Con cần bố giúp một việc. Việc tử tế."* – Long kể cả chuyện Tùng là nhân chứng đang bị giữ ở Bãi Gió; bố Long cử **đội bảo vệ tập đoàn** (đội trưởng **Thạch**) ra canh Tùng); Phong – Hải (Hải sợ lên phố); Phong – Minh (Minh kể kế hoạch đột nhập); Phong – Khải (bảng đếm đang sát nút). *(Thoại đầy đủ: `THOAI.md` Phần 4.)*
 
 ### 🎬 CS – Về lại phố
 *Ánh đèn phố từ xa. Đoàn xe đi qua cổng Bách Khoa lúc nửa đêm. Đầu hẻm khu trọ: một chiếc máy xúc đậu sẵn, giấy "GIẢI TOẢ" dán kín tường. Phong tắt máy.*
@@ -500,6 +500,9 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 > **Long:** Đến sáng thì hắn đốt sạch két rồi.
 > **Phong:** Thì tụi em giữ hắn tới sáng.
 
+### Cảnh 5.5b – Cùng đêm, Bãi Gió *(màn chơi ngắn)*
+Cả Hổ cho người cầm **giấy chuyển lên huyện giả** ra đón Tùng khỏi xã (Phong nghe lén được kế hoạch ở 5.4, Long nhắn bố). Đức không nhận giấy; đám áo đen xông vào. **Người chơi điều khiển đội trưởng Thạch** (bảo vệ Tập đoàn V, đánh tay không) cùng Đức giữ cửa phòng tạm giữ ~3 phút; Tùng đứng giữ khung cửa: *"Tao đánh không lại bọn mày. Nhưng tao đứng đây."* Tùng an toàn, vẫn ở đồn chờ giấy tờ. Bố Long nhắn Long: "Bạn của con ở Bãi Gió an toàn." Ở trận cuối, Cả Hổ nhận tin hỏng việc giữa pha 2.
+
 ### Cảnh 5.6 – Trận cuối: Ông Cả Hổ *(toà nhà đang xây)*
 - Phong + Long lên từng tầng giàn giáo; cả đoàn chặn cầu thang bên dưới. Chú Toàn: "Chú không vào được… Không ai ra đứng canh cửa sau toà nhà nhé!"
 - **Bò Tót** (tầng giữa) → **Luật sư Khang** cố mang két chạy (rượt đuổi) → **Ông Cả Hổ** (sân thượng, 3 pha):
@@ -521,11 +524,11 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 > **Bố Long:** Được.
 
 - Ông Cả Hổ và tay chân bị bắt; giấy tờ giả bị huỷ.
-- **Tùng được giải oan**: sáng đó chú Toàn chụp hoá đơn máy ảnh trong két gửi cho Trung uý Đức lúc đồng hồ 3 ngày còn ba tiếng – máy là của Tùng. Đức huỷ đơn tố cáo, thả Tùng và tự lái xe chở Tùng lên phố.
-- Sau 5.7: cả phố bóc giấy giải toả, gỡ băng rôn; biển "ĐẤT VÀNG TOWER" bị **phủ bạt xanh**; máy xúc bị kéo đi. Tập đoàn V ở Phố chỉ xuất hiện qua cảnh này và bảng Quỹ học bổng – không thêm bia.
+- **Tùng được giải oan**: sáng đó chú Toàn chụp hoá đơn máy ảnh trong két gửi cho Trung uý Đức lúc đồng hồ 3 ngày còn ba tiếng – máy là của Tùng. Đức huỷ đơn tố cáo, thả Tùng; bố Long cho **đội Thạch đón Tùng về phố**, Đức đi cùng xe để làm đủ thủ tục.
+- Sau 5.7: cả phố bóc giấy giải toả, gỡ băng rôn; biển "ĐẤT VÀNG TOWER" bị **phủ bạt xanh**; máy xúc bị kéo đi. Tập đoàn V ở Phố chỉ xuất hiện qua cảnh này, hai xe bảo vệ đưa Tùng về (5.7b) và bảng Quỹ học bổng – không thêm bia.
 
 ### Cảnh 5.7b – Chiều tối cùng ngày, đầu hẻm khu trọ
-*Một chiếc xe công an xã đỗ đầu hẻm, bụi đường bám đầy.*
+*Hai chiếc xe bảy chỗ xanh lam của đội bảo vệ Tập đoàn V đỗ đầu hẻm, bụi đường bám đầy. Đức bước xuống từ ghế phụ.*
 > **Đức** *(mở cửa xe cho Tùng)*: Chạy 8 tiếng. Tin nhắn chú Toàn tới máy tao lúc đồng hồ còn đúng ba tiếng. Chúng mày làm tao toát mồ hôi.
 > **Phong:** Anh không định bắt bọn em vì đánh nhau à?
 > **Đức:** Đánh đúng người thì tao ghi là "hỗ trợ bắt giữ". *(quay đi)* Lần sau đánh nhẹ tay thôi, viết biên bản mỏi tay lắm.
