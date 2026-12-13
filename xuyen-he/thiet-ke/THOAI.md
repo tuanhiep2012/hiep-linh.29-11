@@ -1008,7 +1008,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 > **Phong:** Bọn tao giúp tìm.
 > **Vy** *(quay phắt lại)*: …Phong? Phong 11D?! Cậu làm gì ở đây?
 > **Phong:** Vy 10C.
-> **Vy:** Giờ hết lớp 11 rồi nhé, đừng gọi 10C nữa. *(nhìn cả đoàn)* Khoa Kính, anh Đại 12C, anh Bảo… Cả trường mình lên núi à?
+> **Vy:** Giờ hết lớp 11 rồi nhé, đừng gọi 10C nữa. *(nhìn cả đoàn)* Anh Khoa Kính, anh Đại 12C, anh Bảo… Cả trường mình lên núi à?
 > **Đại:** Tao ra trường rồi. Không tính.
 > **Vy:** Thôi, chuyện cũ để sau! Chia nhau ra! Đứa nào thấy trẻ thì gọi to, đừng đuổi, chúng nó chạy tiếp đấy!
 > **Gợi ý:** Tìm **6 đứa trẻ** trên đồi (trốn sau đá, trong bụi, trên cây). Đến gần thì **đi chậm** (không chạy) để không làm chúng sợ.
@@ -1557,7 +1557,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Minh:** Anh Phong 11D? Bá Vương? Anh làm gì ở đây? Đi xe máy ra à? Từ phố? Anh bị điên à?
 > **Phong:** Tao tìm thằng Tùng. Mày là thằng Minh 10A?
 > **Minh:** Giờ lên 12 rồi. Hồi lớp 10 anh hạ cả lớp chuyên Toán của em trong ba phút, em vẫn nhớ. *(nhìn ra sau Phong)* Anh Tùng Béo? Anh Khoa Kính! Anh vẫn mặc áo đóng thùng đi biển à? *(thấy Vy)* Vy 10C! Cậu cũng đi à? Cả… *(chỉ Đại)* Anh Đại 12C? Anh tốt nghiệp chưa?
-> **Vy:** Lên 12 rồi, đừng gọi 10C nữa.
+> **Vy:** Lại "Vy 10C". Cả đoàn này không ai chịu nhớ là tớ lên 12 rồi à? *(chỉ Minh)* Cậu cũng lên 12 đấy, Minh 10A.
 > **Đại:** Tốt nghiệp rồi. Phong tiễn.
 > **Khoa:** Minh 10A chuyên Toán, mê máy tính hơn mê toán. Hồi đó nó cãi với tớ cả năm ở thư viện: sách hay máy tính.
 > **Minh:** Và em thắng. Giờ ai cũng đọc sách trên máy tính.
