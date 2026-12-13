@@ -1452,10 +1452,10 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 *(Cây xăng hai trụ, mái tôn, chồng két nước ngọt ngoài hiên. Ông chủ đội mũ cối, giọng biển.)*
 > **Ông chủ cây xăng:** Tụi con ở núi xuống hả? Nhìn mặt đứa nào cũng đen như than. Vô đây.
 > **Ông chủ cây xăng:** Chú hông cho xăng không đâu nghen. Mà cái gói gì thơm vậy?
-> **A Páo:** Chè Bản Mây đấy ạ! Mế em hái!
+> **A Páo:** Chè Bản Mây đấy ạ! Mế cháu hái!
 > **Ông chủ cây xăng:** Trời đất, chè núi thiệt. Ở đây uống chè dở lắm. Một gói chè, chú đổ đầy một xe. Khuân giùm chú chồng két nước vô kho thì đổ thêm xe nữa.
 *(Việc vặt: khuân 6 két nước. Đổi **Chè Bản Mây** lấy xăng – mỗi gói đầy một xe.)*
-> **Gợi ý:** Đặc sản đổi giá cao ở vùng khác: 1 gói chè = đầy bình 1 xe. Mở **thoại đổi đồ** ở Biển.
+> **Gợi ý:** Đặc sản đổi được nhiều ở vùng khác: 1 gói chè = đầy bình 1 xe. Mở **thoại đổi đồ** ở Biển.
 *(Điện thoại Phong rung.)*
 > **Tin nhắn – Bà Sáu** *(cháu Bà Sáu gõ hộ)*: Bà Sáu bảo: người đi chợ huyện kể tối qua thấy xe tải vàng của công ty chở mấy đứa thanh niên ra phía biển. Mấy đứa cẩn thận. Bà để phần xôi.
 > **Khoa:** Xe tải vàng, ra biển. Đúng đường với cái phiếu xuất hàng ghi "Bãi Gió".
@@ -1852,7 +1852,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Phong:** Ừ. Cạnh dấu giày mày.
 > **Tùng** *(cười, mắt đỏ)*: Thế mà tao tưởng mất rồi.
 ▸ Chọn
-- **"Mày gầy đi đấy."** → **Tùng:** Ở đây ăn cơm tập thể, không có xôi. Về phố mày mua cho tao ba gói. **Phong:** Bà Sáu để phần xôi cho mày rồi. **Tùng:** …Bà vẫn nhớ tao à? TT Tùng +2
+- **"Mày gầy đi đấy."** → **Tùng:** Ở đây ăn cơm tập thể, không có xôi. Về phố mày đem cho tao ba gói. **Phong:** Bà Sáu để phần xôi cho mày rồi. **Tùng:** …Bà vẫn nhớ tao à? TT Tùng +2
 - **"Lần sau đừng đi một mình."** → **Tùng:** Lần sau tao rủ mày. *(nhìn ra cửa)* Mà hình như mày rủ cả trường rồi. TT Tùng +2
 > **Đức** *(gõ cửa)*: Hết mười phút.
 > **Tùng** *(đứng dậy)*: Phong. Ba ngày đấy.
@@ -2006,7 +2006,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 ### Trạm dừng – Quán cơm bụi 24 giờ *(52%)*
 *(Quán ven quốc lộ, đèn tuýp trắng, bàn nhựa xanh dọc hiên. Xe tải đậu thành hàng. Chủ quán là một chú trung niên đeo tạp dề, đứng thái hành.)*
 > **Chủ quán cơm:** Mười một đứa? Chú còn đúng một nồi cơm với ít rau. Hết thịt rồi.
-> **A Páo:** Chú ơi, chú có lấy chè không? Chè Bản Mây, mế em hái!
+> **A Páo:** Chú ơi, chú có lấy chè không ạ? Chè Bản Mây, mế cháu hái!
 > **Chủ quán cơm:** Chè núi à? *(ngửi)* …Thơm thật. Thôi được, một gói chè, chú nấu thêm một nồi. Mấy đứa có cá khô thì đưa đây chú rán.
 > **Hải** *(mở túi ông Năm gửi)*: Gạo bến với cá khô. Ông Năm bảo lên phố mà đói thì mở ra.
 > **Chủ quán cơm:** Gạo này nấu thì khỏi cần thức ăn. Rồi, bày mâm!
@@ -2029,9 +2029,9 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Bác tài xe tải** *(im một lúc)*: …Ăn nhanh lên. Đường lên phố đoạn cầu vượt đang sửa, đi đường gom bên trái nhé.
 
 **Đếm bằng chứng** *(cảnh lắng – Khoa trải đồ ra mặt bàn)*
-> **Khoa:** Tớ đếm lại nhé. Một: **biên bản của anh Lành** – Cai Lực đốt rơm, có lời khai của Bà Sáu với Cụ Đồ.
-> **Khoa:** Hai: **biên bản của chị Ban** – Lý Bạ lừa sổ đỏ, chị Ban chụp gửi.
-> **Minh:** Ba: **ảnh gốc** từ máy chủ resort. Giờ chụp thật, có dấu thời gian. Đức giữ một bản, em giữ một bản.
+> **Khoa:** Tớ đếm lại nhé. Một: **sổ chấm công của Cai Lực** – ảnh chụp, bản gốc anh Lành giữ, có biên bản. Thêm biên bản vụ đốt rơm: Bà Sáu làm chứng, can dầu xanh có số lô kho công ty.
+> **Khoa:** Hai: **xấp giấy uỷ quyền giả** của Lý Bạ – ảnh chụp, bản gốc chị Ban giữ, có biên bản.
+> **Minh:** Ba: **ảnh gốc** từ máy chủ resort. Giờ chụp thật, có dấu thời gian. Đức giữ một bản, tao giữ một bản.
 > **Khoa:** Thiếu cái thứ tư: **hồ sơ gốc** – giấy tờ có dấu giả. Và hoá đơn máy ảnh của Tùng. Cả hai nằm trong **két văn phòng** của chúng trên phố.
 > **Vy:** Thế là ba trên bốn.
 > **Khải:** Ba trên bốn thì vẫn trượt. Ông thầy dạy toán tao bảo thế.
@@ -2239,6 +2239,10 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Phong:** Mẹ cháu tưởng cháu đi chơi mấy hôm ạ.
 > **Chú Toàn:** Mấy hôm thành ba tuần. *(lắc đầu)* Xong việc thì gọi về mà khai thật.
 > **Chú Toàn** *(cười khan)*: Ngồi xuống.
+**Nếu có cờ toan_tin:**
+> **Chú Toàn:** Hôm đầu hè mày bảo "chỉ đi tìm bạn thôi". *(gõ lên chồng bản sao)* Tìm bạn mà mang về cả hồ sơ bốn xã.
+> **Phong:** Tìm bạn thì phải đi qua bốn xã ạ.
+> **Chú Toàn** *(thở dài, mà cười)*: …Ừ. Chú tin mày lần nữa.
 **Nếu có cờ toan_cay:**
 > **Chú Toàn:** Hôm đầu hè mày hỏi chú có phải đợi tìm được xác nó mới báo không. *(gõ ngón tay lên bàn)* Câu đấy chú nhớ cả tháng.
 > **Phong:** Cháu xin lỗi chú ạ. Hôm đó cháu nóng.
@@ -2563,6 +2567,10 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Tùng** *(cười nhe răng, mắt đỏ)*: Vẫn ba. *(ôm chầm lấy Phong)*
 > **Tùng:** Đêm qua bọn nó đến đón tao. Cầm giấy giả. Anh Đức không cho, rồi mấy anh áo xanh này nhảy vào. *(liếc đội Thạch)* Tao đứng giữ cửa. Không đánh được ai, nhưng tao đứng.
 > **Phong:** Thế là đủ.
+**Nếu có cờ tung_o_tram:**
+> **Tùng:** À, ở Bến Đò có cô y sĩ cho tao thuốc đau đầu, không hỏi gì. Lúc nào về đấy, mày cảm ơn cô ấy hộ tao.
+> **Phong:** Cô Mận. Tao gặp rồi. Cô bảo mày đêm không ngủ được.
+> **Tùng:** Giờ ngủ được rồi.
 **Nếu màn 5.5b thanh "Cửa" về 0:** *(Tùng giơ cánh tay băng)* **Tùng:** Cửa nó đè tao. Không sao. Béo thì đỡ được.
 **Nếu có cờ me_biet:**
 > **Phong:** Gọi về nhà đi. Bố mẹ mày gọi cho mẹ tao từ đầu hè.
