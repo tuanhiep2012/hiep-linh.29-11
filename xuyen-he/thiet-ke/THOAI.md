@@ -1,7 +1,7 @@
 # Kịch bản thoại – Bá Vương Xuyên Hè
 
-> GĐ1 tài liệu 5. Viết **từng chặng, duyệt dần**. Đã có: **Phần 1 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò** · **Phần 2 – Đường 2 + Chặng 2 Bản Mây**.
-> Phần 3–4 (Đường 3 + Bãi Gió, Đường 4 + Phố Bách Khoa + đoạn kết) viết sau khi bạn duyệt phần 2.
+> GĐ1 tài liệu 5. Viết **từng chặng, duyệt dần**. Đã có: **Phần 1 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò** · **Phần 2 – Đường 2 + Chặng 2 Bản Mây** · **Phần 3 – Đường 3 + Chặng 3 Bãi Gió**.
+> Phần 4 (Đường 4 + Phố Bách Khoa + đoạn kết) viết sau khi bạn duyệt phần 3.
 > Đi kèm: `KICH_BAN.md` (cảnh, cốt truyện) · `NHAN_VAT.md` (cách xưng hô, câu cửa miệng, câu trong trận) · `GDD.md` §6 Quý mến, §7 trò chuyện trên xe.
 
 ## Quy ước
@@ -1412,5 +1412,565 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 ---
 
-*Hết phần 2. Phần 3 – Đường 3 + Bãi Gió – viết sau khi bạn duyệt.*
+*Hết phần 2.*
+
+---
+
+# PHẦN 3 – ĐƯỜNG 3 + CHẶNG 3: BÃI GIÓ
+
+## 🛣️ Đường 3 – Bản Mây → Bãi Gió
+
+*(Thứ tự theo `BAN_DO.md` §6: 15% đổ đèo nóng phanh · 30% pano Đất Vàng "Resort Bãi Gió" · 45% hết xăng giữa đường cát · 58% cây xăng ven biển · 75% gió biển thổi ngang · 82% trò chuyện · 96% đích.)*
+
+### Sự cố 1 – Đổ đèo nóng phanh *(15%)*
+*(Dốc dài xuống chân núi. Phanh Wave bốc mùi khét, tay phanh mềm dần.)*
+> **Gợi ý:** Phanh nóng! Tấp vào **máng nước ven đèo**, dội nước lên bánh sau (giữ E). Đừng dội lúc đang chạy.
+> **Hùng** *(dội nước, khói xèo xèo)*: Ông Bảy bảo đổ đèo thì về số thấp, đừng bóp phanh suốt. Mày bóp suốt.
+> **Phong:** Tao bóp vì đằng trước là vực.
+> **Hùng:** Thế thì về số thấp rồi bóp. Bóp ít thôi.
+> **A Páo:** Xe số của bố em không bao giờ nóng. Vì bố em không bao giờ bóp phanh.
+> **Khoa:** …Câu đấy không làm tớ yên tâm chút nào.
+
+### Pano Đất Vàng ven biển *(30%, xe tự chậm lại khi đi ngang)*
+*(Hết núi, đường chạy giữa đồi cát. Pano cùng kiểu hai lần trước, tranh khác: hồ bơi xanh, ghế dài, biển trong như kính. "RESORT BÃI GIÓ – Biển riêng cho người sành – Đang mở bán". Dải dưới: "Gieo đất vàng – Gặt tương lai".)*
+> **Khải:** Sinh thái Bến Đò. Homestay Bản Mây. Giờ là resort Bãi Gió. Chúng nó đi trước mình đúng một bước.
+> **Khoa:** "Biển riêng". Biển mà riêng được thì tớ cũng muốn xem giấy tờ.
+> **Mai** *(chụp)*: Tấm này đặt tên "Bộ sưu tập thứ ba".
+> **Vy:** Trong tranh không có cái thuyền nào. Biển gì mà không có thuyền.
+> **Phong:** Vì người có thuyền chưa chịu đi.
+
+### Sự cố 2 – Hết xăng giữa đường cát *(45%)*
+*(Bánh lún cát, Wave hụt hơi rồi tắt hẳn. Xe ba gác của Hùng tắt theo. Kim xăng cả hai xe chạm đáy.)*
+> **Khải:** Tao bảo mày đổ đầy ở chân đèo.
+> **Phong:** Mày bảo lúc tao đã đi qua cây xăng.
+> **Vy** *(đã buộc lại dây giày)*: Cây xăng còn khoảng ba cây nữa. Các cậu đẩy xe đi, tớ chạy trước gọi người mang can ra.
+> **Mai:** Vy chạy thật đấy. Mình chở Vy cả tuần, giờ mới thấy chân Vy dùng để làm gì.
+> **Gợi ý:** Vy chạy đi gọi (tự động). Cả đoàn **đẩy xe trên cát** (giữ E, cát lún – đổi người đẩy khi mệt). Vy quay lại sau 2 phút với **Can xăng ×2**.
+> **Vy** *(quay lại, không thở dốc)*: Ông chủ cây xăng bảo vào hẳn trong ấy, ông có việc nhờ.
+> **Đại** *(nằm trên thùng ba gác)*: Tao không đẩy. Tao làm vật nặng cho bánh bám cát.
+
+### Trạm dừng – Cây xăng ven biển *(58%)*
+*(Cây xăng hai trụ, mái tôn, chồng két nước ngọt ngoài hiên. Ông chủ đội mũ cối, giọng biển.)*
+> **Ông chủ cây xăng:** Tụi con ở núi xuống hả? Nhìn mặt đứa nào cũng đen như than. Vô đây.
+> **Ông chủ cây xăng:** Chú hông cho xăng không đâu nghen. Mà cái gói gì thơm vậy?
+> **A Páo:** Chè Bản Mây đấy ạ! Mế em hái!
+> **Ông chủ cây xăng:** Trời đất, chè núi thiệt. Ở đây uống chè dở lắm. Một gói chè, chú đổ đầy một xe. Khuân giùm chú chồng két nước vô kho thì đổ thêm xe nữa.
+*(Việc vặt: khuân 6 két nước. Đổi **Chè Bản Mây** lấy xăng – mỗi gói đầy một xe.)*
+> **Gợi ý:** Đặc sản đổi giá cao ở vùng khác: 1 gói chè = đầy bình 1 xe. Mở **thoại đổi đồ** ở Biển.
+*(Điện thoại Phong rung.)*
+> **Tin nhắn – Bà Sáu** *(cháu Bà Sáu gõ hộ)*: Bà Sáu bảo: tối qua có xe tải vàng chạy qua bến đò, chở mấy đứa thanh niên ra phía biển. Mấy đứa cẩn thận. Bà để phần xôi.
+> **Khoa:** Xe tải vàng, ra biển. Đúng đường với cái phiếu xuất hàng ghi "Bãi Gió".
+> **Phong:** Đi thôi.
+> **Ông chủ cây xăng:** Ra Bãi Gió hả? Ra đó thì đừng đi đường ven resort, tụi bảo vệ chặn hỏi giấy tờ. Đi đường đê, qua cái kè mới.
+
+### Sự cố 3 – Gió biển thổi ngang *(75%)*
+> **Gợi ý:** Gió ngang! Xe bị đẩy về một bên – **giữ tay lái ngược chiều gió** (thanh gió nhấp nháy trên màn hình). Xe nhẹ bị đẩy mạnh hơn.
+> **Mai** *(ôm chặt Vy)*: Vy ơi xe đạp điện nhẹ lắm! Mình bay mất!
+> **Vy:** Ôm chặt vào! Bay thì bay cả hai!
+> **Hùng:** Xe ba gác thì không sợ gió. Nặng nhất đoàn có cái lợi.
+> **Đại** *(trong thùng)*: Nhờ tao đấy.
+
+### Trò chuyện trên xe *(82% – chọn ai ngồi sau xe Phong; mỗi người TT +1)*
+
+**Mai – "Vì sao thích chụp ảnh"**
+> **Mai:** Cậu có hỏi vì sao tớ thích chụp ảnh không?
+> **Phong:** Giờ tao hỏi.
+> **Mai:** Bố tớ đi biển xa mỗi lần nửa năm. Hồi bé, nhà chỉ có ảnh bố. Tớ nhìn ảnh để nhớ mặt.
+> **Mai:** Lớn lên tớ nghĩ: người ta đi rồi, ảnh vẫn ở lại. Thế nên tớ chụp hết. Chụp cả những lúc ngố nhất.
+> **Phong:** Ảnh tao toàn ngố.
+> **Mai:** Ừ. Ảnh cậu ngố nhất đoàn. Nhưng không bức nào cậu đứng một mình.
+**Nếu có cờ mai_to_cau:**
+> **Mai:** À… đêm ở đồi chè xong, tớ nhắn cho đứa bạn năm nhất rồi.
+> **Phong:** Nó trả lời không?
+> **Mai:** Trả lời rồi. Nhà nó có chuyện, nó không biết nói với ai. Nó bảo cảm ơn vì tớ còn nhắn. *(im)* Hoá ra chỉ cần nhắn thêm một lần.
+> **Phong:** Thế là được rồi.
+> ⟨cờ: mai_nhan_ban⟩ TT Mai +1 *(thêm)*
+
+**A Páo – "Biển trông thế nào"**
+> **A Páo:** Anh ơi, biển màu gì? Xanh như trời hay xanh như lá chè?
+> **Phong:** Hôm nắng thì xanh như trời. Hôm âm u thì xám.
+> **A Páo:** Biển có đáy không?
+> **Phong:** Có, nhưng xa lắm.
+> **A Páo:** Xa hơn từ bản em xuống chợ không?
+> **Phong:** Xa hơn.
+> **A Páo** *(im một lúc)*: …Thế thì em không nhảy xuống đâu. Em đứng nhìn thôi.
+> **Đại** *(từ thùng ba gác phía sau)*: Có tao dạy bơi thì nhảy được!
+
+**Vy – "Cậu định học ngành gì?"**
+> **Vy:** Cậu định học ngành gì? Đừng bảo "chưa nghĩ". Đỗ Bách Khoa rồi thì phải chọn ngành rồi.
+> **Phong:** Cơ khí động lực.
+> **Vy:** Là sửa xe à?
+> **Phong:** Là làm ra máy. Con Wave của bố tao nổ ba lần mới nổ. Tao muốn biết tại sao.
+> **Vy:** Thế mà cả trường tưởng cậu chỉ biết đánh nhau.
+> **Phong:** Còn mày?
+> **Vy:** Sang năm tớ thi Sư phạm. Rồi về bản dạy. Bọn trẻ ở đấy đọc được chữ rồi, giờ phải học toán để không bị lừa cân chè.
+▸ Chọn
+- **"Mày dạy thì bọn nó chạy nhanh lắm."** → **Vy:** Chạy nhanh để đến lớp đúng giờ! TT Vy +1 *(thêm)*
+- **"Thi xong báo tao. Tao lên chở mày."** → **Vy:** Cậu đi xe Wave lên đèo lần nữa thì tớ chạy bộ cho nhanh. *(cười)* Nhưng nhớ đấy. TT Vy +1 *(thêm)*
+
+---
+
+## 🎬 CS – Đến Bãi Gió
+
+*(Đường cát mở ra một dải xanh. Đoàn xe chạy trên đê kè mới – bê tông xám, chân kè xếp khối đá. Đầu đê có tấm bia nhỏ chữ V. Xa xa, giàn giáo resort Đất Vàng mọc giữa làng chài, cần cẩu quay chậm.)*
+*(A Páo phanh xe, nhảy xuống, chạy một mạch xuống mép nước rồi đứng im. Cả đoàn im theo.)*
+
+---
+
+# PHẦN 3 – CHẶNG 3: BÃI GIÓ
+
+## 4.1 Đến biển *(cảnh lắng)*
+
+> **A Páo:** …To thế này à.
+*(Sóng liếm vào chân A Páo. Cậu bé lùi một bước, rồi bước tới hai bước.)*
+> **Hùng** *(đứng cạnh, ống quần xắn)*: To hơn sông nhà tao thật. Nhìn mãi không thấy bờ bên kia.
+> *(Nếu có cờ hung_muon_xem_bien)* **Hùng:** Ông nói đúng. *(nhìn Phong)* Cảm ơn ông.
+> **Đại:** Bơi thi không?
+> **Khoa:** Không ai mang quần bơi.
+> **Đại:** Thì bơi quần đùi.
+> *(Nếu có cờ dai_day_boi)* **Đại:** Páo! Lại đây tao dạy bơi. Bài một: nằm ngửa, thả lỏng, đừng hoảng.
+> **A Páo:** Em hoảng rồi ạ!
+> **Mai** *(chụp)*: …Tấm này đặt tên "Lần đầu thấy biển". Không đặt tên vui được. Tấm này đẹp thật.
+> **Gợi ý:** Ảnh nhật ký **"Lần đầu thấy biển"**. Thả tự do ở bãi biển – bấm E với từng người để nghe một câu.
+
+> 🗨 **Đứng trên bãi – mỗi người một câu**
+> - **Khải:** "Tao đi biển ba lần rồi. Lần này thấy nó to hơn. Chắc tại đi xe máy."
+> - **Vy:** "Nước mặn thật. Tớ tưởng người ta nói đùa."
+> - **Khoa:** "Tớ không xuống. Biển cũng là một loại độ cao, nhưng nằm ngang."
+> - **Mai:** "Đứng yên! Lần này không ai ngố. …Thôi, Đại ngố."
+
+**Đê kè – bia Tập đoàn V** *(đi ngang đầu đê)*
+*(Tấm bia đá như ở Bản Mây: "KÈ ĐÊ BÃI GIÓ – Tập đoàn V tài trợ – Xây cầu nối mọi miền". Một ông già đang ngồi vá lưới trên mặt kè.)*
+> **Ông già vá lưới:** Tụi bây ở đâu tới? Đừng đứng sát mép, sóng chiều hay đánh lên.
+> **Khoa** *(đọc bia)*: Lại V. Cầu Bãi Sậy, đường lên Bản Mây, giờ là kè biển.
+> **Ông già vá lưới:** Năm kia bão, nước tràn vô tới chợ. Năm ngoái người của V tới làm cái kè này. Năm nay bão, làng hông ướt một cái chân.
+> **Ông già vá lưới:** Còn bên resort kia thì đào cát làm hồ bơi, sóng giờ đánh vô chỗ khác. Ai làm, ai phá, dân biết hết.
+> **Phong:** Ông có thấy xe tải vàng chở mấy thanh niên tới đây không ạ?
+> **Ông già vá lưới:** Thấy thì thấy… mà hỏi ông Năm Lưới dưới bến, ổng biết nhiều hơn. Hoặc con Na. Mà con Na thì dữ lắm nghen.
+
+---
+
+## 4.2 Minh "Máy Tính" ở resort
+
+*(Sảnh resort đang xây dở: sàn đá bóng, tường còn trát vữa, quạt trần chưa lắp cánh. Sau quầy lễ tân, một cậu gầy, kính gọng mảnh, tóc rẽ ngôi, ghi lê xanh đồng phục, đang gõ máy rất nhanh.)*
+> **Minh** *(không ngẩng lên)*: Resort chưa mở cửa đâu ạ. Đặt phòng thì lên mạng…
+> **Minh** *(ngẩng lên)*: …Phong?!
+> **Minh:** Phong 11D? Bá Vương? Mày làm gì ở đây? Đi xe máy ra à? Từ phố? Mày bị điên à?
+> **Phong:** Tao tìm thằng Tùng.
+> **Minh:** Tùng Béo? *(nhìn ra sau Phong)* Khoa Kính! Mày vẫn mặc áo đóng thùng đi biển à? Vy Gió nữa! Cả thằng… *(chỉ Đại)* Anh Đại 12C? Anh tốt nghiệp chưa?
+> **Đại:** Tốt nghiệp rồi. Phong tiễn.
+> **Khoa:** Minh lớp chuyên tin. Hồi đó tớ với nó cãi nhau cả năm: sách hay máy tính.
+> **Minh:** Và tao thắng. Giờ ai cũng đọc sách trên máy tính.
+> **Khoa:** Thế vẫn là đọc sách.
+> **Minh:** …Chết tiệt. Hai năm rồi mày vẫn cãi thắng tao kiểu đấy.
+> **Phong** *(đưa điện thoại)*: Ảnh này. Nó gửi tao trước khi mất tích.
+> **Minh:** Ảnh mờ à? Đưa đây. *(gõ phím)* …Chụp bằng điện thoại, rung tay, ban đêm. Chỉ có cái cột mốc thôi.
+> **Minh:** Nhưng khoan. Máy ảnh của thằng Tùng là loại gì?
+> **Phong:** Máy cũ, nó mua từ hồi lớp 11. Nó chụp cái gì cũng bằng máy đó.
+> **Minh** *(liếc quanh, mở một thư mục)*: Tuần trước sếp bắt tao chép một thẻ nhớ vào máy chủ resort, dặn "cất kỹ". Tao không định xem…
+> **Minh:** …nhưng tao xem rồi. Toàn ảnh ban đêm, trong một cái lều. Người ta đang đóng dấu lên giấy tờ.
+> **Khoa:** Lều công ty ở bãi bồi Bến Đò. Dấu giả. Tùng chụp được.
+> **Minh** *(nhìn màn hình rất lâu)*: Resort này của Đất Vàng. *(cởi thẻ tên, đặt lên quầy)* Tao nghỉ việc. Từ bây giờ.
+> **Khải:** Không đòi lương à?
+> **Minh:** Đòi lương thì phải ký giấy. Tao vừa học được là đừng ký gì hết.
+> **Minh:** Nhưng ảnh chỉ còn trong máy chủ. Thẻ nhớ gốc bị xoá rồi. Phòng máy chủ ở tầng hai, người của Bà Tư Cảng canh suốt ngày đêm. Muốn lấy thì phải lấy cả cái resort này.
+▸ Chọn
+- **"Thế thì lấy cả cái resort."** → **Minh:** …Ừ. Hồi lớp 11 mày cũng nói câu đấy với cả trường. TT Minh +1
+- **"Mày chắc là muốn đi cùng?"** → **Minh:** Tao nhát đánh nhau. Nhưng tao tắt được camera trong ba giây. Thế là có ích chưa? TT Minh +1
+> **Gợi ý:** **Minh nhập đoàn** – tài: tắt camera, mở cửa khi đột nhập; trong trận đánh dấu trùm. Xe: **xe ga trắng**. Biết **ảnh gốc** nằm trong máy chủ resort.
+> **Minh** *(nhìn quanh đoàn)*: Mà… sao đông thế này? Tám đứa? Mày đi tìm một thằng mà dẫn theo cả lớp à?
+> **Khải:** Chín đứa. Tính cả mày.
+
+---
+
+## 4.3 Na "Sóng Dữ" và bến cá
+
+*(Bến cá buổi chiều: thuyền gỗ xanh nằm nghiêng trên cát, lưới phơi trên giàn tre, mùi cá khô. Một nhóm thanh niên ngồi trên mạn thuyền. Đứa con gái tóc đuôi ngựa buộc cao, áo ba lỗ đỏ, khăn xanh quấn cổ tay, đứng dậy chắn đường.)*
+> **Na:** Lại thêm bọn thành phố tới "giúp đỡ". Biến.
+> **Phong:** Bọn tao tìm một thằng bạn bị Đất Vàng giữ.
+> **Na:** Ai mà hông có chuyện. Tuần nào cũng có đứa mặc áo đẹp tới đây hỏi han, rồi tuần sau có giấy dời bến.
+> **Vy:** Bọn tớ không phải người công ty.
+> **Na:** Người công ty cũng nói y vậy.
+> **Na:** Muốn tao nói thì thắng tao một trận trên bãi cát đã. Rồi sửa thuyền cho ông Năm – thuyền bị bọn dọn bến đập thủng mạn.
+> **Khải:** Một trận thôi à? Dễ.
+> **Na:** Mày thì hông. Tao chọn nó. *(chỉ Phong)*
+
+### Tay đôi với Na trên bãi cát *(thách đấu)*
+> **Gợi ý:** Cát lún làm Phong chậm, Na thì không. Đánh ở **chỗ cát ướt sát mép nước** (cát chặt hơn) để lấy lại tốc độ.
+> **Na:** Đứng trên cát mà như đứng trên ruộng hả?
+> **Phong:** Tao vừa đi qua ruộng, núi, giờ là cát. Cứ đánh đi.
+*(Thắng. Na ngồi bệt xuống cát, thở, rồi cười khẩy.)*
+> **Na:** Được. Mày đánh như người không có chỗ về. Ngồi đi.
+> **Na:** Tuần trước có xe tải vàng chở thằng nào đó vô resort ban đêm. Tao hông thấy mặt. Mà muốn biết thêm thì giúp ông Năm trước. Ông Năm mất thuyền là cả bến mất một nửa.
+
+### Thuyền ông Năm *(nhiệm vụ phụ – "Sửa thuyền và ra khơi")*
+*(Chiếc thuyền gỗ xanh nằm trên con lăn, mạn vỡ một lỗ to bằng cái nón. Ông già râu bạc ngồi hút thuốc lào, nhìn lỗ thủng.)*
+> **Ông Năm Lưới:** Bến này ông đánh cá từ hồi tụi bây chưa đẻ. Giờ tụi nó đập thuyền ông giữa ban ngày.
+> **Hùng** *(ngồi xổm nhìn lỗ thủng)*: Gỗ còn tốt. Cháu có đồ nghề của Ông Bảy. Vá được.
+> **Ông Năm Lưới:** Ông Bảy nào?
+> **Hùng:** Thợ xe Bến Đò ạ. Ông ấy bảo cái gì cũ thì chăm là đi cả đời.
+> **Ông Năm Lưới:** …Ông Bảy đó nói đúng. Vá đi.
+*(Việc: Hùng vá, cả đoàn đưa ván, trát nhựa. Một thanh niên da cháy nắng, áo ba lỗ cam đỏ, lặng lẽ đưa đinh cho Hùng.)*
+> **Ông Năm Lưới:** Thằng Hải, cháu nội ông. Nó hông nói nhiều đâu.
+> **Hải:** Tôi chào anh.
+*(Ra khơi lúc chiều muộn. Kéo lưới – bấm theo nhịp sóng.)*
+> **Ông Năm Lưới:** Hồi trước bến này hai chục chiếc thuyền. Giờ còn chín. Mấy nhà ký giấy rồi, lên phố ở nhà ống, ngày nào cũng ra ban công nhìn về hướng biển.
+> **Ông Năm Lưới:** Thuyền này ông không bán. Ông chết thì thằng Hải giữ.
+> **Hải:** Bọn chúng đập thuyền ông tôi. *(quay sang Phong)* Tôi đi với các anh tới tận ông trùm.
+> **Ông Năm Lưới:** Đi thì đi. Nhớ về.
+> **Gợi ý:** **Hải nhập đoàn** – tài: mạnh gấp rưỡi trên sàn ướt, nước nông. Ngồi sau xe Minh. Nhận **Cá khô ×3**. Mở **thuyền ông Năm** (ra khơi kéo lưới mỗi sáng → cá khô).
+> **A Páo** *(ngồi mũi thuyền, nhìn biển)*: Anh Hải dạy em chèo thúng nhé?
+> **Hải:** Ừ. Mai. Sóng lặng thì dạy.
+
+### Nhiệm vụ phụ – "Dòng rút trước resort" (trạm y tế xã Bãi Gió)
+*(Kích hoạt khi đi ngang bãi tắm trước resort sau 4.3. Tiếng la. Một thằng bé chới với ngoài xa, ngay chỗ sóng xoáy trước chân giàn giáo.)*
+> **Đứa trẻ trên bờ:** Thằng Bin! Thằng Bin bị cuốn ra ngoài rồi!
+> **Hải** *(đã cởi áo)*: Dòng rút. Đừng ai bơi thẳng vào. Tôi bơi ngang ra.
+> **Phong:** Vy, chạy gọi trạm y tế!
+> **Vy:** Đi rồi!
+> **Gợi ý:** **Hải bơi ngang dòng rút** (bấm theo nhịp sóng, đừng bơi thẳng ngược dòng). Phong và Hùng **kéo dây phao** từ bờ khi Hải ra hiệu.
+*(Hải kéo được thằng bé vào. Một chị mặc blouse trắng, quần xắn tới gối, chạy dọc bãi cát, theo sau là Vy.)*
+> **Chị Thơm:** Đặt nó nằm nghiêng! Tránh ra cho nó thở!
+> **Chị Thơm** *(sơ cứu, thằng bé ho ra nước, khóc)*: …Khóc được là sống rồi. Khóc tiếp đi con.
+> **Chị Thơm:** Chỗ này trước đâu có xoáy. Từ hồi resort đào cát làm hồ bơi, tháng này là đứa thứ ba.
+> **Khoa:** Họ đào cát ở bãi, dòng nước đổi hướng, rút ra ở chỗ trũng. Tớ đọc rồi.
+> **Chị Thơm:** Em đọc rồi thì viết giùm chị cái giấy, chị gửi lên xã. Chị viết ba lần rồi, hông ai đọc.
+*(Trạm y tế xã: nhà cấp bốn tường xanh, mái tôn đỏ buộc dây chống bão, cửa sổ đóng ván. Chị Thơm cho thằng Bin uống nước ấm, đắp chăn.)*
+> **Chị Thơm:** Tụi bây ở đâu tới mà đứa nào cũng bầm mặt vậy?
+> **Phong:** Bọn em tìm bạn ạ. Chắc phải đánh thêm vài trận nữa.
+> **Chị Thơm:** Vậy thì đánh xong ghé đây. Chị hông hỏi đánh ai. Chị chỉ hỏi chỗ nào đau.
+> **Chị Thơm** *(với Hải)*: Còn mày, Hải, lần sau bơi ra chỗ đó thì kêu chị trước. Ông Năm mà mất thằng cháu nữa là chị hết dám nhìn mặt ổng.
+> **Hải:** Tôi biết rồi, chị.
+▸ Chọn
+- **"Để bọn em viết giấy giúp chị."** → **Khoa** *(đã lấy bút)*: Tớ viết. Ghi rõ ngày, giờ, ba đứa trẻ, chỗ đào cát. Lần này có người đọc. ⟨cờ: giay_dong_rut⟩ *(4.6: Đức đọc tờ giấy này khi còng Bà Tư Cảng)* QM +5
+- **"Chị cắm biển cấm tắm chỗ đó đi ạ."** → **Chị Thơm:** Cắm rồi. Bảo vệ resort nhổ, bảo "làm xấu cảnh". QM +3
+> **Gợi ý:** Mở **Trạm y tế xã Bãi Gió** – hồi máu cả đoàn miễn phí (một lần mỗi ngày). QM +10 ⟨cờ: cuu_be_bin⟩
+
+> 🗨 Lặp **Chị Thơm:** "Ngồi yên, nước muối rát chút xíu thôi." · "Bão về thì trạm đóng ván, ai đau thì gõ cửa sau." · *(sau trận cầu cảng)* "Cả bến nằm kín trạm. Mà đứa nào cũng cười, lạ thiệt."
+
+---
+
+## 4.4 Cầu cảng lúc triều lên *(trận lớn – Long xuất hiện)*
+
+*(Chiều tối. Một đứa nhỏ ở bến chạy tới, thở không ra hơi: "Chị Na bảo… tụi dọn bến ra cầu cảng rồi… tụi nó định đốt thuyền ông Năm!" Đoàn chạy ra. Trên cầu cảng, một gã béo đầu cạo, dây xích vàng trên cổ, đứng giữa hàng chục tên áo ba lỗ.)*
+> **Cường Mập:** Bà Tư nói đúng. Mấy đứa đi xe máy tự mò ra đây.
+> **Cường Mập:** Bến này sắp thành bến du thuyền. Thuyền gỗ nằm đây làm xấu cảnh. Dọn!
+> **Na:** Thuyền là nhà người ta, mày dọn cái gì!
+> **Phong:** Na, lùi ra sau. Hải, giữ mép nước.
+> **Hải:** Sóng lên rồi.
+> **Gợi ý:** **Triều đang lên** – mỗi phút mặt cầu cảng hẹp lại một đoạn. Hải mạnh gấp rưỡi ở chỗ ướt. Cường Mập **lao thân hất người xuống nước** – né sang bên.
+
+### Trận cầu cảng *(~80 người trên sân; đoàn 10, địch đông gấp ba mỗi đợt)*
+| Đợt | Thoại |
+|---|---|
+| 1 | **Cường Mập:** "Đứa nào rớt xuống nước thì tự bơi vô!" · **Đại:** "Tao nặng, tao không rớt." |
+| 2 | **Minh:** "Trùm ở hướng ba giờ! …À, không phải trùm, nó chỉ to thôi." · **Khải:** "Đếm đi! Tao mười hai!" |
+| 3 | *(Nước dâng, nửa cầu ngập. Máu cả đoàn tụt.)* **Vy:** "Ai gục thì gọi tớ! …Gọi nhiều quá!" · **Khoa:** "Theo tính toán thì chúng ta thua." |
+
+*(Khi máu cả đoàn xuống dưới 30%: tiếng mô tô gầm trên đê. Đèn pha quét qua cầu cảng. Đám áo ba lỗ quay đầu nhìn.)*
+*(Một chiếc mô tô đen phi xuống bãi cát, dừng ở đầu cầu. Người cầm lái tháo mũ bảo hiểm: tóc vuốt ngược, sơ mi đỏ rượu, áo khoác da đen vắt vai. Sau lưng hắn, năm chiếc xe máy nữa dừng lại.)*
+> **Hắc Long:** Phong. Đánh nhau xa nhà mà không rủ đàn anh à?
+> **Phong:** …Anh Long?
+> **Long:** Có đứa đăng ảnh "Tám bánh xe và một đám ngố" lên mạng. Mặt mày to nhất ảnh. Tao theo dấu từ trên núi xuống.
+> **Long:** Ngại ra mặt. Giờ hết ngại rồi. *(bẻ khớp tay)* Tránh ra.
+> **Mai** *(lí nhí)*: …Ảnh đẹp mà.
+> **Gợi ý:** **Long + anh em cũ** nhập trận. Chiêu **Long Trảo** – túm quật cả hàng. Hồi 20% máu cả đoàn.
+
+| Đợt | Thoại |
+|---|---|
+| 4 | **Long:** "Đứng sau tao." · **Cường Mập:** "Mày là thằng nào?!" · **Long:** "Hắc Long. Hỏi người phố ấy." |
+| 4 *(Cường Mập còn 30% máu)* | *(Cường Mập lao thân về phía Long, Long tránh, Hải quét chân – Cường Mập rơi xuống nước.)* **Hải:** "Xuống biển mà tỉnh." |
+
+*(Hết trận. Đám dọn bến bơi vào bờ chạy tán loạn. Thuyền ông Năm vẫn nằm nguyên trên con lăn.)*
+
+### Sau trận – người cũ nhận ra Long
+> **Khoa** *(lùi nửa bước)*: Hắc Long. Trùm trường mình. Người cậu đánh trên sân thượng hồi lớp mười một.
+> **Long:** Thằng kính. Mày vẫn đứng sau cùng à?
+> **Khoa:** Đứng sau cùng thì mới thấy hết. *(đẩy kính)* …Cảm ơn anh.
+> **Vy:** Anh Long! Hồi đó em né được đòn cả trường, trừ anh với Phong. Giờ anh đánh còn nhanh hơn.
+> **Long:** Mày cũng né được bọn này. Thế là đủ.
+> **Đại:** Thằng Long à. Hồi đấy mày cấm tao ngủ trong lớp mày.
+> **Long:** Mày ngủ trong lớp nào cũng bị cấm.
+> **Đại:** …Đúng. *(ngáp)* Mừng gặp lại.
+> **Minh** *(nấp sau Hùng)*: Anh… anh Long. Em là Minh chuyên tin. Hồi đó em sửa máy chiếu cho lớp anh.
+> **Long:** Nhớ. Mày sửa xong là chạy, không đợi lấy nước.
+> **Minh:** Vì em sợ anh.
+> **Long:** Giờ còn sợ không?
+> **Minh:** Ít hơn. Một chút.
+**Nếu có cờ tin_tap_doan_v:**
+> **Khải** *(nheo mắt)*: Khoan. Tóc dài, mô tô đen, bỏ nhà ba tháng… Mày là thằng trên TV à? Con ông Chủ tịch…
+> **Long:** Mày xem TV nhiều quá.
+> **Khải:** Tao xem ở quán trà đá. Cô Hạnh bật to lắm.
+> **Long:** Thế thì bảo cô Hạnh vặn nhỏ lại. *(quay đi)*
+> **Khải** *(thì thầm với Phong)*: Nó không chối. Mày để ý không? Nó không chối.
+> ⟨cờ: khai_nghi_long⟩
+> **Phong:** Anh đi với bọn em à?
+> **Long:** Tao đi trước. Chúng mày theo sau. *(đội mũ)* Nhớ chụp tao cho đẹp, đừng có ngố như lần trước.
+> **Mai:** Lần trước anh có trong ảnh đâu.
+> **Long:** Thì lần này có.
+> **Gợi ý:** **Long nhập đoàn** – tài: tự tìm địch mạnh nhất. Chiêu đôi: **Song Long**. Xe: **mô tô đen** (+4 ô túi), đi đầu đoàn. Anh em cũ của Long ở lại giữ bến cùng Na.
+
+---
+
+## 4.5 Sáu Lò lộ mặt
+
+*(Sáng hôm sau. Trước vựa cá, ngư dân vây quanh Na.)*
+> **Ngư dân:** Con Na! Tụi dọn bến biết giờ nào thuyền ông Năm nằm bờ, biết cả chỗ cất lưới. Ai nói cho tụi nó?
+> **Ngư dân 2:** Tuần trước tao thấy mày đứng nói chuyện với người resort!
+> **Na:** Tao đứng chửi tụi nó! Chửi mà cũng tính là nói chuyện hả?
+> **Sáu Lò** *(chủ vựa cá, đeo kính đen, đứng sau đám đông)*: Tôi có biết gì đâu. Mà con Na đó, hồi giờ tính khí thất thường…
+> **Phong:** Cho bọn cháu hỏi thêm mấy người đã ạ.
+> **Gợi ý:** **Điều tra** – hỏi 3 người, xem 1 cuốn sổ. Mỗi người cần một việc nhỏ trước khi mở lời.
+
+| Hỏi ai | Việc trước | Mở lời |
+|---|---|---|
+| **Cô Út** (bán bánh căn) | Phụ nhóm lò, đổ 12 khuôn bánh | "Đêm tụi dọn bến tới, cô thấy xe của Sáu Lò đậu sau resort. Cô tưởng ổng đi giao cá." |
+| **Ông Năm Lưới** | Phơi lưới cùng Hải | "Chỗ ông cất lưới chỉ ba người biết: ông, thằng Hải, với thằng Sáu – nó mua cá ông hai chục năm." |
+| **Thằng Bin** *(nếu có cờ cuu_be_bin; không thì: bé gái bán vé số)* | — / mua giùm gói xôi | "Ông Sáu cho con cái diều đứng canh coi khi nào thuyền ông Năm lên bờ. Con… con hông biết là để đập thuyền." |
+| **Sổ sách vựa cá** | Minh mở khoá ngăn kéo (3 giây) | Cột "chi khác": mỗi tuần một khoản, ghi chú "Bà T. – dọn bến". |
+
+> **Khoa** *(đọc sổ)*: "Bà T. – dọn bến." Mỗi tuần một lần, từ ba tháng trước. Đúng ngày thuyền đầu tiên bị đập.
+> **Minh:** Chữ "dọn" viết sai dấu. Thằng này ghi sổ bằng tay trái à?
+> **Khoa:** …Cuối cùng cũng có người bắt lỗi chính tả cùng tớ.
+> **Sáu Lò** *(lùi dần)*: Ủa, sổ đó… sổ đó ai ghi giùm tôi…
+> **Na:** Hai chục năm ông mua cá của ông Năm. Hai chục năm.
+> **Sáu Lò** *(hét vào trong vựa)*: Tụi bây đâu! Ra hết đây!
+
+### Trận vựa cá *(đoàn 11 vs ~30; thùng cá ướp đá là vật đá đổ, sàn ướt – Hải mạnh hơn)*
+> **Hải:** Sàn ướt. Chỗ của tôi.
+> **Na** *(nhảy vào cạnh Hải)*: Chỗ của tao nữa!
+*(Thắng. Sáu Lò bị trói bằng chính lưới vựa cá.)*
+> **Na** *(đứng trước ngư dân, rồi quay sang Phong)*: …Xin lỗi. Tao nghi nhầm cả bọn mày.
+> **Na:** Tùng – thằng tóc dựng hay chụp ảnh – bị đưa lên đồn hôm qua. Cô Út thấy tận mắt.
+> **Cô Út:** Thằng nhỏ mập mập, cười hiền. Tụi resort dẫn nó tới trụ sở xã, nói nó ăn trộm máy ảnh.
+> **Phong:** Nó không ăn trộm.
+> **Cô Út:** Cô biết. Thằng ăn trộm hông có cười kiểu đó.
+> QM +15 · ⟨cờ: sau_lo_lo_mat⟩
+
+---
+
+## 4.5b Trụ sở công an xã – Trung uý Đức "Lửa"
+
+*(Trụ sở xã: nhà hai tầng quét vôi vàng, sân có cột cờ, quạt cây kêu cọt kẹt. Cả đoàn mười một đứa ùa vào.)*
+> **Đức:** Đứng lại! Mười một đứa, mặt mũi bầm dập, vào đồn đòi người? Chúng mày định đánh cả công an à?
+> **Phong:** Bạn em bị đổ oan.
+> **Đức:** Đứa nào bị bắt cũng có bạn bảo là oan. Đơn tố cáo có chữ ký, có máy ảnh làm tang vật. Muốn tao tin thì mang chứng cứ tới.
+> **Khải** *(thì thầm)*: Ông này đánh nhau chắc cũng ra gì.
+> **Đức:** Tao nghe thấy đấy. Hồi cấp ba tao đánh còn ác hơn chúng mày. Thế nên tao mới biết đứa nào đánh vì cái gì.
+> **Phong** *(đưa tờ giấy chị Ban ký, biên bản anh Lành)*: Đây là của công an xã Bến Đò với Bản Mây ạ.
+> **Đức** *(đọc, im)*: …Chị Ban gửi à? Hừ. Bà ấy chưa bao giờ gửi ai.
+> **Đức:** Được. Mang chứng cứ về đây, tao nghe. Bọn mày đánh ai thì đánh, nhưng đánh đúng người. Đánh sai một đứa là tao còng cả mười một.
+▸ Chọn
+- **"Cho em gặp nó một lát được không ạ?"** → **Đức:** Chưa. Mang chứng cứ về đây rồi tao cho gặp mười phút.
+- **"Anh tin bọn em à?"** → **Đức:** Tao tin chị Ban. Còn chúng mày thì để xem.
+> **Gợi ý:** Mục tiêu: **ảnh gốc** trong máy chủ resort → mang về cho Đức.
+
+---
+
+## 4.6 Trùm vùng – Bà Tư Cảng *(resort đang xây)*
+
+### Vào resort
+> **Gợi ý:** Chọn đường vào: **cống thoát nước bãi cát** (góc bí mật – vào thẳng sân sau, ít trận) hoặc **cổng chính** (đánh qua bảo vệ). Minh tắt camera ở mỗi cửa (3 giây).
+> **Minh:** Ba giây nữa camera tắt. Ba… hai… một. Đi!
+> **Long:** Tao đi cổng chính. *(đi luôn)*
+> **Phong:** …Thôi, đi cổng chính.
+
+### Bà Tư Cảng – pha 1 *(sảnh, giàn giáo)*
+*(Bà Tư Cảng – áo lụa đỏ, kính râm, vòng vàng – ngồi trên ghế bành giữa sảnh còn trát vữa, quạt xếp phe phẩy. Hai cận vệ vest đen đứng hai bên.)*
+> **Bà Tư Cảng:** Mấy đứa nhỏ đi xe máy. Lên núi, xuống biển, giờ tới đây. Tụi bây hông biết mệt hả?
+> **Phong:** Bà trả máy ảnh cho bạn cháu.
+> **Bà Tư Cảng:** Máy ảnh đó là tài sản công ty. Có giấy tờ đàng hoàng.
+> **Khoa:** Giấy tờ của bà hay sai chính tả lắm.
+> **Bà Tư Cảng** *(cười khẩy)*: Bắt lỗi chính tả mà đòi thắng kiện. Đánh!
+> **Gợi ý:** **Cận vệ kép** đỡ đòn cho bà – hạ cận vệ trước. Đá đổ **giàn giáo** để đè cận vệ.
+
+### Pha 2 *(còn 60% máu – bãi cát sau resort)*
+> **Bà Tư Cảng** *(gập quạt, xắn tay áo)*: Ba chục năm bà đứng bến này. Bà chưa thua đứa nào.
+> **Hải:** Bà dời bến ông tôi.
+> **Bà Tư Cảng:** Bà dời bến cho người ta có chỗ tắm biển!
+> **Hải:** Chỗ tắm biển của bà vừa cuốn ba đứa trẻ.
+> **Gợi ý:** Bà tự đánh, **quét chân** vòng rộng – nhảy qua.
+
+### Pha 3 *(còn 25% máu – mép hồ bơi cạn)*
+> **Bà Tư Cảng:** Xuống hồ hết cho bà!
+> **Gợi ý:** Bà **đẩy người xuống hồ bơi cạn** (rơi xuống phải leo lên lại). Dồn bà ra mép hồ.
+> **Đại** *(rơi xuống hồ, nằm luôn)*: Hồ không có nước. Ngủ được.
+*(Thắng. Bà Tư Cảng ngồi bệt bên mép hồ, quạt xếp gãy đôi.)*
+> **Bà Tư Cảng:** …Ông Cả Hổ sẽ hông để yên đâu.
+> **Phong:** Bọn cháu cũng không để yên.
+
+### Phòng máy chủ
+*(Tầng hai. Minh ngồi xuống bàn phím, ngón tay chạy như mưa.)*
+> **Minh:** Thư mục "luu_tru_2"… mật khẩu là… "datvang123". *(thở dài)* Bọn này đáng bị bắt chỉ vì cái mật khẩu.
+> **Minh:** Đây rồi. Ảnh gốc, có ngày giờ trong máy. Đêm 9 ngày trước khi mày nhận tin nhắn, 23 giờ 12 phút.
+> **Mai** *(nhìn qua vai Minh)*: …Bạn cậu chụp đẹp thật. Ban đêm, không đèn, mà rõ từng con dấu.
+> **Gợi ý:** Nhận **Ảnh gốc của Tùng** (Bằng chứng 3/4). Chụp lại bằng máy Mai (ảnh nhật ký "Bằng chứng").
+
+### Đức đến
+*(Tiếng còi. Trung uý Đức và hai công an xã bước vào, còng Bà Tư Cảng và Cường Mập vừa lóp ngóp từ dưới biển lên.)*
+> **Đức** *(xem ảnh trên máy Minh, im lặng lâu)*: …Ảnh chụp ban đêm, có ngày giờ trong máy. Cái máy ảnh "tang vật" này đúng là của thằng Tùng.
+> **Đức:** Nhưng đơn tố cáo vẫn còn đó. Muốn huỷ thì phải có hoá đơn máy ảnh và hồ sơ gốc.
+> **Phong:** Ở đâu ạ?
+> **Đức:** Thằng bạn mày bảo trong két văn phòng Đất Vàng trên phố.
+> **Đức:** Tao giữ hồ sơ vụ này **3 ngày** chưa chuyển lên huyện. Trong 3 ngày, chúng mày mang được két về đây thì thằng bạn chúng mày ra. Quá 3 ngày, tao hết cách.
+> *(Nếu có cờ giay_dong_rut)* **Đức** *(cầm tờ giấy Khoa viết, đọc)*: Ba đứa trẻ, dòng rút, chỗ đào cát. *(nhìn Bà Tư Cảng)* Cái này tao ghi thêm vào biên bản.
+> QM +25 · Mở **đồng hồ 3 ngày** trên màn hình. ⟨cờ: ha_ba_tu⟩
+
+---
+
+## 🎬 CS phản diện 3 – "Dọn dẹp"
+
+*(Văn phòng Đất Vàng trên phố, đêm. Ông Cả Hổ ném điện thoại xuống bàn. Luật sư Khang đứng nép bên tủ hồ sơ.)*
+> **Cả Hổ:** Ba vùng. Ba vùng mất vì một lũ trẻ ranh.
+> **Khang:** Bà Tư bị còng rồi. Ảnh gốc… thằng nhóc chuyên tin lấy mất.
+> **Cả Hổ:** Ảnh thì có. Hoá đơn với hồ sơ gốc thì chưa. *(quay sang Khang)* Chuyển két vào toà nhà mới. Gọi Bò Tót.
+> **Cả Hổ:** Đêm thứ ba, phá khu trọ. Xong cái đó, không còn ai làm chứng gì nữa.
+*(Hắn kéo rèm. Dưới đường, khu trọ cô Hạnh còn sáng mấy ô cửa sổ.)*
+
+---
+
+## 4.7 Gặp Tùng *(cảnh lắng)*
+
+*(Phòng thăm gặp ở trụ sở xã: một chiếc bàn gỗ, hai ghế nhựa, cửa sổ nhìn ra biển. Đức đứng gác ngoài cửa, đồng hồ trên tay. Tùng gầy đi, râu lún phún, vẫn cười nhe răng.)*
+> **Tùng:** Mày đi xe máy từ nhà ra đây á? Điên à?
+> **Phong:** Mày nhắn "đừng ký gì hết" rồi tắt máy. Ai mà không điên.
+> **Tùng:** Tao thấy chúng đóng dấu giả, chụp được mấy tấm thì bị phát hiện. Chạy ra tới bờ sông thì chỉ kịp nhắn mày một tin.
+> **Tùng:** Sau đó chúng giữ tao, chuyển lên núi, rồi ra đây.
+
+> ### 🎬 CS hồi tưởng 2 – "Đêm bờ sông"
+> *Đêm ở Làng Bến Đò, 9 ngày trước khi game bắt đầu. Tùng ôm máy ảnh chạy dọc bờ sông, đèn pin quét sau lưng. Tới cột mốc "BẾN ĐÒ", Tùng dừng, giơ điện thoại – ảnh mờ, rung. Gõ "Đừng ký gì hết". Gửi.*
+> *Một bàn tay túm vai. Nắp ống kính dán chữ "T" rơi xuống cỏ.*
+> *Cắt về hiện tại.*
+
+> **Tùng:** Ra đây chúng bảo tao trộm máy ảnh của công ty, rồi giao tao cho đồn. Máy của tao. Tao mua từ hồi lớp 11, nhịn ăn sáng ba tháng.
+> **Tùng:** Ba lô có hoá đơn bị chúng thu. Giờ nằm trong két văn phòng chúng trên phố. Cùng với hồ sơ gốc.
+> **Phong:** Thế thì lên phố lấy.
+> **Tùng:** …Mày nói như đi chợ ấy.
+> **Phong** *(đặt nắp ống kính lên bàn)*: Của mày.
+> **Tùng** *(nhìn nắp ống kính rất lâu)*: Mày nhặt được ở bờ sông à?
+> **Phong:** Ừ. Cạnh dấu giày mày.
+> **Tùng** *(cười, mắt đỏ)*: Thế mà tao tưởng mất rồi.
+▸ Chọn
+- **"Mày gầy đi đấy."** → **Tùng:** Ở đây ăn cơm tập thể, không có xôi. Về phố mày mua cho tao ba gói. **Phong:** Bà Sáu để phần xôi cho mày rồi. **Tùng:** …Bà vẫn nhớ tao à? TT Tùng +2
+- **"Lần sau đừng đi một mình."** → **Tùng:** Lần sau tao rủ mày. *(nhìn ra cửa)* Mà hình như mày rủ cả trường rồi. TT Tùng +2
+> **Đức** *(gõ cửa)*: Hết mười phút.
+> **Tùng** *(đứng dậy)*: Phong. Ba ngày đấy.
+> **Phong:** Ba ngày.
+> **Gợi ý:** Trả **Nắp ống kính** cho Tùng. Ảnh nhật ký **"Mười phút"** (Mai chụp qua cửa kính).
+
+---
+
+## 4.8 Đêm bãi biển *(cảnh lắng – Long)*
+
+*(Lửa trại trên bãi cát. Cả đoàn ngủ quanh lửa, A Páo không chịu vào lều, nằm ngửa nhìn sao. Long ngồi xa hơn, tựa vào mô tô, nhìn về phía đầu đê – tấm bia chữ V sáng mờ dưới đèn đường.)*
+> **Phong** *(ngồi xuống cạnh)*: Anh không ngủ à?
+> **Long:** Ngủ ngoài trời ba tháng rồi. Quen.
+> **Long:** Cái kè kia. Mày đọc bia chưa?
+> **Phong:** Tập đoàn V.
+> **Long:** Ông già tao làm đấy.
+> **Phong:** …
+> **Long:** Thằng Khải nói đúng. Tao là thằng bỏ nhà trên TV. Ba tháng trước tao cãi nhau với ông già, ông bảo tao chỉ biết phá. Tao đi luôn.
+> **Long:** Đi qua cầu Bãi Sậy, qua đường lên Bản Mây, giờ đến cái kè này. Chỗ nào cũng có bia của ông ấy. Tao đi để không phải nhìn thấy ông, mà đi đến đâu cũng thấy.
+> **Long:** Giấy tờ của bọn Đất Vàng có dấu một "đối tác" từng xin hợp tác với Tập đoàn V. Ông già tao từ chối, nhưng không biết chúng làm những trò này.
+> **Phong:** Anh định làm gì?
+> **Long:** Mày cứ đánh. Phần giấy tờ để ông già tao lo. *(cười nửa miệng)* Lần đầu tao định nhờ ông ấy một việc tử tế.
+▸ Chọn
+- **"Anh gọi cho bố anh đi."** → **Long:** Chưa. Khi nào có cái để nói thì gọi. *(→ Đường 4: Long gọi bố)* TT Long +2
+- **"Mai em kể cho cả đoàn nhé?"** → **Long:** Kể đi. Đằng nào thằng Khải cũng kể trước mày. TT Long +2
+> ⟨cờ: long_ke_chuyen⟩
+
+**Trò chuyện quanh lửa** *(chọn thêm 1 người – TT +2)*
+
+**Hải**
+> **Hải:** Anh. Lên phố… người có đông không?
+> **Phong:** Đông. Đi đâu cũng chen.
+> **Hải:** Tôi chưa ở chỗ nào không thấy biển.
+> **Phong:** Lên phố thì mày nhìn bọn tao. Bọn tao ồn như sóng.
+> **Hải** *(cười, lần đầu)*: …Ừ. Ồn thật.
+
+**Minh**
+> **Minh:** Tao nghỉ việc rồi, giờ hè này không có lương. Mẹ tao mà biết…
+> **Phong:** Mày làm thêm để làm gì?
+> **Minh:** Mua máy tính mới. Máy cũ chạy chậm như thằng Đại.
+> **Đại** *(mắt nhắm)*: Tao nghe thấy.
+> **Minh:** Thôi kệ. Máy cũ vẫn lấy được ảnh gốc. Thế là nó xứng đáng chạy thêm một năm nữa.
+
+**A Páo**
+> **A Páo:** Anh ơi, sao trên biển nhiều hơn sao trên núi.
+> **Phong:** Vì ở đây không có gì che.
+> **A Páo:** Em sẽ kể cho mế. Mế chưa thấy biển, nhưng mế thấy sao rồi. Em bảo mế: sao ở biển cũng là sao ở núi, chỉ nhiều hơn.
+> **Gợi ý:** Mở **Lưu game ở lửa trại** · Hồi máu cả đoàn · Đổi chiêu trong Nhật ký.
+
+---
+
+## 🎬 CS – Rời Bãi Gió
+
+*(Bình minh trên bến cá. Ông Năm Lưới đứng trên mũi thuyền vừa vá. Na và đám thanh niên bến xếp hàng dọc cầu cảng; anh em cũ của Long dựng xe ở đầu đê. Cô Út gói bánh căn cho cả đoàn. Chị Thơm đứng ở cửa trạm y tế, tay dắt thằng Bin.)*
+> **Khải** *(nhìn Long)*: Thế là cậu ấm đi mô tô đi đầu đoàn bọn tao.
+> **Long:** Gọi thêm một lần nữa là tao để mày đi bộ.
+> **Khải:** Cậu ấm.
+> **Long:** …Đi bộ.
+> **Vy:** Anh Long là con ông Chủ tịch thật à? Thế sao anh ngủ ngoài bãi cát?
+> **Long:** Bãi cát không hỏi tao là con ai.
+> **Mai** *(chụp)*: Tấm này đặt tên "Cậu ấm ngủ cát".
+> **Long:** Xoá đi.
+> **Mai:** Không.
+> **Ông Năm Lưới** *(thả cho Hải túi gạo và xâu cá khô)*: Lên phố mà đói thì mở ra. Gạo bến này nấu cơm thơm lắm.
+> **Na:** Lên phố có đánh to thì gọi. Bọn tao đi xe khách tám tiếng. Đánh xong thì bao ăn đấy nhé.
+> **Chị Thơm:** Ai bị thương ở phố thì về đây chị băng! …Mà xa quá, thôi kiếm trạm nào gần mà băng.
+*(Trung uý Đức đứng ở cổng trụ sở xã, giơ ba ngón tay.)*
+> **Đức:** Ba ngày.
+*(Tám chiếc xe nổ máy; mô tô của Long gầm lên đi đầu.)*
+> **Gợi ý:** **Người ở lại:** Na (giữ bến) · Ông Năm (gửi gạo, cá khô) · Cô Út (nhân chứng) · chị Thơm. **Đoàn:** + Minh, Hải, Long – **11 người, 8 xe.** Nhận **Gạo bến ×1**, **Cá khô ×5**, **Bánh căn ×4**.
+
+---
+
+## Thoại chung của dân Bãi Gió *(bấm nói chuyện, chọn ngẫu nhiên)*
+
+| Lúc | Câu |
+|---|---|
+| Trước khi hạ Bà Tư Cảng | "Tụi bây ở đâu tới? Đừng đi gần resort, bảo vệ nó hỏi giấy tờ." · "Nhà tui chưa ký. Chưa ký thì tối có người đứng gõ cửa." · "Bến này hai chục thuyền, giờ còn chín. Đếm là buồn." · "Ăn cá chưa? Chưa ăn thì ngồi xuống." |
+| Sau khi Sáu Lò lộ mặt | "Trời đất, thằng Sáu! Hai chục năm mua cá của ông Năm!" · "Con Na nó dữ chớ nó hông có bán ai." · "Sổ sách ghi tay trái, thằng nhỏ đeo kính nó đọc ra hết." |
+| QM ≥ 40 | "Cầm xâu cá khô mà ăn đường." · "Thằng Hải đi với tụi bây hả? Nó hông nói nhiều đâu, mà nó tốt." · "Cái thằng đi mô tô đó coi bộ dữ, mà lúc nãy nó khiêng thúng giùm bà." |
+| Sau khi hạ Bà Tư Cảng | "Resort dừng rồi! Cần cẩu đứng im cả buổi." · "Biển tôn trên bãi tụi nhỏ nhổ hết, đem về làm ván kê thuyền." · "Về phố đánh cho xong rồi ra đây ăn ghẹ nghen." |
+| Về Tập đoàn V | "Cái kè đó V làm đó. Bão năm nay làng hông ướt cái chân." · "Người của V làm xong kè thì đi, hông hỏi mua cái gì." · "Bên kia đào cát, bên này đắp kè. Ai làm ai phá, dân biết hết." |
+| Trẻ con *(bãi biển)* | "Anh Hải bơi nhanh hơn cá!" · "Anh Páo ở núi xuống hả? Núi có sóng hông?" · "Chị chụp hình em đi!" |
+
+## Thoại đổi đồ (Biển)
+
+| Người | Nhận | Đổi ra | Câu |
+|---|---|---|---|
+| Ông chủ cây xăng (Đường 3) | chè Bản Mây, việc vặt | xăng đầy bình | "Một gói chè, chú đổ đầy một xe. Chè núi thiệt, ở đây hiếm lắm." |
+| Cô Út | gạo làng, mật ong, việc vặt (nhóm lò) | bánh căn | "Gạo Bến Đò hả? Đổ bánh căn bằng gạo này thì giòn phải biết." |
+| Ông Năm Lưới | thổ cẩm, việc vặt (vá lưới) | cá khô, nước mắm nhĩ (QM ≥ 60) | "Khăn núi đẹp quá. Ông lấy cho bà nhà ông. Cầm chai mắm này về." |
+| Bà bán cá ở chợ hải sản | chè, ngô | cá tươi (hồi máu nhiều, hỏng sau 1 ngày) | "Cá mới lên đó. Ăn liền trong ngày nghen, để qua đêm là hông ngon." |
+
+## Quảng cáo Đất Vàng và công trình Tập đoàn V ở Bãi Gió
+
+Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổi mặt in. Sau khi hạ Bà Tư Cảng: dân nhổ, xé, bôi như hai vùng trước.
+
+| Biển | Ở đâu | Chữ trên biển | Đi qua lần đầu | Sau khi hạ Bà Tư Cảng |
+|---|---|---|---|---|
+| Pano Đất Vàng | Đường 3 (30%) | RESORT BÃI GIÓ · Biển riêng cho người sành · Đang mở bán · Gieo đất vàng – Gặt tương lai | (cảnh Đường 3, ở trên) | Sơn đỏ "LỪA ĐẢO". **Na:** "Tụi tao viết. Viết bằng sơn thuyền, mưa hông trôi." |
+| Băng rôn Đất Vàng | Cổng bến cá | ĐẤT VÀNG – DI DỜI BẾN CÁ – KIẾN TẠO BIỂN XANH | **Ông Năm:** "Dời bến thì cá nó biết đường nào mà về." | Rách đôi. **Cô Út:** "Vải tốt, cô lấy che lò bánh." |
+| Biển tôn "Đất dự án" | Bãi cát trước resort, cầu cảng | ĐẤT DỰ ÁN · CẤM XÂM PHẠM · Công ty Đất Vàng | **Hải:** "Bãi này tôi tập bơi từ năm ba tuổi." | Nhổ hết, làm ván kê thuyền. |
+| Dây cờ đuôi nheo | Dọc cầu cảng | (logo bông lúa) | **Mai:** "Cờ cam xanh trên nền biển. Lần này tớ không chụp." | Ngư dân lấy buộc phao đánh dấu lưới. |
+| Quầy tuyển "thời vụ resort" | Đầu chợ hải sản | ĐĂNG KÝ THỜI VỤ HÈ – Phục vụ resort · Bao ăn ở · Ký là đi | **Minh:** "Tao ký ở chính cái quầy này. Đừng nhìn tao." | Bàn lật, ô dù bị gió cuốn ra biển. |
+| Bia "Tập đoàn V tài trợ" | Đầu đê kè | KÈ ĐÊ BÃI GIÓ – Tập đoàn V tài trợ | (cảnh 4.1) · đêm 4.8 Long ngồi nhìn bia | Giữ nguyên. |
+
+## Thoại trong trận – người mới (bổ sung cho NHAN_VAT.md)
+
+| Người | Bắt đầu trận | Khi đồng đội gục | Khi hạ trùm | Khi đánh trúng dân (xin lỗi) |
+|---|---|---|---|---|
+| Minh | "Ba giây nữa camera tắt." | "Trùm ở hướng ba giờ!" | "Xoá khỏi bộ nhớ." | "Lỗi! Lỗi người dùng! Cháu xin lỗi!" |
+| Hải | "Sóng lên rồi." | "Anh lùi lại, để tôi." | "Xuống biển mà tỉnh." | "Tôi xin lỗi bác. Sàn trơn." |
+| Long | "Tránh ra." | "Đứng sau tao." | "Hắc Long vẫn là Hắc Long." | *(cúi đầu, không nói, đỡ người ta dậy)* |
+| Na *(viện binh)* | "Bến này của tụi tao!" | — | "Về biển mà kể!" | — |
+| Cường Mập *(tay chân)* | "Đứa nào rớt xuống nước thì tự bơi vô!" | — | *(khi thua, dưới nước)* "Cứu… tui hông biết bơi…" | — |
+| Bà Tư Cảng *(trùm)* | "Còn bọn đi xe máy?" | — | *(khi thua)* "Ông Cả Hổ sẽ hông để yên đâu." | — |
+
+---
+
+*Hết phần 3. Phần 4 – Đường 4 + Phố + đoạn kết – viết sau khi bạn duyệt.*
+
 

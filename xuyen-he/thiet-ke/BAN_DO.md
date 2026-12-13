@@ -322,8 +322,10 @@ Làng chài ven biển. Đường vào từ phía bắc, làng chài và trụ s
 | Trận | 42 | 126 | Cầu cảng lúc triều lên (~80) | Cảnh 4.4 |
 | Cắt cảnh | 60 | 92 | Long trên đê | Cảnh 4.4 |
 | Nhân vật | 112 | 90 | Quán bánh căn Cô Út | Cảnh 4.5 |
-| Trận | 92 | 78 | Vựa cá – Sáu Lò lộ mặt (10 vs 30) | Cảnh 4.5 |
+| Trận | 92 | 78 | Vựa cá – Sáu Lò lộ mặt (11 vs 30) | Cảnh 4.5 |
 | Vào trong | 50 | 24 | Trụ sở xã – Trung uý Đức, gặp Tùng | Cảnh 4.5b, 4.7 |
+| Trạm / nghỉ | 34 | 32 | Trạm y tế xã Bãi Gió – chị Thơm (hồi máu cả đoàn, 1 lần/ngày) | "Dòng rút trước resort" |
+| Nhiệm vụ | 160 | 126 | Bãi tắm trước resort – dòng rút, Hải cứu thằng Bin | "Dòng rút trước resort" |
 | Trùm | 160 | 40 | Resort – Bà Tư Cảng 3 pha | Cảnh 4.6 |
 | Vào trong | 136 | 30 | Phòng máy chủ (ảnh gốc) | Cảnh 4.6 |
 | Trạm / nghỉ | 150 | 106 | Đêm bãi biển (Long) | Cảnh 4.8 |
@@ -340,6 +342,11 @@ Làng chài ven biển. Đường vào từ phía bắc, làng chài và trụ s
 | Việc nhỏ | 70 | 110 | Việc nhỏ · kéo lưới rùng sáng sớm → cá khô (đặc sản) |  |
 | Việc nhỏ | 56 | 74 | Việc nhỏ · vá lưới → Quý mến Hải |  |
 | Việc nhỏ | 130 | 112 | Việc nhỏ · nhặt rác bãi biển với Na → Quý mến Na |  |
+| Quảng cáo | 26 | 96 | Quảng cáo · băng rôn "Di dời bến cá – Kiến tạo biển xanh" ở cổng bến cá | Phần 3 thoại |
+| Quảng cáo | 130 | 126 | Quảng cáo · biển tôn "Đất dự án" trên bãi cát trước resort | Phần 3 thoại |
+| Quảng cáo | 50 | 114 | Quảng cáo · dây cờ đuôi nheo Đất Vàng dọc cầu cảng | Phần 3 thoại |
+| Quảng cáo | 32 | 64 | Quảng cáo · quầy tuyển "thời vụ resort" đầu chợ hải sản | Phần 3 thoại |
+| Quảng cáo | 82 | 96 | Tập đoàn V · bia "Kè đê Bãi Gió – Tập đoàn V tài trợ" (đêm 4.8 Long ngồi nhìn) | Phần 3 thoại |
 
 ## 6. Bốn quãng đường lái xe
 
@@ -385,6 +392,7 @@ Quốc lộ ra ngoại thành, đồng lúa hai bên · ~3.2 km trong game · d�
 | % | Loại | Sự kiện |
 |---|---|---|
 | 15 | Sự cố | Đổ đèo nóng phanh – dội nước |
+| 30 | Quảng cáo | Pano Đất Vàng "Resort Bãi Gió – Biển riêng cho người sành" |
 | 45 | Sự cố | Hết xăng giữa đường cát – Vy chạy gọi giúp |
 | 58 | Trạm | Cây xăng ven biển – đổi chè lấy xăng, tin Bà Sáu |
 | 75 | Sự cố | Gió biển thổi ngang |

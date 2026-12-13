@@ -27,7 +27,7 @@
 | Là gì | Mới nổi 2 năm, tự nhận "nông nghiệp sạch, khu sinh thái". Mua đất khắp nơi (ruộng ven sông, đồi chè, bãi biển), tuyển thời vụ hè ồ ạt | Tập đoàn đa ngành lâu năm: xây cầu, làm đường, công trình; có Quỹ học bổng V. Tiếng tốt |
 | Màu, logo | Cam vàng + xanh lá; bông lúa vàng trong vòng tròn xanh | Xanh lam đậm; ô vuông chữ V trắng |
 | Khẩu hiệu | "Gieo đất vàng – Gặt tương lai" · "Nông nghiệp sạch · Khu sinh thái" · tờ rơi "Bao ăn ở – Ký là đi!" | "Xây cầu nối mọi miền" · "Tiếp sức đến trường" |
-| Quảng cáo trong game | Băng rôn, pano ven quốc lộ, tờ rơi trên cột, biển tôn "Đất dự án – cấm xâm phạm", giấy giải toả, quầy tuyển có ô dù, dây cờ đuôi nheo. **Bị dân xé, bôi, nhổ sau khi hạ trùm vùng đó** | Pano, biển công trình cầu, bảng Quỹ học bổng. Ở Bản Mây: đường bê tông lên bản, cáp mới cho cầu treo, điểm trường (Quỹ học bổng V), pin mặt trời cho trạm y tế – mỗi nơi một bia "Tập đoàn V tài trợ". Giữ nguyên |
+| Quảng cáo trong game | Băng rôn, pano ven quốc lộ, tờ rơi trên cột, biển tôn "Đất dự án – cấm xâm phạm", giấy giải toả, quầy tuyển có ô dù, dây cờ đuôi nheo. **Bị dân xé, bôi, nhổ sau khi hạ trùm vùng đó** | Pano, biển công trình cầu, bảng Quỹ học bổng. Ở Bản Mây: đường bê tông lên bản, cáp mới cho cầu treo, điểm trường (Quỹ học bổng V), pin mặt trời cho trạm y tế – mỗi nơi một bia "Tập đoàn V tài trợ". Ở Bãi Gió: kè đê chắn sóng (bia ở đầu đê). Giữ nguyên |
 | Người chơi biết lúc nào | Cảnh 1.4: quảng cáo TV + cả quán bàn tán | Cảnh 1.4: bản tin TV (V từ chối một đối tác; con trai Chủ tịch bỏ nhà 3 tháng) · Đường 1: cầu Bãi Sậy, pano V |
 
 Thoại đầy đủ, chữ trên từng biển: `thiet-ke/THOAI.md` mục "Quảng cáo & băng rôn". Mô hình: `thiet-ke/VAT_DUNG.md`. Vị trí: `thiet-ke/BAN_DO.md` (loại điểm A).
@@ -319,8 +319,10 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 **Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
 
 - **Sự cố:** đổ đèo nóng phanh phải dừng dội nước · hết xăng giữa đường cát → Vy chạy đi gọi giúp · gió biển thổi ngang, xe chao đảo.
-- **Trạm dừng:** *Cây xăng ven biển* – đổi việc khuân két nước lấy xăng; nhận **tin nhắn Bà Sáu**: "bọn công ty vừa chở mấy thanh niên ra phía biển".
+- **Quảng cáo:** pano Đất Vàng "RESORT BÃI GIÓ – Biển riêng cho người sành" (30%).
+- **Trạm dừng:** *Cây xăng ven biển* – đổi **chè Bản Mây** lấy xăng (1 gói = đầy một xe) + khuân két nước; nhận **tin nhắn Bà Sáu**: "bọn công ty vừa chở mấy thanh niên ra phía biển". Ông chủ chỉ đường đi qua đê kè mới.
 - **Trò chuyện trên xe:** Phong – Mai (vì sao Mai thích chụp ảnh; Mai kể đứa bạn năm nhất); Phong – A Páo (tưởng tượng biển); Phong – Vy (Vy hỏi Phong định học ngành gì).
+  *Phong định học **Cơ khí động lực** ("con Wave nổ ba lần mới nổ, tao muốn biết tại sao"); Vy sang năm thi Sư phạm rồi về bản dạy. Mai: bố đi biển xa, nhà chỉ có ảnh bố – thế nên Mai chụp hết; có cờ `mai_to_cau` thì Mai đã nhắn lại đứa bạn năm nhất và được trả lời.*
 
 ### 🎬 CS – Đến Bãi Gió
 *Đường cát mở ra một dải xanh. A Páo nhảy khỏi xe chạy xuống mép nước. (Nối vào Cảnh 4.1.) Xa xa, giàn giáo resort Đất Vàng mọc giữa làng chài.*
@@ -338,6 +340,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 > **Đại:** Bơi thi không?
 > **Khoa:** Không ai mang quần bơi.
 > *(Mai chụp lại. → ảnh nhật ký "Lần đầu thấy biển")*
+- **Đê kè – bia Tập đoàn V:** "KÈ ĐÊ BÃI GIÓ – Tập đoàn V tài trợ". Ông già vá lưới: bão năm nay làng không ướt; resort đào cát làm sóng đánh chỗ khác.
 
 ### Cảnh 4.2 – Minh "Máy Tính" ở resort
 *Minh làm thêm lễ tân resort, đang ngồi gõ máy.*
@@ -358,6 +361,8 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 **Phụ – "Sửa thuyền và ra khơi với ông Năm Lưới":** vá mạn thuyền (Hùng, Ông Bảy gửi đồ nghề), rồi ra khơi kéo lưới, nghe chuyện bến cá ngày xưa.
 **Hải "Cá Đuối"** (cháu ông Năm) nhập đoàn: *"Bọn chúng đập thuyền ông tôi. Tôi đi với các anh tới tận ông trùm."*
 
+**Phụ – "Dòng rút trước resort":** resort đào cát làm hồ bơi, bãi tắm có dòng rút. Thằng Bin bị cuốn ra – Hải bơi ngang dòng cứu, Vy chạy gọi **chị Thơm** (y sĩ trạm y tế xã). Xong → mở **Trạm y tế xã Bãi Gió**; Khoa viết giúp tờ đơn về chỗ đào cát (Đức ghi vào biên bản ở 4.6); thằng Bin là một nhân chứng ở 4.5.
+
 ### Cảnh 4.4 – Cầu cảng lúc triều lên *(trận lớn – Long xuất hiện)*
 - Bà Tư Cảng cho Cường Mập dẫn đám "dọn bến" và vệ sĩ vây đoàn trên cầu cảng. Địch đông gấp ba; nước dâng thu hẹp chỗ đứng.
 - Khi máu cả đoàn còn thấp: **tiếng mô tô gầm trên đê.**
@@ -368,6 +373,7 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 > **Mai** *(lí nhí)*: …Ảnh đẹp mà.
 
 Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng. Thắng → **Long nhập đoàn**.
+- Người cũ ở THPT Hắc Long nhận ra Long (Khoa, Vy, Đại, Minh – mỗi người một câu). Có cờ `tin_tap_doan_v`: **Khải** đoán Long là "thằng bỏ nhà trên TV", Long gạt đi nhưng không chối.
 
 ### Cảnh 4.5 – Sáu Lò lộ mặt
 - Ngư dân nghi Na bán đứng bến. Điều tra: hỏi Cô Út (bán bánh căn), ông Năm, sổ sách vựa cá.
@@ -407,6 +413,7 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 ### Cảnh 4.8 – Đêm bãi biển *(cảnh lắng – Long)*
 > **Long:** Giấy tờ của bọn này có dấu một "đối tác" từng xin hợp tác với Tập đoàn V. Ông già tao từ chối, nhưng không biết chúng làm những trò này.
 > **Phong:** Anh định làm gì?
+*Long ngồi nhìn bia chữ V ở đầu đê, tự kể với Phong mình là con Chủ tịch Tập đoàn V: "Tao đi để không phải nhìn thấy ông, mà đi đến đâu cũng thấy." Sáng hôm sau cả đoàn biết; Khải gọi Long là "cậu ấm".*
 > **Long:** Mày cứ đánh. Phần giấy tờ để ông già tao lo. *(cười)* Lần đầu tao định nhờ ông ấy một việc tử tế.
 
 > **Người ở lại:** Na (giữ bến) · Ông Năm (gửi gạo, cá khô) · Cô Út (nhân chứng).
@@ -641,7 +648,7 @@ Con số là **tổng người trên sân**, phần lớn là **địch**: phe m
 | | Rượt xe tải chở Tùng đổ đèo | Rượt đuổi (mất dấu – đến muộn một bước) | đoàn vs xe tải + 5 xe hộ tống |
 | Biển | Tay đôi với Na trên bãi cát | Thách đấu | 1 vs 1 |
 | | Cầu cảng lúc triều lên (Long tới) | Trận lớn, sàn thu hẹp | ~80 |
-| | Vựa cá Sáu Lò | Điều tra → trận | 10 vs 30 |
+| | Vựa cá Sáu Lò | Điều tra → trận | 11 vs 30 |
 | | Resort đang xây | Bà Tư Cảng trùm 3 pha | 11 vs 40 + trùm |
 | Phố | Chợ đêm với Tuấn | Tay đôi **hoặc** trận (nếu không thuyết phục được) | 1 vs 1 / 12 vs 50 |
 | | Văn phòng luật sư Khang | Đột nhập lén → rượt Khang qua hẻm bằng xe | đoàn vs 10 |

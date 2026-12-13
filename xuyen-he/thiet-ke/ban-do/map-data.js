@@ -161,8 +161,10 @@ const MAPS = {
       { t: 'F', x: 42, z: 126, n: 'Cầu cảng lúc triều lên (~80)', k: 'Cảnh 4.4' },
       { t: 'C', x: 60, z: 92, n: 'Long trên đê', k: 'Cảnh 4.4' },
       { t: 'N', x: 112, z: 90, n: 'Quán bánh căn Cô Út', k: 'Cảnh 4.5' },
-      { t: 'F', x: 92, z: 78, n: 'Vựa cá – Sáu Lò lộ mặt (10 vs 30)', k: 'Cảnh 4.5' },
+      { t: 'F', x: 92, z: 78, n: 'Vựa cá – Sáu Lò lộ mặt (11 vs 30)', k: 'Cảnh 4.5' },
       { t: 'I', x: 50, z: 24, n: 'Trụ sở xã – Trung uý Đức, gặp Tùng', k: 'Cảnh 4.5b, 4.7' },
+      { t: 'S', x: 34, z: 32, n: 'Trạm y tế xã Bãi Gió – chị Thơm (hồi máu cả đoàn, 1 lần/ngày)', k: '"Dòng rút trước resort"' },
+      { t: 'Q', x: 160, z: 126, n: 'Bãi tắm trước resort – dòng rút, Hải cứu thằng Bin', k: '"Dòng rút trước resort"' },
       { t: 'B', x: 160, z: 40, n: 'Resort – Bà Tư Cảng 3 pha', k: 'Cảnh 4.6' },
       { t: 'I', x: 136, z: 30, n: 'Phòng máy chủ (ảnh gốc)', k: 'Cảnh 4.6' },
       { t: 'S', x: 150, z: 106, n: 'Đêm bãi biển (Long)', k: 'Cảnh 4.8' },
@@ -248,7 +250,12 @@ const ADD = {
       { t: 'K', x: 194, z: 104, n: 'Bí mật · ảnh ẩn: rùa biển lên đẻ trứng (đêm)' },
       { t: 'V', x: 70, z: 110, n: 'Việc nhỏ · kéo lưới rùng sáng sớm → cá khô (đặc sản)' },
       { t: 'V', x: 56, z: 74, n: 'Việc nhỏ · vá lưới → Quý mến Hải' },
-      { t: 'V', x: 130, z: 112, n: 'Việc nhỏ · nhặt rác bãi biển với Na → Quý mến Na' }] }
+      { t: 'V', x: 130, z: 112, n: 'Việc nhỏ · nhặt rác bãi biển với Na → Quý mến Na' },
+      { t: 'A', x: 26, z: 96, n: 'Quảng cáo · băng rôn "Di dời bến cá – Kiến tạo biển xanh" ở cổng bến cá' },
+      { t: 'A', x: 130, z: 126, n: 'Quảng cáo · biển tôn "Đất dự án" trên bãi cát trước resort' },
+      { t: 'A', x: 50, z: 114, n: 'Quảng cáo · dây cờ đuôi nheo Đất Vàng dọc cầu cảng' },
+      { t: 'A', x: 32, z: 64, n: 'Quảng cáo · quầy tuyển "thời vụ resort" đầu chợ hải sản' },
+      { t: 'A', x: 82, z: 96, n: 'Tập đoàn V · bia "Kè đê Bãi Gió – Tập đoàn V tài trợ" (đêm 4.8 Long ngồi nhìn)' }] }
 };
 for (const k in ADD) { const m = MAPS[k], a = ADD[k]; m.gates = a.gates; m.p.push(...a.p);
   if (a.lv) m.a.forEach(r => { if (a.lv[r.n]) r.lv = a.lv[r.n]; });
@@ -260,7 +267,7 @@ const ROADS = [
   { n: 'Đường 2 · Làng → Bản Mây', d: 'Đường lên núi, đèo dốc, sương mù', km: 4.5, band: ['field', 'hill', 'hill', 'mist'],
     ev: [[10, 'Trò chuyện', 'Tin nhắn Quân (nếu đã lưu số)'], [22, 'Sự cố', 'Xe ba gác của Hùng không leo nổi dốc – cả đoàn đẩy'], [30, 'Sự cố', 'Xe tải vàng Đất Vàng vượt mặt'], [40, 'Sự cố', 'Mưa rừng – trú dưới mái lán'], [55, 'Trạm', 'Tiệm sửa xe chân đèo – má phanh, gói phụ tùng Ông Bảy'], [65, 'Quảng cáo', 'Pano Đất Vàng "Homestay sinh thái Bản Mây"'], [72, 'Sự cố', 'Đường lở – dắt từng xe qua'], [80, 'Trò chuyện', 'Khoa (sợ độ cao) · Đại · Hùng'], [88, 'Quảng cáo', 'Đường bê tông lên bản – bia Tập đoàn V tài trợ'], [96, 'Đích', 'Cắt cảnh đến núi']] },
   { n: 'Đường 3 · Bản Mây → Bãi Gió', d: 'Đổ đèo xuống đồng bằng ven biển', km: 4.0, band: ['hill', 'field', 'sand', 'sea'],
-    ev: [[15, 'Sự cố', 'Đổ đèo nóng phanh – dội nước'], [45, 'Sự cố', 'Hết xăng giữa đường cát – Vy chạy gọi giúp'], [58, 'Trạm', 'Cây xăng ven biển – đổi chè lấy xăng, tin Bà Sáu'], [75, 'Sự cố', 'Gió biển thổi ngang'], [82, 'Trò chuyện', 'Mai · A Páo · Vy'], [96, 'Đích', 'Cắt cảnh đến biển']] },
+    ev: [[15, 'Sự cố', 'Đổ đèo nóng phanh – dội nước'], [30, 'Quảng cáo', 'Pano Đất Vàng "Resort Bãi Gió – Biển riêng cho người sành"'], [45, 'Sự cố', 'Hết xăng giữa đường cát – Vy chạy gọi giúp'], [58, 'Trạm', 'Cây xăng ven biển – đổi chè lấy xăng, tin Bà Sáu'], [75, 'Sự cố', 'Gió biển thổi ngang'], [82, 'Trò chuyện', 'Mai · A Páo · Vy'], [96, 'Đích', 'Cắt cảnh đến biển']] },
   { n: 'Đường 4 · Bãi Gió → Phố', d: 'Quốc lộ dài, chạy đêm, đồng hồ 3 ngày', km: 5.0, band: ['sea', 'field', 'night', 'city'],
     ev: [[20, 'Sự cố', 'Mưa giông đêm – trú dưới trạm cân'], [38, 'Sự cố', 'Xích xe Minh tuột – Hùng sửa'], [52, 'Trạm', 'Quán cơm bụi 24 giờ – mâm cơm góp, gạo ông Năm'], [66, 'Trò chuyện', 'Long gọi bố · Hải · Minh · Khải'], [78, 'Sự cố', 'Long rồ ga lạc đường, quay lại'], [96, 'Đích', 'Cắt cảnh về lại phố']] }
 ];

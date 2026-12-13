@@ -690,6 +690,12 @@ Bản Mây — Y sĩ trạm y tế Bản Mây, người bản, học y dưới x
 Ngoại hình: Thanh niên người bản, da nắng, tóc ngắn, blouse trắng khoác ngoài áo chàm viền thổ cẩm, ống nghe, ủng cao su, túi cứu thương đỏ. · Bảng màu: Da Da rám · Tóc Đen · Áo Chàm · Khoác Kem · Quần Chàm · Giày Xám đậm  
 Câu: "Ở lại thì ai khám cho mế?" · "Cái này không có xếp hàng đâu."
 
+### Chị Thơm
+
+Bãi Gió — Y sĩ trạm y tế xã Bãi Gió. Sơ cứu thằng Bin bị dòng rút cuốn trước resort ("Dòng rút trước resort"), mở trạm – hồi máu cả đoàn mỗi ngày một lần. Viết đơn ba lần về chỗ resort đào cát, không ai đọc.  
+Ngoại hình: Da nắng, tóc búi, blouse trắng, quần xắn tới gối, dép tông, nón lá, ống nghe, túi cứu thương đỏ. · Bảng màu: Da Da bánh mật · Tóc Đen · Áo Kem · Khoác Kem · Quần Navy · Giày Xám nâu  
+Câu: "Chị hông hỏi đánh ai. Chị chỉ hỏi chỗ nào đau." · "Khóc được là sống rồi."
+
 ## 8. Công an
 
 ### Chú Toàn
