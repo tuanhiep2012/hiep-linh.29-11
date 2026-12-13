@@ -2224,7 +2224,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Khoa** *(đọc bản sao dưới đèn)*: Đủ để biết chúng làm gì. Chưa đủ để bắt. Bản sao thì ai cũng bảo là giả được.
 > **Phong:** Mai tao mang đi hỏi một người.
 > **Phong** *(quay sang Long)*: Khang bảo đêm phá khu trọ, chúng nó cho người cầm giấy giả ra Bãi Gió đón thằng Tùng đi.
-> **Long** *(bấm điện thoại, gõ, gửi)*: Đội của ông già tao ngồi trước đồn Bãi Gió từ hôm qua. Giờ ông ấy biết thêm giờ chúng nó đến.
+> **Long** *(bấm điện thoại, gõ, gửi)*: Đội của ông già tao ngồi trước đồn Bãi Gió từ sáng nay. Giờ ông ấy biết thêm giờ chúng nó đến.
 > **Phong:** Có đủ người không anh?
 > **Long:** Ông già tao không bao giờ cử thiếu người.
 > ⟨cờ: ban_sao_khang⟩ · Nhật ký – **Bằng chứng: 3/4 + bản sao**.
@@ -2304,8 +2304,8 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 *(Mười giờ đêm. Đầu hẻm bắc: đèn pha ô tô chói loá. Hàng chục xe máy, hai xe tải. Người xuống xe kín hẻm – áo đen, áo ba lỗ, mũ lưỡi trai. Cuối đoàn, một chiếc xe con đen đỗ im, kính tối.)*
 *(Bò Tót bước ra trước, vai gần chạm hai bên tường hẻm.)*
 > **Bò Tót:** Sáng mai máy xúc vào. Đêm nay dọn người. Đứa nào còn trong khu trọ thì ra!
-> **Trang** *(đứng trên bậc thềm, cầm còi)*: Khu trọ còn mười bốn sinh viên và mười ba người khách. Không ai ra.
-> **Bò Tót:** Mười bốn với mười ba? *(cười)* Tao có một trăm.
+> **Trang** *(đứng trên bậc thềm, cầm còi)*: Khu trọ còn mười bốn sinh viên, thêm mười một người bạn từ bốn vùng. Không ai ra.
+> **Bò Tót:** Hai mươi lăm đứa? *(cười)* Tao có một trăm.
 > **Khải** *(ra sân)*: Đếm đi, hôm nay tao hạ nhiều hơn.
 > **Gợi ý:** **Giữ 3 điểm**: ① đầu hẻm bắc · ② ngã ba chợ · ③ cổng sau. Mất một điểm thì địch tràn vào sân, khu trọ mất "độ bền". Độ bền về 0 là thua. **Giữ cho tới khi chú Toàn đến** (đồng hồ trận ở góc màn hình). Viện binh tới lần lượt – số người theo Quý mến từng vùng.
 
@@ -2346,10 +2346,10 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Chú Toàn** *(qua loa cầm tay)*: Công an phường! Tất cả đứng im! Đứa nào còn cầm gậy thì bỏ xuống!
 *(Đám áo đen chạy tán loạn. Công an giữ lại những tên còn đứng được. Chiếc xe con đen ở cuối hẻm nổ máy, quay đầu. Bò Tót nhảy lên chiếc xe tải chạy theo.)*
 > **Quân** *(nhìn theo)*: Xe đấy… đi về phía toà nhà đang xây.
-> **Minh:** Ông Cả Hổ. Trong xe con đen. Em thấy két sắt ở ghế sau.
-> **Long:** Hắn mang két về toà nhà.
+> **Minh:** Ông Cả Hổ. Trong xe con đen. Ngồi xem từ đầu đến cuối.
+> **Long:** Hắn về toà nhà. Két ở đấy từ chiều qua.
 > **Chú Toàn** *(bước tới, nhìn sân khu trọ – người nằm, người ngồi, nồi cháo Bà Sáu bốc khói ở góc sân)*: …Chúng mày giữ được thật.
-> **Phong:** Chú ơi, két hồ sơ gốc. Hắn đang mang vào toà nhà.
+> **Phong:** Chú ơi, két hồ sơ gốc ở trong toà nhà. Hắn đang về đó.
 > **Chú Toàn:** Toà nhà là tài sản công ty. Muốn vào khám phải có lệnh. Sáng mai mới có lệnh, luật sư bên kia cũng tới lúc đó.
 **Nếu có cờ gap_son:**
 > **Khánh** *(gật)*: Chú nói đúng ạ. Khám chỗ làm việc của doanh nghiệp phải có lệnh, có người chứng kiến. Không có lệnh thì vào được cũng không dùng được.
@@ -2364,7 +2364,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 ## 5.5b Cùng đêm – Bãi Gió *(màn chơi ngắn: điều khiển đội trưởng bảo vệ Tập đoàn V)*
 
-*(Cắt cảnh: mười một giờ đêm, trụ sở công an xã Bãi Gió. Mưa biển quất ngang. Trên ghế đá trước cổng, bốn người đồng phục xanh lam đậm, ngực áo thêu chữ V trắng nhỏ, ngồi im từ chiều – đội bảo vệ Tập đoàn V bố Long cử ra từ hôm Long gọi điện. Người ngồi đầu là một anh ba mươi mấy tuổi, đầu đinh, tai đeo bộ đàm: **đội trưởng Thạch**.)*
+*(Cắt cảnh: mười một giờ đêm, trụ sở công an xã Bãi Gió. Mưa biển quất ngang. Trên ghế đá trước cổng, bốn người đồng phục xanh lam đậm, ngực áo thêu chữ V trắng nhỏ, ngồi trực từ hai hôm nay – đội bảo vệ Tập đoàn V bố Long cử ra từ hôm Long gọi điện. Người ngồi đầu là một anh ba mươi mấy tuổi, đầu đinh, tai đeo bộ đàm: **đội trưởng Thạch**.)*
 *(Trong phòng trực, Trung uý Đức đang viết biên bản. Phòng tạm giữ phía sau sáng một bóng đèn: Tùng ngồi trên chiếu, ôm gối.)*
 *(Đèn pha. Hai xe bảy chỗ không biển hiệu phanh trước cổng. Mười mấy người áo đen xuống xe. Gã đi đầu đeo kính râm giữa đêm, tay cầm phong bì.)*
 > **Kính Râm:** Công an huyện có lệnh chuyển thằng nhóc trộm máy ảnh lên huyện. Đêm nay. *(đưa phong bì)*
@@ -2384,7 +2384,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 | Kính Râm còn 30% máu | **Kính Râm:** "Anh Cả bảo đêm nay xong hết!" · **Thạch:** "Đêm nay xong thật. Không phải cho các anh." |
 
 *(Hết màn. Đám áo đen nằm la liệt trên sân gạch ướt. Đức còng Kính Râm vào chân bàn trực.)*
-> **Đức** *(thở dốc, nhìn đồng phục xanh lam)*: Mấy anh ngồi ghế đá nhà tôi từ chiều. Tôi tưởng nhà báo.
+> **Đức** *(thở dốc, nhìn đồng phục xanh lam)*: Mấy anh ngồi ghế đá nhà tôi hai ngày nay. Tôi tưởng nhà báo.
 > **Thạch:** Chủ tịch dặn: không vào nếu không có chuyện. Có chuyện thì không để ai mang cậu này đi đâu ngoài công an.
 > **Đức:** Thế thì vẫn ở đây. Đồn tôi, người tôi giữ. *(đẩy cửa phòng tạm giữ)* Ê, thằng béo. Còn sống không?
 > **Tùng** *(vẫn giữ khung cửa)*: …Còn. Ai đấy ạ?
@@ -2397,7 +2397,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 *(Cắt về phố: Phong đang lau máu ở sân khu trọ. Long nhìn điện thoại, đọc một tin nhắn, đưa cho Phong xem.)*
 > **Tin nhắn – Bố → Long:** Bạn của con ở Bãi Gió an toàn. Người của Đất Vàng đến lúc 11 giờ, đội Thạch giữ được.
 > **Phong** *(đọc hai lần)*: …Bọn nó định đưa thằng Tùng đi thật.
-> **Long:** Ông già tao cử đội ấy ra từ hôm tao gọi. Tao không nhờ. *(cất điện thoại)* Lên toà nhà thôi.
+> **Long:** Tao nhờ một câu, ông già tao cử cả một đội. *(cất điện thoại)* Lên toà nhà thôi.
 
 ## 5.6 Trận cuối: Ông Cả Hổ *(toà nhà đang xây – 5 tầng)*
 
@@ -2812,6 +2812,8 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`). Ở P
 | Sơn *(viện binh)* | "Đại ca! Sơn này làm khiên!" | — | "Đổ một lần rồi. Không đổ nữa." | — |
 | Cường "Bầy Đàn" *(viện binh)* | "Bầy Đàn ra đường!" | — | "Đông hơn bọn mày chưa?" | — |
 | Khánh "Lớp Trưởng" *(viện binh)* | "Vào vòng sáng! Đứng thành hàng!" | — | "Đúng quy trình." | — |
+| Đội trưởng Thạch *(màn 5.5b)* | "Tập đoàn V. Ở đây có người chủ tịch dặn đưa về nguyên vẹn." | "Giữ cổng trước. Cổng sau tôi lo." | "Đêm nay xong thật. Không phải cho các anh." | — |
+| Kính Râm *(tay chân, 5.5b)* | "Công an huyện có lệnh chuyển…" | — | *(khi thua)* "Anh Cả bảo đêm nay xong hết…" | — |
 | Bò Tót *(tay chân)* | "Qua được tao đã!" | — | *(khi thua)* "…Tầng này… tao giữ…" | — |
 | Luật sư Khang *(tay chân)* | "Mọi hành vi đều được ghi lại!" | — | *(khi bị bắt)* "Tôi chỉ soạn văn bản!" | — |
 | Ông Cả Hổ *(trùm cuối)* | "Mày biết tao quen ai không?" | — | *(khi thua)* "…Một lũ trẻ ranh." | — |

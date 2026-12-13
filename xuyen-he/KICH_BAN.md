@@ -495,7 +495,7 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 > **Tèo** *(nhảy xuống xe ba gác)*: Bãi bồi giữ xong rồi. Nghe nói ở đây thiếu người?
 > **Na:** Bọn tao đi xe khách 8 tiếng. Đánh xong thì bao ăn đấy nhé.
 
-- **Kết thúc trận:** còi xe vang đầu hẻm – **chú Toàn** dẫn công an phường tới, giữ lại bọn còn đứng được. Cả Hổ rút về toà nhà đang xây cùng két hồ sơ.
+- **Kết thúc trận:** còi xe vang đầu hẻm – **chú Toàn** dẫn công an phường tới, giữ lại bọn còn đứng được. Cả Hổ (ngồi xem trong xe con đen) rút về toà nhà đang xây – nơi để két hồ sơ.
 > **Chú Toàn:** Toà nhà là tài sản công ty, muốn vào khám phải có lệnh. Sáng mai mới có lệnh, luật sư bên kia cũng tới lúc đó.
 > **Long:** Đến sáng thì hắn đốt sạch két rồi.
 > **Phong:** Thì tụi em giữ hắn tới sáng.
