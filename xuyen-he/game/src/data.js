@@ -1,0 +1,75 @@
+/* Bản thử đánh nhau – số liệu lấy theo GDD (§3, §4) và hồ sơ nhân vật (chars-data.js). */
+
+// Chỉ số: [Máu, Lực, Tốc, Lì]
+export const HEROES = {
+  phong: {
+    n: 'Phong', nick: 'Bá Vương', st: [160, 12, 11, 10], face: '#c8141d',
+    look: { h: 1, w: 1, skin: '#e0b08a', hair: '#141218', hs: 'spiky', top: '#f2ede0', topT: 'tee', pants: '#1f2a4a', shoes: '#f2ede0', acc: ['band:#c8141d', 'wrist:#c8141d'], pat: 'print:#c8141d', layer: ['patch:#4f6b8a', 'tied:#c8141d'] },
+    lines: { ra: 'Đánh đúng người thôi.', cuu: 'Tao đây.', guc: '…Chưa xong đâu.', ha: 'Một.' },
+  },
+  khai: {
+    n: 'Khải', nick: 'Phù Sa', st: [190, 13, 7, 13], face: '#8a6a4a',
+    look: { h: 1.1, w: 1.2, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#8a6a4a', topT: 'tank', pants: '#3a3a40', shoes: '#2a2a2e', acc: ['towel:#e0dcd4', 'chain'], layer: ['gloves:#2a2a2e', 'rolled'] },
+    lines: { ra: 'Đếm đi, hôm nay tao hạ nhiều hơn.', cuu: 'Nằm xuống, thằng Bá Vương!', guc: 'Tao… chỉ trượt chân thôi…', ha: 'Cộng một vào bảng!' },
+    combo: { id: 'songson', n: 'SONG SƠN', d: 'Hai người cùng húc, hất văng cả hàng.' },
+  },
+  khoa: {
+    n: 'Khoa', nick: 'Kính', st: [110, 8, 10, 7], face: '#4f6b8a',
+    look: { h: 0.96, w: 0.88, skin: '#e0b08a', hair: '#3a2a1a', hs: 'side', top: '#e0dcd4', topT: 'shirt', pants: '#4f6b8a', shoes: '#5a5048', acc: ['glasses', 'bag:#3a4a2a'], layer: ['patch:#c9b57a', 'backpack:#6f8f5a'] },
+    lines: { ra: 'Tớ đứng sau. Nhưng tớ thấy hết.', cuu: 'Sau lưng mày kìa!', guc: 'Kính… kính tao đâu…', ha: 'Đúng như tớ tính.' },
+    combo: { id: 'kinhlup', n: 'KÍNH LÚP', d: '3 đòn kế tiếp của Phong chí mạng.' },
+  },
+};
+
+// Bậc địch theo % chỉ số Phong (GDD §4): lính 25% máu / 40% lực; lính khá 45/55 biết đỡ; tay chân 200/90.
+export const TIERS = {
+  linh: { n: 'Lính Đất Vàng', hp: .25, luc: .4, toc: 8, li: 6, block: 0, wind: .42 },
+  kha: { n: 'Lính khá', hp: .45, luc: .55, toc: 9, li: 9, block: .45, wind: .36 },
+  truong: { n: 'Đội trưởng', hp: 2.0, luc: .9, toc: 8, li: 14, block: .3, wind: .5, heavy: true },
+  dan: { n: 'Dân phố', hp: .2, luc: .25, toc: 6, li: 4, block: 0, wind: .5 },
+};
+
+const pick = (a, r) => a[Math.floor(r() * a.length)];
+// lính áo vàng / áo đen theo extras-data.js
+export function linhLook(tier, r) {
+  const vang = r() < .55;
+  if (tier === 'truong') return { h: 1.12, w: 1.3, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#c9a23a', topT: 'jacket', jk: '#141218', pants: '#141218', shoes: '#141218', acc: ['chain', 'watch', 'mustache', 'scar'], layer: ['gloves:#141218'] };
+  const body = tier === 'kha' ? pick([[1.04, 1.12], [1.06, 1.2]], r) : pick([[.98, .9], [1, 1], [1.04, 1.14]], r);
+  const acc = [];
+  if (vang && r() < .4) acc.push('cap:#c9a23a');
+  if (r() < .3) acc.push('chain');
+  if (!vang && r() < .25) acc.push('beard');
+  return {
+    h: body[0], w: body[1], skin: pick(['#e0b08a', '#c98f5a', '#a8703f'], r), hair: '#141218', hs: pick(['buzz', 'short', 'spiky', 'side'], r),
+    top: vang ? '#c9a23a' : pick(['#141218', '#2a2a2e'], r), topT: vang ? 'tee' : pick(['tee', 'tank'], r), pat: vang ? 'print:#141218' : 'print:#c9a23a',
+    pants: pick(['#2a2a2e', '#141218', '#3a3a40'], r), shoes: '#141218', acc, layer: tier === 'kha' || r() < .3 ? ['gloves:#141218'] : [],
+  };
+}
+export function danLook(i) {
+  const L = [
+    { h: 1, w: 1.05, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#4f6b8a', topT: 'tee', pants: '#2a2a2e', shoes: '#5a5048', acc: ['towel:#e0dcd4'], layer: ['flip'] },
+    { h: .98, w: 1, skin: '#e0b08a', hair: '#3a2a1a', hs: 'spiky', top: '#7a2420', topT: 'tank', pants: '#1f2a4a', shoes: '#f2ede0', acc: [], layer: [] },
+    { h: 1.02, w: 1.1, skin: '#a8703f', hair: '#141218', hs: 'buzz', top: '#6f8f5a', topT: 'shirt', pants: '#3a3a40', shoes: '#5a5048', acc: ['cap:#e8501c'], layer: ['rolled'] },
+    { h: .96, w: .95, skin: '#e0b08a', hair: '#141218', hs: 'side', top: '#e87a9a', topT: 'tee', pants: '#2a2a2e', shoes: '#141218', acc: [], layer: [] },
+  ];
+  return L[i % L.length];
+}
+
+// Đòn đánh (GDD §4). wind = vung, act = thời gian có hiệu lực, rec = hồi.
+export const MOVES = {
+  p1: { dmg: 8, wind: .09, act: .08, rec: .16, range: 1.35, arc: 1.2, push: .4, kind: 'p' },
+  p2: { dmg: 8, wind: .09, act: .08, rec: .18, range: 1.35, arc: 1.2, push: .4, kind: 'p' },
+  p3: { dmg: 14, wind: .14, act: .1, rec: .3, range: 1.45, arc: 1.3, push: 3.2, kind: 'p', hard: true },
+  k: { dmg: 12, wind: .15, act: .1, rec: .26, range: 1.6, arc: 1.1, push: 1.2, kind: 'k' },
+  hk: { dmg: 24, wind: .28, act: .12, rec: .42, range: 1.75, arc: 1.3, push: 4.5, kind: 'k', down: true, guardBreak: true, hard: true },
+  e: { dmg: 10, wind: 0, act: .1, rec: .4, range: 1.3, arc: 1.0, push: .8, kind: 'p' },   // địch đấm (wind theo bậc)
+  eh: { dmg: 18, wind: 0, act: .12, rec: .6, range: 1.6, arc: 1.2, push: 3.5, kind: 'k', down: true, guardBreak: true },
+};
+
+export const ARENA = { name: 'Bãi đất sau chợ', w: 34, d: 26 };
+// 20 lính chia 3 đợt
+export const WAVES = [
+  { linh: 6, kha: 0, truong: 0, line: 'Đợt 1/3' },
+  { linh: 6, kha: 2, truong: 0, line: 'Đợt 2/3' },
+  { linh: 4, kha: 1, truong: 1, line: 'Đợt cuối' },
+];

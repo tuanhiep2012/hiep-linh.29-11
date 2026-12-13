@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bá Vương Xuyên Hè — Bản thử đánh nhau</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="hide">
+  <div id="me">
+    <div class="face" id="meFace">P</div>
+    <div class="bars"><div class="nm">PHONG <i>"Bá Vương"</i></div><div class="bar hp"><b id="meHp"></b></div><div class="bar no"><b id="meNo"></b><span>NỘ</span></div></div>
+  </div>
+  <div id="mates"></div>
+  <div id="title"><div id="tName">Bãi đất sau chợ</div><div id="tWave">Đợt 1/3</div></div>
+  <div id="tr"><canvas id="mini" width="136" height="104"></canvas><div id="count"><span>Phong <b id="cP">0</b></span><span class="vs">–</span><span><b id="cK">0</b> Khải</span></div></div>
+  <div id="boss" class="hide"><div class="nm">ĐỘI TRƯỞNG</div><div class="bar"><b id="bossHp"></b></div></div>
+  <div id="sub"></div>
+  <div id="help">J đấm (giữ = túm) · K đá (giữ = đá nặng) · L đỡ / L+hướng né · U phối hợp · I nộ · Shift chạy · Esc dừng</div>
+</div>
+<div id="fx"></div>
+<div id="banner"></div>
+<div id="cut" class="hide"><div class="half a"></div><div class="half b"></div><div class="fc fa" id="cutA"></div><div class="fc fb" id="cutB"></div><div class="mv" id="cutMv"></div><div class="who" id="cutWho"></div></div>
+<div id="intro" class="hide"><div class="card"><div class="nm" id="inNm"></div><div class="nk" id="inNk"></div><div class="ln" id="inLn"></div></div><div class="skip">bấm phím bất kỳ để bỏ qua</div></div>
+<div id="menu" class="panel">
+  <h1>BÁ VƯƠNG <span>XUYÊN HÈ</span></h1>
+  <p class="sub">Bản thử đánh nhau + chiêu đôi</p>
+  <p>Phong, Khải, Khoa cùng dân phố giữ bãi đất sau chợ trước <b>20 lính Đất Vàng</b> (3 đợt).<br>Đẩy địch vào thùng phuy, cột điện, tường để thêm sát thương. Đá vào chân bảng quảng cáo để đổ đè lên chúng.</p>
+  <table class="keys">
+    <tr><td>WASD / mũi tên</td><td>đi · Shift chạy</td></tr>
+    <tr><td>J</td><td>đấm 3 đòn · giữ 0,3 giây sát địch = túm · túm rồi hướng + J = ném · túm rồi K = gối</td></tr>
+    <tr><td>K</td><td>đá · giữ = đá nặng (phá thế đỡ, quật ngã) · đấm xen đá: đòn 5 +20%</td></tr>
+    <tr><td>L</td><td>đỡ (giảm 80%) · đỡ đúng lúc = phản đòn · L + hướng = né</td></tr>
+    <tr><td>U</td><td>chiêu đôi khi vòng Ăn ý của bạn đầy</td></tr>
+    <tr><td>I</td><td>Nộ đầy: Lốc Xoáy</td></tr>
+    <tr><td>+ / −</td><td>phóng to / thu nhỏ · Esc dừng</td></tr>
+  </table>
+  <div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div>
+  <button id="go" class="big">VÀO TRẬN</button>
+</div>
+<div id="pause" class="panel hide"><h2>Tạm dừng</h2><div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div><button id="resume" class="big">Đánh tiếp</button><button id="restart2">Đánh lại từ đầu</button></div>
+<div id="end" class="panel hide"><h2 id="endT"></h2><p id="endL" class="ln"></p><table id="endTb"></table><button id="again" class="big">Đánh lại</button></div>
+<div id="touch" class="hide">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="btns">
+    <button data-k="KeyJ" class="b1">Đấm</button><button data-k="KeyK" class="b2">Đá</button><button data-k="KeyL" class="b3">Đỡ<br>Né</button><button data-k="KeyU" class="b4">Phối<br>hợp</button><button data-k="KeyI" class="b5">Nộ</button>
+  </div>
+  <button id="tPause">II</button>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

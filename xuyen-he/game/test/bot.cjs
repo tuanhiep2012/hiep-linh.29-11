@@ -1,0 +1,67 @@
+// Bot thử bản đánh nhau: node test/bot.cjs [thư mục ảnh]  (cần Playwright + Chromium)
+// Tự mở máy chủ tĩnh, vào trận, đánh hết 3 đợt, thử túm-ném, đá đổ bảng, chiêu đôi, Nộ; báo lỗi console.
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), OUT = process.argv[2] || __dirname;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); } }); }).listen(0);
+
+(async () => {
+  const port = srv.address().port, errs = [];
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] });
+  const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 3).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  await pg.goto(`http://localhost:${port}/index.html`); await pg.waitForTimeout(800);
+  await pg.click('#go'); await pg.waitForTimeout(600);
+  await pg.evaluate(() => __xh.skipIntro()); await pg.waitForTimeout(300);
+  const snap = () => pg.evaluate(() => __xh.snap());
+  const log = []; let shot = 0, didCut = false, didThrow = false, didProp = false, didRage = false;
+  await pg.evaluate(() => __xh.god());
+  // bot: tiến về địch gần nhất, đấm/đá xen kẽ
+  for (let i = 0; i < 900; i++) {
+    const s = await snap(); if (s.state === 'end') break;
+    const act = await pg.evaluate(({ i }) => {
+      const G = __xh.G, P = G.phong, K = __xh.keys;
+      const en = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0 && f.up).sort((a, b) => P.dist(a) - P.dist(b));
+      const e = en[0]; K.ax = 0; K.az = 0; if (!e) return 'wait';
+      const d = P.dist(e);
+      // đi thử tới bảng quảng cáo gần nhất có địch ở gần, đá đổ
+      const sign = G.world.props.find((s) => !s.fallen && en.some((o) => Math.hypot(o.pos.x - s.x, o.pos.z - s.z) < 4));
+      if (sign && i > 60 && i % 7 === 0 && Math.hypot(P.pos.x - sign.x, P.pos.z - sign.z) < 6) {
+        const nx = Math.sin(sign.ry), nz = Math.cos(sign.ry), side = (P.pos.x - sign.x) * nx + (P.pos.z - sign.z) * nz > 0 ? 1 : -1;
+        const gx = sign.x + nx * side * 1.2, gz = sign.z + nz * side * 1.2, dd = Math.hypot(gx - P.pos.x, gz - P.pos.z);
+        if (dd > .5) { K.ax = (gx - P.pos.x) / dd; K.az = (gz - P.pos.z) / dd; return 'to-sign'; }
+        P.face = Math.atan2(sign.x - P.pos.x, sign.z - P.pos.z); K.down('KeyK'); K.up('KeyK'); return 'kick-sign';
+      }
+      if (d > 1.3) { K.ax = (e.pos.x - P.pos.x) / d; K.az = (e.pos.z - P.pos.z) / d; K.run = d > 4; return 'move'; }
+      const r = i % 9;
+      if (r === 4 && e.tier !== 'truong') return 'grab';
+      if (r % 3 === 2) { K.down('KeyK'); K.up('KeyK'); return 'K'; }
+      K.down('KeyJ'); K.up('KeyJ'); return 'J';
+    }, { i });
+    if (act === 'grab') {
+      await pg.evaluate(() => __xh.keys.down('KeyJ')); await pg.waitForTimeout(420); await pg.evaluate(() => __xh.keys.up('KeyJ'));
+      const g = await pg.evaluate(() => __xh.G.phong.state);
+      if (g === 'grab') { await pg.evaluate(() => { __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); __xh.keys.down('KeyJ'); __xh.keys.up('KeyJ'); }); didThrow = true; }
+    }
+    if (i === 120 || i === 400) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++) await pg.screenshot({ path: path.join(OUT, 'xh_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
+    if (i === 200 || i === 500) { await pg.evaluate(() => { __xh.G.phong.no = 100; __xh.keys.down('KeyI'); __xh.keys.up('KeyI'); }); didRage = true; }
+    if (i === 250) { // đá đổ bảng: đặt Phong cạnh chân bảng, gom 2 lính vào vùng đổ
+      await pg.evaluate(() => { const G = __xh.G, s = G.world.props[0], P = G.phong, nx = Math.sin(s.ry), nz = Math.cos(s.ry);
+        P.pos.set(s.x - nx * 1, 0, s.z - nz * 1); P.face = s.ry; P.set('idle');
+        G.fighters.filter((f) => f.side === 'dich' && f.hp > 0).slice(0, 2).forEach((f, k) => { f.pos.set(s.x + nx * 2 + (k - .5), 0, s.z + nz * 2); f.set('idle'); });
+        __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); });
+      await pg.waitForTimeout(1200); console.log('PROP', JSON.stringify(await snap()));
+    }
+    if (i === 90) await pg.screenshot({ path: path.join(OUT, 'xh_fight.png') });
+    await pg.waitForTimeout(70);
+    if (i % 60 === 0) log.push(JSON.stringify(await snap()));
+  }
+  const s = await snap(); didProp = s.props.some((x) => x);
+  await pg.waitForTimeout(2500); await pg.screenshot({ path: path.join(OUT, 'xh_end.png') });
+  console.log(log.join('\n'));
+  console.log('FINAL', JSON.stringify(await snap()));
+  console.log('CHECK', { didCut, didThrow, didProp, didRage, endShown: await pg.isVisible('#end') });
+  console.log('ERRS', JSON.stringify([...new Set(errs)]), errs.length);
+  await b.close(); srv.close();
+})();
