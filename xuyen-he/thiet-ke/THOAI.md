@@ -1444,7 +1444,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Khải:** Tao bảo mày đổ đầy ở chân đèo.
 > **Phong:** Mày bảo lúc tao đã đi qua cây xăng.
 > **Vy** *(đã buộc lại dây giày)*: Cây xăng còn khoảng ba cây nữa. Các cậu đẩy xe đi, tớ chạy trước gọi người mang can ra.
-> **Mai:** Vy chạy thật đấy. Mình chở Vy cả tuần, giờ mới thấy chân Vy dùng để làm gì.
+> **Mai:** Vy chạy thật đấy. Mình ngồi sau xe Vy cả tuần, giờ mới thấy chân Vy dùng để làm gì.
 > **Gợi ý:** Vy chạy đi gọi (tự động). Cả đoàn **đẩy xe trên cát** (giữ E, cát lún – đổi người đẩy khi mệt). Vy quay lại sau 2 phút với **Can xăng ×2**.
 > **Vy** *(quay lại, không thở dốc)*: Ông chủ cây xăng bảo vào hẳn trong ấy, ông có việc nhờ.
 > **Đại** *(nằm trên thùng ba gác)*: Tao không đẩy. Tao làm vật nặng cho bánh bám cát.
@@ -1458,7 +1458,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 *(Việc vặt: khuân 6 két nước. Đổi **Chè Bản Mây** lấy xăng – mỗi gói đầy một xe.)*
 > **Gợi ý:** Đặc sản đổi giá cao ở vùng khác: 1 gói chè = đầy bình 1 xe. Mở **thoại đổi đồ** ở Biển.
 *(Điện thoại Phong rung.)*
-> **Tin nhắn – Bà Sáu** *(cháu Bà Sáu gõ hộ)*: Bà Sáu bảo: tối qua có xe tải vàng chạy qua bến đò, chở mấy đứa thanh niên ra phía biển. Mấy đứa cẩn thận. Bà để phần xôi.
+> **Tin nhắn – Bà Sáu** *(cháu Bà Sáu gõ hộ)*: Bà Sáu bảo: người đi chợ huyện kể tối qua thấy xe tải vàng của công ty chở mấy đứa thanh niên ra phía biển. Mấy đứa cẩn thận. Bà để phần xôi.
 > **Khoa:** Xe tải vàng, ra biển. Đúng đường với cái phiếu xuất hàng ghi "Bãi Gió".
 > **Phong:** Đi thôi.
 > **Ông chủ cây xăng:** Ra Bãi Gió hả? Ra đó thì đừng đi đường ven resort, tụi bảo vệ chặn hỏi giấy tờ. Đi đường đê, qua cái kè mới.
@@ -1639,7 +1639,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Chị Thơm:** Tụi bây ở đâu tới mà đứa nào cũng bầm mặt vậy?
 > **Phong:** Bọn em tìm bạn ạ. Chắc phải đánh thêm vài trận nữa.
 > **Chị Thơm:** Vậy thì đánh xong ghé đây. Chị hông hỏi đánh ai. Chị chỉ hỏi chỗ nào đau.
-> **Chị Thơm** *(với Hải)*: Còn mày, Hải, lần sau bơi ra chỗ đó thì kêu chị trước. Ông Năm mà mất thằng cháu nữa là chị hết dám nhìn mặt ổng.
+> **Chị Thơm** *(với Hải)*: Còn mày, Hải, lần sau bơi ra chỗ đó thì kêu chị trước. Ông Năm mà mất thằng cháu là chị hết dám nhìn mặt ổng.
 > **Hải:** Tôi biết rồi, chị.
 ▸ Chọn
 - **"Để bọn em viết giấy giúp chị."** → **Khoa** *(đã lấy bút)*: Tớ viết. Ghi rõ ngày, giờ, ba đứa trẻ, chỗ đào cát. Lần này có người đọc. ⟨cờ: giay_dong_rut⟩ *(4.6: Đức đọc tờ giấy này khi còng Bà Tư Cảng)* QM +5
@@ -1656,7 +1656,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Cường Mập:** Bà Tư nói đúng. Mấy đứa đi xe máy tự mò ra đây.
 > **Cường Mập:** Bến này sắp thành bến du thuyền. Thuyền gỗ nằm đây làm xấu cảnh. Dọn!
 > **Na:** Thuyền là nhà người ta, mày dọn cái gì!
-> **Phong:** Na, lùi ra sau. Hải, giữ mép nước.
+> **Phong:** Na, giữ thuyền ông Năm. Hải, giữ mép nước.
 > **Hải:** Sóng lên rồi.
 > **Gợi ý:** **Triều đang lên** – mỗi phút mặt cầu cảng hẹp lại một đoạn. Hải mạnh gấp rưỡi ở chỗ ướt. Cường Mập **lao thân hất người xuống nước** – né sang bên.
 
@@ -1718,7 +1718,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Ngư dân:** Con Na! Tụi dọn bến biết giờ nào thuyền ông Năm nằm bờ, biết cả chỗ cất lưới. Ai nói cho tụi nó?
 > **Ngư dân 2:** Tuần trước tao thấy mày đứng nói chuyện với người resort!
 > **Na:** Tao đứng chửi tụi nó! Chửi mà cũng tính là nói chuyện hả?
-> **Sáu Lò** *(chủ vựa cá, đeo kính đen, đứng sau đám đông)*: Tôi có biết gì đâu. Mà con Na đó, hồi giờ tính khí thất thường…
+> **Sáu Lò** *(chủ vựa cá, đầu hói, tạp dề cao su xanh, đứng sau đám đông)*: Tôi có biết gì đâu. Mà con Na đó, hồi giờ tính khí thất thường…
 > **Phong:** Cho bọn cháu hỏi thêm mấy người đã ạ.
 > **Gợi ý:** **Điều tra** – hỏi 3 người, xem 1 cuốn sổ. Mỗi người cần một việc nhỏ trước khi mở lời.
 
@@ -1726,7 +1726,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 |---|---|---|
 | **Cô Út** (bán bánh căn) | Phụ nhóm lò, đổ 12 khuôn bánh | "Đêm tụi dọn bến tới, cô thấy xe của Sáu Lò đậu sau resort. Cô tưởng ổng đi giao cá." |
 | **Ông Năm Lưới** | Phơi lưới cùng Hải | "Chỗ ông cất lưới chỉ ba người biết: ông, thằng Hải, với thằng Sáu – nó mua cá ông hai chục năm." |
-| **Thằng Bin** *(nếu có cờ cuu_be_bin; không thì: bé gái bán vé số)* | — / mua giùm gói xôi | "Ông Sáu cho con cái diều đứng canh coi khi nào thuyền ông Năm lên bờ. Con… con hông biết là để đập thuyền." |
+| **Thằng Bin** *(nếu có cờ cuu_be_bin; không thì: bé gái bán ốc luộc)* | — / nhặt ốc giùm | "Ông Sáu cho con cái diều đứng canh coi khi nào thuyền ông Năm lên bờ. Con… con hông biết là để đập thuyền." |
 | **Sổ sách vựa cá** | Minh mở khoá ngăn kéo (3 giây) | Cột "chi khác": mỗi tuần một khoản, ghi chú "Bà T. – dọn bến". |
 
 > **Khoa** *(đọc sổ)*: "Bà T. – dọn bến." Mỗi tuần một lần, từ ba tháng trước. Đúng ngày thuyền đầu tiên bị đập.
@@ -1757,7 +1757,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Đức:** Đứa nào bị bắt cũng có bạn bảo là oan. Đơn tố cáo có chữ ký, có máy ảnh làm tang vật. Muốn tao tin thì mang chứng cứ tới.
 > **Khải** *(thì thầm)*: Ông này đánh nhau chắc cũng ra gì.
 > **Đức:** Tao nghe thấy đấy. Hồi cấp ba tao đánh còn ác hơn chúng mày. Thế nên tao mới biết đứa nào đánh vì cái gì.
-> **Phong** *(đưa tờ giấy chị Ban ký, biên bản anh Lành)*: Đây là của công an xã Bến Đò với Bản Mây ạ.
+> **Phong:** Chị Ban ở Bản Mây dặn bọn em nói là "chị Ban gửi" ạ. *(đưa điện thoại)* Đây là ảnh biên bản của anh Lành ở Bến Đò với của chị Ban.
 > **Đức** *(đọc, im)*: …Chị Ban gửi à? Hừ. Bà ấy chưa bao giờ gửi ai.
 > **Đức:** Được. Mang chứng cứ về đây, tao nghe. Bọn mày đánh ai thì đánh, nhưng đánh đúng người. Đánh sai một đứa là tao còng cả mười một.
 ▸ Chọn
@@ -1802,16 +1802,16 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 ### Phòng máy chủ
 *(Tầng hai. Minh ngồi xuống bàn phím, ngón tay chạy như mưa.)*
 > **Minh:** Thư mục "luu_tru_2"… mật khẩu là… "datvang123". *(thở dài)* Bọn này đáng bị bắt chỉ vì cái mật khẩu.
-> **Minh:** Đây rồi. Ảnh gốc, có ngày giờ trong máy. Đêm 9 ngày trước khi mày nhận tin nhắn, 23 giờ 12 phút.
+> **Minh:** Đây rồi. Ảnh gốc, có ngày giờ trong máy. Đúng cái đêm mày nhận tin nhắn của nó, 23 giờ 12 phút. Tin nhắn gửi lúc 23 giờ 47.
 > **Mai** *(nhìn qua vai Minh)*: …Bạn cậu chụp đẹp thật. Ban đêm, không đèn, mà rõ từng con dấu.
 > **Gợi ý:** Nhận **Ảnh gốc của Tùng** (Bằng chứng 3/4). Chụp lại bằng máy Mai (ảnh nhật ký "Bằng chứng").
 
 ### Đức đến
-*(Tiếng còi. Trung uý Đức và hai công an xã bước vào, còng Bà Tư Cảng và Cường Mập vừa lóp ngóp từ dưới biển lên.)*
+*(Tiếng còi. Trung uý Đức và hai công an xã bước vào, còng Bà Tư Cảng và Cường Mập – hắn trốn trong kho resort từ hôm rơi xuống biển.)*
 > **Đức** *(xem ảnh trên máy Minh, im lặng lâu)*: …Ảnh chụp ban đêm, có ngày giờ trong máy. Cái máy ảnh "tang vật" này đúng là của thằng Tùng.
 > **Đức:** Nhưng đơn tố cáo vẫn còn đó. Muốn huỷ thì phải có hoá đơn máy ảnh và hồ sơ gốc.
 > **Phong:** Ở đâu ạ?
-> **Đức:** Thằng bạn mày bảo trong két văn phòng Đất Vàng trên phố.
+> **Đức:** Thằng bạn mày khai là trong két văn phòng Đất Vàng trên phố.
 > **Đức:** Tao giữ hồ sơ vụ này **3 ngày** chưa chuyển lên huyện. Trong 3 ngày, chúng mày mang được két về đây thì thằng bạn chúng mày ra. Quá 3 ngày, tao hết cách.
 > *(Nếu có cờ giay_dong_rut)* **Đức** *(cầm tờ giấy Khoa viết, đọc)*: Ba đứa trẻ, dòng rút, chỗ đào cát. *(nhìn Bà Tư Cảng)* Cái này tao ghi thêm vào biên bản.
 > QM +25 · Mở **đồng hồ 3 ngày** trên màn hình. ⟨cờ: ha_ba_tu⟩
@@ -1869,14 +1869,14 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Phong:** Tập đoàn V.
 > **Long:** Ông già tao làm đấy.
 > **Phong:** …
-> **Long:** Thằng Khải nói đúng. Tao là thằng bỏ nhà trên TV. Ba tháng trước tao cãi nhau với ông già, ông bảo tao chỉ biết phá. Tao đi luôn.
+> **Long:** Tao là thằng bỏ nhà trên TV. *(có cờ khai_nghi_long: "Thằng Khải đoán đúng.")* Ba tháng trước tao cãi nhau với ông già, ông bảo tao chỉ biết phá. Tao đi luôn.
 > **Long:** Đi qua cầu Bãi Sậy, qua đường lên Bản Mây, giờ đến cái kè này. Chỗ nào cũng có bia của ông ấy. Tao đi để không phải nhìn thấy ông, mà đi đến đâu cũng thấy.
 > **Long:** Giấy tờ của bọn Đất Vàng có dấu một "đối tác" từng xin hợp tác với Tập đoàn V. Ông già tao từ chối, nhưng không biết chúng làm những trò này.
 > **Phong:** Anh định làm gì?
 > **Long:** Mày cứ đánh. Phần giấy tờ để ông già tao lo. *(cười nửa miệng)* Lần đầu tao định nhờ ông ấy một việc tử tế.
 ▸ Chọn
 - **"Anh gọi cho bố anh đi."** → **Long:** Chưa. Khi nào có cái để nói thì gọi. *(→ Đường 4: Long gọi bố)* TT Long +2
-- **"Mai em kể cho cả đoàn nhé?"** → **Long:** Kể đi. Đằng nào thằng Khải cũng kể trước mày. TT Long +2
+- **"Sáng mai em kể cho cả đoàn nhé?"** → **Long:** Kể đi. Đằng nào thằng Khải cũng kể trước mày. TT Long +2
 > ⟨cờ: long_ke_chuyen⟩
 
 **Trò chuyện quanh lửa** *(chọn thêm 1 người – TT +2)*
@@ -1915,7 +1915,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Mai** *(chụp)*: Tấm này đặt tên "Cậu ấm ngủ cát".
 > **Long:** Xoá đi.
 > **Mai:** Không.
-> **Ông Năm Lưới** *(thả cho Hải túi gạo và xâu cá khô)*: Lên phố mà đói thì mở ra. Gạo bến này nấu cơm thơm lắm.
+> **Ông Năm Lưới** *(dúi cho Hải túi gạo và xâu cá khô)*: Lên phố mà đói thì mở ra. Gạo bến này nấu cơm thơm lắm.
 > **Na:** Lên phố có đánh to thì gọi. Bọn tao đi xe khách tám tiếng. Đánh xong thì bao ăn đấy nhé.
 > **Chị Thơm:** Ai bị thương ở phố thì về đây chị băng! …Mà xa quá, thôi kiếm trạm nào gần mà băng.
 *(Trung uý Đức đứng ở cổng trụ sở xã, giơ ba ngón tay.)*
