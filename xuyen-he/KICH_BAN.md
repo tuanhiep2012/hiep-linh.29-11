@@ -446,7 +446,7 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 
 ### Cảnh 5.1 – Về lại khu trọ cô Hạnh
 *Máy xúc đã đậu đầu hẻm. Cô Hạnh ngồi trên bậc cửa.*
-> **Cô Hạnh:** Ba ngày nữa họ phá. Sinh viên về quê hết, còn mỗi mấy đứa.
+> **Cô Hạnh:** Sáng ngày kia họ phá. Sinh viên về quê hết, còn mỗi mấy đứa.
 > **Trang "Lớp Trưởng"** *(sinh viên năm ba)*: Còn bọn em. Nhưng không ai dám đứng ra.
 > **Phong:** Giờ thì có rồi.
 
@@ -468,15 +468,15 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 
 ### Cảnh 5.4b – Chú Toàn
 *Phong mang bản sao giấy tờ tới gặp chú Toàn ở quán trà đá.*
-> **Chú Toàn:** Bản sao thì chú chưa làm gì được. Nhưng có giấy gì thì giấy – kéo cả trăm người tới đánh dân lúc nửa đêm vẫn là gây rối. Đêm mai bọn chúng làm thế thì chú có mặt.
+> **Chú Toàn:** Bản sao thì chú chưa làm gì được. Nhưng có giấy gì thì giấy – kéo cả trăm người tới đánh dân lúc nửa đêm vẫn là gây rối. Sáng mai họ phá thì đêm nay chúng nó dọn người. Chúng nó làm thế thì chú có mặt.
 > **Phong:** Chú đến lúc nào?
 > **Chú Toàn:** Lúc chúng mày giữ được tới lúc chú đến.
 
 ### 🎬 CS – "Gọi viện binh"
-*Đêm, sân khu trọ. Phong và Trang ngồi bậc thềm, điện thoại đặt giữa. Màn hình chia bốn ô, lần lượt sáng lên:*
+*Trưa cùng ngày (sau khi gặp chú Toàn), sân khu trọ. Phong và Trang ngồi bậc thềm, điện thoại đặt giữa. Màn hình chia bốn ô, lần lượt sáng lên:*
 - *Bà Sáu nghe máy ở quán chè, quay ra hét: "Tèo ơi!" – Tèo đã đứng dậy, vớ chìa khoá xe ba gác.*
 - *Sấm đang độ xe dưới đèn pin, nghe xong vứt cờ lê: "Đường đèo tao chạy 6 tiếng." – Bảo đứng sau gật đầu với đám học trò.* (Nếu chưa thắng Sấm: chỉ có Bảo.)
-- *Na trên cầu cảng, gió rít: "Chuyến xe khách cuối lúc 10 giờ. Kịp."*
+- *Na trên cầu cảng, gió rít: "Xe khách mười một giờ trưa. Tám tiếng. Kịp."*
 - *Tuấn (nếu đã thuyết phục/thắng) nhắn một chữ: "Ok."*
 - *(Nếu đã gặp Sơn ở Bản Mây – cờ gap_son)* Quán trà sữa của **Cường "Bầy Đàn"**: Sơn giơ điện thoại, bốn chục đứa trường cũ đứng dậy; **Khánh "Lớp Trưởng"** (học Luật năm hai) đi "để đọc giấy".
 > **Trang:** Từng ấy người đi xa thế… vì một khu trọ không phải của họ?

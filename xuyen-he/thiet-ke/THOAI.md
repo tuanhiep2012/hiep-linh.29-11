@@ -2052,7 +2052,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Long:** Bố. *(im)* …Vâng, con đây.
 > **Long:** Con cần bố giúp một việc. Việc tử tế.
 > **Long:** …Không phải chuyện nhà mình. Một công ty, Đất Vàng. Cái công ty xin hợp tác với bố năm ngoái ấy. Chúng làm giấy tờ giả ở bốn vùng. Bọn con có biên bản của ba công an xã với ảnh gốc. Thiếu hồ sơ gốc.
-> **Long:** Không. Con không đánh nhau vì vui. *(im lâu)* …Vâng. Sáng ngày kia. Bố đến thì bố sẽ thấy.
+> **Long:** Không. Con không đánh nhau vì vui. *(im lâu)* …Vâng. Bố chuẩn bị luật sư. Khi nào lấy được hồ sơ gốc, con nhắn bố đến.
 *(Long cúp máy. Đứng im.)*
 > **Phong:** Ông ấy nói gì?
 > **Long:** Ông hỏi tao ăn chưa. *(đội mũ)* Ba tháng, câu đầu tiên ông hỏi là ăn chưa.
@@ -2122,7 +2122,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Phong:** Tìm được rồi ạ. Chưa đưa về được.
 > **Cô Hạnh** *(ngồi xuống lại)*: Sáng ngày kia họ phá. Giấy dán từ tuần trước. Sinh viên về quê hết, còn mỗi mấy đứa. Cô ký thì nhà cô yên… mà cô ký thì mấy đứa ở đây đi đâu.
 > **Cô Hạnh:** Cô không ký.
-*(Một cô gái đeo kính, buộc tóc gọn, tay cầm sổ, bước ra từ phòng số 7.)*
+*(Một cô gái tóc dài thẳng, kính gọng tròn, sơ mi tím nhạt sơ vin, tay cầm sổ danh sách, bước ra từ phòng số 7.)*
 > **Trang:** Cô ơi, phòng 3 với phòng 12 cũng về quê rồi ạ. Còn mười bốn đứa. *(nhìn đoàn)* …Đây là ai ạ?
 > **Cô Hạnh:** Thằng Phong. Tân sinh viên, cái đứa cô kể đi tìm bạn ấy.
 > **Trang:** Chị là Trang, năm ba, Cơ khí. Bên này còn bọn chị. Nhưng không ai dám đứng ra.
@@ -2131,9 +2131,9 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Trang** *(nhìn qua cả đoàn – đứa đen, đứa ướt, đứa ngủ gật trên thùng ba gác)*: …Các em là ai mà dám?
 > **Khải:** Bọn em là đám vừa hạ ba trùm vùng. Chị hỏi thằng ngủ gật kia, nó nhớ hết.
 > **Đại** *(mắt nhắm)*: Ba. Đếm chuẩn.
-> **Trang** *(mở sổ, gạch gạch)*: Được. Điểm danh! Mười một người mới. Phòng 3 với 12 trống, nằm tạm. Mai bảy giờ họp ở sân.
+> **Trang** *(mở sổ, gạch gạch)*: Được. Điểm danh! Mười một người mới. Phòng 3 với 12 trống, nằm tạm. Bảy giờ sáng họp ở sân.
 > **Khoa** *(thì thầm)*: Chị ấy giống tớ. Nhưng to tiếng hơn.
-> **Gợi ý:** Khu trọ thành **căn cứ** – lưu game, hồi máu, đổi chiêu, sắp đội. **Trang nhập đoàn** – tài: **Điểm danh** (đồng đội gục trong vòng 6 m quanh Trang tự đứng dậy với 30% máu, mỗi trận một lần). Chiêu đôi: **Nội Quy** – Trang thổi còi, cả hàng địch trước mặt đứng sững 2 giây cho Phong đánh. Trang đi cùng xe Quân (sau 5.2); trước đó ngồi sau ba gác của Hùng.
+> **Gợi ý:** Khu trọ thành **căn cứ** – lưu game, hồi máu, đổi chiêu, sắp đội. **Trang nhập đoàn** – tài: **gom sinh viên khu trọ thành tuyến giữ** (đứng sau tuyến lính phụ, chỉ giữ điểm). Chiêu đôi: **Điểm Danh** – hồi máu đồng đội quanh Phong. Trang đi cùng xe Quân (sau 5.2); trước đó ngồi sau ba gác của Hùng.
 
 **Sáng hôm sau – họp ở sân** *(việc nhỏ)*
 > **Trang:** Việc thứ nhất: bóc giấy giải toả, dán lại thông báo của khu trọ. Việc thứ hai: tìm người. Việc thứ ba: không ai đi một mình sau mười giờ tối.
@@ -2144,7 +2144,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 ## 5.2 Quân "Shipper"
 
-*(Đầu hẻm. Một chiếc xe máy chở thùng giao hàng phanh kít. Cậu shipper đội mũ bảo hiểm có tai mèo.)*
+*(Đầu hẻm. Một chiếc xe máy chở thùng giao hàng phanh kít. Cậu shipper áo khoác cam, mũ lưỡi trai cam.)*
 **Nếu có cờ cuu_quan:**
 > **Quân:** Anh! Anh cứu em bữa đó! *(nhảy xuống xe)* Em nghe cô Hạnh bảo anh về rồi, em chạy sang luôn!
 **Nếu có cờ so_quan:**
@@ -2157,7 +2157,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Quân:** Văn phòng luật sư Khang em giao ba lần. Lần nào cũng phải đi cửa sau, bảo vệ không cho shipper đi cửa trước.
 > **Minh:** Cửa sau có camera.
 > **Quân:** Có. Nhưng có lối mái tôn từ khu trọ sang, đi trên mái thì camera chỉ thấy mèo.
-> **Gợi ý:** **Quân nhập đoàn** – tài: **Đường Tắt** (mở đường vòng trên bản đồ Phố, đoàn đi giữa các điểm nhanh gấp đôi; trong trận, chạy vòng ra sau lưng địch kéo hàng). Chiêu đôi: **Giao Hàng Nhanh** – Quân chạy xe xuyên hàng địch, Phong nhảy từ yên sau đá xuống. Xe: **xe máy giao hàng** chở Trang (+3 ô túi, thùng hàng). Mở bí mật **lối tắt mái tôn khu trọ**.
+> **Gợi ý:** **Quân nhập đoàn** – tài: **dẫn viện binh vào sau lưng địch** (lách sau lưng, đánh tên đang đánh đồng đội). Đi đường: **mở đường vòng** trên bản đồ Phố. Chiêu đôi: **Giao Hàng Nhanh** – đưa Phong lướt ra sau lưng trùm. Xe: **xe máy giao hàng** chở Trang. Mở bí mật **lối tắt mái tôn khu trọ**.
 > **Đoàn xe:** + Trang, Quân. **13 người, 9 xe.**
 > **Trang** *(ngồi lên sau xe Quân, mở sổ)*: Mười ba. Điểm danh xong.
 > **Quân:** Chị ngồi chắc vào! Em chạy nhanh lắm!
@@ -2165,7 +2165,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 ## 5.3 Tuấn "Chợ Đêm" *(nhiệm vụ chính – có thể để sau; bỏ qua thì không có viện binh đợt 4)*
 
-*(Hẻm chợ đêm lên đèn: sạp quần áo, nồi lẩu, loa kéo. Cuối hẻm, một gã trẻ mặc sơ mi hoa, ngồi trên ghế đẩu, trước mặt là cuốn sổ ghi chỗ ngồi của các sạp.)*
+*(Hẻm chợ đêm lên đèn: sạp quần áo, nồi lẩu, loa kéo. Cuối hẻm, một gã trẻ sơ mi tím hoa văn mở hai cúc, dây chuyền vàng, tóc vuốt ngược, ngồi trên ghế đẩu, trước mặt là cuốn sổ ghi chỗ ngồi của các sạp.)*
 > **Quân** *(thì thầm)*: Anh Tuấn. Cả chợ này nghe anh ấy. Đất Vàng hứa cho anh ấy làm "quản lý chợ mới" ở toà nhà đang xây.
 > **Tuấn:** Đoàn của thằng đánh nhau xuyên bốn vùng đấy à? *(không ngẩng lên)* Chú em ra phố làm gì? Ở đây không có ruộng, không có chè.
 > **Phong:** Có khu trọ. Bọn em giữ khu trọ.
@@ -2201,7 +2201,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Luật sư Khang:** …Vâng, anh Cả. Két đã chuyển sang toà nhà mới chiều nay. Ở đây còn bản sao để làm việc. *(im)* Thằng nhóc ở Bãi Gió thì yên tâm, hồ sơ trộm cắp đầy đủ. Thằng nhóc không chịu im thì cho nó thành kẻ trộm. Em làm việc theo đúng quy trình.
 > **Phong** *(nghiến răng, Quân giữ vai lại)*: …
 *(Khang cúp máy, đi ra hành lang. Phong, Minh, Quân lẻn vào. Tủ hồ sơ khoá. Trên bàn: một chồng bản sao, dấu đỏ "Đất Vàng" và dấu của bốn xã.)*
-> **Minh** *(chụp từng tờ)*: Bản sao hợp đồng. Dấu xã giả. Có cả bản quy hoạch "giai đoạn hai".
+> **Minh** *(chụp từng tờ)*: Bản sao hợp đồng. Dấu xã giả. Bản quy hoạch "giai đoạn hai" bản đầy đủ – chữ ký ông Cả Hổ.
 > **Quân:** Anh ơi, két đâu?
 > **Phong:** Chuyển rồi. Sang toà nhà mới.
 *(Đèn hành lang bật. Khang đứng ở cửa, tay cầm cốc trà.)*
@@ -2222,7 +2222,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 ## 5.4b Chú Toàn
 
-*(Sáng. Quán trà đá cô Hạnh. Chú Toàn ngồi chỗ quen, cốc trà đá, bao hướng dương. TV trong quán đang chiếu bản tin.)*
+*(Sáng hôm sau đột nhập. Quán trà đá cô Hạnh. Chú Toàn ngồi chỗ quen, cốc trà đá, bao hướng dương. TV trong quán đang chiếu bản tin.)*
 > **Chú Toàn:** Thằng Phong. Nghe cô Hạnh bảo mày đi xuyên bốn vùng. Bố mẹ mày có biết không?
 **Nếu có cờ me_biet:**
 > **Phong:** Biết một nửa ạ. Nửa đi tìm bạn. Nửa đánh nhau thì chưa ạ.
@@ -2236,27 +2236,27 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Chú Toàn:** Nóng mà đúng. Chú không đợi nữa.
 *(Phong đặt bản sao lên bàn. Chú Toàn lật từng tờ, lâu.)*
 > **Chú Toàn:** Bản sao thì chú chưa làm gì được. Không có bản gốc, luật sư bên kia nói một câu là xong.
-> **Chú Toàn:** Nhưng có giấy gì thì giấy – kéo cả trăm người tới đánh dân lúc nửa đêm vẫn là gây rối. Đêm mai bọn chúng làm thế thì chú có mặt.
+> **Chú Toàn:** Nhưng có giấy gì thì giấy – kéo cả trăm người tới đánh dân lúc nửa đêm vẫn là gây rối. Sáng mai họ phá thì đêm nay chúng nó dọn người. Chúng nó làm thế thì chú có mặt.
 > **Phong:** Chú đến lúc nào ạ?
 > **Chú Toàn:** Lúc chúng mày giữ được tới lúc chú đến.
 **Nếu có cờ giup_chi_nga:**
 > **Chú Toàn:** À, cái Nga ở trạm bảo có thằng sinh viên leo bốn tầng mang thuốc cho bà Chín. Là mày hả?
 > **Phong:** Vâng ạ.
-> **Chú Toàn:** Ừ. *(gật)* Đêm mai chú gọi thêm anh em đội cơ động. Đi sớm hơn một chút.
+> **Chú Toàn:** Ừ. *(gật)* Đêm nay chú gọi thêm anh em đội cơ động. Đi sớm hơn một chút.
 > ⟨cờ: toan_den_som⟩ *(5.5: chú Toàn đến sớm hơn – đợt cuối ngắn hơn)*
-> **Gợi ý:** Mục tiêu: **giữ khu trọ đêm mai cho tới khi chú Toàn đến.** Đi gọi viện binh.
+> **Gợi ý:** Mục tiêu: **giữ khu trọ đêm nay cho tới khi chú Toàn đến.** Gọi viện binh ngay – người ở xa phải đi cả ngày.
 
 ## 🎬 CS – "Gọi viện binh"
 
-*(Đêm, sân khu trọ. Phong và Trang ngồi bậc thềm, điện thoại đặt giữa. Màn hình chia ô, lần lượt sáng lên.)*
+*(Trưa cùng ngày, sân khu trọ. Phong và Trang ngồi bậc thềm, điện thoại đặt giữa. Màn hình chia ô, lần lượt sáng lên.)*
 
 *(Ô 1 – Làng Bến Đò. Quán chè Bà Sáu, đèn dầu.)*
-> **Bà Sáu** *(nghe máy)*: Thằng Phong à? Bà nghe rồi. *(quay ra, hét)* Tèo ơi!
+> **Bà Sáu** *(nghe máy ở quán chè)*: Thằng Phong à? Bà nghe rồi. *(quay ra, hét)* Tèo ơi!
 *(Tèo đã đứng dậy từ trước, vớ chìa khoá xe ba gác.)*
 > **Tèo:** Bà khỏi gọi, cháu nghe từ đầu. Bọn trai làng bên ngồi chật cái chõng rồi.
 > **Bà Sáu:** Mang nồi cháo đi! Lên đấy đánh xong thì đói!
 
-*(Ô 2 – Bản Mây. Dưới đèn pin, Sấm đang độ xe.)*
+*(Ô 2 – Bản Mây. Dưới gốc cây đầu đèo, Sấm đang độ xe.)*
 **Nếu có cờ thang_sam:**
 > **Sấm** *(vứt cờ lê)*: Đường đèo tao chạy sáu tiếng. Bọn tao ghét bị người lớn sai bảo. Nhưng mày không phải người lớn.
 *(Bảo đứng sau, gật đầu với đám học trò đang tập võ dưới sân nhà văn hoá.)*
@@ -2266,7 +2266,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Bảo:** Thằng Sấm không đi. Tao đi. Mấy đứa học trò đòi theo, tao cho theo.
 
 *(Ô 3 – Bãi Gió. Na đứng trên cầu cảng, gió rít.)*
-> **Na:** Chuyến xe khách cuối lúc mười giờ. Kịp. *(quay sang đám thanh niên bến)* Đứa nào say xe thì ở nhà!
+> **Na:** Xe khách mười một giờ trưa. Tám tiếng. Kịp. *(quay sang đám thanh niên bến)* Đứa nào say xe thì ở nhà!
 > **Na:** Đánh xong thì bao ăn đấy nhé.
 
 *(Ô 4 – Chợ đêm.)*
@@ -2275,7 +2275,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Tin nhắn – Tuấn:** Ok.
 **Nếu không:** *(ô tối, "Không liên lạc được")*
 
-*(Ô 5 – Một quán trà sữa ở phố bên, đèn neon tím. Bốn chục thanh niên ngồi kín ghế nhựa.)*
+*(Ô 5 – Một quán trà sữa ở phố bên, biển neon tím. Bốn chục thanh niên ngồi kín ghế nhựa.)*
 **Nếu có cờ gap_son:**
 > **Sơn "Núi"** *(đứng giữa quán, cầm điện thoại giơ cao)*: Đại ca Phong gọi! Ai còn nhớ sân thượng Bá Vương thì đứng lên!
 *(Bốn chục cái ghế nhựa kéo rầm rầm.)*
@@ -2305,10 +2305,10 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 |---|---|
 | Phong | "Đánh đúng người thôi." |
 | Long | "Tránh ra." |
-| Trang | "Điểm danh! Đứa nào gục thì gọi tên chị!" |
-| Quân | "Em giao hàng nhanh! Giao cả đấm!" |
-| Hải | "Không có biển. Có cống thoát nước. Đủ ướt." |
-| Minh | "Ba giây nữa đèn đường tắt. …Em đùa đấy." |
+| Trang | "Điểm danh! Không ai được vắng." |
+| Quân | "Giao hàng tận nơi!" |
+| Hải | "Sóng lên rồi. …Sóng người." |
+| Minh | "Ba giây nữa camera tắt. …Hẻm này không có camera. Em nói cho quen." |
 
 ### Đợt 0 – Đoàn 13 + sinh viên khu trọ *(đông gấp năm)*
 | Lúc | Thoại |
@@ -2326,7 +2326,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 | 2 | có cờ **thang_sam** | **Sấm** + đoàn đua đèo (xe độ rú vào ngã ba), theo sau là **Bảo** + học trò | **Sấm:** "Ngã ba này dốc không bằng đèo tao! Vào!" · **Bảo:** "Học trò! Thế đứng! Không ai được đánh trước tao!" · **Vy:** "Anh Bảo! Lớp võ của anh đông thế này rồi á?" |
 | 2 | không có cờ thang_sam | Chỉ **Bảo** + học trò (ít hơn) | **Bảo:** "Thằng Sấm không đi. Tao đi đủ cho cả hai." |
 | 2 *(thêm)* | có cờ **vac_xin_ban_cao** | + ba thanh niên **Bản Cao** đi cùng xe Bảo | **Thanh niên Bản Cao:** "Anh Seo bảo xuống phố đứng sau đoàn anh Phong. Bọn em đứng!" · **A Páo:** "Anh Seo! …À không, anh Seo không đi. Mấy anh Bản Cao!" |
-| 3 | luôn có | **Na** + thanh niên bến cá (QM Biển) + anh em cũ của **Long** | **Na:** "Bọn tao đi xe khách tám tiếng. Đánh xong thì bao ăn đấy nhé." · **Hải:** "Na." · **Na:** "Gì? Lên phố có một tuần mà mặt mày trắng ra rồi." · **Long** *(với anh em cũ)*: "Tao bảo ở lại giữ bến mà?" · **Anh em cũ của Long:** "Bến có chị Na giữ thì ai dám động. Bọn em đi theo chị Na." |
+| 3 | luôn có | **Na** + thanh niên bến cá (QM Biển) + anh em cũ của **Long** | **Na:** "Bọn tao đi xe khách tám tiếng. Đánh xong thì bao ăn đấy nhé." · **Hải:** "Na." · **Na:** "Gì? Lên phố có hai ngày mà mặt mày trắng ra rồi." · **Long** *(với anh em cũ)*: "Tao bảo ở lại giữ bến mà?" · **Anh em cũ của Long:** "Bến có chị Na giữ thì ai dám động. Bọn em đi theo chị Na." |
 | 4 | có cờ **tuan_ve_phe** | **Tuấn** + người chợ đêm (ra từ ngã ba chợ) | **Tuấn:** "Chợ đêm đóng cửa một tối. Ai làm anh mất một tối chợ thì đền bằng việc." · **Quân:** "Anh Tuấn! Em biết anh không bỏ chợ mà!" |
 | 5 | có cờ **gap_son** | **Sơn "Núi"**, **Cường "Bầy Đàn"** + bốn chục đứa trường cũ, **Khánh "Lớp Trưởng"** | *(Cổng sau. Tiếng bốn chục đôi dép lê chạy rầm rập.)* **Sơn:** "Đại ca! Sơn này làm khiên!" · **Cường "Bầy Đàn":** "Bầy Đàn đông nhất phố! Đông hơn bọn mày!" · **Khải:** "Lại Cường? Thằng Cường ngoài biển rơi xuống nước rồi. Mày đừng rơi nhé." · **Cường:** "Cường nào? Cường này không biết bơi nên không ra biển!" · **Khánh:** "Lính phía sau, theo tao! Vào vòng sáng! Đứng thành hàng!" · **Trang:** "Ai bảo em ra lệnh? Ở đây chị là lớp trưởng." · **Khánh** *(đẩy kính)*: "Chị lớp trưởng khu trọ. Em lớp trưởng trường cũ. Chị trái, em phải." · **Trang:** "…Được." |
 
@@ -2349,6 +2349,8 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Chú Toàn** *(nhìn Phong rất lâu)*: …Chú không vào được. *(quay lưng, nói to với anh em công an)* Tập trung giữ người ở đây! Không ai ra đứng canh cửa sau toà nhà nhé!
 > **Khải:** Chú vừa bảo không ai canh cửa sau à?
 > **Chú Toàn:** Chú bảo gì đâu. Uống trà đi.
+*(Long rút điện thoại, gõ một dòng, gửi.)*
+> **Tin nhắn – Long → Bố:** Sáng mai. Toà nhà Đất Vàng. Mang luật sư.
 > **Gợi ý:** Hồi máu cả đoàn ở sân khu trọ *(nồi cháo Bà Sáu: hồi 50%)*. Chọn **đội giữ cầu thang**: Phong + Long lên toà nhà; những người khác chặn cầu thang bên dưới. QM Phố +20.
 
 ## 5.6 Trận cuối: Ông Cả Hổ *(toà nhà đang xây – 5 tầng)*
@@ -2366,7 +2368,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Gợi ý:** **Phong + Long** leo từng tầng theo giàn giáo. Cả đoàn chặn cầu thang bên dưới (đánh tự động – nghe tiếng ở dưới vọng lên). **Thanh "Két"** ở góc màn hình: Cả Hổ càng đứng gần thùng lửa lâu, két càng cháy. Đẩy hắn ra xa thùng lửa!
 
 ### Tầng 3 – Bò Tót
-*(Sàn bê tông, cột trơ, bao xi măng chồng góc. Bò Tót đứng giữa, cởi trần.)*
+*(Sàn bê tông, cột trơ, bao xi măng chồng góc. Bò Tót đứng giữa – ba lỗ đỏ sẫm, băng tay đen, đầu cua.)*
 > **Bò Tót:** Qua được tao đã!
 > **Long:** Tao qua mày ở hẻm khu trọ rồi. Mày kẹt vai.
 > **Bò Tót** *(gầm)*: Lần này không có khe!
@@ -2389,9 +2391,9 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > ⟨cờ: so_tay_khang⟩ *(Khang bị trói vào giàn giáo – công an đến sáng lấy người.)*
 
 ### Sân thượng – Ông Cả Hổ
-*(Gió đêm. Thùng phuy lửa cháy giữa sân. Két sắt mở hé, giấy tờ chồng bên cạnh. Một người đàn ông ngoài năm mươi, áo sơ mi trắng là phẳng, đồng hồ vàng, đứng quay lưng, thả từng tờ vào lửa.)*
+*(Gió đêm. Thùng phuy lửa cháy giữa sân. Két sắt mở hé, giấy tờ chồng bên cạnh. Một người đàn ông to béo, tóc hoa râm vuốt ngược, ria mép, vest nâu đậm, cà vạt vàng, đồng hồ vàng – đứng quay lưng, thả từng tờ vào lửa.)*
 > **Ông Cả Hổ** *(không quay lại)*: Ba vùng mất vì một lũ trẻ ranh. Giờ chúng mò tới tận đây.
-> **Ông Cả Hổ:** Mày là thằng Phong. Thằng béo kia là bạn mày. *(quay lại, cười nhạt)* Một lũ trẻ ranh. Mày biết tao quen ai không?
+> **Ông Cả Hổ:** Mày là thằng Phong. Thằng béo ở Bãi Gió là bạn mày. *(quay lại, cười nhạt)* Một lũ trẻ ranh. Mày biết tao quen ai không?
 > **Phong:** Không. Nhưng bạn tao thì tao biết.
 > **Ông Cả Hổ:** Bạn. *(thả thêm một tờ)* Tao làm ăn ba mươi năm. Không có bạn. Chỉ có người nghe tao và người chưa nghe tao.
 > **Long:** Ông già tôi chưa bao giờ nghe ông.
@@ -2416,11 +2418,11 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 **Pha 3 – còn 25% máu: mưa – Khải lên**
 *(Sấm rền. Mưa ập xuống như trút. Lửa trong thùng phuy xèo xèo rồi tắt dần. Sàn bê tông trơn bóng.)*
-> **Ông Cả Hổ** *(nhìn thùng phuy tắt, lần đầu mất bình tĩnh)*: Không… *(lao vào két, ôm cả chồng giấy tiến ra mép sân thượng)* Thì ném xuống. Không có gì hết!
+> **Ông Cả Hổ** *(nhìn thùng phuy tắt, lần đầu mất bình tĩnh, giật phăng áo vest, xắn tay áo sơ mi)*: Không… *(lao vào két, ôm cả chồng giấy tiến ra mép sân thượng)* Thì ném xuống. Không có gì hết!
 *(Cửa cầu thang bật mở. Khải lao ra, ướt sũng, áo rách một vai, thở hồng hộc.)*
 > **Khải:** Về đúng lúc.
 > **Phong:** Dưới kia xong chưa?
-> **Khải:** Thằng Đại nằm chắn cầu thang, không đứa nào qua được. Nó ngủ luôn ở đấy rồi. *(bẻ tay)* Bảng đếm: tao hơn mày đúng một. Trùm này tính hai điểm đấy.
+> **Khải:** Thằng Đại nằm chắn cầu thang, không đứa nào qua được. Nó ngủ luôn ở đấy rồi. *(bẻ tay)* Bảng đếm đang sát nút. Trùm này tính hai điểm đấy.
 > **Long** *(lùi lại, đứng chặn trước két)*: Hai đứa mày đánh đi. Tao giữ giấy.
 > **Gợi ý:** Pha 3 – **Phong + Khải**. Sàn trơn: đòn nặng làm cả hai bên trượt. Cả Hổ **liều mạng** – đòn nhanh hơn, giáp không còn. Long giữ két (thanh Két dừng). Khi Cả Hổ còn 5%: chiêu đôi **Song Sơn** sáng lên.
 | Lúc | Thoại |
@@ -2443,7 +2445,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 ## 5.7 Sáng: Tập đoàn V
 
-*(Trời hửng. Xe công an và ba chiếc xe con đỗ trước toà nhà. Chú Toàn cầm tờ lệnh khám, đứng cạnh hai cán bộ phường. Một người đàn ông tóc hoa râm, áo sơ mi xanh lam, bước xuống xe – không vệ sĩ, không cà vạt. Sau ông là hai luật sư mang cặp.)*
+*(Trời hửng. Xe công an và ba chiếc xe con đỗ trước toà nhà. Chú Toàn cầm tờ lệnh khám, đứng cạnh hai cán bộ phường. Một người đàn ông tóc hoa râm, vest xanh đen, cà vạt xanh, dáng thẳng như Long, bước xuống xe – không vệ sĩ. Sau ông là hai luật sư mang cặp.)*
 *(Phong, Long, Khải bước ra từ cổng toà nhà, Long ôm két sắt. Cả đoàn đứng chật vỉa hè, người băng tay, người băng đầu, Đại vẫn ngủ trên thùng ba gác.)*
 **Nếu có cờ gap_son:**
 > **Khánh** *(đứng cạnh chú Toàn, đọc lướt tờ lệnh)*: Lệnh khám có chữ ký, có dấu, có người chứng kiến. *(gật với Phong)* Đúng hết.
@@ -2454,7 +2456,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 *(Long đặt két xuống trước mặt chú Toàn. Rồi đứng thẳng. Người đàn ông tóc hoa râm đứng cách ba bước.)*
 > **Bố Long:** Long. Con thức cả đêm đánh nhau?
 > **Long:** Vâng. Lần này đánh đúng người.
-> **Bố Long** *(nhìn qua cả đoàn – đứa băng tay, đứa băng đầu, đứa ngủ trên ba gác, bà cụ phát cháo đầu hẻm)*: …Những người này là ai?
+> **Bố Long** *(nhìn qua cả đoàn – đứa băng tay, đứa băng đầu, đứa ngủ trên ba gác, nồi cháo Bà Sáu gửi lên đặt trên vỉa hè)*: …Những người này là ai?
 > **Long:** Bạn con. Ở làng, ở núi, ở biển. Ở đây.
 > **Bố Long** *(im lặng lâu)*: Bố sai khi chỉ nhìn con là đứa phá phách. *(quay sang luật sư)* Gom két này với biên bản của ba công an xã và ảnh gốc. Giao cho công an. Báo chí hỏi thì trả lời đầy đủ.
 > **Luật sư tập đoàn:** Vâng, thưa anh.
@@ -2464,10 +2466,10 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 *(Bố Long quay sang Phong.)*
 > **Bố Long:** Cháu là Phong?
 > **Phong:** Vâng ạ.
-> **Bố Long:** Thằng Long ba tháng không gọi về. Hôm kia gọi, câu thứ hai là "bố giúp con một việc tử tế". *(gật đầu)* Cảm ơn cháu.
+> **Bố Long:** Thằng Long ba tháng không gọi về. Ba hôm trước gọi, câu thứ hai là "bố giúp con một việc tử tế". *(gật đầu)* Cảm ơn cháu.
 > **Phong:** Cháu không làm gì ạ. Anh Long tự gọi.
 > **Bố Long:** Ừ. *(gần như cười)* Thế mới khó.
-*(Ông Cả Hổ được đưa ra xe, tay còng, áo sơ mi trắng nhàu nát. Khang đi sau, cúi đầu. Bò Tót đi cuối, vẫn lẩm bẩm "tầng này tao giữ".)*
+*(Ông Cả Hổ được đưa ra xe, tay còng, sơ mi xắn tay nhàu nát, cà vạt vàng lệch một bên. Khang đi sau, cúi đầu. Bò Tót đi cuối, vẫn lẩm bẩm "tầng này tao giữ".)*
 > **Gợi ý:** Ông Cả Hổ và tay chân bị bắt; giấy tờ giả bị huỷ ở cả bốn vùng.
 
 *(Chú Toàn lật một tờ trong két, chụp bằng điện thoại, gửi đi.)*
@@ -2610,7 +2612,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Sau này:** *Sấm mở giải đua đèo "không ai được sai bảo" – cấm người lớn đăng ký. Bảo khai lớp võ ở nhà văn hoá, học trò đông nhất là con gái. A Páo xuống huyện học cấp ba, mỗi tuần viết thư cho anh Hải hỏi biển hôm nay màu gì.*
 
 ### 3. Bãi Gió – "Thuyền ông Năm ra khơi"
-*(Bến cá làm mới, cầu cảng lát ván. Resort đứng im, cần cẩu đã tháo. Kè đê V vẫn ở đầu đê. Thuyền ông Năm nằm dưới nước, không còn nằm trên con lăn.)*
+*(Bến cá làm mới, cầu cảng lát ván. Resort đứng im, cần cẩu đã tháo. Kè đê V vẫn ở đầu đê.)*
 > **Na:** Lên phố một chuyến, ăn được đúng một bữa! Thằng Phong hứa bao ăn!
 > **Phong:** Hôm đó tao bao cháo Bà Sáu.
 > **Na:** Cháo của Bà Sáu thì là Bà Sáu bao!
@@ -2638,7 +2640,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 | Quân trên xe giao hàng | luôn có | — |
 | Chị Nga + bà Chín *(bà Chín ngồi ghế nhựa)* | cờ **giup_chi_nga** | — |
 | Tuấn + người chợ đêm | cờ **tuan_ve_phe** | Chợ đêm sau lưng, không ai ra. |
-| Sơn, Cường "Bầy Đàn", Khánh + trường cũ | cờ **gap_son** | — |
+| Cường "Bầy Đàn", Khánh + trường cũ *(Sơn đã về chợ Bản Mây)* | cờ **gap_son** | — |
 | Chú Toàn, cốc trà đá trên tay | luôn có | — |
 
 > **Cô Hạnh:** Chụp xong vào uống trà. Hướng dương cô mời. Từ giờ đến hết năm học cô mời.
@@ -2746,8 +2748,8 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`). Ở P
 
 | Người | Bắt đầu trận | Khi đồng đội gục | Khi hạ trùm | Khi đánh trúng dân (xin lỗi) |
 |---|---|---|---|---|
-| Trang | "Điểm danh!" | "Gọi tên chị! Đứng dậy!" | "Ghi sổ: xong." | "Chị xin lỗi! Bác đứng vào trong đi ạ!" |
-| Quân | "Em giao hàng nhanh! Giao cả đấm!" | "Anh ơi, em vòng ra sau!" | "Giao xong!" | "Em xin lỗi! Em đi nhầm làn!" |
+| Trang | "Điểm danh! Không ai được vắng." | "Lùi về tuyến, chị lo!" | "Ghi sổ: xong." | "Chị xin lỗi! Bác đứng vào trong đi ạ!" |
+| Quân | "Giao hàng tận nơi!" | "Em ra sau lưng nó!" | "Giao xong!" | "Em xin lỗi! Em đi nhầm làn!" |
 | Tuấn *(viện binh)* | "Chợ đóng một tối. Đền bằng việc." | — | "Chợ này ai đánh thắng thì nói." | — |
 | Sơn *(viện binh)* | "Đại ca! Sơn này làm khiên!" | — | "Đổ một lần rồi. Không đổ nữa." | — |
 | Cường "Bầy Đàn" *(viện binh)* | "Bầy Đàn ra đường!" | — | "Đông hơn bọn mày chưa?" | — |
