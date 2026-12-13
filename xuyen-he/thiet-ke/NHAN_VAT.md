@@ -606,6 +606,18 @@ Phố (THPT Hắc Long) · hè bốc vác ở Bản Mây — Trùm lớp 12B cũ
 Ngoại hình: To như hộ pháp, đầu húi cua, áo ba lỗ nâu xám, khăn vắt vai cam, vai đeo đòn gánh trống. · Bảng màu: Da Da rám · Tóc Đen · Áo Xám nâu · Quần Xám đậm · Giày Than · khăn quàng Cam đỏ  
 Câu: "Núi này… à, núi kia thì không đổ được. Tao thì đổ một lần rồi." · "Đại ca Phong!"
 
+### Khánh "Lớp Trưởng"
+
+Phố (THPT Hắc Long, cựu trùm 12A) — Lớp trưởng 12A ngày xưa ở Bá Vương – "một lời cả lớp nghe". Giờ học Luật năm hai. Viện binh đợt 5 ở đại chiến khu trọ (có cờ gap_son); đọc lệnh khám cùng chú Toàn ở 5.7. Trùng biệt danh với Trang – hai "lớp trưởng" chia nhau chỉ huy.  
+Ngoại hình: Sơ mi trắng sơ vin, quần âu xanh than, kính gọng mảnh, cặp tài liệu kẹp nách, tóc rẽ ngôi. · Bảng màu: Da Da hồng · Tóc Đen · Áo Kem · Quần ? · Giày Nâu đen · kính Than · túi ?  
+Câu: "Tao đi để đọc giấy. Chúng mày đi để đánh." · "Vào vòng sáng! Đứng thành hàng!" · "Đúng quy trình."
+
+### Cường "Bầy Đàn"
+
+Phố (THPT Hắc Long, cựu trùm 11C) — Thủ lĩnh 11C ngày xưa – bốn chục đứa sau lưng. Giờ mở quán trà sữa, đám cũ vẫn ngồi uống ở đó. Viện binh đợt 5 (có cờ gap_son): gọi thêm người giữa trận. Không phải Cường Mập ở Bãi Gió.  
+Ngoại hình: Áo phông vàng ô liu, tạp dề tím quán trà sữa, mũ lưỡi trai ô liu, tóc dựng, dép lê. · Bảng màu: Da Da bánh mật · Tóc Đen · Áo ? · Quần Than · Giày Kem · tạp dề ? · mũ lưỡi trai ?  
+Câu: "Bầy Đàn ra đường!" · "Cường nào? Cường này không biết bơi nên không ra biển!"
+
 ### Già Lù
 
 Bản Mây — Ông già gác cầu treo, gõ mõ tiễn khách.  

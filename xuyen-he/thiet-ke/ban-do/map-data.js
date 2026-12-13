@@ -32,7 +32,7 @@ const MAPS = {
       { t: 'S', x: 120, z: 56, n: 'Trạm y tế phường – chị Nga (hồi máu cả đoàn, 1 lần/ngày)', k: '"Thuốc cho bà Chín"' },
       { t: 'C', x: 90, z: 15, n: 'Máy xúc đầu hẻm', k: 'CS Về lại phố' },
       { t: 'N', x: 76, z: 70, n: 'Sân khu trọ – Trang, căn cứ đoàn', k: 'Cảnh 5.1' },
-      { t: 'F', x: 30, z: 60, n: 'Chợ đêm – Tuấn (tay đôi / trận)', k: 'Cảnh 5.3' },
+      { t: 'F', x: 30, z: 60, n: 'Chợ đêm – Tuấn (thuyết phục bằng bản quy hoạch / trận)', k: 'Cảnh 5.3' },
       { t: 'I', x: 162, z: 75, n: 'Văn phòng Khang – đột nhập', k: 'Cảnh 5.4' },
       { t: 'F', x: 90, z: 34, n: 'Đại chiến khu trọ – điểm giữ 1: đầu hẻm bắc', k: 'Cảnh 5.5' },
       { t: 'F', x: 56, z: 62, n: 'Đại chiến – điểm giữ 2: ngã ba chợ', k: 'Cảnh 5.5' },
@@ -200,7 +200,8 @@ const ADD = {
       { t: 'A', x: 114, z: 30, n: 'Quảng cáo · bảng Quỹ học bổng V (cổng trường)' },
       { t: 'A', x: 100, z: 50, n: 'Quảng cáo · thông báo giải toả + tờ rơi tuyển thời vụ trên cột điện trước quán trà đá' },
       { t: 'A', x: 70, z: 64, n: 'Quảng cáo · băng rôn Đất Vàng cổng khu trọ' },
-      { t: 'A', x: 148, z: 104, n: 'Quảng cáo · pano Tập đoàn V cạnh toà nhà Đất Vàng đang xây' }] },
+      { t: 'A', x: 148, z: 104, n: 'Quảng cáo · pano Tập đoàn V cạnh toà nhà Đất Vàng đang xây' },
+      { t: 'A', x: 158, z: 110, n: 'Quảng cáo · biển "ĐẤT VÀNG TOWER" cổng toà nhà (phủ bạt xanh sau 5.7)' }] },
   lang: { gates: [
       ['Bãi bồi', 'Dây rào + biển "Công trường", lính gác', 'Cảnh 2.4 (sau khi Hùng, Đại nhập đoàn)'],
       ['Chuồng trâu', 'Chó canh + đèn pha', 'Nhận việc của Hùng (2.3)'],
@@ -269,7 +270,7 @@ const ROADS = [
   { n: 'Đường 3 · Bản Mây → Bãi Gió', d: 'Đổ đèo xuống đồng bằng ven biển', km: 4.0, band: ['hill', 'field', 'sand', 'sea'],
     ev: [[15, 'Sự cố', 'Đổ đèo nóng phanh – dội nước'], [30, 'Quảng cáo', 'Pano Đất Vàng "Resort Bãi Gió – Biển riêng cho người sành"'], [45, 'Sự cố', 'Hết xăng giữa đường cát – Vy chạy gọi giúp'], [58, 'Trạm', 'Cây xăng ven biển – đổi chè lấy xăng, tin Bà Sáu'], [75, 'Sự cố', 'Gió biển thổi ngang'], [82, 'Trò chuyện', 'Mai · A Páo · Vy'], [96, 'Đích', 'Cắt cảnh đến biển']] },
   { n: 'Đường 4 · Bãi Gió → Phố', d: 'Quốc lộ dài, chạy đêm, đồng hồ 3 ngày', km: 5.0, band: ['sea', 'field', 'night', 'city'],
-    ev: [[20, 'Sự cố', 'Mưa giông đêm – trú dưới trạm cân'], [38, 'Sự cố', 'Xích xe Minh tuột – Hùng sửa'], [52, 'Trạm', 'Quán cơm bụi 24 giờ – mâm cơm góp, gạo ông Năm'], [66, 'Trò chuyện', 'Long gọi bố · Hải · Minh · Khải'], [78, 'Sự cố', 'Long rồ ga lạc đường, quay lại'], [96, 'Đích', 'Cắt cảnh về lại phố']] }
+    ev: [[20, 'Sự cố', 'Mưa giông đêm – trú dưới trạm cân'], [38, 'Sự cố', 'Xe ga Minh tuột dây curoa – Hùng sửa'], [52, 'Trạm', 'Quán cơm bụi 24 giờ – mâm cơm góp, gạo ông Năm, đếm 3/4 bằng chứng'], [66, 'Trò chuyện', 'Long gọi bố · Hải · Minh · Khải'], [78, 'Sự cố', 'Long rồ ga lạc đường, quay lại'], [96, 'Đích', 'Cắt cảnh về lại phố']] }
 ];
 /* Bản đồ trong nhà (vào từ điểm I hoặc cảnh trùm) */
 const INTERIORS = [

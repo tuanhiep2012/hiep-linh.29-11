@@ -97,7 +97,7 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Trạm / nghỉ | 120 | 56 | Trạm y tế phường – chị Nga (hồi máu cả đoàn, 1 lần/ngày) | "Thuốc cho bà Chín" |
 | Cắt cảnh | 90 | 15 | Máy xúc đầu hẻm | CS Về lại phố |
 | Nhân vật | 76 | 70 | Sân khu trọ – Trang, căn cứ đoàn | Cảnh 5.1 |
-| Trận | 30 | 60 | Chợ đêm – Tuấn (tay đôi / trận) | Cảnh 5.3 |
+| Trận | 30 | 60 | Chợ đêm – Tuấn (thuyết phục bằng bản quy hoạch / trận) | Cảnh 5.3 |
 | Vào trong | 162 | 75 | Văn phòng Khang – đột nhập | Cảnh 5.4 |
 | Trận | 90 | 34 | Đại chiến khu trọ – điểm giữ 1: đầu hẻm bắc | Cảnh 5.5 |
 | Trận | 56 | 62 | Đại chiến – điểm giữ 2: ngã ba chợ | Cảnh 5.5 |
@@ -122,6 +122,7 @@ Khu phố quanh cổng Bách Khoa. Đại lộ phía bắc, khu trọ cô Hạnh
 | Quảng cáo | 100 | 50 | Quảng cáo · thông báo giải toả + tờ rơi tuyển thời vụ trên cột điện trước quán trà đá | Cảnh 1.4 |
 | Quảng cáo | 70 | 64 | Quảng cáo · băng rôn Đất Vàng cổng khu trọ | Cảnh 1.4, 5.1 |
 | Quảng cáo | 148 | 104 | Quảng cáo · pano Tập đoàn V cạnh toà nhà Đất Vàng đang xây |  |
+| Quảng cáo | 158 | 110 | Quảng cáo · biển "ĐẤT VÀNG TOWER" cổng toà nhà (phủ bạt xanh sau 5.7) |  |
 
 ## 3. Làng Bến Đò (Chặng 1)
 
@@ -406,8 +407,8 @@ Quốc lộ dài, chạy đêm, đồng hồ 3 ngày · ~5 km trong game · dả
 | % | Loại | Sự kiện |
 |---|---|---|
 | 20 | Sự cố | Mưa giông đêm – trú dưới trạm cân |
-| 38 | Sự cố | Xích xe Minh tuột – Hùng sửa |
-| 52 | Trạm | Quán cơm bụi 24 giờ – mâm cơm góp, gạo ông Năm |
+| 38 | Sự cố | Xe ga Minh tuột dây curoa – Hùng sửa |
+| 52 | Trạm | Quán cơm bụi 24 giờ – mâm cơm góp, gạo ông Năm, đếm 3/4 bằng chứng |
 | 66 | Trò chuyện | Long gọi bố · Hải · Minh · Khải |
 | 78 | Sự cố | Long rồ ga lạc đường, quay lại |
 | 96 | Đích | Cắt cảnh về lại phố |

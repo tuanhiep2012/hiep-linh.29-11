@@ -429,9 +429,9 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 
 **Cách chơi đường đi (chung cho cả 4 quãng):** mỗi quãng là một bản đồ đường dài, lái **3–5 phút**. Đoàn xe chạy theo sau Phong. Trên đường có **2–3 sự cố xe/thời tiết**, **1 trạm dừng chân** (nói chuyện, sửa xe, nhận tiếp tế từ người ở lại – không tiêu tiền), và **trò chuyện trên xe**: chọn ai ngồi sau xe Phong, hai người nói chuyện trong lúc chạy (đổi người ở trạm dừng). Trên đường **không có đánh nhau**. Hết quãng → cắt cảnh đến vùng.
 
-- **Sự cố:** mưa giông đêm trên quốc lộ, cả đoàn trú dưới mái trạm cân · xích xe Minh tuột → Hùng sửa · Long rồ ga chạy trước rồi phải quay lại vì lạc.
+- **Sự cố:** mưa giông đêm trên quốc lộ, cả đoàn trú dưới mái trạm cân · xe ga Minh tuột dây curoa → Hùng sửa · Long rồ ga chạy trước rồi phải quay lại vì lạc.
 - **Trạm dừng:** *Quán cơm bụi 24 giờ* – chủ quán đổi một mâm cơm lấy chè Bản Mây và cá khô; cả đoàn **góp đồ trong túi** (xôi Bà Sáu còn sót, cơm lam, bánh căn Cô Út) bày thêm vào mâm, 11 người ăn chung. Nhận **gạo và cá khô Ông Năm gửi** cho trận cuối. (Cảnh lắng: cả đoàn đếm lại 3 mảnh bằng chứng đã có.)
-- **Trò chuyện trên xe:** Phong – Long (vì sao Long bỏ nhà đi; cuối cuộc nói chuyện Long dừng xe bên đường, **gọi điện cho bố** lần đầu sau ba tháng: *"Bố. Con cần bố giúp một việc. Việc tử tế."*); Phong – Hải (Hải sợ lên phố); Phong – Minh (Minh kể kế hoạch đột nhập); Phong – Khải (bảng đếm đang hoà).
+- **Trò chuyện trên xe:** Phong – Long (vì sao Long bỏ nhà đi; cuối cuộc nói chuyện Long dừng xe bên đường, **gọi điện cho bố** lần đầu sau ba tháng: *"Bố. Con cần bố giúp một việc. Việc tử tế."*); Phong – Hải (Hải sợ lên phố); Phong – Minh (Minh kể kế hoạch đột nhập); Phong – Khải (bảng đếm đang sát nút). *(Thoại đầy đủ: `THOAI.md` Phần 4.)*
 
 ### 🎬 CS – Về lại phố
 *Ánh đèn phố từ xa. Đoàn xe đi qua cổng Bách Khoa lúc nửa đêm. Đầu hẻm khu trọ: một chiếc máy xúc đậu sẵn, giấy "GIẢI TOẢ" dán kín tường. Phong tắt máy.*
@@ -450,7 +450,7 @@ Long + anh em cũ nhập trận, chiêu **"Long Trảo"** quật ngã cả hàng
 > **Trang "Lớp Trưởng"** *(sinh viên năm ba)*: Còn bọn em. Nhưng không ai dám đứng ra.
 > **Phong:** Giờ thì có rồi.
 
-→ Khu trọ thành **căn cứ** của đoàn. **Trang nhập đoàn** (tổ chức sinh viên khu trọ).
+→ Khu trọ thành **căn cứ** của đoàn. **Trang nhập đoàn** (tổ chức sinh viên khu trọ). Sáng hôm sau: bóc giấy giải toả – Trang giữ một tờ có **bản quy hoạch** (dùng ở 5.3).
 
 ### Cảnh 5.2 – Quân "Shipper"
 Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em bữa đó. Hẻm nào ở phố này em cũng thuộc."* → **nhập đoàn**, mở **đường vòng** trên bản đồ.
@@ -459,12 +459,12 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 
 ### Cảnh 5.3 – Tuấn "Chợ Đêm"
 - Trùm hẻm chợ đêm, được Đất Vàng hứa cho làm "quản lý chợ mới".
-- Hai cách: **thuyết phục** (đưa bằng chứng chợ cũng nằm trong quy hoạch giải toả) hoặc **đánh** (trận chợ đêm).
+- Hai cách: **thuyết phục** (Trang đưa bản quy hoạch: chợ nằm trong "giai đoạn hai") hoặc **đánh** (trận chợ đêm). Có thể để sau; bỏ qua thì không có viện binh đợt 4.
 > **Tuấn:** Bọn nó định phá luôn chợ của tao? … Được. Tối hôm đó, chợ đêm đóng cửa – người của tao ra đường.
 
 ### Cảnh 5.4 – Đột nhập văn phòng luật sư Khang
 - Đi lén ban đêm (Minh tắt camera, Quân dẫn hẻm sau).
-- Khang phát hiện → gọi Bò Tót. Lấy được bản sao, nhưng **két gốc đã chuyển vào toà nhà đang xây** – chỗ Ông Cả Hổ ngồi.
+- Nghe lén Khang gọi điện cho Cả Hổ ("Thằng nhóc không chịu im thì cho nó thành kẻ trộm"). Khang phát hiện → gọi Bò Tót → rượt đuổi trong hẻm (Quân dẫn khe hẹp, Bò Tót kẹt vai). Lấy được bản sao, nhưng **két gốc đã chuyển vào toà nhà đang xây** – chỗ Ông Cả Hổ ngồi.
 
 ### Cảnh 5.4b – Chú Toàn
 *Phong mang bản sao giấy tờ tới gặp chú Toàn ở quán trà đá.*
@@ -478,6 +478,7 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 - *Sấm đang độ xe dưới đèn pin, nghe xong vứt cờ lê: "Đường đèo tao chạy 6 tiếng." – Bảo đứng sau gật đầu với đám học trò.* (Nếu chưa thắng Sấm: chỉ có Bảo.)
 - *Na trên cầu cảng, gió rít: "Chuyến xe khách cuối lúc 10 giờ. Kịp."*
 - *Tuấn (nếu đã thuyết phục/thắng) nhắn một chữ: "Ok."*
+- *(Nếu đã gặp Sơn ở Bản Mây – cờ gap_son)* Quán trà sữa của **Cường "Bầy Đàn"**: Sơn giơ điện thoại, bốn chục đứa trường cũ đứng dậy; **Khánh "Lớp Trưởng"** (học Luật năm hai) đi "để đọc giấy".
 > **Trang:** Từng ấy người đi xa thế… vì một khu trọ không phải của họ?
 > **Phong:** Họ không đi vì khu trọ.
 
@@ -489,6 +490,8 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
   2. **Sấm** + đoàn đua đèo, theo sau là **học trò Bảo**.
   3. **Na** + thanh niên bến cá.
   4. **Tuấn** + người chợ đêm (nếu đã thuyết phục/thắng).
+  5. **Trường cũ THPT Hắc Long** – Sơn, Cường "Bầy Đàn" + bốn chục đứa, Khánh "Lớp Trưởng" (nếu có cờ gap_son). Khánh có vòng sáng tăng sức lính phe mình; Cường gọi thêm người.
+  Đợt nào không có thì thời gian đó địch tới thêm.
 > **Tèo** *(nhảy xuống xe ba gác)*: Bãi bồi giữ xong rồi. Nghe nói ở đây thiếu người?
 > **Na:** Bọn tao đi xe khách 8 tiếng. Đánh xong thì bao ăn đấy nhé.
 
@@ -498,11 +501,11 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 > **Phong:** Thì tụi em giữ hắn tới sáng.
 
 ### Cảnh 5.6 – Trận cuối: Ông Cả Hổ *(toà nhà đang xây)*
-- Phong + Long lên từng tầng giàn giáo; cả đoàn chặn cầu thang bên dưới.
+- Phong + Long lên từng tầng giàn giáo; cả đoàn chặn cầu thang bên dưới. Chú Toàn: "Chú không vào được… Không ai ra đứng canh cửa sau toà nhà nhé!"
 - **Bò Tót** (tầng giữa) → **Luật sư Khang** cố mang két chạy (rượt đuổi) → **Ông Cả Hổ** (sân thượng, 3 pha):
   - Pha 1: một mình, đánh nặng.
   - Pha 2: gọi cận vệ, hồi giáp.
-  - Pha 3: trời đổ mưa, sàn trơn, Cả Hổ liều mạng.
+  - Pha 3: trời đổ mưa – **dập lửa thùng phuy**, sàn trơn, Cả Hổ liều mạng. **Khải chạy lên** ("Về đúng lúc."), Long lùi về giữ két; Phong + Khải kết thúc bằng **Song Sơn** – **bảng đếm chốt** ở cú cuối (mỗi người cộng một).
 - Nhiệm vụ: không cho Cả Hổ huỷ (đốt) két hồ sơ trước khi trời sáng – lúc công an có lệnh khám và luật sư Tập đoàn V tới.
 
 > **Cả Hổ:** Một lũ trẻ ranh. Mày biết tao quen ai không?
@@ -518,11 +521,12 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 > **Bố Long:** Được.
 
 - Ông Cả Hổ và tay chân bị bắt; giấy tờ giả bị huỷ.
-- **Tùng được giải oan**: sáng đó công an phường gửi bản chụp hoá đơn máy ảnh trong két cho Trung uý Đức – máy là của Tùng. Đức huỷ đơn tố cáo, thả Tùng và tự lái xe chở Tùng lên phố.
+- **Tùng được giải oan**: sáng đó chú Toàn chụp hoá đơn máy ảnh trong két gửi cho Trung uý Đức lúc đồng hồ 3 ngày còn ba tiếng – máy là của Tùng. Đức huỷ đơn tố cáo, thả Tùng và tự lái xe chở Tùng lên phố.
+- Sau 5.7: cả phố bóc giấy giải toả, gỡ băng rôn; biển "ĐẤT VÀNG TOWER" bị **phủ bạt xanh**; máy xúc bị kéo đi. Tập đoàn V ở Phố chỉ xuất hiện qua cảnh này và bảng Quỹ học bổng – không thêm bia.
 
 ### Cảnh 5.7b – Chiều tối cùng ngày, đầu hẻm khu trọ
 *Một chiếc xe công an xã đỗ đầu hẻm, bụi đường bám đầy.*
-> **Đức** *(mở cửa xe cho Tùng)*: Chạy 8 tiếng. Còn đúng ba tiếng nữa là hết hạn 3 ngày. Chúng mày làm tao toát mồ hôi.
+> **Đức** *(mở cửa xe cho Tùng)*: Chạy 8 tiếng. Tin nhắn chú Toàn tới máy tao lúc đồng hồ còn đúng ba tiếng. Chúng mày làm tao toát mồ hôi.
 > **Phong:** Anh không định bắt bọn em vì đánh nhau à?
 > **Đức:** Đánh đúng người thì tao ghi là "hỗ trợ bắt giữ". *(quay đi)* Lần sau đánh nhẹ tay thôi, viết biên bản mỏi tay lắm.
 
@@ -536,7 +540,7 @@ Quân (người được cứu ở mở đầu) nhận ra Phong: *"Anh cứu em 
 
 ## 6. ĐOẠN KẾT – "Chuyến xe cuối hè"
 
-Còn mấy ngày nữa mới nhập học. Phong lái con Wave cùng Tùng, Long, Mai và cả đoàn đi thăm lại từng vùng. Mỗi vùng chụp một ảnh kỷ niệm (ảnh đẹp/thiếu người tuỳ việc đã giúp bà con nhiều hay ít):
+Còn mấy ngày nữa mới nhập học. Phong lái con Wave cùng Tùng, Long, Mai và cả đoàn đi thăm lại từng vùng. **Một kết, chi tiết đổi theo cờ:** mỗi vùng chụp một ảnh kỷ niệm – đủ người hay thiếu người tuỳ nhiệm vụ phụ đã làm và Quý mến; mỗi đồng đội có một dòng "sau này" (thêm câu theo cờ); Khải đọc **tổng kết bảng đếm** (Phong hơn / Khải hơn / hoà). Chi tiết: `THOAI.md` Đoạn kết.
 
 1. **Làng Bến Đò** – ruộng trả lại cho dân, đình làng sửa xong; Tèo giữ bãi bồi, Bà Sáu mở quán to hơn.
 2. **Bản Mây** – cầu treo xây lại, đồi chè giữ được; Sấm mở giải đua đèo, Bảo khai lớp võ.
@@ -545,7 +549,7 @@ Còn mấy ngày nữa mới nhập học. Phong lái con Wave cùng Tùng, Long
 
 **Tập đoàn V** mở rộng Quỹ học bổng V cho thanh niên bốn vùng. Tùng là người đầu tiên nhận, và cũng vào Bách Khoa.
 
-**Cảnh cuối:** ngày nhập học, cả đoàn chụp ảnh ở cổng trường. Mai chỉnh máy hẹn giờ rồi chạy vào đứng cạnh Phong. Long đứng ngoài khung ảnh, tựa mô tô cười.
+**Cảnh cuối:** ngày nhập học, cả đoàn chụp ảnh ở cổng trường (bảng Quỹ học bổng V dán danh sách, dòng đầu "Tùng"). Mai chỉnh máy hẹn giờ rồi chạy vào đứng cạnh Phong. Long đứng ngoài khung ảnh, tựa mô tô cười – Tùng gọi, Long bước vào đứng ở rìa.
 > **Mai:** Tấm này đặt tên gì?
 > **Phong:** "Hè này đánh đúng người."
 
