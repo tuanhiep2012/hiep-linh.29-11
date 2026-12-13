@@ -343,11 +343,11 @@ Dạy **sửa xe**: thay bugi, vá săm, chỉnh xích. Tặng bộ phụ tùng 
 - **Đê kè – bia Tập đoàn V:** "KÈ ĐÊ BÃI GIÓ – Tập đoàn V tài trợ". Ông già vá lưới: bão năm nay làng không ướt; resort đào cát làm sóng đánh chỗ khác.
 
 ### Cảnh 4.2 – Minh "Máy Tính" ở resort
-*Minh làm thêm lễ tân resort, đang ngồi gõ máy.*
-> **Minh:** Phong?! Ảnh mờ à? Đưa đây. *(gõ phím)* … Ảnh chụp điện thoại, rung tay, ban đêm. Chỉ có cái cột mốc thôi. Nhưng… máy ảnh của thằng Tùng là loại gì?
+*Minh – đàn em, trùm 10A chuyên Toán năm xưa, hè này lên lớp 12 – làm thêm lễ tân resort, đang ngồi gõ máy.*
+> **Minh:** Anh Phong?! Ảnh mờ à? Đưa đây. *(gõ phím)* … Ảnh chụp điện thoại, rung tay, ban đêm. Chỉ có cái cột mốc thôi. Nhưng… máy ảnh của anh Tùng là loại gì?
 > **Phong:** Máy cũ, nó mua từ hồi lớp 11. Nó chụp cái gì cũng bằng máy đó.
-> **Minh** *(mở một thư mục trên máy chủ resort)*: Tuần trước sếp tao bắt chép một thẻ nhớ vào máy chủ, dặn "cất kỹ". Toàn ảnh ban đêm trong một cái lều… người ta đang đóng dấu lên giấy tờ.
-> **Minh:** Resort này của Đất Vàng. Tao nghỉ việc. Từ bây giờ.
+> **Minh** *(mở một thư mục trên máy chủ resort)*: Tuần trước sếp bắt em chép một thẻ nhớ vào máy chủ, dặn "cất kỹ". Toàn ảnh ban đêm trong một cái lều… người ta đang đóng dấu lên giấy tờ.
+> **Minh:** Resort này của Đất Vàng. Em nghỉ việc. Từ bây giờ.
 
 → **nhập đoàn**. Biết **ảnh gốc** nằm trong máy chủ resort, nhưng phòng máy chủ do người của Bà Tư Cảng canh.
 

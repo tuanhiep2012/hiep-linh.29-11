@@ -800,7 +800,7 @@ Mô hình: `VAT_DUNG.md` nhóm **Quảng cáo & băng rôn**. Vị trí: `BAN_DO
 # PHẦN 2 – ĐƯỜNG 2 + CHẶNG 2: BẢN MÂY
 
 > Giọng vùng núi **chấm phá nhẹ**: câu chuẩn, chỉ vài từ *mế, không có đâu, đi rồi, cái này, ăn cơm chưa*. Người già nói chậm, câu ngắn. Không nói ngọng, không làm trò cười giọng nói.
-> **Mai** xưng *mình – bạn* lúc gặp, gọi cả đoàn là *các bạn*. Khải, Khoa biết Mai là khoá trên thì trêu gọi *chị*. Từ đêm đồi chè (3.8), Mai và Phong chuyển sang *tớ – cậu*. **Vy** (đàn em cùng trường cũ, trùm 10C năm xưa): *tớ – cậu*, gọi Khoa, Tùng, Đại, Bảo là *anh*. **Bảo, Đại, Sơn** (trùm lớp cũ): *tao – mày* với Phong; Đại, Sơn gọi Phong là *đại ca* khi trêu. **A Páo:** *em – anh/chị*. **Chị Ban:** *chị – các em*.
+> **Minh** (trùm 10A chuyên Toán năm xưa, hè này lên lớp 12): *em – anh/chị* với cả đoàn, *tớ – cậu* với Vy (cùng khoá). **Mai** xưng *mình – bạn* lúc gặp, gọi cả đoàn là *các bạn*. Khải, Khoa biết Mai là khoá trên thì trêu gọi *chị*. Từ đêm đồi chè (3.8), Mai và Phong chuyển sang *tớ – cậu*. **Vy** (đàn em cùng trường cũ, trùm 10C năm xưa): *tớ – cậu*, gọi Khoa, Tùng, Đại, Bảo là *anh*. **Bảo, Đại, Sơn** (trùm lớp cũ): *tao – mày* với Phong; Đại, Sơn gọi Phong là *đại ca* khi trêu. **A Páo:** *em – anh/chị*. **Chị Ban:** *chị – các em*.
 
 ---
 
@@ -1554,30 +1554,31 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 *(Sảnh resort đang xây dở: sàn đá bóng, tường còn trát vữa, quạt trần chưa lắp cánh. Sau quầy lễ tân, một cậu gầy, kính gọng mảnh, tóc rẽ ngôi, ghi lê xanh đồng phục, đang gõ máy rất nhanh.)*
 > **Minh** *(không ngẩng lên)*: Resort chưa mở cửa đâu ạ. Đặt phòng thì lên mạng…
 > **Minh** *(ngẩng lên)*: …Phong?!
-> **Minh:** Phong 11D? Bá Vương? Mày làm gì ở đây? Đi xe máy ra à? Từ phố? Mày bị điên à?
-> **Phong:** Tao tìm thằng Tùng.
-> **Minh:** Tùng Béo? *(nhìn ra sau Phong)* Khoa Kính! Mày vẫn mặc áo đóng thùng đi biển à? Vy Gió nữa! Cả thằng… *(chỉ Đại)* Anh Đại 12C? Anh tốt nghiệp chưa?
+> **Minh:** Anh Phong 11D? Bá Vương? Anh làm gì ở đây? Đi xe máy ra à? Từ phố? Anh bị điên à?
+> **Phong:** Tao tìm thằng Tùng. Mày là thằng Minh 10A?
+> **Minh:** Giờ lên 12 rồi. Hồi lớp 10 anh hạ cả lớp chuyên Toán của em trong ba phút, em vẫn nhớ. *(nhìn ra sau Phong)* Anh Tùng Béo? Anh Khoa Kính! Anh vẫn mặc áo đóng thùng đi biển à? *(thấy Vy)* Vy 10C! Cậu cũng đi à? Cả… *(chỉ Đại)* Anh Đại 12C? Anh tốt nghiệp chưa?
+> **Vy:** Lên 12 rồi, đừng gọi 10C nữa.
 > **Đại:** Tốt nghiệp rồi. Phong tiễn.
-> **Khoa:** Minh lớp chuyên tin. Hồi đó tớ với nó cãi nhau cả năm: sách hay máy tính.
-> **Minh:** Và tao thắng. Giờ ai cũng đọc sách trên máy tính.
+> **Khoa:** Minh 10A chuyên Toán, mê máy tính hơn mê toán. Hồi đó nó cãi với tớ cả năm ở thư viện: sách hay máy tính.
+> **Minh:** Và em thắng. Giờ ai cũng đọc sách trên máy tính.
 > **Khoa:** Thế vẫn là đọc sách.
-> **Minh:** …Chết tiệt. Hai năm rồi mày vẫn cãi thắng tao kiểu đấy.
+> **Minh:** …Chết thật. Hai năm rồi anh vẫn cãi thắng em kiểu đấy.
 > **Phong** *(đưa điện thoại)*: Ảnh này. Nó gửi tao trước khi mất tích.
 > **Minh:** Ảnh mờ à? Đưa đây. *(gõ phím)* …Chụp bằng điện thoại, rung tay, ban đêm. Chỉ có cái cột mốc thôi.
-> **Minh:** Nhưng khoan. Máy ảnh của thằng Tùng là loại gì?
+> **Minh:** Nhưng khoan. Máy ảnh của anh Tùng là loại gì?
 > **Phong:** Máy cũ, nó mua từ hồi lớp 11. Nó chụp cái gì cũng bằng máy đó.
-> **Minh** *(liếc quanh, mở một thư mục)*: Tuần trước sếp bắt tao chép một thẻ nhớ vào máy chủ resort, dặn "cất kỹ". Tao không định xem…
-> **Minh:** …nhưng tao xem rồi. Toàn ảnh ban đêm, trong một cái lều. Người ta đang đóng dấu lên giấy tờ.
+> **Minh** *(liếc quanh, mở một thư mục)*: Tuần trước sếp bắt em chép một thẻ nhớ vào máy chủ resort, dặn "cất kỹ". Em không định xem…
+> **Minh:** …nhưng em xem rồi. Toàn ảnh ban đêm, trong một cái lều. Người ta đang đóng dấu lên giấy tờ.
 > **Khoa:** Lều công ty ở bãi bồi Bến Đò. Dấu giả. Tùng chụp được.
-> **Minh** *(nhìn màn hình rất lâu)*: Resort này của Đất Vàng. *(cởi thẻ tên, đặt lên quầy)* Tao nghỉ việc. Từ bây giờ.
+> **Minh** *(nhìn màn hình rất lâu)*: Resort này của Đất Vàng. *(cởi thẻ tên, đặt lên quầy)* Em nghỉ việc. Từ bây giờ.
 > **Khải:** Không đòi lương à?
-> **Minh:** Đòi lương thì phải ký giấy. Tao vừa học được là đừng ký gì hết.
+> **Minh:** Đòi lương thì phải ký giấy. Em vừa học được là đừng ký gì hết.
 > **Minh:** Nhưng ảnh chỉ còn trong máy chủ. Thẻ nhớ gốc bị xoá rồi. Phòng máy chủ ở tầng hai, người của Bà Tư Cảng canh suốt ngày đêm. Muốn lấy thì phải lấy cả cái resort này.
 ▸ Chọn
-- **"Thế thì lấy cả cái resort."** → **Minh:** …Ừ. Hồi lớp 11 mày cũng nói câu đấy với cả trường. TT Minh +1
-- **"Mày chắc là muốn đi cùng?"** → **Minh:** Tao nhát đánh nhau. Nhưng tao tắt được camera trong ba giây. Thế là có ích chưa? TT Minh +1
+- **"Thế thì lấy cả cái resort."** → **Minh:** …Vâng. Hồi lớp 11 anh cũng nói câu đấy với cả trường. TT Minh +1
+- **"Mày chắc là muốn đi cùng?"** → **Minh:** Em nhát đánh nhau. Nhưng em tắt được camera trong ba giây. Thế là có ích chưa anh? TT Minh +1
 > **Gợi ý:** **Minh nhập đoàn** – tài: tắt camera, mở cửa khi đột nhập; trong trận đánh dấu trùm. Xe: **xe ga trắng**. Biết **ảnh gốc** nằm trong máy chủ resort.
-> **Minh** *(nhìn quanh đoàn)*: Mà… sao đông thế này? Tám đứa? Mày đi tìm một thằng mà dẫn theo cả lớp à?
+> **Minh** *(nhìn quanh đoàn)*: Mà… sao đông thế này? Tám người? Anh đi tìm một người mà dẫn theo cả lớp à?
 > **Khải:** Chín đứa. Tính cả mày.
 
 ---
@@ -1691,7 +1692,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Đại:** Thằng Long à. Hồi đấy mày cấm tao ngủ trong lớp mày.
 > **Long:** Mày ngủ trong lớp nào cũng bị cấm.
 > **Đại:** …Đúng. *(ngáp)* Mừng gặp lại.
-> **Minh** *(nấp sau Hùng)*: Anh… anh Long. Em là Minh chuyên tin. Hồi đó em sửa máy chiếu cho lớp anh.
+> **Minh** *(nấp sau Hùng)*: Anh… anh Long. Em là Minh 10A. Hồi đó em sửa máy chiếu cho lớp anh.
 > **Long:** Nhớ. Mày sửa xong là chạy, không đợi lấy nước.
 > **Minh:** Vì em sợ anh.
 > **Long:** Giờ còn sợ không?
@@ -1801,7 +1802,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 ### Phòng máy chủ
 *(Tầng hai. Minh ngồi xuống bàn phím, ngón tay chạy như mưa.)*
 > **Minh:** Thư mục "luu_tru_2"… mật khẩu là… "datvang123". *(thở dài)* Bọn này đáng bị bắt chỉ vì cái mật khẩu.
-> **Minh:** Đây rồi. Ảnh gốc, có ngày giờ trong máy. Đúng cái đêm mày nhận tin nhắn của nó, 23 giờ 12 phút. Tin nhắn gửi lúc 23 giờ 47.
+> **Minh:** Đây rồi. Ảnh gốc, có ngày giờ trong máy. Đúng cái đêm anh nhận tin nhắn của anh Tùng, 23 giờ 12 phút. Tin nhắn gửi lúc 23 giờ 47.
 > **Mai** *(nhìn qua vai Minh)*: …Bạn cậu chụp đẹp thật. Ban đêm, không đèn, mà rõ từng con dấu.
 > **Gợi ý:** Nhận **Ảnh gốc của Tùng** (Bằng chứng 3/4). Chụp lại bằng máy Mai (ảnh nhật ký "Bằng chứng").
 
@@ -1821,7 +1822,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 
 *(Văn phòng Đất Vàng trên phố, đêm. Ông Cả Hổ ném điện thoại xuống bàn. Luật sư Khang đứng nép bên tủ hồ sơ.)*
 > **Cả Hổ:** Ba vùng. Ba vùng mất vì một lũ trẻ ranh.
-> **Khang:** Bà Tư bị còng rồi. Ảnh gốc… thằng nhóc chuyên tin lấy mất.
+> **Khang:** Bà Tư bị còng rồi. Ảnh gốc… thằng nhóc máy tính lấy mất.
 > **Cả Hổ:** Ảnh thì có. Hoá đơn với hồ sơ gốc thì chưa. *(quay sang Khang)* Chuyển két vào toà nhà mới. Gọi Bò Tót.
 > **Cả Hổ:** Đêm thứ ba, phá khu trọ. Xong cái đó, không còn ai làm chứng gì nữa.
 > **Khang:** Còn thằng nhóc ở Bãi Gió?
@@ -1890,9 +1891,9 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Hải** *(cười, lần đầu)*: …Ừ. Ồn thật.
 
 **Minh**
-> **Minh:** Tao nghỉ việc rồi, giờ hè này không có lương. Mẹ tao mà biết…
+> **Minh:** Em nghỉ việc rồi, hè này không có lương. Mẹ em mà biết…
 > **Phong:** Mày làm thêm để làm gì?
-> **Minh:** Mua máy tính mới. Máy cũ chạy chậm như thằng Đại.
+> **Minh:** Mua máy tính mới. Máy cũ chạy chậm như anh Đại.
 > **Đại** *(mắt nhắm)*: Tao nghe thấy.
 > **Minh:** Thôi kệ. Máy cũ vẫn lấy được ảnh gốc. Thế là nó xứng đáng chạy thêm một năm nữa.
 
@@ -1956,7 +1957,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 | Băng rôn Đất Vàng | Cổng bến cá | ĐẤT VÀNG – DI DỜI BẾN CÁ – KIẾN TẠO BIỂN XANH | **Ông Năm:** "Dời bến thì cá nó biết đường nào mà về." | Rách đôi. **Cô Út:** "Vải tốt, cô lấy che lò bánh." |
 | Biển tôn "Đất dự án" | Bãi cát trước resort, cầu cảng | ĐẤT DỰ ÁN · CẤM XÂM PHẠM · Công ty Đất Vàng | **Hải:** "Bãi này tôi tập bơi từ năm ba tuổi." | Nhổ hết, làm ván kê thuyền. |
 | Dây cờ đuôi nheo | Dọc cầu cảng | (logo bông lúa) | **Mai:** "Cờ cam xanh trên nền biển. Lần này tớ không chụp." | Ngư dân lấy buộc phao đánh dấu lưới. |
-| Quầy tuyển "thời vụ resort" | Đầu chợ hải sản | ĐĂNG KÝ THỜI VỤ HÈ – Phục vụ resort · Bao ăn ở · Ký là đi | **Minh:** "Tao ký ở chính cái quầy này. Đừng nhìn tao." | Bàn lật, ô dù bị gió cuốn ra biển. |
+| Quầy tuyển "thời vụ resort" | Đầu chợ hải sản | ĐĂNG KÝ THỜI VỤ HÈ – Phục vụ resort · Bao ăn ở · Ký là đi | **Minh:** "Em ký ở chính cái quầy này. Đừng nhìn em." | Bàn lật, ô dù bị gió cuốn ra biển. |
 | Bia "Tập đoàn V tài trợ" | Đầu đê kè | KÈ ĐÊ BÃI GIÓ – Tập đoàn V tài trợ | (cảnh 4.1) · đêm 4.8 Long ngồi nhìn bia | Giữ nguyên. |
 
 ## Thoại trong trận – người mới (bổ sung cho NHAN_VAT.md)
@@ -2031,7 +2032,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 **Đếm bằng chứng** *(cảnh lắng – Khoa trải đồ ra mặt bàn)*
 > **Khoa:** Tớ đếm lại nhé. Một: **sổ chấm công của Cai Lực** – ảnh chụp, bản gốc anh Lành giữ, có biên bản. Thêm biên bản vụ đốt rơm: Bà Sáu làm chứng, can dầu xanh có số lô kho công ty.
 > **Khoa:** Hai: **xấp giấy uỷ quyền giả** của Lý Bạ – ảnh chụp, bản gốc chị Ban giữ, có biên bản.
-> **Minh:** Ba: **ảnh gốc** từ máy chủ resort. Giờ chụp thật, có dấu thời gian. Đức giữ một bản, tao giữ một bản.
+> **Minh:** Ba: **ảnh gốc** từ máy chủ resort. Giờ chụp thật, có dấu thời gian. Đức giữ một bản, em giữ một bản.
 > **Khoa:** Thiếu cái thứ tư: **hồ sơ gốc** – giấy tờ có dấu giả. Và hoá đơn máy ảnh của Tùng. Cả hai nằm trong **két văn phòng** của chúng trên phố.
 > **Vy:** Thế là ba trên bốn.
 > **Khải:** Ba trên bốn thì vẫn trượt. Ông thầy dạy toán tao bảo thế.
@@ -2723,7 +2724,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 | Mai | *Mở triển lãm ảnh nhỏ ở trường: "Tám bánh xe và một đám ngố".* | **mai_nhan_ban:** thêm *"Đứa bạn năm nhất đến xem, đứng lâu nhất ở tấm 'Mười một đứa dưới một cái mái'."* |
 | A Páo "Sơn Dương" | *Xuống huyện học cấp ba. Mỗi tuần viết thư cho Hải.* | — |
 | Vy "Gió" | *Thi Sư phạm. Chạy bộ lên bản dạy toán mỗi hè.* | **vy_hua_quay_lai:** thêm *"Giữ đúng lời hứa."* |
-| Minh "Máy Tính" | *Mua được máy tính mới. Máy cũ để ở khu trọ, ai cần thì dùng.* | — |
+| Minh "Máy Tính" | *Học nốt lớp 12, năm sau thi Công nghệ thông tin. Mua được máy tính mới; máy cũ để ở khu trọ, ai cần thì dùng.* | — |
 | Hải "Cá Đuối" | *Về bến. Lên phố đúng hai lần mỗi năm – để ăn cháo Bà Sáu ở khu trọ, và để nhìn hồ mà không bơi.* | — |
 | Hắc Long | *Về học tiếp. Mở một quỹ nhỏ cho bà con bốn vùng – không bia, không tên. Mô tô vẫn đen.* | **long_goi_bo:** thêm *"Mỗi Chủ nhật về ăn cơm với bố."* |
 | Trang "Lớp Trưởng" | *Năm tư. Vẫn điểm danh.* | — |

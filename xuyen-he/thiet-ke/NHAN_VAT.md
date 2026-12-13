@@ -357,8 +357,8 @@ Cảnh riêng: Đường 4: sợ lên phố · Ra khơi với ông Năm
 
 ### Minh "Máy Tính"
 
-**18 tuổi · Phố (làm thêm ở Bãi Gió) · nhập đoàn: Chặng 3 (4.2)**  
-Bạn cùng khoá THPT Hắc Long (lớp chuyên tin), đỗ Công nghệ thông tin. Làm thêm hè lễ tân resort Đất Vàng.
+**17 tuổi · Phố (làm thêm ở Bãi Gió) · nhập đoàn: Chặng 3 (4.2)**  
+Đàn em THPT Hắc Long – trùm lớp 10A chuyên Toán năm xưa (mê máy tính hơn mê toán), từng bị Phong hạ cả lớp. Hè này lên lớp 12, làm thêm lễ tân resort Đất Vàng.
 
 **Ngoại hình.** Gầy, hơi gù vì ngồi máy. Tóc rẽ ngôi gọn. Kính gọng mảnh. Sơ mi trắng + ghi lê xanh đồng phục resort (bỏ thẻ nhân viên ở 4.2), quần âu, giày da. Ba lô laptop.  
 Khung: cao ×0.98, ngang ×0.92 · tóc rẽ ngôi · áo vest · phụ kiện: kính, thẻ / phù hiệu, túi · đồ nhận diện: ba lô / gùi (Navy)  
@@ -366,8 +366,8 @@ Bảng màu: Da Da sáng · Tóc Đen · Áo Kem · Khoác Navy · Quần Than �
 
 **Tính cách.** Nhanh trí, nói nhanh, khoái thể hiện. Nhát đánh nhau nhưng liều khi cần. Bỏ việc ngay khi biết sự thật.
 
-**Cách nói.** Xưng hô: tao – mày. Nói như đọc dữ liệu, chêm từ máy tính.  
-Câu cửa miệng: "Ảnh mờ à? Đưa đây." · "Tao nghỉ việc. Từ bây giờ." · "Ba giây nữa camera tắt."
+**Cách nói.** Xưng hô: em – anh/chị với cả đoàn; tớ – cậu với Vy (cùng khoá). Nói như đọc dữ liệu, chêm từ máy tính.  
+Câu cửa miệng: "Ảnh mờ à? Đưa đây." · "Em nghỉ việc. Từ bây giờ." · "Ba giây nữa camera tắt."
 
 **Chiến đấu.**
 
@@ -377,7 +377,7 @@ Câu cửa miệng: "Ảnh mờ à? Đưa đây." · "Tao nghỉ việc. Từ b�
 
 **Thoại trong trận.** Ra sân: "Ba giây nữa camera tắt." · Cứu Phong / đồng đội: "Trùm ở hướng ba giờ!" · Bị gục: "Lỗi hệ thống…" · Hạ tay chân có tên: "Xoá khỏi bộ nhớ."
 
-**Quan hệ.** Khoa – cãi nhau sách vs máy · Hải – chở Hải · Long – sợ Long từ thời đi học
+**Quan hệ.** Phong – đàn anh từng hạ cả lớp 10A · Vy – cùng khoá (10C cũ) · Khoa – cãi nhau sách vs máy · Hải – chở Hải · Long – sợ Long từ thời đi học
 
 **Mạch riêng.** Lấy được ảnh gốc (4.6) – mảnh bằng chứng quyết định. Đột nhập văn phòng Khang (5.4).  
 Cảnh riêng: Đường 4: kể kế hoạch lập trình app cho chợ đêm
