@@ -63,9 +63,17 @@ export async function playRoad(D, { auto = false } = {}) {
   const L = curve.getLength(), N = Math.ceil(L), P = curve.getSpacedPoints(N);
   const T = P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(N, i + 1)]; return new THREE.Vector3(b.x - a.x, 0, b.z - a.z).normalize(); });
   const Nr = T.map((t) => new THREE.Vector3(-t.z, 0, t.x));   // pháp tuyến phải
-  const at = (s, lat = 0) => { const i = Math.max(0, Math.min(N, Math.round(s))); return P[i].clone().addScaledVector(Nr[i], lat); };
-  const yawAt = (s) => { const t = T[Math.max(0, Math.min(N, Math.round(s)))]; return Math.atan2(t.x, t.z); };
-  const nearest = (pos, hint) => { let best = hint, bd = 1e9; for (let i = Math.max(0, hint - 40); i <= Math.min(N, hint + 40); i++) { const d = (P[i].x - pos.x) ** 2 + (P[i].z - pos.z) ** 2; if (d < bd) { bd = d; best = i; } } return best; };
+  // nội suy giữa 2 điểm mẫu để xe đi mượt (không nhảy từng mét)
+  const seg = (s) => { s = Math.max(0, Math.min(N, s)); const i = Math.min(N - 1, Math.floor(s)); return [i, s - i]; };
+  const at = (s, lat = 0) => { const [i, f] = seg(s); return P[i].clone().lerp(P[i + 1], f).addScaledVector(Nr[i].clone().lerp(Nr[i + 1], f), lat); };
+  const yawAt = (s) => { const [i, f] = seg(s); const t = T[i].clone().lerp(T[i + 1], f); return Math.atan2(t.x, t.z); };
+  const nearest = (pos, hint) => { hint = Math.round(hint); let best = hint, bd = 1e9; for (let i = Math.max(0, hint - 40); i <= Math.min(N, hint + 40); i++) { const d = (P[i].x - pos.x) ** 2 + (P[i].z - pos.z) ** 2; if (d < bd) { bd = d; best = i; } }
+    // chiếu lên đoạn kề để lấy s lẻ
+    const i = Math.min(N - 1, best), dx = P[i + 1].x - P[i].x, dz = P[i + 1].z - P[i].z, l2 = dx * dx + dz * dz || 1;
+    let f = ((pos.x - P[i].x) * dx + (pos.z - P[i].z) * dz) / l2;
+    if (f < 0 && i > 0) { const j = i - 1, ex = P[i].x - P[j].x, ez = P[i].z - P[j].z; return j + Math.max(0, Math.min(1, ((pos.x - P[j].x) * ex + (pos.z - P[j].z) * ez) / (ex * ex + ez * ez || 1))); }
+    return i + Math.max(0, Math.min(1, f)); };
+  const latOf = (pos, s) => { const c = at(s), [i, f] = seg(s), n = Nr[i].clone().lerp(Nr[i + 1], f); return (pos.x - c.x) * n.x + (pos.z - c.z) * n.z; };
   const sOf = (k) => k * L;
 
   /* ---- cảnh ---- */
@@ -285,7 +293,7 @@ export async function playRoad(D, { auto = false } = {}) {
   function physics(dt) {
     const inDat = me.st === 'dat';
     if (me.st === 'tram') { me.v = 0; return; }
-    const lat = (me.g.position.x - P[Math.round(me.s)].x) * Nr[Math.round(me.s)].x + (me.g.position.z - P[Math.round(me.s)].z) * Nr[Math.round(me.s)].z, off = Math.abs(lat) > 3.7;
+    const lat = latOf(me.g.position, me.s), off = Math.abs(lat) > 3.7;
     let vmax = inDat ? 2.8 : 13.5 * (me.dur < 30 ? .8 : 1) * (me.flat ? .3 : 1) * (off ? .45 : 1) * (me.slowT > 0 ? .65 : 1);
     if (!inDat && me.fuel <= 0) vmax = 0;
     if (busy) vmax = 0;
@@ -299,7 +307,7 @@ export async function playRoad(D, { auto = false } = {}) {
     fw.set(Math.sin(me.yaw), 0, Math.cos(me.yaw)); me.g.position.addScaledVector(fw, me.v * dt);
     // không cho ra xa đường quá 30 m
     if (Math.abs(lat) > 30) { const c = at(me.s); me.g.position.lerp(c, .02); }
-    me.s = nearest(me.g.position, Math.round(me.s));
+    me.s = nearest(me.g.position, me.s);
     if (!inDat) { me.fuel = Math.max(0, me.fuel - D.hao * me.v * dt * (me.back ? 1.15 : 1)); if (off) me.dur = Math.max(0, me.dur - me.v * dt * .06); }
     me.g.rotation.set(0, me.yaw, -me.steer * Math.min(1, me.v / 13) * .32 + (off ? Math.sin(gameT * 30) * .02 : 0));
     if (inDat) { me.ride.root.position.copy(me.g.position).addScaledVector(new THREE.Vector3(-fw.z, 0, fw.x), -.7); me.ride.root.rotation.y = me.yaw; me.ride.walk = me.v > .2 ? 1 : 0;
@@ -309,7 +317,7 @@ export async function playRoad(D, { auto = false } = {}) {
     crew.forEach((c, i) => {
       if (!i) return;
       const chat = talking && c.ride.id === 'khai' && me.st === 'lai' && me.v > 3;
-      const tgt = chat ? me.s - 1.5 : me.s - 8 * i, wantLat = chat ? Math.max(-2.6, Math.min(2.6, (me.g.position.x - P[Math.round(me.s)].x) * Nr[Math.round(me.s)].x + (me.g.position.z - P[Math.round(me.s)].z) * Nr[Math.round(me.s)].z + 2)) : (i % 2 ? 1.2 : -1.2);
+      const tgt = chat ? me.s - 1.5 : me.s - 8 * i, wantLat = chat ? Math.max(-2.6, Math.min(2.6, latOf(me.g.position, me.s) + 2)) : (i % 2 ? 1.2 : -1.2);
       const want = Math.max(0, Math.min(15, (me.st === 'lai' ? me.v : 0) + (tgt - c.s) * .8));
       c.v += Math.sign(want - c.v) * Math.min(Math.abs(want - c.v), 5 * dt); c.s = Math.min(c.s + c.v * dt, chat ? me.s + 2 : me.s - 3.5 - (i - 1) * 2);
       c.lat += (wantLat - c.lat) * Math.min(1, dt * 1.5);
