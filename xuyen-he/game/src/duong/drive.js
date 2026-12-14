@@ -224,6 +224,10 @@ export async function playRoad(D, { auto = false } = {}) {
   const held = new Set(); const keys = { ax: 0, az: 0, run: false, down: (k) => { held.add(k); onKey(k); }, up: (k) => held.delete(k) };
   addEventListener('keydown', (e) => { if (e.repeat) return; if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); keys.down(e.code); if (e.key === '+' || e.key === '=') zoom = Math.max(.6, zoom - .1); if (e.key === '-') zoom = Math.min(1.6, zoom + .1); });
   addEventListener('keyup', (e) => keys.up(e.code));
+  // góc camera để so sánh: C xoay vòng
+  const CAMS = ['Sau lưng, hơi cao', 'Cao xa kiểu điện ảnh', 'Bên hông (song song)'];
+  let camMode = +(new URLSearchParams(location.search).get('cam') || 0) % CAMS.length;
+  const camLab = el('div', 'position:fixed;left:10px;bottom:10px;z-index:30;font:12px system-ui;color:#fff;background:#0008;padding:4px 8px;border-radius:6px;cursor:pointer', '🎥 ' + CAMS[camMode] + ' · C đổi góc'); camLab.onclick = () => onKey('KeyC');
   let zoom = 1, prompt = null;   // prompt: { k, t, fn } – việc đang chờ bấm phím
   const ask = (k, t, fn) => { prompt = { k, t, fn }; hint(t); };
   function onKey(k) {
@@ -232,6 +236,7 @@ export async function playRoad(D, { auto = false } = {}) {
     if (k === 'KeyE' && me.st === 'lai' && me.v < 1 && (me.flat || me.fuel <= 0)) dismount();
     else if (k === 'KeyE' && me.st === 'dat' && me.fuel > 0 && !busy) mount();
     if (k === 'KeyQ' && me.st === 'tram') swapPillion();
+    if (k === 'KeyC') { camMode = (camMode + 1) % CAMS.length; camLab.textContent = '🎥 ' + CAMS[camMode] + ' · C đổi góc'; }
   }
   if (matchMedia('(pointer:coarse)').matches || /[?&]touch/.test(location.search)) {
     const { makeTouch } = await import('../ui.js');
@@ -363,10 +368,19 @@ export async function playRoad(D, { auto = false } = {}) {
     physics(dt); convoy(dt); if (!done) events();
     for (const a of actors) a.update(dt);
     for (const c of crew) c.ride.pose = c === me ? me.ride.pose : (c.v < .3 ? 'lai' : 'lai');
-    // camera sau lưng, hơi cao
+    // camera: 0 sau lưng hơi cao · 1 cao xa điện ảnh · 2 bên hông song song
     const fy = me.st === 'tram' ? yawAt(tramS) - Math.PI / 2 : me.yaw; fw.set(Math.sin(fy), 0, Math.cos(fy));
-    const base = me.st === 'tram' ? at(tramS, -2.5) : me.g.position;
-    const wantP = base.clone().addScaledVector(fw, -(me.st === 'tram' ? -6 : 6.5) * zoom).add(new THREE.Vector3(0, 3.1 * zoom, 0)), wantL = base.clone().addScaledVector(fw, me.st === 'tram' ? 0 : 6).add(new THREE.Vector3(0, 1, 0));
+    const base = me.st === 'tram' ? at(tramS, -2.5) : me.g.position, up = (h) => new THREE.Vector3(0, h, 0);
+    let wantP, wantL;
+    if (me.st === 'tram' || camMode === 0) {
+      wantP = base.clone().addScaledVector(fw, -(me.st === 'tram' ? -6 : 6.5) * zoom).add(up(3.1 * zoom)); wantL = base.clone().addScaledVector(fw, me.st === 'tram' ? 0 : 6).add(up(1));
+    } else {
+      // tâm đoàn xe, đi theo hướng đường (không theo tay lái) cho êm
+      const sc = (me.s + crew[crew.length - 1].s) / 2, ry = yawAt(sc), rf = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry)), rn = new THREE.Vector3(-rf.z, 0, rf.x);
+      const mid = at(sc).lerp(me.g.position, .35);
+      if (camMode === 1) { const tail = at(crew[crew.length - 1].s); wantP = tail.addScaledVector(rf, -12 * zoom).addScaledVector(rn, 5).add(up(10 * zoom)); wantL = at(sc).lerp(me.g.position, .6).add(up(-1.5)); }
+      else { wantP = mid.clone().addScaledVector(rn, -15 * zoom).addScaledVector(rf, -1).add(up(2.4 * zoom)); wantL = mid.clone().add(up(-.3)); }
+    }
     if (!cam.init) { cam.p.copy(wantP); cam.l.copy(wantL); cam.init = 1; }
     cam.p.lerp(wantP, 1 - Math.exp(-dt * 3.5)); cam.l.lerp(wantL, 1 - Math.exp(-dt * 6));
     camera.position.copy(cam.p); camera.lookAt(cam.l);
