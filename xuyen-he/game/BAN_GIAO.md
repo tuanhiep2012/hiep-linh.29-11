@@ -1,11 +1,13 @@
 # Bàn giao – mã game Bá Vương Xuyên Hè
 
-## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · bản thử cắt cảnh "Rời phố"
+## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · cắt cảnh "Rời phố" · lái xe Đường 1
 Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư mục `xuyen-he/game/`). Không cần cài gì; Three.js r187 nằm trong `lib/`.
 
 | File | Việc |
 |---|---|
-| `src/boot.js` | điểm vào: `?canh=<khoá>` chạy cắt cảnh, còn lại vào trận; `&auto=1` cho bot |
+| `src/boot.js` | điểm vào: `?canh=<khoá>` cắt cảnh, `?duong=<khoá>` lái quãng đường, còn lại vào trận; `&auto=1` cho bot |
+| `src/duong/drive.js` | máy chạy quãng đường: dựng đường từ tim đường + đồng lúa, xe Phong (ga/phanh/lái/phanh tay, xăng, độ bền, ra lề), đoàn xe bám hàng dọc, thủng săm → dắt bộ → vá, hết xăng → dắt tới trạm, trò chuyện không chặn tay lái (có lựa chọn 1/2), trạm dừng (minigame nhịp, đổi người ngồi sau Q), HUD đồng hồ kim, thanh tiến độ có mốc |
+| `src/duong/*.js` | **mỗi quãng 1 file dữ liệu**: tim đường, đoàn xe, xăng/hao, mốc theo %, thoại; đăng ký ở `src/duong/index.js` |
 | `src/main.js` | vòng lặp, điều khiển phím + cảm ứng, đợt lính, camera, chiêu đôi (U), âm thanh tổng hợp, móc `window.__xh` |
 | `src/fighter.js` | lớp `Fighter`: mô hình tranh vẽ, trạng thái (idle, atk, hit, down, getup, block, dodge, grab, grabbed, thrown, spin, charge, cheer, out), tư thế nội suy mượt |
 | `src/combat.js` | luật đánh GDD §4: công thức sát thương, đỡ / đỡ đẹp phản đòn, combo xen kẽ (đòn 5 +20%), túm–ném–gối, đẩy vào vật (+50% + ngã 2 giây), đá đổ bảng (40 sát thương), Lốc Xoáy, Song Sơn, Ăn ý |
@@ -42,6 +44,9 @@ Người nói `> **Tên:**` tự khớp nhân vật theo tên trong `chars-data.
 
 Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh: thêm 1 hàm vào `BO` trong `bo-canh.js`.
 
+## Viết quãng đường (không sửa mã)
+Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `noi` (trò chuyện, id trong `noi`), `vat` (pano, xe chậm lại 6 giây), `cau` (sông + cầu + biển), `thung_sam` (`va`: chỗ vá), `tram` (quán, việc vặt, tiếp tế xăng), `co` (dây cờ). Lựa chọn: dòng `? câu Phong | Tên: câu đáp | TT +1`. Câu thêm cho bản thử đánh `[thử]` (không hiện trong game).
+
 ## Thêm đồng đội mới
 1. Thêm vào `HEROES` trong `data.js`: `st`, `look`, `lines`, `combo: { id, n, d }`.
 2. Nếu có tài riêng: thêm nhánh nhỏ theo `f.key` trong `aiMate` (như Khải nhắm chỗ đông, Khoa đánh lính đã ngã).
@@ -50,9 +55,11 @@ Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh
 ## Bot thử
 `npm run check` – soát dữ liệu mọi trận + bot đánh từng trận, in 1 dòng/trận. `node test/bot.cjs <khoá> <thư mục ảnh>` – chạy 1 trận có log và ảnh. Bot vào trận, bật bất tử, đánh hết 3 đợt, thử túm–ném, đá đổ bảng, chiêu đôi, Nộ; in trạng thái, ảnh `xh_fight.png`, `xh_cut.png`, `xh_end.png` và lỗi console.
 
+`node test/duong.cjs <khoá> <thư mục ảnh>` – bot lái hết quãng (tự bám đường, xử lý vá xe, trạm, minigame).
+
 `node test/canh.cjs <khoá> <thư mục ảnh>` – chạy 1 cảnh nhanh x6, chụp mỗi người nói + lúc hiện chữ.
 
 `window.__xh`: `start()`, `skipIntro()`, `snap()`, `keys.down(code)` / `keys.up(code)`, `fill()` (đầy Nộ + Ăn ý), `god()`.
 
 ## Chưa làm (các bản thử sau)
-Lái xe + đoàn xe, lưu game, hồi tưởng (lọc vàng), ảnh mặt chụp từ mô hình cho hộp thoại, đo 200 người trên điện thoại, đồng đội Mai / Vy.
+Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh mặt chụp từ mô hình cho hộp thoại, đo 200 người trên điện thoại, đồng đội Mai / Vy.

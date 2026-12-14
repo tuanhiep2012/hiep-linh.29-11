@@ -23,7 +23,7 @@ export async function loadChars(base = './src/render/chars-data.js') {
 }
 
 /* ---------- diễn viên ---------- */
-const POSE = {
+export const POSE = {
   dung: { a0: [-.1, 0, -.12], a1: [-.1, 0, .12], a0l: -.2, a1l: -.2, l0: 0, l1: 0, l0k: 0, l1k: 0, bx: 0 },
   vay: { a0: [-.1, 0, -.12], a0l: -.2, a1: [-.4, 0, 2.6], a1l: -.6, l0: 0, l1: 0, l0k: 0, l1k: 0, bx: 0, wave: 1 },
   khoanh: { a0: [-.5, 0, .5], a1: [-.5, 0, -.5], a0l: -1.9, a1l: -1.9, l0: 0, l1: 0, l0k: 0, l1k: 0, bx: -.05 },
@@ -31,9 +31,10 @@ const POSE = {
   ngoi: { a0: [-.4, 0, -.1], a1: [-.9, 0, .3], a0l: -1.3, a1l: -2.2, l0: -1.5, l1: -1.4, l0k: 1.5, l1k: 1.5, bx: .1, py: -.5 },
   lai: { a0: [-1.15, 0, -.2], a1: [-1.15, 0, .2], a0l: -.35, a1l: -.35, l0: -1.35, l1: -1.35, l0k: 1.6, l1k: 1.6, bx: .32 },
   cuoi: { a0: [-.1, 0, -.12], a1: [-.1, 0, .12], a0l: -.2, a1l: -.2, l0: 0, l1: 0, l0k: 0, l1k: 0, bx: -.12, laugh: 1 },
+  dat: { a0: [-1.0, 0, .15], a1: [-1.0, 0, -.15], a0l: -.5, a1l: -.5, l0: 0, l1: 0, l0k: 0, l1k: 0, bx: .2, keepArms: 1 },
   dap: { a0: [-1.15, 0, -.2], a1: [-1.15, 0, .2], a0l: -.35, a1l: -.35, l0: -1.35, l1: -.2, l0k: 1.6, l1k: .2, bx: .32, kick: 1 },
 };
-class Actor {
+export class Actor {
   constructor(id, C, scene) {
     this.id = id; this.c = C; this.name = C.n; this.root = new THREE.Group(); scene.add(this.root);
     this.rig = buildPaint(C.look); this.root.add(this.rig.g);
@@ -41,7 +42,7 @@ class Actor {
   }
   update(dt) {
     this.t += dt; const P = { ...POSE[this.pose] }, r = this.rig;
-    if (this.walk > .05) { const w = Math.sin(this.t * 9); Object.assign(P, { a0: [w * .7, 0, -.12], a1: [-w * .7, 0, .12], a0l: -.5, a1l: -.5, l0: -w * .8, l1: w * .8, l0k: Math.max(0, w) * 1, l1k: Math.max(0, -w) * 1, bx: .08 }); }
+    if (this.walk > .05) { const w = Math.sin(this.t * 9); if (!P.keepArms) Object.assign(P, { a0: [w * .7, 0, -.12], a1: [-w * .7, 0, .12], a0l: -.5, a1l: -.5 }); Object.assign(P, { l0: -w * .8, l1: w * .8, l0k: Math.max(0, w) * 1, l1k: Math.max(0, -w) * 1, bx: P.keepArms ? .2 : .08 }); }
     if (P.wave) P.a1 = [-.4, 0, 2.5 + Math.sin(this.t * 10) * .35];
     if (P.laugh) P.bx = -.12 + Math.abs(Math.sin(this.t * 12)) * .08;
     if (P.kick) P.l1 = -.2 + Math.max(0, Math.sin(this.t * 14)) * -.9;

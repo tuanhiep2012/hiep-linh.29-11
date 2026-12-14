@@ -11,7 +11,7 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
   const LOAI = [...fs.readFileSync(path.join(ROOT, 'src/world.js'), 'utf8').matchAll(/^  (\w+): \(s, x, z/gm)].map((m) => m[1]);
   const { CANH } = await imp('src/canh/index.js');
   const ids = args.filter((a) => !a.startsWith('--'));
-  const list = ids.length ? ids.filter((i) => TRAN[i] || !CANH[i]) : Object.keys(TRAN), canhs = ids.length ? ids.filter((i) => CANH[i]) : Object.keys(CANH);
+  const list = ids.length ? ids.filter((i) => TRAN[i] || (!CANH[i] && !i.startsWith('duong'))) : Object.keys(TRAN), canhs = ids.length ? ids.filter((i) => CANH[i]) : Object.keys(CANH);
   let fail = 0;
   for (const id of list) {
     const bad = [];
@@ -51,6 +51,24 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     if (noBot) { console.log(`✓ cảnh ${id}: kịch bản ổn`); continue; }
     const r = await require('./canh.cjs').runCanh({ id }), ok = r.done && !r.errs.length;
     console.log(`${ok ? '✓' : '✗'} cảnh ${id}: chạy ${r.steps} bước · ${r.secs}s · lỗi ${r.errs.length}`); if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
+    if (!ok) fail++;
+  }
+  // quãng đường lái xe
+  const { DUONG } = await imp('src/duong/index.js'), PROPS = [...fs.readFileSync(path.join(ROOT, 'src/render/props.js'), 'utf8').matchAll(/^  (\w+)\(/gm)].map((m) => m[1]);
+  const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram'];
+  for (const id of ids.length ? ids.filter((i) => DUONG[i]) : Object.keys(DUONG)) {
+    const D = (await DUONG[id]()).default, bad = [];
+    for (const [k, xe, sau] of D.doan) { if (!ids2.has(k)) bad.push(`đoàn: không có nhân vật "${k}"`); if (!PROPS.includes(xe)) bad.push(`đoàn: không có xe "${xe}"`); if (sau && !ids2.has(sau)) bad.push(`đoàn: không có người ngồi sau "${sau}"`); }
+    for (const m of D.moc) {
+      if (!LOAI_MOC.includes(m.loai)) bad.push(`mốc ${m.at}: loại "${m.loai}" chưa có`);
+      if (m.vat && !PROPS.includes(m.vat)) bad.push(`mốc ${m.at}: không có vật "${m.vat}"`);
+      if (m.loai === 'noi' && !D.noi[m.id]) bad.push(`mốc ${m.at}: không có đoạn nói "${m.id}"`);
+      if (m.at <= 0 || m.at >= 1) bad.push(`mốc ${m.at}: phải trong (0, 1)`);
+    }
+    if (bad.length) { console.log(`✗ đường ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
+    if (noBot) { console.log(`✓ đường ${id}: dữ liệu ổn · ${D.moc.length} mốc`); continue; }
+    const r = await require('./duong.cjs').runDuong({ id }), ok = r.done && !r.errs.length;
+    console.log(`${ok ? '✓' : '✗'} đường ${id}: ${ok ? 'tới đích' : 'chưa tới đích'} · xăng ${r.final?.fuel} · bền ${r.final?.dur} · ${r.secs}s · lỗi ${r.errs.length}`); if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
     if (!ok) fail++;
   }
   process.exit(fail ? 1 : 0);

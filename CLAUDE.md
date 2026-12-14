@@ -38,13 +38,14 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 - **Trận = dữ liệu**: mỗi trận 1 file `src/tran/<khoá>.js` (sân, vật, đội, dân, cổng, đợt lính), đăng ký 1 dòng ở `src/tran/index.js`, mở bằng `index.html?tran=<khoá>`. Thêm trận **không sửa mã**; loại vật mới thêm vào `VAT` trong `src/world.js`; nhân vật mới thêm vào `HEROES` trong `src/data.js`.
 - **Kiểm tra: `cd xuyen-he/game && npm run check`** (soát dữ liệu trận + kịch bản cảnh, bot đánh mỗi trận và chạy mỗi cảnh, 1 dòng/mục). `npm run check -- --no-bot` chỉ soát dữ liệu (vài giây). Ảnh để xem: `node test/bot.cjs <khoá> <thư mục ảnh>`.
 - **Cắt cảnh = kịch bản**: mỗi cảnh 1 file `src/canh/<khoá>.js`, thoại chép gần nguyên văn từ `THOAI.md` + lệnh `@` (bảng lệnh trong `BAN_GIAO.md`), đăng ký ở `src/canh/index.js`, mở bằng `index.html?canh=<khoá>`.
+- **Lái xe = dữ liệu**: mỗi quãng 1 file `src/duong/<khoá>.js` (tim đường, đoàn xe, mốc: nói/vật/cầu/cờ/thủng săm/trạm), đăng ký ở `src/duong/index.js`, mở bằng `index.html?duong=<khoá>`; động cơ ở `src/duong/drive.js`.
 - `src/render/painted.js`, `lowpoly.js`, `chars-data.js` (từ `thiet-ke/nhan-vat/`), `props.js` (từ `thiet-ke/vat-dung/`) là bản sao – sửa ở gốc rồi chép sang.
 
 ## Artifact (đăng bằng `publish_files`, republish cần `base_version` mới nhất – lấy bằng `get_artifact`)
 | Artifact | Slug | File |
 |---|---|---|
 | Bản thử đánh nhau (**public**: `shared_live:"public"`, `artifact_title:"Bá Vương Xuyên Hè — Bản thử đánh nhau"`) | 608470ad-802b-46ec-8ad8-1a9113854076 | toàn bộ `xuyen-he/game/` trừ `test/`, `BAN_GIAO.md`, `package.json` (gồm cả `src/canh/`) |
-| Bản thử mới nhất (riêng tư, cùng file với bản công khai) | 0b8bb90b-2cd9-4b48-a77a-947287973143 | như dòng trên |
+| Bản thử mới nhất (**public**: `shared_live:"public"`, `artifact_title:"Bá Vương Xuyên Hè — Bản thử (mới nhất)"`; cùng file với bản trên) | 0b8bb90b-2cd9-4b48-a77a-947287973143 | như dòng trên |
 | Tiến độ | 78d0dfb4-713e-493c-a9e6-1fb83814d184 | `index.html` ← `xuyen-he/tien-do/index.html` |
 | Thoại | eee06963-a390-417b-8178-679b920316eb | `index.html` ← `thiet-ke/thoai.html` |
 | Bản đồ | 476ff579-ff0f-4d1c-971f-ebaa85eda21e | `index.html`, `map-data.js` |
