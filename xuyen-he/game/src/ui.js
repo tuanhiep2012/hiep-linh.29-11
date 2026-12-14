@@ -43,6 +43,8 @@ export function makeUI(G) {
       show();
     },
     buildMates(mates) {
+      const R = mates.find((m) => m.key === G.tran.dem); $('count').classList.toggle('hide', !R); if (R) $('cKn').textContent = R.name;
+      $('tName').textContent = G.tran.ten;
       $('mates').innerHTML = mates.map((m) => `<div class="mate" id="m_${m.key}"><div class="ring"><div class="face" style="background:${m.color}">${m.name[0]}</div></div><div class="bars"><div class="nm">${m.name.toUpperCase()}<span class="key">U</span></div><div class="bar hp"><b></b></div></div></div>`).join('');
       $('meFace').style.background = G.phong.color;
     },
@@ -55,7 +57,7 @@ export function makeUI(G) {
         const r = el.querySelector('.ring'); r.style.setProperty('--p', m.anyi); r.classList.toggle('full', m.anyi >= 100 && m.hp > 0);
         el.querySelector('.bar b').style.transform = `scaleX(${Math.max(0, m.hp / m.maxhp)})`; el.classList.toggle('out', m.hp <= 0);
       }
-      $('cP').textContent = G.stats.kos.phong || 0; $('cK').textContent = G.stats.kos.khai || 0;
+      $('cP').textContent = G.stats.kos[G.phong.key] || 0; $('cK').textContent = G.stats.kos[G.tran.dem] || 0;
       const boss = G.fighters.find((f) => f.tier === 'truong' && f.alive);
       $('boss').classList.toggle('hide', !boss); if (boss) $('bossHp').style.transform = `scaleX(${Math.max(0, boss.hp / boss.maxhp)})`;
       ui.mini();
@@ -71,8 +73,8 @@ export function makeUI(G) {
         const r = f.role === 'player' ? 4 : 2.5; x.beginPath(); x.arc((f.pos.x + A.W) * sx, (f.pos.z + A.D) * sz, r, 0, 7); x.fill();
       }
     },
-    end(win, rows, line) {
-      $('endT').textContent = win ? 'GIỮ ĐƯỢC BÃI!' : 'GỤC RỒI…'; $('endL').textContent = line;
+    end(win, rows, line, ket) {
+      $('endT').textContent = win ? ket.thang : ket.thua; $('endL').textContent = line;
       $('endTb').innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
       $('end').classList.remove('hide'); $('hud').classList.add('hide');
     },

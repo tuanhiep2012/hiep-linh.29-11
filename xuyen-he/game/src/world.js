@@ -1,14 +1,20 @@
-/* Sân đấu: bãi đất sau chợ – nền, tường rào, đồ vật để đẩy vào và bảng quảng cáo đá đổ được. */
+/* Dựng sân đấu từ dữ liệu trận (src/tran/*.js): nền, tường, trời, đồ vật.
+   Thêm loại vật mới: thêm 1 hàm vào VAT (trả về khối va chạm hoặc bảng đổ). */
 import * as THREE from 'three';
-import { ARENA } from './data.js';
 
 const M = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 function box(w, h, d, m, x, y, z, p) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); p.add(o); return o; }
 
-function groundTex() {
+const NEN = { dat: ['#9a8566', '#8a765a', '#a8936f', '#7e6c52', '#b09c78'], betong: ['#9a968e', '#8e8a82', '#a6a29a', '#85817a', '#aeaaa2'], cat: ['#d8c49a', '#cdb88c', '#e0cda6', '#c4ae80', '#e6d4ae'] };
+const TROI = {
+  chieu: { bg: '#e8c89a', hemi: ['#fff2dc', '#6a5a48', 1.3], sun: ['#ffe2b8', 2.2] },
+  trua: { bg: '#bcd8e8', hemi: ['#ffffff', '#7a6a58', 1.5], sun: ['#fff8ee', 2.6] },
+  dem: { bg: '#1c2238', hemi: ['#7a88b8', '#2a2430', .8], sun: ['#ffcf8a', 1.2] },
+};
+function groundTex(c5) {
   const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
-  x.fillStyle = '#9a8566'; x.fillRect(0, 0, 64, 64);
-  for (let i = 0; i < 260; i++) { x.fillStyle = ['#8a765a', '#a8936f', '#7e6c52', '#b09c78'][i % 4]; x.fillRect((i * 37) % 64, (i * 23 + (i >> 3) * 7) % 64, 2 + (i % 3), 2); }
+  x.fillStyle = c5[0]; x.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 260; i++) { x.fillStyle = c5[1 + (i % 4)]; x.fillRect((i * 37) % 64, (i * 23 + (i >> 3) * 7) % 64, 2 + (i % 3), 2); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 8); t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function signTex() {
@@ -19,56 +25,58 @@ function signTex() {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-export function buildWorld(scene) {
-  const W = ARENA.w / 2, D = ARENA.d / 2;
-  const solids = [];      // vật cứng: {x,z,hw,hd} – đẩy vào bị x1.5 sát thương + ngã 2 giây
-  const props = [];       // vật đá đổ được
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(ARENA.w + 30, ARENA.d + 30), new THREE.MeshStandardMaterial({ map: groundTex(), roughness: 1 }));
+let kiotN = 0;
+// mỗi loại: (scene, x, z, quay) → { hw, hd, o } (vật cứng) hoặc { bang } (đá đổ)
+const VAT = {
+  phuy: (s, x, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 10), M('#3a5a8a', .5)); o.position.set(x, .55, z); s.add(o); return { o, hw: .42, hd: .42 }; },
+  phuy_do: (s, x, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 10), M('#8a3a2a', .5)); o.position.set(x, .55, z); s.add(o); return { o, hw: .42, hd: .42 }; },
+  xi_mang: (s, x, z) => ({ o: box(2.2, .9, 1.2, M('#cfc8bb'), x, .45, z, s), hw: 1.1, hd: .6 }),
+  thung_go: (s, x, z) => ({ o: box(1.2, 1, 1.2, M('#8a6a4a'), x, .5, z, s), hw: .6, hd: .6 }),
+  cot_dien: (s, x, z) => {
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, 7, 8), M('#9a968e')); o.position.set(x, 3.5, z); s.add(o);
+    box(1.6, .1, .1, M('#6a665e'), x, 6.6, z, s); return { o, hw: .25, hd: .25 };
+  },
+  kiot: (s, x, z) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g);
+    box(2.4, 2.4, 2.6, M('#b8a88a'), -.4, 1.2, 0, g); box(1.6, .1, 2.8, M(['#c8141d', '#f2ede0', '#2f6e9e'][kiotN++ % 3]), .9, 2.6, 0, g);
+    return { o: g, hw: 1.2, hd: 1.3, x: x - .4 };
+  },
+  // bảng quảng cáo Đất Vàng trên giàn – đá vào chân để đổ về phía trước
+  bang: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g);
+    const piv = new THREE.Group(); g.add(piv); const leg = M('#5a5048', .5);
+    for (const k of [-1, 1]) box(.12, 3.2, .12, leg, k * 1.3, 1.6, 0, piv);
+    box(2.9, .1, .1, leg, 0, 1.1, 0, piv);
+    const dk = M('#141218'), face = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.2, .08), [dk, dk, dk, dk, new THREE.MeshStandardMaterial({ map: signTex(), roughness: .7 }), M('#2a2a2e')]);
+    face.position.set(0, 2.8, 0); piv.add(face);
+    return { bang: { g, piv, x, z, ry, fallen: 0, t: 0, dir: 1 } };
+  },
+};
+export const LOAI_VAT = Object.keys(VAT);
+
+export function buildWorld(scene, T) {
+  const S = T.san, W = S.w / 2, D = S.d / 2;
+  const solids = [], props = [];
+  kiotN = 0;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(S.w + 30, S.d + 30), new THREE.MeshStandardMaterial({ map: groundTex(NEN[S.nen] || NEN.dat), roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-  // tường rào tôn + gạch quanh bãi
-  const brick = M('#8a5a40'), ton = M('#6a7a80', .6), tonD = M('#55636a', .6);
   // tường xa: gạch + tôn; tường gần camera chỉ là bờ gạch thấp để không che người
-  box(ARENA.w + 1, 1.6, .4, brick, 0, .8, -(D + .2), scene);
-  for (let i = -W; i < W; i += 2) box(1.9, 1.2, .08, (i / 2) % 2 ? ton : tonD, i + 1, 2.2, -(D + .2), scene);
-  box(ARENA.w + 1, .45, .4, brick, 0, .22, D + .2, scene);
-  for (const s of [-1, 1]) {
-    box(.4, 1.6, ARENA.d + 1, brick, s * (W + .2), .8, 0, scene);
+  const brick = M('#8a5a40'), ton = M('#6a7a80', .6), tonD = M('#55636a', .6);
+  box(S.w + 1, 1.6, .4, brick, 0, .8, -(D + .2), scene);
+  if (S.tuong === 'ton') for (let i = -W; i < W; i += 2) box(1.9, 1.2, .08, (i / 2) % 2 ? ton : tonD, i + 1, 2.2, -(D + .2), scene);
+  box(S.w + 1, .45, .4, brick, 0, .22, D + .2, scene);
+  for (const s of [-1, 1]) box(.4, 1.6, S.d + 1, brick, s * (W + .2), .8, 0, scene);
+
+  for (const [loai, x, z, ry] of T.vat) {
+    const r = VAT[loai](scene, x, z, ry);
+    if (r.bang) props.push(r.bang); else solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o });
   }
-  // dãy ki-ốt phe mình (bên trái) – dân đứng giữ ở đây
-  const kiot = new THREE.Group(); kiot.position.set(-W + 2, 0, 0); scene.add(kiot);
-  const awn = [M('#c8141d'), M('#f2ede0'), M('#2f6e9e')];
-  for (let i = 0; i < 3; i++) { box(2.4, 2.4, 2.6, M('#b8a88a'), -.4, 1.2, -5 + i * 5, kiot); box(.2, .1, 2.8, awn[i], .9, 2.6, -5 + i * 5, kiot).scale.set(8, 1, 1); }
 
-  // vật cứng để đẩy địch vào
-  const drum = M('#3a5a8a', .5), drumR = M('#8a3a2a', .5), cem = M('#cfc8bb'), wood = M('#8a6a4a');
-  const addSolid = (o, hw, hd) => { solids.push({ x: o.position.x, z: o.position.z, hw, hd, o }); return o; };
-  const drumAt = (x, z, m) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 10), m); o.position.set(x, .55, z); scene.add(o); addSolid(o, .42, .42); };
-  drumAt(4, -6, drum); drumAt(4.9, -6.3, drumR); drumAt(-3, 7, drum); drumAt(9, 5, drumR); drumAt(9.6, 5.7, drum);
-  // chồng bao xi măng, cột điện
-  addSolid(box(2.2, .9, 1.2, cem, -6, .45, -7, scene), 1.1, .6);
-  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, 7, 8), M('#9a968e')); pole.position.set(2, 3.5, 7.5); scene.add(pole); addSolid(pole, .25, .25);
-  box(1.6, .1, .1, M('#6a665e'), 2, 6.6, 7.5, scene);
-  addSolid(box(1.2, 1, 1.2, wood, 11, .5, -8, scene), .6, .6);
-
-  // bảng quảng cáo Đất Vàng trên giàn – đá vào chân giàn để đổ về phía trước
-  const mkSign = (x, z, ry) => {
-    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
-    const piv = new THREE.Group(); g.add(piv);
-    const leg = M('#5a5048', .5);
-    for (const s of [-1, 1]) box(.12, 3.2, .12, leg, s * 1.3, 1.6, 0, piv);
-    box(2.9, .1, .1, leg, 0, 1.1, 0, piv);
-    const face = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.2, .08), [M('#141218'), M('#141218'), M('#141218'), M('#141218'), new THREE.MeshStandardMaterial({ map: signTex(), roughness: .7 }), M('#2a2a2e')]);
-    face.position.set(0, 2.8, 0); piv.add(face);
-    const p = { g, piv, x, z, ry, fallen: 0, t: 0, dir: 1, hit: false };
-    props.push(p); return p;
-  };
-  mkSign(-1, -9.5, 0); mkSign(6, 1.5, Math.PI / 2); mkSign(-8, 4.5, 0);
-
-  // đèn: nắng chiều
-  scene.add(new THREE.HemisphereLight('#fff2dc', '#6a5a48', 1.3));
-  const sun = new THREE.DirectionalLight('#ffe2b8', 2.2); sun.position.set(-10, 18, 8); scene.add(sun);
+  const L = TROI[S.troi] || TROI.chieu;
+  scene.add(new THREE.HemisphereLight(...L.hemi));
+  const sun = new THREE.DirectionalLight(...L.sun); sun.position.set(-10, 18, 8); scene.add(sun);
   sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 16, bottom: -16, far: 50 });
-  scene.background = new THREE.Color('#e8c89a'); scene.fog = new THREE.Fog('#e8c89a', 30, 60);
+  scene.background = new THREE.Color(L.bg); scene.fog = new THREE.Fog(L.bg, 30, 60);
   return { solids, props, sun, W, D };
 }

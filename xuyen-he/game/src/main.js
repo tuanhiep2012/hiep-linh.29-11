@@ -1,6 +1,7 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
 import * as THREE from 'three';
-import { HEROES, TIERS, WAVES, ARENA, linhLook, danLook } from './data.js';
+import { HEROES, TIERS, linhLook, danLook } from './data.js';
+import { TRAN, MAC_DINH } from './tran/index.js';
 import { Fighter, angDiff } from './fighter.js';
 import { combatAPI } from './combat.js';
 import { aiEnemy, aiMate, aiCrowd } from './ai.js';
@@ -14,7 +15,9 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, .1, 120);
 const G = { scene, camera, fighters: [], mates: [], time: 0, stats: null, state: 'menu', zoom: 1, q: 1 };
-G.world = buildWorld(scene);
+const tranId = new URLSearchParams(location.search).get('tran') || MAC_DINH;
+const T = G.tran = (await (TRAN[tranId] || TRAN[MAC_DINH])()).default;
+G.world = buildWorld(scene, T);
 combatAPI(G);
 const ui = makeUI(G);
 Object.assign(G, { pop: ui.pop, banner: ui.banner });
@@ -77,27 +80,27 @@ function reset() {
   G.fighters = []; G.time = 0; rngS = 7; wave = -1; waveT = 0; endT = 0; ended = false; sayT = -99;
   G.stats = { kos: {}, maxCombo: 0, combos: 0, t0: 0 };
   for (const s of G.world.props) { s.fallen = 0; s.piv.rotation.x = 0; }
-  G.phong = hero('phong', 'player', -4, 0);
-  G.mates = [hero('khai', 'mate', -5, 2.2), hero('khoa', 'mate', -6.2, -1.6)];
-  const W = ARENA.w / 2; [[-W + 4.6, -6], [-W + 4.6, -2], [-W + 4.6, 2], [-W + 4.6, 6]].forEach(([x, z], i) => crowd(i, x, z));
+  const [p0, ...ds] = T.doi;
+  G.phong = hero(p0[0], 'player', p0[1], p0[2]);
+  G.mates = ds.map(([k, x, z]) => hero(k, 'mate', x, z));
+  (T.dan || []).forEach(([x, z], i) => crowd(i, x, z));
   ui.buildMates(G.mates);
 }
 function spawnWave(i) {
-  wave = i; const w = WAVES[i], W = ARENA.w / 2, D = ARENA.d / 2;
-  const list = [...Array(w.linh).fill('linh'), ...Array(w.kha).fill('kha'), ...Array(w.truong).fill('truong')];
+  wave = i; const w = T.dot[i];
+  const list = ['linh', 'kha', 'truong'].flatMap((t) => Array(w[t] || 0).fill(t));
   list.forEach((t, k) => {
-    const gate = k % 3; // cổng phải, góc trên, góc dưới
-    const [x, z] = gate === 0 ? [W - 1.5 - (k % 2), -4 + (k * 1.7) % 8] : gate === 1 ? [W - 4 - k % 4, -D + 1.5] : [W - 4 - k % 4, D - 1.5];
-    const f = enemy(t, x, z); f.invul = .8;
+    const [gx, gz] = T.cong[k % T.cong.length], r = Math.floor(k / T.cong.length);   // lần lượt qua các cổng, xếp lùi dần
+    const f = enemy(t, gx - Math.sign(gx) * r * .9, gz + (r % 2 ? .8 : -.8) * Math.min(r, 1)); f.invul = .8;
   });
   $('tWave').textContent = w.line; ui.banner(w.line.toUpperCase(), '#ffcf4a');
 }
 G.crowdAt = (e) => G.fighters.filter((o) => o.side === 'dich' && o.alive && o.dist(e) < 3).length;
 G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setTimeout(() => finish(false), 1600); };
 function finish(win) {
-  G.state = 'end'; const S = G.stats, kp = S.kos.phong || 0, kk = S.kos.khai || 0, t = G.time - S.t0;
-  const line = win ? (kp >= kk ? `Khải: "Tao… chỉ trượt chân thôi…"  ·  Phong: "Một."` : `Khải: "Đếm đi, hôm nay tao hạ nhiều hơn."`) : `Phong: "${HEROES.phong.lines.guc}"`;
-  ui.end(win, [['Phong hạ', kp], ['Khải hạ', kk], ['Khoa hạ', S.kos.khoa || 0], ['Dân phố hạ', S.kos.khac || 0], ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], line);
+  G.state = 'end'; const S = G.stats, P = HEROES[G.phong.key], R = HEROES[T.dem], kp = S.kos[G.phong.key] || 0, kk = S.kos[T.dem] || 0, t = G.time - S.t0;
+  const line = !win ? `${P.n}: "${P.lines.guc}"` : !R ? `${P.n}: "${P.lines.ha}"` : kp >= kk ? `${R.n}: "${R.lines.guc}"  ·  ${P.n}: "${P.lines.ha}"` : `${R.n}: "${R.lines.ra}"`;
+  ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ['Dân phố hạ', S.kos.khac || 0], ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], line, T.ket);
 }
 
 /* ---------- điều khiển ---------- */
@@ -236,7 +239,7 @@ function step(dt) {
       const left = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0).length;
       if (left === 0 && !ended) {
         waveT += dt;
-        if (waveT > 1.6) { waveT = 0; if (wave < WAVES.length - 1) spawnWave(wave + 1); else { ended = true; ui.banner('GIỮ ĐƯỢC BÃI!', '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer'); setTimeout(() => finish(true), 1800); } }
+        if (waveT > 1.6) { waveT = 0; if (wave < T.dot.length - 1) spawnWave(wave + 1); else { ended = true; ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer'); setTimeout(() => finish(true), 1800); } }
       }
       ui.hud();
     }
@@ -251,12 +254,7 @@ function start() {
   if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* không có tiếng */ }
   ['menu', 'end', 'pause'].forEach((id) => $(id).classList.add('hide'));
   reset(); G.state = 'intro'; camT.copy(G.phong.pos);
-  const H = HEROES, P = G.phong, [K, O] = G.mates;
-  ui.intro([
-    { n: 'Phong', nick: '"Bá Vương"', line: H.phong.lines.ra, focus: () => { camFocus.f = P; } },
-    { n: 'Khải', nick: '"Phù Sa"', line: H.khai.lines.ra, focus: () => { camFocus.f = K; } },
-    { n: 'Khoa', nick: '"Kính"', line: H.khoa.lines.ra, focus: () => { camFocus.f = O; } },
-  ], () => { camFocus.f = null; G.state = 'play'; G.stats.t0 = G.time; $('hud').classList.remove('hide'); spawnWave(0); });
+  ui.intro([G.phong, ...G.mates].map((f) => { const H = HEROES[f.key]; return { n: H.n, nick: `"${H.nick}"`, line: H.lines.ra, focus: () => { camFocus.f = f; } }; }), () => { camFocus.f = null; G.state = 'play'; G.stats.t0 = G.time; $('hud').classList.remove('hide'); spawnWave(0); });
 }
 function togglePause() {
   if (G.state === 'play') { G.state = 'pause'; $('pause').classList.remove('hide'); }

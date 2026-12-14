@@ -65,11 +65,4 @@ export const MOVES = {
   e: { dmg: 10, wind: 0, act: .1, rec: .4, range: 1.3, arc: 1.0, push: .8, kind: 'p' },   // địch đấm (wind theo bậc)
   eh: { dmg: 18, wind: 0, act: .12, rec: .6, range: 1.6, arc: 1.2, push: 3.5, kind: 'k', down: true, guardBreak: true },
 };
-
-export const ARENA = { name: 'Bãi đất sau chợ', w: 34, d: 26 };
-// 20 lính chia 3 đợt
-export const WAVES = [
-  { linh: 6, kha: 0, truong: 0, line: 'Đợt 1/3' },
-  { linh: 6, kha: 2, truong: 0, line: 'Đợt 2/3' },
-  { linh: 4, kha: 1, truong: 1, line: 'Đợt cuối' },
-];
+// Sân, đồ vật, đợt lính: xem src/tran/*.js
