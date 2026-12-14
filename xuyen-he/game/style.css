@@ -121,3 +121,18 @@ body.touch #help { display: none; }
   #mini { width: 96px; height: 74px; }
   #title { top: 112px; left: auto; right: 12px; transform: none; text-align: right; }
 }
+
+/* cắt cảnh */
+#toCanh, #canhMenu { width: 100%; margin-top: 8px; }
+#canhUI { position: fixed; inset: 0; pointer-events: none; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 1; }
+#cTitle { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-size: clamp(34px, 8vw, 84px); font-weight: 900; letter-spacing: .08em; color: #f2ede0; text-shadow: 0 5px 0 #c8141d, 0 0 30px #0008; opacity: 0; transition: opacity 1.2s, transform 1.2s; transform: scale(1.1); }
+#cTitle.on { opacity: 1; transform: none; }
+#skip { position: absolute; right: 14px; top: 12px; pointer-events: auto; background: #141218aa; border-color: #f2ede088; font-size: 13px; }
+#dlg { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(860px, 94vw); min-height: 96px; display: flex; gap: 14px; align-items: center; background: #141218dd; border: 2px solid #f2ede044; border-radius: 10px; padding: 12px 16px; pointer-events: auto; cursor: pointer; }
+#dlg .face { width: 64px; height: 64px; font-size: 28px; }
+#dlg .tx { flex: 1; }
+#dlg .nm { font-size: 15px; color: #ffcf4a; }
+#dlg .nm i { color: #f2ede0aa; font-weight: 600; text-transform: none; letter-spacing: 0; }
+#dText { font-size: clamp(16px, 2.4vw, 20px); line-height: 1.4; margin-top: 4px; min-height: 2.8em; }
+#dlg .nx { align-self: flex-end; font-size: 12px; opacity: .6; animation: glow .5s infinite alternate; }

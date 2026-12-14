@@ -1,6 +1,7 @@
-// Kiểm tra nhanh: npm run check [khoá trận …] [--no-bot]
+// Kiểm tra nhanh: npm run check [khoá trận/cảnh …] [--no-bot]
 // 1) soát dữ liệu từng trận (nhân vật có thật, loại vật có thật, toạ độ trong sân, đợt lính hợp lệ)
-// 2) cho bot đánh thử từng trận. In mỗi trận 1 dòng; chỉ in chi tiết khi có lỗi.
+// 2) soát kịch bản cắt cảnh (lệnh có thật, người nói / diễn viên có trong chars-data)
+// 3) cho bot đánh thử từng trận, chạy từng cảnh. In mỗi trận 1 dòng; chỉ in chi tiết khi có lỗi.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), args = process.argv.slice(2), noBot = args.includes('--no-bot');
 const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href);
@@ -8,7 +9,9 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
 (async () => {
   const { TRAN } = await imp('src/tran/index.js'), { HEROES, TIERS } = await imp('src/data.js');
   const LOAI = [...fs.readFileSync(path.join(ROOT, 'src/world.js'), 'utf8').matchAll(/^  (\w+): \(s, x, z/gm)].map((m) => m[1]);
-  const ids = args.filter((a) => !a.startsWith('--')); const list = ids.length ? ids : Object.keys(TRAN);
+  const { CANH } = await imp('src/canh/index.js');
+  const ids = args.filter((a) => !a.startsWith('--'));
+  const list = ids.length ? ids.filter((i) => TRAN[i] || !CANH[i]) : Object.keys(TRAN), canhs = ids.length ? ids.filter((i) => CANH[i]) : Object.keys(CANH);
   let fail = 0;
   for (const id of list) {
     const bad = [];
@@ -29,6 +32,25 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     const ok = !r.errs.length && F.state === 'end' && F.enemies.alive === 0 && !miss.length;
     console.log(`${ok ? '✓' : '✗'} ${id}: hạ ${F.enemies.total - F.enemies.alive}/${tong} · ${F.time}s trong game · ${r.secs}s chạy · lỗi ${r.errs.length}` + (miss.length ? ` · chưa thử được: ${miss.join(', ')}` : ''));
     if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
+    if (!ok) fail++;
+  }
+  // cắt cảnh
+  const play = fs.readFileSync(path.join(ROOT, 'src/canh/play.js'), 'utf8'), LENH = [...play.matchAll(/^    (\w+): \(/gm)].map((m) => m[1]);
+  const CH = new Function(fs.readFileSync(path.join(ROOT, 'src/render/chars-data.js'), 'utf8') + ';return CHARS;')();
+  const ids2 = new Set(CH.map((c) => c.id)), names = new Set(CH.map((c) => c.n));
+  const { BO } = { BO: [...fs.readFileSync(path.join(ROOT, 'src/canh/bo-canh.js'), 'utf8').matchAll(/^  (\w+)\(scene\)/gm)].map((m) => m[1]) };
+  for (const id of canhs) {
+    const C = (await CANH[id]()).default, bad = [];
+    if (!BO.includes(C.bo)) bad.push(`bộ cảnh "${C.bo}" chưa có (có: ${BO.join(', ')})`);
+    C.kich.split('\n').forEach((l, i) => {
+      l = l.trim();
+      if (l.startsWith('@')) { const [c, a1, a2] = l.slice(1).replace(/&$/, '').trim().split(/\s+/); if (!LENH.includes(c)) bad.push(`dòng ${i + 1}: không có lệnh @${c}`); if (c === 'vai' && !ids2.has(a1)) bad.push(`dòng ${i + 1}: không có nhân vật "${a1}"`); }
+      else if (l.startsWith('>')) { const n = (l.match(/\*\*(.+?)\*\*/) || [])[1]?.replace(/:$/, '').trim(); if (!n || !names.has(n)) bad.push(`dòng ${i + 1}: người nói "${n}" không có trong chars-data`); }
+    });
+    if (bad.length) { console.log(`✗ cảnh ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
+    if (noBot) { console.log(`✓ cảnh ${id}: kịch bản ổn`); continue; }
+    const r = await require('./canh.cjs').runCanh({ id }), ok = r.done && !r.errs.length;
+    console.log(`${ok ? '✓' : '✗'} cảnh ${id}: chạy ${r.steps} bước · ${r.secs}s · lỗi ${r.errs.length}`); if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
     if (!ok) fail++;
   }
   process.exit(fail ? 1 : 0);
