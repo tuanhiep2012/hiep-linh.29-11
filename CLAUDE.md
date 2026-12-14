@@ -44,6 +44,7 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 | Artifact | Slug | File |
 |---|---|---|
 | Bản thử đánh nhau (**public**: `shared_live:"public"`, `artifact_title:"Bá Vương Xuyên Hè — Bản thử đánh nhau"`) | 608470ad-802b-46ec-8ad8-1a9113854076 | toàn bộ `xuyen-he/game/` trừ `test/`, `BAN_GIAO.md`, `package.json` (gồm cả `src/canh/`) |
+| Bản thử mới nhất (riêng tư, cùng file với bản công khai) | 0b8bb90b-2cd9-4b48-a77a-947287973143 | như dòng trên |
 | Tiến độ | 78d0dfb4-713e-493c-a9e6-1fb83814d184 | `index.html` ← `xuyen-he/tien-do/index.html` |
 | Thoại | eee06963-a390-417b-8178-679b920316eb | `index.html` ← `thiet-ke/thoai.html` |
 | Bản đồ | 476ff579-ff0f-4d1c-971f-ebaa85eda21e | `index.html`, `map-data.js` |
