@@ -1,7 +1,9 @@
 /* Người đánh nhau: mô hình + tư thế + trạng thái + tính sát thương (GDD §4). */
 import * as THREE from 'three';
 import { buildPaint } from './render/painted.js';
-import { MOVES } from './data.js';
+import { MOVES, VO_THE } from './data.js';
+import { VO } from './vo/index.js';
+import { nangCap, datTuThe, tuCu, layTuThe, guong, doiGio } from './vo/rig.js';
 
 const TAU = Math.PI * 2;
 export const angDiff = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
@@ -17,7 +19,7 @@ export class Fighter {
     const [hp, luc, toc, li] = o.st;
     Object.assign(this, { maxhp: hp, hp, luc, toc, li });
     this.root = new THREE.Group(); this.pivot = new THREE.Group(); this.root.add(this.pivot);
-    this.rig = buildPaint(o.look); this.pivot.add(this.rig.g);
+    this.rig = buildPaint(o.look); nangCap(this.rig); this.pivot.add(this.rig.g);
     if (o.scale) this.rig.g.scale.setScalar(o.scale);
     const blob = new THREE.Mesh(blobGeo, blobMat); blob.position.y = .02; this.root.add(blob);
     if (this.side === 'dich') { // thanh máu nhỏ trên đầu
@@ -129,17 +131,21 @@ export class Fighter {
     if (s === 'cheer') Object.assign(P, { a1: [-2.9, 0, .2], a1l: -.2, bx: -.05 });
     if (this.grabHold) Object.assign(P, { a0: [-1.4, 0, .2], a1: [-1.4, 0, -.2], a0l: -.5, a1l: -.5 });
 
-    const k = 1 - Math.exp(-dt * (s === 'atk' ? 32 : 16)), C = this.cur;
-    for (const key in P) {
-      const v = P[key];
-      if (Array.isArray(v)) { C[key] ??= v.slice(); for (let i = 0; i < 3; i++) C[key][i] += (v[i] - C[key][i]) * k; }
-      else { C[key] ??= v; C[key] += (v - C[key]) * k; }
+    // chiêu võ (nếu đòn / tư thế có gắn): thay tư thế cũ
+    let T = null; const vk = s === 'atk' && this.move?.vo ? this.move.vo : VO_THE[s], ch = vk && VO[vk];
+    if (ch && !this.grabHold) {
+      const m = this.move, tc = s === 'atk' ? doiGio(ch, this.t, this.windT, m.act, m.rec) : Math.min(ch.moc.het, s === 'block' ? this.blockT : this.t);
+      T = layTuThe(ch, tc); const gm = s === 'atk' && m.guong; if (gm) T = guong(T, gm);
     }
-    if (s === 'out' || s === 'down') { C.prx = P.prx; C.py = P.py; }
-    r.A[0].up.rotation.set(...C.a0); r.A[0].lo.rotation.x = C.a0l;
-    r.A[1].up.rotation.set(...C.a1); r.A[1].lo.rotation.x = C.a1l;
-    r.Lg[0].th.rotation.x = C.l0; r.Lg[0].kn.rotation.x = C.l0k; r.Lg[1].th.rotation.x = C.l1; r.Lg[1].kn.rotation.x = C.l1k;
-    r.body.rotation.x = C.bx + (r.lean || 0); r.body.rotation.y = C.by;
-    this.pivot.rotation.x = C.prx; this.pivot.position.y = C.py;
+    if (!T) T = tuCu(P);
+    if (moving && T !== null && ch) { const L = tuCu(P); for (const key of ['duiP', 'goiP', 'duiT', 'goiT']) T[key] = L[key]; } // vừa đỡ vừa chạy: chân bước
+    const k = 1 - Math.exp(-dt * (s === 'atk' ? 32 : 16)), C = this.cur;
+    for (const key in T) {
+      const v = T[key]; C[key] ??= v.slice();
+      for (let i = 0; i < 3; i++) C[key][i] += ((v[i] || 0) - C[key][i]) * k;
+    }
+    for (const key in C) if (!(key in T)) for (let i = 0; i < 3; i++) C[key][i] *= 1 - k;   // khớp chiêu không dùng: về 0
+    if (s === 'out' || s === 'down') C.goc = T.goc.slice();
+    datTuThe(r, C, this.pivot, r.lean || 0);
   }
 }

@@ -63,3 +63,9 @@ Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `
 
 ## Chưa làm (các bản thử sau)
 Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh mặt chụp từ mô hình cho hộp thoại, đo 200 người trên điện thoại, đồng đội Mai / Vy.
+
+## Chiêu võ + xưởng võ
+- `src/vo/rig.js`: `nangCap(rig)` tách rig painted thành 15 khớp (hông, ngực, đầu, vai/khuỷu/cổ tay ×2, đùi/gối/cổ chân ×2) mà không xê dịch lưới; `layTuThe(chiêu, t)` nội suy Catmull-Rom (kiểu nối: mượt / bật / thẳng / giữ), kẹp theo giới hạn khớp `TRUC`; `doiGio` co giãn chiêu theo wind/act/rec của đòn; `guong` đổi tay.
+- File chiêu `src/vo/chieu/<khoá>.js`: `{ ten, mon, giu?, moc:{vung,trung,het}, khung:[{ t, kieu?, p:{ khớp:[gập,xoay,nghiêng] độ, goc:[cao m, tiến m, ngả độ] } }] }`. Khớp bỏ trống = thế thủ `THE_THU`.
+- Gắn: `MOVES.p1.vo = 'dam-thang'` (+ `guong:'tay'`), tư thế không phải đòn: `VO_THE.block`. Đòn không có `vo` dùng tư thế cũ trong `fighter.js`.
+- `xuong.html` (+ `src/vo/xuong.js`): chọn khớp, thanh trượt, dòng thời gian, mốc, vệt đường đi nắm đấm/bàn chân, bao cát ở tầm 1,35 m. Lưu nháp ở localStorage `xh_vo_nhap`; "Thử trong trận" ghi `xh_vo` + `xh_vo_gan` rồi mở `index.html?vo=thu`. "Chép mã" xuất đúng định dạng file chiêu.

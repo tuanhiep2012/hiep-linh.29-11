@@ -39,6 +39,7 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 - **Kiểm tra: `cd xuyen-he/game && npm run check`** (soát dữ liệu trận + kịch bản cảnh, bot đánh mỗi trận và chạy mỗi cảnh, 1 dòng/mục). `npm run check -- --no-bot` chỉ soát dữ liệu (vài giây). Ảnh để xem: `node test/bot.cjs <khoá> <thư mục ảnh>`.
 - **Cắt cảnh = kịch bản**: mỗi cảnh 1 file `src/canh/<khoá>.js`, thoại chép gần nguyên văn từ `THOAI.md` + lệnh `@` (bảng lệnh trong `BAN_GIAO.md`), đăng ký ở `src/canh/index.js`, mở bằng `index.html?canh=<khoá>`.
 - **Lái xe = dữ liệu**: mỗi quãng 1 file `src/duong/<khoá>.js` (tim đường, đoàn xe, mốc: nói/vật/cầu/cờ/thủng săm/trạm), đăng ký ở `src/duong/index.js`, mở bằng `index.html?duong=<khoá>`; động cơ ở `src/duong/drive.js`.
+- **Chiêu võ = dữ liệu**: mỗi chiêu 1 file `src/vo/chieu/<khoá>.js` (khung theo thời gian, góc bằng độ cho 15 khớp + trọng tâm, 3 mốc lấy đà/trúng/thu), đăng ký ở `src/vo/index.js`, gắn vào đòn bằng `MOVES.<đòn>.vo` trong `data.js`. Người dùng tự làm chiêu ở `xuong.html` (xưởng võ) rồi gửi mã; khung xương ở `src/vo/rig.js` (nâng cấp rig painted, không sửa painted.js).
 - `src/render/painted.js`, `lowpoly.js`, `chars-data.js` (từ `thiet-ke/nhan-vat/`), `props.js` (từ `thiet-ke/vat-dung/`) là bản sao – sửa ở gốc rồi chép sang.
 
 ## Artifact (đăng bằng `publish_files`, republish cần `base_version` mới nhất – lấy bằng `get_artifact`)

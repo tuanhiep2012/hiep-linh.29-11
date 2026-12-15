@@ -53,6 +53,17 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     console.log(`${ok ? '✓' : '✗'} cảnh ${id}: chạy ${r.steps} bước · ${r.secs}s · lỗi ${r.errs.length}`); if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
     if (!ok) fail++;
   }
+  // chiêu võ (src/vo/chieu/): khớp có thật, khung theo thứ tự, mốc hợp lệ, đòn gắn chiêu có thật
+  {
+    const { soat } = await imp('src/vo/rig.js'), { MOVES, VO_THE } = await imp('src/data.js');
+    const ds = fs.readdirSync(path.join(ROOT, 'src/vo/chieu')).map((f) => f.replace(/\.js$/, '')), dk = fs.readFileSync(path.join(ROOT, 'src/vo/index.js'), 'utf8');
+    for (const k of ds) {
+      const bad = soat((await imp(`src/vo/chieu/${k}.js`)).default);
+      if (!dk.includes(`'${k}'`)) bad.push('chưa đăng ký ở src/vo/index.js');
+      console.log(bad.length ? `✗ chiêu ${k}:\n  - ` + bad.join('\n  - ') : `✓ chiêu ${k}: ổn`); if (bad.length) fail++;
+    }
+    for (const [m, v] of [...Object.entries(MOVES).map(([m, x]) => [m, x.vo]), ...Object.entries(VO_THE)]) if (v && !ds.includes(v)) { console.log(`✗ đòn ${m}: gắn chiêu "${v}" không có`); fail++; }
+  }
   // quãng đường lái xe
   const { DUONG } = await imp('src/duong/index.js'), PROPS = [...fs.readFileSync(path.join(ROOT, 'src/render/props.js'), 'utf8').matchAll(/^  (\w+)\(/gm)].map((m) => m[1]);
   const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram'];

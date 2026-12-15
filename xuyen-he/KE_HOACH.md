@@ -30,6 +30,7 @@
 - [x] **Bản thử đánh nhau + chiêu đôi** *(xong, chờ chơi thử – Phong + Khải + Khoa + 4 dân phố vs 20 lính 3 đợt; chiêu đôi Song Sơn và Kính Lúp; bot đánh hết 3 đợt không lỗi)*: sân trống, Phong + 2 bạn vs 20 lính; thanh Ăn ý, ảnh cắt cảnh chiêu đôi, đòn môi trường (đẩy vào vật, phá đè), lính phe mình yếu chỉ giữ tuyến.
 - [x] **Bản thử lái xe + đoàn xe** (chờ chơi thử, `?duong=duong-1`): quãng đường ngắn; lái Wave, đoàn bám theo, thủng săm, hết xăng, trạm dừng, trò chuyện trên xe.
 - [x] **Bản thử cắt cảnh camera động** *(xong, chờ xem thử – "Rời phố": kịch bản viết gần như THOAI.md + lệnh `@`, camera bay, đề xe tịt/nổ, sương tan, chữ tên game; bot chạy hết 53 bước không lỗi)*: dựng cảnh "Rời phố" bằng công cụ cắt cảnh (camera bay, nhân vật diễn, hộp thoại, bỏ qua).
+- [x] **Khung xương võ + xưởng võ** (thêm theo yêu cầu, chờ chơi thử): 15 khớp, chiêu là file dữ liệu, xưởng `xuong.html` để tự thiết kế; 3 chiêu mẫu: đấm thẳng (quyền Anh), đá tống (Vovinam), đỡ đòn.
 - [ ] **Đo rủi ro sớm:** (1) dựng sân 200 người low-poly (lính đơn giản) đo khung hình trên điện thoại ở 3 mức độ đông; nếu dưới 30 khung/giây thì điện thoại tự hạ trần xuống 120 hoặc 60 và gom lính ở xa thành nhóm vẽ gộp. (2) AI đồng đội viết **một bộ khung chung** (bám Phong, chọn mục tiêu, né, cứu) + mỗi người chỉ thêm 1 tài và 1 chiêu đôi dạng dữ liệu, để 12 người không thành 12 hệ thống riêng; bản thử dùng 3 người khác kiểu (Khải, Mai, Vy).
 - **Duyệt:** chơi thử 3 bản trên máy tính và điện thoại; chốt cảm giác đánh, lái, cắt cảnh, và số người tối đa trên sân cho điện thoại.
 

@@ -56,13 +56,16 @@ export function danLook(i) {
 }
 
 // Đòn đánh (GDD §4). wind = vung, act = thời gian có hiệu lực, rec = hồi.
+// vo = chiêu võ trong src/vo/chieu/ (làm bằng xưởng võ); guong: 'tay' = đổi tay, 'het' = đổi cả người. Không có vo: dùng tư thế cũ.
 export const MOVES = {
-  p1: { dmg: 8, wind: .09, act: .08, rec: .16, range: 1.35, arc: 1.2, push: .4, kind: 'p' },
-  p2: { dmg: 8, wind: .09, act: .08, rec: .18, range: 1.35, arc: 1.2, push: .4, kind: 'p' },
+  p1: { dmg: 8, wind: .09, act: .08, rec: .16, range: 1.35, arc: 1.2, push: .4, kind: 'p', vo: 'dam-thang' },
+  p2: { dmg: 8, wind: .09, act: .08, rec: .18, range: 1.35, arc: 1.2, push: .4, kind: 'p', vo: 'dam-thang', guong: 'tay' },
   p3: { dmg: 14, wind: .14, act: .1, rec: .3, range: 1.45, arc: 1.3, push: 3.2, kind: 'p', hard: true },
-  k: { dmg: 12, wind: .15, act: .1, rec: .26, range: 1.6, arc: 1.1, push: 1.2, kind: 'k' },
+  k: { dmg: 12, wind: .15, act: .1, rec: .26, range: 1.6, arc: 1.1, push: 1.2, kind: 'k', vo: 'da-tong' },
   hk: { dmg: 24, wind: .28, act: .12, rec: .42, range: 1.75, arc: 1.3, push: 4.5, kind: 'k', down: true, guardBreak: true, hard: true },
-  e: { dmg: 10, wind: 0, act: .1, rec: .4, range: 1.3, arc: 1.0, push: .8, kind: 'p' },   // địch đấm (wind theo bậc)
+  e: { dmg: 10, wind: 0, act: .1, rec: .4, range: 1.3, arc: 1.0, push: .8, kind: 'p', vo: 'dam-thang' },   // địch đấm (wind theo bậc)
   eh: { dmg: 18, wind: 0, act: .12, rec: .6, range: 1.6, arc: 1.2, push: 3.5, kind: 'k', down: true, guardBreak: true },
 };
+// tư thế (không phải đòn) dùng chiêu võ
+export const VO_THE = { block: 'do-don' };
 // Sân, đồ vật, đợt lính: xem src/tran/*.js
