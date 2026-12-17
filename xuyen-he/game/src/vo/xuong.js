@@ -13,8 +13,8 @@ const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)
 const FILE = clone(VO), drafts = store.get('xh_vo_nhap', {});
 const q = new URLSearchParams(location.search);
 let khoa = q.get('chieu') || Object.keys(FILE)[0], ch, t = 0, playing = false, sel = 'vaiP', dirty = true;
-const GAN = [['p1', 'Đấm 1'], ['p2', 'Đấm 2 (đổi tay)'], ['p3', 'Đấm 3'], ['k', 'Đá'], ['hk', 'Đá mạnh'], ['e', 'Lính đấm'], ['eh', 'Lính đá mạnh'], ['block', 'Đỡ (giữ nút)']];
-const ganCua = (k) => GAN.find(([m]) => (m === 'block' ? VO_THE.block : MOVES[m].vo) === k)?.[0] || 'p1';
+const GAN = [['p1', 'Đấm 1'], ['p2', 'Đấm 2 (đổi tay)'], ['p3', 'Đấm 3'], ['k', 'Đá'], ['hk', 'Đá mạnh'], ['e', 'Lính đấm'], ['eh', 'Lính đá mạnh'], ['block', 'Đỡ (giữ nút)'], ['dodge', 'Né'], ['hit', 'Trúng đòn'], ['down', 'Ngã'], ['getup', 'Đứng dậy'], ['grab', 'Túm'], ['grabbed', 'Bị túm']];
+const ganCua = (k) => GAN.find(([m]) => (MOVES[m] ? MOVES[m].vo : VO_THE[m]) === k)?.[0] || 'p1';
 function moChieu(k) {
   khoa = k; ch = clone(drafts[k] || FILE[k] || { ten: 'Chiêu mới', mon: 'Vovinam', moc: { vung: .15, trung: .25, het: .5 }, khung: [{ t: 0, p: {} }, { t: .5, p: {} }] });
   t = 0; dirty = true; dsChieu(); $('ten').value = ch.ten; $('mon').value = ch.mon; $('gan').value = ganCua(k);

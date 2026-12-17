@@ -134,7 +134,7 @@ export class Fighter {
     // chiêu võ (nếu đòn / tư thế có gắn): thay tư thế cũ
     let T = null; const vk = s === 'atk' && this.move?.vo ? this.move.vo : VO_THE[s], ch = vk && VO[vk];
     if (ch && !this.grabHold) {
-      const m = this.move, tc = s === 'atk' ? doiGio(ch, this.t, this.windT, m.act, m.rec) : Math.min(ch.moc.het, s === 'block' ? this.blockT : this.t);
+      const m = this.move, tc = s === 'atk' ? doiGio(ch, this.t, this.windT, m.act, m.rec) : Math.max(0, Math.min(ch.moc.het, s === 'block' ? this.blockT : this.t));
       T = layTuThe(ch, tc); const gm = s === 'atk' && m.guong; if (gm) T = guong(T, gm);
     }
     if (!T) T = tuCu(P);
