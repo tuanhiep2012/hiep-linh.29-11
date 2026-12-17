@@ -123,7 +123,7 @@ body.touch #help { display: none; }
 }
 
 /* cắt cảnh */
-#toCanh, #toDuong, #toXuong, #canhMenu { width: 100%; margin-top: 8px; }
+#toCanh, #toDuong, #toXuong, #toTai, #canhMenu { width: 100%; margin-top: 8px; }
 #canhUI { position: fixed; inset: 0; pointer-events: none; }
 #fade { position: absolute; inset: 0; background: #000; opacity: 1; }
 #cTitle { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-size: clamp(34px, 8vw, 84px); font-weight: 900; letter-spacing: .08em; color: #f2ede0; text-shadow: 0 5px 0 #c8141d, 0 0 30px #0008; opacity: 0; transition: opacity 1.2s, transform 1.2s; transform: scale(1.1); }

@@ -1,6 +1,7 @@
 /* Người đánh nhau: mô hình + tư thế + trạng thái + tính sát thương (GDD §4). */
 import * as THREE from 'three';
 import { buildPaint } from './render/painted.js';
+import { gopDa } from './render/gop.js';
 import { MOVES, VO_THE } from './data.js';
 import { VO } from './vo/index.js';
 import { nangCap, datTuThe, tuCu, layTuThe, guong, doiGio } from './vo/rig.js';
@@ -19,7 +20,7 @@ export class Fighter {
     const [hp, luc, toc, li] = o.st;
     Object.assign(this, { maxhp: hp, hp, luc, toc, li });
     this.root = new THREE.Group(); this.pivot = new THREE.Group(); this.root.add(this.pivot);
-    this.rig = buildPaint(o.look); nangCap(this.rig); this.pivot.add(this.rig.g);
+    this.rig = buildPaint(o.look); nangCap(this.rig); gopDa(this.rig.g, THREE); this.pivot.add(this.rig.g);   // gộp cả người: ~2 lệnh vẽ/người
     if (o.scale) this.rig.g.scale.setScalar(o.scale);
     const blob = new THREE.Mesh(blobGeo, blobMat); blob.position.y = .02; this.root.add(blob);
     if (this.side === 'dich') { // thanh máu nhỏ trên đầu

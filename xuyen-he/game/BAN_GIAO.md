@@ -69,3 +69,16 @@ Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh
 - File chiêu `src/vo/chieu/<khoá>.js`: `{ ten, mon, giu?, moc:{vung,trung,het}, khung:[{ t, kieu?, p:{ khớp:[gập,xoay,nghiêng] độ, goc:[cao m, tiến m, ngả độ] } }] }`. Khớp bỏ trống = thế thủ `THE_THU`.
 - Gắn: `MOVES.p1.vo = 'dam-thang'` (+ `guong:'tay'`), tư thế không phải đòn: `VO_THE.block`. Đòn không có `vo` dùng tư thế cũ trong `fighter.js`.
 - `xuong.html` (+ `src/vo/xuong.js`): chọn khớp, thanh trượt, dòng thời gian, mốc, vệt đường đi nắm đấm/bàn chân, bao cát ở tầm 1,35 m. Lưu nháp ở localStorage `xh_vo_nhap`; "Thử trong trận" ghi `xh_vo` + `xh_vo_gan` rồi mở `index.html?vo=thu`. "Chép mã" xuất đúng định dạng file chiêu.
+
+## Hiệu năng: thử tải + gộp lưới
+- `src/render/gop.js`: `gopDa(rig.g, THREE)` gộp cả người thành 1–2 SkinnedMesh (ảnh chung ghép từ các ô 16×16, mỗi đỉnh bám nhóm cha, các Group làm xương) → ~2 lệnh vẽ/người, nhìn như cũ. **Đã dùng trong `Fighter`** (gọi sau `nangCap`). Không dùng cho Actor cắt cảnh (đồ cầm tay bật/tắt sẽ bị gộp mất). `gopLuoi` (gộp theo khớp + chất liệu) giữ lại để so.
+- `src/hieu-nang.js`: `DoKhung` đo khung/giây mỗi giây; dưới ngưỡng (30) 2 giây liền thì hạ bậc trần người 200 → 120 → 60.
+- `tai.html` + `src/tai.js`: sân 200 lính, 4 cách vẽ (`?che=tho|gop|da|lod`, `?n=60|120|200`, `?tu=0` tắt tự hạ). `lod` = 60 người gần camera gộp cả người + người xa là khối hộp vẽ instancing (4 lệnh vẽ cho tất cả).
+- `node test/tai.cjs [che]`: bảng đo (Chromium phần mềm, không GPU → khung/giây chỉ so tương đối; lệnh vẽ, tam giác là số thật).
+
+| 200 người | lệnh vẽ | tam giác |
+|---|---|---|
+| thô | ~8.000 | 180k |
+| gộp theo khớp | ~5.300 | 220k |
+| gộp cả người | ~400 | 250–330k |
+| gộp cả người + xa vẽ gộp | ~130 | ~110k |
