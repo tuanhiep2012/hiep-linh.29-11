@@ -100,8 +100,16 @@ export function combatAPI(G) {
       const c = Math.max(1, Math.round((f.kbBase || 8) * .5)); if (f.hp > 0) { f.hp -= c; G.pop(f, c + ' VA!', 'crit'); }
       if (f.hp <= 0) { f.hp = 0; f.set('down'); f.downDur = 1.6; if (f.state !== 'out') G.ko(a, f); }
       else { f.set('down'); f.downDur = 2; }
-      if (s?.o) G.wobble(s.o);
+      if (s?.sap && !s.sap.do) G.sapDo(s, a); else if (s?.o) G.wobble(s.o);
       G.sfx('wall'); G.shake(.25);
+    },
+    // sạp chợ đổ: mái sập nghiêng, hàng văng ra; người đứng sát bị đè ngã
+    sapDo(s, a) {
+      const S = s.sap; S.do = 1; S.t = 0; G.stats.sapDo = (G.stats.sapDo || 0) + 1;
+      for (const h of S.hang) h.userData.p0 ??= h.position.clone(), h.userData.r0 ??= h.rotation.x;
+      for (const h of S.hang) h.userData.v = [(Math.random() - .5) * 3, 2 + Math.random() * 2, (Math.random() - .5) * 3];
+      G.pop({ pos: { x: s.x, z: s.z }, rig: { top: 1.6 } }, 'SẠP ĐỔ!', 'big'); G.sfx('crash'); G.shake(.3);
+      for (const o of G.fighters) if (o.side === 'dich' && o.up && Math.hypot(o.pos.x - s.x, o.pos.z - s.z) < 1.8) { o.set('down'); o.downDur = 1.6; o.kbBy = null; if (a) o.lastBy = a; }
     },
 
     // túm + ném
@@ -142,6 +150,12 @@ export function combatAPI(G) {
       }
     },
     tickProps(dt) {
+      for (const s of G.world.solids) {
+        const S = s.sap; if (!S || S.do !== 1) continue;
+        S.t += dt; const k = Math.min(1, (S.t / .5) ** 2); S.mai.rotation.z = -k * .55; S.mai.position.y = -k * .15;
+        for (const h of S.hang) { const v = h.userData.v; h.position.x += v[0] * dt; h.position.z += v[2] * dt; h.position.y = Math.max(.11, h.position.y + v[1] * dt); v[1] -= 12 * dt; h.rotation.x += dt * 6; }
+        if (S.t > .9) S.do = 2;
+      }
       for (const s of G.world.props) {
         if (s.fallen !== 1) continue;
         s.t += dt; const k = Math.min(1, (s.t / .55) ** 2); s.piv.rotation.x = s.dir * k * Math.PI / 2 * .97;

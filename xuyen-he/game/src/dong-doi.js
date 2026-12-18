@@ -60,6 +60,24 @@ export const TAI = {
       G.stats.chop = (G.stats.chop || 0) + 1; return true;
     },
   },
+  // Sơn: tóm địch sát bên, giữ 0,35 giây rồi quật vào sạp gần (≤ 6 m) hoặc vào đám địch đông nhất
+  quat: {
+    thu(f, G, en) {
+      const t = en.filter((e) => e.up && e.tier !== 'truong' && f.dist(e) < 1.25).sort((a, b) => f.dist(a) - f.dist(b))[0];
+      if (!t) return false;
+      f.faceTo(t); if (!G.tryGrab(f)) return false;
+      f.job = { loai: 'quat', w: 0 }; f.taiCd = 4.5; G.pop(f, 'TÓM!', 'big'); return true;
+    },
+    lam(f, G, dt) {
+      if (f.state !== 'grab' || !f.victim) { f.job = null; return false; }
+      f.speed = 0; f.job.w += dt; if (f.job.w < .35) return true;
+      const sap = G.world.solids.filter((s) => s.sap && !s.sap.do && Math.hypot(s.x - f.pos.x, s.z - f.pos.z) < 6).sort((a, b) => Math.hypot(a.x - f.pos.x, a.z - f.pos.z) - Math.hypot(b.x - f.pos.x, b.z - f.pos.z))[0];
+      const dam = foesOf(G).filter((e) => e !== f.victim && e.up && f.dist(e) < 6);
+      const d = sap || (dam.length ? tam(dam) : null);
+      const dx = d ? d.x - f.pos.x : Math.sin(f.face), dz = d ? d.z - f.pos.z : Math.cos(f.face), l = Math.hypot(dx, dz) || 1;
+      G.throwVictim(f, new THREE.Vector3(dx / l, 0, dz / l)); G.pop(f, 'QUẬT!', 'big'); f.job = null; return false;
+    },
+  },
   // Vy: chạy tới kéo đồng đội gục dậy, đưa người đi chợ bị kẹt ra khỏi trận
   keo: {
     thu(f, G) {
@@ -109,9 +127,10 @@ export function aiMate(f, G, dt) {
   const behind = (k = 3.5) => { const fw = P.fwd(); return [P.pos.x - fw.x * k - fw.z * side, P.pos.z - fw.z * k + fw.x * side]; };
   if (low) { const [x, z] = behind(); if (Math.hypot(x - f.pos.x, z - f.pos.z) > .6) f.walk(dirTo(f, x, z), true, dt); else f.speed = 0; return; }
   // vùng theo lệnh
-  const goc = G.lenh === 'giu' && f.giuAt ? f.giuAt : P.pos, R = L.r;
+  f.nha ??= { x: f.pos.x, z: f.pos.z };
+  const goc = A.giu ? f.nha : G.lenh === 'giu' && f.giuAt ? f.giuAt : P.pos, R = A.giu || L.r;   // khách giữ khu của mình
   if (Math.hypot(goc.x - f.pos.x, goc.z - f.pos.z) > R + 1) { f.walk(dirTo(f, goc.x, goc.z), true, dt); f.engaged = null; return; }
-  const inR = (e) => Math.hypot(e.pos.x - goc.x, e.pos.z - goc.z) < R + (G.lenh === 'giu' ? 1.5 : 1);
+  const inR = (e) => Math.hypot(e.pos.x - goc.x, e.pos.z - goc.z) < R + (G.lenh === 'giu' || A.giu ? 1.5 : 1);
   // chọn địch: chưa ai kèm, trong vùng
   if (!f.engaged || !f.engaged.alive || f.engaged.hp <= 0 || !inR(f.engaged)) {
     const others = G.mates.filter((m) => m !== f).map((m) => m.engaged);

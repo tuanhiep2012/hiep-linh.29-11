@@ -153,3 +153,9 @@ body.cham #c { filter: saturate(.45) sepia(.25) contrast(1.08); }
 #endAnh figcaption { font-size: 11px; text-align: center; margin-top: 4px; font-style: italic; }
 #btns .b6 { right: 160px; bottom: 150px; width: 54px; height: 54px; font-size: 12px; border-color: #3ad1e8; }
 #btns .b7 { right: 92px; bottom: 156px; width: 54px; height: 54px; font-size: 11px; border-color: #6fbf6a; }
+
+/* đo máy: FPS góc + bảng cuối trận */
+#fpsBox { margin-top: 2px; font-size: 10px; font-weight: 700; color: #9fd89a; opacity: .85; }
+#fpsBox.vua { color: #ffcf4a; } #fpsBox.xau { color: #ff6a5a; }
+#endMay { margin: 4px 0 12px; padding: 8px 10px; font-size: 12px; line-height: 1.5; color: #d8d0c0; background: #ffffff0d; border: 1px dashed #c9a23a88; border-radius: 4px; }
+#endMay b { color: #ffcf4a; } #endMay i { color: #a89e8c; }

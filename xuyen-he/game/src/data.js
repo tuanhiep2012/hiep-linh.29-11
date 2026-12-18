@@ -36,6 +36,13 @@ export const HEROES = {
     combo: { id: 'gioloc', n: 'GIÓ LỐC', d: 'Cả đoàn tăng tốc 8 giây.' },
     ai: { vitri: 'ngoai', chon: 'gan', ne: .7, nhip: [.4, .25], tai: 'keo' },
   },
+  // khách trong trận (không vào đoàn): không nhận lệnh O, không có chiêu đôi; giu = bán kính giữ quanh chỗ đứng ban đầu
+  son: {
+    n: 'Sơn', nick: 'Núi', st: [200, 14, 6, 14], face: '#5a5048', khach: true,
+    look: { h: 1.14, w: 1.35, skin: '#a8703f', hair: '#141218', hs: 'buzz', top: '#5a5048', topT: 'tank', pants: '#3a3a40', shoes: '#2a2a2e', acc: ['scarf:#e8501c'] },
+    lines: { ra: 'Đứa nào lại gần sạp, tao quật!', cuu: 'Đại ca Phong!', guc: 'Núi này… à, núi kia thì không đổ được. Tao thì đổ một lần rồi.', ha: 'Quật!' },
+    ai: { vitri: 'truoc', chon: 'gan', ne: .15, nhip: [.75, .3], tai: 'quat', giu: 6 },
+  },
 };
 
 // Bậc địch theo % chỉ số Phong (GDD §4): lính 25% máu / 40% lực; lính khá 45/55 biết đỡ; tay chân 200/90.

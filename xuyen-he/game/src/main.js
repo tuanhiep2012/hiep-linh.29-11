@@ -94,6 +94,7 @@ function reset() {
   G.stats = { kos: {}, maxCombo: 0, combos: 0, t0: 0 };
   G.slowDich = 0; G.gioT = 0; G.anh = []; G.chupAnh = false; choT = 2; choN = 0;
   for (const s of G.world.props) { s.fallen = 0; s.piv.rotation.x = 0; }
+  for (const s of G.world.solids) if (s.sap) { const S = s.sap; S.do = 0; S.mai.rotation.z = 0; S.mai.position.y = 0; for (const h of S.hang) if (h.userData.p0) { h.position.copy(h.userData.p0); h.rotation.x = h.userData.r0; } }
   const [p0, ...ds] = T.doi;
   G.phong = hero(p0[0], 'player', p0[1], p0[2]);
   G.mates = ds.map(([k, x, z]) => hero(k, 'mate', x, z));
@@ -114,7 +115,7 @@ G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setT
 function finish(win) {
   G.state = 'end'; const S = G.stats, P = HEROES[G.phong.key], R = HEROES[T.dem], kp = S.kos[G.phong.key] || 0, kk = S.kos[T.dem] || 0, t = G.time - S.t0;
   const line = !win ? `${P.n}: "${P.lines.guc}"` : !R ? `${P.n}: "${P.lines.ha}"` : kp >= kk ? `${R.n}: "${R.lines.guc}"  ·  ${P.n}: "${P.lines.ha}"` : `${R.n}: "${R.lines.ra}"`;
-  ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], line, T.ket, G.anh);
+  ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], line, T.ket, G.anh, mayBang());
 }
 
 /* ---------- điều khiển ---------- */
@@ -204,7 +205,7 @@ function playerTick(P, dt) {
 let slowT = 0, slowDo = null;
 function duo() {
   const P = G.phong; if (!P.free && P.state !== 'atk') return;
-  const m = G.mates.filter((o) => o.hp > 0 && o.anyi >= 100 && o.up).sort((a, b) => a.dist(P) - b.dist(P))[0];
+  const m = G.mates.filter((o) => o.combo && o.hp > 0 && o.anyi >= 100 && o.up).sort((a, b) => a.dist(P) - b.dist(P))[0];
   if (!m) { ui.pop(P, 'Ăn ý chưa đầy', 'chip'); return; }
   m.anyi = 0; G.stats.combos++; P.set('idle'); P.move = null;
   if (!m.free) { m.set('idle'); m.move = null; }
@@ -225,6 +226,28 @@ function camTick(dt) {
 
 /* ---------- vòng lặp ---------- */
 let last = performance.now(), fpsN = 0, fpsT = 0; G.fps = 0;
+// đo máy người chơi trong trận: FPS từng giây (thời gian thật, không bị kẹp dt), đông nhất, lệnh vẽ → bảng cuối trận
+const MUC = ['Thấp', 'Vừa', 'Cao'];
+let may = null;
+function mayMoi() { may = { n: 0, t0: 0, min: Infinity, tong: 0, giay: 0, dong: 0, calls: 0, ve: 0 }; }
+function mayDo(now) {
+  if (G.state !== 'play' || !may) return;
+  if (!may.t0) { may.t0 = now; return; }
+  may.n++; may.calls += renderer.info.render.calls; may.ve++;
+  if (now - may.t0 < 1000) return;
+  const fps = may.n * 1000 / (now - may.t0); may.n = 0; may.t0 = now;
+  may.giay++; may.tong += fps; if (may.giay > 1) may.min = Math.min(may.min, fps);   // bỏ giây đầu (đang nạp)
+  may.dong = Math.max(may.dong, G.fighters.filter((f) => f.alive && f.root.visible).length);
+  $('fpsBox').textContent = Math.round(fps) + ' fps';
+  $('fpsBox').className = fps < 30 ? 'xau' : fps < 50 ? 'vua' : '';
+}
+function gpuTen() {
+  try { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); return x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; } catch { return ''; }
+}
+function mayBang() {
+  if (!may || !may.giay) return null;
+  return { tb: Math.round(may.tong / may.giay), min: Math.round(may.min === Infinity ? may.tong / may.giay : may.min), dong: may.dong, muc: MUC[G.q], dpr: +renderer.getPixelRatio().toFixed(2), calls: Math.round(may.calls / Math.max(1, may.ve)), gpu: gpuTen(), man: `${innerWidth}×${innerHeight}` };
+}
 function loop(now) {
   requestAnimationFrame(loop);
   let dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -233,7 +256,7 @@ function loop(now) {
   if (G.state === 'pause') { renderer.render(scene, camera); return; }
   if (slowT > 0) { slowT -= dt; dt *= .04; if (slowT <= 0 && slowDo) { slowDo(); slowDo = null; } }
   step(dt);
-  renderer.render(scene, camera);
+  renderer.render(scene, camera); mayDo(now);
   if (G.chupAnh) { G.chupAnh = false; chup(); }
 }
 // chụp 1 tấm (chiêu Khoảnh Khắc) – thu nhỏ, hiện ở bảng cuối trận như trang nhật ký
@@ -284,7 +307,7 @@ function step(dt) {
 function start() {
   if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* không có tiếng */ }
   ['menu', 'end', 'pause'].forEach((id) => $(id).classList.add('hide'));
-  reset(); G.state = 'intro'; camT.copy(G.phong.pos);
+  reset(); mayMoi(); G.state = 'intro'; camT.copy(G.phong.pos);
   ui.intro([G.phong, ...G.mates].map((f) => { const H = HEROES[f.key]; return { n: H.n, nick: H.nick ? `"${H.nick}"` : '', line: H.lines.ra, focus: () => { camFocus.f = f; } }; }), () => { camFocus.f = null; G.state = 'play'; G.stats.t0 = G.time; $('hud').classList.remove('hide'); spawnWave(0); });
 }
 function togglePause() {
@@ -305,10 +328,10 @@ window.__xh = {
   snap() {
     const P = G.phong, en = G.fighters.filter((f) => f.side === 'dich');
     return {
-      state: G.state, wave, fps: Math.round(G.fps), time: +G.time.toFixed(1),
+      state: G.state, wave, fps: Math.round(G.fps), may: mayBang(), time: +G.time.toFixed(1),
       phong: P && { hp: Math.round(P.hp), st: P.state, x: +P.pos.x.toFixed(2), z: +P.pos.z.toFixed(2), no: Math.round(P.no), crit: P.crit },
       mates: G.mates.map((m) => ({ k: m.key, hp: Math.round(m.hp), st: m.state, anyi: Math.round(m.anyi), guc: !!m.guc })), lenh: G.lenh,
-      cuuDay: G.stats?.cuuDay || 0, chop: G.stats?.chop || 0, danCuu: G.stats?.danCuu || 0, anh: G.anh?.length || 0,
+      cuuDay: G.stats?.cuuDay || 0, sapDo: G.stats?.sapDo || 0, coSap: G.world.solids.some((o) => o.sap), chop: G.stats?.chop || 0, danCuu: G.stats?.danCuu || 0, anh: G.anh?.length || 0,
       enemies: { alive: en.filter((f) => f.hp > 0).length, total: en.length }, kos: { ...G.stats?.kos }, combos: G.stats?.combos,
       props: G.world.props.map((s) => s.fallen),
     };

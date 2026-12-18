@@ -79,7 +79,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   await pg.waitForTimeout(2500); if (OUT) await pg.screenshot({ path: path.join(OUT, 'xh_end.png') });
   const F = await snap(), endShown = await pg.isVisible('#end');
   await b.close(); srv.close();
-  return { tran: tran || 'mặc định', final: F, checks: { didCuu, didLenh, ...(coMai ? { didAnh: F.anh > 0 } : {}), didCut, didThrow, didProp: didProp || !F.props.length, didRage, endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
+  return { tran: tran || 'mặc định', final: F, checks: { didCuu, didLenh, ...(coMai ? { didAnh: F.anh > 0 } : {}), ...(F.coSap ? { didSap: F.sapDo > 0 } : {}), didCut, didThrow, didProp: didProp || !F.props.length, didRage, endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
 }
 module.exports = { runBot };
 if (require.main === module) runBot({ tran: process.argv[2] || '', out: process.argv[3] || __dirname, verbose: true }).then((r) => console.log(JSON.stringify(r, null, 1)));

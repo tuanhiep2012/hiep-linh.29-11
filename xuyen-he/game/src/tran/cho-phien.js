@@ -4,7 +4,7 @@
    Toạ độ mét: x trái(−)/phải(+), z xa camera(−)/gần(+). */
 export default {
   ten: 'Chợ phiên Bản Mây',
-  moTa: 'Phong, Khải, Mai, Vy giữ chợ phiên Bản Mây trước <b>25 lính Đất Vàng</b> (3 đợt). Người đi chợ chạy ngang sân – đừng đánh trúng họ. Bấm O đổi lệnh cho đồng đội, ai gục thì lại gần giữ E kéo dậy (Vy cũng tự kéo).',
+  moTa: 'Phong, Khải, Mai, Vy (và Sơn "Núi" giữ dãy sạp) giữ chợ phiên Bản Mây trước <b>25 lính Đất Vàng</b> (3 đợt). Người đi chợ chạy ngang sân – đừng đánh trúng họ. Ném địch vào sạp thì sạp đổ đè. Bấm O đổi lệnh cho đồng đội, ai gục thì lại gần giữ E kéo dậy (Vy cũng tự kéo).',
   san: { w: 36, d: 26, nen: 'dat', troi: 'trua', tuong: 'ton' },
   vat: [
     ['sap', -9, -7], ['sap', -4.5, -7], ['sap', 1, -7], ['sap', 6, -7],
@@ -14,7 +14,7 @@ export default {
     ['thung_go', -6.5, -4.6], ['thung_go', 4.5, 4.8], ['phuy', 9, -9.5], ['phuy_do', 9.8, -9],
     ['bang', 0, -10.5, 0],
   ],
-  doi: [['phong', -8, 0], ['khai', -9, 2.2], ['mai', -11, -1.8], ['vy', -10.4, 1]],
+  doi: [['phong', -8, 0], ['khai', -9, 2.2], ['mai', -11, -1.8], ['vy', -10.4, 1], ['son', 1, 5]],   // Sơn "Núi": khách, giữ khu sạp dưới
   dem: 'khai',
   // người đi chợ: cứ "moi" giây ra 1 người, tối đa "cung" người cùng lúc, cả trận "tong" người; đi theo 1 trong các đường
   cho: {

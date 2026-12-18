@@ -54,7 +54,7 @@ export function makeUI(G) {
       $('meNo').style.transform = `scaleX(${P.no / 100})`; $('meNo').parentNode.classList.toggle('full', P.no >= 100);
       for (const m of G.mates) {
         const el = $('m_' + m.key); if (!el) continue;
-        const r = el.querySelector('.ring'); r.style.setProperty('--p', m.anyi); r.classList.toggle('full', m.anyi >= 100 && m.hp > 0);
+        const r = el.querySelector('.ring'); r.style.setProperty('--p', m.combo ? m.anyi : 0); r.classList.toggle('full', m.anyi >= 100 && m.hp > 0);
         el.querySelector('.bar b').style.transform = `scaleX(${Math.max(0, m.hp / m.maxhp)})`; el.classList.toggle('out', m.hp <= 0);
       }
       $('cP').textContent = G.stats.kos[G.phong.key] || 0; $('cK').textContent = G.stats.kos[G.tran.dem] || 0;
@@ -83,7 +83,9 @@ export function makeUI(G) {
         const [x, y] = ui.proj(f, -.6); el.style.left = x + 'px'; el.style.top = y + 'px';
       }
     },
-    end(win, rows, line, ket, anh = []) {
+    end(win, rows, line, ket, anh = [], may = null) {
+      const M = $('endMay'); M.classList.toggle('hide', !may);
+      if (may) M.innerHTML = `<b>Máy bạn</b> · FPS trung bình <b>${may.tb}</b> · thấp nhất <b>${may.min}</b> · đông nhất <b>${may.dong}</b> người · đồ hoạ ${may.muc} (×${may.dpr}) · ~${may.calls} lệnh vẽ · màn ${may.man}${may.gpu ? ' · ' + may.gpu : ''}<br><i>Chụp màn hình phần này gửi để chốt số người tối đa cho điện thoại.</i>`;
       const A = $('endAnh'); A.classList.toggle('hide', !anh.length);
       A.innerHTML = anh.length ? `<h4>Nhật ký của Mai · ${G.tran.ten}</h4><div class="ps">${anh.map((u, i) => `<figure><img src="${u}" alt="Ảnh ${i + 1}"><figcaption>Khoảnh khắc ${i + 1}</figcaption></figure>`).join('')}</div>` : '';
       $('endT').textContent = win ? ket.thang : ket.thua; $('endL').textContent = line;

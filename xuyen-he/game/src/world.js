@@ -41,17 +41,17 @@ const VAT = {
     box(2.4, 2.4, 2.6, M('#b8a88a'), -.4, 1.2, 0, g); box(1.6, .1, 2.8, M(['#c8141d', '#f2ede0', '#2f6e9e'][kiotN++ % 3]), .9, 2.6, 0, g);
     return { o: g, hw: 1.2, hd: 1.3, x: x - .4 };
   },
-  // sạp chợ phiên: bàn gỗ bày hàng + mái bạt trên 4 cột (quay 90° nếu ry ≠ 0)
+  // sạp chợ phiên: bàn gỗ bày hàng + mái bạt trên 4 cột (quay 90° nếu ry ≠ 0); đập người vào thì sập mái, hàng văng (combat.sapDo)
   sap: (s, x, z, ry = 0) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const n = kiotN++;
     box(2.2, .8, 1.1, M('#8a6a4a'), 0, .4, 0, g);
-    const hang = [['#6f8f5a', '#2f9e4e'], ['#c9a23a', '#e8501c'], ['#e87a9a', '#c8141d']][n % 3];
-    for (let i = 0; i < 4; i++) box(.4, .22, .4, M(hang[i % 2]), -.75 + i * .5, .91, (i % 2 ? .18 : -.18), g);
-    const cot = M('#5a5048');
-    for (const [cx, cz] of [[-1.05, -.6], [1.05, -.6], [-1.05, .6], [1.05, .6]]) box(.07, 2, .07, cot, cx, 1, cz, g);
-    box(2.6, .06, 1.6, M(['#2f74a8', '#c8141d', '#2f9e4e'][n % 3]), 0, 2.02, 0, g);
+    const mau = [['#6f8f5a', '#2f9e4e'], ['#c9a23a', '#e8501c'], ['#e87a9a', '#c8141d']][n % 3], hang = [];
+    for (let i = 0; i < 4; i++) hang.push(box(.4, .22, .4, M(mau[i % 2]), -.75 + i * .5, .91, (i % 2 ? .18 : -.18), g));
+    const mai = new THREE.Group(); mai.position.set(-1.05, 0, 0); g.add(mai); const cot = M('#5a5048');   // xoay quanh chân cột trái
+    for (const [cx, cz] of [[-1.05, -.6], [1.05, -.6], [-1.05, .6], [1.05, .6]]) box(.07, 2, .07, cot, cx + 1.05, 1, cz, mai);
+    box(2.6, .06, 1.6, M(['#2f74a8', '#c8141d', '#2f9e4e'][n % 3]), 1.05, 2.02, 0, mai);
     const q = Math.abs(Math.sin(ry)) > .5;
-    return { o: g, hw: q ? .6 : 1.15, hd: q ? 1.15 : .6, x };
+    return { o: g, hw: q ? .6 : 1.15, hd: q ? 1.15 : .6, x, sap: { mai, hang, do: 0, t: 0 } };
   },
   // bảng quảng cáo Đất Vàng trên giàn – đá vào chân để đổ về phía trước
   bang: (s, x, z, ry = 0) => {
@@ -82,7 +82,7 @@ export function buildWorld(scene, T) {
 
   for (const [loai, x, z, ry] of T.vat) {
     const r = VAT[loai](scene, x, z, ry);
-    if (r.bang) props.push(r.bang); else solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o });
+    if (r.bang) props.push(r.bang); else solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o, sap: r.sap });
   }
 
   const L = TROI[S.troi] || TROI.chieu;
