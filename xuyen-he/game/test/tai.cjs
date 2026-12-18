@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..'), MIME = { '.html': 'text/html', '.js': '
   const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); }); }).listen(0);
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] }), out = [], errs = [];
   const only = process.argv[2];
-  for (const che of only ? [only] : ['tho', 'gop', 'da', 'lod']) for (const n of [60, 120, 200]) {
+  for (const che of only ? [only] : ['tho', 'gop', 'da', 'lod']) for (const n of [50, 75, 100]) {
     const pg = await b.newPage({ viewport: { width: 960, height: 540 } }); pg.on('pageerror', (e) => errs.push(e.message));
     const t0 = Date.now(); await pg.goto(`http://localhost:${srv.address().port}/tai.html?n=${n}&che=${che}&tu=0`);
     await pg.waitForFunction(() => window.__xh?.tai?.stats.fps > 0, null, { timeout: 120000 }); const dung = ((Date.now() - t0) / 1000).toFixed(1);

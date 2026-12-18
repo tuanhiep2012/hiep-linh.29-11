@@ -635,9 +635,9 @@ Con số là **tổng người trên sân**, phần lớn là **địch**: phe m
 |---|---|---|
 | Mở đầu | Tỉ thí Khải | 2 (+ người xem) |
 | Làng | Bãi bồi với Tèo | ~30 |
-| Núi | Giữ cầu treo | ~50 |
-| Biển | Cầu cảng lúc triều lên | ~80 |
-| Phố | Đại chiến khu trọ | 150–200 |
+| Núi | Giữ cầu treo | ~45 |
+| Biển | Cầu cảng lúc triều lên | ~65 |
+| Phố | Đại chiến khu trọ | **tối đa 100** |
 
 ### 7.6 Danh sách trận theo chặng
 | Chặng | Trận | Kiểu | Quy mô |
@@ -650,16 +650,16 @@ Con số là **tổng người trên sân**, phần lớn là **địch**: phe m
 | | Cai Lực | Trùm 2 pha | 5 vs 15 + trùm |
 | Núi | Đua đèo + tay đôi với Sấm | Đua xe → tay đôi | 1 vs 1 |
 | | Chợ phiên lật mặt Lý Bạ | Trận lớn, dân chạy giữa sân (đừng đánh trúng) | 8 vs 35 |
-| | Giữ cầu treo qua đêm | Giữ điểm, 4 đợt (+đoàn Sấm đợt cuối) | ~50 |
+| | Giữ cầu treo qua đêm | Giữ điểm, 4 đợt (+đoàn Sấm đợt cuối) | ~45 |
 | | Kho chè | Đột nhập lén → Hắc Sa trùm 2 pha | 8 vs 20 + trùm |
 | | Rượt xe tải chở Tùng đổ đèo | Rượt đuổi (mất dấu – đến muộn một bước) | đoàn vs xe tải + 5 xe hộ tống |
 | Biển | Tay đôi với Na trên bãi cát | Thách đấu | 1 vs 1 |
-| | Cầu cảng lúc triều lên (Long tới) | Trận lớn, sàn thu hẹp | ~80 |
+| | Cầu cảng lúc triều lên (Long tới) | Trận lớn, sàn thu hẹp | ~65 |
 | | Vựa cá Sáu Lò | Điều tra → trận | 11 vs 30 |
 | | Resort đang xây | Bà Tư Cảng trùm 3 pha | 11 vs 40 + trùm |
 | Phố | Chợ đêm với Tuấn | Tay đôi **hoặc** trận (nếu không thuyết phục được) | 1 vs 1 / 12 vs 50 |
 | | Văn phòng luật sư Khang | Đột nhập lén → rượt Khang qua hẻm bằng xe | đoàn vs 10 |
-| | Đại chiến khu trọ | Giữ điểm nhiều đợt + 4 đợt viện binh các vùng: mỗi đợt **do một trùm trẻ có tên dẫn** (Tèo, Sấm + học trò Bảo, Na, Tuấn) có màn ra sân riêng; người theo họ là lính phụ giữ tuyến | 150–200 (phe mình ≤ 50) |
+| | Đại chiến khu trọ | Giữ điểm nhiều đợt + 4 đợt viện binh các vùng: mỗi đợt **do một trùm trẻ có tên dẫn** (Tèo, Sấm + học trò Bảo, Na, Tuấn) có màn ra sân riêng; người theo họ là lính phụ giữ tuyến | tối đa 100 (phe mình ≤ 25) |
 | | Toà nhà đang xây | Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha | Phong + Long vs 30 + trùm |
 
 ### 7.7 Độ khó & thua trận

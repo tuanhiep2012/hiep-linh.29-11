@@ -1,7 +1,7 @@
 /* Đo khung hình + tự hạ trần số người khi máy yếu (GDD §16, KE_HOACH GĐ2 "Đo rủi ro sớm").
-   Dùng: const d = new DoKhung({ nguong: 30, thang: [200, 120, 60] }); mỗi khung gọi d.tick(now) → { fps, ms, ha } */
+   Dùng: const d = new DoKhung({ nguong: 30, thang: [100, 75, 50] }); mỗi khung gọi d.tick(now) → { fps, ms, ha } */
 export class DoKhung {
-  constructor({ nguong = 30, thang = [200, 120, 60], cho = 2 } = {}) {
+  constructor({ nguong = 30, thang = [100, 75, 50], cho = 2 } = {}) {
     Object.assign(this, { nguong, thang, cho, bac: 0, fps: 0, ms: 0, n: 0, t0: 0, last: 0, duoi: 0, tu: true });
   }
   get tran() { return this.thang[this.bac]; }   // số người tối đa đang cho phép

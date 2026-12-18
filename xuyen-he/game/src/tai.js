@@ -1,4 +1,4 @@
-/* Thử tải: tai.html?n=200&che=lod|gop|tho&tu=1
+/* Thử tải: tai.html?n=100&che=lod|gop|tho&tu=1
    tho = mọi người đủ chi tiết, chưa gộp · gop = gộp lưới theo khớp · da = gộp cả người thành 1–2 khối có khung xương
    lod = 60 người gần camera đủ chi tiết (gộp cả người) + người xa vẽ gộp 1 lần (instancing) · tu = tự hạ trần khi < 30 khung/giây */
 import * as THREE from 'three';
@@ -9,8 +9,8 @@ import { VO } from './vo/index.js';
 import { gopLuoi, gopDa } from './render/gop.js';
 import { DoKhung } from './hieu-nang.js';
 
-const q = new URLSearchParams(location.search), MAX = 200, K = 60;
-let N = Math.min(MAX, +q.get('n') || 200); const CHE = q.get('che') || 'lod', TU = q.get('tu') !== '0';
+const q = new URLSearchParams(location.search), MAX = 100, K = 60;   // quy mô đã giảm: trận lớn nhất tối đa 100 người
+let N = Math.min(MAX, +q.get('n') || 100); const CHE = q.get('che') || 'lod', TU = q.get('tu') !== '0';
 const $ = (id) => document.getElementById(id);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -98,7 +98,7 @@ function mo(dt, n) {
 }
 
 /* ---- HUD + vòng lặp ---- */
-const D = new DoKhung({ nguong: 30, thang: [200, 120, 60] }); D.tu = TU; D.datTran(N <= 60 ? 60 : N <= 120 ? 120 : 200);
+const D = new DoKhung({ nguong: 30, thang: [100, 75, 50] }); D.tu = TU; D.datTran(N <= 50 ? 50 : N <= 75 ? 75 : 100);
 const stats = { fps: 0, ms: 0, calls: 0, tris: 0, full: 0, far: 0, n: N, cpu: 0, che: CHE, ha: [] };
 let last = performance.now(), cpu = 0, sortT = 0, near = [];
 function frame(now) {
@@ -126,7 +126,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-for (const b of document.querySelectorAll('[data-n]')) { b.classList.toggle('on', +b.dataset.n === +q.get('n') || (!q.get('n') && b.dataset.n === '200')); b.onclick = () => { q.set('n', b.dataset.n); location.search = q; }; }
+for (const b of document.querySelectorAll('[data-n]')) { b.classList.toggle('on', +b.dataset.n === +q.get('n') || (!q.get('n') && b.dataset.n === '100')); b.onclick = () => { q.set('n', b.dataset.n); location.search = q; }; }
 for (const b of document.querySelectorAll('[data-che]')) { b.classList.toggle('on', b.dataset.che === CHE); b.onclick = () => { q.set('che', b.dataset.che); location.search = q; }; }
 $('tu').checked = TU; $('tu').onchange = () => { q.set('tu', $('tu').checked ? 1 : 0); location.search = q; };
 window.__xh = { tai: { stats } };

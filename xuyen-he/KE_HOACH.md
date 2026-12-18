@@ -31,7 +31,7 @@
 - [x] **Bản thử lái xe + đoàn xe** (chờ chơi thử, `?duong=duong-1`): quãng đường ngắn; lái Wave, đoàn bám theo, thủng săm, hết xăng, trạm dừng, trò chuyện trên xe.
 - [x] **Bản thử cắt cảnh camera động** *(xong, chờ xem thử – "Rời phố": kịch bản viết gần như THOAI.md + lệnh `@`, camera bay, đề xe tịt/nổ, sương tan, chữ tên game; bot chạy hết 53 bước không lỗi)*: dựng cảnh "Rời phố" bằng công cụ cắt cảnh (camera bay, nhân vật diễn, hộp thoại, bỏ qua).
 - [x] **Khung xương võ + xưởng võ** (thêm theo yêu cầu, chờ chơi thử): 15 khớp, chiêu là file dữ liệu, xưởng `xuong.html` để tự thiết kế; 11 chiêu: đấm thẳng, đấm móc (quyền Anh), đá tống, đá lái (Vovinam), đỡ, né, trúng đòn, ngã, đứng dậy, túm, bị túm – mọi đòn và tư thế đánh nhau đều đã dùng chiêu võ (trừ bị ném, xoay, lao, ăn mừng).
-- [ ] **Đo rủi ro sớm:** (1) ✅ *xong phần đo trên máy chủ (`tai.html`): gộp cả người còn ~2 lệnh vẽ/người (200 người ~400 thay vì ~8.000), thêm xa vẽ gộp còn ~130; đã áp gộp cho mọi nhân vật trong trận; tự hạ trần 200→120→60 ở `src/hieu-nang.js`. Còn chờ người dùng mở trên điện thoại thật để lấy số khung/giây.* (1 – gốc) dựng sân 200 người low-poly (lính đơn giản) đo khung hình trên điện thoại ở 3 mức độ đông; nếu dưới 30 khung/giây thì điện thoại tự hạ trần xuống 120 hoặc 60 và gom lính ở xa thành nhóm vẽ gộp. (2) AI đồng đội viết **một bộ khung chung** (bám Phong, chọn mục tiêu, né, cứu) + mỗi người chỉ thêm 1 tài và 1 chiêu đôi dạng dữ liệu, để 12 người không thành 12 hệ thống riêng; bản thử dùng 3 người khác kiểu (Khải, Mai, Vy).
+- [ ] **Đo rủi ro sớm:** (1) ✅ *xong phần đo trên máy chủ (`tai.html`): gộp cả người còn ~2 lệnh vẽ/người, đã áp cho mọi nhân vật trong trận. **Quy mô đã giảm: trận lớn nhất tối đa 100 người** (100 người ≈ 200 lệnh vẽ); tự hạ trần 100→75→50 khi < 30 khung/giây (`src/hieu-nang.js`). Còn chờ đo trên điện thoại thật.* (2) AI đồng đội viết **một bộ khung chung** (bám Phong, chọn mục tiêu, né, cứu) + mỗi người chỉ thêm 1 tài và 1 chiêu đôi dạng dữ liệu, để 12 người không thành 12 hệ thống riêng; bản thử dùng 3 người khác kiểu (Khải, Mai, Vy).
 - **Duyệt:** chơi thử 3 bản trên máy tính và điện thoại; chốt cảm giác đánh, lái, cắt cảnh, và số người tối đa trên sân cho điện thoại.
 
 ## GĐ 3 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò
@@ -58,7 +58,7 @@
 - [ ] Đường 3 (đổ đèo nóng phanh, hết xăng đường cát, cây xăng ven biển).
 - [ ] Bản đồ Bãi Gió: bến cá, cầu cảng (triều lên), vựa cá, resort đang xây, trụ sở xã.
 - [ ] Minh, Hải nhập đoàn; tay đôi Na; sửa thuyền và ra khơi với ông Năm.
-- [ ] Trận: cầu cảng + Long xuất hiện (~80 người), vựa cá Sáu Lò, resort + Bà Tư Cảng 3 pha.
+- [ ] Trận: cầu cảng + Long xuất hiện (~65 người), vựa cá Sáu Lò, resort + Bà Tư Cảng 3 pha.
 - [ ] Trung uý Đức, gặp Tùng, đồng hồ 3 ngày.
 - [ ] Cắt cảnh: đến biển, Long tháo mũ, phản diện 3, hồi tưởng 2, đêm bãi biển (Long), rời biển.
 - [ ] Nhạc biển.
@@ -69,13 +69,13 @@
 - [ ] Bản đồ phố đầy đủ: khu trọ, chợ đêm, hẻm, văn phòng Khang, toà nhà đang xây.
 - [ ] Trang, Quân nhập đoàn; Tuấn (thuyết phục hoặc đánh); chú Toàn.
 - [ ] Đột nhập văn phòng Khang + rượt qua hẻm; cắt cảnh "Gọi viện binh".
-- [ ] **Đại chiến khu trọ** 150–200 người, 4 đợt viện binh theo Quý mến.
+- [ ] **Đại chiến khu trọ** tối đa 100 người, 4 đợt viện binh theo Quý mến.
 - [ ] Toà nhà: Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha (mưa đêm).
 - [ ] Tập đoàn V, cha con nhà Long, Đức chở Tùng lên, đoạn kết thăm lại 4 vùng, ảnh cổng trường, tổng kết bảng đếm Phong – Khải.
 - **Duyệt:** chơi trọn game từ đầu tới cuối.
 
 ## GĐ 7 – Đánh bóng & phát hành
-- [ ] Cân bằng độ khó, quy mô trận theo độ đông; thua là đánh lại.
+- [ ] Cân bằng độ khó, quy mô trận theo độ đông (tối đa 100); thua là đánh lại.
 - [ ] Hiệu năng điện thoại (mặc định đồ hoạ Thấp), điều khiển cảm ứng.
 - [ ] Hoàn thiện nhạc và tiếng động; nhật ký ảnh đủ 6 điểm + 1 ảnh ẩn mỗi vùng.
 - [ ] Bot test chơi trọn game, sửa lỗi kẹt.

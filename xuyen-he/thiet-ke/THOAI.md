@@ -1660,7 +1660,7 @@ Mô hình dùng chung nhóm **Quảng cáo & băng rôn** (`VAT_DUNG.md`), đổ
 > **Hải:** Sóng lên rồi.
 > **Gợi ý:** **Triều đang lên** – mỗi phút mặt cầu cảng hẹp lại một đoạn. Hải mạnh gấp rưỡi ở chỗ ướt. Cường Mập **lao thân hất người xuống nước** – né sang bên.
 
-### Trận cầu cảng *(~80 người trên sân; đoàn 10, địch đông gấp ba mỗi đợt)*
+### Trận cầu cảng *(~65 người trên sân; đoàn 10, địch đông gấp ba mỗi đợt)*
 | Đợt | Thoại |
 |---|---|
 | 1 | **Cường Mập:** "Đứa nào rớt xuống nước thì tự bơi vô!" · **Đại:** "Tao nặng, tao không rớt." |

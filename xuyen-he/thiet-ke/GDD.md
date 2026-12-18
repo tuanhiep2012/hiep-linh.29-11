@@ -150,9 +150,11 @@ Mỗi cấp: Máu +6%, Lực/Tốc/Lì +4% (Phong +5%). Đồng đội lên cấ
 
 | Độ đông | Tối đa trên sân | Mặc định |
 |---|---|---|
-| Gọn | 60 | Điện thoại |
-| Đông | 120 | |
-| Rất đông | 200 | Máy tính |
+| Gọn | 50 | Điện thoại yếu (tự hạ khi < 30 khung/giây) |
+| Đông | 75 | Điện thoại |
+| Đủ | 100 | Máy tính |
+
+*Quy mô đã giảm (12/2026): trận đông nhất – đại chiến khu trọ – tối đa 100 người trên sân; trọng tâm là Phong và nhóm bạn.*
 
 - Quá giới hạn: địch xếp hàng chờ ngoài sân, vào dần theo đợt.
 
