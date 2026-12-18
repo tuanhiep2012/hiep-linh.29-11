@@ -86,3 +86,34 @@ export function aiCho(f, G, dt) {
   if (Math.hypot(x - f.pos.x, z - f.pos.z) < .6) { if (++f.wi >= f.duong.length) { f.xong = true; f.set('out'); f.root.visible = false; } return; }
   f.walk(dirTo(f, x, z), true, dt);
 }
+
+// đối thủ tay đôi (trận tỉ thí): f.cach = dung | danh | thu | that (do bước hướng dẫn đặt)
+export function aiDoiThu(f, G, dt) {
+  const P = G.phong, d = f.dist(P);
+  f.aiT -= dt; f.hucCd = (f.hucCd ?? 4) - dt;
+  if (f.hucBao > 0) {           // báo trước cú húc: đứng gồng 0,6 giây có dấu "!"
+    f.hucBao -= dt; f.speed = 0; f.faceTo(P);
+    if (f.hucBao <= 0) { const a = f.face; f.chargeDir = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)); f.chargeHit = new Set(); f.set('charge'); G.sfx('kick', 20); }
+    return;
+  }
+  if (!f.free) { f.speed = 0; return; }
+  if (f.cach === 'dung') { f.speed = 0; f.faceTo(P); if (f.state === 'block') f.set('idle'); return; }
+  if (f.cach === 'thu') { f.speed = 0; f.faceTo(P); if (f.state !== 'block') { f.set('block'); } f.blockT = 1; return; }
+  if (f.state === 'block') { if (f.t > .7 || f.cach === 'danh') f.set('idle'); else { f.faceTo(P); return; } }
+  const that = f.cach === 'that';
+  // đánh thật: đỡ khi Phong vung đòn, húc vai khi đứng cách 3–6 m
+  if (that && P.state === 'atk' && P.atkPhase === 'wind' && d < 2 && Math.random() < dt * 5) { f.faceTo(P); f.set('block'); f.blockT = 1; return; }
+  if (that && f.hucCd <= 0 && d > 3 && d < 6) { f.hucBao = .6; f.hucCd = 6 + Math.random() * 2; G.pop(f, '!', 'big'); return; }
+  if (d > 1.15) { f.walk(dirTo(f, P.pos.x, P.pos.z), d > 4, dt); return; }
+  f.speed = 0; f.faceTo(P);
+  if (f.aiT > 0 || !P.up) return;
+  f.attack(that && Math.random() < .3 ? 'eh' : 'e', G);
+  f.aiT = that ? .7 + Math.random() * .6 : 1.6 + Math.random() * .6;
+}
+
+// người đứng xem: quay về phía trận, thỉnh thoảng hò reo
+export function aiXem(f, G, dt) {
+  f.speed = 0; if (!f.free) return;
+  f.face += angDiff(f.face, f.angTo(G.phong)) * Math.min(1, dt * 3);
+  f.aiT -= dt; if (f.aiT <= 0) { if (Math.random() < .55) f.set('cheer'); f.aiT = 1.2 + Math.random() * 3; }
+}

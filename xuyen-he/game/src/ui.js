@@ -58,8 +58,8 @@ export function makeUI(G) {
         el.querySelector('.bar b').style.transform = `scaleX(${Math.max(0, m.hp / m.maxhp)})`; el.classList.toggle('out', m.hp <= 0);
       }
       $('cP').textContent = G.stats.kos[G.phong.key] || 0; $('cK').textContent = G.stats.kos[G.tran.dem] || 0;
-      const boss = G.fighters.find((f) => f.tier === 'truong' && f.alive);
-      $('boss').classList.toggle('hide', !boss); if (boss) $('bossHp').style.transform = `scaleX(${Math.max(0, boss.hp / boss.maxhp)})`;
+      const boss = G.fighters.find((f) => (f.tier === 'truong' || f.doiThu) && f.alive);
+      $('boss').classList.toggle('hide', !boss); if (boss) $('boss').firstChild.textContent = boss.doiThu ? boss.name.toUpperCase() : 'ĐỘI TRƯỞNG'; if (boss) $('bossHp').style.transform = `scaleX(${Math.max(0, boss.hp / boss.maxhp)})`;
       ui.mini();
     },
     mini() {
@@ -72,6 +72,11 @@ export function makeUI(G) {
         x.fillStyle = f.role === 'player' ? '#fff' : f.side === 'dan' ? '#f2ede0' : f.side === 'ta' ? (f.role === 'crowd' ? '#6fbf6a' : '#3ad1e8') : f.tier === 'truong' ? '#ff6a2a' : '#c8141d';
         const r = f.role === 'player' ? 4 : 2.5; x.beginPath(); x.arc((f.pos.x + A.W) * sx, (f.pos.z + A.D) * sz, r, 0, 7); x.fill();
       }
+    },
+    hd(b, dem = 0, that = false) {   // bảng hướng dẫn (trận dạy)
+      const el = $('hd'); el.classList.toggle('hide', !b); if (!b) return;
+      $('hdT').textContent = b.chu; $('hdN').textContent = b.can ? `${dem}/${b.can}` : ''; $('hdBo').classList.toggle('hide', that);
+      el.classList.toggle('that', that); if (that) setTimeout(() => el.classList.add('hide'), 5000);
     },
     lenh() { const el = $('lenh'), L = { theo: 'THEO TÔI', xong: 'XÔNG LÊN', giu: 'GIỮ CHỖ' }[G.lenh]; el.classList.toggle('hide', !G.mates.length); el.textContent = `Lệnh: ${L} · O`; },
     cuu(list, gan, giay) { // người gục: nhắc kéo dậy + thanh tiến độ

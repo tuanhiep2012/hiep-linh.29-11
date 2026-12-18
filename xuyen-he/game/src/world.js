@@ -53,6 +53,16 @@ const VAT = {
     const q = Math.abs(Math.sin(ry)) > .5;
     return { o: g, hw: q ? .6 : 1.15, hd: q ? 1.15 : .6, x, sap: { mai, hang, do: 0, t: 0 } };
   },
+  // khung thành sân bóng (cột trắng + xà ngang + lưới mờ phía sau); ry = 0: miệng khung nhìn theo trục x
+  khung_thanh: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const tr = M('#f2ede0', .5);
+    for (const k of [-1, 1]) box(.12, 2.2, .12, tr, 0, 1.1, k * 1.8, g);
+    box(.12, .12, 3.72, tr, 0, 2.2, 0, g);
+    const luoi = new THREE.MeshStandardMaterial({ color: '#e0dcd4', transparent: true, opacity: .25, roughness: 1 });
+    box(.04, 2.2, 3.6, luoi, Math.sign(x || 1) * .9, 1.1, 0, g); box(.9, .04, 3.6, luoi, Math.sign(x || 1) * .45, 2.2, 0, g);
+    const q = Math.abs(Math.sin(ry)) > .5;
+    return { o: g, hw: q ? 1.9 : .25, hd: q ? .25 : 1.9 };
+  },
   // bảng quảng cáo Đất Vàng trên giàn – đá vào chân để đổ về phía trước
   bang: (s, x, z, ry = 0) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g);

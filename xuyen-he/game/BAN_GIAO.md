@@ -1,6 +1,6 @@
 # Bàn giao – mã game Bá Vương Xuyên Hè
 
-## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · khung AI đồng đội + trận chợ phiên (`?tran=cho-phien`) · cắt cảnh "Rời phố" · lái xe Đường 1
+## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · khung AI đồng đội + trận chợ phiên (`?tran=cho-phien`) · trận hướng dẫn tỉ thí Khải (`?tran=ti-thi-khai`) · đo FPS trong trận · cắt cảnh "Rời phố" · lái xe Đường 1
 Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư mục `xuyen-he/game/`). Không cần cài gì; Three.js r187 nằm trong `lib/`.
 
 | File | Việc |
@@ -14,7 +14,7 @@ Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư 
 | `src/ai.js` | lính (xếp lượt tối đa 3 đánh Phong, vòng ngoài đi ngang, lính khá biết đỡ, đội trưởng đá nặng), dân phe mình (giữ hàng quanh ki-ốt), người đi chợ (`aiCho`: chạy theo đường, địch sát bên thì kẹt ôm đầu) |
 | `src/dong-doi.js` | **khung AI đồng đội chung**: 1 vòng suy nghĩ cho mọi bạn, khác nhau ở hồ sơ `HEROES[k].ai`; lệnh của Phong (`LENH`), gục nằm chờ + kéo dậy (`keoDay`), tài riêng (`TAI`: huc, flash, keo), chiêu đôi (`COMBO`: songson, kinhlup, khoanhkhac, gioloc) |
 | `src/ui.js` | HUD GDD §13, số sát thương, dấu "!" của Khoa, cắt cảnh chiêu đôi, ra sân, bảng cuối, cần + 5 nút cảm ứng |
-| `src/world.js` | dựng sân từ dữ liệu trận; bảng `VAT` các loại vật (phuy, phuy_do, xi_mang, thung_go, cot_dien, kiot, sap, bang) |
+| `src/world.js` | dựng sân từ dữ liệu trận; bảng `VAT` các loại vật (phuy, phuy_do, xi_mang, thung_go, cot_dien, kiot, sap – đổ được, khung_thanh, bang) |
 | `src/data.js` | chỉ số, ngoại hình, câu thoại (lấy từ `thiet-ke/nhan-vat/chars-data.js`), bậc địch, đòn |
 | `src/tran/*.js` | **mỗi trận 1 file dữ liệu**: sân (cỡ, nền, trời, tường), vật `[loại, x, z, quay]`, đội, dân, cổng ra lính, đợt lính, chữ thắng/thua; đăng ký ở `src/tran/index.js` |
 | `src/canh/play.js` | máy chạy cắt cảnh: đọc kịch bản, diễn viên + tư thế, xe, camera, trời, hộp thoại, nút Bỏ qua |
@@ -23,6 +23,8 @@ Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư 
 | `src/render/painted.js`, `lowpoly.js`, `props.js`, `chars-data.js` | bản sao từ `thiet-ke/nhan-vat/` và `thiet-ke/vat-dung/` – sửa ở đó rồi chép lại |
 
 ## Thêm trận mới (không sửa mã)
+Trường thêm (tuỳ chọn) trong file trận: `phu` (dòng phụ dưới tên trận), `moTa` (HTML mô tả ở menu), `cho` (người đi chợ chạy qua sân), `doiThu: [[nhân vật, x, z]]` (nhân vật trong HEROES đánh phe địch, AI tay đôi `aiDoiThu`), `xem: [[x, z]]` (người đứng xem hò reo), `giaoHuu` (thua vẫn đi tiếp), `huongDan` (các bước dạy: `k` dam/da/do/ne/nang/that, `can`, `chu`, `khai` = cách đối thủ đánh dung/danh/thu/that, `noi`), `ket.loi: { thang, thua }` (câu cuối trận). `dot: []` khi chỉ có đối thủ. Nút "Đổi trận" ở menu xoay vòng mọi trận trong `src/tran/index.js`.
+
 1. Chép `src/tran/bai-dat-sau-cho.js` thành file mới, sửa dữ liệu.
 2. Thêm 1 dòng vào `src/tran/index.js`.
 3. `npm run check -- --no-bot` để soát dữ liệu, rồi `npm run check <khoá>` cho bot đánh thử.
@@ -60,6 +62,7 @@ Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `
 | Khải | trước · chỗ đông | **huc**: ≥ 3 địch trong 4 m → húc vai (7 giây/lần); địch đỡ thì đá nặng phá thế | Song Sơn |
 | Khoa | sau · địch nằm | (dấu "!" báo đánh lén, trong `main.js`) | Kính Lúp |
 | Mai | xa · gần nhất | **flash**: ≥ 3 địch trong nón 6 m ±40° → choáng 1,2 giây (8 giây/lần) | Khoảnh Khắc: địch chậm còn 30% trong 3 giây, Phong vẫn nhanh; tự chụp 1 tấm → bảng cuối trận như trang nhật ký |
+| Sơn (khách, trận chợ phiên) | giữ khu 6 m quanh chỗ đứng (`giu`), không nhận lệnh, không chiêu đôi (`khach`) | **quat**: tóm địch sát bên, 0,35 giây sau quật vào sạp gần hoặc đám địch | – |
 | Vy | vòng ngoài · gần nhất | **keo**: chạy tới kéo bạn gục dậy (1 giây), đưa người đi chợ bị kẹt ra | Gió Lốc: cả đoàn đi nhanh ×1,5 trong 8 giây |
 
 **Lệnh (phím O / nút Lệnh, xoay vòng):** Theo tôi (vùng 8 m quanh Phong, mặc định) · Xông lên (15 m) · Giữ chỗ (4 m quanh chỗ đứng lúc ra lệnh).
@@ -96,3 +99,6 @@ Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh
 | gộp theo khớp | ~5.300 | 220k |
 | gộp cả người | ~400 | 250–330k |
 | gộp cả người + xa vẽ gộp | ~130 | ~110k |
+
+## Đo máy trong trận
+Góc phải trên (dưới bản đồ nhỏ) hiện FPS từng giây (xanh ≥ 50, vàng 30–50, đỏ < 30). Cuối trận, mục "Máy bạn": FPS trung bình / thấp nhất (bỏ giây đầu), số người đông nhất trên sân, mức đồ hoạ và tỉ lệ điểm ảnh, số lệnh vẽ trung bình, cỡ màn, tên GPU. Người chơi chụp màn hình mục này gửi về để chốt quy mô cho điện thoại. `snap().may` trả cùng số liệu cho bot.

@@ -22,7 +22,10 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     if (T.dem && !T.doi.some(([k]) => k === T.dem)) bad.push(`dem: "${T.dem}" không có trong đội`);
     for (const [l, x, z] of T.vat) { if (!LOAI.includes(l)) bad.push(`vật: loại "${l}" chưa có (có: ${LOAI.join(', ')})`); inSan(x, z, l); }
     for (const [x, z] of T.dan || []) inSan(x, z, 'dân');
-    for (const [x, z] of T.cong) inSan(x, z, 'cổng');
+    for (const [x, z] of T.cong || []) inSan(x, z, 'cổng');
+    for (const [k, x, z] of T.doiThu || []) { if (!HEROES[k]) bad.push(`đối thủ: chưa có nhân vật "${k}"`); inSan(x, z, k); }
+    for (const [x, z] of T.xem || []) inSan(x, z, 'người xem');
+    if (!T.dot.length && !T.doiThu?.length) bad.push('trận không có đợt lính lẫn đối thủ');
     if (T.cho) { if (!TIERS.cho) bad.push('cho: thiếu bậc "cho" trong TIERS'); T.cho.duong.forEach((d, i) => { if (d.length < 2) bad.push(`cho: đường ${i + 1} cần ≥ 2 điểm`); d.forEach(([x, z], j) => j && j < d.length - 1 && inSan(x, z, `đường chợ ${i + 1}`)); }); }
     for (const [k] of T.doi) if (HEROES[k] && T.doi[0][0] !== k && !HEROES[k].ai) bad.push(`đội: "${k}" chưa có hồ sơ ai trong data.js`);
     { const dd = fs.readFileSync(path.join(ROOT, 'src/dong-doi.js'), 'utf8'), CB = [...dd.matchAll(/^  (\w+)\(P, m, G/gm)].map((x) => x[1]), TA = [...dd.matchAll(/^  (\w+): \{\n    thu\(/gm)].map((x) => x[1]);
@@ -30,11 +33,12 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     T.dot.forEach((w, i) => { for (const k of Object.keys(w)) if (k !== 'line' && !TIERS[k]) bad.push(`đợt ${i + 1}: bậc "${k}" chưa có`); });
     const tong = T.dot.reduce((a, w) => a + (w.linh || 0) + (w.kha || 0) + (w.truong || 0), 0);
     if (bad.length) { console.log(`✗ ${id}: dữ liệu sai\n  - ` + bad.join('\n  - ')); fail++; continue; }
-    if (noBot) { console.log(`✓ ${id}: dữ liệu ổn · ${T.dot.length} đợt, ${tong} lính`); continue; }
+    if (noBot) { console.log(`✓ ${id}: dữ liệu ổn · ${T.dot.length ? `${T.dot.length} đợt, ${tong} lính` : `tay đôi ${T.doiThu.map((d) => d[0]).join(', ')}`}${T.huongDan ? ` · ${T.huongDan.length} bước dạy` : ''}`); continue; }
     const { runBot } = require('./bot.cjs');
     const r = await runBot({ tran: id }), F = r.final, c = r.checks, miss = Object.keys(c).filter((k) => !c[k]);
     const ok = !r.errs.length && F.state === 'end' && F.enemies.alive === 0 && !miss.length;
-    console.log(`${ok ? '✓' : '✗'} ${id}: hạ ${F.enemies.total - F.enemies.alive}/${tong} · ${F.time}s trong game · ${r.secs}s chạy · lỗi ${r.errs.length}` + (miss.length ? ` · chưa thử được: ${miss.join(', ')}` : ''));
+    const tongDich = tong + (T.doiThu?.length || 0);
+    console.log(`${ok ? '✓' : '✗'} ${id}: hạ ${F.enemies.total - F.enemies.alive}/${tongDich} · ${F.time}s trong game · ${r.secs}s chạy · lỗi ${r.errs.length}` + (miss.length ? ` · chưa thử được: ${miss.join(', ')}` : ''));
     if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
     if (!ok) fail++;
   }

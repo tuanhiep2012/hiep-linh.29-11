@@ -31,13 +31,15 @@
 - [x] **Bản thử lái xe + đoàn xe** (chờ chơi thử, `?duong=duong-1`): quãng đường ngắn; lái Wave, đoàn bám theo, thủng săm, hết xăng, trạm dừng, trò chuyện trên xe.
 - [x] **Bản thử cắt cảnh camera động** *(xong, chờ xem thử – "Rời phố": kịch bản viết gần như THOAI.md + lệnh `@`, camera bay, đề xe tịt/nổ, sương tan, chữ tên game; bot chạy hết 53 bước không lỗi)*: dựng cảnh "Rời phố" bằng công cụ cắt cảnh (camera bay, nhân vật diễn, hộp thoại, bỏ qua).
 - [x] **Khung xương võ + xưởng võ** (thêm theo yêu cầu, chờ chơi thử): 15 khớp, chiêu là file dữ liệu, xưởng `xuong.html` để tự thiết kế; 11 chiêu: đấm thẳng, đấm móc (quyền Anh), đá tống, đá lái (Vovinam), đỡ, né, trúng đòn, ngã, đứng dậy, túm, bị túm – mọi đòn và tư thế đánh nhau đều đã dùng chiêu võ (trừ bị ném, xoay, lao, ăn mừng).
+- [x] **Đo FPS trong trận** (chờ ảnh chụp từ điện thoại): góc HUD hiện FPS, bảng cuối trận có mục "Máy bạn" (FPS trung bình / thấp nhất, đông nhất, đồ hoạ, lệnh vẽ, GPU). Trận chợ phiên thêm Sơn "Núi" (khách, giữ khu sạp, tóm và quật) và sạp chợ đổ được (đếm ở bảng cuối).
 - [x] **Khung AI đồng đội chung** (chờ chơi thử, `?tran=cho-phien`): mọi bạn dùng chung 1 vòng suy nghĩ, khác nhau ở hồ sơ; thêm Mai (đèn flash, Khoảnh Khắc chụp ảnh nhật ký) và Vy (kéo bạn gục, đưa dân kẹt ra, Gió Lốc); 3 lệnh nhanh (O); gục nằm chờ cứu (Vy hoặc Phong giữ E); trận chợ phiên Bản Mây 4 người vs 25 lính 3 đợt, người đi chợ chạy qua sân.
 - [ ] **Đo rủi ro sớm:** (1) ✅ *xong phần đo trên máy chủ (`tai.html`): gộp cả người còn ~2 lệnh vẽ/người, đã áp cho mọi nhân vật trong trận. **Quy mô đã giảm: trận lớn nhất tối đa 100 người** (100 người ≈ 200 lệnh vẽ); tự hạ trần 100→75→50 khi < 30 khung/giây (`src/hieu-nang.js`). Còn chờ đo trên điện thoại thật.* (2) AI đồng đội viết **một bộ khung chung** (bám Phong, chọn mục tiêu, né, cứu) + mỗi người chỉ thêm 1 tài và 1 chiêu đôi dạng dữ liệu, để 12 người không thành 12 hệ thống riêng; bản thử dùng 3 người khác kiểu (Khải, Mai, Vy).
 - **Duyệt:** chơi thử 3 bản trên máy tính và điện thoại; chốt cảm giác đánh, lái, cắt cảnh, và số người tối đa trên sân cho điện thoại.
 
 ## GĐ 3 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò
 - [ ] Bản đồ phố mở đầu: nhà Phong, cổng Bách Khoa, sân bóng, quán trà đá, hẻm.
-- [ ] Tỉ thí Khải (trận hướng dẫn), cứu Quân, cảnh trà đá, nhập đoàn Khải.
+- [x] **Trận tỉ thí Khải (hướng dẫn)** *(chờ chơi thử, `?tran=ti-thi-khai` hoặc nút Đổi trận)*: sân bóng khu trọ, tay đôi giao hữu, sinh viên đứng xem; 6 bước dạy đấm → đá → đỡ → né → đòn nặng → đánh thật (Khải húc vai có báo "!"); thua vẫn đi tiếp.
+- [ ] Cứu Quân, cảnh trà đá, nhập đoàn Khải.
 - [ ] Đường 1 (sự cố, quán nước đầu cầu, trò chuyện Phong – Khải).
 - [ ] Bản đồ Làng Bến Đò; Khoa, Hùng, Đại nhập đoàn; Tèo, Bà Sáu, Ông Bảy, anh Lành.
 - [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".

@@ -29,6 +29,7 @@ export function combatAPI(G) {
       }
       // đỡ
       if (t.state === 'block' && Math.abs(angDiff(t.face, t.angTo(a))) < 1.4 && !opt.unblockable) {
+        if (t.role === 'player' && a.doiThu && !m.guardBreak) G.hdSu?.('do');
         if (m.guardBreak) { G.pop(t, 'PHÁ THẾ', 'big'); }
         else if (t.blockT < .15 && t.role !== 'crowd') { // đỡ đẹp → phản đòn tự động
           G.pop(t, 'ĐỠ ĐẸP!', 'big'); a.set('hit'); a.vel.copy(dir).multiplyScalar(2);
@@ -46,6 +47,8 @@ export function combatAPI(G) {
       if (a.crit > 0 && a.role === 'player') { mult *= 2; a.crit--; G.pop(t, 'CHÍ MẠNG', 'crit'); }
       const c = dmgCalc(opt.base ?? m.dmg, a, t, mult);
       t.hp -= c; t.lastBy = a; t.hurtT = G.time;
+      if (t.hpSan && t.hp < t.hpSan) t.hp = t.hpSan;   // trận hướng dẫn: chưa cho gục
+      if (a.role === 'player' && t.doiThu) G.hdSu?.(m.guardBreak ? 'nang' : m.kind === 'k' ? 'da' : 'dam');
       G.pop(t, c, mult > 1.5 ? 'crit' : a.role === 'player' ? 'me' : '');
       const armor = t.tier === 'truong' && !m.hard && !m.down;
       const push = (opt.push ?? m.push) * (t.tier === 'truong' ? .35 : 1);

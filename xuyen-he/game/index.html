@@ -15,8 +15,9 @@
     <div class="bars"><div class="nm">PHONG <i>"Bá Vương"</i></div><div class="bar hp"><b id="meHp"></b></div><div class="bar no"><b id="meNo"></b><span>NỘ</span></div></div>
   </div>
   <div id="mates"></div>
-  <div id="title"><div id="tName">Bãi đất sau chợ</div><div id="tWave">Đợt 1/3</div><div id="lenh" class="hide"></div><div id="fpsBox"></div></div>
-  <div id="tr"><canvas id="mini" width="136" height="104"></canvas><div id="count"><span>Phong <b id="cP">0</b></span><span class="vs">–</span><span><b id="cK">0</b> <i id="cKn"></i></span></div></div>
+  <div id="title"><div id="tName">Bãi đất sau chợ</div><div id="tWave">Đợt 1/3</div><div id="lenh" class="hide"></div></div>
+  <div id="tr"><canvas id="mini" width="136" height="104"></canvas><div id="count"><span>Phong <b id="cP">0</b></span><span class="vs">–</span><span><b id="cK">0</b> <i id="cKn"></i></span></div><div id="fpsBox"></div></div>
+  <div id="hd" class="hide"><span id="hdT"></span> <b id="hdN"></b><button id="hdBo">Bỏ qua hướng dẫn ›</button></div>
   <div id="boss" class="hide"><div class="nm">ĐỘI TRƯỞNG</div><div class="bar"><b id="bossHp"></b></div></div>
   <div id="sub"></div>
   <div id="help">J đấm (giữ = túm) · K đá (giữ = đá nặng) · L đỡ / L+hướng né · U phối hợp · I nộ · O lệnh · giữ E kéo bạn dậy · Shift chạy · Esc dừng</div>
@@ -43,7 +44,7 @@
   <div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div>
   <button id="go" class="big">VÀO TRẬN</button>
   <button id="toCanh" onclick="location.search='canh=roi-pho'">🎬 Xem cắt cảnh "Rời phố"</button>
-  <button id="toTran" onclick="location.search=/cho-phien/.test(location.search)?'':'tran=cho-phien'">🧺 Đổi trận: Chợ phiên Bản Mây ⇄ Bãi đất sau chợ</button>
+  <button id="toTran">🔁 Đổi trận</button>
   <button id="toDuong" onclick="location.search='duong=duong-1'">🛵 Lái Đường 1: Phố → Làng Bến Đò</button>
   <button id="toXuong" onclick="location.href='xuong.html'">🥋 Xưởng võ: tự thiết kế chiêu</button>
   <button id="toTai" onclick="location.href='tai.html'">📊 Thử tải 100 người (đo khung hình)</button>

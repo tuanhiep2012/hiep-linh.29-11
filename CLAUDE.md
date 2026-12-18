@@ -19,7 +19,7 @@
 ## Xuyên Hè – tài liệu (`xuyen-he/`)
 | File | Nội dung |
 |---|---|
-| `KE_HOACH.md` | 8 giai đoạn; GĐ0–1 đã duyệt, đang GĐ2 |
+| `KE_HOACH.md` | 8 giai đoạn; GĐ0–1 đã duyệt, GĐ2 chờ duyệt, đã bắt đầu GĐ3 |
 | `KICH_BAN.md` | cốt truyện, phần 1–4 |
 | `thiet-ke/GDD.md` | điều khiển §2, chỉ số §3, đánh nhau §4, HUD §13, đồ hoạ §16, kiến trúc §17 |
 | `thiet-ke/THOAI.md` → `thoai.html` | thoại đầy đủ 4 phần |
@@ -35,7 +35,7 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 
 ## Xuyên Hè – mã game (`xuyen-he/game/`, xem `BAN_GIAO.md`)
 - Three.js r187 trong `lib/`, không build. ES module, `package.json` có `"type":"module"`.
-- **Trận = dữ liệu**: mỗi trận 1 file `src/tran/<khoá>.js` (sân, vật, đội, dân, cổng, đợt lính), đăng ký 1 dòng ở `src/tran/index.js`, mở bằng `index.html?tran=<khoá>`. Thêm trận **không sửa mã**; loại vật mới thêm vào `VAT` trong `src/world.js`; nhân vật mới thêm vào `HEROES` trong `src/data.js`.
+- **Trận = dữ liệu**: mỗi trận 1 file `src/tran/<khoá>.js` (sân, vật, đội, dân, cổng, đợt lính; tuỳ chọn: đối thủ tay đôi, người xem, bước hướng dẫn, người đi chợ – xem BAN_GIAO), đăng ký 1 dòng ở `src/tran/index.js`, mở bằng `index.html?tran=<khoá>`. Thêm trận **không sửa mã**; loại vật mới thêm vào `VAT` trong `src/world.js`; nhân vật mới thêm vào `HEROES` trong `src/data.js`.
 - **Kiểm tra: `cd xuyen-he/game && npm run check`** (soát dữ liệu trận + kịch bản cảnh, bot đánh mỗi trận và chạy mỗi cảnh, 1 dòng/mục). `npm run check -- --no-bot` chỉ soát dữ liệu (vài giây). Ảnh để xem: `node test/bot.cjs <khoá> <thư mục ảnh>`.
 - **Cắt cảnh = kịch bản**: mỗi cảnh 1 file `src/canh/<khoá>.js`, thoại chép gần nguyên văn từ `THOAI.md` + lệnh `@` (bảng lệnh trong `BAN_GIAO.md`), đăng ký ở `src/canh/index.js`, mở bằng `index.html?canh=<khoá>`.
 - **Lái xe = dữ liệu**: mỗi quãng 1 file `src/duong/<khoá>.js` (tim đường, đoàn xe, mốc: nói/vật/cầu/cờ/thủng săm/trạm), đăng ký ở `src/duong/index.js`, mở bằng `index.html?duong=<khoá>`; động cơ ở `src/duong/drive.js`.

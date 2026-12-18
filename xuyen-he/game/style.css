@@ -155,7 +155,12 @@ body.cham #c { filter: saturate(.45) sepia(.25) contrast(1.08); }
 #btns .b7 { right: 92px; bottom: 156px; width: 54px; height: 54px; font-size: 11px; border-color: #6fbf6a; }
 
 /* đo máy: FPS góc + bảng cuối trận */
-#fpsBox { margin-top: 2px; font-size: 10px; font-weight: 700; color: #9fd89a; opacity: .85; }
+#fpsBox { text-align: right; margin-top: 3px; text-shadow: 0 1px 0 #000; font-size: 10px; font-weight: 700; color: #9fd89a; opacity: .85; }
 #fpsBox.vua { color: #ffcf4a; } #fpsBox.xau { color: #ff6a5a; }
 #endMay { margin: 4px 0 12px; padding: 8px 10px; font-size: 12px; line-height: 1.5; color: #d8d0c0; background: #ffffff0d; border: 1px dashed #c9a23a88; border-radius: 4px; }
 #endMay b { color: #ffcf4a; } #endMay i { color: #a89e8c; }
+
+/* trận hướng dẫn */
+#hd { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); width: min(560px, 92vw); padding: 8px 12px; background: #141218d8; border: 2px solid #3ad1e8; border-radius: 6px; font-size: 14px; line-height: 1.4; text-align: center; pointer-events: auto; }
+#hd b { color: #3ad1e8; margin-left: 6px; } #hd.that { border-color: #ffcf4a; }
+#hdBo { display: block; margin: 6px auto 0; padding: 3px 10px; font-size: 12px; background: transparent; border: 1px solid #ffffff55; }

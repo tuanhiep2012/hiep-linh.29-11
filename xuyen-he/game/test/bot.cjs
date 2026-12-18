@@ -16,11 +16,11 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   await pg.click('#go'); await pg.waitForTimeout(600);
   await pg.evaluate(() => __xh.skipIntro()); await pg.waitForTimeout(300);
   const snap = () => pg.evaluate(() => __xh.snap());
-  let didCuu = false, didLenh = false, coMai = false, shot = 0, didCut = false, didThrow = false, didProp = false, didRage = false;
+  let lastI = 0, didHuongDan = false, didCuu = false, didLenh = false, coMai = false, shot = 0, didCut = false, didThrow = false, didProp = false, didRage = false;
   await pg.evaluate(() => __xh.god());
   // bot: tiến về địch gần nhất, đấm/đá xen kẽ
   for (let i = 0; i < 900; i++) {
-    const s = await snap(); if (s.state === 'end') break;
+    const s = await snap(); lastI = i; if (s.state === 'end') break;
     const act = await pg.evaluate(({ i }) => {
       const G = __xh.G, P = G.phong, K = __xh.keys;
       const en = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0 && f.up).sort((a, b) => P.dist(a) - P.dist(b));
@@ -47,6 +47,8 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
     }
     if (i === 120 || i === 400) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++ && OUT) await pg.screenshot({ path: path.join(OUT, 'xh_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
     // đồng đội gục → Phong chạy tới giữ E kéo dậy (hoặc Vy kéo trước)
+    // trận hướng dẫn: bot tự đấm/đá qua được bước đầu, rồi bỏ qua phần còn lại (đỡ/né cần người)
+    if (i === 70 && s.hd) { didHuongDan = await pg.evaluate(() => __xh.G.hd.buoc >= 1); await pg.evaluate(() => __xh.G.hdBo()); }
     if (i === 150) {
       await pg.evaluate(() => { __xh.gucThu(__xh.G.mates[0]?.key); __xh.keys.down('KeyO'); __xh.keys.up('KeyO'); });
       didLenh = (await snap()).lenh === 'xong';
@@ -79,7 +81,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   await pg.waitForTimeout(2500); if (OUT) await pg.screenshot({ path: path.join(OUT, 'xh_end.png') });
   const F = await snap(), endShown = await pg.isVisible('#end');
   await b.close(); srv.close();
-  return { tran: tran || 'mặc định', final: F, checks: { didCuu, didLenh, ...(coMai ? { didAnh: F.anh > 0 } : {}), ...(F.coSap ? { didSap: F.sapDo > 0 } : {}), didCut, didThrow, didProp: didProp || !F.props.length, didRage, endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
+  return { tran: tran || 'mặc định', final: F, checks: { ...(F.mates.length ? { didCuu, didLenh, didCut } : {}), ...(F.hd ? { didHuongDan } : {}), ...(coMai ? { didAnh: F.anh > 0 } : {}), ...(F.coSap ? { didSap: F.sapDo > 0 } : {}), didThrow, didProp: didProp || !F.props.length, ...(lastI > 210 ? { didRage } : {}), endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
 }
 module.exports = { runBot };
 if (require.main === module) runBot({ tran: process.argv[2] || '', out: process.argv[3] || __dirname, verbose: true }).then((r) => console.log(JSON.stringify(r, null, 1)));
