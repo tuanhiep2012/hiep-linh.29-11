@@ -4,6 +4,7 @@
    Toạ độ mét: x trái(−)/phải(+), z xa camera(−)/gần(+). */
 export default {
   ten: 'Chợ phiên Bản Mây',
+  moTa: 'Phong, Khải, Mai, Vy giữ chợ phiên Bản Mây trước <b>25 lính Đất Vàng</b> (3 đợt). Người đi chợ chạy ngang sân – đừng đánh trúng họ. Bấm O đổi lệnh cho đồng đội, ai gục thì lại gần giữ E kéo dậy (Vy cũng tự kéo).',
   san: { w: 36, d: 26, nen: 'dat', troi: 'trua', tuong: 'ton' },
   vat: [
     ['sap', -9, -7], ['sap', -4.5, -7], ['sap', 1, -7], ['sap', 6, -7],

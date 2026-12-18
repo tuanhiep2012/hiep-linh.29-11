@@ -19,6 +19,7 @@ const G = { scene, camera, fighters: [], mates: [], time: 0, stats: null, state:
 const tranId = new URLSearchParams(location.search).get('tran') || MAC_DINH;
 const T = G.tran = (await (TRAN[tranId] || TRAN[MAC_DINH])()).default;
 G.world = buildWorld(scene, T);
+if (T.moTa) $('moTa').innerHTML = T.moTa;
 combatAPI(G);
 const ui = makeUI(G);
 Object.assign(G, { pop: ui.pop, banner: ui.banner });
@@ -228,6 +229,7 @@ function loop(now) {
   requestAnimationFrame(loop);
   let dt = Math.min(.05, (now - last) / 1000); last = now;
   fpsN++; fpsT += dt; if (fpsT > 1) { G.fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
+  document.body.classList.toggle('dang-choi', G.state === 'play');   // nút cảm ứng chỉ hiện khi đang đánh, không đè menu
   if (G.state === 'pause') { renderer.render(scene, camera); return; }
   if (slowT > 0) { slowT -= dt; dt *= .04; if (slowT <= 0 && slowDo) { slowDo(); slowDo = null; } }
   step(dt);
