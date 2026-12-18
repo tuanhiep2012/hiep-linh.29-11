@@ -1,6 +1,7 @@
 /* Bản thử đánh nhau – số liệu lấy theo GDD (§3, §4) và hồ sơ nhân vật (chars-data.js). */
 
 // Chỉ số: [Máu, Lực, Tốc, Lì]
+// ai = hồ sơ AI đồng đội (src/dong-doi.js): vitri truoc|sau|xa|ngoai · chon dong|gan|nga · ne = tỉ lệ né · nhip = [giây giữa 2 đòn, ngẫu nhiên thêm] · tai = tài riêng (huc|flash|keo)
 export const HEROES = {
   phong: {
     n: 'Phong', nick: 'Bá Vương', st: [160, 12, 11, 10], face: '#c8141d',
@@ -12,12 +13,28 @@ export const HEROES = {
     look: { h: 1.1, w: 1.2, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#8a6a4a', topT: 'tank', pants: '#3a3a40', shoes: '#2a2a2e', acc: ['towel:#e0dcd4', 'chain'], layer: ['gloves:#2a2a2e', 'rolled'] },
     lines: { ra: 'Đếm đi, hôm nay tao hạ nhiều hơn.', cuu: 'Nằm xuống, thằng Bá Vương!', guc: 'Tao… chỉ trượt chân thôi…', ha: 'Cộng một vào bảng!' },
     combo: { id: 'songson', n: 'SONG SƠN', d: 'Hai người cùng húc, hất văng cả hàng.' },
+    ai: { vitri: 'truoc', chon: 'dong', ne: .35, nhip: [.45, .3], tai: 'huc' },
   },
   khoa: {
     n: 'Khoa', nick: 'Kính', st: [110, 8, 10, 7], face: '#4f6b8a',
     look: { h: 0.96, w: 0.88, skin: '#e0b08a', hair: '#3a2a1a', hs: 'side', top: '#e0dcd4', topT: 'shirt', pants: '#4f6b8a', shoes: '#5a5048', acc: ['glasses', 'bag:#3a4a2a'], layer: ['patch:#c9b57a', 'backpack:#6f8f5a'] },
     lines: { ra: 'Tớ đứng sau. Nhưng tớ thấy hết.', cuu: 'Sau lưng mày kìa!', guc: 'Kính… kính tao đâu…', ha: 'Đúng như tớ tính.' },
     combo: { id: 'kinhlup', n: 'KÍNH LÚP', d: '3 đòn kế tiếp của Phong chí mạng.' },
+    ai: { vitri: 'sau', chon: 'nga', ne: .9, nhip: [.8, 0] },
+  },
+  mai: {
+    n: 'Mai', nick: '', st: [100, 6, 12, 6], face: '#2f74a8',
+    look: { h: .94, w: .9, skin: '#f0c9a0', hair: '#2a1c14', hs: 'pony', top: '#2f74a8', topT: 'tee', jk: '#e0dcd4', pants: '#2a3a5a', shoes: '#f2ede0', acc: ['cam', 'cap:#e8501c'], pat: 'print:#f2ede0', hoodJk: true, layer: ['pouch:#c9b57a'] },
+    lines: { ra: 'Cười lên nào – à thôi, đánh đi.', cuu: 'Nhắm mắt lại!', guc: 'Máy ảnh… đừng vỡ…', ha: 'Tấm này đặt tên "Gục".' },
+    combo: { id: 'khoanhkhac', n: 'KHOẢNH KHẮC', d: 'Chậm thời gian 3 giây, tự chụp một tấm vào nhật ký.' },
+    ai: { vitri: 'xa', chon: 'gan', ne: .6, nhip: [.7, .3], tai: 'flash' },
+  },
+  vy: {
+    n: 'Vy', nick: 'Gió', st: [110, 8, 15, 7], face: '#2f9e4e',
+    look: { h: .97, w: .82, skin: '#f0c9a0', hair: '#141218', hs: 'bun', top: '#2f9e4e', topT: 'tee', pants: '#2a2a2e', shoes: '#e8501c', acc: ['band:#2f9e4e'], pat: 'print:#f2ede0', layer: ['backpack:#e87a9a', 'rolled'] },
+    lines: { ra: 'Ai gục thì gọi tớ!', cuu: 'Tớ kéo cậu ra!', guc: 'Chân… chuột rút…', ha: 'Nhanh hơn gió!' },
+    combo: { id: 'gioloc', n: 'GIÓ LỐC', d: 'Cả đoàn tăng tốc 8 giây.' },
+    ai: { vitri: 'ngoai', chon: 'gan', ne: .7, nhip: [.4, .25], tai: 'keo' },
   },
 };
 
@@ -26,6 +43,7 @@ export const TIERS = {
   linh: { n: 'Lính Đất Vàng', hp: .25, luc: .4, toc: 8, li: 6, block: 0, wind: .42 },
   kha: { n: 'Lính khá', hp: .45, luc: .55, toc: 9, li: 9, block: .45, wind: .36 },
   truong: { n: 'Đội trưởng', hp: 2.0, luc: .9, toc: 8, li: 14, block: .3, wind: .5, heavy: true },
+  cho: { n: 'Người đi chợ', hp: .2, luc: .1, toc: 9, li: 4, block: 0, wind: .5 },
   dan: { n: 'Dân phố', hp: .2, luc: .25, toc: 6, li: 4, block: 0, wind: .5 },
 };
 

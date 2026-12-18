@@ -23,6 +23,10 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     for (const [l, x, z] of T.vat) { if (!LOAI.includes(l)) bad.push(`vật: loại "${l}" chưa có (có: ${LOAI.join(', ')})`); inSan(x, z, l); }
     for (const [x, z] of T.dan || []) inSan(x, z, 'dân');
     for (const [x, z] of T.cong) inSan(x, z, 'cổng');
+    if (T.cho) { if (!TIERS.cho) bad.push('cho: thiếu bậc "cho" trong TIERS'); T.cho.duong.forEach((d, i) => { if (d.length < 2) bad.push(`cho: đường ${i + 1} cần ≥ 2 điểm`); d.forEach(([x, z], j) => j && j < d.length - 1 && inSan(x, z, `đường chợ ${i + 1}`)); }); }
+    for (const [k] of T.doi) if (HEROES[k] && T.doi[0][0] !== k && !HEROES[k].ai) bad.push(`đội: "${k}" chưa có hồ sơ ai trong data.js`);
+    { const dd = fs.readFileSync(path.join(ROOT, 'src/dong-doi.js'), 'utf8'), CB = [...dd.matchAll(/^  (\w+)\(P, m, G/gm)].map((x) => x[1]), TA = [...dd.matchAll(/^  (\w+): \{\n    thu\(/gm)].map((x) => x[1]);
+      for (const [k] of T.doi) { const H = HEROES[k]; if (!H) continue; if (H.combo && !CB.includes(H.combo.id)) bad.push(`đội: chiêu đôi "${H.combo.id}" của ${k} chưa có trong COMBO (dong-doi.js)`); if (H.ai?.tai && !TA.includes(H.ai.tai)) bad.push(`đội: tài "${H.ai.tai}" của ${k} chưa có trong TAI (dong-doi.js)`); } }
     T.dot.forEach((w, i) => { for (const k of Object.keys(w)) if (k !== 'line' && !TIERS[k]) bad.push(`đợt ${i + 1}: bậc "${k}" chưa có`); });
     const tong = T.dot.reduce((a, w) => a + (w.linh || 0) + (w.kha || 0) + (w.truong || 0), 0);
     if (bad.length) { console.log(`✗ ${id}: dữ liệu sai\n  - ` + bad.join('\n  - ')); fail++; continue; }

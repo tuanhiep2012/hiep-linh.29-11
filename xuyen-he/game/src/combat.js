@@ -3,13 +3,14 @@ import { MOVES } from './data.js';
 import { angDiff } from './fighter.js';
 
 export const dmgCalc = (base, atk, def, mult = 1) => Math.max(1, Math.round(base * atk.luc / 10 * (1 - def.li / (def.li + 40)) * (0.9 + Math.random() * 0.2) * mult));
-const foes = (G, f) => G.fighters.filter((o) => o.alive && o.side !== f.side);
+// phe 'dan' (người đi chợ) không phải đối thủ; đòn của Phong / địch vẫn quệt trúng họ (xem resolveHits)
+const foes = (G, f, dan) => G.fighters.filter((o) => o.alive && o.side !== f.side && (dan || o.side !== 'dan'));
 
 export function combatAPI(G) {
   Object.assign(G, {
     resolveHits(a) {
       const m = a.move, f = a.fwd();
-      for (const t of foes(G, a)) {
+      for (const t of foes(G, a, a.role === 'player' || a.side === 'dich')) {
         if (a.hitSet.has(t) || t.invul > 0 || t.state === 'thrown' || t.state === 'grabbed') continue;
         if (!t.up && !(a.groundHit && t.state === 'down' && t.hp > 0)) continue;
         const d = a.dist(t); if (d > m.range + .25) continue;
@@ -20,6 +21,12 @@ export function combatAPI(G) {
     },
 
     hit(a, t, m, dir, opt = {}) {
+      // người đi chợ: không mất máu, ngã rồi kẹt lại; Phong đánh trúng thì bị nhắc
+      if (t.side === 'dan') {
+        t.vel.copy(dir).multiplyScalar(1.5); t.set('down'); t.downDur = 1; t.ket = true; t.ketT = 0; t.duocCuu = false; a.hitSet?.add(t);
+        if (a.role === 'player') { G.pop(t, 'ĐỪNG ĐÁNH DÂN!', 'big'); G.stats.danVa = (G.stats.danVa || 0) + 1; } else G.pop(t, 'Á!', 'chip');
+        return;
+      }
       // đỡ
       if (t.state === 'block' && Math.abs(angDiff(t.face, t.angTo(a))) < 1.4 && !opt.unblockable) {
         if (m.guardBreak) { G.pop(t, 'PHÁ THẾ', 'big'); }
@@ -45,7 +52,7 @@ export function combatAPI(G) {
       t.vel.copy(dir).multiplyScalar(push); t.kbBase = c; t.kbBy = a;
       if (t.state === 'atk' && !armor) t.move = null;
       if (t.state === 'grab') { if (t.victim) t.victim.set('hit'); t.victim = null; }
-      if (t.hp <= 0) { t.hp = 0; t.set('down'); t.downDur = t.side === 'dich' ? 1.6 : 99; G.ko(a, t); }
+      if (t.hp <= 0) { t.hp = 0; t.set('down'); t.downDur = t.side === 'dich' ? 1.6 : t.role === 'mate' ? Infinity : 99; if (t.role === 'mate') t.guc = true; G.ko(a, t); }
       else if (m.down || opt.down) { t.set('down'); t.downDur = opt.downDur || 1.2; }
       else if (!armor || t.state !== 'atk') { if (!armor) t.set('hit'); }
       G.sfx(m.kind === 'k' ? 'kick' : 'punch', c);

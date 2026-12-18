@@ -90,7 +90,7 @@ export class Fighter {
   lunge(dt, sp, G) { const f = this.fwd(); this.pos.x += f.x * sp * dt; this.pos.z += f.z * sp * dt; }
   // di chuyển chủ động (người chơi / AI)
   walk(dir, run, dt) {
-    const sp = (2.2 + this.toc * .18) * (run ? 1.65 : 1) * (this.state === 'block' ? .35 : 1);
+    const sp = (2.2 + this.toc * .18) * (run ? 1.65 : 1) * (this.state === 'block' ? .35 : 1) * (this.tocMul || 1);
     this.pos.x += dir.x * sp * dt; this.pos.z += dir.z * sp * dt; this.speed = sp * Math.hypot(dir.x, dir.z);
     if (this.speed > .05 && this.state !== 'block') { const a = Math.atan2(dir.x, dir.z); this.face += angDiff(this.face, a) * Math.min(1, dt * 16); }
   }

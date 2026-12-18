@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 const v = new THREE.Vector3();
 
 export function makeUI(G) {
-  const fx = $('fx'), marks = new Map();
+  const fx = $('fx'), marks = new Map(), cuus = new Map();
   const ui = {
     proj(f, dy) { v.set(f.pos.x, (f.rig.top || 1.7) + dy, f.pos.z).project(G.camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, v.z < 1]; },
     pop(f, text, cls = '') {
@@ -69,11 +69,23 @@ export function makeUI(G) {
       x.fillStyle = '#c9a23a'; for (const s of A.props) if (!s.fallen) x.fillRect((s.x + A.W) * sx - 3, (s.z + A.D) * sz - 1, 6, 3);
       for (const f of G.fighters) {
         if (!f.alive) continue;
-        x.fillStyle = f.role === 'player' ? '#fff' : f.side === 'ta' ? (f.role === 'crowd' ? '#6fbf6a' : '#3ad1e8') : f.tier === 'truong' ? '#ff6a2a' : '#c8141d';
+        x.fillStyle = f.role === 'player' ? '#fff' : f.side === 'dan' ? '#f2ede0' : f.side === 'ta' ? (f.role === 'crowd' ? '#6fbf6a' : '#3ad1e8') : f.tier === 'truong' ? '#ff6a2a' : '#c8141d';
         const r = f.role === 'player' ? 4 : 2.5; x.beginPath(); x.arc((f.pos.x + A.W) * sx, (f.pos.z + A.D) * sz, r, 0, 7); x.fill();
       }
     },
-    end(win, rows, line, ket) {
+    lenh() { const el = $('lenh'), L = { theo: 'THEO TÔI', xong: 'XÔNG LÊN', giu: 'GIỮ CHỖ' }[G.lenh]; el.classList.toggle('hide', !G.mates.length); el.textContent = `Lệnh: ${L} · O`; },
+    cuu(list, gan, giay) { // người gục: nhắc kéo dậy + thanh tiến độ
+      for (const [f, el] of cuus) if (!list.includes(f)) { el.remove(); cuus.delete(f); }
+      for (const f of list) {
+        let el = cuus.get(f); if (!el) { el = document.createElement('div'); el.className = 'cuu'; el.innerHTML = '<span></span><i><b></b></i>'; fx.appendChild(el); cuus.set(f, el); }
+        el.firstChild.textContent = f.cuuBy ? `${f.cuuBy.name} đang kéo…` : f === gan ? `Giữ E: kéo ${f.name} dậy` : `${f.name} gục`;
+        el.querySelector('b').style.transform = `scaleX(${Math.min(1, (f.cuuT || 0) / giay)})`;
+        const [x, y] = ui.proj(f, -.6); el.style.left = x + 'px'; el.style.top = y + 'px';
+      }
+    },
+    end(win, rows, line, ket, anh = []) {
+      const A = $('endAnh'); A.classList.toggle('hide', !anh.length);
+      A.innerHTML = anh.length ? `<h4>Nhật ký của Mai · ${G.tran.ten}</h4><div class="ps">${anh.map((u, i) => `<figure><img src="${u}" alt="Ảnh ${i + 1}"><figcaption>Khoảnh khắc ${i + 1}</figcaption></figure>`).join('')}</div>` : '';
       $('endT').textContent = win ? ket.thang : ket.thua; $('endL').textContent = line;
       $('endTb').innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
       $('end').classList.remove('hide'); $('hud').classList.add('hide');

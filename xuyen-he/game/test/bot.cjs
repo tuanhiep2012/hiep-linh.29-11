@@ -16,7 +16,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   await pg.click('#go'); await pg.waitForTimeout(600);
   await pg.evaluate(() => __xh.skipIntro()); await pg.waitForTimeout(300);
   const snap = () => pg.evaluate(() => __xh.snap());
-  let shot = 0, didCut = false, didThrow = false, didProp = false, didRage = false;
+  let didCuu = false, didLenh = false, coMai = false, shot = 0, didCut = false, didThrow = false, didProp = false, didRage = false;
   await pg.evaluate(() => __xh.god());
   // bot: tiến về địch gần nhất, đấm/đá xen kẽ
   for (let i = 0; i < 900; i++) {
@@ -46,6 +46,23 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
       if (g === 'grab') { await pg.evaluate(() => { __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); __xh.keys.down('KeyJ'); __xh.keys.up('KeyJ'); }); didThrow = true; }
     }
     if (i === 120 || i === 400) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++ && OUT) await pg.screenshot({ path: path.join(OUT, 'xh_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
+    // đồng đội gục → Phong chạy tới giữ E kéo dậy (hoặc Vy kéo trước)
+    if (i === 150) {
+      await pg.evaluate(() => { __xh.gucThu(__xh.G.mates[0]?.key); __xh.keys.down('KeyO'); __xh.keys.up('KeyO'); });
+      didLenh = (await snap()).lenh === 'xong';
+      for (let j = 0; j < 160 && !didCuu; j++) {
+        didCuu = await pg.evaluate(() => {
+          const G = __xh.G, P = G.phong, K = __xh.keys, m = G.mates.find((o) => o.guc);
+          if (!m) { K.up('KeyE'); K.ax = K.az = 0; return true; }
+          const d = P.dist(m); if (d > 1.1) { K.up('KeyE'); K.ax = (m.pos.x - P.pos.x) / d; K.az = (m.pos.z - P.pos.z) / d; } else { K.ax = K.az = 0; K.down('KeyE'); }
+          return false;
+        });
+        await pg.waitForTimeout(80);
+      }
+      await pg.evaluate(() => { __xh.keys.up('KeyE'); __xh.keys.down('KeyO'); __xh.keys.up('KeyO'); __xh.keys.down('KeyO'); __xh.keys.up('KeyO'); });
+    }
+    // chiêu đôi của Mai: Khoảnh Khắc → ảnh nhật ký
+    if (i === 300) coMai = await pg.evaluate(() => { const ok = __xh.G.mates.some((m) => m.key === 'mai' && m.hp > 0); if (ok) { __xh.fillOne('mai'); __xh.G.mates.forEach((m) => { if (m.key !== 'mai') m.anyi = 0; }); __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); } return ok; });
     if (i === 200 || i === 500) { await pg.evaluate(() => { __xh.G.phong.no = 100; __xh.keys.down('KeyI'); __xh.keys.up('KeyI'); }); didRage = true; }
     if (i === 250) { // đá đổ bảng: đặt Phong cạnh chân bảng, gom 2 lính vào vùng đổ
       await pg.evaluate(() => { const G = __xh.G, s = G.world.props[0]; if (!s) return; const P = G.phong, nx = Math.sin(s.ry), nz = Math.cos(s.ry);
@@ -62,7 +79,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   await pg.waitForTimeout(2500); if (OUT) await pg.screenshot({ path: path.join(OUT, 'xh_end.png') });
   const F = await snap(), endShown = await pg.isVisible('#end');
   await b.close(); srv.close();
-  return { tran: tran || 'mặc định', final: F, checks: { didCut, didThrow, didProp: didProp || !F.props.length, didRage, endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
+  return { tran: tran || 'mặc định', final: F, checks: { didCuu, didLenh, ...(coMai ? { didAnh: F.anh > 0 } : {}), didCut, didThrow, didProp: didProp || !F.props.length, didRage, endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
 }
 module.exports = { runBot };
 if (require.main === module) runBot({ tran: process.argv[2] || '', out: process.argv[3] || __dirname, verbose: true }).then((r) => console.log(JSON.stringify(r, null, 1)));

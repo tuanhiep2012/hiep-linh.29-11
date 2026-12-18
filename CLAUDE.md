@@ -40,6 +40,7 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 - **Cắt cảnh = kịch bản**: mỗi cảnh 1 file `src/canh/<khoá>.js`, thoại chép gần nguyên văn từ `THOAI.md` + lệnh `@` (bảng lệnh trong `BAN_GIAO.md`), đăng ký ở `src/canh/index.js`, mở bằng `index.html?canh=<khoá>`.
 - **Lái xe = dữ liệu**: mỗi quãng 1 file `src/duong/<khoá>.js` (tim đường, đoàn xe, mốc: nói/vật/cầu/cờ/thủng săm/trạm), đăng ký ở `src/duong/index.js`, mở bằng `index.html?duong=<khoá>`; động cơ ở `src/duong/drive.js`.
 - **Chiêu võ = dữ liệu**: mỗi chiêu 1 file `src/vo/chieu/<khoá>.js` (khung theo thời gian, góc bằng độ cho 15 khớp + trọng tâm, 3 mốc lấy đà/trúng/thu), đăng ký ở `src/vo/index.js`, gắn vào đòn bằng `MOVES.<đòn>.vo` trong `data.js`. Người dùng tự làm chiêu ở `xuong.html` (xưởng võ) rồi gửi mã; khung xương ở `src/vo/rig.js` (nâng cấp rig painted, không sửa painted.js).
+- **Đồng đội = hồ sơ**: AI chung ở `src/dong-doi.js`; mỗi bạn chỉ có hồ sơ `HEROES.<k>.ai` (vitri/chon/ne/nhip/tai); tài riêng thêm vào `TAI`, chiêu đôi vào `COMBO`. Lệnh O, gục → kéo dậy (E / Vy).
 - **Hiệu năng**: nhân vật trận được gộp bằng `gopDa` (`src/render/gop.js`, ~2 lệnh vẽ/người); thử tải ở `tai.html`, đo bằng `node test/tai.cjs`; tự hạ trần người ở `src/hieu-nang.js`. **Quy mô trận: tối đa 100 người (trận cuối)**, các trận khác ít hơn (bảng 7.5 trong KICH_BAN.md).
 - `src/render/painted.js`, `lowpoly.js`, `chars-data.js` (từ `thiet-ke/nhan-vat/`), `props.js` (từ `thiet-ke/vat-dung/`) là bản sao – sửa ở gốc rồi chép sang.
 

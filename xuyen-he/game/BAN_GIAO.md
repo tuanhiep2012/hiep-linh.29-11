@@ -1,6 +1,6 @@
 # Bàn giao – mã game Bá Vương Xuyên Hè
 
-## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · cắt cảnh "Rời phố" · lái xe Đường 1
+## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · khung AI đồng đội + trận chợ phiên (`?tran=cho-phien`) · cắt cảnh "Rời phố" · lái xe Đường 1
 Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư mục `xuyen-he/game/`). Không cần cài gì; Three.js r187 nằm trong `lib/`.
 
 | File | Việc |
@@ -11,9 +11,10 @@ Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư 
 | `src/main.js` | vòng lặp, điều khiển phím + cảm ứng, đợt lính, camera, chiêu đôi (U), âm thanh tổng hợp, móc `window.__xh` |
 | `src/fighter.js` | lớp `Fighter`: mô hình tranh vẽ, trạng thái (idle, atk, hit, down, getup, block, dodge, grab, grabbed, thrown, spin, charge, cheer, out), tư thế nội suy mượt |
 | `src/combat.js` | luật đánh GDD §4: công thức sát thương, đỡ / đỡ đẹp phản đòn, combo xen kẽ (đòn 5 +20%), túm–ném–gối, đẩy vào vật (+50% + ngã 2 giây), đá đổ bảng (40 sát thương), Lốc Xoáy, Song Sơn, Ăn ý |
-| `src/ai.js` | lính (xếp lượt tối đa 3 đánh Phong, vòng ngoài đi ngang, lính khá biết đỡ, đội trưởng đá nặng), đồng đội (khung chung: bám 3–8 m, chọn địch chưa ai kèm, né, rút khi dưới 25%), dân phe mình (giữ hàng quanh ki-ốt) |
+| `src/ai.js` | lính (xếp lượt tối đa 3 đánh Phong, vòng ngoài đi ngang, lính khá biết đỡ, đội trưởng đá nặng), dân phe mình (giữ hàng quanh ki-ốt), người đi chợ (`aiCho`: chạy theo đường, địch sát bên thì kẹt ôm đầu) |
+| `src/dong-doi.js` | **khung AI đồng đội chung**: 1 vòng suy nghĩ cho mọi bạn, khác nhau ở hồ sơ `HEROES[k].ai`; lệnh của Phong (`LENH`), gục nằm chờ + kéo dậy (`keoDay`), tài riêng (`TAI`: huc, flash, keo), chiêu đôi (`COMBO`: songson, kinhlup, khoanhkhac, gioloc) |
 | `src/ui.js` | HUD GDD §13, số sát thương, dấu "!" của Khoa, cắt cảnh chiêu đôi, ra sân, bảng cuối, cần + 5 nút cảm ứng |
-| `src/world.js` | dựng sân từ dữ liệu trận; bảng `VAT` các loại vật (phuy, phuy_do, xi_mang, thung_go, cot_dien, kiot, bang) |
+| `src/world.js` | dựng sân từ dữ liệu trận; bảng `VAT` các loại vật (phuy, phuy_do, xi_mang, thung_go, cot_dien, kiot, sap, bang) |
 | `src/data.js` | chỉ số, ngoại hình, câu thoại (lấy từ `thiet-ke/nhan-vat/chars-data.js`), bậc địch, đòn |
 | `src/tran/*.js` | **mỗi trận 1 file dữ liệu**: sân (cỡ, nền, trời, tường), vật `[loại, x, z, quay]`, đội, dân, cổng ra lính, đợt lính, chữ thắng/thua; đăng ký ở `src/tran/index.js` |
 | `src/canh/play.js` | máy chạy cắt cảnh: đọc kịch bản, diễn viên + tư thế, xe, camera, trời, hộp thoại, nút Bỏ qua |
@@ -47,10 +48,23 @@ Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh
 ## Viết quãng đường (không sửa mã)
 Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `noi` (trò chuyện, id trong `noi`), `vat` (pano, xe chậm lại 6 giây), `cau` (sông + cầu + biển), `thung_sam` (`va`: chỗ vá), `tram` (quán, việc vặt, tiếp tế xăng), `co` (dây cờ). Lựa chọn: dòng `? câu Phong | Tên: câu đáp | TT +1`. Câu thêm cho bản thử đánh `[thử]` (không hiện trong game).
 
-## Thêm đồng đội mới
-1. Thêm vào `HEROES` trong `data.js`: `st`, `look`, `lines`, `combo: { id, n, d }`.
-2. Nếu có tài riêng: thêm nhánh nhỏ theo `f.key` trong `aiMate` (như Khải nhắm chỗ đông, Khoa đánh lính đã ngã).
-3. Chiêu đôi: thêm nhánh `m.combo.id` trong `duo()` ở `main.js`.
+## Thêm đồng đội mới (khung AI chung, `src/dong-doi.js`)
+1. Thêm vào `HEROES` trong `data.js`: `st`, `look`, `lines`, `combo: { id, n, d }` và hồ sơ `ai`:
+   `vitri` truoc | sau | xa (giữ 5–6 m, bị áp sát thì chạy) | ngoai (lượn ra sau lưng địch) · `chon` dong | gan | nga · `ne` (0–1) · `nhip: [giây, +ngẫu nhiên]` · `tai`.
+2. Tài riêng mới: thêm 1 mục vào `TAI` – `thu(f, G, địch)` trả `true` nếu ra tay (tự đặt `f.taiCd`); việc kéo dài thì đặt `f.job = { loai }` và viết `lam(f, G, dt)`.
+3. Chiêu đôi mới: thêm 1 hàm vào `COMBO` – `id(P, m, G, { aim })`.
+4. `npm run check -- --no-bot` báo nếu thiếu hồ sơ `ai`, tài hoặc chiêu đôi.
+
+| Bạn | Hồ sơ | Tài riêng | Chiêu đôi (U) |
+|---|---|---|---|
+| Khải | trước · chỗ đông | **huc**: ≥ 3 địch trong 4 m → húc vai (7 giây/lần); địch đỡ thì đá nặng phá thế | Song Sơn |
+| Khoa | sau · địch nằm | (dấu "!" báo đánh lén, trong `main.js`) | Kính Lúp |
+| Mai | xa · gần nhất | **flash**: ≥ 3 địch trong nón 6 m ±40° → choáng 1,2 giây (8 giây/lần) | Khoảnh Khắc: địch chậm còn 30% trong 3 giây, Phong vẫn nhanh; tự chụp 1 tấm → bảng cuối trận như trang nhật ký |
+| Vy | vòng ngoài · gần nhất | **keo**: chạy tới kéo bạn gục dậy (1 giây), đưa người đi chợ bị kẹt ra | Gió Lốc: cả đoàn đi nhanh ×1,5 trong 8 giây |
+
+**Lệnh (phím O / nút Lệnh, xoay vòng):** Theo tôi (vùng 8 m quanh Phong, mặc định) · Xông lên (15 m) · Giữ chỗ (4 m quanh chỗ đứng lúc ra lệnh).
+**Gục:** đồng đội hết máu nằm tại chỗ, không mất hẳn; Vy chạy tới, hoặc Phong giữ E (nút Kéo dậy) cạnh người gục 1,5 giây → dậy với 30% máu.
+**Người đi chợ** (`cho` trong file trận: `moi`, `cung`, `tong`, `duong`): phe `dan`, không mất máu; Phong đánh trúng → "ĐỪNG ĐÁNH DÂN!" và tính vào bảng cuối.
 
 ## Bot thử
 `npm run check` – soát dữ liệu mọi trận + bot đánh từng trận, in 1 dòng/trận. `node test/bot.cjs <khoá> <thư mục ảnh>` – chạy 1 trận có log và ảnh. Bot vào trận, bật bất tử, đánh hết 3 đợt, thử túm–ném, đá đổ bảng, chiêu đôi, Nộ; in trạng thái, ảnh `xh_fight.png`, `xh_cut.png`, `xh_end.png` và lỗi console.
@@ -59,10 +73,10 @@ Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `
 
 `node test/canh.cjs <khoá> <thư mục ảnh>` – chạy 1 cảnh nhanh x6, chụp mỗi người nói + lúc hiện chữ.
 
-`window.__xh`: `start()`, `skipIntro()`, `snap()`, `keys.down(code)` / `keys.up(code)`, `fill()` (đầy Nộ + Ăn ý), `god()`.
+`window.__xh`: `start()`, `skipIntro()`, `snap()`, `keys.down(code)` / `keys.up(code)`, `fill()` (đầy Nộ + Ăn ý), `fillOne(k)`, `gucThu(k)` (cho 1 bạn gục), `god()`. Bot còn thử: cho bạn gục rồi chạy tới giữ E, đổi lệnh, chiêu Khoảnh Khắc ra ảnh (nếu có Mai).
 
 ## Chưa làm (các bản thử sau)
-Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh mặt chụp từ mô hình cho hộp thoại, đo 200 người trên điện thoại, đồng đội Mai / Vy.
+Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh mặt chụp từ mô hình cho hộp thoại, đo 100 người trên điện thoại, tài riêng Sơn (tóm và quật), Quý mến khi đánh trúng dân.
 
 ## Chiêu võ + xưởng võ
 - `src/vo/rig.js`: `nangCap(rig)` tách rig painted thành 15 khớp (hông, ngực, đầu, vai/khuỷu/cổ tay ×2, đùi/gối/cổ chân ×2) mà không xê dịch lưới; `layTuThe(chiêu, t)` nội suy Catmull-Rom (kiểu nối: mượt / bật / thẳng / giữ), kẹp theo giới hạn khớp `TRUC`; `doiGio` co giãn chiêu theo wind/act/rec của đòn; `guong` đổi tay.

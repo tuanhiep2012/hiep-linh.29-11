@@ -136,3 +136,19 @@ body.touch #help { display: none; }
 #dlg .nm i { color: #f2ede0aa; font-weight: 600; text-transform: none; letter-spacing: 0; }
 #dText { font-size: clamp(16px, 2.4vw, 20px); line-height: 1.4; margin-top: 4px; min-height: 2.8em; }
 #dlg .nx { align-self: flex-end; font-size: 12px; opacity: .6; animation: glow .5s infinite alternate; }
+
+/* khung AI đồng đội: lệnh, kéo dậy, Khoảnh Khắc, ảnh nhật ký */
+#lenh { margin-top: 4px; font-size: 11px; font-weight: 900; letter-spacing: .06em; color: #3ad1e8; }
+.cuu { position: absolute; transform: translate(-50%, -100%); text-align: center; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 0 #000; white-space: nowrap; }
+.cuu i { display: block; width: 70px; height: 6px; margin: 3px auto 0; background: #0008; border: 1px solid #fff8; }
+.cuu i b { display: block; height: 100%; background: #3ad1e8; transform-origin: left; }
+body.cham #c { filter: saturate(.45) sepia(.25) contrast(1.08); }
+#endAnh { margin: 8px 0 12px; padding: 12px 10px 8px; background: #efe6d2; color: #3a2a1a; border-radius: 3px; transform: rotate(-1deg); box-shadow: 0 4px 14px #0008; }
+#endAnh h4 { margin: 0 0 8px; font-size: 13px; font-style: italic; }
+#endAnh .ps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#endAnh figure { margin: 0; padding: 6px 6px 18px; background: #fff; box-shadow: 0 2px 6px #0005; }
+#endAnh figure:nth-child(odd) { transform: rotate(2deg); } #endAnh figure:nth-child(even) { transform: rotate(-2.5deg); }
+#endAnh img { display: block; width: 150px; }
+#endAnh figcaption { font-size: 11px; text-align: center; margin-top: 4px; font-style: italic; }
+#btns .b6 { right: 160px; bottom: 150px; width: 54px; height: 54px; font-size: 12px; border-color: #3ad1e8; }
+#btns .b7 { right: 92px; bottom: 156px; width: 54px; height: 54px; font-size: 11px; border-color: #6fbf6a; }
