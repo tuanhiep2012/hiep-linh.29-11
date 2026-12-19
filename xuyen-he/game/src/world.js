@@ -63,6 +63,29 @@ const VAT = {
     const q = Math.abs(Math.sin(ry)) > .5;
     return { o: g, hw: q ? 1.9 : .25, hd: q ? .25 : 1.9 };
   },
+  // xe máy dựng trong hẻm (vật cản, đẩy người vào được)
+  xe_dung: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const n = kiotN++;
+    const den = M('#141218'), than = M(['#c8141d', '#2f74a8', '#e0dcd4', '#141218'][n % 4], .4);
+    for (const k of [-1, 1]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .1, 12), den); b.rotation.z = Math.PI / 2; b.rotation.y = Math.PI / 2; b.position.set(0, .3, k * .62); g.add(b); }
+    box(.3, .35, 1.1, than, 0, .55, 0, g); box(.32, .14, .6, den, 0, .8, -.15, g); box(.5, .06, .06, M('#9a9ea2', .3), 0, 1, .55, g);
+    const q = Math.abs(Math.sin(ry)) > .5;
+    return { o: g, hw: q ? .7 : .25, hd: q ? .25 : .7 };
+  },
+  // thùng rác nhựa xanh có bánh
+  thung_rac: (s, x, z) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g);
+    box(.7, .95, .7, M('#2f7a4a', .5), 0, .48, 0, g); box(.76, .08, .76, M('#24603a', .5), 0, .98, 0, g);
+    return { o: g, hw: .38, hd: .38 };
+  },
+  // dây phơi quần áo vắt ngang hẻm (trên cao, không va chạm); ry = 0: dây chạy theo trục z
+  day_phoi: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g);
+    box(.02, .02, 6, M('#3a3a40'), 0, 2.9, 0, g);
+    const C = ['#c8141d', '#4f6b8a', '#f2ede0', '#e87a9a', '#6f8f5a', '#ffcf4a'];
+    for (let i = 0; i < 7; i++) box(.04, .5 + (i % 3) * .12, .45, M(C[(i + kiotN) % C.length]), 0, 2.6 - (i % 3) * .06, -2.4 + i * .8, g);
+    kiotN++; return { o: g, hw: 0, hd: 0, khong: true };
+  },
   // bảng quảng cáo Đất Vàng trên giàn – đá vào chân để đổ về phía trước
   bang: (s, x, z, ry = 0) => {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g);
@@ -92,7 +115,7 @@ export function buildWorld(scene, T) {
 
   for (const [loai, x, z, ry] of T.vat) {
     const r = VAT[loai](scene, x, z, ry);
-    if (r.bang) props.push(r.bang); else solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o, sap: r.sap });
+    if (r.bang) props.push(r.bang); else if (!r.khong) solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o, sap: r.sap });
   }
 
   const L = TROI[S.troi] || TROI.chieu;

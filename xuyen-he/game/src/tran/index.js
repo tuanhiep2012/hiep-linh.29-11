@@ -3,5 +3,6 @@ export const TRAN = {
   'bai-dat-sau-cho': () => import('./bai-dat-sau-cho.js'),
   'cho-phien': () => import('./cho-phien.js'),
   'ti-thi-khai': () => import('./ti-thi-khai.js'),
+  'cuu-quan': () => import('./cuu-quan.js'),
 };
 export const MAC_DINH = 'bai-dat-sau-cho';

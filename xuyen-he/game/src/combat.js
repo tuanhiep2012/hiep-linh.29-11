@@ -76,6 +76,7 @@ export function combatAPI(G) {
 
     ko(a, t) {
       if (t.koed) return; t.koed = true;
+      if (t.omHang) G.giuHang?.(t);
       if (t.side === 'dich') {
         a.kos++; if (a.key === 'phong' || a.key === 'khai') G.say(a, 'ha', 7);
         G.stats.kos[a.key || 'khac'] = (G.stats.kos[a.key || 'khac'] || 0) + 1;

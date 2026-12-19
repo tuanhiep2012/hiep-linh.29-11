@@ -25,13 +25,15 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     for (const [x, z] of T.cong || []) inSan(x, z, 'cổng');
     for (const [k, x, z] of T.doiThu || []) { if (!HEROES[k]) bad.push(`đối thủ: chưa có nhân vật "${k}"`); inSan(x, z, k); }
     for (const [x, z] of T.xem || []) inSan(x, z, 'người xem');
+    for (const [k, x, z] of T.npc || []) { if (!HEROES[k]) bad.push(`npc: chưa có "${k}" trong HEROES`); inSan(x, z, k); }
+    if (T.giatHang) inSan(...T.giatHang.thoat.map((v) => v * .98), 'lối thoát');
     if (!T.dot.length && !T.doiThu?.length) bad.push('trận không có đợt lính lẫn đối thủ');
     if (T.cho) { if (!TIERS.cho) bad.push('cho: thiếu bậc "cho" trong TIERS'); T.cho.duong.forEach((d, i) => { if (d.length < 2) bad.push(`cho: đường ${i + 1} cần ≥ 2 điểm`); d.forEach(([x, z], j) => j && j < d.length - 1 && inSan(x, z, `đường chợ ${i + 1}`)); }); }
     for (const [k] of T.doi) if (HEROES[k] && T.doi[0][0] !== k && !HEROES[k].ai) bad.push(`đội: "${k}" chưa có hồ sơ ai trong data.js`);
     { const dd = fs.readFileSync(path.join(ROOT, 'src/dong-doi.js'), 'utf8'), CB = [...dd.matchAll(/^  (\w+)\(P, m, G/gm)].map((x) => x[1]), TA = [...dd.matchAll(/^  (\w+): \{\n    thu\(/gm)].map((x) => x[1]);
       for (const [k] of T.doi) { const H = HEROES[k]; if (!H) continue; if (H.combo && !CB.includes(H.combo.id)) bad.push(`đội: chiêu đôi "${H.combo.id}" của ${k} chưa có trong COMBO (dong-doi.js)`); if (H.ai?.tai && !TA.includes(H.ai.tai)) bad.push(`đội: tài "${H.ai.tai}" của ${k} chưa có trong TAI (dong-doi.js)`); } }
     T.dot.forEach((w, i) => { for (const k of Object.keys(w)) if (k !== 'line' && !TIERS[k]) bad.push(`đợt ${i + 1}: bậc "${k}" chưa có`); });
-    const tong = T.dot.reduce((a, w) => a + (w.linh || 0) + (w.kha || 0) + (w.truong || 0), 0);
+    const tong = T.dot.reduce((a, w) => a + Object.keys(w).filter((k) => k !== 'line').reduce((b, k) => b + w[k], 0), 0);
     if (bad.length) { console.log(`✗ ${id}: dữ liệu sai\n  - ` + bad.join('\n  - ')); fail++; continue; }
     if (noBot) { console.log(`✓ ${id}: dữ liệu ổn · ${T.dot.length ? `${T.dot.length} đợt, ${tong} lính` : `tay đôi ${T.doiThu.map((d) => d[0]).join(', ')}`}${T.huongDan ? ` · ${T.huongDan.length} bước dạy` : ''}`); continue; }
     const { runBot } = require('./bot.cjs');
@@ -49,11 +51,12 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
   const { BO } = { BO: [...fs.readFileSync(path.join(ROOT, 'src/canh/bo-canh.js'), 'utf8').matchAll(/^  (\w+)\(scene\)/gm)].map((m) => m[1]) };
   for (const id of canhs) {
     const C = (await CANH[id]()).default, bad = [];
+    const ids3 = new Set([...ids2, ...Object.entries(C.phu || {}).filter(([, p]) => p.look).map(([k]) => k)]), names3 = new Set([...names, ...Object.values(C.phu || {}).map((p) => p.n)]);
     if (!BO.includes(C.bo)) bad.push(`bộ cảnh "${C.bo}" chưa có (có: ${BO.join(', ')})`);
     C.kich.split('\n').forEach((l, i) => {
       l = l.trim();
-      if (l.startsWith('@')) { const [c, a1, a2] = l.slice(1).replace(/&$/, '').trim().split(/\s+/); if (!LENH.includes(c)) bad.push(`dòng ${i + 1}: không có lệnh @${c}`); if (c === 'vai' && !ids2.has(a1)) bad.push(`dòng ${i + 1}: không có nhân vật "${a1}"`); }
-      else if (l.startsWith('>')) { const n = (l.match(/\*\*(.+?)\*\*/) || [])[1]?.replace(/:$/, '').trim(); if (!n || !names.has(n)) bad.push(`dòng ${i + 1}: người nói "${n}" không có trong chars-data`); }
+      if (l.startsWith('@')) { const [c, a1, a2] = l.slice(1).replace(/&$/, '').trim().split(/\s+/); if (!LENH.includes(c)) bad.push(`dòng ${i + 1}: không có lệnh @${c}`); if (c === 'vai' && !ids3.has(a1)) bad.push(`dòng ${i + 1}: không có nhân vật "${a1}"`); }
+      else if (l.startsWith('>')) { const n = (l.match(/\*\*(.+?)\*\*/) || [])[1]?.replace(/:$/, '').trim(); if (!n || !names3.has(n)) bad.push(`dòng ${i + 1}: người nói "${n}" không có trong chars-data`); }
     });
     if (bad.length) { console.log(`✗ cảnh ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
     if (noBot) { console.log(`✓ cảnh ${id}: kịch bản ổn`); continue; }

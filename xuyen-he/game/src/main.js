@@ -92,6 +92,22 @@ function doiThu(key, x, z) {
   const f = new Fighter({ key, name: H.n, side: 'dich', role: 'enemy', st: H.st, look: H.look, color: H.face, wind: .45 });
   f.doiThu = true; f.cach = 'that'; f.lucGoc = f.luc; f.pos.set(x, 0, z); f.face = -Math.PI / 2; scene.add(f.root); G.fighters.push(f); return f;
 }
+function npc(key, x, z, deg = 0) {   // nhân vật đứng trong trận, không đánh (vd. Quân nép tường)
+  const H = HEROES[key], f = new Fighter({ key, name: H.n, side: 'dan', role: 'xem', look: H.look, color: H.face, st: [60, 1, 8, 5] });
+  f.nep = true; f.pos.set(x, 0, z); f.face = deg * Math.PI / 180; scene.add(f.root); G.fighters.push(f); return f;
+}
+// thùng hàng bị giật (T.giatHang): tên đầu tiên của đợt 1 ôm thùng chạy về T.giatHang.thoat
+const thungMat = new THREE.MeshStandardMaterial({ color: '#b8864a', roughness: .8 });
+function omThung(f) {
+  f.omHang = true; f.thoat = T.giatHang.thoat;
+  const b = f.thung = new THREE.Mesh(new THREE.BoxGeometry(.42, .32, .34), thungMat); b.position.set(0, .95, .32); f.root.add(b);
+}
+G.giuHang = (f) => {
+  f.omHang = false; G.stats.hang = 'giu'; const b = f.thung; if (b) { f.root.remove(b); b.position.set(f.pos.x, .16, f.pos.z); scene.add(b); G.thungRoi = b; }
+  G.pop(f, 'GIỮ ĐƯỢC HÀNG!', 'ay'); G.sfx('perfect');
+};
+G.matHang = () => { G.stats.hang = 'mat'; ui.banner('MẤT HÀNG – NÓ CHẠY THOÁT!', '#ff6a5a'); };
+
 function nguoiXem(i, x, z) {
   const f = new Fighter({ name: 'Sinh viên', side: 'dan', role: 'xem', look: danLook(i), st: [30, 1, 6, 4] });
   f.pos.set(x, 0, z); f.face = z > 0 ? Math.PI : 0; f.aiT = Math.random() * 2; scene.add(f.root); G.fighters.push(f); return f;
@@ -126,15 +142,18 @@ function reset() {
   (T.dan || []).forEach(([x, z], i) => crowd(i, x, z));
   (T.doiThu || []).forEach(([k, x, z]) => doiThu(k, x, z));
   (T.xem || []).forEach(([x, z], i) => nguoiXem(i + 2, x, z));
+  (T.npc || []).forEach(([k, x, z, deg]) => npc(k, x, z, deg));
+  if (G.thungRoi) { scene.remove(G.thungRoi); G.thungRoi = null; }
   G.hd = null; $('tWave').textContent = T.phu || '';
   ui.buildMates(G.mates); datLenh(G, 'theo'); ui.lenh();
 }
 function spawnWave(i) {
   wave = i; const w = T.dot[i];
-  const list = ['linh', 'kha', 'truong'].flatMap((t) => Array(w[t] || 0).fill(t));
+  const list = Object.keys(w).filter((t) => TIERS[t]).flatMap((t) => Array(w[t]).fill(t));
   list.forEach((t, k) => {
     const [gx, gz] = T.cong[k % T.cong.length], r = Math.floor(k / T.cong.length);   // lần lượt qua các cổng, xếp lùi dần
     const f = enemy(t, gx - Math.sign(gx) * r * .9, gz + (r % 2 ? .8 : -.8) * Math.min(r, 1)); f.invul = .8;
+    if (T.giatHang && i === 0 && k === 0) omThung(f);
   });
   $('tWave').textContent = w.line; ui.banner(w.line.toUpperCase(), '#ffcf4a');
 }
@@ -142,7 +161,7 @@ G.crowdAt = (e) => G.fighters.filter((o) => o.side === 'dich' && o.alive && o.di
 G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setTimeout(() => finish(false), 1600); };
 function finish(win) {
   G.state = 'end'; const S = G.stats, t = G.time - S.t0;
-  ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], '', T.ket, G.anh, mayBang());
+  ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ...(T.giatHang ? [['Hàng của Quân', S.hang === 'mat' ? 'Mất' : 'Giữ được']] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], '', T.ket, G.anh, mayBang());
 }
 
 /* ---------- điều khiển ---------- */
@@ -361,7 +380,7 @@ window.__xh = {
       state: G.state, wave, fps: Math.round(G.fps), may: mayBang(), time: +G.time.toFixed(1),
       phong: P && { hp: Math.round(P.hp), st: P.state, x: +P.pos.x.toFixed(2), z: +P.pos.z.toFixed(2), no: Math.round(P.no), crit: P.crit },
       mates: G.mates.map((m) => ({ k: m.key, hp: Math.round(m.hp), st: m.state, anyi: Math.round(m.anyi), guc: !!m.guc })), lenh: G.lenh,
-      hd: G.hd ? { buoc: G.hd.buoc } : null, cuuDay: G.stats?.cuuDay || 0, sapDo: G.stats?.sapDo || 0, coSap: G.world.solids.some((o) => o.sap), chop: G.stats?.chop || 0, danCuu: G.stats?.danCuu || 0, anh: G.anh?.length || 0,
+      hd: G.hd ? { buoc: G.hd.buoc } : null, hang: G.stats?.hang || null, coHang: !!T.giatHang, cuuDay: G.stats?.cuuDay || 0, sapDo: G.stats?.sapDo || 0, coSap: G.world.solids.some((o) => o.sap), chop: G.stats?.chop || 0, danCuu: G.stats?.danCuu || 0, anh: G.anh?.length || 0,
       enemies: { alive: en.filter((f) => f.hp > 0).length, total: en.length }, kos: { ...G.stats?.kos }, combos: G.stats?.combos,
       props: G.world.props.map((s) => s.fallen),
     };

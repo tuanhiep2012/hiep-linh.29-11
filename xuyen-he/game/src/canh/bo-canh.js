@@ -76,10 +76,39 @@ export const BO = {
     for (const [x, z, c] of [[-.8, .5, '#c8141d'], [.8, .5, '#2f6e9e'], [-.8, -.5, '#2f6e9e'], [.75, -.6, '#c8141d']]) box(.34, .26, .34, M(c, .4), x, .13, z, q);
     const am = new THREE.Mesh(new THREE.CylinderGeometry(.09, .12, .2, 8), M('#e8901c', .4)); am.position.set(-.2, .5, 0); q.add(am);
     for (let i = 0; i < 3; i++) box(.06, .1, .06, M('#d8c8a0', .2), .1 + i * .12, .45, .1, q);
+    // bàn thứ hai của quán (chú Toàn, sinh viên)
+    const q2 = new THREE.Group(); q2.position.set(-1.4, 0, 2.8); scene.add(q2);
+    box(.9, .4, .6, M('#3a5a8a', .5), 0, .2, 0, q2);
+    for (const [x, z, c] of [[-.8, .5, '#2f6e9e'], [.8, .5, '#c8141d'], [.8, -.5, '#2f6e9e']]) box(.34, .26, .34, M(c, .4), x, .13, z, q2);
+    for (let i = 0; i < 2; i++) box(.06, .1, .06, M('#d8c8a0', .2), -.1 + i * .14, .45, -.05, q2);
+    // TV cũ treo tường quán (mặt quay ra hẻm, +x); màn hình đổi bằng @bo tv tat|quangcao|tin
+    const tvC = document.createElement('canvas'); tvC.width = 128; tvC.height = 80; const tvT = new THREE.CanvasTexture(tvC); tvT.colorSpace = THREE.SRGBColorSpace;
+    const man = new THREE.MeshBasicMaterial({ map: tvT });
+    const tvG = new THREE.Group(); tvG.position.set(-2.02, 2.35, 1.7); tvG.rotation.y = Math.PI / 2; scene.add(tvG);
+    box(1.1, .72, .3, M('#2a2a2e', .5), 0, 0, -.15, tvG); const mh = new THREE.Mesh(new THREE.PlaneGeometry(.94, .58), man); mh.position.z = .01; tvG.add(mh);
+    box(.06, .4, .06, M('#3a3a40'), 0, -.5, -.2, tvG);
+    const veTV = (m) => {
+      const x = tvC.getContext('2d');
+      if (m === 'quangcao') {          // đồng lúa vàng + bông lúa trong vòng tròn xanh (logo hư cấu của Đất Vàng)
+        x.fillStyle = '#7ab8e0'; x.fillRect(0, 0, 128, 34); x.fillStyle = '#e8c040'; x.fillRect(0, 34, 128, 46);
+        for (let i = 0; i < 128; i += 6) { x.fillStyle = '#c8a028'; x.fillRect(i, 40 + (i % 12), 2, 40); }
+        x.fillStyle = '#2f9e4e'; x.beginPath(); x.arc(64, 30, 17, 0, 7); x.fill(); x.fillStyle = '#ffcf4a'; for (let k = 0; k < 5; k++) x.fillRect(62 - 6 + k * 3, 20 + Math.abs(k - 2) * 2, 2, 18 - Math.abs(k - 2) * 2);
+        x.fillStyle = '#141218'; x.font = 'bold 12px sans-serif'; x.textAlign = 'center'; x.fillText('ĐẤT VÀNG', 64, 74);
+      } else if (m === 'tin') {        // bản tin: cây cầu + dải chữ
+        x.fillStyle = '#9ac0d8'; x.fillRect(0, 0, 128, 80); x.fillStyle = '#4a7a9a'; x.fillRect(0, 44, 128, 20);
+        x.fillStyle = '#e0dcd4'; x.fillRect(8, 38, 112, 5); for (let i = 16; i < 120; i += 20) x.fillRect(i, 43, 4, 21);
+        x.fillStyle = '#c8141d'; x.fillRect(0, 64, 128, 16); x.fillStyle = '#fff'; x.font = 'bold 10px sans-serif'; x.textAlign = 'left'; x.fillText('THỜI SỰ · TẬP ĐOÀN V', 4, 76);
+      } else { x.fillStyle = '#1a1c1e'; x.fillRect(0, 0, 128, 80); }
+      tvT.needsUpdate = true;
+    };
+    veTV('tat');
+    // tờ giấy giải toả dán lên cột điện đầu hẻm: @bo giay hien|an
+    const giay = box(.42, .58, .02, M('#f2ede0', .9), 2.6, 1.7, -3.22, scene); giay.visible = false;
+    box(.38, .08, .025, M('#c8141d'), 0, .2, 0, giay);
     // sương sớm + đèn
     const hemi = new THREE.HemisphereLight('#dfe6ee', '#6a6458', 1.2); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#ffe2b8', 1.2); sun.position.set(30, 14, -20); scene.add(sun);
-    return { hemi, sun };
+    return { hemi, sun, tv: veTV, giay: (m) => { giay.visible = m !== 'an'; } };
   },
 };
 

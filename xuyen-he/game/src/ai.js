@@ -16,6 +16,7 @@ export function steerSep(f, G, out) { // tách nhau để không chồng ngườ
 
 export function aiEnemy(f, G, dt) {
   steerSep(f, G);
+  if (f.omHang) { aiOmHang(f, G, dt); return; }
   if (!f.free) { f.speed = 0; return; }
   f.aiT -= dt;
   // chọn mục tiêu: phần lớn nhắm Phong, vài đứa đánh bạn / dân
@@ -114,6 +115,16 @@ export function aiDoiThu(f, G, dt) {
 // người đứng xem: quay về phía trận, thỉnh thoảng hò reo
 export function aiXem(f, G, dt) {
   f.speed = 0; if (!f.free) return;
+  if (f.nep && G.fighters.some((o) => o.side === 'dich' && o.hp > 0)) { if (f.state !== 'block') f.set('block'); f.blockT = 1; f.face += angDiff(f.face, f.angTo(G.phong)) * Math.min(1, dt * 3); return; }   // nép tường chờ
+  if (f.nep && f.state === 'block') f.set('idle');
   f.face += angDiff(f.face, f.angTo(G.phong)) * Math.min(1, dt * 3);
   f.aiT -= dt; if (f.aiT <= 0) { if (Math.random() < .55) f.set('cheer'); f.aiT = 1.2 + Math.random() * 3; }
+}
+
+// tên ôm thùng hàng: chạy về lối thoát (chậm vì ôm thùng); tới nơi là mất hàng
+function aiOmHang(f, G, dt) {
+  if (!f.free) { f.speed = 0; return; }
+  const [x, z] = f.thoat, d = Math.hypot(x - f.pos.x, z - f.pos.z);
+  if (d < .7) { f.omHang = false; f.hp = 0; f.koed = true; f.set('out'); f.root.visible = false; G.matHang?.(f); return; }
+  f.walk(dirTo(f, x, z), true, dt * .33);
 }

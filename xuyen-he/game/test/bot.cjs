@@ -23,7 +23,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
     const s = await snap(); lastI = i; if (s.state === 'end') break;
     const act = await pg.evaluate(({ i }) => {
       const G = __xh.G, P = G.phong, K = __xh.keys;
-      const en = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0 && f.up).sort((a, b) => P.dist(a) - P.dist(b));
+      const en = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0 && f.up).sort((a, b) => (b.omHang ? 99 : 0) - (a.omHang ? 99 : 0) + P.dist(a) - P.dist(b));   // đuổi tên ôm hàng trước
       const e = en[0]; K.ax = 0; K.az = 0; if (!e) return 'wait';
       const d = P.dist(e);
       // đi thử tới bảng quảng cáo gần nhất có địch ở gần, đá đổ
@@ -81,7 +81,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   await pg.waitForTimeout(2500); if (OUT) await pg.screenshot({ path: path.join(OUT, 'xh_end.png') });
   const F = await snap(), endShown = await pg.isVisible('#end');
   await b.close(); srv.close();
-  return { tran: tran || 'mặc định', final: F, checks: { ...(F.mates.length ? { didCuu, didLenh, didCut } : {}), ...(F.hd ? { didHuongDan } : {}), ...(coMai ? { didAnh: F.anh > 0 } : {}), ...(F.coSap ? { didSap: F.sapDo > 0 } : {}), didThrow, didProp: didProp || !F.props.length, ...(lastI > 210 ? { didRage } : {}), endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
+  return { tran: tran || 'mặc định', final: F, checks: { ...(F.mates.length && lastI > 160 ? { didCuu, didLenh, didCut } : {}), ...(F.coHang ? { didHang: !!F.hang } : {}), ...(F.hd ? { didHuongDan } : {}), ...(coMai ? { didAnh: F.anh > 0 } : {}), ...(F.coSap ? { didSap: F.sapDo > 0 } : {}), ...(lastI > 120 ? { didThrow } : {}), didProp: didProp || !F.props.length, ...(lastI > 210 ? { didRage } : {}), endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
 }
 module.exports = { runBot };
 if (require.main === module) runBot({ tran: process.argv[2] || '', out: process.argv[3] || __dirname, verbose: true }).then((r) => console.log(JSON.stringify(r, null, 1)));

@@ -36,6 +36,12 @@ export const HEROES = {
     combo: { id: 'gioloc', n: 'GIÓ LỐC', d: 'Cả đoàn tăng tốc 8 giây.' },
     ai: { vitri: 'ngoai', chon: 'gan', ne: .7, nhip: [.4, .25], tai: 'keo' },
   },
+  quan: {
+    n: 'Quân', nick: 'Shipper', st: [120, 9, 14, 8], face: '#f0a020',
+    look: { h: .98, w: .95, skin: '#d9a77c', hair: '#141218', hs: 'short', top: '#f0a020', topT: 'jacket', jk: '#f0a020', pants: '#2a2a2e', shoes: '#3a3a40', acc: ['cap:#f0a020', 'bag:#f0a020'], trim: '#141218', layer: ['gloves:#2a2a2e'] },
+    lines: { ra: 'Giao hàng tận nơi!', cuu: 'Em ra sau lưng nó!', guc: 'Hỏng xe rồi…', ha: 'Đơn này xong.' },
+    // nhập đoàn ở Chặng 4 – khi đó thêm combo + ai (Giao Hàng Nhanh, lách sau lưng địch)
+  },
   // khách trong trận (không vào đoàn): không nhận lệnh O, không có chiêu đôi; giu = bán kính giữ quanh chỗ đứng ban đầu
   son: {
     n: 'Sơn', nick: 'Núi', st: [200, 14, 6, 14], face: '#5a5048', khach: true,
@@ -50,6 +56,7 @@ export const TIERS = {
   linh: { n: 'Lính Đất Vàng', hp: .25, luc: .4, toc: 8, li: 6, block: 0, wind: .42 },
   kha: { n: 'Lính khá', hp: .45, luc: .55, toc: 9, li: 9, block: .45, wind: .36 },
   truong: { n: 'Đội trưởng', hp: 2.0, luc: .9, toc: 8, li: 14, block: .3, wind: .5, heavy: true },
+  giat: { n: 'Tên giật hàng', hp: .25, luc: .35, toc: 9, li: 6, block: 0, wind: .45 },
   cho: { n: 'Người đi chợ', hp: .2, luc: .1, toc: 9, li: 4, block: 0, wind: .5 },
   dan: { n: 'Dân phố', hp: .2, luc: .25, toc: 6, li: 4, block: 0, wind: .5 },
 };
@@ -57,7 +64,7 @@ export const TIERS = {
 const pick = (a, r) => a[Math.floor(r() * a.length)];
 // lính áo vàng / áo đen theo extras-data.js
 export function linhLook(tier, r) {
-  const vang = r() < .55;
+  const vang = tier !== 'giat' && r() < .55;   // tên giật hàng ở phố: không mặc áo Đất Vàng
   if (tier === 'truong') return { h: 1.12, w: 1.3, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#c9a23a', topT: 'jacket', jk: '#141218', pants: '#141218', shoes: '#141218', acc: ['chain', 'watch', 'mustache', 'scar'], layer: ['gloves:#141218'] };
   const body = tier === 'kha' ? pick([[1.04, 1.12], [1.06, 1.2]], r) : pick([[.98, .9], [1, 1], [1.04, 1.14]], r);
   const acc = [];

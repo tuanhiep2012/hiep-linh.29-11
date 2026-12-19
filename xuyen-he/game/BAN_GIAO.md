@@ -1,6 +1,6 @@
 # Bàn giao – mã game Bá Vương Xuyên Hè
 
-## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · khung AI đồng đội + trận chợ phiên (`?tran=cho-phien`) · trận hướng dẫn tỉ thí Khải (`?tran=ti-thi-khai`) · đo FPS trong trận · cắt cảnh "Rời phố" · lái xe Đường 1
+## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · khung AI đồng đội + trận chợ phiên (`?tran=cho-phien`) · trận hướng dẫn tỉ thí Khải (`?tran=ti-thi-khai`) · trận cứu Quân (`?tran=cuu-quan`) · cảnh 1.4 quán trà đá (`?canh=tra-da`) · đo FPS trong trận · cắt cảnh "Rời phố" · lái xe Đường 1
 Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư mục `xuyen-he/game/`). Không cần cài gì; Three.js r187 nằm trong `lib/`.
 
 | File | Việc |
@@ -14,7 +14,7 @@ Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư 
 | `src/ai.js` | lính (xếp lượt tối đa 3 đánh Phong, vòng ngoài đi ngang, lính khá biết đỡ, đội trưởng đá nặng), dân phe mình (giữ hàng quanh ki-ốt), người đi chợ (`aiCho`: chạy theo đường, địch sát bên thì kẹt ôm đầu) |
 | `src/dong-doi.js` | **khung AI đồng đội chung**: 1 vòng suy nghĩ cho mọi bạn, khác nhau ở hồ sơ `HEROES[k].ai`; lệnh của Phong (`LENH`), gục nằm chờ + kéo dậy (`keoDay`), tài riêng (`TAI`: huc, flash, keo), chiêu đôi (`COMBO`: songson, kinhlup, khoanhkhac, gioloc) |
 | `src/ui.js` | HUD GDD §13, số sát thương, dấu "!" của Khoa, cắt cảnh chiêu đôi, ra sân, bảng cuối, cần + 5 nút cảm ứng |
-| `src/world.js` | dựng sân từ dữ liệu trận; bảng `VAT` các loại vật (phuy, phuy_do, xi_mang, thung_go, cot_dien, kiot, sap – đổ được, khung_thanh, bang) |
+| `src/world.js` | dựng sân từ dữ liệu trận; bảng `VAT` các loại vật (phuy, phuy_do, xi_mang, thung_go, cot_dien, kiot, sap – đổ được, khung_thanh, xe_dung, thung_rac, day_phoi – trên cao không va chạm, bang) |
 | `src/data.js` | chỉ số, ngoại hình, câu thoại (lấy từ `thiet-ke/nhan-vat/chars-data.js`), bậc địch, đòn |
 | `src/tran/*.js` | **mỗi trận 1 file dữ liệu**: sân (cỡ, nền, trời, tường), vật `[loại, x, z, quay]`, đội, dân, cổng ra lính, đợt lính, chữ thắng/thua; đăng ký ở `src/tran/index.js` |
 | `src/canh/play.js` | máy chạy cắt cảnh: đọc kịch bản, diễn viên + tư thế, xe, camera, trời, hộp thoại, nút Bỏ qua |
@@ -23,7 +23,7 @@ Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư 
 | `src/render/painted.js`, `lowpoly.js`, `props.js`, `chars-data.js` | bản sao từ `thiet-ke/nhan-vat/` và `thiet-ke/vat-dung/` – sửa ở đó rồi chép lại |
 
 ## Thêm trận mới (không sửa mã)
-Trường thêm (tuỳ chọn) trong file trận: `phu` (dòng phụ dưới tên trận), `moTa` (HTML mô tả ở menu), `cho` (người đi chợ chạy qua sân), `doiThu: [[nhân vật, x, z]]` (nhân vật trong HEROES đánh phe địch, AI tay đôi `aiDoiThu`), `xem: [[x, z]]` (người đứng xem hò reo), `giaoHuu` (thua vẫn đi tiếp), `huongDan` (các bước dạy: `k` dam/da/do/ne/nang/that, `can`, `chu`, `khai` = cách đối thủ đánh dung/danh/thu/that, `noi`), `ket.loi: { thang, thua }` (câu cuối trận, để dành – bảng cuối trận không còn hiện thoại; cảnh thoại sau trận làm sau). `dot: []` khi chỉ có đối thủ. Nút "Đổi trận" ở menu xoay vòng mọi trận trong `src/tran/index.js`.
+Trường thêm (tuỳ chọn) trong file trận: `phu` (dòng phụ dưới tên trận), `moTa` (HTML mô tả ở menu), `cho` (người đi chợ chạy qua sân), `doiThu: [[nhân vật, x, z]]` (nhân vật trong HEROES đánh phe địch, AI tay đôi `aiDoiThu`), `xem: [[x, z]]` (người đứng xem hò reo), `giaoHuu` (thua vẫn đi tiếp), `huongDan` (các bước dạy: `k` dam/da/do/ne/nang/that, `can`, `chu`, `khai` = cách đối thủ đánh dung/danh/thu/that, `noi`), `npc: [[khoá HEROES, x, z, hướng°]]` (người đứng trong trận không đánh, nép tường tới khi hết địch), `giatHang: { thoat: [x, z] }` (tên đầu đợt 1 ôm thùng chạy về lối thoát; hạ kịp = giữ được hàng, bảng cuối có dòng "Hàng của Quân"), `ket.loi: { thang, thua }` (câu cuối trận, để dành – bảng cuối trận không còn hiện thoại; cảnh thoại sau trận làm sau). `dot: []` khi chỉ có đối thủ. Nút "Đổi trận" ở menu xoay vòng mọi trận trong `src/tran/index.js`.
 
 1. Chép `src/tran/bai-dat-sau-cho.js` thành file mới, sửa dữ liệu.
 2. Thêm 1 dòng vào `src/tran/index.js`.
@@ -44,6 +44,9 @@ Người nói `> **Tên:**` tự khớp nhân vật theo tên trong `chars-data.
 | `@no <xe> tit\|no` | đề xe: tịt hay nổ (tiếng + khói) |
 | `@cam x,y,z nhin <ai\|xe\|x,y,z> [giây]` | camera bay tới, nhìn vào |
 | `@cho <giây>` · `@chu <chữ>` · `@toi [giây]` · `@sang [giây]` | chờ, chữ lớn, tối / sáng màn |
+| `@bo <việc> [tham số]` | việc riêng của bộ cảnh: `hem_pho` có `tv tat\|quangcao\|tin`, `giay hien\|an` (giấy giải toả trên cột điện) |
+
+Nhân vật phụ chỉ có trong 1 cảnh (sinh viên, gã áo đen, giọng TV): khai trong file cảnh `phu: { id: { n, look? } }` – không có `look` thì chỉ là giọng. `@quay <ai> x,z` quay về một điểm.
 
 Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh: thêm 1 hàm vào `BO` trong `bo-canh.js`.
 

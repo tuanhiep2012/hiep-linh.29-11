@@ -10,7 +10,7 @@ async function runCanh({ id, out = null } = {}) {
   pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 2).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   await pg.goto(`http://localhost:${srv.address().port}/index.html?canh=${id}&auto=1`);
   let st = null, n = 0, lastTalk = '';
-  for (let k = 0; k < 1200; k++) {
+  for (let k = 0; k < 3600; k++) {   // tối đa ~3 phút (cảnh dài)
     await pg.waitForTimeout(50);
     st = await pg.evaluate(() => window.__xh?.canh && { ...window.__xh.canh, talk: document.getElementById('dName')?.textContent, title: document.getElementById('cTitle')?.classList.contains('on') });
     if (errs.length || st?.done) break;
