@@ -110,8 +110,8 @@ export function makeTouch(keys, onPause) {
     kn.style.left = 45 + nx * m + 'px'; kn.style.top = 45 + ny * m + 'px';
     keys.ax = l > 12 ? nx : 0; keys.az = l > 12 ? ny : 0; keys.run = l > 46;
   };
-  st.addEventListener('pointerdown', (e) => { id = e.pointerId; const r = st.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; st.setPointerCapture(id); setDir(e.clientX - cx, e.clientY - cy); });
-  st.addEventListener('pointermove', (e) => { if (e.pointerId === id) setDir(e.clientX - cx, e.clientY - cy); });
+  st.addEventListener('pointerdown', (e) => { id = e.pointerId; const r = st.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; st.setPointerCapture(id); (window.__xoay?.() ? setDir(e.clientY - cy, cx - e.clientX) : setDir(e.clientX - cx, e.clientY - cy)); });
+  st.addEventListener('pointermove', (e) => { if (e.pointerId === id) (window.__xoay?.() ? setDir(e.clientY - cy, cx - e.clientX) : setDir(e.clientX - cx, e.clientY - cy)); });
   const up = (e) => { if (e.pointerId === id) { id = null; setDir(0, 0); } };
   st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
   for (const b of document.querySelectorAll('#btns button')) {

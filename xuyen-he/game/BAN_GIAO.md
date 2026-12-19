@@ -107,3 +107,6 @@ Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh
 
 ## Đo máy trong trận
 Góc phải trên (dưới bản đồ nhỏ) hiện FPS từng giây (xanh ≥ 50, vàng 30–50, đỏ < 30). Cuối trận, mục "Máy bạn": FPS trung bình / thấp nhất (bỏ giây đầu), số người đông nhất trên sân, mức đồ hoạ và tỉ lệ điểm ảnh, số lệnh vẽ trung bình, cỡ màn, tên GPU. Người chơi chụp màn hình mục này gửi về để chốt quy mô cho điện thoại. `snap().may` trả cùng số liệu cho bot.
+
+## Điện thoại: màn ngang
+`src/ngang.js` (script thường, nạp đầu `index.html`): máy cảm ứng chạm lần đầu → xin toàn màn hình + khoá ngang; không khoá được mà cầm dọc → class `html.xoay` xoay cả trang 90°, `innerWidth/innerHeight` trả số đã đổi chiều, cần điều khiển đổi trục theo `window.__xoay()`. CSS trong chế độ xoay dùng % thay vw/vh (cuối `style.css`).
