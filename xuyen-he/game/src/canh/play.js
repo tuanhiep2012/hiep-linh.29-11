@@ -39,17 +39,29 @@ export class Actor {
     this.id = id; this.c = C; this.name = C.n; this.root = new THREE.Group(); scene.add(this.root);
     this.rig = buildPaint(C.look); this.root.add(this.rig.g);
     this.color = HEROES[id]?.face || C.look.top; this.pose = 'dung'; this.cur = {}; this.t = Math.random() * 6; this.walk = 0;
+    this.nhin = null; this.noi = 0; this.hy = 0; this.hx0 = this.rig.head?.rotation.x || 0;   // nhìn: Actor|Vector3 – quay đầu về đó; noi: giây cử chỉ khi nói
   }
+  headPos() { return (this.rig.head || this.root).getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .12, 0)); }
   update(dt) {
     this.t += dt; const P = { ...POSE[this.pose] }, r = this.rig;
     if (this.walk > .05) { const w = Math.sin(this.t * 9); if (!P.keepArms) Object.assign(P, { a0: [w * .7, 0, -.12], a1: [-w * .7, 0, .12], a0l: -.5, a1l: -.5 }); Object.assign(P, { l0: -w * .8, l1: w * .8, l0k: Math.max(0, w) * 1, l1k: Math.max(0, -w) * 1, bx: P.keepArms ? .2 : .08 }); }
     if (P.wave) P.a1 = [-.4, 0, 2.5 + Math.sin(this.t * 10) * .35];
     if (P.laugh) P.bx = -.12 + Math.abs(Math.sin(this.t * 12)) * .08;
     if (P.kick) P.l1 = -.2 + Math.max(0, Math.sin(this.t * 14)) * -.9;
+    // nói: gật nhẹ + đưa tay (đứng: tay phải; ngồi: tay trái, tay kia đang cầm cốc)
+    if (this.noi > 0) { this.noi -= dt; const s = Math.sin(this.t * 7) * .12;
+      if (this.pose === 'dung' && !this.walk) Object.assign(P, { a1: [-.75, 0, .3 + s], a1l: -1.1 + s });
+      else if (this.pose === 'ngoi') Object.assign(P, { a0: [-.85, 0, -.25 + s], a0l: -1.1 + s }); }
     const k = 1 - Math.exp(-dt * 10), C = this.cur;
     for (const key in P) { const v = P[key]; if (Array.isArray(v)) { C[key] ??= v.slice(); for (let i = 0; i < 3; i++) C[key][i] += (v[i] - C[key][i]) * k; } else if (typeof v === 'number') { C[key] ??= v; C[key] += (v - C[key]) * k; } }
     r.A[0].up.rotation.set(...C.a0); r.A[0].lo.rotation.x = C.a0l; r.A[1].up.rotation.set(...C.a1); r.A[1].lo.rotation.x = C.a1l;
     r.Lg[0].th.rotation.x = C.l0; r.Lg[0].kn.rotation.x = C.l0k; r.Lg[1].th.rotation.x = C.l1; r.Lg[1].kn.rotation.x = C.l1k;
+    if (r.head) {   // quay đầu về người đang nói / người nghe (giới hạn ±65°), gật khi nói
+      let want = 0; const o = this.nhin?.root ? this.nhin.headPos() : this.nhin;
+      if (o) { const me = this.root.getWorldPosition(new THREE.Vector3()), yaw = this.root.getWorldQuaternion(new THREE.Quaternion()); const d = new THREE.Vector3(o.x - me.x, 0, o.z - me.z).applyQuaternion(yaw.invert()); want = Math.max(-1.13, Math.min(1.13, Math.atan2(d.x, d.z))); }
+      this.hy += (want - this.hy) * (1 - Math.exp(-dt * 6)); r.head.rotation.y = this.hy;
+      r.head.rotation.x = this.hx0 + (this.noi > 0 ? Math.sin(this.t * 6) * .07 : 0);
+    }
     r.body.rotation.x = C.bx + (r.lean || 0); r.g.position.y = (C.py || 0) + (this.pose === 'dung' && !this.walk ? Math.sin(this.t * 1.6) * .006 : 0);
   }
 }
@@ -69,7 +81,8 @@ export async function playScene(data, { auto = false } = {}) {
   const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 300);
-  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+  const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight;
+    camera.fov = Math.min(68, Math.max(40, 2 * Math.atan(Math.tan(17 * Math.PI / 180) / camera.aspect) * 180 / Math.PI)); camera.updateProjectionMatrix(); };   // màn dọc: mở rộng fov để vẫn thấy ngang ≥ 34°
   addEventListener('resize', resize); resize();
   const chars = await loadChars(), byId = Object.fromEntries(chars.map((c) => [c.id, c])), byName = Object.fromEntries(chars.map((c) => [c.n, c.id]));
   // nhân vật phụ chỉ có trong cảnh này (data.phu: { id: { n, look? } }) – người không có look chỉ là giọng (TV, người ngoài khung)
@@ -100,16 +113,47 @@ export async function playScene(data, { auto = false } = {}) {
       return tween(num(d), (k) => { v.position.lerpVectors(s, e, k * k * (3 - 2 * k) * .3 + k * .7); v.rotation.y = r0 + dr * Math.min(1, k * 3); v.position.y = Math.sin(k * 80) * .01; });
     },
     no: ([id, kieu]) => { const v = xe[id].g; engine(kieu); puff(v, kieu === 'tit' ? 2 : 6); return tween(kieu === 'tit' ? .5 : .9, (k) => { v.rotation.z = Math.sin(k * 60) * (kieu === 'tit' ? .01 : .02) * (1 - k); }); },   // @no <xe> tit|no
-    cam: (a) => {   // @cam x,y,z nhin <ai|x,y,z> [giây]  ·  @cam theo <ai|xe> dx,dy,dz [giây]
+    cam: (a) => {   // @cam x,y,z nhin <ai|x,y,z> [giây]  ·  @cam theo <ai|xe> dx,dy,dz [giây]  ·  @cam <góc đặt sẵn trong data.goc> [giây]
+      if (data.goc?.[a[0]]) {   // góc đặt sẵn; màn dọc (hẹp ngang) thì lùi máy ra tối đa 1.8×, dừng trước tường
+        const [pp, , ll, giu] = data.goc[a[0]].split(/\s+/), d = num(a[1] || 0), l1 = target(ll), v = new THREE.Vector3(...xz(pp)).sub(l1), L = v.length();   // thêm "giu" cuối = không lùi
+        const hf = Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect), k = giu ? 1 : Math.min(1.8, Math.max(1, .649 / Math.tan(hf)));
+        ray.set(l1, v.clone().normalize()); ray.far = L * k; const h = ray.intersectObjects(scene.children, true).find((x) => x.object.isMesh && vis(x.object) && x.distance > L);
+        const p1 = l1.clone().addScaledVector(v, Math.min(k, h ? (h.distance - .3) / L : k));
+        cam.follow = null; const p0 = cam.p.clone(), l0 = cam.l.clone(); return tween(d, (t) => { const e = ease(t); cam.p.lerpVectors(p0, p1, e); cam.l.lerpVectors(l0, l1, e); });
+      }
       if (a[0] === 'theo') { cam.follow = a[1]; cam.off = new THREE.Vector3(...xz(a[2])); const p0 = cam.p.clone(), d = num(a[3] || 0); return tween(d, (k) => { cam.k = k; cam.p0 = p0; }); }
       cam.follow = null; const p0 = cam.p.clone(), l0 = cam.l.clone(), p1 = new THREE.Vector3(...xz(a[0])), l1 = target(a[2] || '0,1,0');
       return tween(num(a[3] || 0), (k) => { const e = ease(k); cam.p.lerpVectors(p0, p1, e); cam.l.lerpVectors(l0, l1, e); });
+    },
+    can: ([ai, d = '0.8']) => {   // @can <ai> [giây] – máy tự tìm góc cận mặt: trước mặt, không xuyên tường, không bị đầu người khác che
+      const a = actors[ai]; if (!a) throw new Error('Không có nhân vật ' + ai); const p1 = gocCan(a), l1 = a.headPos().add(new THREE.Vector3(0, -.08, 0));
+      cam.follow = null; const p0 = cam.p.clone(), l0 = cam.l.clone(); return tween(num(d), (k) => { const e = ease(k); cam.p.lerpVectors(p0, p1, e); cam.l.lerpVectors(l0, l1, e); });
     },
     cho: ([d]) => tween(num(d), () => {}),   // @cho <giây>
     chu: (a) => { const el = $('cTitle'); el.textContent = a.join(' '); el.classList.add('on'); },   // @chu <chữ lớn giữa màn>
     toi: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = k; }),   // @toi [giây] – tối dần
     sang: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = 1 - k; }),   // @sang [giây] – sáng dần
   };
+  // góc cận: thử các hướng quanh mặt (ưu tiên 3/4), tia từ mặt → máy và ngực → máy không vướng gì (trừ chính người đó)
+  const ray = new THREE.Raycaster();
+  const vis = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  const isOf = (o, a) => { for (; o; o = o.parent) if (o === a.root) return true; return false; };
+  function thong(from, to, a) {
+    const d = to.clone().sub(from), L = d.length(); ray.set(from, d.normalize()); ray.far = L + .25;
+    return !ray.intersectObjects(scene.children, true).some((h) => !isOf(h.object, a) && vis(h.object) && h.object.isMesh);
+  }
+  function gocCan(a) {
+    const H = a.headPos(), f = new THREE.Vector3(0, 0, 1).applyQuaternion(a.root.getWorldQuaternion(new THREE.Quaternion())); f.y = 0; f.normalize();
+    const nguc = H.clone().add(new THREE.Vector3(0, -.35, 0));
+    for (const d of [1.7, 1.35, 2.2]) for (const th of [25, -25, 45, -45, 0, 65, -65, 90, -90]) {
+      const v = f.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), th * Math.PI / 180), p = H.clone().addScaledVector(v, d); p.y += .12;
+      const ph = new THREE.Vector3(-v.z, 0, v.x).multiplyScalar(.4);   // 2 bên mặt, để người khác không che nửa khung
+      if (a.pose === 'ngoi') p.y -= .14;   // người ngồi: máy ngang mặt, không nhìn xuống vành mũ
+      const sat = Object.values(actors).some((o) => o !== a && o.headPos().distanceTo(p) < .75);   // máy không sát đầu người khác
+      if (!sat && [H, nguc, H.clone().add(ph), H.clone().sub(ph)].every((q) => thong(q, p, a))) return p;
+    }
+    return H.clone().addScaledVector(f, 1.5).add(new THREE.Vector3(0, .3, 0));
+  }
   function puff(v, n) {
     const back = new THREE.Vector3(.18, .45, -.95).applyMatrix4(v.matrixWorld);
     for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(.12, 0), new THREE.MeshBasicMaterial({ color: '#d8d8d8', transparent: true, opacity: .7 })); m.position.copy(back); scene.add(m); smokes.push({ m, t: -i * .06, v: new THREE.Vector3((Math.random() - .5) * .4, .5, -.4 - Math.random() * .4) }); }
@@ -142,6 +186,18 @@ export async function playScene(data, { auto = false } = {}) {
   };
   requestAnimationFrame(tick);
 
+  // ai nói thì gật/đưa tay và nhìn người vừa nói trước đó; người gần đó quay đầu nhìn người nói. Giọng không có hình (TV…) → mọi người nhìn thẳng.
+  let truoc = null;
+  function noiVoi(a) {
+    const all = Object.values(actors);
+    if (!a) { for (const o of all) o.nhin = null; return; }
+    const pa = a.root.getWorldPosition(new THREE.Vector3()), gan = (o) => o !== a && o.root.getWorldPosition(new THREE.Vector3()).distanceTo(pa) < 4.5;
+    for (const o of all) o.nhin = gan(o) ? a : null;
+    let nghe = truoc && truoc !== a && gan(truoc) ? truoc : null;
+    if (!nghe) nghe = all.filter(gan).sort((x, y) => x.root.position.distanceTo(pa) - y.root.position.distanceTo(pa))[0] || null;
+    a.nhin = nghe; a.noi = 1.4; truoc = a;
+  }
+
   // chạy từng bước
   const st = { i: 0, n: steps.length, done: false, skipped: false };
   window.__xh = { canh: st };
@@ -149,7 +205,7 @@ export async function playScene(data, { auto = false } = {}) {
   for (const s of steps) {
     if (st.skipped) break;
     st.i++;
-    if (s.talk) { const a = actors[s.talk.id]; if (a && s.talk.cu && /cười/.test(s.talk.cu) && a.pose === 'dung') a.pose = 'cuoi'; await ui.say(s.talk, a?.color || '#5a5048'); if (a && a.pose === 'cuoi') a.pose = 'dung'; continue; }
+    if (s.talk) { const a = actors[s.talk.id]; noiVoi(a); if (a && s.talk.cu && /cười/.test(s.talk.cu) && a.pose === 'dung') a.pose = 'cuoi'; await ui.say(s.talk, a?.color || '#5a5048'); if (a && a.pose === 'cuoi') a.pose = 'dung'; continue; }
     const p = LENH[s.c](s.a); if (!s.par && p) await p;
   }
   ui.hide(); st.done = true;

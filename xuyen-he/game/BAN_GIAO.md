@@ -43,10 +43,12 @@ Người nói `> **Tên:**` tự khớp nhân vật theo tên trong `chars-data.
 | `@quay <ai> <ai2\|xe\|hướng°>` · `@di <ai> x,z [giây]` · `@chay <xe> x,z [giây]` | quay, đi, chạy xe |
 | `@no <xe> tit\|no` | đề xe: tịt hay nổ (tiếng + khói) |
 | `@cam x,y,z nhin <ai\|xe\|x,y,z> [giây]` | camera bay tới, nhìn vào |
+| `@cam <tên góc> [giây]` | góc đặt sẵn trong `goc: { tên: 'x,y,z nhin <đích> [giu]' }` của file cảnh; màn dọc tự lùi máy (≤1.8×, dừng trước tường), `giu` = không lùi |
+| `@can <ai> [giây]` | máy tự tìm góc cận mặt: thử các hướng trước mặt, tia không xuyên tường/đầu người khác, người ngồi thì hạ máy ngang mặt |
 | `@cho <giây>` · `@chu <chữ>` · `@toi [giây]` · `@sang [giây]` | chờ, chữ lớn, tối / sáng màn |
 | `@bo <việc> [tham số]` | việc riêng của bộ cảnh: `hem_pho` có `tv tat\|quangcao\|tin`, `giay hien\|an` (giấy giải toả trên cột điện) |
 
-Nhân vật phụ chỉ có trong 1 cảnh (sinh viên, gã áo đen, giọng TV): khai trong file cảnh `phu: { id: { n, look? } }` – không có `look` thì chỉ là giọng. `@quay <ai> x,z` quay về một điểm.
+Nhân vật phụ chỉ có trong 1 cảnh (sinh viên, gã áo đen, giọng TV): khai trong file cảnh `phu: { id: { n, look? } }` – không có `look` thì chỉ là giọng. `@quay <ai> x,z` quay về một điểm. Tự động khi thoại: người nói gật nhẹ + đưa tay và quay đầu về người nghe, người trong bán kính 4.5 m quay đầu nhìn người nói; giọng không hình (TV) → mọi người nhìn thẳng. Màn dọc: fov tự mở để ngang ≥ 34°.
 
 Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh: thêm 1 hàm vào `BO` trong `bo-canh.js`.
 

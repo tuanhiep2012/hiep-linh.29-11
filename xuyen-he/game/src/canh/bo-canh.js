@@ -70,21 +70,28 @@ export const BO = {
     const wire = M('#141218');
     for (let i = 0; i < 6; i++) { const w = box(.025, .025, 14, wire, -1.5 + i * .6, 6.6 - i * .15, 4 + i * .3, scene); w.rotation.x = .02 * i; }
     for (let i = 0; i < 4; i++) box(40, .025, .025, wire, 0, 7 - i * .2, -3.4 - i * .05, scene);
-    // quán trà đá cô Hạnh ở đầu hẻm (bên trái): bàn thấp, ghế nhựa, ấm, cốc
-    const q = new THREE.Group(); q.position.set(-1.4, 0, .6); scene.add(q);
+    // quán trà đá cô Hạnh ở đầu hẻm (bên trái, tường nhà ở x = −2.1). Bàn kê cách tường ~0.8 m.
+    // Ghế (toạ độ thế giới) – bàn 1 (−0.6, 0.5): tây (−1.3, 0.5) · bắc (−0.6, 1.15) · đông (0.1, 0.5) · nam (−0.6, −0.15)
+    //                        bàn 2 (−0.6, 3.0): tây (−1.3, 3.0) · bắc (−0.85, 3.65) và (−0.35, 3.65) · đông (0.1, 3.0)
+    const ghe = (q, x, z, c) => box(.34, .26, .34, M(c, .4), x, .13, z, q);
+    const q = new THREE.Group(); q.position.set(-.6, 0, .5); scene.add(q);
     box(.9, .4, .6, M('#3a5a8a', .5), 0, .2, 0, q);
-    for (const [x, z, c] of [[-.8, .5, '#c8141d'], [.8, .5, '#2f6e9e'], [-.8, -.5, '#2f6e9e'], [.75, -.6, '#c8141d']]) box(.34, .26, .34, M(c, .4), x, .13, z, q);
+    for (const [x, z, c] of [[-.7, 0, '#c8141d'], [0, .65, '#2f6e9e'], [.7, 0, '#2f6e9e'], [0, -.65, '#c8141d']]) ghe(q, x, z, c);
     const am = new THREE.Mesh(new THREE.CylinderGeometry(.09, .12, .2, 8), M('#e8901c', .4)); am.position.set(-.2, .5, 0); q.add(am);
     for (let i = 0; i < 3; i++) box(.06, .1, .06, M('#d8c8a0', .2), .1 + i * .12, .45, .1, q);
-    // bàn thứ hai của quán (chú Toàn, sinh viên)
-    const q2 = new THREE.Group(); q2.position.set(-1.4, 0, 2.8); scene.add(q2);
+    const q2 = new THREE.Group(); q2.position.set(-.6, 0, 3); scene.add(q2);
     box(.9, .4, .6, M('#3a5a8a', .5), 0, .2, 0, q2);
-    for (const [x, z, c] of [[-.8, .5, '#2f6e9e'], [.8, .5, '#c8141d'], [.8, -.5, '#2f6e9e']]) box(.34, .26, .34, M(c, .4), x, .13, z, q2);
+    for (const [x, z, c] of [[-.7, 0, '#2f6e9e'], [-.25, .65, '#c8141d'], [.25, .65, '#2f6e9e'], [.7, 0, '#c8141d']]) ghe(q2, x, z, c);
     for (let i = 0; i < 2; i++) box(.06, .1, .06, M('#d8c8a0', .2), -.1 + i * .14, .45, -.05, q2);
-    // TV cũ treo tường quán (mặt quay ra hẻm, +x); màn hình đổi bằng @bo tv tat|quangcao|tin
+    // tủ trà của cô Hạnh sát tường, đầu hẻm: thân gỗ, mặt kính, lọ hướng dương, phích
+    const tu = new THREE.Group(); tu.position.set(-1.85, 0, -.45); scene.add(tu);
+    box(.42, .85, .7, M('#7a5232', .7), 0, .425, 0, tu); box(.02, .45, .6, M('#9ac0d0', .2), .22, .6, 0, tu);
+    for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .16, 8), M(['#e8c040', '#c8141d', '#6f8f5a'][i], .3)); l.position.set(0, .93, -.22 + i * .22); tu.add(l); }
+    const phich = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .32, 8), M('#c8141d', .4)); phich.position.set(.25, .16, .45); tu.add(phich);
+    // TV cũ treo tường quán, giữa hai bàn (mặt quay ra hẻm, +x); màn hình đổi bằng @bo tv tat|quangcao|tin
     const tvC = document.createElement('canvas'); tvC.width = 128; tvC.height = 80; const tvT = new THREE.CanvasTexture(tvC); tvT.colorSpace = THREE.SRGBColorSpace;
     const man = new THREE.MeshBasicMaterial({ map: tvT });
-    const tvG = new THREE.Group(); tvG.position.set(-2.02, 2.35, 1.7); tvG.rotation.y = Math.PI / 2; scene.add(tvG);
+    const tvG = new THREE.Group(); tvG.position.set(-2.04, 2.3, 1.75); tvG.rotation.y = Math.PI / 2; scene.add(tvG);
     box(1.1, .72, .3, M('#2a2a2e', .5), 0, 0, -.15, tvG); const mh = new THREE.Mesh(new THREE.PlaneGeometry(.94, .58), man); mh.position.z = .01; tvG.add(mh);
     box(.06, .4, .06, M('#3a3a40'), 0, -.5, -.2, tvG);
     const veTV = (m) => {

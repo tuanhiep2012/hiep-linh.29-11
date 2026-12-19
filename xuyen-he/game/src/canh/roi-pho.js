@@ -6,7 +6,7 @@ export default {
   kich: `
 @troi suong
 @vai cohanh -1.2,-1.9 0
-@vai toan -2.2,1.1 30
+@vai toan -1.3,0.5 60
 @lam toan ngoi
 @xe wave wave 0,6 180
 @xe dream dream 1.2,6.6 180
