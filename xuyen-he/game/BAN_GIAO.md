@@ -23,7 +23,7 @@ Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư 
 | `src/render/painted.js`, `lowpoly.js`, `props.js`, `chars-data.js` | bản sao từ `thiet-ke/nhan-vat/` và `thiet-ke/vat-dung/` – sửa ở đó rồi chép lại |
 
 ## Thêm trận mới (không sửa mã)
-Trường thêm (tuỳ chọn) trong file trận: `phu` (dòng phụ dưới tên trận), `moTa` (HTML mô tả ở menu), `cho` (người đi chợ chạy qua sân), `doiThu: [[nhân vật, x, z]]` (nhân vật trong HEROES đánh phe địch, AI tay đôi `aiDoiThu`), `xem: [[x, z]]` (người đứng xem hò reo), `giaoHuu` (thua vẫn đi tiếp), `huongDan` (các bước dạy: `k` dam/da/do/ne/nang/that, `can`, `chu`, `khai` = cách đối thủ đánh dung/danh/thu/that, `noi`), `ket.loi: { thang, thua }` (câu cuối trận). `dot: []` khi chỉ có đối thủ. Nút "Đổi trận" ở menu xoay vòng mọi trận trong `src/tran/index.js`.
+Trường thêm (tuỳ chọn) trong file trận: `phu` (dòng phụ dưới tên trận), `moTa` (HTML mô tả ở menu), `cho` (người đi chợ chạy qua sân), `doiThu: [[nhân vật, x, z]]` (nhân vật trong HEROES đánh phe địch, AI tay đôi `aiDoiThu`), `xem: [[x, z]]` (người đứng xem hò reo), `giaoHuu` (thua vẫn đi tiếp), `huongDan` (các bước dạy: `k` dam/da/do/ne/nang/that, `can`, `chu`, `khai` = cách đối thủ đánh dung/danh/thu/that, `noi`), `ket.loi: { thang, thua }` (câu cuối trận, để dành – bảng cuối trận không còn hiện thoại; cảnh thoại sau trận làm sau). `dot: []` khi chỉ có đối thủ. Nút "Đổi trận" ở menu xoay vòng mọi trận trong `src/tran/index.js`.
 
 1. Chép `src/tran/bai-dat-sau-cho.js` thành file mới, sửa dữ liệu.
 2. Thêm 1 dòng vào `src/tran/index.js`.

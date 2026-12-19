@@ -93,7 +93,7 @@ export function makeUI(G) {
       if (may) M.innerHTML = `<b>Máy bạn</b> · FPS trung bình <b>${may.tb}</b> · thấp nhất <b>${may.min}</b> · đông nhất <b>${may.dong}</b> người · đồ hoạ ${may.muc} (×${may.dpr}) · ~${may.calls} lệnh vẽ · màn ${may.man}${may.gpu ? ' · ' + may.gpu : ''}<br><i>Chụp màn hình phần này gửi để chốt số người tối đa cho điện thoại.</i>`;
       const A = $('endAnh'); A.classList.toggle('hide', !anh.length);
       A.innerHTML = anh.length ? `<h4>Nhật ký của Mai · ${G.tran.ten}</h4><div class="ps">${anh.map((u, i) => `<figure><img src="${u}" alt="Ảnh ${i + 1}"><figcaption>Khoảnh khắc ${i + 1}</figcaption></figure>`).join('')}</div>` : '';
-      $('endT').textContent = win ? ket.thang : ket.thua; $('endL').textContent = line;
+      $('endT').textContent = win ? ket.thang : ket.thua; $('endL').textContent = line; $('endL').classList.toggle('hide', !line);
       $('endTb').innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
       $('end').classList.remove('hide'); $('hud').classList.add('hide');
     },

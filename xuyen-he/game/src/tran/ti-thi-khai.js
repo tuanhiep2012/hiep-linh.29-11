@@ -26,6 +26,7 @@ export default {
   dot: [],
   ket: {
     thang: 'THẮNG TRẬN GIAO HỮU!', thua: 'THUA TRẬN GIAO HỮU',
+    // câu cuối trận – để dành cho cảnh thoại sau trận (làm khi game đầy đủ hơn), hiện chưa hiện
     loi: { thang: 'Khải (ngồi bệt): "Vẫn lì như hồi đó. Thôi, tao khao trà đá."', thua: 'Khải: "Cái tự ái của tao lành rồi nhé. Đi, tao khao trà đá."' },
   },
 };

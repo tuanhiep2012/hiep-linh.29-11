@@ -141,9 +141,8 @@ function spawnWave(i) {
 G.crowdAt = (e) => G.fighters.filter((o) => o.side === 'dich' && o.alive && o.dist(e) < 3).length;
 G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setTimeout(() => finish(false), 1600); };
 function finish(win) {
-  G.state = 'end'; const S = G.stats, P = HEROES[G.phong.key], R = HEROES[T.dem], kp = S.kos[G.phong.key] || 0, kk = S.kos[T.dem] || 0, t = G.time - S.t0;
-  const line = T.ket.loi ? T.ket.loi[win ? 'thang' : 'thua'] : !win ? `${P.n}: "${P.lines.guc}"` : !R ? `${P.n}: "${P.lines.ha}"` : kp >= kk ? `${R.n}: "${R.lines.guc}"  ·  ${P.n}: "${P.lines.ha}"` : `${R.n}: "${R.lines.ra}"`;
-  ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], line, T.ket, G.anh, mayBang());
+  G.state = 'end'; const S = G.stats, t = G.time - S.t0;
+  ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], '', T.ket, G.anh, mayBang());
 }
 
 /* ---------- điều khiển ---------- */
