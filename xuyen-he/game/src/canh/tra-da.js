@@ -1,4 +1,4 @@
-/* 🎬 Cảnh 1.4 – Quán trà đá cô Hạnh (THOAI.md phần 1). Thoại chép nguyên văn; ▸ Chọn: tạm lấy lựa chọn đầu (lựa chọn làm sau).
+/* 🎬 Cảnh 1.4 – Quán trà đá cô Hạnh (THOAI.md phần 1). Thoại chép nguyên văn; ▸ Chọn với chú Toàn ghi cờ toan_tin / toan_cay.
    Bộ cảnh hem_pho: quán ở đầu hẻm bên trái (tường x = −2.1) – bàn 1 (−0.6, 0.5), bàn 2 (−0.6, 3.0), tủ trà (−1.85, −0.45), TV (−2.04, 2.3, 1.75), cột điện (2.6, −3.4).
    Máy: góc rộng đặt sẵn (goc) cho phần lớn thoại; @can <ai> = máy tự tìm góc cận mặt ở câu quan trọng.
    Hướng: 0° = nhìn +z (vào hẻm), 90° = nhìn +x, 270° = nhìn −x. */
@@ -127,11 +127,19 @@ export default {
 > **Phong** *(phóng to ảnh)*: Cái cột trong ảnh là cột mốc đường sông. Trên đó ghi "BẾN ĐÒ".
 @cam ban2 0.8
 > **Chú Toàn** *(nghiêng sang nhìn)*: Bến Đò… làng ven sông, ngoại thành, đi xe máy nửa ngày. Này, có chuyện gì thì báo công an xã ở đấy, đừng tự làm liều.
-# ▸ Chọn (tạm lấy lựa chọn 1 – lựa chọn + cờ toan_tin / toan_cay làm sau)
-@cam ban1 0.6
-> **Phong:** Vâng ạ. Bọn cháu chỉ đi tìm bạn thôi chú.
+@can phong 0.6
+▸ Chọn
+- **"Vâng ạ. Bọn cháu chỉ đi tìm bạn thôi chú."** ⟨cờ: toan_tin⟩
 @cam ban2 0.6
 > **Chú Toàn:** Ừ. Tìm bạn thì không ai cấm.
+- **"Thế đợi tìm được xác nó mới báo hả chú?"** ⟨cờ: toan_cay⟩
+@cam ban1 0.6
+@lam cohanh cuoi
+> **Cô Hạnh** *(bật cười)*: Đấy, cháu nó nói hộ cô rồi.
+@lam cohanh dung
+@can toan 0.6
+> **Chú Toàn** *(thở dài)*: …Đi cẩn thận.
+▸ Hết
 @lam khai dung
 @can khai 1
 > **Khải** *(đứng dậy, phủi quần)*: Đi một mình thì mày ngu. Tao đi. Con Dream của tao còn chạy tốt hơn con Wave của mày.

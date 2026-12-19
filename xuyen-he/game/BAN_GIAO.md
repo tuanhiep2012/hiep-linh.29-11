@@ -48,6 +48,8 @@ Người nói `> **Tên:**` tự khớp nhân vật theo tên trong `chars-data.
 | `@cho <giây>` · `@chu <chữ>` · `@toi [giây]` · `@sang [giây]` | chờ, chữ lớn, tối / sáng màn |
 | `@bo <việc> [tham số]` | việc riêng của bộ cảnh: `hem_pho` có `tv tat\|quangcao\|tin`, `giay hien\|an` (giấy giải toả trên cột điện) |
 
+Lựa chọn (giống THOAI.md): dòng `▸ Chọn`, mỗi lựa chọn 1 dòng `- **"câu của Phong"** ⟨cờ: x⟩ QM +2 TT Khải +1`, dưới nó là thoại/lệnh của nhánh, kết bằng `▸ Hết`. Phong tự nói câu đã chọn; cờ/QM/TT lưu ở `localStorage['xh_luu'] = {co, qm, tt}` (`docLuu()` trong play.js); góc trái hiện "Quý mến vùng +2 · … · Ai đó sẽ nhớ điều này…". Bot chọn câu 1, `?chon=2` chọn câu 2 (`node test/canh.cjs <khoá> "" 2`). Bỏ qua cảnh = lấy lựa chọn 1.
+
 Nhân vật phụ chỉ có trong 1 cảnh (sinh viên, gã áo đen, giọng TV): khai trong file cảnh `phu: { id: { n, look? } }` – không có `look` thì chỉ là giọng. `@quay <ai> x,z` quay về một điểm. Tự động khi thoại: người nói gật nhẹ + đưa tay và quay đầu về người nghe, người trong bán kính 4.5 m quay đầu nhìn người nói; giọng không hình (TV) → mọi người nhìn thẳng. Màn dọc: fov tự mở để ngang ≥ 34°.
 
 Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh: thêm 1 hàm vào `BO` trong `bo-canh.js`.

@@ -53,11 +53,16 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     const C = (await CANH[id]()).default, bad = [];
     const ids3 = new Set([...ids2, ...Object.entries(C.phu || {}).filter(([, p]) => p.look).map(([k]) => k)]), names3 = new Set([...names, ...Object.values(C.phu || {}).map((p) => p.n)]);
     if (!BO.includes(C.bo)) bad.push(`bộ cảnh "${C.bo}" chưa có (có: ${BO.join(', ')})`);
+    let mo = 0, nOpt = 0;   // ▸ Chọn … - lựa chọn … ▸ Hết
     C.kich.split('\n').forEach((l, i) => {
       l = l.trim();
+      if (/^▸\s*Chọn/.test(l)) { if (mo) bad.push(`dòng ${i + 1}: ▸ Chọn lồng nhau`); mo = i + 1; nOpt = 0; return; }
+      if (/^▸\s*Hết/.test(l)) { if (!mo) bad.push(`dòng ${i + 1}: ▸ Hết thừa`); else if (nOpt < 2) bad.push(`dòng ${mo}: cần ≥ 2 lựa chọn`); mo = 0; return; }
+      if (l.startsWith('- ')) { if (!mo) bad.push(`dòng ${i + 1}: "- " ngoài ▸ Chọn`); nOpt++; return; }
       if (l.startsWith('@')) { const [c, a1, a2] = l.slice(1).replace(/&$/, '').trim().split(/\s+/); if (!LENH.includes(c)) bad.push(`dòng ${i + 1}: không có lệnh @${c}`); if (c === 'vai' && !ids3.has(a1)) bad.push(`dòng ${i + 1}: không có nhân vật "${a1}"`); }
       else if (l.startsWith('>')) { const n = (l.match(/\*\*(.+?)\*\*/) || [])[1]?.replace(/:$/, '').trim(); if (!n || !names3.has(n)) bad.push(`dòng ${i + 1}: người nói "${n}" không có trong chars-data`); }
     });
+    if (mo) bad.push(`dòng ${mo}: ▸ Chọn thiếu ▸ Hết`);
     if (bad.length) { console.log(`✗ cảnh ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
     if (noBot) { console.log(`✓ cảnh ${id}: kịch bản ổn`); continue; }
     const r = await require('./canh.cjs').runCanh({ id }), ok = r.done && !r.errs.length;

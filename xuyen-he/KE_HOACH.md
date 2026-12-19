@@ -39,8 +39,9 @@
 ## GĐ 3 – Mở đầu (Phố) + Đường 1 + Chặng 1 Làng Bến Đò
 - [ ] Bản đồ phố mở đầu: nhà Phong, cổng Bách Khoa, sân bóng, quán trà đá, hẻm.
 - [x] **Trận tỉ thí Khải (hướng dẫn)** *(chờ chơi thử, `?tran=ti-thi-khai` hoặc nút Đổi trận)*: sân bóng khu trọ, tay đôi giao hữu, sinh viên đứng xem; 6 bước dạy đấm → đá → đỡ → né → đòn nặng → đánh thật (Khải húc vai có báo "!"); thua vẫn đi tiếp.
-- [x] **Cứu Quân + cảnh trà đá + nhập đoàn Khải** *(chờ chơi thử)*: trận `?tran=cuu-quan` (hẻm hẹp: xe dựng, thùng rác, dây phơi; 3 tên giật hàng, 1 tên ôm thùng chạy – hạ kịp thì giữ được hàng, Quân nép tường); cảnh 1.4 `?canh=tra-da` (thoại nguyên văn THOAI, TV quảng cáo Đất Vàng + bản tin V, gã áo đen dán giấy giải toả, kết "Khải Phù Sa nhập đoàn"; lựa chọn với chú Toàn tạm lấy câu đầu).
-- [ ] Lựa chọn trong cảnh (cờ toan_tin / toan_cay, so_quan), nhiệm vụ Bảng tin khu trọ + Chuẩn bị xe (bugi).
+- [x] **Cứu Quân + cảnh trà đá + nhập đoàn Khải** *(chờ chơi thử)*: trận `?tran=cuu-quan` (hẻm hẹp: xe dựng, thùng rác, dây phơi; 3 tên giật hàng, 1 tên ôm thùng chạy – hạ kịp thì giữ được hàng, Quân nép tường); cảnh 1.4 `?canh=tra-da` (thoại nguyên văn THOAI, TV quảng cáo Đất Vàng + bản tin V, gã áo đen dán giấy giải toả, kết "Khải Phù Sa nhập đoàn"; lựa chọn với chú Toàn).
+- [x] **Lựa chọn trong cảnh**: cú pháp `▸ Chọn … ▸ Hết` như THOAI, nút chọn, cờ/QM/TT lưu `xh_luu`; cảnh 1.4 có lựa chọn chú Toàn (toan_tin / toan_cay).
+- [ ] Lựa chọn với Quân (so_quan) – làm cùng cảnh thoại sau trận; nhiệm vụ Bảng tin khu trọ + Chuẩn bị xe (bugi).
 - [ ] Đường 1 (sự cố, quán nước đầu cầu, trò chuyện Phong – Khải).
 - [ ] Bản đồ Làng Bến Đò; Khoa, Hùng, Đại nhập đoàn; Tèo, Bà Sáu, Ông Bảy, anh Lành.
 - [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".

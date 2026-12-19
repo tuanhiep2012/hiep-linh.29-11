@@ -159,10 +159,13 @@ export async function playScene(data, { auto = false } = {}) {
     for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(.12, 0), new THREE.MeshBasicMaterial({ color: '#d8d8d8', transparent: true, opacity: .7 })); m.position.copy(back); scene.add(m); smokes.push({ m, t: -i * .06, v: new THREE.Vector3((Math.random() - .5) * .4, .5, -.4 - Math.random() * .4) }); }
   }
 
-  // phân tích kịch bản
-  const steps = [];
+  // phân tích kịch bản. Lựa chọn viết như THOAI.md:  ▸ Chọn / - **"câu của Phong"** ⟨cờ: x⟩ QM +2 TT Khải +1 / (thoại, lệnh của nhánh) / ▸ Hết
+  const top = []; let steps = top, chon = null;
   data.kich.split('\n').forEach((raw, i) => {
     const s = raw.trim(); if (!s || s.startsWith('#') || s.startsWith('*(') || s === '---') return;
+    if (/^▸\s*Chọn/.test(s)) { if (chon) throw new Error(`dòng ${i + 1}: ▸ Chọn lồng nhau`); chon = { chon: [], line: i + 1 }; top.push(chon); return; }
+    if (/^▸\s*Hết/.test(s)) { if (!chon) throw new Error(`dòng ${i + 1}: ▸ Hết thừa`); if (chon.chon.length < 2) throw new Error(`dòng ${chon.line}: cần ít nhất 2 lựa chọn`); chon = null; steps = top; return; }
+    if (s.startsWith('- ')) { if (!chon) throw new Error(`dòng ${i + 1}: "- " ngoài ▸ Chọn`); const o = hieuChon(s.slice(2)); chon.chon.push(o); steps = o.steps; return; }
     if (s.startsWith('>')) {
       const m = s.match(/^>\s*\*\*(.+?)\*\*\s*(?:\*\((.*?)\)\*)?\s*:?\s*(.*)$/); if (!m) throw new Error(`dòng ${i + 1}: thoại sai dạng`);
       const name = m[1].replace(/:$/, '').trim(), id = byName[name] || name; steps.push({ talk: { id, name, cu: m[2], line: m[3].trim() }, line: i + 1 }); return;
@@ -170,6 +173,7 @@ export async function playScene(data, { auto = false } = {}) {
     if (s.startsWith('@')) { let p = s.slice(1).trim(), par = false; if (p.endsWith('&')) { par = true; p = p.slice(0, -1).trim(); } const [c, ...a] = p.match(/"[^"]*"|\S+/g).map((x) => x.replace(/^"|"$/g, '')); if (!LENH[c]) throw new Error(`dòng ${i + 1}: không có lệnh @${c}`); steps.push({ c, a, par, line: i + 1 }); return; }
     throw new Error(`dòng ${i + 1}: không hiểu "${s.slice(0, 30)}"`);
   });
+  if (chon) throw new Error(`dòng ${chon.line}: ▸ Chọn thiếu ▸ Hết`);
 
   // vòng lặp vẽ
   let last = performance.now(), speed = auto ? 6 : 1, stop = false;
@@ -199,17 +203,64 @@ export async function playScene(data, { auto = false } = {}) {
   }
 
   // chạy từng bước
-  const st = { i: 0, n: steps.length, done: false, skipped: false };
+  const dem = (L) => L.reduce((n, s) => n + 1 + (s.chon ? Math.max(...s.chon.map((o) => dem(o.steps))) : 0), 0);
+  const st = { i: 0, n: dem(top), done: false, skipped: false, chon: [] };
   window.__xh = { canh: st };
-  $('skip').onclick = () => { st.skipped = true; ui.cancel(); };
-  for (const s of steps) {
-    if (st.skipped) break;
-    st.i++;
-    if (s.talk) { const a = actors[s.talk.id]; noiVoi(a); if (a && s.talk.cu && /cười/.test(s.talk.cu) && a.pose === 'dung') a.pose = 'cuoi'; await ui.say(s.talk, a?.color || '#5a5048'); if (a && a.pose === 'cuoi') a.pose = 'dung'; continue; }
-    const p = LENH[s.c](s.a); if (!s.par && p) await p;
+  $('skip').onclick = () => { st.skipped = true; ui.cancel(); chonUI.cancel(); };
+  const chonUI = choiceUI(auto);
+  async function run(list) {
+    for (const s of list) {
+      if (st.skipped) return;
+      st.i++;
+      if (s.chon) {   // bỏ qua cảnh ở chỗ chọn → lấy lựa chọn 1
+        const k = await chonUI.ask(s.chon.map((o) => o.text)); if (st.skipped && k < 0) return; const o = s.chon[Math.max(0, k)];
+        st.chon.push(k); s.daGhi = 1; ghiLuu(o);
+        const P = actors.phong; noiVoi(P); await ui.say({ id: 'phong', name: P?.name || 'Phong', line: o.text }, P?.color || '#c8141d');
+        await run(o.steps); continue;
+      }
+      if (s.talk) { const a = actors[s.talk.id]; noiVoi(a); if (a && s.talk.cu && /cười/.test(s.talk.cu) && a.pose === 'dung') a.pose = 'cuoi'; await ui.say(s.talk, a?.color || '#5a5048'); if (a && a.pose === 'cuoi') a.pose = 'dung'; continue; }
+      const p = LENH[s.c](s.a); if (!s.par && p) await p;
+    }
   }
+  await run(top);
+  // bỏ qua cảnh: lựa chọn chưa tới vẫn ghi lựa chọn 1 (cờ không bị thiếu)
+  if (st.skipped) { const con = (L) => L.forEach((s) => { if (s.chon && !s.daGhi) { ghiLuu(s.chon[0]); con(s.chon[0].steps); } }); con(top); }
   ui.hide(); st.done = true;
   return { stop: () => { stop = true; } };
+}
+
+/* ---------- lựa chọn: cờ cốt truyện + Quý mến vùng (QM) + thân thiết (TT) lưu ở localStorage 'xh_luu' ---------- */
+function hieuChon(s) {
+  const co = [...s.matchAll(/⟨cờ:\s*([\w-]+)\s*⟩/g)].map((m) => m[1]), qm = +(s.match(/QM\s*([+-]\d+)/) || [0, 0])[1];
+  const tt = Object.fromEntries([...s.matchAll(/TT\s+(\S+)\s*([+-]\d+)/g)].map((m) => [m[1], +m[2]]));
+  const text = s.replace(/⟨[^⟩]*⟩/g, '').replace(/QM\s*[+-]\d+/g, '').replace(/TT\s+\S+\s*[+-]\d+/g, '').replace(/\*\*/g, '').trim().replace(/^"(.*)"$/, '$1').trim();
+  return { text, co, qm, tt, steps: [] };
+}
+export function docLuu() { try { return JSON.parse(localStorage.getItem('xh_luu')) || {}; } catch { return {}; } }
+function ghiLuu(o) {
+  const L = docLuu(); L.co ??= {}; L.tt ??= {}; L.qm = (L.qm || 0) + o.qm;
+  for (const c of o.co) L.co[c] = 1;
+  for (const [k, v] of Object.entries(o.tt)) L.tt[k] = (L.tt[k] || 0) + v;
+  try { localStorage.setItem('xh_luu', JSON.stringify(L)); } catch { /* không lưu được */ }
+  const b = []; if (o.qm) b.push(`Quý mến vùng ${o.qm > 0 ? '+' : ''}${o.qm}`); for (const [k, v] of Object.entries(o.tt)) b.push(`Thân thiết ${k} ${v > 0 ? '+' : ''}${v}`);
+  if (o.co.length) b.push('Ai đó sẽ nhớ điều này…');
+  const el = $('chonBao'); if (el && b.length) { el.textContent = b.join(' · '); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
+}
+function choiceUI(auto) {
+  const box = $('chon'); let done = null;
+  const pick = new URLSearchParams(location.search).get('chon');   // ?chon=2 – bot chọn câu thứ 2
+  return {
+    ask(opts) {
+      if (auto) return Promise.resolve(Math.min(opts.length, +pick || 1) - 1);
+      box.innerHTML = ''; box.classList.remove('hide');
+      return new Promise((res) => {
+        done = (k) => { box.classList.add('hide'); done = null; res(k); };
+        opts.forEach((t, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${k + 1}</b> ${t}`; b.onclick = (e) => { e.stopPropagation(); done(k); }; box.appendChild(b); });
+        const key = (e) => { const n = +e.key; if (n >= 1 && n <= opts.length && done) { removeEventListener('keydown', key); done(n - 1); } }; addEventListener('keydown', key);
+      });
+    },
+    cancel() { done?.(-1); },
+  };
 }
 
 /* ---------- hộp thoại: dải dưới + mặt tròn, chữ chạy dần ---------- */
