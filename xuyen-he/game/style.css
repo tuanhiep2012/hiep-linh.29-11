@@ -181,3 +181,14 @@ html.xoay #boss { width: min(420px, 60%); }
 #chonBao { position: absolute; left: 16px; top: 16px; font: italic 700 14px/1.3 inherit; color: #ffcf4a; text-shadow: 0 2px 0 #000; opacity: 0; pointer-events: none; }
 #chonBao.on { animation: bao 3.2s ease-out; }
 @keyframes bao { 0% { opacity: 0; transform: translateY(-6px); } 10%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* bản đồ đi bộ */
+#phoHud { position: fixed; inset: 0; pointer-events: none; }
+#phoViec { position: absolute; left: 14px; top: 12px; max-width: 46%; padding: 8px 12px; background: #141218c8; border-left: 4px solid #ffcf4a; border-radius: 4px; font-size: 14px; line-height: 1.4; }
+#phoViec b { color: #ffcf4a; margin-right: 6px; } #phoViec i { color: #f2ede0aa; }
+#phoGoi { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); padding: 8px 16px; background: #141218e0; border: 2px solid #ffcf4a; border-radius: 20px; font-weight: 800; font-size: 15px; white-space: nowrap; transition: opacity .15s; }
+#phoBao { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); font-weight: 900; font-size: 18px; color: #ffcf4a; text-shadow: 0 2px 0 #000; opacity: 0; white-space: nowrap; }
+#phoBao.on { animation: bao 2.6s ease-out; }
+body.pho #btns button:not(.b7) { display: none; }
+body.pho #btns .b7 { width: 92px; height: 92px; right: 10px; bottom: 10px; font-size: 16px; }
+body.pho #dlg { z-index: 5; }

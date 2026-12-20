@@ -1,4 +1,5 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
+import { nutVePho } from './luu.js';
 import * as THREE from 'three';
 import { HEROES, TIERS, linhLook, danLook } from './data.js';
 import { TRAN, MAC_DINH } from './tran/index.js';
@@ -162,6 +163,7 @@ G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setT
 function finish(win) {
   G.state = 'end'; const S = G.stats, t = G.time - S.t0;
   ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ...(T.giatHang ? [['Hàng của Quân', S.hang === 'mat' ? 'Mất' : 'Giữ được']] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], '', T.ket, G.anh, mayBang());
+  nutVePho($('end'), win || !!T.giaoHuu);
 }
 
 /* ---------- điều khiển ---------- */

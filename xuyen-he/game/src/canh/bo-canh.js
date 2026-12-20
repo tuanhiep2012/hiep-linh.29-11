@@ -1,6 +1,7 @@
 /* Bộ cảnh dựng sẵn cho cắt cảnh. Mỗi bộ: (scene) → { sun, hemi }. Thêm bộ mới = thêm 1 hàm vào BO.
    hem_pho: hẻm khu trọ Bách Khoa chạy dọc trục z (z −3,5 → 30), mở ra đường lớn chạy dọc trục x ở z = −7. */
 import * as THREE from 'three';
+import { buildProp } from '../render/props.js';
 
 const M = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 const box = (w, h, d, m, x, y, z, p, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; p.add(o); return o; };
@@ -48,9 +49,49 @@ function nhaOng(p, x, z, w, d, n, face, mats) {
   return g;
 }
 
+// phần thêm cho bản đồ đi bộ: chợ, hẻm sau chợ, sân bóng khu trọ, tiệm sửa xe đầu ngõ, bảng tin, xe để trong hẻm
+function dungPho(scene, mats, nha) {
+  const P = (id, x, z, ry = 0, sc = 1) => { const b = buildProp(id); b.g.position.set(x, 0, z); b.g.rotation.y = ry; b.g.scale.multiplyScalar(sc); scene.add(b.g); return b.g; };
+  const san = (w, d, c, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, .006, z); scene.add(m); return m; };
+  // chợ: nền gạch, 2 dãy sạp có mái bạt
+  san(18, 11, '#a89a84', 21.2, 3); san(19.5, 3, '#8a867e', 22, 10);
+  const BAT = ['#c8141d', '#2f6e9e', '#e8901c', '#6f8f5a', '#e8c040'];
+  for (const zr of [1.4, 5.6]) for (let x = 14.4; x < 29; x += 3.3) {
+    if (zr > 3 && Math.abs(x - 21) < .1) continue;   // chừa lối từ chợ vào hẻm sau chợ
+    P('sap', x, zr, 0); const mai = box(2.5, .06, 1.7, M(BAT[Math.floor(rnd() * 5)], .6), x, 2.1, zr, scene); mai.rotation.x = zr < 3 ? -.12 : .12;
+    for (const sx of [-1.15, 1.15]) box(.06, 2.1, .06, M('#5a4a3a'), x + sx, 1.05, zr + (zr < 3 ? .75 : -.75), scene);
+    for (let i = 0; i < 3; i++) box(.4, .22, .3, M(['#e8c040', '#6f8f5a', '#c87a3a', '#f2ede0', '#c8141d'][Math.floor(rnd() * 5)], .7), x - .6 + i * .6, .9, zr, scene);
+  }
+  P('xoi', 15.2, 3.4, Math.PI / 2);
+  // hẻm sau chợ: tường thấp, thùng rác, dây phơi, xe dựng
+  for (const [x0, x1] of [[12.6, 19.6], [22.6, 30]]) box(x1 - x0, 1.2, .2, M('#b8b0a0'), (x0 + x1) / 2, .6, 8.4, scene);   // tường thấp, chừa lối vào hẻm ở x 19.6–22.6
+  for (const x of [17, 24.5]) P('thungrac', x, 11, 0);
+  P('xemay', 20.5, 11, Math.PI / 2); P('xeday', 26.5, 8.9, 0);
+  for (let i = 0; i < 6; i++) box(.3, .5, .02, M(['#c8141d', '#4f6b8a', '#f2ede0', '#e87a9a'][i % 4]), 18.5 + i * .5, 2.2, 10, scene);
+  box(4, .02, .02, M('#141218'), 19.8, 2.48, 10, scene);
+  // sân bóng khu trọ cuối hẻm: cỏ, vạch, rào lưới, khung thành
+  san(14, 9.5, '#6f8f4a', 0, 37.8); san(.1, 9, '#f2ede0', 0, 37.8).position.y = .01;
+  const luoi = new THREE.MeshStandardMaterial({ color: '#3a4a3a', transparent: true, opacity: .35, side: THREE.DoubleSide });
+  for (const [w, x, z, ry] of [[14, 0, 42.5, 0], [9.5, -7, 37.8, Math.PI / 2], [9.5, 7, 37.8, Math.PI / 2]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 2.6), luoi); m.position.set(x, 1.3, z); m.rotation.y = ry; scene.add(m); }
+  for (let x = -7; x <= 7; x += 2) box(.06, 2.6, .06, M('#3a3a40'), x, 1.3, 42.5, scene);
+  for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * 6.2, 0, 37.8); g.rotation.y = sx * Math.PI / 2; scene.add(g); box(.08, 1.2, .08, M('#f2ede0'), -1, .6, 0, g); box(.08, 1.2, .08, M('#f2ede0'), 1, .6, 0, g); box(2.08, .08, .08, M('#f2ede0'), 0, 1.2, 0, g); }
+  for (let i = 0; i < 3; i++) nha.push(nhaOng(scene, -4 + i * 4.2, 47, 4.2, 8, 2 + Math.floor(rnd() * 2), [0, -1], mats));
+  // tiệm sửa xe đầu ngõ (vỉa hè trái): tủ kính, lốp, biển
+  const ti = new THREE.Group(); ti.position.set(-4.2, 0, -1.7); scene.add(ti);
+  box(1.3, 1, .5, M('#6a5a48'), 0, .5, 0, ti); box(1.2, .5, .02, M('#9ac0d0', .2), 0, .78, -.26, ti);
+  for (let i = 0; i < 3; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.28, .08, 6, 12), M('#1a1a1e')); t.position.set(.9 + i * .05, .3 + i * .17, .1); t.rotation.y = 1.2; ti.add(t); }
+  const bien = box(1.4, .4, .05, M('#ffcf4a'), 0, 1.9, .2, ti); box(.05, 1.9, .05, M('#3a3a40'), -.6, .95, .2, ti); bien.userData.sign = 1;
+  // bảng tin khu trọ: tường phải của hẻm
+  const bt = new THREE.Group(); bt.position.set(2.04, 1.5, 4.6); bt.rotation.y = -Math.PI / 2; scene.add(bt);
+  box(1.4, 1, .06, M('#7a5232'), 0, 0, 0, bt); box(1.25, .85, .02, M('#c8a878'), 0, 0, .04, bt);
+  for (let i = 0; i < 6; i++) box(.24, .32, .01, M(i % 2 ? '#f2ede0' : '#ffcf4a'), -.45 + (i % 3) * .45, i < 3 ? .2 : -.2, .055, bt).rotation.z = (rnd() - .5) * .3;
+  // xe của Phong và Khải để trong hẻm
+  P('wave', 1.15, 8.2, Math.PI); P('dream', 1.15, 9.6, Math.PI);
+}
+
 export const BO = {
-  hem_pho(scene) {
-    seed = 3;
+  hem_pho(scene, o = {}) {   // o.pho: thêm chợ (x 12–30, z −2…8), hẻm sau chợ (z 8.5–11.5), sân bóng cuối hẻm (z 33–42) cho bản đồ đi bộ
+    seed = 3; const nha = [];
     const mats = { win: new THREE.MeshStandardMaterial({ map: texWin(), roughness: .5 }), shutter: new THREE.MeshStandardMaterial({ map: texShutter(), roughness: .6 }), rail: M('#3a3a40', .5) };
     // nền: đường lớn + hẻm bê tông + vỉa hè
     const rt = texRoad(); rt.repeat.set(30, 2);
@@ -61,10 +102,11 @@ export const BO = {
     const far = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), M('#7a7a70')); far.rotation.x = -Math.PI / 2; far.position.y = -.02; scene.add(far);
     // nhà hai bên hẻm (mặt quay vào hẻm) và dọc đường lớn
     for (const s of [-1, 1]) {
-      for (let z = -1; z < 31; z += 4.2) nhaOng(scene, s * 6.1, z + 2.1, 4, 8, 2 + Math.floor(rnd() * 3), [-s, 0], mats).rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
-      for (let x = 10.2; x < 70; x += 4.4) nhaOng(scene, s * x, 1.8, 4.2, 8, 2 + Math.floor(rnd() * 3), [0, -1], mats);
+      for (let z = -1; z < 31; z += 4.2) { const g = nhaOng(scene, s * 6.1, z + 2.1, 4, 8, 2 + Math.floor(rnd() * 3), [-s, 0], mats); g.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; nha.push(g); }
+      for (let x = 10.2; x < 70; x += 4.4) { const n = 2 + Math.floor(rnd() * 3); if (o.pho && s > 0 && x > 12 && x < 30) { nha.push(nhaOng(scene, x, 16.4, 4.2, 8, n, [0, -1], mats)); continue; } nha.push(nhaOng(scene, s * x, 1.8, 4.2, 8, n, [0, -1], mats)); }
     }
-    for (let x = -66; x < 70; x += 4.4) nhaOng(scene, x, -16, 4.2, 8, 2 + Math.floor(rnd() * 4), [0, 1], mats);
+    for (let x = -66; x < 70; x += 4.4) nha.push(nhaOng(scene, x, -16, 4.2, 8, 2 + Math.floor(rnd() * 4), [0, 1], mats));
+    if (o.pho) dungPho(scene, mats, nha);
     // dây điện chằng chịt + cột điện đầu hẻm
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(.15, .2, 8, 8), M('#9a968e')); pole.position.set(2.6, 4, -3.4); scene.add(pole);
     const wire = M('#141218');
@@ -115,7 +157,7 @@ export const BO = {
     // sương sớm + đèn
     const hemi = new THREE.HemisphereLight('#dfe6ee', '#6a6458', 1.2); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#ffe2b8', 1.2); sun.position.set(30, 14, -20); scene.add(sun);
-    return { hemi, sun, tv: veTV, giay: (m) => { giay.visible = m !== 'an'; } };
+    return { hemi, sun, nha, tv: veTV, giay: (m) => { giay.visible = m !== 'an'; } };
   },
 };
 

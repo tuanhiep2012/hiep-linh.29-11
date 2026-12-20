@@ -1,0 +1,64 @@
+/* 🚶 Phố khu trọ Bách Khoa – bản đồ đi bộ (phần 1). Thoại lấy từ THOAI.md (🗨 Lặp, câu trong cảnh).
+   Toạ độ như bộ cảnh hem_pho: hẻm dọc z (đầu hẻm z ≈ −3, sân bóng z 33–42), đường lớn dọc x ở z = −7, chợ x 12–30 phía bắc đường.
+   diem: điểm vào trận/cảnh, mở lần lượt theo thứ tự (lưu ở xh_luu.pho). nguoi: den = chỉ có trước khi xong điểm đó, khi = chỉ có sau khi xong. */
+export default {
+  ten: 'Phố khu trọ Bách Khoa',
+  bo: 'hem_pho',
+  troi: 'chieu',
+  phong: [0.4, -1.6, 0],
+  // vùng đi được (hình chữ nhật x0, z0, x1, z1)
+  dat: [
+    [-30, -10.4, 32, -2.3],     // đường lớn + vỉa hè
+    [-1.85, -2.4, 1.85, 33.4],  // hẻm khu trọ
+    [-6.8, 33.2, 6.8, 42.2],    // sân bóng
+    [12.8, -2.4, 29.8, 8.1],     // chợ (tường thấp ở z 8.4)
+    [19.8, 7.6, 22.4, 9.2],     // lối vào hẻm sau chợ
+    [12.8, 8.7, 31.2, 11.3],     // hẻm sau chợ
+  ],
+  // vật chắn tròn [x, z, bán kính]
+  chan: [[-0.6, 0.5, .75], [-0.6, 3.0, .75], [-1.85, -0.45, .45], [-4.2, -1.7, .7], [1.15, 8.9, .9],
+    ...[1.4, 5.6].flatMap((z) => [14.4, 17.7, 21, 24.3, 27.6].filter((x) => z < 3 || x !== 21).map((x) => [x, z, 1.05])), [17, 11, .4], [24.5, 11, .4], [20.5, 11, .8], [26.5, 8.9, .6]],
+  diem: [
+    { id: 'ti-thi', ten: 'Tỉ thí với Khải', o: 'sân bóng cuối hẻm', x: 0, z: 37, mo: 'tran=ti-thi-khai' },
+    { id: 'tra-da', ten: 'Quán trà đá cô Hạnh', o: 'đầu hẻm', x: 0.6, z: 1.7, mo: 'canh=tra-da' },
+    { id: 'cuu-quan', ten: 'Tiếng hét trong hẻm sau chợ', o: 'hẻm sau chợ', x: 29.5, z: 9.9, mo: 'tran=cuu-quan' },
+    { id: 'roi-pho', ten: 'Lên xe rời phố', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'canh=roi-pho' },
+    { id: 'duong-1', ten: 'Đường 1: Phố → Làng Bến Đò', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'duong=duong-1' },
+  ],
+  // chỗ để sẵn – việc làm ở đợt sau
+  vat: [
+    { ten: 'Bảng tin khu trọ', x: 1.6, z: 4.6, noi: ['Bảng tin khu trọ bị dán chồng giấy giải toả lên hết.', '(Sắp có: bóc 5 tờ giải toả, dán lại thông báo khu trọ – giúp cô Hạnh.)'] },
+    { ten: 'Tiệm sửa xe đầu ngõ', x: -4.2, z: -2.4, noi: ['Bugi đen sì rồi. Cháu lau giúp chú cái tủ kính, chú thay cho cái bugi mới.', '(Sắp có: việc vặt lau tủ → nhận Bugi.)'], ai: 'Ông chủ tiệm sửa xe đầu ngõ' },
+  ],
+  phu: {
+    sv1: { n: 'Sinh viên 1', look: { h: .97, w: .92, skin: '#e0b08a', hair: '#141218', hs: 'side', top: '#e0dcd4', topT: 'tee', pat: 'print:#2f74a8', pants: '#2a3a5a', shoes: '#f2ede0', acc: ['glasses'], layer: [] } },
+    sv2: { n: 'Sinh viên 2', look: { h: 1.0, w: 1.0, skin: '#c98f5a', hair: '#2a1c14', hs: 'short', top: '#6f8f5a', topT: 'tee', pants: '#3a3a40', shoes: '#5a5048', acc: [], layer: ['flip'] } },
+    xoi: { n: 'Bà bán xôi', look: { h: .9, w: 1.05, skin: '#c98f5a', hair: '#3a3a3a', hs: 'bun', top: '#8a5a8a', topT: 'shirt', pants: '#2a2a2e', shoes: '#5a5048', acc: ['nonla'], layer: [], old: 1 } },
+    xeom: { n: 'Bác xe ôm', look: { h: 1.0, w: 1.08, skin: '#a8703f', hair: '#2a2a2e', hs: 'buzz', top: '#4f6b8a', topT: 'shirt', pants: '#3a3a40', shoes: '#5a5048', acc: ['helmet:#2f6e9e'], layer: ['rolled'] } },
+    be: { n: 'Cậu bé', look: { h: .62, w: .9, skin: '#e0b08a', hair: '#141218', hs: 'short', top: '#e8901c', topT: 'tee', pants: '#2f6e9e', shoes: '#f2ede0', acc: [], layer: ['flip'], kid: 1 } },
+    tiem: { n: 'Ông chủ tiệm sửa xe đầu ngõ', look: { h: .98, w: 1.12, skin: '#a8703f', hair: '#3a3a3a', hs: 'bald', top: '#5a5a50', topT: 'tank', pants: '#2a3a5a', shoes: '#141218', acc: [], layer: [] } },
+  },
+  nguoi: [
+    { id: 'cohanh', x: -1.25, z: -0.45, h: 60, noi: ['Hai đứa ngồi đi. Trà đá hai cốc, hướng dương cô mời.', 'Lại cái quảng cáo này. Ngày chiếu chục lần, cô thuộc cả bài nhạc rồi.'], sau: { 'tra-da': ['Đi sớm về sớm nhá!', 'Tìm được bạn thì đưa nó về đây, cô cho ở trọ… miễn là khu trọ còn.'] } },
+    { id: 'toan', x: -1.3, z: 3.0, h: 90, ngoi: 1, noi: ['Công ty này mới nổi được hai năm nay thôi. Trước đấy chẳng ai nghe tên.'], sau: { 'tra-da': ['Có chuyện gì thì báo công an xã ở đấy, đừng tự làm liều.'] } },
+    { id: 'khai', x: 0, z: 39.5, h: 180, den: 'ti-thi', noi: ['Ra sân bóng khu trọ, đấu lại một trận. Giao hữu thôi. Thua thì đừng khóc.', 'Vai tao lành lâu rồi. Cái tự ái thì chưa.'] },
+    { id: 'khai', x: -0.6, z: 1.15, h: 180, khi: 'ti-thi', den: 'tra-da', ngoi: 1, noi: ['Ngồi đi. Trà đá cô Hạnh ngon nhất phường.'] },
+    { id: 'khai', x: 2.0, z: 9.2, h: 270, khi: 'tra-da', noi: ['Đi một mình thì mày ngu. Tao đi.', 'Con Dream của tao còn chạy tốt hơn con Wave của mày.'] },
+    { id: 'sv1', x: -5.6, z: 36, h: 90, den: 'ti-thi', noi: ['Ê ê, có đánh nhau kìa!'] },
+    { id: 'sv2', x: -5.6, z: 38.5, h: 90, den: 'ti-thi', noi: ['Giao hữu, giao hữu! Đứa nào thắng tao mời… à tao hết tiền rồi.'] },
+    { id: 'sv1', x: 1.2, z: 5.2, h: 270, khi: 'ti-thi', noi: ['Khu trọ cô Hạnh rẻ nhất phường đấy, phá thì bọn em ra gầm cầu ở.', 'Đất Vàng ấy ạ? Phòng cháu có hai đứa đăng ký rồi.'] },
+    { id: 'xoi', x: 15.2, z: 2.6, h: 0, noi: ['Áo đen dán giấy suốt. Hỏi ai ký thì không ai biết.'] },
+    { id: 'xeom', x: -2.8, z: -2.9, h: 160, noi: ['Bến Đò à? Cứ quốc lộ đi thẳng, thấy đồng lúa thì rẽ theo sông.'] },
+    { id: 'be', x: 3.4, z: 34.5, h: 200, noi: ['Anh là Bá Vương thật à? Anh trai em bảo hồi đó anh đánh cả trường Hắc Long.'] },
+    { id: 'tiem', x: -4.9, z: -2.4, h: 180, noi: ['Bugi đen sì rồi. Cháu lau giúp chú cái tủ kính, chú thay cho cái bugi mới.'] },
+  ],
+  // người qua lại: đi theo các đường vòng; xe máy chạy 2 làn đường lớn
+  qua: [
+    [[-20, -2.9], [10, -2.9]],
+    [[0, -2], [0, 30]],
+    [[14, 3.5], [28, 3.5], [28, -1.5], [14, -1.5]],
+    [[13, 9.8], [30, 9.8]],
+    [[-1.2, 20], [1.2, 30], [-1.2, 14]],
+  ],
+  xe: [['wave', -5.2], ['dream', -8.6], ['xemay', -5.4], ['wave', -8.8]],
+};

@@ -1,5 +1,6 @@
 /* Máy chạy quãng đường (GDD §7): lái Wave, đoàn xe bám hàng dọc, xăng / độ bền, thủng săm + vá, hết xăng + dắt bộ,
    trò chuyện trên xe, trạm dừng đổi người ngồi sau. Dữ liệu quãng: src/duong/<khoá>.js. */
+import { nutVePho } from '../luu.js';
 import * as THREE from 'three';
 import { buildProp } from '../render/props.js';
 import { Actor, loadChars } from '../canh/play.js';
@@ -355,7 +356,7 @@ export async function playRoad(D, { auto = false } = {}) {
     setTimeout(() => {
       $('endT').textContent = 'ĐẾN ' + D.dich; $('endL').textContent = 'Hết quãng đường thử.';
       $('endTb').innerHTML = [['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')], ['Xăng còn', Math.round(me.fuel)], ['Độ bền xe', Math.round(me.dur)], ['Thân thiết Khải', '+' + stats.tt], ['Đồ nhận', stats.do.join(', ') || '—']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
-      $('again').textContent = 'Lái lại'; $('again').onclick = () => location.reload(); $('end').classList.remove('hide'); hud.style.display = 'none';
+      $('again').textContent = 'Lái lại'; $('again').onclick = () => location.reload(); $('end').classList.remove('hide'); hud.style.display = 'none'; nutVePho($('end'));
     }, 1800);
   }
 

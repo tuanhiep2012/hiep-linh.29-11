@@ -1,6 +1,7 @@
 /* Điểm vào: ?canh=<khoá> chạy cắt cảnh, ?duong=<khoá> lái quãng đường, còn lại vào bản thử đánh nhau. ?auto=1: bot chạy nhanh, tự qua thoại. */
 const q = new URLSearchParams(location.search), canh = q.get('canh'), duong = q.get('duong'), auto = q.has('auto');
 const $ = (id) => document.getElementById(id);
+const { nutVePho } = await import('./luu.js');
 if (canh) {
   $('menu').classList.add('hide');
   const { CANH } = await import('./canh/index.js'), { playScene, setAudio } = await import('./canh/play.js');
@@ -9,7 +10,7 @@ if (canh) {
     $('canhStart').classList.add('hide'); $('canhUI').classList.remove('hide');
     if (!auto) try { setAudio(new (window.AudioContext || window.webkitAudioContext)()); } catch { /* không tiếng */ }
     await playScene(data, { auto });
-    $('canhEnd').classList.remove('hide');
+    $('canhEnd').classList.remove('hide'); nutVePho($('canhEnd'));
   };
   $('cName').textContent = data.ten;
   $('canhReplay').onclick = () => location.reload();
@@ -21,6 +22,11 @@ if (canh) {
   const data = (await (DUONG[duong] || DUONG['duong-1'])()).default;
   $('canhUI').classList.remove('hide'); $('fade').style.opacity = 0; $('skip').classList.add('hide');
   await playRoad(data, { auto });
+} else if (q.get('pho')) {
+  $('menu').classList.add('hide');
+  const { PHO } = await import('./pho/index.js'), { playPho } = await import('./pho/walk.js');
+  $('canhUI').classList.remove('hide'); $('fade').style.opacity = 0; $('skip').classList.add('hide');
+  const k = PHO[q.get('pho')] ? q.get('pho') : 'khu-tro'; await playPho((await PHO[k]()).default, { auto, khoa: k });
 } else {
   await import('./main.js');
 }

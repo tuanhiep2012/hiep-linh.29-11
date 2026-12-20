@@ -48,7 +48,7 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
   const play = fs.readFileSync(path.join(ROOT, 'src/canh/play.js'), 'utf8'), LENH = [...play.matchAll(/^    (\w+): \(/gm)].map((m) => m[1]);
   const CH = new Function(fs.readFileSync(path.join(ROOT, 'src/render/chars-data.js'), 'utf8') + ';return CHARS;')();
   const ids2 = new Set(CH.map((c) => c.id)), names = new Set(CH.map((c) => c.n));
-  const { BO } = { BO: [...fs.readFileSync(path.join(ROOT, 'src/canh/bo-canh.js'), 'utf8').matchAll(/^  (\w+)\(scene\)/gm)].map((m) => m[1]) };
+  const { BO } = { BO: [...fs.readFileSync(path.join(ROOT, 'src/canh/bo-canh.js'), 'utf8').matchAll(/^  (\w+)\(scene[,)]/gm)].map((m) => m[1]) };
   for (const id of canhs) {
     const C = (await CANH[id]()).default, bad = [];
     const ids3 = new Set([...ids2, ...Object.entries(C.phu || {}).filter(([, p]) => p.look).map(([k]) => k)]), names3 = new Set([...names, ...Object.values(C.phu || {}).map((p) => p.n)]);
@@ -68,6 +68,22 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     const r = await require('./canh.cjs').runCanh({ id }), ok = r.done && !r.errs.length;
     console.log(`${ok ? '✓' : '✗'} cảnh ${id}: chạy ${r.steps} bước · ${r.secs}s · lỗi ${r.errs.length}`); if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
     if (!ok) fail++;
+  }
+  // bản đồ đi bộ (src/pho/): điểm mở tới trận/cảnh/đường có thật, người có trong chars-data hoặc phu, mọi thứ đứng trong vùng đi được
+  if (!ids.length || ids.some((i) => i.startsWith('pho'))) {
+    const { PHO } = await imp('src/pho/index.js'), { DUONG } = await imp('src/duong/index.js');
+    for (const id of Object.keys(PHO)) {
+      const D = (await PHO[id]()).default, bad = [], trong = (x, z) => D.dat.some(([a, b, c, d]) => x >= a && x <= c && z >= b && z <= d);
+      const co = { tran: TRAN, canh: CANH, duong: DUONG }, ids4 = new Set([...ids2, ...Object.keys(D.phu || {})]);
+      if (!trong(D.phong[0], D.phong[1])) bad.push('chỗ Phong đứng ngoài vùng đi được');
+      for (const d of D.diem) { const [k, v] = d.mo.split('='); if (!co[k]?.[v]) bad.push(`điểm ${d.id}: không có ${d.mo}`); if (!trong(d.x, d.z)) bad.push(`điểm ${d.id}: ngoài vùng đi được`); }
+      for (const n of D.nguoi) { if (!ids4.has(n.id)) bad.push(`người "${n.id}" không có`); for (const k of [n.den, n.khi, ...Object.keys(n.sau || {})]) if (k && !D.diem.some((d) => d.id === k)) bad.push(`người ${n.id}: điểm "${k}" không có`); if (!n.noi?.length) bad.push(`người ${n.id}: chưa có câu nói`); }
+      if (bad.length) { console.log(`✗ phố ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
+      if (noBot) { console.log(`✓ phố ${id}: dữ liệu ổn (${D.diem.length} điểm, ${D.nguoi.length} người)`); continue; }
+      const r = await require('./pho.cjs').runPho({ id });
+      console.log(`${r.ok ? '✓' : '✗'} phố ${id}: ${r.res.map(([a, b]) => (b === true ? '✓' : b === false ? '✗' : '') + a + (typeof b === 'string' ? ' ' + b : '')).join(' · ')} · ${r.secs}s · lỗi ${r.errs.length}`); if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
+      if (!r.ok) fail++;
+    }
   }
   // chiêu võ (src/vo/chieu/): khớp có thật, khung theo thứ tự, mốc hợp lệ, đòn gắn chiêu có thật
   {

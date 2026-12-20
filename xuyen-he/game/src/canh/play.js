@@ -8,6 +8,7 @@ import { buildPaint } from '../render/painted.js';
 import { buildProp } from '../render/props.js';
 import { HEROES } from '../data.js';
 import { BO, TROI } from './bo-canh.js';
+import { docLuu, ghiLuu as luu } from '../luu.js';
 
 const $ = (id) => document.getElementById(id);
 const ease = (t) => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
@@ -236,12 +237,11 @@ function hieuChon(s) {
   const text = s.replace(/⟨[^⟩]*⟩/g, '').replace(/QM\s*[+-]\d+/g, '').replace(/TT\s+\S+\s*[+-]\d+/g, '').replace(/\*\*/g, '').trim().replace(/^"(.*)"$/, '$1').trim();
   return { text, co, qm, tt, steps: [] };
 }
-export function docLuu() { try { return JSON.parse(localStorage.getItem('xh_luu')) || {}; } catch { return {}; } }
 function ghiLuu(o) {
   const L = docLuu(); L.co ??= {}; L.tt ??= {}; L.qm = (L.qm || 0) + o.qm;
   for (const c of o.co) L.co[c] = 1;
   for (const [k, v] of Object.entries(o.tt)) L.tt[k] = (L.tt[k] || 0) + v;
-  try { localStorage.setItem('xh_luu', JSON.stringify(L)); } catch { /* không lưu được */ }
+  luu(L);
   const b = []; if (o.qm) b.push(`Quý mến vùng ${o.qm > 0 ? '+' : ''}${o.qm}`); for (const [k, v] of Object.entries(o.tt)) b.push(`Thân thiết ${k} ${v > 0 ? '+' : ''}${v}`);
   if (o.co.length) b.push('Ai đó sẽ nhớ điều này…');
   const el = $('chonBao'); if (el && b.length) { el.textContent = b.join(' · '); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
@@ -264,7 +264,7 @@ function choiceUI(auto) {
 }
 
 /* ---------- hộp thoại: dải dưới + mặt tròn, chữ chạy dần ---------- */
-function dialogUI(auto) {
+export function dialogUI(auto) {
   const box = $('dlg'); let next = null, full = null;
   const adv = (e) => { if (e.type === 'keydown' && !['Space', 'Enter', 'KeyJ'].includes(e.code)) return; if (e.target?.id === 'skip') return; if (full) full(); else if (next) next(); };
   addEventListener('keydown', adv); $('dlg').addEventListener('pointerdown', adv); $('c').addEventListener('pointerdown', adv);

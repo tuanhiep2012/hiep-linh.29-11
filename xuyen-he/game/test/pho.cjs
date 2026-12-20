@@ -1,0 +1,36 @@
+// Bot thử bản đồ đi bộ: node test/pho.cjs [khoá]. Với mỗi điểm: đặt tiến độ = các điểm trước đã xong, tự đi (theo mũi tên) tới điểm, bấm E → phải ra đúng lệnh mở.
+// Thêm: nói chuyện với 1 người, thử đâm vào tường không xuyên qua.
+const http = require('http'), fs = require('fs'), path = require('path');
+let chromium; try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright')); }
+const ROOT = path.join(__dirname, '..'), MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+
+async function runPho({ id = 'khu-tro' } = {}) {
+  const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(d); } }); }).listen(0);
+  const errs = [], t0 = Date.now(), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] });
+  const pg = await b.newPage({ viewport: { width: 960, height: 540 } });
+  pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 2).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+  const U = `http://localhost:${srv.address().port}/index.html?pho=${id}&auto=1`;
+  const D = (await import(path.join(ROOT, 'src/pho', id + '.js'))).default, res = [];
+  for (let i = 0; i < D.diem.length && !errs.length; i++) {
+    await pg.goto(U); await pg.evaluate((xong) => localStorage.setItem('xh_luu', JSON.stringify({ pho: xong })), D.diem.slice(0, i).map((d) => d.id));
+    await pg.goto(U); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 30000 });
+    let ok = false;
+    for (let k = 0; k < 1500 && !errs.length; k++) {   // ≤ ~150 s mỗi điểm
+      const s = await pg.evaluate(() => { const t = __xh.toi(), p = __xh.pho.pos; if (t) { const dx = t[0] - p[0], dz = t[1] - p[1], l = Math.hypot(dx, dz) || 1; __xh.keys.ax = dx / l; __xh.keys.az = dz / l; __xh.keys.run = true; } return { gan: __xh.pho.gan, pos: p }; });
+      if (s.gan && s.gan.startsWith('Vào: ')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(100); break; }
+      await pg.waitForTimeout(100);
+    }
+    const di = await pg.evaluate(() => __xh.pho.di); ok = di === D.diem[i].mo; res.push([D.diem[i].id, ok]); if (!ok) res.push(['  kẹt ở', JSON.stringify(await pg.evaluate(() => __xh.pho))]);
+    if (i === 0) {   // nói chuyện với người gần nhất + đâm tường
+      const n = D.nguoi.find((o) => !o.khi && !o.ngoi); await pg.evaluate(([x, z]) => __xh.tele(x, z), [n.x + .9, n.z]); await pg.waitForTimeout(300);
+      await pg.evaluate(() => __xh.press('KeyE')); await pg.waitForTimeout(1500); for (let c = 0; c < 3; c++) { await pg.mouse.click(480, 500); await pg.waitForTimeout(300); }
+      res.push(['nói chuyện', (await pg.evaluate(() => __xh.pho.noi)) > 0]);
+      await pg.evaluate(() => { __xh.tele(0, 15); __xh.keys.ax = 1; __xh.keys.az = 0; }); await pg.waitForTimeout(2500);
+      res.push(['không xuyên tường', (await pg.evaluate(() => __xh.pho.pos[0])) < 2]); await pg.evaluate(() => { __xh.keys.ax = 0; });
+    }
+  }
+  await b.close(); srv.close();
+  return { id, res, ok: !errs.length && res.every((r) => r[1]), errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
+}
+module.exports = { runPho };
+if (require.main === module) runPho({ id: process.argv[2] }).then((r) => console.log(JSON.stringify(r)));

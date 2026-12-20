@@ -112,3 +112,10 @@ Góc phải trên (dưới bản đồ nhỏ) hiện FPS từng giây (xanh ≥ 
 
 ## Điện thoại: màn ngang
 `src/ngang.js` (script thường, nạp đầu `index.html`): máy cảm ứng chạm lần đầu → xin toàn màn hình + khoá ngang; không khoá được mà cầm dọc → class `html.xoay` xoay cả trang 90°, `innerWidth/innerHeight` trả số đã đổi chiều, cần điều khiển đổi trục theo `window.__xoay()`. CSS trong chế độ xoay dùng % thay vw/vh (cuối `style.css`).
+
+## Bản đồ đi bộ (phố, làng…) – `?pho=<khoá>`
+- Dữ liệu: `src/pho/<khoá>.js`, đăng ký ở `src/pho/index.js`; động cơ `src/pho/walk.js` (dùng lại bộ cảnh `bo-canh.js` với `{ pho: true }`, diễn viên `Actor`, hộp thoại `dialogUI` của cắt cảnh).
+- Trường: `dat` (vùng đi được: hình chữ nhật [x0,z0,x1,z1], vùng chạm nhau = có lối; mũi tên chỉ đường tự tìm lối qua các vùng), `chan` (vật chắn tròn [x,z,r]), `diem` (điểm vào trận/cảnh/đường theo thứ tự: `{id, ten, o, x, z, mo:'tran=…'|'canh=…'|'duong=…'}`), `vat` (chỗ xem, tạm "sắp có"), `phu` (người riêng của bản đồ), `nguoi` (`{id, x, z, h, noi:[câu], sau:{điểm:[câu]}, den:'điểm' (chỉ có trước), khi:'điểm' (chỉ có sau), ngoi}`), `qua` (đường đi của người qua lại), `xe` (xe máy chạy đường lớn [loại, làn z]).
+- Điểm tiếp theo: vòng vàng + cột sáng; điểm đã xong: vòng mờ (vào lại được). E / nút "Nói Vào": nói chuyện (mỗi lần 1 câu, lần lượt) hoặc vào điểm.
+- Tiến độ: `src/luu.js` – `xh_luu.pho`. Trận/cảnh/đường mở từ phố mang `?ve=pho&diem=<id>`; xong (trận: thắng hoặc giao hữu) thì ghi điểm và hiện nút "Về phố ▶" (quay về đứng cạnh điểm vừa xong, `&tu=<id>`).
+- Nhà nằm giữa máy và Phong tự ẩn. Bot: `node test/pho.cjs [khoá]` (đi theo mũi tên tới từng điểm, nói chuyện, thử tường); `npm run check` có chạy.
