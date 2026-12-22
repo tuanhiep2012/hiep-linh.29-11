@@ -50,25 +50,51 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   // điểm: vòng sáng (điểm tiếp theo), vòng mờ (đã xong, vào lại được), còn lại ẩn
   const diemM = [];
   for (const d of data.diem) {
-    const dang = d === next, da = xong.has(d.id); if (!dang && !da) continue;
+    const dang = d === next, da = xong.has(d.id); if (!dang && !da) continue; if (da && d.viec) continue;   // việc vặt xong thì thôi
     if (da && data.diem.some((o) => o !== d && o.x === d.x && o.z === d.z && (o === next || (xong.has(o.id) && data.diem.indexOf(o) > data.diem.indexOf(d))))) continue;   // chung chỗ → chỉ hiện cái mới nhất
     const g = new THREE.Group(); g.position.set(d.x, .03, d.z); scene.add(g);
     const ring = new THREE.Mesh(new THREE.RingGeometry(.75, .95, 32), new THREE.MeshBasicMaterial({ color: dang ? '#ffcf4a' : '#f2ede0', transparent: true, opacity: dang ? .9 : .35, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; g.add(ring);
     if (dang) { const cot = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, 6, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false })); cot.position.y = 3; g.add(cot); }
     diemM.push({ d, g, ring, dang });
   }
+  // việc vặt (diem.viec): nhận ở điểm → giữ E ở từng chỗ (bóc giấy, lau kính…) → quay lại điểm báo xong → nhận đồ. Lưu ở xh_luu.viec
+  L.viec ??= {}; const vd = next?.viec ? next : null, vs = vd ? (L.viec[vd.id] ??= { nhan: 0, xong: [] }) : null;
+  const cho = [];
+  for (const d of data.diem) if (d.viec) d.viec.cho.forEach((c, i) => {
+    const da = xong.has(d.id) || (L.viec[d.id]?.xong || []).includes(i), o = { d, c, i, da, k: da ? 1 : 0, ve: veCho(c.ve) };
+    o.ve(o.k); if (d === vd) { o.vong = new THREE.Mesh(new THREE.RingGeometry(.28, .38, 24), new THREE.MeshBasicMaterial({ color: '#7ad8ff', transparent: true, opacity: .9, side: THREE.DoubleSide })); o.vong.rotation.x = -Math.PI / 2; o.vong.position.set(c.x, .04, c.z); o.vong.visible = !!vs.nhan && !da; scene.add(o.vong); }
+    cho.push(o);
+  });
+  const conCho = () => cho.filter((o) => o.d === vd && !o.da);
+  function veCho(v) {   // vật của 1 chỗ; trả hàm vẽ theo tiến độ k (0 → 1)
+    const g = new THREE.Group(); g.position.set(...v.p); g.rotation.y = v.ry || 0; scene.add(g);
+    if (v.loai === 'giay') {
+      const giay = new THREE.Mesh(new THREE.PlaneGeometry(.36, .48), new THREE.MeshStandardMaterial({ color: '#f2ede0', side: THREE.DoubleSide })); g.add(giay);
+      const soc = new THREE.Mesh(new THREE.PlaneGeometry(.32, .07), new THREE.MeshBasicMaterial({ color: '#c8141d' })); soc.position.set(0, .16, .004); g.add(soc);
+      const chu = []; for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.26 - (i % 2) * .08, .03), new THREE.MeshBasicMaterial({ color: '#3a3a40' })); m.position.set(0, .12 - i * .08, .004); g.add(m); chu.push(m); }
+      return (k) => { const da = k >= 1; giay.material.color.set(da ? '#ffe9a8' : '#f2ede0'); soc.material.color.set(da ? '#2f6e9e' : '#c8141d'); g.rotation.x = da ? 0 : -k * .9; g.position.y = v.p[1] - (da ? 0 : k * .05); };
+    }
+    const ban = new THREE.Mesh(new THREE.PlaneGeometry(...(v.s || [.4, .4])), new THREE.MeshBasicMaterial({ color: '#5a4a32', transparent: true, opacity: .75, depthWrite: false })); g.add(ban);
+    return (k) => { ban.material.opacity = .75 * (1 - k); ban.visible = k < 1; };
+  }
+
   // mũi tên chỉ đường dưới chân Phong
   const mui = new THREE.Mesh(new THREE.ConeGeometry(.22, .6, 3), new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: .85 })); mui.rotation.x = Math.PI / 2; const muiG = new THREE.Group(); muiG.add(mui); mui.position.z = 1.1; scene.add(muiG);
 
   // HUD
   const hud = el('div', 'phoHud', '');
   const viec = el('div', 'phoViec', '', hud), goi = el('div', 'phoGoi', '', hud);
-  viec.innerHTML = next ? `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>` : '<b>Xong phần phố</b><br><i>Đi dạo tuỳ thích</i>';
+  const capNhat = () => {
+    if (!next) { viec.innerHTML = '<b>Xong phần phố</b><br><i>Đi dạo tuỳ thích</i>'; return; }
+    const n = vd?.viec.cho.length, con = vs ? conCho().length : 0;
+    viec.innerHTML = vs?.nhan ? (con ? `<b>Việc tiếp</b> ${vd.viec.ten} (${n - con}/${n})<br><i>giữ E ở chỗ sáng xanh</i> · <span id="phoM"></span>` : `<b>Việc tiếp</b> Báo xong: ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`) : `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`;
+  };
+  capNhat();
   const menu = el('div', 'phoMenu', ''); menu.className = 'panel hide';
   menu.innerHTML = `<h2>${data.ten}</h2><p class="ln">Đã xong ${xong.size}/${data.diem.length} việc</p><button class="big" id="phoTiep">Đi tiếp</button><button id="phoVe">Về menu</button><button id="phoXoa">Chơi lại phần phố (xoá tiến độ)</button>`;
   const pause = () => menu.classList.toggle('hide');
   $('phoTiep').onclick = pause; $('phoVe').onclick = () => { location.search = ''; };
-  $('phoXoa').onclick = () => { const l = docLuu(); delete l.pho; ghiLuu(l); location.reload(); };
+  $('phoXoa').onclick = () => { const l = docLuu(); delete l.pho; delete l.viec; delete l.do; ghiLuu(l); location.reload(); };
   const b7 = document.querySelector('#btns .b7'); if (b7) b7.innerHTML = 'Nói<br>Vào';
 
   // điều khiển
@@ -85,7 +111,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   // va chạm: trong vùng đi được, ngoài vật chắn và người đứng
   const vung = (x, z, m = 0) => data.dat.findIndex(([a, b, c, d]) => x > a + m && x < c - m && z > b + m && z < d - m);
-  const thoang = (x, z) => vung(x, z) >= 0 && !data.chan.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r + .28) && !npcs.some((o) => Math.hypot(x - o.a.root.position.x, z - o.a.root.position.z) < .55);
+  const thoang = (x, z) => vung(x, z) >= 0 && !data.chan.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r + .28) && !(data.chanHop || []).some(([a, b, c, d]) => x > a - .28 && x < c + .28 && z > b - .28 && z < d + .28) && !npcs.some((o) => Math.hypot(x - o.a.root.position.x, z - o.a.root.position.z) < .55);
   // đường đi giữa các vùng (mũi tên chỉ tới cửa vùng kề trước): cửa = điểm chung của 2 hình chữ nhật chạm nhau
   const cua = (i, j) => { const [a, b, c, d] = data.dat[i], [e, f, g, h] = data.dat[j], x0 = Math.max(a, e), x1 = Math.min(c, g), z0 = Math.max(b, f), z1 = Math.min(d, h); return x0 <= x1 && z0 <= z1 ? [(x0 + x1) / 2, (z0 + z1) / 2] : null; };
   function huong(x, z, tx, tz) {
@@ -99,11 +125,15 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     return [cx, cz];
   }
 
+  // đích của mũi tên: chỗ việc vặt gần nhất chưa xong, hoặc điểm tiếp theo
+  const dich = () => { const p = P.root.position, c = vs?.nhan ? conCho().sort((a, b) => Math.hypot(p.x - a.c.x, p.z - a.c.z) - Math.hypot(p.x - b.c.x, p.z - b.c.z))[0] : null; return c ? [c.c.x, c.c.z] : [next.x, next.z]; };
   // nói chuyện / vào điểm
-  const ui = dialogUI(false); let noiDang = false;
+  const ui = dialogUI(auto); let noiDang = false, giu = null;
   function gan() {
     const p = P.root.position;
-    const d = diemM.find((o) => Math.hypot(p.x - o.d.x, p.z - o.d.z) < 1.2); if (d) return { loai: 'diem', o: d.d, ten: (d.dang ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
+    if (vs?.nhan) { const c = conCho().map((o) => [o, Math.hypot(p.x - o.c.x, p.z - o.c.z)]).filter(([, l]) => l < .7).sort((a, b) => a[1] - b[1])[0]; if (c) return { loai: 'cho', o: c[0], ten: c[0].c.ten + ' (giữ E)' }; }
+    const d = diemM.find((o) => Math.hypot(p.x - o.d.x, p.z - o.d.z) < 1.2 && !(o.d === vd && vs.nhan && conCho().length));
+    if (d) return { loai: 'diem', o: d.d, ten: d.d.viec ? (vs.nhan ? 'Báo xong: ' : 'Nhận việc: ') + d.d.ten : (d.dang ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
     const n = npcs.map((o) => [o, Math.hypot(p.x - o.a.root.position.x, p.z - o.a.root.position.z)]).filter(([, l]) => l < 1.9).sort((a, b) => a[1] - b[1])[0];
     if (n) return { loai: 'nguoi', o: n[0], ten: 'Nói chuyện: ' + n[0].a.name };
     const v = (data.vat || []).find((o) => Math.hypot(p.x - o.x, p.z - o.z) < 1.5); if (v) return { loai: 'vat', o: v, ten: 'Xem: ' + v.ten };
@@ -111,8 +141,17 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   }
   async function act() {
     if (noiDang || !menu.classList.contains('hide')) return; const g = gan(); if (!g) return;
-    if (g.loai === 'diem') { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${khoa}`; return; }
+    if (g.loai === 'cho') { giu = g.o; P.pose = 'vay'; return; }
+    if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${khoa}`; return; }
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
+    if (g.loai === 'diem') {   // việc vặt: nhận hoặc báo xong
+      const V = g.o.viec, mau = (n) => npcs.find((o) => o.a.name === n)?.a.color || (n === 'Phong' ? P.color : '#7a5232');
+      const doc = async (ls) => { for (const [n, line, cu] of ls) await ui.say({ name: n, line, cu }, mau(n)); };
+      if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = !o.da; }); }
+      else { await doc(V.sau); L.do = [...(L.do || []), ...(V.do || [])]; L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
+        if (!auto) setTimeout(() => location.replace(`?pho=${khoa}&tu=${g.o.id}`), 1800); }
+      st.noi++; noiDang = false; return;
+    }
     if (g.loai === 'nguoi') {
       const o = g.o, a = o.a, line = o.noi[o.k++ % o.noi.length];
       a.nhin = P; P.nhin = a; a.noi = 1.6;
@@ -127,11 +166,11 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const boxes = set.nha.map((g) => { g.updateMatrixWorld(true); return { g, b: new THREE.Box3().setFromObject(g).expandByScalar(-.05), mat: Math.abs(Math.abs(g.rotation.y) - Math.PI) < .01, cz: g.position.z }; });   // mat: nhà quay mặt về phía máy (−z) – nằm giữa máy và Phong thì ẩn
   const ray = new THREE.Ray(), tmp = new THREE.Vector3(), hv = new THREE.Vector3();
 
-  const st = { pos: [0, 0], next: next?.id || null, gan: null, noi: 0, di: null, an: 0 };
-  window.__xh = { nha: () => boxes, keys, toi: () => next ? huong(P.root.position.x, P.root.position.z, next.x, next.z) : null, pho: st, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
+  const st = { pos: [0, 0], next: next?.id || null, gan: null, noi: 0, di: null, an: 0, cho: 0 };
+  window.__xh = { nha: () => boxes, keys, toi: () => next ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
   const camT = P.root.position.clone();
-  let last = performance.now();
+  let last = performance.now(), lech = 1;
   const tick = (now) => {
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -141,7 +180,11 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (dx || dz) {
       const v = (run ? 5.4 : 3.2) * dt;
       // vướng thì thử lệch hướng dần (±25°…±80°) để trượt quanh bàn ghế, người đứng
-      for (const g of [0, .45, -.45, .9, -.9, 1.4, -1.4]) { const c = Math.cos(g), sn = Math.sin(g), ex = p.x + (dx * c - dz * sn) * v, ez = p.z + (dx * sn + dz * c) * v; if (thoang(ex, ez)) { p.set(ex, 0, ez); break; } }
+      // nhớ phía đã lệch lần trước để không giật qua lại trước vật dài (bảng tin)
+      for (const g of [0, .45 * lech, .9 * lech, 1.4 * lech, 1.62 * lech, -.45 * lech, -.9 * lech, -1.4 * lech, -1.62 * lech]) {
+        const c = Math.cos(g), sn = Math.sin(g), ex = p.x + (dx * c - dz * sn) * v, ez = p.z + (dx * sn + dz * c) * v;
+        if (thoang(ex, ez)) { p.set(ex, 0, ez); if (g) lech = Math.sign(g); break; }
+      }
       const want = Math.atan2(dx, dz); let d = want - P.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); P.root.rotation.y += d * Math.min(1, dt * 14);
       P.walk = 1; P.t += dt * (run ? .7 : 0);
     } else P.walk = 0;
@@ -159,15 +202,24 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       if (Math.abs(dxp) < 1.1 && Math.abs(dzp) < .7) { const nz = o.g.position.z + Math.sign(dzp || 1) * .72; if (thoang(p.x, nz)) p.z = nz; if (!o.coi || now - o.coi > 1500) { o.coi = now; bao('Bíp bíp!'); } }
     }
     // điểm sáng nhấp nháy
-    for (const o of diemM) if (o.dang) { o.ring.scale.setScalar(1 + Math.sin(now * .004) * .06); }
+    for (const o of diemM) if (o.dang) { o.ring.scale.setScalar(1 + Math.sin(now * .004) * .06); o.g.visible = !(o.d === vd && vs.nhan && conCho().length); }
     // mũi tên chỉ đường
     if (next) {
-      const [hx, hz] = huong(p.x, p.z, next.x, next.z), l = Math.hypot(next.x - p.x, next.z - p.z);
+      const t = dich(), [hx, hz] = huong(p.x, p.z, t[0], t[1]), l = Math.hypot(t[0] - p.x, t[1] - p.z);
       muiG.visible = l > 2.5; muiG.position.set(p.x, .05, p.z); muiG.rotation.y = Math.atan2(hx - p.x, hz - p.z);
       const m = $('phoM'); if (m) m.textContent = Math.round(l) + ' m';
     } else muiG.visible = false;
+    // giữ E ở chỗ việc vặt
+    if (giu) {
+      const o = giu, l = Math.hypot(p.x - o.c.x, p.z - o.c.z);
+      if (!held.has('KeyE') || l > .9) { if (o.c.ve.loai === 'giay') o.k = 0; o.ve(o.k); giu = null; P.pose = 'dung'; }
+      else { o.k = Math.min(1, o.k + dt / (o.c.giu || 1)); o.ve(o.k); P.root.rotation.y = Math.atan2(o.c.ve.p[0] - p.x, o.c.ve.p[2] - p.z);
+        if (o.k >= 1) { o.da = true; o.vong && (o.vong.visible = false); vs.xong.push(o.i); ghiLuu(L); giu = null; P.pose = 'dung'; const con = conCho().length; bao(con ? `Còn ${con} chỗ` : 'Xong! Quay lại ' + vd.o); capNhat(); st.cho++; } }
+    }
+    for (const o of cho) if (o.vong && !o.da) o.vong.scale.setScalar(1 + Math.sin(now * .006) * .1);
     // gợi ý E
-    const g = noiDang ? null : gan(); st.gan = g?.ten || null; goi.textContent = g ? (matchMedia('(pointer:coarse)').matches ? '◉ ' : 'E · ') + g.ten : ''; goi.style.opacity = g ? 1 : 0;
+    const g = noiDang ? null : gan(); st.gan = g?.ten || null; goi.style.opacity = g ? 1 : 0;
+    goi.innerHTML = giu ? `${giu.c.ten} <span class="vach"><i style="width:${Math.round(giu.k * 100)}%"></i></span>` : g ? (matchMedia('(pointer:coarse)').matches ? '◉ ' : 'E · ') + g.ten : '';
     // máy quay giống trận đánh
     camT.lerp(p, 1 - Math.exp(-dt * 6));
     camera.position.set(camT.x, 7.2, camT.z + 7.8); camera.lookAt(camT.x, .9, camT.z - .4);

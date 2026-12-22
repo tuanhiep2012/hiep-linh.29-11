@@ -200,6 +200,7 @@
 > **Ông chủ tiệm sửa xe đầu ngõ:** Bugi đen sì rồi. Cháu lau giúp chú cái tủ kính, chú thay cho cái bugi mới.
 > **Phong:** Vâng, chú đưa giẻ đây cháu lau.
 *(Việc vặt: lau tủ → nhận Bugi. Gợi ý: mở túi đồ, dùng Bugi lên xe.)*
+> **Ông chủ tiệm sửa xe đầu ngõ** *(lắp bugi vào con Wave)*: Bugi mới rồi đấy. Lần này đạp một phát là nổ.
 
 ### Nhiệm vụ phụ – "Hàng của Quân" (hẻm sau chợ)
 *(Tiếng hét trong hẻm. Ba tên giật túi hàng của một cậu shipper.)*

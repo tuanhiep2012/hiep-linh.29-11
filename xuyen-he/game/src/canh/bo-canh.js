@@ -77,14 +77,16 @@ function dungPho(scene, mats, nha) {
   for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * 6.2, 0, 37.8); g.rotation.y = sx * Math.PI / 2; scene.add(g); box(.08, 1.2, .08, M('#f2ede0'), -1, .6, 0, g); box(.08, 1.2, .08, M('#f2ede0'), 1, .6, 0, g); box(2.08, .08, .08, M('#f2ede0'), 0, 1.2, 0, g); }
   for (let i = 0; i < 3; i++) nha.push(nhaOng(scene, -4 + i * 4.2, 47, 4.2, 8, 2 + Math.floor(rnd() * 2), [0, -1], mats));
   // tiệm sửa xe đầu ngõ (vỉa hè trái): tủ kính, lốp, biển
-  const ti = new THREE.Group(); ti.position.set(-4.2, 0, -1.7); scene.add(ti);
+  const ti = new THREE.Group(); ti.position.set(-4.2, 0, -1.7); ti.rotation.y = -Math.PI / 2; scene.add(ti);   // tủ kính quay ra đầu hẻm (+x)
   box(1.3, 1, .5, M('#6a5a48'), 0, .5, 0, ti); box(1.2, .5, .02, M('#9ac0d0', .2), 0, .78, -.26, ti);
   for (let i = 0; i < 3; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.28, .08, 6, 12), M('#1a1a1e')); t.position.set(.9 + i * .05, .3 + i * .17, .1); t.rotation.y = 1.2; ti.add(t); }
   const bien = box(1.4, .4, .05, M('#ffcf4a'), 0, 1.9, .2, ti); box(.05, 1.9, .05, M('#3a3a40'), -.6, .95, .2, ti); bien.userData.sign = 1;
-  // bảng tin khu trọ: tường phải của hẻm
-  const bt = new THREE.Group(); bt.position.set(2.04, 1.5, 4.6); bt.rotation.y = -Math.PI / 2; scene.add(bt);
-  box(1.4, 1, .06, M('#7a5232'), 0, 0, 0, bt); box(1.25, .85, .02, M('#c8a878'), 0, 0, .04, bt);
-  for (let i = 0; i < 6; i++) box(.24, .32, .01, M(i % 2 ? '#f2ede0' : '#ffcf4a'), -.45 + (i % 3) * .45, i < 3 ? .2 : -.2, .055, bt).rotation.z = (rnd() - .5) * .3;
+  // bảng tin khu trọ: bảng đứng trong hẻm
+  const bt = new THREE.Group(); bt.position.set(.8, 1.45, 5.4); scene.add(bt);   // bảng tin đứng, quay mặt ra đầu hẻm (+z… phía máy quay)
+  box(2.3, 1.0, .06, M('#7a5232'), 0, 0, 0, bt); box(2.15, .85, .02, M('#c8a878'), 0, 0, .04, bt);
+  for (const x of [-1.05, 1.05]) box(.07, 1.45, .07, M('#5a4a3a'), x, -.72, 0, bt);
+  box(2.4, .12, .2, M('#6a4a2a'), 0, .56, .04, bt);
+  // giấy trên bảng do việc 'bang-tin' của bản đồ phố vẽ (giải toả → thông báo)
   // xe của Phong và Khải để trong hẻm
   P('wave', 1.15, 8.2, Math.PI); P('dream', 1.15, 9.6, Math.PI);
 }
