@@ -231,13 +231,13 @@ export async function playScene(data, { auto = false } = {}) {
 }
 
 /* ---------- lựa chọn: cờ cốt truyện + Quý mến vùng (QM) + thân thiết (TT) lưu ở localStorage 'xh_luu' ---------- */
-function hieuChon(s) {
+export function hieuChon(s) {
   const co = [...s.matchAll(/⟨cờ:\s*([\w-]+)\s*⟩/g)].map((m) => m[1]), qm = +(s.match(/QM\s*([+-]\d+)/) || [0, 0])[1];
   const tt = Object.fromEntries([...s.matchAll(/TT\s+(\S+)\s*([+-]\d+)/g)].map((m) => [m[1], +m[2]]));
   const text = s.replace(/⟨[^⟩]*⟩/g, '').replace(/QM\s*[+-]\d+/g, '').replace(/TT\s+\S+\s*[+-]\d+/g, '').replace(/\*\*/g, '').trim().replace(/^"(.*)"$/, '$1').trim();
   return { text, co, qm, tt, steps: [] };
 }
-function ghiLuu(o) {
+export function ghiLuu(o) {
   const L = docLuu(); L.co ??= {}; L.tt ??= {}; L.qm = (L.qm || 0) + o.qm;
   for (const c of o.co) L.co[c] = 1;
   for (const [k, v] of Object.entries(o.tt)) L.tt[k] = (L.tt[k] || 0) + v;
@@ -246,7 +246,7 @@ function ghiLuu(o) {
   if (o.co.length) b.push('Ai đó sẽ nhớ điều này…');
   const el = $('chonBao'); if (el && b.length) { el.textContent = b.join(' · '); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); }
 }
-function choiceUI(auto) {
+export function choiceUI(auto) {
   const box = $('chon'); let done = null;
   const pick = new URLSearchParams(location.search).get('chon');   // ?chon=2 – bot chọn câu thứ 2
   return {

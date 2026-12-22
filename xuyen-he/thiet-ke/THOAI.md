@@ -210,6 +210,7 @@
 > **Tên giật hàng:** Mày là ai?
 > **Khải:** Mày không cần biết. Mày chỉ cần biết là nằm xuống.
 *(Đánh 3 tên.)*
+> *(Nếu để tên ôm thùng chạy thoát)* **Quân** *(nhìn ra cuối hẻm)*: Mất một thùng rồi… Thôi, còn người là còn giao được.
 > **Quân** *(ôm túi hàng, thở dốc)*: Anh… anh cứu em bữa nay. Em là Quân, giao hàng khu này. Hẻm nào ở phố này em cũng thuộc.
 > **Quân:** Có gì cần ở phố thì anh gọi em nhá! Em giao hàng nhanh lắm!
 ▸ Chọn

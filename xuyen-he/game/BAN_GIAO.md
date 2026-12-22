@@ -119,3 +119,7 @@ Góc phải trên (dưới bản đồ nhỏ) hiện FPS từng giây (xanh ≥ 
 - Điểm tiếp theo: vòng vàng + cột sáng; điểm đã xong: vòng mờ (vào lại được). E / nút "Nói Vào": nói chuyện (mỗi lần 1 câu, lần lượt) hoặc vào điểm.
 - Tiến độ: `src/luu.js` – `xh_luu.pho`. Trận/cảnh/đường mở từ phố mang `?ve=pho&diem=<id>`; xong (trận: thắng hoặc giao hữu) thì ghi điểm và hiện nút "Về phố ▶" (quay về đứng cạnh điểm vừa xong, `&tu=<id>`).
 - Nhà nằm giữa máy và Phong tự ẩn. Bot: `node test/pho.cjs [khoá]` (đi theo mũi tên tới từng điểm, nói chuyện, thử tường); `npm run check` có chạy.
+
+## Thoại trong trận (`T.thoai`)
+`thoai: { truoc: [dòng…], sau: { thang, thua, matHang } }` trong file trận. Dòng = `[ai, câu, cử chỉ?]`; `ai` là khoá HEROES có trong trận (phong, khai, quan…), `xem1`/`xem2` (người xem thứ 1/2), `dich` (tên ôm hàng / tên địch đầu). `{ chon: [{ noi, co, qm, tt, sau }] }` = lựa chọn (Phong tự nói câu đã chọn, lưu `xh_luu`); `{ co: [...] }` = chỉ ghi cờ.
+`truoc` chạy sau thẻ giới thiệu, khi địch đã đứng sẵn; `sau.thang` chạy sau khi hạ hết (thêm `matHang` lên đầu nếu để mất hàng); `sau.thua` chạy sau khi Phong gục. Máy cận người nói, người nói quay về Phong. `check.cjs` soát `ai` có trong trận; bot đặt `__xh.G.tuThoai = true` để tự qua thoại.

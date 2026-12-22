@@ -24,9 +24,13 @@ export default {
     { k: 'that', khai: 'that', chu: 'ĐÁNH THẬT! Hạ Khải. Coi chừng cú húc vai (có dấu "!") – né ngang.', noi: 'Hết dạy. Giờ đánh thật!' },
   ],
   dot: [],
-  ket: {
-    thang: 'THẮNG TRẬN GIAO HỮU!', thua: 'THUA TRẬN GIAO HỮU',
-    // câu cuối trận – để dành cho cảnh thoại sau trận (làm khi game đầy đủ hơn), hiện chưa hiện
-    loi: { thang: 'Khải (ngồi bệt): "Vẫn lì như hồi đó. Thôi, tao khao trà đá."', thua: 'Khải: "Cái tự ái của tao lành rồi nhé. Đi, tao khao trà đá."' },
+  ket: { thang: 'THẮNG TRẬN GIAO HỮU!', thua: 'THUA TRẬN GIAO HỮU' },
+  // thoại trước / sau trận (THOAI 1.3) – máy cận người nói ngay trên sân
+  thoai: {
+    truoc: [['xem1', 'Ê ê, có đánh nhau kìa!'], ['xem2', 'Giao hữu, giao hữu! Đứa nào thắng tao mời… à tao hết tiền rồi.']],
+    sau: {
+      thang: [['khai', 'Vẫn lì như hồi đó. Thôi, tao khao trà đá.', 'ngồi bệt'], ['xem1', 'Hai ông này năm nhất à? Thế thì khu trọ này năm nay vui rồi.']],
+      thua: [['khai', 'Một – không. Ghi vào bảng. Thôi, tao vẫn khao, cho mày đỡ tủi.', 'chìa tay kéo Phong dậy'], { co: ['thua_khai'] }],
+    },
   },
 };

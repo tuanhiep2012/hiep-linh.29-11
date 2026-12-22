@@ -18,4 +18,22 @@ export default {
   giatHang: { thoat: [17.2, 0] },               // tên đầu tiên ôm thùng chạy về đây
   dot: [{ giat: 3, line: 'Giật hàng!' }],
   ket: { thang: 'XONG! ĐI GIAO HÀNG ĐI.', thua: 'GỤC TRONG HẺM…' },
+  // thoại trước / sau trận (THOAI "Hàng của Quân"); để mất hàng thì Quân thêm 1 câu trước khi cảm ơn
+  thoai: {
+    truoc: [
+      ['quan', 'Ê ê, hàng của khách! Trả em! Em đền không nổi đâu!'], ['dich', 'Đền không nổi thì về quê đi!'],
+      ['phong', 'Trả hàng cho nó đi.'], ['dich', 'Mày là ai?'], ['khai', 'Mày không cần biết. Mày chỉ cần biết là nằm xuống.'],
+    ],
+    sau: {
+      matHang: [['quan', 'Mất một thùng rồi… Thôi, còn người là còn giao được.', 'nhìn ra cuối hẻm']],
+      thang: [
+        ['quan', 'Anh… anh cứu em bữa nay. Em là Quân, giao hàng khu này. Hẻm nào ở phố này em cũng thuộc.', 'thở dốc'],
+        ['quan', 'Có gì cần ở phố thì anh gọi em nhá! Em giao hàng nhanh lắm!'],
+        { chon: [
+          { noi: 'Ừ. Lần sau mày đi đường lớn ấy.', co: ['cuu_quan'], sau: [['quan', 'Đường lớn tắc lắm anh ơi. Thôi em đi đây!']] },
+          { noi: 'Mày lưu số tao đi.', co: ['cuu_quan', 'so_quan'], sau: [['quan', 'Dạ! Em lưu "Anh Cứu Bữa Nay".', 'bấm bấm']] },
+        ] },
+      ],
+    },
+  },
 };

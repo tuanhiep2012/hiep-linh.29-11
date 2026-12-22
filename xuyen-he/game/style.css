@@ -193,3 +193,4 @@ body.pho #btns button:not(.b7) { display: none; }
 body.pho #btns .b7 { width: 92px; height: 92px; right: 10px; bottom: 10px; font-size: 16px; }
 body.pho #dlg { z-index: 5; }
 #phoGoi .vach { display: inline-block; width: 90px; height: 8px; margin-left: 8px; background: #ffffff33; border-radius: 4px; vertical-align: middle; overflow: hidden; } #phoGoi .vach i { display: block; height: 100%; background: #7ad8ff; }
+#canhUI.trongTran #fade, #canhUI.trongTran #skip, #canhUI.trongTran #cTitle { display: none; }

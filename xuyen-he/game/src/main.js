@@ -1,5 +1,6 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
 import { nutVePho } from './luu.js';
+import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
 import { HEROES, TIERS, linhLook, danLook } from './data.js';
 import { TRAN, MAC_DINH } from './tran/index.js';
@@ -159,7 +160,44 @@ function spawnWave(i) {
   $('tWave').textContent = w.line; ui.banner(w.line.toUpperCase(), '#ffcf4a');
 }
 G.crowdAt = (e) => G.fighters.filter((o) => o.side === 'dich' && o.alive && o.dist(e) < 3).length;
-G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setTimeout(() => finish(false), 1600); };
+G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setTimeout(async () => { await thoai(T.thoai?.sau?.thua); finish(false); }, 1600); };
+
+/* ---------- thoại trong trận: T.thoai = { truoc, sau: { thang, thua, matHang } }, mỗi dòng [ai, câu, cử chỉ?]
+   ai = khoá HEROES (phong, khai, quan…), 'xem1'/'xem2' (người xem thứ 1/2), 'dich' (tên địch đầu / ôm hàng).
+   Dòng { chon: [{ noi, co, qm, tt, sau: [dòng…] }] } = lựa chọn (Phong tự nói câu đã chọn); { co: [...] } = ghi cờ.
+   Máy quay cận người nói, hộp thoại giống cắt cảnh; bot (G.tuThoai hoặc ?auto) tự qua thoại, chọn câu 1. */
+const TEN_AI = { xem1: 'Sinh viên 1', xem2: 'Sinh viên 2', dich: 'Tên giật hàng' };
+let dlgUI = null, chUI = null;
+function aiNoi(ai) {
+  if (/^xem\d$/.test(ai)) return G.fighters.filter((f) => f.role === 'xem' && !f.key)[+ai.slice(3) - 1];
+  if (ai === 'dich') return G.fighters.find((f) => f.side === 'dich' && f.omHang) || G.fighters.find((f) => f.side === 'dich' && f.hp > 0) || G.fighters.find((f) => f.side === 'dich');
+  return G.fighters.find((f) => f.key === ai);
+}
+async function noiDong([ai, line, cu]) {
+  const f = aiNoi(ai), P = G.phong; camFocus.f = f || P;
+  if (f && f !== P && f.up) f.face = f.angTo(P); if (f && f !== P && P.up && P.hp > 0) P.face = P.angTo(f);
+  await dlgUI.say({ name: T.thoai?.ten?.[ai] || HEROES[ai]?.n || TEN_AI[ai] || ai, line, cu }, HEROES[ai]?.face || '#7a5232');
+}
+async function chayThoai(ls) {
+  for (const it of ls || []) {
+    if (Array.isArray(it)) { await noiDong(it); continue; }
+    if (it.co && !it.chon) { ghiChon({ co: it.co, qm: 0, tt: {} }); continue; }
+    if (it.chon) {
+      const k = await chUI.ask(it.chon.map((o) => o.noi)), o = it.chon[Math.max(0, k)];
+      await noiDong(['phong', o.noi]); ghiChon({ co: o.co || [], qm: o.qm || 0, tt: o.tt || {} }); await chayThoai(o.sau);
+    }
+  }
+}
+async function thoai(ls) {
+  if (!ls?.length) return;
+  const auto = G.tuThoai || new URLSearchParams(location.search).has('auto');
+  dlgUI ??= dialogUI(auto); chUI ??= choiceUI(auto);
+  const cu = G.state; G.state = 'thoai'; G.thoaiDang = true;
+  const cui = $('canhUI'); cui.classList.remove('hide'); cui.classList.add('trongTran');
+  await chayThoai(ls);
+  dlgUI.hide(); cui.classList.add('hide'); cui.classList.remove('trongTran'); camFocus.f = null; G.thoaiDang = false;
+  if (G.state === 'thoai') G.state = cu;
+}
 function finish(win) {
   G.state = 'end'; const S = G.stats, t = G.time - S.t0;
   ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ...(T.giatHang ? [['Hàng của Quân', S.hang === 'mat' ? 'Mất' : 'Giữ được']] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], '', T.ket, G.anh, mayBang());
@@ -315,7 +353,7 @@ function chup() {
   try { anhC.getContext('2d').drawImage(canvas, 0, 0, w, h); G.anh.push(anhC.toDataURL('image/jpeg', .72)); } catch { /* trình duyệt chặn */ }
 }
 function step(dt) {
-  if (G.state === 'play' || G.state === 'end' || G.state === 'intro') {
+  if (G.state === 'play' || G.state === 'end' || G.state === 'intro' || G.state === 'thoai') {
     G.time += dt;
     if (G.state === 'play') playerTick(G.phong, dt);
     if (G.slowDich > 0) G.slowDich -= dt;
@@ -342,7 +380,7 @@ function step(dt) {
       const left = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0).length;
       if (left === 0 && !ended) {
         waveT += dt;
-        if (waveT > 1.6) { waveT = 0; if (wave < T.dot.length - 1) spawnWave(wave + 1); else { ended = true; ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer'); setTimeout(() => finish(true), 1800); } }
+        if (waveT > 1.6) { waveT = 0; if (wave < T.dot.length - 1) spawnWave(wave + 1); else { ended = true; ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer'); setTimeout(async () => { await thoai([...(G.stats.hang === 'mat' ? T.thoai?.sau?.matHang || [] : []), ...(T.thoai?.sau?.thang || [])]); finish(true); }, 1800); } }
       }
       ui.hud(); ui.cuu(G.mates.filter((m) => m.guc), G.cuuGan, CUU_GIAY);
     }
@@ -357,7 +395,7 @@ function start() {
   if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* không có tiếng */ }
   ['menu', 'end', 'pause'].forEach((id) => $(id).classList.add('hide'));
   reset(); mayMoi(); G.state = 'intro'; camT.copy(G.phong.pos);
-  ui.intro([G.phong, ...G.mates, ...G.fighters.filter((f) => f.doiThu)].map((f) => { const H = HEROES[f.key]; return { n: H.n, nick: H.nick ? `"${H.nick}"` : '', line: H.lines.ra, focus: () => { camFocus.f = f; } }; }), () => { camFocus.f = null; G.state = 'play'; G.stats.t0 = G.time; $('hud').classList.remove('hide'); if (T.dot.length) spawnWave(0); if (T.huongDan) { G.hd = {}; hdBuoc(0); } else ui.hd(null); });
+  ui.intro([G.phong, ...G.mates, ...G.fighters.filter((f) => f.doiThu)].map((f) => { const H = HEROES[f.key]; return { n: H.n, nick: H.nick ? `"${H.nick}"` : '', line: H.lines.ra, focus: () => { camFocus.f = f; } }; }), async () => { camFocus.f = null; $('hud').classList.remove('hide'); if (T.dot.length) spawnWave(0); await thoai(T.thoai?.truoc); G.state = 'play'; G.stats.t0 = G.time; if (T.huongDan) { G.hd = {}; hdBuoc(0); } else ui.hd(null); });
 }
 function togglePause() {
   if (G.state === 'play') { G.state = 'pause'; $('pause').classList.remove('hide'); }

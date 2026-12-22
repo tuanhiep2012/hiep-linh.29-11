@@ -13,7 +13,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
   pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 3).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   await pg.goto(`http://localhost:${port}/index.html${tran ? '?tran=' + tran : ''}`); await pg.waitForTimeout(800);
-  await pg.click('#go'); await pg.waitForTimeout(600);
+  await pg.evaluate(() => { __xh.G.tuThoai = true; }); await pg.click('#go'); await pg.waitForTimeout(600);
   await pg.evaluate(() => __xh.skipIntro()); await pg.waitForTimeout(300);
   const snap = () => pg.evaluate(() => __xh.snap());
   let lastI = 0, didHuongDan = false, didCuu = false, didLenh = false, coMai = false, shot = 0, didCut = false, didThrow = false, didProp = false, didRage = false;
@@ -41,7 +41,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
       K.down('KeyJ'); K.up('KeyJ'); return 'J';
     }, { i });
     if (act === 'grab') {
-      await pg.evaluate(() => __xh.keys.down('KeyJ')); await pg.waitForTimeout(420); await pg.evaluate(() => __xh.keys.up('KeyJ'));
+      await pg.evaluate(() => __xh.keys.down('KeyJ')); await pg.waitForTimeout(750);   // máy chậm: giờ game chạy chậm hơn giờ thật await pg.evaluate(() => __xh.keys.up('KeyJ'));
       const g = await pg.evaluate(() => __xh.G.phong.state);
       if (g === 'grab') { await pg.evaluate(() => { __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); __xh.keys.down('KeyJ'); __xh.keys.up('KeyJ'); }); didThrow = true; }
     }

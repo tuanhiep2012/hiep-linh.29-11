@@ -43,7 +43,7 @@
 - [x] **Lựa chọn trong cảnh**: cú pháp `▸ Chọn … ▸ Hết` như THOAI, nút chọn, cờ/QM/TT lưu `xh_luu`; cảnh 1.4 có lựa chọn chú Toàn (toan_tin / toan_cay).
 - [x] **Bản đồ phố đi bộ** `?pho=khu-tro`: hẻm khu trọ + quán + chợ + hẻm sau chợ + sân bóng + đường lớn có xe chạy; nói chuyện với 9 người (câu từ THOAI), điểm mở theo cốt truyện tỉ thí → trà đá → cứu Quân → rời phố → Đường 1, lưu tiến độ, quay về phố sau mỗi trận/cảnh; chỗ để sẵn bảng tin + tiệm sửa xe.
 - [x] **Bảng tin khu trọ + Chuẩn bị xe (bugi)**: việc vặt ngay trên phố (nhận việc → giữ E bóc 5 tờ giải toả / lau 3 ô kính → báo xong → nhận Bánh mì ×2 / Bugi), bắt buộc trước khi rời phố.
-- [ ] Lựa chọn với Quân (so_quan) – làm cùng cảnh thoại sau trận.
+- [x] **Thoại trước/sau trận ngay trên sân** (tỉ thí Khải, Hàng của Quân) + lựa chọn lưu số Quân (cờ `so_quan`).
 - [ ] Đường 1 (sự cố, quán nước đầu cầu, trò chuyện Phong – Khải).
 - [ ] Bản đồ Làng Bến Đò; Khoa, Hùng, Đại nhập đoàn; Tèo, Bà Sáu, Ông Bảy, anh Lành.
 - [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".

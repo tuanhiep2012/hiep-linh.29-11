@@ -28,6 +28,9 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     for (const [k, x, z] of T.npc || []) { if (!HEROES[k]) bad.push(`npc: chưa có "${k}" trong HEROES`); inSan(x, z, k); }
     if (T.giatHang) inSan(...T.giatHang.thoat.map((v) => v * .98), 'lối thoát');
     if (!T.dot.length && !T.doiThu?.length) bad.push('trận không có đợt lính lẫn đối thủ');
+    { const coAi = new Set([...T.doi.map(([k]) => k), ...(T.doiThu || []).map(([k]) => k), ...(T.npc || []).map(([k]) => k), ...(T.xem || []).map((_, i) => 'xem' + (i + 1)), ...(T.dot.length ? ['dich'] : [])]);
+      const soat = (ls, o) => { for (const it of ls || []) { if (Array.isArray(it)) { if (!coAi.has(it[0])) bad.push(`thoại ${o}: "${it[0]}" không có trong trận`); } else if (it.chon) it.chon.forEach((c) => soat(c.sau, o)); } };
+      soat(T.thoai?.truoc, 'trước'); for (const [k, ls] of Object.entries(T.thoai?.sau || {})) soat(ls, k); }
     if (T.cho) { if (!TIERS.cho) bad.push('cho: thiếu bậc "cho" trong TIERS'); T.cho.duong.forEach((d, i) => { if (d.length < 2) bad.push(`cho: đường ${i + 1} cần ≥ 2 điểm`); d.forEach(([x, z], j) => j && j < d.length - 1 && inSan(x, z, `đường chợ ${i + 1}`)); }); }
     for (const [k] of T.doi) if (HEROES[k] && T.doi[0][0] !== k && !HEROES[k].ai) bad.push(`đội: "${k}" chưa có hồ sơ ai trong data.js`);
     { const dd = fs.readFileSync(path.join(ROOT, 'src/dong-doi.js'), 'utf8'), CB = [...dd.matchAll(/^  (\w+)\(P, m, G/gm)].map((x) => x[1]), TA = [...dd.matchAll(/^  (\w+): \{\n    thu\(/gm)].map((x) => x[1]);
