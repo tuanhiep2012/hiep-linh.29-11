@@ -163,7 +163,12 @@ export async function playScene(data, { auto = false } = {}) {
   // phân tích kịch bản. Lựa chọn viết như THOAI.md:  ▸ Chọn / - **"câu của Phong"** ⟨cờ: x⟩ QM +2 TT Khải +1 / (thoại, lệnh của nhánh) / ▸ Hết
   const top = []; let steps = top, chon = null;
   data.kich.split('\n').forEach((raw, i) => {
-    const s = raw.trim(); if (!s || s.startsWith('#') || s.startsWith('*(') || s === '---') return;
+    let s = raw.trim(); if (!s || s.startsWith('#') || s.startsWith('*(') || s === '---') return;
+    // dòng có điều kiện: "?bugi …" chỉ chạy khi có bugi trong túi / cờ bugi; "?!bugi …" khi không có
+    const dk = s.match(/^\?(!?)([\w-]+)\s+/); let neu = null; if (dk) { neu = { k: dk[2], khong: !!dk[1] }; s = s.slice(dk[0].length); }
+    const truocN = steps.length; parse1(s, i); if (neu && steps.length > truocN) steps[steps.length - 1].neu = neu;
+  });
+  function parse1(s, i) {
     if (/^▸\s*Chọn/.test(s)) { if (chon) throw new Error(`dòng ${i + 1}: ▸ Chọn lồng nhau`); chon = { chon: [], line: i + 1 }; top.push(chon); return; }
     if (/^▸\s*Hết/.test(s)) { if (!chon) throw new Error(`dòng ${i + 1}: ▸ Hết thừa`); if (chon.chon.length < 2) throw new Error(`dòng ${chon.line}: cần ít nhất 2 lựa chọn`); chon = null; steps = top; return; }
     if (s.startsWith('- ')) { if (!chon) throw new Error(`dòng ${i + 1}: "- " ngoài ▸ Chọn`); const o = hieuChon(s.slice(2)); chon.chon.push(o); steps = o.steps; return; }
@@ -173,7 +178,7 @@ export async function playScene(data, { auto = false } = {}) {
     }
     if (s.startsWith('@')) { let p = s.slice(1).trim(), par = false; if (p.endsWith('&')) { par = true; p = p.slice(0, -1).trim(); } const [c, ...a] = p.match(/"[^"]*"|\S+/g).map((x) => x.replace(/^"|"$/g, '')); if (!LENH[c]) throw new Error(`dòng ${i + 1}: không có lệnh @${c}`); steps.push({ c, a, par, line: i + 1 }); return; }
     throw new Error(`dòng ${i + 1}: không hiểu "${s.slice(0, 30)}"`);
-  });
+  }
   if (chon) throw new Error(`dòng ${chon.line}: ▸ Chọn thiếu ▸ Hết`);
 
   // vòng lặp vẽ
@@ -213,6 +218,7 @@ export async function playScene(data, { auto = false } = {}) {
     for (const s of list) {
       if (st.skipped) return;
       st.i++;
+      if (s.neu) { const L = docLuu(); if (!!(L.tui?.[s.neu.k] || L.co?.[s.neu.k]) === s.neu.khong) continue; }
       if (s.chon) {   // bỏ qua cảnh ở chỗ chọn → lấy lựa chọn 1
         const k = await chonUI.ask(s.chon.map((o) => o.text)); if (st.skipped && k < 0) return; const o = s.chon[Math.max(0, k)];
         st.chon.push(k); s.daGhi = 1; ghiLuu(o);

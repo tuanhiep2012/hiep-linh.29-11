@@ -123,3 +123,9 @@ Góc phải trên (dưới bản đồ nhỏ) hiện FPS từng giây (xanh ≥ 
 ## Thoại trong trận (`T.thoai`)
 `thoai: { truoc: [dòng…], sau: { thang, thua, matHang } }` trong file trận. Dòng = `[ai, câu, cử chỉ?]`; `ai` là khoá HEROES có trong trận (phong, khai, quan…), `xem1`/`xem2` (người xem thứ 1/2), `dich` (tên ôm hàng / tên địch đầu). `{ chon: [{ noi, co, qm, tt, sau }] }` = lựa chọn (Phong tự nói câu đã chọn, lưu `xh_luu`); `{ co: [...] }` = chỉ ghi cờ.
 `truoc` chạy sau thẻ giới thiệu, khi địch đã đứng sẵn; `sau.thang` chạy sau khi hạ hết (thêm `matHang` lên đầu nếu để mất hàng); `sau.thua` chạy sau khi Phong gục. Máy cận người nói, người nói quay về Phong. `check.cjs` soát `ai` có trong trận; bot đặt `__xh.G.tuThoai = true` để tự qua thoại.
+
+## Túi đồ (`xh_luu.tui`)
+Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: số})`, `dungDo(khoá)`. Việc vặt trên phố trả đồ bằng `viec.do: { banh_mi: 2 }` (check.cjs soát khoá có trong `DO`).
+- Phố: dải ô góc phải (`#phoTui`), bấm ô xem mô tả, phím I mở/đóng.
+- Trận: phím H / nút 🥖 (`#bAn`, chỉ hiện khi có bánh) – đứng ăn 1 giây, hồi 40% máu; bị đánh trúng thì bỏ dở, không mất bánh.
+- Cảnh: dòng kịch bản bắt đầu `?khoá ` chỉ chạy khi có đồ / cờ đó, `?!khoá ` khi không có (vd. `?!bugi @no wave tit` ở roi-pho).

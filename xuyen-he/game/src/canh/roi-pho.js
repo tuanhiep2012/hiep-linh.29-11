@@ -26,21 +26,24 @@ export default {
 @lam toan uong
 
 *(Wave: một phát – tịt. Hai phát – tịt. Ba phát – nổ. Dream của Khải nổ ngay.)*
+*(Có bugi mới trong túi – việc vặt lau tủ kính – thì Wave nổ ngay phát đầu.)*
 @cam 1.6,1.3,3.2 nhin wave 1.4
 @lam phong dap
-@no wave tit
-@cho 0.35
-@no wave tit
-@cho 0.45
+?!bugi @no wave tit
+?!bugi @cho 0.35
+?!bugi @no wave tit
+?!bugi @cho 0.45
 @no wave no
 @lam phong lai
 @cam -1.4,1.5,3.8 nhin dream 0.9
 @lam khai dap
 @no dream no
 @lam khai lai
-> **Khải** *(cười khẩy)*: Nghe như ông già ho.
+?!bugi > **Khải** *(cười khẩy)*: Nghe như ông già ho.
+?bugi > **Khải** *(nhướng mày)*: Ơ, nổ phát một. Bugi mới có khác.
 @cam -1.8,1.6,3.6 nhin phong 0.8
-> **Phong:** Kêu thế thôi, chứ nó vẫn đi tốt.
+?!bugi > **Phong:** Kêu thế thôi, chứ nó vẫn đi tốt.
+?bugi > **Phong:** Tao lau tủ kính cho chú tiệm, chú ấy thay cho đấy.
 
 *(Camera bay lên: hai chiếc xe nhỏ xíu rẽ ra quốc lộ, nắng lên. Hiện chữ: BÁ VƯƠNG XUYÊN HÈ.)*
 @cam -3.2,2.4,-5 nhin 0,1,1 1.4 &

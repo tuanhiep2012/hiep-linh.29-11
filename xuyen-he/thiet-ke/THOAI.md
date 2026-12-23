@@ -255,6 +255,9 @@
 *(Wave: một phát – tịt. Hai phát – tịt. Ba phát – nổ. Dream của Khải nổ ngay.)*
 > **Khải** *(cười khẩy)*: Nghe như ông già ho.
 > **Phong:** Kêu thế thôi, chứ nó vẫn đi tốt.
+*(Nếu đã làm việc vặt bugi: Wave nổ ngay phát đầu, thay hai câu trên bằng:)*
+> **Khải** *(nhướng mày)*: Ơ, nổ phát một. Bugi mới có khác.
+> **Phong:** Tao lau tủ kính cho chú tiệm, chú ấy thay cho đấy.
 *(Camera bay lên: hai chiếc xe nhỏ xíu rẽ ra quốc lộ, nắng lên. Hiện chữ: **BÁ VƯƠNG XUYÊN HÈ**.)*
 
 ---

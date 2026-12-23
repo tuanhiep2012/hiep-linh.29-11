@@ -1,8 +1,8 @@
-/* Lưu game (tạm, localStorage 'xh_luu'): { co: {cờ:1}, qm, tt: {tên: số}, pho: [điểm đã xong] }.
+/* Lưu game (tạm, localStorage 'xh_luu'): { co: {cờ:1}, qm, tt: {tên: số}, pho: [điểm đã xong], viec, tui: {đồ: số} }.
    Trận / cảnh / đường mở từ bản đồ phố mang ?ve=pho&diem=<id>: xong thì gọi xongDiem() và hiện nút "Về phố". */
 export function docLuu() { try { return JSON.parse(localStorage.getItem('xh_luu')) || {}; } catch { return {}; } }
 export function ghiLuu(L) { try { localStorage.setItem('xh_luu', JSON.stringify(L)); } catch { /* không lưu được */ } }
-const Q = new URLSearchParams(location.search);
+const Q = new URLSearchParams(globalThis.location?.search || '');
 export const tuPho = Q.get('ve') === 'pho' ? Q.get('diem') : null;
 export function xongDiem(id = tuPho) { if (!id) return; const L = docLuu(); L.pho ??= []; if (!L.pho.includes(id)) L.pho.push(id); ghiLuu(L); }
 // gắn nút "Về phố ▶" vào bảng cuối (trận, cảnh, đường) khi mở từ bản đồ phố
@@ -11,3 +11,12 @@ export function nutVePho(panel, xong = true) {
   let b = panel.querySelector('.vePho'); if (!b) { b = document.createElement('button'); b.className = 'big vePho'; panel.appendChild(b); }
   b.textContent = xong ? 'Về phố ▶' : 'Về phố (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
 }
+
+/* ---------- túi đồ: xh_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */
+export const DO = {
+  banh_mi: { ten: 'Bánh mì', icon: '🥖', mo: 'Cô Hạnh cho. Ăn trong trận (phím H / nút 🥖): đứng ăn 1 giây, hồi 40% máu.' },
+  bugi: { ten: 'Bugi', icon: '🔩', mo: 'Bugi mới – chú chủ tiệm sửa xe đã lắp vào con Wave. Đạp một phát là nổ.' },
+};
+export const tui = () => docLuu().tui || {};
+export function themDo(L, ds) { L.tui ??= {}; for (const [k, v] of Object.entries(ds || {})) L.tui[k] = (L.tui[k] || 0) + v; }
+export function dungDo(k) { const L = docLuu(); if (!(L.tui?.[k] > 0)) return false; L.tui[k]--; ghiLuu(L); return true; }

@@ -1,5 +1,5 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
-import { nutVePho } from './luu.js';
+import { nutVePho, tui, dungDo } from './luu.js';
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
 import { HEROES, TIERS, linhLook, danLook } from './data.js';
@@ -256,6 +256,7 @@ function onKey(k, dn) {
   }
   if (k === 'KeyU' && dn) duo();
   if (k === 'KeyI' && dn) G.rage(P);
+  if (k === 'KeyH' && dn) anBanh(P);
   if (k === 'KeyO' && dn && G.mates.length) { const n = LENH_VONG[(LENH_VONG.indexOf(G.lenh) + 1) % LENH_VONG.length]; datLenh(G, n); ui.lenh(); ui.pop(P, LENH[n].noi, 'big'); }
   // L đang giữ + bấm hướng mới = né
   if (dn && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k) && P.state === 'block' && P.dodgeCd <= 0) dodge(P, readDir().clone());
@@ -267,8 +268,26 @@ function kick(P, heavy) {
 function dodge(f, d) {
   if (f.role === 'player' && G.fighters.some((o) => o.doiThu && (o.state === 'atk' && o.atkPhase !== 'rec' || o.hucBao > 0 || o.state === 'charge') && o.dist(f) < 3.5)) G.hdSu('ne'); f.dodgeDir = d.clone ? d.clone() : d; f.set('dodge'); f.invul = .25; f.dodgeCd = .6; f.face = Math.atan2(d.x, d.z); }
 
+/* ---------- bánh mì trong túi (xh_luu.tui.banh_mi): phím H / nút 🥖 – đứng ăn 1 giây, hồi 40% máu ---------- */
+function veBanh() {
+  const n = tui().banh_mi || 0; let e = $('anBanh');
+  if (!e) { e = document.createElement('div'); e.id = 'anBanh'; $('me').appendChild(e); }
+  e.textContent = n ? `🥖 ×${n} · H: ăn` : ''; $('bAn')?.classList.toggle('hide', !n);
+}
+function anBanh(P) {
+  if (G.state !== 'play' || P.hp <= 0 || P.anT > 0 || !P.free) return;
+  if (!(tui().banh_mi > 0)) return;
+  if (P.hp >= P.maxhp) { ui.banner('CÒN NO, ĐỂ DÀNH', '#f2ede0'); return; }
+  P.set('idle'); P.anT = 1; ui.banner('🥖 ĂN BÁNH MÌ…', '#ffcf4a');
+}
 function playerTick(P, dt) {
   if (P.hp <= 0) return;
+  if (P.anT > 0) {   // đang ăn bánh mì: đứng yên; bị đánh trúng thì bỏ dở (không mất bánh)
+    if (!P.free) { P.anT = 0; ui.banner('BỊ CẮT NGANG BỮA ĂN!', '#ff6a5a'); return; }
+    P.vel?.set?.(0, 0, 0); if ((P.anT -= dt) > 0) return;
+    if (dungDo('banh_mi')) { P.hp = Math.min(P.maxhp, P.hp + P.maxhp * .4); ui.banner('🥖 +40% MÁU', '#6fbf6a'); G.stats.anBanh = (G.stats.anBanh || 0) + 1; }
+    veBanh(); return;
+  }
   const d = readDir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
   if (P.state === 'atk') { pLast = G.time; if (P.queued && P.atkPhase === 'rec') { const q = P.queued; P.queued = null; P.set('idle'); if (q === 'J') { aim(P); P.attack(['p1', 'p2', 'p3'][pIdx++ % 3], G); } else { aim(P); P.attack(q === 'KH' ? 'hk' : 'k', G); } } }
   // giữ J 0,3 giây sát địch = túm
@@ -394,7 +413,7 @@ function step(dt) {
 function start() {
   if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* không có tiếng */ }
   ['menu', 'end', 'pause'].forEach((id) => $(id).classList.add('hide'));
-  reset(); mayMoi(); G.state = 'intro'; camT.copy(G.phong.pos);
+  reset(); mayMoi(); veBanh(); G.state = 'intro'; camT.copy(G.phong.pos);
   ui.intro([G.phong, ...G.mates, ...G.fighters.filter((f) => f.doiThu)].map((f) => { const H = HEROES[f.key]; return { n: H.n, nick: H.nick ? `"${H.nick}"` : '', line: H.lines.ra, focus: () => { camFocus.f = f; } }; }), async () => { camFocus.f = null; $('hud').classList.remove('hide'); if (T.dot.length) spawnWave(0); await thoai(T.thoai?.truoc); G.state = 'play'; G.stats.t0 = G.time; if (T.huongDan) { G.hd = {}; hdBuoc(0); } else ui.hd(null); });
 }
 function togglePause() {

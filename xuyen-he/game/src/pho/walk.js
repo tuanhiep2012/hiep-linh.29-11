@@ -7,7 +7,7 @@ import { BO, TROI } from '../canh/bo-canh.js';
 import { buildProp } from '../render/props.js';
 import { danLook } from '../data.js';
 import { makeTouch } from '../ui.js';
-import { docLuu, ghiLuu } from '../luu.js';
+import { docLuu, ghiLuu, DO, themDo } from '../luu.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, id, css, parent = document.body) => { const e = document.createElement(tag); if (id) e.id = id; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
@@ -90,11 +90,22 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     viec.innerHTML = vs?.nhan ? (con ? `<b>Việc tiếp</b> ${vd.viec.ten} (${n - con}/${n})<br><i>giữ E ở chỗ sáng xanh</i> · <span id="phoM"></span>` : `<b>Việc tiếp</b> Báo xong: ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`) : `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`;
   };
   capNhat();
+  // túi đồ: dải ô góc phải, bấm ô xem tên / mô tả; phím I mở / đóng
+  const tuiEl = el('div', 'phoTui', ''), tuiMo = el('div', 'phoTuiMo', '');
+  let tuiChon = null;
+  function veTui() {
+    const T = docLuu().tui || {}, ds = Object.entries(T).filter(([k, v]) => v > 0 && DO[k]);
+    tuiEl.innerHTML = '<b>Túi</b>' + (ds.length ? '' : '<i>trống</i>');
+    for (const [k, v] of ds) { const b = document.createElement('button'); b.innerHTML = `${DO[k].icon}<span>${v > 1 ? '×' + v : ''}</span>`; b.title = DO[k].ten; b.onclick = (e) => { e.stopPropagation(); tuiChon = tuiChon === k ? null : k; veMo(); }; tuiEl.appendChild(b); }
+    st.tui = T; veMo();
+  }
+  function veMo() { const d = DO[tuiChon]; tuiMo.style.display = d ? '' : 'none'; if (d) tuiMo.innerHTML = `<b>${d.icon} ${d.ten}</b><br>${d.mo}`; }
+  addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) tuiEl.classList.toggle('dong'), tuiChon = null, veMo(); });
   const menu = el('div', 'phoMenu', ''); menu.className = 'panel hide';
   menu.innerHTML = `<h2>${data.ten}</h2><p class="ln">Đã xong ${xong.size}/${data.diem.length} việc</p><button class="big" id="phoTiep">Đi tiếp</button><button id="phoVe">Về menu</button><button id="phoXoa">Chơi lại phần phố (xoá tiến độ)</button>`;
   const pause = () => menu.classList.toggle('hide');
   $('phoTiep').onclick = pause; $('phoVe').onclick = () => { location.search = ''; };
-  $('phoXoa').onclick = () => { const l = docLuu(); delete l.pho; delete l.viec; delete l.do; ghiLuu(l); location.reload(); };
+  $('phoXoa').onclick = () => { const l = docLuu(); delete l.pho; delete l.viec; delete l.do; delete l.tui; ghiLuu(l); location.reload(); };
   const b7 = document.querySelector('#btns .b7'); if (b7) b7.innerHTML = 'Nói<br>Vào';
 
   // điều khiển
@@ -148,7 +159,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       const V = g.o.viec, mau = (n) => npcs.find((o) => o.a.name === n)?.a.color || (n === 'Phong' ? P.color : '#7a5232');
       const doc = async (ls) => { for (const [n, line, cu] of ls) await ui.say({ name: n, line, cu }, mau(n)); };
       if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = !o.da; }); }
-      else { await doc(V.sau); L.do = [...(L.do || []), ...(V.do || [])]; L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
+      else { await doc(V.sau); themDo(L, V.do); veTui(); L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
         if (!auto) setTimeout(() => location.replace(`?pho=${khoa}&tu=${g.o.id}`), 1800); }
       st.noi++; noiDang = false; return;
     }
@@ -167,6 +178,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const ray = new THREE.Ray(), tmp = new THREE.Vector3(), hv = new THREE.Vector3();
 
   const st = { pos: [0, 0], next: next?.id || null, gan: null, noi: 0, di: null, an: 0, cho: 0 };
+  veTui();
   window.__xh = { nha: () => boxes, keys, toi: () => next ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
   const camT = P.root.position.clone();

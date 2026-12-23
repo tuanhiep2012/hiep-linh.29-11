@@ -28,7 +28,7 @@ export default {
       truoc: [['Cô Hạnh', 'Hai đứa giúp cô một tay. Bảng tin khu trọ bị chúng nó dán chồng lên hết, sinh viên không đọc được giờ đóng cổng nữa.']],
       cho: [-0.1, 0.35, 0.8, 1.25, 1.7].map((x, i) => ({ x, z: 6.15, ten: 'Bóc giấy giải toả, dán thông báo', giu: 1.1, ve: { loai: 'giay', p: [x, i % 2 ? 1.3 : 1.62, 5.45], ry: 0 } })),
       sau: [['Cô Hạnh', 'Đây, cầm lấy. Ăn đường. Tìm được bạn thì đưa nó về đây, cô cho ở trọ… miễn là khu trọ còn.', 'đưa túi bánh mì']],
-      do: ['Bánh mì ×2'], goi: 'Nhận Bánh mì ×2 (đồ ăn – hồi máu ngoài trận)',
+      do: { banh_mi: 2 }, goi: 'Nhận Bánh mì ×2 (đồ ăn – hồi máu ngoài trận)',
     } },
     { id: 'bugi', ten: 'Chuẩn bị xe: thay bugi', o: 'tiệm sửa xe đầu ngõ', x: -5.0, z: -2.95, viec: {
       ten: 'Lau tủ kính cho tiệm sửa xe',
@@ -36,7 +36,7 @@ export default {
         ['Ông chủ tiệm sửa xe đầu ngõ', 'Bugi đen sì rồi. Cháu lau giúp chú cái tủ kính, chú thay cho cái bugi mới.'],
         ['Phong', 'Vâng, chú đưa giẻ đây cháu lau.']],
       cho: [-2.1, -1.7, -1.3].map((z) => ({ x: -3.1, z, ten: 'Lau kính tủ', giu: 1.6, ve: { loai: 'kinh', p: [-3.92, .78, z], ry: Math.PI / 2, s: [.38, .46] } })),
-      sau: [['Ông chủ tiệm sửa xe đầu ngõ', 'Bugi mới rồi đấy. Lần này đạp một phát là nổ.', 'lắp bugi vào con Wave']], do: ['Bugi'], goi: 'Nhận Bugi – chú chủ tiệm thay luôn vào con Wave',
+      sau: [['Ông chủ tiệm sửa xe đầu ngõ', 'Bugi mới rồi đấy. Lần này đạp một phát là nổ.', 'lắp bugi vào con Wave']], do: { bugi: 1 }, goi: 'Nhận Bugi – chú chủ tiệm thay luôn vào con Wave',
     } },
     { id: 'cuu-quan', ten: 'Tiếng hét trong hẻm sau chợ', o: 'hẻm sau chợ', x: 29.5, z: 9.9, mo: 'tran=cuu-quan' },
     { id: 'roi-pho', ten: 'Lên xe rời phố', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'canh=roi-pho' },
