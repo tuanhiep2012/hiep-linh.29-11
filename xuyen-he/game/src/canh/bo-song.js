@@ -59,8 +59,7 @@ export default {
 @can lanh 0.8
 > **Anh Lành:** …Chết tiệt.
 @cho 0.8
-@chu HẾT CHẶNG 1 · LÀNG BẾN ĐÒ
-@cho 2.4
+@cho 1
 @toi 1.4
 `,
 };

@@ -131,6 +131,7 @@ export async function playScene(data, { auto = false } = {}) {
       cam.follow = null; const p0 = cam.p.clone(), l0 = cam.l.clone(); return tween(num(d), (k) => { const e = ease(k); cam.p.lerpVectors(p0, p1, e); cam.l.lerpVectors(l0, l1, e); });
     },
     cho: ([d]) => tween(num(d), () => {}),   // @cho <giây>
+    mau: ([m]) => { renderer.domElement.style.filter = m === 'vang' ? 'sepia(.75) saturate(1.2) brightness(1.05)' : ''; },   // @mau vang|thuong : ảnh ngả vàng (hồi tưởng)
     do: (a) => { const L = docLuu(); L.tui ??= {}; for (let i = 0; i < a.length; i += 2) L.tui[a[i]] = (L.tui[a[i]] || 0) + (+a[i + 1] || 1); luu(L); },   // @do <khoá> <số> … : thêm đồ vào túi (DO trong luu.js)
     chu: (a) => { const el = $('cTitle'); el.textContent = a.join(' '); el.classList.add('on'); },   // @chu <chữ lớn giữa màn>
     toi: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = k; }),   // @toi [giây] – tối dần
@@ -223,7 +224,7 @@ export async function playScene(data, { auto = false } = {}) {
       if (s.chon) {   // bỏ qua cảnh ở chỗ chọn → lấy lựa chọn 1
         const k = await chonUI.ask(s.chon.map((o) => o.text)); if (st.skipped && k < 0) return; const o = s.chon[Math.max(0, k)];
         st.chon.push(k); s.daGhi = 1; ghiLuu(o);
-        const P = actors.phong; noiVoi(P); await ui.say({ id: 'phong', name: P?.name || 'Phong', line: o.text }, P?.color || '#c8141d');
+        const P = actors.phong; if (!/^\(/.test(o.text)) { noiVoi(P); await ui.say({ id: 'phong', name: P?.name || 'Phong', line: o.text }, P?.color || '#c8141d'); }   // lựa chọn viết trong ngoặc = hành động, Phong không nói
         await run(o.steps); continue;
       }
       if (s.talk) { const a = actors[s.talk.id]; noiVoi(a); if (a && s.talk.cu && /cười/.test(s.talk.cu) && a.pose === 'dung') a.pose = 'cuoi'; await ui.say(s.talk, a?.color || '#5a5048'); if (a && a.pose === 'cuoi') a.pose = 'dung'; continue; }

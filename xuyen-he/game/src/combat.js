@@ -91,7 +91,7 @@ export function combatAPI(G) {
         const dx = f.pos.x - s.x, dz = f.pos.z - s.z, ox = s.hw + .3 - Math.abs(dx), oz = s.hd + .3 - Math.abs(dz);
         if (ox > 0 && oz > 0) {
           if (ox < oz) f.pos.x += Math.sign(dx) * ox; else f.pos.z += Math.sign(dz) * oz;
-          if (sp > 2.6 && f.kbBy && (f.state === 'hit' || f.state === 'down' || f.state === 'thrown')) G.splat(f, s);
+          if ((sp > 2.6 || (s.xm && f.trum && sp > 1.1)) && f.kbBy && (f.state === 'hit' || f.state === 'down' || f.state === 'thrown')) G.splat(f, s);   // trùm nặng: đẩy nhẹ vào chồng bao cũng đổ
         }
       }
       const lim = (v, m) => Math.max(-m, Math.min(m, v)), x0 = f.pos.x, z0 = f.pos.z;
@@ -104,7 +104,10 @@ export function combatAPI(G) {
       const c = Math.max(1, Math.round((f.kbBase || 8) * .5)); if (f.hp > 0) { f.hp -= c; G.pop(f, c + ' VA!', 'crit'); }
       if (f.hp <= 0) { f.hp = 0; f.set('down'); f.downDur = 1.6; if (f.state !== 'out') G.ko(a, f); }
       else { f.set('down'); f.downDur = 2; }
-      if (s?.sap && !s.sap.do) G.sapDo(s, a); else if (s?.o) G.wobble(s.o);
+      if (s?.xm && f.trum && !s.xmDo && f.hp > 0) {   // chồng bao xi măng đổ đè trùm: mất thêm 12% máu, nằm 3 giây
+        s.xmDo = 1; const d = Math.round(f.maxhp * .12); f.hp = Math.max(1, f.hp - d); G.pop(f, d + ' BAO ĐÈ!', 'crit'); f.downDur = 3;
+        if (s.o) { s.o.scale.y = .45; s.o.position.y *= .45; s.o.rotation.z = .25; } G.stats.baoDe = (G.stats.baoDe || 0) + 1; G.sfx('crash');
+      } else if (s?.sap && !s.sap.do) G.sapDo(s, a); else if (s?.o) G.wobble(s.o);
       G.sfx('wall'); G.shake(.25);
     },
     // sạp chợ đổ: mái sập nghiêng, hàng văng ra; người đứng sát bị đè ngã

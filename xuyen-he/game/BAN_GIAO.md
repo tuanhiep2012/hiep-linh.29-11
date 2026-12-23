@@ -149,4 +149,7 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - Trận `cai-luc`: `TIERS.cailuc.pha2 = { linh, noi, bao }` – còn ≤ 50% máu: hô, gọi thêm lính, cứ `bao` giây quăng bao xi măng (vòng đỏ 1,2 giây) vào chỗ Phong; `T.pha2Noi = [ai, câu]` câu phụ sau 2,8 giây. Thoại có thể dùng khoá bậc địch làm người nói (`cailuc`).
   - Địch `heavy` (đội trưởng, Ba Sẹo, Tèo, Cai Lực) là `f.trum`: giáp đòn nhẹ, không túm được, thanh máu trùm.
   - Cảnh: lệnh mới `@do <khoá> <số> …` thêm đồ vào túi (ong-bay: `do_nghe`, `bugi`, `sam`; bo-song: `nap_ong_kinh`, `anh_so_cham_cong`).
+- **Kết chặng** (điểm `cam-trai` → `cuoc-goi` (tudong) → `roi-lang`): bộ cảnh mới `van_phong` (văn phòng đêm, cửa kính ở z = −3); `lang_ben_do` có `@bo lua x,z` (lửa trại) / `@bo lua tat`. Lệnh cảnh mới `@mau vang|thuong` (ảnh ngả vàng cho hồi tưởng). Lựa chọn trong cảnh viết trong ngoặc `"(ngồi cạnh Khải)"` = hành động, Phong không nói câu đó.
+- Túi đồ: `xoi` (Xôi Bà Sáu – phím H khi hết bánh mì, cả đoàn trừ bạn gục hồi 25%), `can_xang`.
+- Chồng bao xi măng (`VAT.xi_mang` có `xm`): trùm (`f.trum`) bị đánh văng vào (tốc ≥ 1,1) → bao đổ đè: −12% máu, nằm 3 giây, mỗi chồng 1 lần.
 

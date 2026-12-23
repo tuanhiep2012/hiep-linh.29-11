@@ -3,7 +3,7 @@
 export default {
   ten: 'Lều công ty – bãi bồi',
   phu: 'Trùm vùng: Cai Lực',
-  moTa: 'Ba lều bạt xanh của công ty. <b>Ba Sẹo</b> và mười tên chặn ngoài, rồi <b>Cai Lực</b> – cai công trường hai mươi năm, đấm nặng. Còn nửa máu hắn gọi thêm người và <b>quăng bao xi măng</b>: thấy vòng đỏ dưới chân thì chạy ra.',
+  moTa: 'Ba lều bạt xanh của công ty. <b>Ba Sẹo</b> và mười tên chặn ngoài, rồi <b>Cai Lực</b> – cai công trường hai mươi năm, đấm nặng. Còn nửa máu hắn gọi thêm người và <b>quăng bao xi măng</b>: thấy vòng đỏ dưới chân thì chạy ra. Mẹo: <b>đá nặng</b> đẩy hắn vào <b>chồng bao xi măng</b> – bao đổ đè, hắn nằm 3 giây.',
   san: { w: 34, d: 24, nen: 'cat', troi: 'chieu', tuong: 'tre' },
   vat: [
     ['leu', 11, -7], ['leu', 13, 0, 1.571], ['leu', 11, 7], ['xi_mang', 5, -9.5], ['xi_mang', 5, 9.5], ['xi_mang', -4, -9.6],

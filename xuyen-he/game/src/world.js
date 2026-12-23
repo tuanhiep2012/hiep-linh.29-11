@@ -30,7 +30,7 @@ let kiotN = 0;
 const VAT = {
   phuy: (s, x, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 10), M('#3a5a8a', .5)); o.position.set(x, .55, z); s.add(o); return { o, hw: .42, hd: .42 }; },
   phuy_do: (s, x, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 10), M('#8a3a2a', .5)); o.position.set(x, .55, z); s.add(o); return { o, hw: .42, hd: .42 }; },
-  xi_mang: (s, x, z) => ({ o: box(2.2, .9, 1.2, M('#cfc8bb'), x, .45, z, s), hw: 1.1, hd: .6 }),
+  xi_mang: (s, x, z) => ({ o: box(2.2, .9, 1.2, M('#cfc8bb'), x, .45, z, s), hw: 1.1, hd: .6 , xm: true}),
   thung_go: (s, x, z) => ({ o: box(1.2, 1, 1.2, M('#8a6a4a'), x, .5, z, s), hw: .6, hd: .6 }),
   cot_dien: (s, x, z) => {
     const o = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, 7, 8), M('#9a968e')); o.position.set(x, 3.5, z); s.add(o);
@@ -154,7 +154,7 @@ export function buildWorld(scene, T) {
 
   for (const [loai, x, z, ry] of T.vat) {
     const r = VAT[loai](scene, x, z, ry);
-    if (r.bang) props.push(r.bang); else if (!r.khong) solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o, sap: r.sap });
+    if (r.bang) props.push(r.bang); else if (!r.khong) solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o, sap: r.sap, xm: r.xm });
   }
 
   const L = TROI[S.troi] || TROI.chieu;

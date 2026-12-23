@@ -8,4 +8,7 @@ export const CANH = {
   'hung-cay': () => import('./hung-cay.js'),
   'ong-bay': () => import('./ong-bay.js'),
   'bo-song': () => import('./bo-song.js'),
+  'cam-trai': () => import('./cam-trai.js'),
+  'cuoc-goi': () => import('./cuoc-goi.js'),
+  'roi-lang': () => import('./roi-lang.js'),
 };

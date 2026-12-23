@@ -49,7 +49,8 @@
 - [x] **Làng Bến Đò – phần đầu**: bộ cảnh làng (chiều nắng, lúa chín, đình, quán chè, gốc gạo, bến sông, bãi bồi + lều Đất Vàng); cảnh Đến làng, 2.1 Gặp Khoa (nhập đoàn), 2.2 Quán chè Bà Sáu (lựa chọn); bản đồ đi bộ `?pho=ben-do` (Đường 1 xong tự sang); việc vặt xả bình xăng.
 - [x] **Làng Bến Đò – phần giữa**: cảnh Hùng kéo cày + trận chuồng trâu (Hùng nhập đoàn, Khoa vào trận đứng sau hiện dấu !), Đại + mini-game lùa vịt (Đại nhập đoàn, tài đỡ đòn thay Phong), nhiệm vụ phụ Giữ quán qua đêm (Ba Sẹo, Bà Sáu làm chứng với anh Lành khi QM ≥ 60).
 - [x] **Làng Bến Đò – phần cuối**: trận bãi bồi 5 vs 25 (Tèo vào trận đợt cuối, đòn quét Đò Ngang), học chiêu Đò Ngang (đỡ 3 cú; học xong đá nặng giữa đám đông = quét 180°), cảnh ông Bảy (đồ nghề, bugi, săm), trận trùm Cai Lực 2 pha (gọi thêm lính, quăng bao xi măng), cảnh bờ sông (nắp ống kính, anh Lành, ảnh sổ chấm công – bằng chứng 1/4, Ba Sẹo trốn).
-- [ ] Còn lại Chặng 1: CS phản diện 1 "Một cuộc gọi", 2.7 Đêm cắm trại bờ sông; đẩy Cai Lực vào chồng bao để đè (chưa làm).
+- [x] **Kết Chặng 1**: 2.7 Đêm cắm trại bờ sông (lửa trại, hồi tưởng lớp 11 ảnh ngả vàng, chọn ngồi cạnh 1 người TT +2), CS phản diện 1 "Một cuộc gọi" (bộ cảnh văn phòng mới), CS Rời Làng Bến Đò (Xôi Bà Sáu ×5 – cả đoàn hồi 25%, Can xăng); trận Cai Lực: đá nặng đẩy hắn vào chồng bao xi măng → bao đổ đè.
+- [ ] Chưa làm ở Chặng 1: lưu game / hồi máu ở lửa trại (game đang tự lưu), Đổi chiêu trong Nhật ký.
 - [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".
 - [ ] Hệ thống: Quý mến, bảng manh mối, sửa xe, đêm cắm trại, màn ra sân, chỉ số cuối trận.
 - [ ] Cắt cảnh: rời phố, đến làng, nhập đoàn ×4, phản diện 1, hồi tưởng 1 và 3, rời làng.

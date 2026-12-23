@@ -8,7 +8,7 @@ export default {
   troi: 'chieu',
   phong: [-39, 0, 90],
   thuTuong: [-10, 0, 0, 1],   // bot: đi thẳng xuống ruộng phải bị chặn ở mép đường
-  het: '<b>Hết Chặng 1 – Làng Bến Đò</b><br><i>Đường 2 lên Bản Mây: đợt sau</i>',
+  het: '<b>Hết Chặng 1 – Làng Bến Đò</b><br><i>Đường 2 lên Bản Mây: đợt sau. Đi dạo tuỳ thích</i>',
   // vùng đi được (x0, z0, x1, z1)
   dat: [
     [-42, -1.7, 25.4, 1.7],      // đường đất
@@ -89,6 +89,9 @@ export default {
     { id: 'ong-bay', ten: 'Tiệm sửa xe ông Bảy', o: 'tiệm sửa xe cuối xóm', x: -23.6, z: -2.4, mo: 'canh=ong-bay' },
     { id: 'cai-luc', ten: 'Lều công ty – Cai Lực', o: 'lều công ty giữa bãi bồi', x: 19.8, z: 21.2, mo: 'tran=cai-luc' },
     { id: 'bo-song', ten: 'Cột mốc bờ sông', o: 'cột mốc BẾN ĐÒ', x: 23.4, z: 1.0, mo: 'canh=bo-song' },
+    { id: 'cam-trai', ten: 'Đốt lửa trại bờ sông', o: 'bãi bồi sát sông', x: 22.4, z: 12.2, mo: 'canh=cam-trai' },
+    { id: 'cuoc-goi', ten: 'Một cuộc gọi', o: '', x: 22.4, z: 12.2, mo: 'canh=cuoc-goi', tudong: true },
+    { id: 'roi-lang', ten: 'Lên xe rời làng', o: 'bến đò', x: 17.4, z: 1.2, mo: 'canh=roi-lang' },
   ],
   // xe của Phong và Khải: ở bến khi vừa tới, ở gốc gạo sau khi chết máy
   dung: [

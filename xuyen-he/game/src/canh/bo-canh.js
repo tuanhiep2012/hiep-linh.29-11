@@ -294,7 +294,45 @@ export const BO = {
     seed = 11; const nha = dungLang(scene, o);
     const hemi = new THREE.HemisphereLight('#fff0d0', '#7a6a40', 1.2); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#ffd890', 2.2); sun.position.set(-30, 18, 20); scene.add(sun);
-    return { hemi, sun, nha };
+    // @bo lua x,z : đốt lửa trại (củi + ngọn lửa + đèn chập chờn) · @bo lua tat
+    let lua = null;
+    const datLua = (xz) => {
+      if (lua) { scene.remove(lua.g); lua = null; } if (!xz || xz === 'tat') return;
+      const [x, z] = xz.split(',').map(Number), g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+      for (let i = 0; i < 5; i++) { const c = box(.09, .09, .8, M('#5a3a22'), 0, .08, 0, g); c.rotation.y = i * 1.26; c.rotation.x = .35; }
+      for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; box(.18, .14, .18, M('#7a7a76'), Math.sin(a) * .5, .07, Math.cos(a) * .5, g); }
+      const ngon = []; for (const [r, h, c, y] of [[.28, .7, '#ff8a1c', .35], [.16, .5, '#ffd23a', .3]]) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .9 })); m.position.y = y; g.add(m); ngon.push(m); }
+      const den = new THREE.PointLight('#ffb070', 3.5, 8, 1.8); den.position.y = 1.1; g.add(den);
+      lua = { g, ngon, den }; const t0 = performance.now();
+      const nhay = () => { if (!lua || lua.g !== g) return; requestAnimationFrame(nhay); const t = (performance.now() - t0) / 1000; ngon.forEach((m, k) => { m.scale.set(1, .85 + Math.sin(t * (9 + k * 4)) * .15 + Math.sin(t * 23) * .05, 1); m.rotation.y = t * (2 + k); }); den.intensity = 3.3 + Math.sin(t * 13) * .6 + Math.sin(t * 31) * .3; };
+      nhay();
+    };
+    return { hemi, sun, nha, lua: datLua };
+  },
+  // văn phòng tầng cao trên phố, đêm: cửa kính lớn nhìn ra đèn thành phố, bàn gỗ, ghế da, đèn bàn. Cửa kính ở z = −3, bàn ở (0, −0.6)
+  van_phong(scene) {
+    seed = 5;
+    box(10, .1, 8, M('#3a2e28', .6), 0, -.05, 0, scene); box(10, 3.4, .1, M('#2a2a30'), 0, 1.7, 4, scene);
+    for (const sx of [-1, 1]) box(.1, 3.4, 8, M('#2e2e36'), sx * 5, 1.7, 0, scene);
+    box(10, .1, 8, M('#22222a'), 0, 3.4, 0, scene);
+    // cửa kính + thành phố đêm phía sau
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 384; const x = cv.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 0, 384); gr.addColorStop(0, '#0c1024'); gr.addColorStop(1, '#2a2440'); x.fillStyle = gr; x.fillRect(0, 0, 1024, 384);
+    for (let i = 0; i < 46; i++) { const w = 14 + rnd() * 40, h = 60 + rnd() * 240, bx = rnd() * 1024; x.fillStyle = ['#141828', '#1a1e30', '#10141f'][i % 3]; x.fillRect(bx, 384 - h, w, h);
+      for (let yy = 384 - h + 6; yy < 380; yy += 9) for (let xx = bx + 3; xx < bx + w - 3; xx += 7) if (rnd() < .3) { x.fillStyle = rnd() < .7 ? '#ffd890' : '#9ad0ff'; x.fillRect(xx, yy, 3, 4); } }
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    box(10, 3.3, .05, new THREE.MeshBasicMaterial({ map: tex }), 0, 1.7, -3.4, scene);
+    box(10, 3.3, .02, new THREE.MeshStandardMaterial({ color: '#8ab0d0', transparent: true, opacity: .12, roughness: .05, metalness: .5 }), 0, 1.7, -3.05, scene);
+    for (let i = -4; i <= 4; i += 2) box(.08, 3.3, .1, M('#1a1a1e'), i, 1.7, -3.05, scene);
+    // bàn, ghế, đèn bàn, điện thoại bàn, tủ hồ sơ
+    box(2.4, .08, 1.1, M('#5a3a22', .4), 0, .78, -.6, scene); for (const [a, b] of [[-1.1, -1.05], [1.1, -1.05], [-1.1, -.15], [1.1, -.15]]) box(.08, .78, .08, M('#3a2618'), a, .39, b, scene);
+    box(.7, .5, .6, M('#141218', .5), 0, .5, .3, scene); box(.7, .9, .12, M('#141218', .5), 0, 1.15, .6, scene);
+    const den = new THREE.PointLight('#ffcf8a', 14, 6, 1.5); den.position.set(-.8, 1.3, -.6); scene.add(den);
+    box(.1, .4, .1, M('#c9a23a', .3), -.8, 1, -.6, scene); box(.35, .2, .35, M('#ffe2a8'), -.8, 1.25, -.6, scene).material.emissive = new THREE.Color('#ffcf8a');
+    box(.8, .02, .5, M('#e8e4d8'), .4, .83, -.5, scene); box(1.2, 2.2, .5, M('#4a3a2e'), 3.8, 1.1, 1.8, scene);
+    const hemi = new THREE.HemisphereLight('#6a78a8', '#2a2028', .7); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#9ab0e0', .6); sun.position.set(2, 6, -8); scene.add(sun);
+    return { hemi, sun, nha: [] };
   },
 };
 

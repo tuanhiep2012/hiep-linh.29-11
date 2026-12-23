@@ -14,6 +14,8 @@ export function nutVePho(panel, xong = true) {
 
 /* ---------- túi đồ: xh_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */
 export const DO = {
+  xoi: { ten: 'Xôi Bà Sáu', icon: '🍙', mo: 'Bà Sáu dúi cho. Ăn trong trận (phím H / nút ăn, ăn bánh mì trước): chia cả đoàn, mỗi người hồi 25% máu.' },
+  can_xang: { ten: 'Can xăng', icon: '⛽', mo: 'Ông Bảy buộc lên xe ba gác của Hùng. Hết xăng giữa đường thì đổ.' },
   do_nghe: { ten: 'Bộ đồ nghề', icon: '🧰', mo: 'Ông Bảy cho. Cờ lê, tua vít, miếng vá săm – xe hỏng dọc đường tự sửa được.' },
   sam: { ten: 'Săm', icon: '⭕', mo: 'Săm dự phòng của ông Bảy. Thủng săm giữa đường thì thay luôn, khỏi dắt bộ.' },
   nap_ong_kinh: { ten: 'Nắp ống kính', icon: '🔘', mo: 'Rơi trong cỏ ở cột mốc bờ sông. Tùng dán chữ "T" lên nắp vì sợ lẫn với máy của câu lạc bộ.' },

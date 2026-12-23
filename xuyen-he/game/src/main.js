@@ -287,23 +287,26 @@ function dodge(f, d) {
   if (f.role === 'player' && G.fighters.some((o) => o.doiThu && (o.state === 'atk' && o.atkPhase !== 'rec' || o.hucBao > 0 || o.state === 'charge') && o.dist(f) < 3.5)) G.hdSu('ne'); f.dodgeDir = d.clone ? d.clone() : d; f.set('dodge'); f.invul = .25; f.dodgeCd = .6; f.face = Math.atan2(d.x, d.z); }
 
 /* ---------- bánh mì trong túi (xh_luu.tui.banh_mi): phím H / nút 🥖 – đứng ăn 1 giây, hồi 40% máu ---------- */
+// xôi Bà Sáu (tui.xoi): cùng phím H khi hết bánh mì – chia cả đoàn (trừ bạn đang gục), mỗi người hồi 25%
+const monAn = () => (tui().banh_mi > 0 ? 'banh_mi' : tui().xoi > 0 ? 'xoi' : null);
 function veBanh() {
-  const n = tui().banh_mi || 0; let e = $('anBanh');
+  const T = tui(), b = T.banh_mi || 0, x = T.xoi || 0; let e = $('anBanh');
   if (!e) { e = document.createElement('div'); e.id = 'anBanh'; $('me').appendChild(e); }
-  e.textContent = n ? `🥖 ×${n} · H: ăn` : ''; $('bAn')?.classList.toggle('hide', !n);
+  e.textContent = b || x ? [b && `🥖 ×${b}`, x && `🍙 ×${x}`].filter(Boolean).join(' ') + ' · H: ăn' : ''; const n = $('bAn'); if (n) { n.classList.toggle('hide', !(b || x)); n.textContent = b ? '🥖' : '🍙'; }
 }
 function anBanh(P) {
   if (G.state !== 'play' || P.hp <= 0 || P.anT > 0 || !P.free) return;
-  if (!(tui().banh_mi > 0)) return;
-  if (P.hp >= P.maxhp) { ui.banner('CÒN NO, ĐỂ DÀNH', '#f2ede0'); return; }
-  P.set('idle'); P.anT = 1; ui.banner('🥖 ĂN BÁNH MÌ…', '#ffcf4a');
+  const mon = monAn(); if (!mon) return;
+  if (mon === 'banh_mi' ? P.hp >= P.maxhp : [P, ...G.mates].every((m) => m.hp >= m.maxhp)) { ui.banner('CÒN NO, ĐỂ DÀNH', '#f2ede0'); return; }
+  P.set('idle'); P.anT = 1; P.anMon = mon; ui.banner(mon === 'xoi' ? '🍙 CHIA XÔI BÀ SÁU…' : '🥖 ĂN BÁNH MÌ…', '#ffcf4a');
 }
 function playerTick(P, dt) {
   if (P.hp <= 0) return;
   if (P.anT > 0) {   // đang ăn bánh mì: đứng yên; bị đánh trúng thì bỏ dở (không mất bánh)
     if (!P.free) { P.anT = 0; ui.banner('BỊ CẮT NGANG BỮA ĂN!', '#ff6a5a'); return; }
     P.vel?.set?.(0, 0, 0); if ((P.anT -= dt) > 0) return;
-    if (dungDo('banh_mi')) { P.hp = Math.min(P.maxhp, P.hp + P.maxhp * .4); ui.banner('🥖 +40% MÁU', '#6fbf6a'); G.stats.anBanh = (G.stats.anBanh || 0) + 1; }
+    if (P.anMon === 'xoi' && dungDo('xoi')) { for (const m of [P, ...G.mates.filter((o) => !o.guc)]) m.hp = Math.min(m.maxhp, m.hp + m.maxhp * .25); ui.banner('🍙 CẢ ĐOÀN +25% MÁU', '#6fbf6a'); G.stats.anXoi = (G.stats.anXoi || 0) + 1; }
+    else if (P.anMon !== 'xoi' && dungDo('banh_mi')) { P.hp = Math.min(P.maxhp, P.hp + P.maxhp * .4); ui.banner('🥖 +40% MÁU', '#6fbf6a'); G.stats.anBanh = (G.stats.anBanh || 0) + 1; }
     veBanh(); return;
   }
   const d = readDir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
