@@ -41,7 +41,8 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     if (noBot) { console.log(`✓ ${id}: dữ liệu ổn · ${T.dot.length ? `${T.dot.length} đợt, ${tong} lính` : `tay đôi ${T.doiThu.map((d) => d[0]).join(', ')}`}${T.huongDan ? ` · ${T.huongDan.length} bước dạy` : ''}`); continue; }
     const { runBot } = require('./bot.cjs');
     const r = await runBot({ tran: id }), F = r.final, c = r.checks, miss = Object.keys(c).filter((k) => !c[k]);
-    const ok = !r.errs.length && F.state === 'end' && F.enemies.alive === 0 && !miss.length;
+    const hocXong = T.huongDan?.at(-1)?.xong;   // trận học chiêu: thắng bằng làm đủ bước, không cần hạ
+    const ok = !r.errs.length && F.state === 'end' && (F.enemies.alive === 0 || hocXong) && !miss.length;
     const tongDich = tong + (T.doiThu?.length || 0);
     console.log(`${ok ? '✓' : '✗'} ${id}: hạ ${F.enemies.total - F.enemies.alive}/${tongDich} · ${F.time}s trong game · ${r.secs}s chạy · lỗi ${r.errs.length}` + (miss.length ? ` · chưa thử được: ${miss.join(', ')}` : ''));
     if (r.errs.length) console.log('  ' + r.errs.slice(0, 3).join('\n  '));
