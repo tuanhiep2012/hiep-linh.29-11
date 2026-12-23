@@ -46,7 +46,8 @@
 - [x] **Thoại trước/sau trận ngay trên sân** (tỉ thí Khải, Hàng của Quân) + lựa chọn lưu số Quân (cờ `so_quan`).
 - [x] **Túi đồ**: dải ô trên phố; bánh mì ăn trong trận (H, hồi 40%); có bugi thì Wave nổ ngay ở cảnh Rời phố.
 - [ ] Đường 1 (sự cố, quán nước đầu cầu, trò chuyện Phong – Khải).
-- [ ] Bản đồ Làng Bến Đò; Khoa, Hùng, Đại nhập đoàn; Tèo, Bà Sáu, Ông Bảy, anh Lành.
+- [x] **Làng Bến Đò – phần đầu**: bộ cảnh làng (chiều nắng, lúa chín, đình, quán chè, gốc gạo, bến sông, bãi bồi + lều Đất Vàng); cảnh Đến làng, 2.1 Gặp Khoa (nhập đoàn), 2.2 Quán chè Bà Sáu (lựa chọn); bản đồ đi bộ `?pho=ben-do` (Đường 1 xong tự sang); việc vặt xả bình xăng.
+- [ ] Làng Bến Đò – phần sau: Hùng, Đại nhập đoàn; Tèo, Ông Bảy, anh Lành; Khoa vào trận (đứng sau, hiện dấu !).
 - [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".
 - [ ] Hệ thống: Quý mến, bảng manh mối, sửa xe, đêm cắm trại, màn ra sân, chỉ số cuối trận.
 - [ ] Cắt cảnh: rời phố, đến làng, nhập đoàn ×4, phản diện 1, hồi tưởng 1 và 3, rời làng.

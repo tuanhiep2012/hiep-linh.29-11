@@ -21,7 +21,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   // bot: tiến về địch gần nhất, đấm/đá xen kẽ
   for (let i = 0; i < 900; i++) {
     const s = await snap(); lastI = i; if (s.state === 'end') break;
-    const act = await pg.evaluate(({ i }) => {
+    const act = await pg.evaluate(({ i, daNem }) => {
       const G = __xh.G, P = G.phong, K = __xh.keys;
       const en = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0 && f.up).sort((a, b) => (b.omHang ? 99 : 0) - (a.omHang ? 99 : 0) + P.dist(a) - P.dist(b));   // đuổi tên ôm hàng trước
       const e = en[0]; K.ax = 0; K.az = 0; if (!e) return 'wait';
@@ -36,12 +36,13 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
       }
       if (d > 1.3) { K.ax = (e.pos.x - P.pos.x) / d; K.az = (e.pos.z - P.pos.z) / d; K.run = d > 4; return 'move'; }
       const r = i % 9;
-      if (r === 4 && e.tier !== 'truong') return 'grab';
+      if ((r === 4 || !daNem) && e.tier !== 'truong') return 'grab';   // chưa túm được lần nào thì thử dày hơn (trận ít địch)
       if (r % 3 === 2) { K.down('KeyK'); K.up('KeyK'); return 'K'; }
       K.down('KeyJ'); K.up('KeyJ'); return 'J';
-    }, { i });
+    }, { i, daNem: didThrow });
     if (act === 'grab') {
-      await pg.evaluate(() => __xh.keys.down('KeyJ')); await pg.waitForTimeout(750);   // máy chậm: giờ game chạy chậm hơn giờ thật await pg.evaluate(() => __xh.keys.up('KeyJ'));
+      await pg.evaluate(() => __xh.keys.down('KeyJ'));   // giữ J tới khi túm được (≤ 1,5 s; bị đánh trúng thì chờ hết choáng)
+      for (let w = 0; w < 15; w++) { await pg.waitForTimeout(100); if (w >= 6 && await pg.evaluate(() => __xh.G.phong.state === 'grab')) break; } await pg.evaluate(() => __xh.keys.up('KeyJ'));
       const g = await pg.evaluate(() => __xh.G.phong.state);
       if (g === 'grab') { await pg.evaluate(() => { __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); __xh.keys.down('KeyJ'); __xh.keys.up('KeyJ'); }); didThrow = true; }
     }

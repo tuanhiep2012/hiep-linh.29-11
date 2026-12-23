@@ -129,3 +129,8 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Phố: dải ô góc phải (`#phoTui`), bấm ô xem mô tả, phím I mở/đóng.
 - Trận: phím H / nút 🥖 (`#bAn`, chỉ hiện khi có bánh) – đứng ăn 1 giây, hồi 40% máu; bị đánh trúng thì bỏ dở, không mất bánh.
 - Cảnh: dòng kịch bản bắt đầu `?khoá ` chỉ chạy khi có đồ / cờ đó, `?!khoá ` khi không có (vd. `?!bugi @no wave tit` ở roi-pho).
+
+## Làng Bến Đò (chặng 1)
+- Bộ cảnh `lang_ben_do` (bo-canh.js): đường đất dọc x ở z = 0, lõi làng phía bắc (đình, quán chè Bà Sáu, tiệm ông Bảy, nhà ông ngoại Khoa + kho thóc), gốc gạo (−32.8, 3.6), đồng lúa phía nam, bãi bồi + lều Đất Vàng (x 12–26, z 9–34), sông x > 26, cột mốc "BẾN ĐÒ" (24.6, 2.2).
+- Cảnh: `den-lang`, `gap-khoa` (Khoa nhập đoàn), `ba-sau` (lựa chọn 3 câu). Bản đồ đi bộ `?pho=ben-do`.
+- Bản đồ đi bộ thêm: điểm `tudong` (vào bản đồ là chạy ngay), `sang: '<khoá phố>'` (xong điểm thì về bản đồ khác: Đường 1 → ben-do), `dung` (xe/đồ dựng theo cờ `khi`/`den`), `het` (chữ khi xong hết điểm), `xe: [[mẫu, z, hướng ±1]]` + `xeX`, `xeV`, `thuTuong` (bot thử tường). Việc vặt có thêm loại `bao` (bao thóc → chỗ xếp `den`) và `xa` (vũng xăng loang).

@@ -2,4 +2,7 @@
 export const CANH = {
   'roi-pho': () => import('./roi-pho.js'),
   'tra-da': () => import('./tra-da.js'),
+  'den-lang': () => import('./den-lang.js'),
+  'gap-khoa': () => import('./gap-khoa.js'),
+  'ba-sau': () => import('./ba-sau.js'),
 };

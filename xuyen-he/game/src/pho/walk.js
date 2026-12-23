@@ -40,11 +40,13 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     let noi = n.noi; for (const [k, v] of Object.entries(n.sau || {})) if (coDiem(k)) noi = v;
     npcs.push({ a, n, noi, k: 0, h0: a.root.rotation.y });
   }
+  // đồ dựng theo cốt truyện: dung: [{ loai, x, z, h, khi, den }] (vd. xe của Phong dựng ở chỗ vừa chết máy)
+  for (const o of data.dung || []) { if (o.den && coDiem(o.den)) continue; if (o.khi && !coDiem(o.khi)) continue; const b = buildProp(o.loai); b.g.position.set(o.x, 0, o.z); b.g.rotation.y = (o.h || 0) * Math.PI / 180; scene.add(b.g); }
   // người qua lại + xe máy
   const qua = data.qua.map((path, i) => { const a = new Actor('qua' + i, { n: 'Người qua đường', look: danLook(i + 3) }, scene); a.root.position.set(path[0][0], 0, path[0][1]); a.walk = 1; return { a, path, i: 1, dir: 1, v: .9 + (i % 3) * .2 }; });
   const xe = data.xe.map(([loai, z], i) => {
     const b = buildProp(loai); scene.add(b.g); const r = new Actor('xe' + i, { n: 'Người đi xe', look: danLook(i + 7) }, scene); b.g.add(r.root); r.root.position.set(0, .2, -.26); r.pose = 'lai';
-    const dir = z > -7 ? 1 : -1; b.g.position.set(-30 + i * 16, 0, z); b.g.rotation.y = dir * Math.PI / 2; return { g: b.g, r, dir, v: 6 + i * .8 };
+    const hz = data.xe[i][2] ?? (z > -7 ? 1 : -1), [x0, x1] = data.xeX || [-32, 34]; b.g.position.set(x0 + (i * 16) % (x1 - x0), 0, z); b.g.rotation.y = hz * Math.PI / 2; return { g: b.g, r, dir: hz, v: (data.xeV || 6) + i * .8, x0, x1 };
   });
 
   // điểm: vòng sáng (điểm tiếp theo), vòng mờ (đã xong, vào lại được), còn lại ẩn
@@ -68,6 +70,16 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const conCho = () => cho.filter((o) => o.d === vd && !o.da);
   function veCho(v) {   // vật của 1 chỗ; trả hàm vẽ theo tiến độ k (0 → 1)
     const g = new THREE.Group(); g.position.set(...v.p); g.rotation.y = v.ry || 0; scene.add(g);
+    const MS = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, ...o });
+    if (v.loai === 'bao') {   // bao thóc: nhấc dần lên, xong thì hiện ở chỗ xếp (v.den)
+      const bao = new THREE.Mesh(new THREE.BoxGeometry(.52, .36, .34), MS('#c8b080')); bao.position.y = .18; g.add(bao);
+      const den = new THREE.Mesh(new THREE.BoxGeometry(.52, .36, .34), MS('#c8b080')); den.position.set(...v.den); den.rotation.y = v.ry || 0; scene.add(den);
+      return (k) => { bao.visible = k < 1; bao.position.y = .18 + k * .45; bao.rotation.z = k * .3; den.visible = k >= 1; };
+    }
+    if (v.loai === 'xa') {    // xả bình xăng: vũng xăng lẫn nước loang dần dưới xe
+      const vung = new THREE.Mesh(new THREE.CircleGeometry(.55, 16), MS('#8a7a3a', { transparent: true, opacity: .65, roughness: .2, depthWrite: false })); vung.rotation.x = -Math.PI / 2; g.add(vung);
+      return (k) => { vung.visible = k > 0; vung.scale.setScalar(.15 + .85 * k); };
+    }
     if (v.loai === 'giay') {
       const giay = new THREE.Mesh(new THREE.PlaneGeometry(.36, .48), new THREE.MeshStandardMaterial({ color: '#f2ede0', side: THREE.DoubleSide })); g.add(giay);
       const soc = new THREE.Mesh(new THREE.PlaneGeometry(.32, .07), new THREE.MeshBasicMaterial({ color: '#c8141d' })); soc.position.set(0, .16, .004); g.add(soc);
@@ -85,7 +97,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const hud = el('div', 'phoHud', '');
   const viec = el('div', 'phoViec', '', hud), goi = el('div', 'phoGoi', '', hud);
   const capNhat = () => {
-    if (!next) { viec.innerHTML = '<b>Xong phần phố</b><br><i>Đi dạo tuỳ thích</i>'; return; }
+    if (!next) { viec.innerHTML = data.het || '<b>Xong phần phố</b><br><i>Đi dạo tuỳ thích</i>'; return; }
     const n = vd?.viec.cho.length, con = vs ? conCho().length : 0;
     viec.innerHTML = vs?.nhan ? (con ? `<b>Việc tiếp</b> ${vd.viec.ten} (${n - con}/${n})<br><i>giữ E ở chỗ sáng xanh</i> · <span id="phoM"></span>` : `<b>Việc tiếp</b> Báo xong: ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`) : `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`;
   };
@@ -153,7 +165,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   async function act() {
     if (noiDang || !menu.classList.contains('hide')) return; const g = gan(); if (!g) return;
     if (g.loai === 'cho') { giu = g.o; P.pose = 'vay'; return; }
-    if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${khoa}`; return; }
+    if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
     if (g.loai === 'diem') {   // việc vặt: nhận hoặc báo xong
       const V = g.o.viec, mau = (n) => npcs.find((o) => o.a.name === n)?.a.color || (n === 'Phong' ? P.color : '#7a5232');
@@ -178,6 +190,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const ray = new THREE.Ray(), tmp = new THREE.Vector3(), hv = new THREE.Vector3();
 
   const st = { pos: [0, 0], next: next?.id || null, gan: null, noi: 0, di: null, an: 0, cho: 0 };
+  // điểm tự mở (tudong): vừa vào bản đồ là chạy luôn (vd. cắt cảnh đến làng)
+  if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => location.replace(`?${next.mo}&ve=pho&diem=${next.id}&pho=${khoa}`), 400); }
   veTui();
   window.__xh = { nha: () => boxes, keys, toi: () => next ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
@@ -209,7 +223,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     }
     // xe máy: chạy vòng, gần Phong thì bấm còi + đẩy Phong sang bên
     for (const o of xe) {
-      o.g.position.x += o.dir * o.v * dt; if (o.g.position.x > 34) o.g.position.x = -32; if (o.g.position.x < -32) o.g.position.x = 34; o.g.position.y = Math.sin(now * .03) * .008; o.r.update(dt);
+      o.g.position.x += o.dir * o.v * dt; if (o.g.position.x > o.x1) o.g.position.x = o.x0; if (o.g.position.x < o.x0) o.g.position.x = o.x1; o.g.position.y = Math.sin(now * .03) * .008; o.r.update(dt);
       const dxp = p.x - o.g.position.x, dzp = p.z - o.g.position.z;
       if (Math.abs(dxp) < 1.1 && Math.abs(dzp) < .7) { const nz = o.g.position.z + Math.sign(dzp || 1) * .72; if (thoang(p.x, nz)) p.z = nz; if (!o.coi || now - o.coi > 1500) { o.coi = now; bao('Bíp bíp!'); } }
     }

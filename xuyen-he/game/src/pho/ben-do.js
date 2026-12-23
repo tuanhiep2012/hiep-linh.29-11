@@ -1,0 +1,71 @@
+/* 🚶 Làng Bến Đò – bản đồ đi bộ (chặng 1). Toạ độ như bộ cảnh lang_ben_do (src/canh/bo-canh.js):
+   đường đất dọc x ở z = 0 (vào từ tây x ≈ −42, bến sông x ≈ 25), lõi làng phía bắc (z âm), đồng lúa phía nam, bãi bồi x 12–26, z 9–34.
+   Thứ tự: cắt cảnh đến làng (tự chạy) → gốc gạo gặp Khoa → việc vặt xả bình xăng → quán chè Bà Sáu. Phần sau (Hùng, Đại, Tèo…) làm tiếp. */
+const LANG = (o) => ({ h: 1.0, w: 1.0, skin: '#b8804a', hair: '#2a2a2e', hs: 'short', top: '#6f8f5a', topT: 'shirt', pants: '#3a3a40', shoes: '#5a5048', acc: [], layer: [], ...o });
+export default {
+  ten: 'Làng Bến Đò',
+  bo: 'lang_ben_do',
+  troi: 'chieu',
+  phong: [-39, 0, 90],
+  thuTuong: [-10, 0, 0, 1],   // bot: đi thẳng xuống ruộng phải bị chặn ở mép đường
+  het: '<b>Còn tiếp</b><br><i>Hùng, Đại, Tèo… đợt sau</i>',
+  // vùng đi được (x0, z0, x1, z1)
+  dat: [
+    [-42, -1.7, 25.4, 1.7],      // đường đất
+    [25, -0.8, 29.4, 0.8],       // cầu bến đò
+    [-41, -6.6, -29.6, -1.5],    // sân nhà ông ngoại Khoa
+    [-27, -5.0, -21, -1.5],      // trước tiệm ông Bảy
+    [-18, -5.9, -2.4, -1.5],     // sân đình + quán chè Bà Sáu
+    [-36, 1.5, -29.6, 6],        // bãi cỏ gốc gạo
+    [9.8, 1.5, 12.6, 9.6],       // lối đất ra bãi bồi
+    [12, 9, 26, 34],             // bãi bồi
+  ],
+  chan: [
+    [-32.8, 3.6, .75], [-31.6, 2.3, .3], [-31.6, -6, 1.2],                 // gốc gạo, rễ, đống rơm
+    [-25.8, -4.8, .15], [-22.2, -4.8, .15], [-22.7, -5.7, .45],             // cột + lốp tiệm ông Bảy
+    [-7, -4.5, .12], [-4, -4.5, .12], [-7, -2.3, .12], [-4, -2.3, .12], [-4.3, -5.6, .35],   // cột quán, chum
+    [-20, -2.4, .2], [-2, -2.4, .2], [14, -2.4, .2],                        // cột điện
+    [17.5, 19, 1.4], [22, 23.5, 1.4], [15.2, 16.5, .5], [24, 27, .5],       // lều, băng rôn công ty
+  ],
+  chanHop: [[-39.8, -6.9, -37.4, -4.7], [-6.7, -3.55, -4.9, -2.65], [-6.6, -2.3, -5.0, -2.0], [-17.3, -11.2, -8.3, -5.75]],   // kho thóc, chõng, ghế băng, nền đình
+  diem: [
+    { id: 'den-lang', ten: 'Đến Làng Bến Đò', o: 'bến sông', x: 23.4, z: 0.4, mo: 'canh=den-lang', tudong: 1 },
+    { id: 'gap-khoa', ten: 'Gốc gạo đầu làng', o: 'gốc gạo đầu làng (phía tây)', x: -30.6, z: 0.9, mo: 'canh=gap-khoa' },
+    { id: 'xa-xang', ten: 'Sửa con Wave: xả bình xăng', o: 'Khoa ở gốc gạo', x: -31.4, z: -0.6, viec: {
+      ten: 'Xả bình xăng, khuân thóc đổi can xăng mới',
+      truoc: [['Khoa', 'Nhà ông ngoại tớ ngay sau lưng đây, trong kho có can xăng mới. Cậu khuân giúp tớ ba bao thóc vào kho, tớ đổi can xăng cho.'],
+        ['Phong', 'Được. Xả bình trước đã.']],
+      cho: [
+        { x: -30.6, z: -0.5, ten: 'Xả bình xăng có nước', giu: 2.2, ve: { loai: 'xa', p: [-30.6, .04, 0.3] } },
+        ...[[-33.4, -4.4], [-34.4, -4.0], [-35.4, -4.5]].map(([x, z], i) => ({ x, z: z + .65, ten: 'Khuân bao thóc vào kho', giu: 1.3, ve: { loai: 'bao', p: [x, 0, z], den: [-37.2, .18 + i * .36, -5.4] } })),
+      ],
+      sau: [['Khoa', 'Can xăng đây. Xăng mới, can mới, không có giọt nước nào.', 'đưa can xăng'],
+        ['Phong', 'Đổ vào rồi. Đạp thử nhé.'],
+        ['Khải', 'Một phát nổ luôn. Có thằng đọc sách đi cùng cũng được việc.']],
+      goi: 'Đổ xăng mới – con Wave nổ máy',
+    } },
+    { id: 'ba-sau', ten: 'Quán nước chè Bà Sáu', o: 'quán chè đầu đình', x: -5.6, z: -1.3, mo: 'canh=ba-sau' },
+  ],
+  // xe của Phong và Khải: ở bến khi vừa tới, ở gốc gạo sau khi chết máy
+  dung: [
+    { loai: 'wave', x: 21.4, z: 0.6, h: 90, den: 'gap-khoa' }, { loai: 'dream', x: 19.8, z: -0.7, h: 90, den: 'gap-khoa' },
+    { loai: 'wave', x: -30.6, z: 0.5, h: 270, khi: 'gap-khoa' }, { loai: 'dream', x: -29.2, z: -0.5, h: 270, khi: 'gap-khoa' },
+  ],
+  phu: {
+    bacnong: { n: 'Bác nông dân', look: LANG({ skin: '#a8703f', top: '#4f6b8a', acc: ['nonla'], old: 1 }) },
+    chicay: { n: 'Chị đi cấy về', look: LANG({ skin: '#c98f5a', hs: 'bun', top: '#c87a3a', pants: '#2a2a2e', acc: ['nonla'] }) },
+  },
+  nguoi: [
+    { id: 'khai', x: 21.2, z: -1.4, h: 270, khi: 'den-lang', den: 'gap-khoa', noi: ['Còn kia là ai thì khỏi đoán.', 'Vậy là nó đứng đúng chỗ này. Chín ngày trước.'] },
+    { id: 'khai', x: -28.6, z: -1.2, h: 250, khi: 'gap-khoa', noi: ['Ba phát chưa đủ, giờ đòi bốn.'], sau: { 'xa-xang': ['Một phát nổ luôn. Có thằng đọc sách đi cùng cũng được việc.'] } },
+    { id: 'khoa', x: -31.9, z: -1.1, h: 160, khi: 'gap-khoa', noi: ['Can để lâu trong kho thì đọng nước. Hiểu rồi. Xả bình đi rồi đổ xăng mới.'], sau: { 'xa-xang': ['Nhưng Bà Sáu đầu đình thì biết hết mọi chuyện. Cả chuyện nhà tớ có mấy con gà.'] } },
+    { id: 'basau', x: -7.0, z: -3.6, h: 110, noi: ['Uống chè không cháu?', 'Ông Bảy thợ xe ở cuối xóm, xe hỏng thì ra đấy.', 'Thằng Hùng nhà bên kéo cày thay trâu đấy, khổ thân nó.'] },
+    { id: 'ongbay', x: -24, z: -4.4, h: 0, noi: ['Xe kêu thì mang ra.', 'Thằng Hùng vặn ngược ốc lần nữa là ông cho nghỉ việc.'] },
+    { id: 'bacnong', x: 11.2, z: 3.4, h: 0, noi: ['Biển tôn cắm tận bờ ruộng nhà tôi. Đất của tôi mà tôi phải xin phép bước vào à?'] },
+    { id: 'chicay', x: -14, z: -2.2, h: 180, noi: ['Lúa chín vàng thế này mà công ty bảo sắp san lấp. Gặt kịp không cũng chẳng biết.'] },
+  ],
+  qua: [[[-40, 0.7], [22, 0.7]], [[-8, -0.6], [-38, -0.6]], [[-16, -3.2], [-4, -3.2]]],
+  xe: [['xebo', 1.0, 1], ['xedapdien', -1.0, -1]],
+  xeX: [-42, 24],
+  xeV: 2.2,
+};

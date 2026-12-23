@@ -91,6 +91,121 @@ function dungPho(scene, mats, nha) {
   P('wave', 1.15, 8.2, Math.PI); P('dream', 1.15, 9.6, Math.PI);
 }
 
+
+// ---------- Làng Bến Đò (chặng 1) ----------
+// Toạ độ: đường đất chạy dọc x ở z = 0 (vào từ tây x ≈ −42, ra bến sông ở x ≈ 25). Lõi làng phía bắc (z âm): đình (−12.8, −8.5),
+// quán chè Bà Sáu (−5.5, −3.4), tiệm ông Bảy (−24, −5.5), nhà ông ngoại Khoa + kho thóc (−35, −6). Gốc gạo (−32.8, 3.4) nam đường.
+// Đồng lúa phía nam (z 2…44), bãi bồi + lều công ty (x 12…26, z 9…34), sông dọc z ở x > 26, cột mốc "BẾN ĐÒ" (24.6, 2.2).
+function texLua() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d');
+  x.fillStyle = '#d8b040'; x.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 64; i += 4) { x.fillStyle = i % 8 ? '#c8a030' : '#e8c858'; x.fillRect(0, i, 64, 2); }
+  for (let i = 0; i < 160; i++) { x.fillStyle = ['#b89028', '#f0d070', '#a88020'][i % 3]; x.fillRect((i * 37) % 64, (i * 23) % 64, 1, 2); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function texChu(chu, w = 128, h = 48, nen = '#e8e4d8', mau = '#c8141d') {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = nen; x.fillRect(0, 0, w, h); x.fillStyle = mau; x.font = `bold ${Math.round(h * .5)}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(chu, w / 2, h / 2 + 1);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+// mái hai mái (lăng trụ tam giác) dài theo x
+function mai(p, w, d, h, m, x, y, z) {
+  const sh = new THREE.Shape(); sh.moveTo(-d / 2, 0); sh.lineTo(0, h); sh.lineTo(d / 2, 0); sh.lineTo(-d / 2, 0);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: w, bevelEnabled: false }); g.translate(0, 0, -w / 2);
+  const o = new THREE.Mesh(g, m); o.rotation.y = Math.PI / 2; o.position.set(x, y, z); p.add(o); return o;
+}
+// nhà quê một tầng mái ngói, mặt quay +z (về đường)
+function nhaLang(p, x, z, w, d, ry = 0) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; p.add(g);
+  box(w, 2.4, d, M(pick(['#e8dcc0', '#d8c8a0', '#e0d0b0', '#c8c0a8'])), 0, 1.2, 0, g);
+  box(w * .26, 1.9, .05, M('#6a4a2a'), 0, .95, d / 2 + .01, g);
+  for (const sx of [-1, 1]) box(w * .18, .8, .05, M('#3a4a58'), sx * w * .3, 1.4, d / 2 + .01, g);
+  mai(g, w + .5, d + .8, 1.3, M(pick(['#a8502e', '#9a4a2a', '#b85a34']), .8), 0, 2.4, 0);
+  box(w + .6, .3, 1.6, M('#b8a888'), 0, .15, d / 2 + .8, g);   // hiên
+  return g;
+}
+function tre(p, x, z, n = 7) { for (let i = 0; i < n; i++) { const h = 5 + rnd() * 3, c = new THREE.Mesh(new THREE.CylinderGeometry(.05, .07, h, 5), M('#6a8a3a')); c.position.set(x + (rnd() - .5) * 1.2, h / 2, z + (rnd() - .5) * 1.2); c.rotation.z = (rnd() - .5) * .25; p.add(c); const la = new THREE.Mesh(new THREE.SphereGeometry(.9, 6, 4), M('#5a7a30')); la.scale.set(1, 1.6, 1); la.position.set(c.position.x, h - .4, c.position.z); p.add(la); } }
+
+function dungLang(scene, o) {
+  const nha = [];
+  const P = (id, x, z, ry = 0, sc = 1) => { const b = buildProp(id); b.g.position.set(x, 0, z); b.g.rotation.y = ry; b.g.scale.multiplyScalar(sc); scene.add(b.g); return b.g; };
+  const san = (w, d, c, x, z, y = .005) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), c.isMaterial ? c : M(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
+  // nền xa + đồng lúa hai phía + đường đất
+  san(400, 400, '#7a8a4a', 0, 0, -.02);
+  const lt = texLua(); lt.repeat.set(14, 10);
+  const lua = new THREE.MeshStandardMaterial({ map: lt, roughness: 1 });
+  san(54, 42, lua, -15, 23.5, .02); san(80, 30, lua, -10, -30, .02);
+  for (let x = -40; x <= 12; x += 8.6) box(.35, .12, 42, M('#8a7a4a'), x, .06, 23.5, scene);   // bờ ruộng
+  for (let z = 6; z < 44; z += 9) box(54, .12, .35, M('#8a7a4a'), -15, .06, z, scene);
+  san(68, 3.4, '#b8946a', -8.5, 0, .03);                         // đường đất vào làng
+  for (let i = 0; i < 40; i++) box(.5 + rnd(), .015, .2, M('#a8845a'), -42 + rnd() * 66, .035, (rnd() - .5) * 2.6, scene);   // vết bánh xe
+  san(10.4, 4.4, '#a89a84', -12.8, -3.8, .03);                    // sân gạch đình
+  san(30, 6, '#a8946e', -24, -4.4, .025);                         // đất trước nhà
+  // lõi làng: nhà mái ngói dọc phía bắc đường, tre sau nhà
+  for (const x of [-40, -29.5, -19, -1.5, 3.5, 8.5]) nha.push(nhaLang(scene, x, -10, 4.2, 4));
+  for (let x = -42; x < 12; x += 5.5) tre(scene, x + rnd() * 2, -15 - rnd() * 2, 5);
+  // đình làng: nền cao, cột đỏ, mái hai tầng cong
+  const dinh = new THREE.Group(); dinh.position.set(-12.8, 0, -8.5); scene.add(dinh); nha.push(dinh);
+  box(9, .5, 5.4, M('#a8a090'), 0, .25, 0, dinh); box(8.4, 2.6, 4.4, M('#c8b48a'), 0, 1.8, -.2, dinh);
+  for (let i = -3; i <= 3; i++) box(.22, 2.6, .22, M('#a82a1e'), i * 1.3, 1.8, 2.2, dinh);
+  mai(dinh, 9.8, 6.2, 1.5, M('#8a3a22', .8), 0, 3.1, 0); mai(dinh, 5, 3.6, 1.0, M('#8a3a22', .8), 0, 4.4, 0);
+  for (const sx of [-1, 1]) { const dau = box(.5, .5, .3, M('#c8a040'), sx * 4.9, 3.3, 3.1, dinh); dau.rotation.z = sx * -.5; }
+  box(2.6, .55, .06, M('#5a1a12'), 0, 3.0, 2.35, dinh);
+  // quán chè Bà Sáu: mái lá trên 4 cột tre, chõng tre, ấm tích, mẹt xôi
+  const q = new THREE.Group(); q.position.set(-5.5, 0, -3.4); scene.add(q);
+  for (const [x, z] of [[-1.5, -1.1], [1.5, -1.1], [-1.5, 1.1], [1.5, 1.1]]) box(.1, 2.3, .1, M('#a88a4a'), x, 1.15, z, q);
+  const ml = box(3.6, .12, 2.8, M('#b89a58', 1), 0, 2.35, 0, q); ml.rotation.x = -.1;
+  box(1.8, .45, .9, M('#c8a868', .9), -.3, .225, .3, q);                         // chõng tre
+  for (let i = 0; i < 7; i++) box(1.8, .03, .08, M('#a88848'), -.3, .46, -.08 + i * .12, q);
+  const am = new THREE.Mesh(new THREE.SphereGeometry(.13, 8, 6), M('#5a4a3a', .4)); am.scale.y = 1.15; am.position.set(-.8, .6, .3); q.add(am);
+  for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.04, .035, .07, 8), M('#e8e0d0', .3)); c.position.set(-.5 + i * .14, .5, .5); q.add(c); }
+  const met = new THREE.Mesh(new THREE.CylinderGeometry(.32, .3, .05, 14), M('#b8945a')); met.position.set(.2, .49, .25); q.add(met);
+  for (let i = 0; i < 5; i++) box(.12, .06, .1, M('#f0e0a0'), .1 + (i % 3) * .12, .54, .15 + Math.floor(i / 3) * .15, q);
+  box(1.6, .35, .3, M('#a88848'), -.3, .175, 1.25, q);                         // ghế băng
+  P('chum', 1.2, -2.2, 0);
+  // tiệm ông Bảy cuối xóm: mái tôn, lốp chồng
+  const ti = new THREE.Group(); ti.position.set(-24, 0, -6); scene.add(ti);
+  for (const [x, z] of [[-1.8, 1.2], [1.8, 1.2]]) box(.1, 2.4, .1, M('#5a5a5e'), x, 1.2, z, ti);
+  const tn = box(4, .06, 3, M('#8a9098', .5), 0, 2.4, 0, ti); tn.rotation.x = -.08; box(4, 2.4, .2, M('#c8c0a8'), 0, 1.2, -1.4, ti);
+  for (let i = 0; i < 4; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(.3, .09, 6, 12), M('#1a1a1e')); t.rotation.x = Math.PI / 2; t.position.set(1.3, .1 + i * .18, .3); ti.add(t); }
+  const bb = box(1.6, .45, .05, new THREE.MeshBasicMaterial({ map: texChu('SỬA XE', 128, 36, '#ffcf4a', '#3a2a1a') }), 0, 2.15, 1.25, ti); bb.userData.sign = 1;
+  // nhà ông ngoại Khoa: sân, kho thóc, đống rơm
+  nha.push(nhaLang(scene, -35, -9.6, 5, 4));
+  const kho = new THREE.Group(); kho.position.set(-38.6, 0, -5.8); scene.add(kho);
+  box(2.4, 2, 2.2, M('#b8a078'), 0, 1, 0, kho); mai(kho, 2.8, 2.8, .8, M('#9a4a2a'), 0, 2, 0); box(.9, 1.5, .05, M('#4a3a2a'), 1.21, .75, 0, kho).rotation.y = Math.PI / 2;
+  P('rom', -31.6, -6, 0, .9);
+  // gốc gạo: thân to, tán hoa đỏ
+  const gao = new THREE.Group(); gao.position.set(-32.8, 0, 3.6); scene.add(gao); nha.push(gao);   // tán che máy quay bản đồ đi bộ thì tự ẩn
+  const than = new THREE.Mesh(new THREE.CylinderGeometry(.45, .75, 6, 8), M('#6a5a48')); than.position.y = 3; gao.add(than);
+  for (const [x, y, z, r] of [[0, 6.6, 0, 2.4], [1.6, 5.8, .6, 1.6], [-1.5, 6, -.4, 1.7], [.3, 7.6, -.8, 1.4]]) { const t = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), M(rnd() < .5 ? '#c8301e' : '#a82a1e', .9)); t.position.set(x, y, z); gao.add(t); }
+  for (const sx of [-1, 1]) { const ca = box(.25, .25, 1.6, M('#6a5a48'), sx * .9, 4.4, 0, gao); ca.rotation.z = sx * .7; }
+  san(6.4, 4.6, '#8a8a4a', -32.8, 3.8, .04);                        // bãi cỏ quanh gốc gạo
+  box(.6, .26, .45, M('#7a6a58'), -31.6, .13, 2.3, scene);            // rễ nổi – chỗ Khoa ngồi
+  for (let i = 0; i < 18; i++) box(.12, .01, .12, M('#c8301e'), -34.6 + rnd() * 3.6, .05, 2 + rnd() * 3.4, scene);   // hoa rụng
+  // bãi bồi: cát, lều công ty, bạt xanh, biển tôn dọc bờ ruộng
+  san(15, 25, '#d8c8a0', 19, 21.5, .03); san(3, 8, '#b8946a', 11.2, 5.5, .032);   // lối đất ra bãi
+  P('bat', 17.5, 19, 0); P('bat', 22, 23.5, .3);
+  // băng rôn công ty: chữ đúng chiều cả hai mặt (nhìn từ bến lẫn từ đường đều đọc được)
+  const bt = texChu('ĐẤT VÀNG · KHU SINH THÁI BẾN ĐÒ', 512, 56, '#2f9e4e', '#ffcf4a');
+  for (const [x, z, ry] of [[15.2, 16.5, .3], [24, 27, -.4]]) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+    for (const sx of [-1.3, 1.3]) box(.08, 2.2, .08, M('#5a5a5e'), sx, 1.1, 0, g);
+    for (const r of [0, Math.PI]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .42), new THREE.MeshBasicMaterial({ map: bt })); m.position.set(0, 1.9, r ? -.01 : .01); m.rotation.y = r; g.add(m); }
+  }
+  for (let x = 13; x <= 25; x += 4) { const b = buildProp('bientonDV'); b.g.position.set(x, 0, 4.2); b.g.rotation.y = Math.PI; scene.add(b.g); }
+  // sông + bến đò + cột mốc
+  const song = new THREE.Mesh(new THREE.PlaneGeometry(60, 140), new THREE.MeshStandardMaterial({ color: '#5a8aa0', roughness: .25, metalness: .1 })); song.rotation.x = -Math.PI / 2; song.position.set(56, -.05, 0); scene.add(song);
+  san(1.6, 140, '#a89878', 26.2, 0, .01);
+  box(4, .2, 1.6, M('#7a5a3a'), 27.6, .15, 0, scene); for (const x of [26, 29.4]) for (const z of [-.7, .7]) box(.14, .8, .14, M('#5a4a3a'), x, -.2, z, scene);
+  P('thuyen', 31, 1.8, Math.PI / 2).position.y = -.3;
+  const cm = new THREE.Group(); cm.position.set(24.6, 0, 2.2); scene.add(cm);
+  box(.5, 1.1, .3, M('#e8e4d8'), 0, .55, 0, cm); const ch = box(.48, .3, .02, new THREE.MeshBasicMaterial({ map: texChu('BẾN ĐÒ', 96, 40, '#e8e4d8', '#c8141d') }), 0, .85, -.16, cm); ch.rotation.y = Math.PI;
+  box(.5, .12, .3, M('#c8141d'), 0, 1.16, 0, cm);
+  // xe máy dựng trước quán, cột điện thưa dọc đường
+  for (const x of [-20, -2, 14]) { const c = buildProp('cotdien'); c.g.position.set(x, 0, -2.4); scene.add(c.g); }
+  return nha;
+}
+
 export const BO = {
   hem_pho(scene, o = {}) {   // o.pho: thêm chợ (x 12–30, z −2…8), hẻm sau chợ (z 8.5–11.5), sân bóng cuối hẻm (z 33–42) cho bản đồ đi bộ
     seed = 3; const nha = [];
@@ -160,6 +275,12 @@ export const BO = {
     const hemi = new THREE.HemisphereLight('#dfe6ee', '#6a6458', 1.2); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#ffe2b8', 1.2); sun.position.set(30, 14, -20); scene.add(sun);
     return { hemi, sun, nha, tv: veTV, giay: (m) => { giay.visible = m !== 'an'; } };
+  },
+  lang_ben_do(scene, o = {}) {   // làng Bến Đò: chiều nắng vàng, lúa chín (o.pho: dùng cho bản đồ đi bộ – như nhau)
+    seed = 11; const nha = dungLang(scene, o);
+    const hemi = new THREE.HemisphereLight('#fff0d0', '#7a6a40', 1.2); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#ffd890', 2.2); sun.position.set(-30, 18, 20); scene.add(sun);
+    return { hemi, sun, nha };
   },
 };
 

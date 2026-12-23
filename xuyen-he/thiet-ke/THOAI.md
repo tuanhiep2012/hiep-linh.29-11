@@ -385,6 +385,16 @@
 > **Phong:** Can xăng chú hàng xóm cho tao.
 > **Khoa:** Can để lâu trong kho thì đọng nước. Hiểu rồi. Xả bình đi rồi đổ xăng mới.
 
+### Việc vặt – "Xả bình xăng" *(bản đồ làng, giữ E: xả bình + khuân 3 bao thóc vào kho nhà ông ngoại Khoa → đổi can xăng mới)*
+> **Khoa:** Nhà ông ngoại tớ ngay sau lưng đây, trong kho có can xăng mới. Cậu khuân giúp tớ ba bao thóc vào kho, tớ đổi can xăng cho.
+> **Phong:** Được. Xả bình trước đã.
+*(Xong việc.)*
+> **Khoa** *(đưa can xăng)*: Can xăng đây. Xăng mới, can mới, không có giọt nước nào.
+> **Phong:** Đổ vào rồi. Đạp thử nhé.
+> **Khải:** Một phát nổ luôn. Có thằng đọc sách đi cùng cũng được việc.
+
+> 🗨 Lặp (dân làng trên bản đồ đi bộ) **Bác nông dân** *(bờ ruộng cắm biển tôn)*: "Biển tôn cắm tận bờ ruộng nhà tôi. Đất của tôi mà tôi phải xin phép bước vào à?" · **Chị đi cấy về:** "Lúa chín vàng thế này mà công ty bảo sắp san lấp. Gặt kịp không cũng chẳng biết."
+
 ---
 
 ## 2.2 Quán nước chè Bà Sáu

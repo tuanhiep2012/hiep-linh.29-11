@@ -16,6 +16,7 @@ async function runPho({ id = 'khu-tro' } = {}) {
     await pg.goto(U); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 30000 });
     let ok = false, cu = null;
     for (let k = 0; k < 1500 && !errs.length; k++) {   // ≤ ~150 s mỗi điểm
+      if (D.diem[i].tudong && await pg.evaluate(() => __xh.pho.di)) break;   // điểm tự mở
       if (k % 20 === 0) { const p = await pg.evaluate(() => __xh.pho.pos); if (cu && Math.hypot(p[0] - cu[0], p[1] - cu[1]) < .3) {   // kẹt 2 s (góc bàn ghế) → lùi chéo 1 s rồi đi tiếp
         await pg.evaluate((a) => { __xh.keys.ax = Math.cos(a); __xh.keys.az = Math.sin(a); }, Math.random() * 6.28); await pg.waitForTimeout(1000); } cu = p; }
       const s = await pg.evaluate(() => { const t = __xh.toi(), p = __xh.pho.pos; if (t) { const dx = t[0] - p[0], dz = t[1] - p[1], l = Math.hypot(dx, dz) || 1; __xh.keys.ax = dx / l; __xh.keys.az = dz / l; __xh.keys.run = true; } return { gan: __xh.pho.gan, pos: p }; });
@@ -29,8 +30,9 @@ async function runPho({ id = 'khu-tro' } = {}) {
       const n = D.nguoi.find((o) => !o.khi && !o.ngoi); await pg.evaluate(([x, z]) => __xh.tele(x, z), [n.x + .9, n.z]); await pg.waitForTimeout(300);
       await pg.evaluate(() => __xh.press('KeyE')); await pg.waitForTimeout(1500); for (let c = 0; c < 3; c++) { await pg.mouse.click(480, 500); await pg.waitForTimeout(300); }
       res.push(['nói chuyện', (await pg.evaluate(() => __xh.pho.noi)) > 0]);
-      await pg.evaluate(() => { __xh.tele(0, 15); __xh.keys.ax = 1; __xh.keys.az = 0; }); await pg.waitForTimeout(2500);
-      res.push(['không xuyên tường', (await pg.evaluate(() => __xh.pho.pos[0])) < 2]); await pg.evaluate(() => { __xh.keys.ax = 0; });
+      const [tx, tz, ax, az] = D.thuTuong || [0, 15, 1, 0];   // đứng ở (tx, tz), đi theo (ax, az) 2,5 s – phải còn trong vùng đi được
+      await pg.evaluate(([tx, tz, ax, az]) => { __xh.tele(tx, tz); __xh.keys.ax = ax; __xh.keys.az = az; }, [tx, tz, ax, az]); await pg.waitForTimeout(2500);
+      const q = await pg.evaluate(() => __xh.pho.pos); res.push(['không xuyên tường', D.dat.some(([a, b, c, d]) => q[0] > a - .05 && q[0] < c + .05 && q[1] > b - .05 && q[1] < d + .05)]); await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; });
     }
   }
   await b.close(); srv.close();
