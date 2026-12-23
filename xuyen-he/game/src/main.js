@@ -1,5 +1,5 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
-import { nutVePho, tui, dungDo } from './luu.js';
+import { nutVePho, tui, dungDo, docLuu } from './luu.js';
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
 import { HEROES, TIERS, linhLook, danLook } from './data.js';
@@ -170,7 +170,7 @@ const TEN_AI = { xem1: 'Sinh viên 1', xem2: 'Sinh viên 2', dich: 'Tên giật 
 let dlgUI = null, chUI = null;
 function aiNoi(ai) {
   if (/^xem\d$/.test(ai)) return G.fighters.filter((f) => f.role === 'xem' && !f.key)[+ai.slice(3) - 1];
-  if (ai === 'dich') return G.fighters.find((f) => f.side === 'dich' && f.omHang) || G.fighters.find((f) => f.side === 'dich' && f.hp > 0) || G.fighters.find((f) => f.side === 'dich');
+  if (ai === 'dich') return G.fighters.find((f) => f.side === 'dich' && f.omHang) || G.fighters.find((f) => f.side === 'dich' && TIERS[f.tier]?.look) || G.fighters.find((f) => f.side === 'dich' && f.hp > 0) || G.fighters.find((f) => f.side === 'dich');
   return G.fighters.find((f) => f.key === ai);
 }
 async function noiDong([ai, line, cu]) {
@@ -181,7 +181,9 @@ async function noiDong([ai, line, cu]) {
 async function chayThoai(ls) {
   for (const it of ls || []) {
     if (Array.isArray(it)) { await noiDong(it); continue; }
-    if (it.co && !it.chon) { ghiChon({ co: it.co, qm: 0, tt: {} }); continue; }
+    if (it.neu) { const L = docLuu(); if ((L.qm || 0) >= (it.neu.qm || 0) && (!it.neu.co || L.co?.[it.neu.co])) await chayThoai(it.ds); continue; }   // { neu: { qm: 60 }, ds: [...] }
+    if (it.bao) { ui.banner(it.bao, '#ffcf4a'); await new Promise((r) => setTimeout(r, G.tuThoai ? 300 : 1600)); continue; }   // chữ lớn (vd. "HÙNG NHẬP ĐOÀN")
+    if ((it.co || it.qm || it.tt) && !it.chon) { ghiChon({ co: it.co || [], qm: it.qm || 0, tt: it.tt || {} }); continue; }
     if (it.chon) {
       const k = await chUI.ask(it.chon.map((o) => o.noi)), o = it.chon[Math.max(0, k)];
       await noiDong(['phong', o.noi]); ghiChon({ co: o.co || [], qm: o.qm || 0, tt: o.tt || {} }); await chayThoai(o.sau);

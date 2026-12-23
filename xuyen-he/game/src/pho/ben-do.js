@@ -8,7 +8,7 @@ export default {
   troi: 'chieu',
   phong: [-39, 0, 90],
   thuTuong: [-10, 0, 0, 1],   // bot: đi thẳng xuống ruộng phải bị chặn ở mép đường
-  het: '<b>Còn tiếp</b><br><i>Hùng, Đại, Tèo… đợt sau</i>',
+  het: '<b>Còn tiếp</b><br><i>Tèo, ông Bảy, Cai Lực… đợt sau</i>',
   // vùng đi được (x0, z0, x1, z1)
   dat: [
     [-42, -1.7, 25.4, 1.7],      // đường đất
@@ -19,6 +19,10 @@ export default {
     [-36, 1.5, -29.6, 6],        // bãi cỏ gốc gạo
     [9.8, 1.5, 12.6, 9.6],       // lối đất ra bãi bồi
     [12, 9, 26, 34],             // bãi bồi
+    [-7.2, 1.5, -5.6, 17.8],     // bờ ruộng xuống ruộng Hùng kéo cày
+    [-11.4, 17.2, -1.4, 18.2],   // bờ ngang trước ruộng bùn
+    [-21.6, 1.5, -20, 6.4],      // bờ ruộng xuống ruộng gặt
+    [-27.8, 6.2, -12.4, 15.8],   // ruộng gặt – Đại chăn vịt (chuồng tre ở góc tây)
   ],
   chan: [
     [-32.8, 3.6, .75], [-31.6, 2.3, .3], [-31.6, -6, 1.2],                 // gốc gạo, rễ, đống rơm
@@ -27,7 +31,8 @@ export default {
     [-20, -2.4, .2], [-2, -2.4, .2], [14, -2.4, .2],                        // cột điện
     [17.5, 19, 1.4], [22, 23.5, 1.4], [15.2, 16.5, .5], [24, 27, .5],       // lều, băng rôn công ty
   ],
-  chanHop: [[-39.8, -6.9, -37.4, -4.7], [-6.7, -3.55, -4.9, -2.65], [-6.6, -2.3, -5.0, -2.0], [-17.3, -11.2, -8.3, -5.75]],   // kho thóc, chõng, ghế băng, nền đình
+  chanHop: [[-39.8, -6.9, -37.4, -4.7], [-6.7, -3.55, -4.9, -2.65], [-6.6, -2.3, -5.0, -2.0], [-17.3, -11.2, -8.3, -5.75],
+    [-27.55, 11.9, -24.5, 12.1], [-27.55, 14.9, -24.5, 15.1], [-27.6, 11.9, -27.4, 15.1]],   // rào chuồng vịt (mở phía đông)   // kho thóc, chõng, ghế băng, nền đình
   diem: [
     { id: 'den-lang', ten: 'Đến Làng Bến Đò', o: 'bến sông', x: 23.4, z: 0.4, mo: 'canh=den-lang', tudong: 1 },
     { id: 'gap-khoa', ten: 'Gốc gạo đầu làng', o: 'gốc gạo đầu làng (phía tây)', x: -30.6, z: 0.9, mo: 'canh=gap-khoa' },
@@ -45,6 +50,40 @@ export default {
       goi: 'Đổ xăng mới – con Wave nổ máy',
     } },
     { id: 'ba-sau', ten: 'Quán nước chè Bà Sáu', o: 'quán chè đầu đình', x: -5.6, z: -1.3, mo: 'canh=ba-sau' },
+    { id: 'hung-cay', ten: 'Thằng kéo cày bằng vai', o: 'ruộng bùn phía nam đường', x: -6.4, z: 16.4, mo: 'canh=hung-cay' },
+    { id: 'chuong-trau', ten: 'Lấy trâu về cho Hùng', o: 'chuồng tạm sau bãi bồi', x: 19.6, z: 31.6, mo: 'tran=chuong-trau' },
+    { id: 'lua-vit', ten: 'Gã đội nón rách ở ruộng gặt', o: 'Đại ở bờ ruộng gặt', x: -13.4, z: 8.6, viec: {
+      ten: 'Lùa vịt cho Đại',
+      truoc: [
+        ['Đại', 'Ê. Đuổi vịt tao thì đuổi luôn vào chuồng giùm.', 'ngáp'],
+        ['Đại', '…Cái khăn đỏ trên trán kia. Thằng Bá Vương?'],
+        ['Phong', 'Anh Đại?'],
+        ['Đại', 'Anh anh cái gì. Ra trường rồi, mày tao cho nhanh. Năm ngoái mày bảo "năm nay anh tốt nghiệp nhé, tôi tiễn". Mày tiễn thật. Tao ra trường thật.', 'đứng dậy, phủi đít'],
+        ['Khoa', 'Anh Đại 12C! Anh ở làng này à?'],
+        ['Đại', 'Thằng Kính. Vẫn chưa vỡ kính à? Quê tao đây. Tao với thằng Hùng tắm chung một con mương từ bé.'],
+        ['Hùng', 'Thằng Đại học trên phố, Tết mới về. Về là ăn hết xôi nhà tao.'],
+        ['Khải', 'Hoá ra là người quen. Tao tưởng có mỗi tao bị thằng này đánh.'],
+        ['Đại', 'Cả trường Hắc Long bị nó đánh. Mày xếp hàng sau.'],
+        ['Đại', 'Thôi. Bọn mày đuổi được hai thằng kia thì giúp tao lùa vịt nốt. Ba mươi con. Thiếu một con là chủ trừ tiền.'],
+      ],
+      // đàn vịt trong ruộng gặt; chuồng tre [x0, z0, x1, z1] mở phía đông; sinh = vùng vịt đứng lúc đầu
+      vit: { n: 30, giay: 90, vung: [-27.8, 6.2, -12.4, 15.8], chuong: [-27.5, 12, -24.5, 15], sinh: [-21, 7, -14, 14.5],
+        thieu: [['Đại', 'Thiếu mấy con rồi. Thôi, tối nó tự mò về. Vịt làng này khôn hơn người.']], bo: 3 },
+      cho: [],
+      sau: [
+        ['Đại', 'Đủ ba mươi. Ba mươi mốt. Ơ, con nào lạ thế này?'],
+        ['Hùng', 'Vịt nhà bà Sáu đấy.'],
+        ['Đại', 'Thế trả bà. Mà thằng Bá Vương về tận đây làm gì? Có đánh nhau à?'],
+        ['Phong', 'Thằng Tùng mất tích. Bọn công ty đất giữ nó.'],
+        ['Đại', '…Thằng Tùng béo? Thằng hay cho tao chép bài hồi tao ngồi lớp 12 năm thứ ba ấy à?', 'hết ngáp'],
+        ['Đại', 'Nó cho tao chép bài cả năm, không lấy của tao cái gì. Chăn vịt chán bỏ xừ. Tao đi.', 'cắm sào xuống ruộng'],
+        ['Khải', 'Có đánh nhau đấy. Nhiều là đằng khác.'],
+        ['Đại', 'Thế càng tốt. Đánh xong cho tao ngủ là được.'],
+        ['Đại', 'Hồi ở trường, thằng Hùng Sẹo 11A bảo tao là "cái khiên thịt". Giờ nó đi làm bảo vệ siêu thị rồi, còn tao vẫn là khiên. Đời công bằng thật.', 'trèo lên thùng ba gác'],
+      ],
+      goi: 'Đại "Lưu Ban" nhập đoàn',
+    } },
+    { id: 'giu-quan', ten: 'Tiếng đổ vỡ ở quán chè', o: 'quán chè Bà Sáu (tối)', x: -5.6, z: -1.3, mo: 'tran=giu-quan' },
   ],
   // xe của Phong và Khải: ở bến khi vừa tới, ở gốc gạo sau khi chết máy
   dung: [
@@ -60,6 +99,10 @@ export default {
     { id: 'khai', x: -28.6, z: -1.2, h: 250, khi: 'gap-khoa', noi: ['Ba phát chưa đủ, giờ đòi bốn.'], sau: { 'xa-xang': ['Một phát nổ luôn. Có thằng đọc sách đi cùng cũng được việc.'] } },
     { id: 'khoa', x: -31.9, z: -1.1, h: 160, khi: 'gap-khoa', noi: ['Can để lâu trong kho thì đọng nước. Hiểu rồi. Xả bình đi rồi đổ xăng mới.'], sau: { 'xa-xang': ['Nhưng Bà Sáu đầu đình thì biết hết mọi chuyện. Cả chuyện nhà tớ có mấy con gà.'] } },
     { id: 'basau', x: -7.0, z: -3.6, h: 110, noi: ['Uống chè không cháu?', 'Ông Bảy thợ xe ở cuối xóm, xe hỏng thì ra đấy.', 'Thằng Hùng nhà bên kéo cày thay trâu đấy, khổ thân nó.'] },
+    { id: 'hung', x: -6.4, z: 20.4, h: 180, den: 'hung-cay', noi: ['Bằng vai chứ. Trâu bị bọn công ty dắt đi rồi.'] },
+    { id: 'hung', x: -27.6, z: -1.0, h: 120, khi: 'chuong-trau', noi: ['Để tao.', 'Xe kêu lạ, để tao xem.', 'Cái gì đây? À, tao chưa thấy bao giờ.'] },
+    { id: 'dai', x: -13.4, z: 9.6, h: 200, ngoi: 1, khi: 'chuong-trau', den: 'lua-vit', noi: ['Ê. Đuổi vịt tao thì đuổi luôn vào chuồng giùm.'] },
+    { id: 'dai', x: -26.6, z: 0.9, h: 150, khi: 'lua-vit', noi: ['Tao đói rồi.', 'Cho tao ngủ tí đã.', 'Bơi thi không?'] },
     { id: 'ongbay', x: -24, z: -4.4, h: 0, noi: ['Xe kêu thì mang ra.', 'Thằng Hùng vặn ngược ốc lần nữa là ông cho nghỉ việc.'] },
     { id: 'bacnong', x: 11.2, z: 3.4, h: 0, noi: ['Biển tôn cắm tận bờ ruộng nhà tôi. Đất của tôi mà tôi phải xin phép bước vào à?'] },
     { id: 'chicay', x: -14, z: -2.2, h: 180, noi: ['Lúa chín vàng thế này mà công ty bảo sắp san lấp. Gặt kịp không cũng chẳng biết.'] },

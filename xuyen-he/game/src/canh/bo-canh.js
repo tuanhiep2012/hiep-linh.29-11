@@ -182,7 +182,21 @@ function dungLang(scene, o) {
   san(6.4, 4.6, '#8a8a4a', -32.8, 3.8, .04);                        // bãi cỏ quanh gốc gạo
   box(.6, .26, .45, M('#7a6a58'), -31.6, .13, 2.3, scene);            // rễ nổi – chỗ Khoa ngồi
   for (let i = 0; i < 18; i++) box(.12, .01, .12, M('#c8301e'), -34.6 + rnd() * 3.6, .05, 2 + rnd() * 3.4, scene);   // hoa rụng
-  // bãi bồi: cát, lều công ty, bạt xanh, biển tôn dọc bờ ruộng
+  // ruộng bùn Hùng kéo cày (−6.4, 20) + bờ ruộng đi từ đường xuống
+  san(1.6, 15.6, '#a8946e', -6.4, 9.6, .036); san(10, 6, '#5a4a30', -6.4, 20.2, .036);
+  const bun = san(9.6, 5.6, new THREE.MeshStandardMaterial({ color: '#6a5a3a', roughness: .3, metalness: .05 }), -6.4, 20.2, .04);
+  const cay = new THREE.Group(); cay.position.set(-6.4, 0, 21.6); scene.add(cay);
+  box(.08, .08, 1.6, M('#6a4a2a'), 0, .5, -.4, cay).rotation.x = -.5; box(.5, .1, .1, M('#6a4a2a'), 0, .9, -1.1, cay); box(.12, .3, .4, M('#5a5a5e', .4), 0, .12, .3, cay);
+  // ruộng vừa gặt (rạ) cho Đại chăn vịt + chuồng tre (mở phía đông): x −28…−12, z 6…16; chuồng x −27.5…−24.5, z 12…15
+  san(1.5, 4.6, '#a8946e', -20.8, 3.9, .036); san(16, 10, '#a8a060', -20, 11, .036);
+  for (let i = 0; i < 90; i++) box(.06, .18, .06, M('#c8b870'), -27.6 + rnd() * 15.4, .09, 6.3 + rnd() * 9.4, scene);   // gốc rạ
+  { const tr = M('#a88a4a');
+    for (const [x0, z0, x1, z1] of [[-27.5, 12, -24.5, 12], [-27.5, 15, -24.5, 15], [-27.5, 12, -27.5, 15]]) {
+      const l = Math.hypot(x1 - x0, z1 - z0), n = Math.round(l / .4);
+      for (let i = 0; i <= n; i++) box(.07, .8, .07, tr, x0 + (x1 - x0) * i / n, .4, z0 + (z1 - z0) * i / n, scene);
+      const t = box(x1 === x0 ? .05 : l, .05, z1 === z0 ? .05 : l, tr, (x0 + x1) / 2, .6, (z0 + z1) / 2, scene); t.position.y = .6;
+    } }
+
   san(15, 25, '#d8c8a0', 19, 21.5, .03); san(3, 8, '#b8946a', 11.2, 5.5, .032);   // lối đất ra bãi
   P('bat', 17.5, 19, 0); P('bat', 22, 23.5, .3);
   // băng rôn công ty: chữ đúng chiều cả hai mặt (nhìn từ bến lẫn từ đường đều đọc được)

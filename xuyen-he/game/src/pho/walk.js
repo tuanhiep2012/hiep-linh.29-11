@@ -67,7 +67,10 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     o.ve(o.k); if (d === vd) { o.vong = new THREE.Mesh(new THREE.RingGeometry(.28, .38, 24), new THREE.MeshBasicMaterial({ color: '#7ad8ff', transparent: true, opacity: .9, side: THREE.DoubleSide })); o.vong.rotation.x = -Math.PI / 2; o.vong.position.set(c.x, .04, c.z); o.vong.visible = !!vs.nhan && !da; scene.add(o.vong); }
     cho.push(o);
   });
-  const conCho = () => cho.filter((o) => o.d === vd && !o.da);
+  // lùa vịt (viec.vit): việc chỉ có 1 "chỗ" ảo – điểm đứng sau đàn để lùa; xong khi đủ con hoặc hết giờ
+  const vitCho = vd?.viec.vit ? { d: vd, c: { x: vd.x, z: vd.z, ten: 'Lùa vịt' }, vit: true, da: vs.xong.length > 0 } : null;
+  let vit = null;
+  const conCho = () => vitCho ? (vitCho.da ? [] : [vitCho]) : cho.filter((o) => o.d === vd && !o.da);
   function veCho(v) {   // vật của 1 chỗ; trả hàm vẽ theo tiến độ k (0 → 1)
     const g = new THREE.Group(); g.position.set(...v.p); g.rotation.y = v.ry || 0; scene.add(g);
     const MS = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, ...o });
@@ -99,7 +102,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const capNhat = () => {
     if (!next) { viec.innerHTML = data.het || '<b>Xong phần phố</b><br><i>Đi dạo tuỳ thích</i>'; return; }
     const n = vd?.viec.cho.length, con = vs ? conCho().length : 0;
-    viec.innerHTML = vs?.nhan ? (con ? `<b>Việc tiếp</b> ${vd.viec.ten} (${n - con}/${n})<br><i>giữ E ở chỗ sáng xanh</i> · <span id="phoM"></span>` : `<b>Việc tiếp</b> Báo xong: ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`) : `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`;
+    viec.innerHTML = vitCho && vs?.nhan && con ? `<b>Lùa vịt</b> vào chuồng tre: ${vit ? vit.vao : 0}/${vd.viec.vit.n} · <span id="phoVitT">${vit ? Math.ceil(vit.t) : ''}</span> s<br><i>đi vòng ra sau đàn, vịt chạy tránh mình</i> · <span id="phoM"></span>` : vs?.nhan ? (con ? `<b>Việc tiếp</b> ${vd.viec.ten} (${n - con}/${n})<br><i>giữ E ở chỗ sáng xanh</i> · <span id="phoM"></span>` : `<b>Việc tiếp</b> Báo xong: ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`) : `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`;
   };
   capNhat();
   // túi đồ: dải ô góc phải, bấm ô xem tên / mô tả; phím I mở / đóng
@@ -154,7 +157,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const ui = dialogUI(auto); let noiDang = false, giu = null;
   function gan() {
     const p = P.root.position;
-    if (vs?.nhan) { const c = conCho().map((o) => [o, Math.hypot(p.x - o.c.x, p.z - o.c.z)]).filter(([, l]) => l < .7).sort((a, b) => a[1] - b[1])[0]; if (c) return { loai: 'cho', o: c[0], ten: c[0].c.ten + ' (giữ E)' }; }
+    if (vs?.nhan && !vitCho) { const c = conCho().map((o) => [o, Math.hypot(p.x - o.c.x, p.z - o.c.z)]).filter(([, l]) => l < .7).sort((a, b) => a[1] - b[1])[0]; if (c) return { loai: 'cho', o: c[0], ten: c[0].c.ten + ' (giữ E)' }; }
     const d = diemM.find((o) => Math.hypot(p.x - o.d.x, p.z - o.d.z) < 1.2 && !(o.d === vd && vs.nhan && conCho().length));
     if (d) return { loai: 'diem', o: d.d, ten: d.d.viec ? (vs.nhan ? 'Báo xong: ' : 'Nhận việc: ') + d.d.ten : (d.dang ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
     const n = npcs.map((o) => [o, Math.hypot(p.x - o.a.root.position.x, p.z - o.a.root.position.z)]).filter(([, l]) => l < 1.9).sort((a, b) => a[1] - b[1])[0];
@@ -170,8 +173,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (g.loai === 'diem') {   // việc vặt: nhận hoặc báo xong
       const V = g.o.viec, mau = (n) => npcs.find((o) => o.a.name === n)?.a.color || (n === 'Phong' ? P.color : '#7a5232');
       const doc = async (ls) => { for (const [n, line, cu] of ls) await ui.say({ name: n, line, cu }, mau(n)); };
-      if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = !o.da; }); }
-      else { await doc(V.sau); themDo(L, V.do); veTui(); L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
+      if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = !o.da; }); if (vitCho) batVit(); }
+      else { await doc(V.vit && (vs.vit ?? 0) < V.vit.n ? [...(V.vit.thieu || []), ...V.sau.slice(V.vit.bo || 0)] : V.sau); themDo(L, V.do); veTui(); L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
         if (!auto) setTimeout(() => location.replace(`?pho=${khoa}&tu=${g.o.id}`), 1800); }
       st.noi++; noiDang = false; return;
     }
@@ -235,6 +238,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       muiG.visible = l > 2.5; muiG.position.set(p.x, .05, p.z); muiG.rotation.y = Math.atan2(hx - p.x, hz - p.z);
       const m = $('phoM'); if (m) m.textContent = Math.round(l) + ' m';
     } else muiG.visible = false;
+    if (vit) chayVit(dt);
     // giữ E ở chỗ việc vặt
     if (giu) {
       const o = giu, l = Math.hypot(p.x - o.c.x, p.z - o.c.z);
@@ -256,6 +260,68 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     renderer.render(scene, camera);
   };
   requestAnimationFrame(tick);
+  // ---- lùa vịt ----
+  function batVit() {
+    const V = vd.viec.vit, [a, b, c, d] = V.vung, N = V.n, MS = (m) => new THREE.MeshStandardMaterial({ color: m, roughness: .8 });
+    const than = new THREE.InstancedMesh(new THREE.BoxGeometry(.26, .2, .36), MS('#f2ede0'), N), dau = new THREE.InstancedMesh(new THREE.BoxGeometry(.15, .16, .15), MS('#f2ede0'), N), mo = new THREE.InstancedMesh(new THREE.BoxGeometry(.07, .04, .11), MS('#e8901c'), N);
+    for (const m of [than, dau, mo]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); }
+    const r = (() => { let x = 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; })(), ds = [];
+    for (let i = 0; i < N; i++) ds.push({ x: V.sinh[0] + r() * (V.sinh[2] - V.sinh[0]), z: V.sinh[1] + r() * (V.sinh[3] - V.sinh[1]), h: r() * 6.28, vao: false, so: 0, lac: r() * 9 });
+    vit = { ds, than, dau, mo, t: auto ? 40 : V.giay, vao: 0, V, o: new THREE.Object3D(), xong: false };
+    capNhat(); bao(`Lùa ${N} con vịt vào chuồng tre – ${Math.round(vit.t)} giây!`);
+  }
+  function chayVit(dt) {
+    const { V, ds, o } = vit, [a, b, c, d] = V.vung, [e, f, g, h] = V.chuong, p = P.root.position, cuaZ = (f + h) / 2;
+    const trongC = (x, z, m = 0) => x > e + m && x < g - m && z > f + m && z < h - m;
+    if (!vit.xong) vit.t -= dt;
+    for (const v of ds) {
+      let vx = Math.sin(v.h) * .35, vz = Math.cos(v.h) * .35; v.lac -= dt; if (v.lac < 0) { v.lac = 1 + Math.random() * 2; v.h += (Math.random() - .5) * 2.4; }
+      if (!v.vao) {
+        const dx = v.x - p.x, dz = v.z - p.z, l = Math.hypot(dx, dz);
+        if (l < 3) {   // chạy tránh Phong, hơi xuôi về phía cửa chuồng (vịt hay chạy men theo bờ)
+          const cx = g + .6 - v.x, cz = cuaZ - v.z, cl = Math.hypot(cx, cz) || 1, ax = dx / (l || 1) + cx / cl * .4, az = dz / (l || 1) + cz / cl * .4, al = Math.hypot(ax, az) || 1;
+          v.so = .6; v.dx = ax / al; v.dz = az / al; v.tocSo = 1.2 + (3 - l) * .9; }
+        if (v.so > 0) { v.so -= dt; vx = v.dx * v.tocSo; vz = v.dz * v.tocSo; v.h = Math.atan2(vx, vz); }
+        for (const u of ds) if (u !== v && !u.vao && u.so > .3 && v.so <= 0 && Math.hypot(u.x - v.x, u.z - v.z) < 1.2) { v.so = .35; v.dx = u.dx; v.dz = u.dz; v.tocSo = u.tocSo * .8; }   // hoảng theo con bên cạnh
+      }
+      if (!v.vao) {   // đi thành đàn: kéo nhẹ về giữa các con quanh mình; sát cửa chuồng thì tự chui vào
+        let sx = 0, sz = 0, n = 0; for (const u of ds) if (u !== v && !u.vao && Math.abs(u.x - v.x) < 3 && Math.abs(u.z - v.z) < 3) { sx += u.x; sz += u.z; n++; }
+        if (n) { vx += (sx / n - v.x) * .25; vz += (sz / n - v.z) * .25; }
+        const ex = v.x - (g + .4), ez = v.z - cuaZ; if (Math.hypot(ex, ez) < 1.8 && v.x > g - .3) { vx = -1.3; vz = -ez * 1.2; v.h = Math.atan2(vx, vz); }
+      }
+      let nx = v.x + vx * dt, nz = v.z + vz * dt;
+      if (v.vao) { if (!trongC(nx, nz, .2)) { v.h += Math.PI * .7; nx = v.x; nz = v.z; } }
+      else {
+        nx = Math.min(c - .2, Math.max(a + .2, nx)); nz = Math.min(d - .2, Math.max(b + .2, nz));
+        if (trongC(nx, nz, -.15)) {   // vào chuồng chỉ qua cửa phía đông
+          if (v.x >= g - .05 && nz > f + .25 && nz < h - .25) { if (trongC(nx, nz, .05)) { v.vao = true; vit.vao++; capNhat(); bao(`${vit.vao}/${V.n}`); } }
+          else { nx = v.x; nz = v.z; v.h += 1.6; }
+        }
+      }
+      v.x = nx; v.z = nz;
+    }
+    ds.forEach((v, i) => {
+      o.position.set(v.x, .2, v.z); o.rotation.set(0, v.h, 0); o.updateMatrix(); vit.than.setMatrixAt(i, o.matrix);
+      o.translateZ(.17); o.translateY(.12); o.updateMatrix(); vit.dau.setMatrixAt(i, o.matrix); o.translateZ(.11); o.translateY(-.03); o.updateMatrix(); vit.mo.setMatrixAt(i, o.matrix);
+    });
+    for (const m of [vit.than, vit.dau, vit.mo]) m.instanceMatrix.needsUpdate = true;
+    // chỗ nên đứng: sau con vịt xa cửa chuồng nhất; nếu đang đứng phía chuồng thì đi vòng sang bên
+    const ngoai = ds.filter((v) => !v.vao);
+    if (ngoai.length && !vit.xong) {
+      const cx = g + .8, w0 = ngoai.sort((u, v) => Math.hypot(v.x - cx, v.z - cuaZ) - Math.hypot(u.x - cx, u.z - cuaZ))[0];
+      const nh = ngoai.filter((u) => Math.hypot(u.x - w0.x, u.z - w0.z) < 3), w = { x: nh.reduce((s, u) => s + u.x, 0) / nh.length, z: nh.reduce((s, u) => s + u.z, 0) / nh.length };   // giữa nhóm xa chuồng nhất
+      const ux = w.x - cx, uz = w.z - cuaZ, ul = Math.hypot(ux, uz) || 1;
+      let tx = w.x + ux / ul * 2.3, tz = w.z + uz / ul * 2.3;
+      if ((p.x - w.x) * -ux + (p.z - w.z) * -uz > 0 && Math.hypot(p.x - w.x, p.z - w.z) < 4.5) { const s = Math.sign((p.x - w.x) * -uz + (p.z - w.z) * ux) || 1; tx = w.x - uz / ul * 3.2 * s; tz = w.z + ux / ul * 3.2 * s; }
+      vitCho.c.x = Math.min(c - .4, Math.max(a + .4, tx)); vitCho.c.z = Math.min(d - .4, Math.max(b + .4, tz));
+    }
+    const tEl = $('phoVitT'); if (tEl) tEl.textContent = Math.max(0, Math.ceil(vit.t));
+    if (!vit.xong && (vit.vao >= V.n || vit.t <= 0)) {
+      vit.xong = true; vitCho.da = true; vs.xong = [0]; vs.vit = vit.vao; ghiLuu(L); st.vit = vit.vao; st.cho++;
+      bao(vit.vao >= V.n ? `Đủ ${V.n} con! Quay lại ${vd.o}` : `Hết giờ – ${vit.vao}/${V.n} con. Quay lại ${vd.o}`); capNhat();
+    }
+  }
+  if (vitCho && vs.nhan && !vitCho.da) batVit();
   function bao(t) { const b = $('phoBao') || el('div', 'phoBao', '', hud); b.textContent = t; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
   if (next && !xong.size) bao('WASD / cần trái: đi · E: nói chuyện, vào điểm sáng');
 }

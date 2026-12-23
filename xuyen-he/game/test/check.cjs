@@ -28,8 +28,8 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     for (const [k, x, z] of T.npc || []) { if (!HEROES[k]) bad.push(`npc: chưa có "${k}" trong HEROES`); inSan(x, z, k); }
     if (T.giatHang) inSan(...T.giatHang.thoat.map((v) => v * .98), 'lối thoát');
     if (!T.dot.length && !T.doiThu?.length) bad.push('trận không có đợt lính lẫn đối thủ');
-    { const coAi = new Set([...T.doi.map(([k]) => k), ...(T.doiThu || []).map(([k]) => k), ...(T.npc || []).map(([k]) => k), ...(T.xem || []).map((_, i) => 'xem' + (i + 1)), ...(T.dot.length ? ['dich'] : [])]);
-      const soat = (ls, o) => { for (const it of ls || []) { if (Array.isArray(it)) { if (!coAi.has(it[0])) bad.push(`thoại ${o}: "${it[0]}" không có trong trận`); } else if (it.chon) it.chon.forEach((c) => soat(c.sau, o)); } };
+    { const coAi = new Set([...T.doi.map(([k]) => k), ...(T.doiThu || []).map(([k]) => k), ...(T.npc || []).map(([k]) => k), ...(T.xem || []).map((_, i) => 'xem' + (i + 1)), ...(T.dot.length ? ['dich'] : []), ...Object.keys(T.thoai?.ten || {})]);
+      const soat = (ls, o) => { for (const it of ls || []) { if (Array.isArray(it)) { if (!coAi.has(it[0])) bad.push(`thoại ${o}: "${it[0]}" không có trong trận`); } else if (it.chon) it.chon.forEach((c) => soat(c.sau, o)); else if (it.neu) soat(it.ds, o); } };
       soat(T.thoai?.truoc, 'trước'); for (const [k, ls] of Object.entries(T.thoai?.sau || {})) soat(ls, k); }
     if (T.cho) { if (!TIERS.cho) bad.push('cho: thiếu bậc "cho" trong TIERS'); T.cho.duong.forEach((d, i) => { if (d.length < 2) bad.push(`cho: đường ${i + 1} cần ≥ 2 điểm`); d.forEach(([x, z], j) => j && j < d.length - 1 && inSan(x, z, `đường chợ ${i + 1}`)); }); }
     for (const [k] of T.doi) if (HEROES[k] && T.doi[0][0] !== k && !HEROES[k].ai) bad.push(`đội: "${k}" chưa có hồ sơ ai trong data.js`);
@@ -79,7 +79,7 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
       const D = (await PHO[id]()).default, bad = [], trong = (x, z) => D.dat.some(([a, b, c, d]) => x >= a && x <= c && z >= b && z <= d);
       const co = { tran: TRAN, canh: CANH, duong: DUONG }, ids4 = new Set([...ids2, ...Object.keys(D.phu || {})]);
       if (!trong(D.phong[0], D.phong[1])) bad.push('chỗ Phong đứng ngoài vùng đi được');
-      for (const d of D.diem) { if (d.viec) { for (const k of Object.keys(d.viec.do || {})) if (!DOs[k]) bad.push(`việc ${d.id}: đồ "${k}" chưa có trong DO (luu.js)`); if (!d.viec.cho?.length) bad.push(`việc ${d.id}: chưa có chỗ làm`); for (const c of d.viec.cho || []) if (!trong(c.x, c.z)) bad.push(`việc ${d.id}: chỗ (${c.x}, ${c.z}) ngoài vùng đi được`); } else { const [k, v] = (d.mo || '').split('='); if (!co[k]?.[v]) bad.push(`điểm ${d.id}: không có ${d.mo}`); } if (!trong(d.x, d.z)) bad.push(`điểm ${d.id}: ngoài vùng đi được`); }
+      for (const d of D.diem) { if (d.viec) { for (const k of Object.keys(d.viec.do || {})) if (!DOs[k]) bad.push(`việc ${d.id}: đồ "${k}" chưa có trong DO (luu.js)`); if (!d.viec.cho?.length && !d.viec.vit) bad.push(`việc ${d.id}: chưa có chỗ làm`); for (const c of d.viec.cho || []) if (!trong(c.x, c.z)) bad.push(`việc ${d.id}: chỗ (${c.x}, ${c.z}) ngoài vùng đi được`); } else { const [k, v] = (d.mo || '').split('='); if (!co[k]?.[v]) bad.push(`điểm ${d.id}: không có ${d.mo}`); } if (!trong(d.x, d.z)) bad.push(`điểm ${d.id}: ngoài vùng đi được`); }
       for (const n of D.nguoi) { if (!ids4.has(n.id)) bad.push(`người "${n.id}" không có`); for (const k of [n.den, n.khi, ...Object.keys(n.sau || {})]) if (k && !D.diem.some((d) => d.id === k)) bad.push(`người ${n.id}: điểm "${k}" không có`); if (!n.noi?.length) bad.push(`người ${n.id}: chưa có câu nói`); }
       if (bad.length) { console.log(`✗ phố ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
       if (noBot) { console.log(`✓ phố ${id}: dữ liệu ổn (${D.diem.length} điểm, ${D.nguoi.length} người)`); continue; }

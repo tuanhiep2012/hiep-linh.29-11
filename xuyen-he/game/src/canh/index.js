@@ -5,4 +5,5 @@ export const CANH = {
   'den-lang': () => import('./den-lang.js'),
   'gap-khoa': () => import('./gap-khoa.js'),
   'ba-sau': () => import('./ba-sau.js'),
+  'hung-cay': () => import('./hung-cay.js'),
 };

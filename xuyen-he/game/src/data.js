@@ -36,12 +36,30 @@ export const HEROES = {
     combo: { id: 'gioloc', n: 'GIÓ LỐC', d: 'Cả đoàn tăng tốc 8 giây.' },
     ai: { vitri: 'ngoai', chon: 'gan', ne: .7, nhip: [.4, .25], tai: 'keo' },
   },
+  hung: {
+    n: 'Hùng', nick: 'Trâu Cày', st: [180, 12, 8, 12], face: '#4f6b8a',
+    look: { h: 1.06, w: 1.18, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#4f6b8a', topT: 'ao', pants: '#2a2a2e', shorts: true, shoes: '#5a5048', acc: ['towel:#c9b57a', 'nonla'], layer: ['patch:#c9b57a', 'shoulder:#c9b57a', 'flip'] },
+    lines: { ra: 'Để tao.', cuu: 'Bám vào vai tao!', guc: 'Trâu… còn chưa về…', ha: 'Kéo lê!' },
+    // tài: tóm địch sát bên rồi kéo lê quật đi (dùng chung tài 'quat' – kéo đổ vật nặng)
+    ai: { vitri: 'truoc', chon: 'gan', ne: .2, nhip: [.6, .3], tai: 'quat' },
+  },
+  dai: {
+    n: 'Đại', nick: 'Lưu Ban', st: [210, 9, 7, 15], face: '#c9a23a',
+    look: { h: 1.02, w: 1.3, skin: '#c98f5a', hair: '#141218', hs: 'curly', top: '#c9a23a', topT: 'tee', pants: '#3a3a40', shorts: true, shoes: '#8a6a4a', acc: ['belly', 'nonla'], pat: 'print:#7a2420', layer: ['flip', 'pouch:#8a6a4a'] },
+    lines: { ra: 'Đánh xong cho tao ngủ là được.', cuu: 'Đứng dậy, tao đỡ cho!', guc: 'Cho tao… ngủ tí…', ha: 'Khiên thịt đây!' },
+    // tài: lao vào đỡ đòn thay Phong khi có địch sắp đánh trúng Phong
+    ai: { vitri: 'truoc', chon: 'gan', ne: .1, nhip: [.8, .4], tai: 'khien' },
+  },
   quan: {
     n: 'Quân', nick: 'Shipper', st: [120, 9, 14, 8], face: '#f0a020',
     look: { h: .98, w: .95, skin: '#d9a77c', hair: '#141218', hs: 'short', top: '#f0a020', topT: 'jacket', jk: '#f0a020', pants: '#2a2a2e', shoes: '#3a3a40', acc: ['cap:#f0a020', 'bag:#f0a020'], trim: '#141218', layer: ['gloves:#2a2a2e'] },
     lines: { ra: 'Giao hàng tận nơi!', cuu: 'Em ra sau lưng nó!', guc: 'Hỏng xe rồi…', ha: 'Đơn này xong.' },
     // nhập đoàn ở Chặng 4 – khi đó thêm combo + ai (Giao Hàng Nhanh, lách sau lưng địch)
   },
+  // người đứng trong trận, không đánh (npc của trận)
+  basau: { n: 'Bà Sáu', st: [60, 1, 6, 4], face: '#b8a0d8', khach: true,
+    look: { h: .88, w: .95, skin: '#c98f5a', hair: '#e0dcd4', hs: 'bun', top: '#5a5048', topT: 'ao', pants: '#141218', shoes: '#5a5048', acc: ['nonla'], pat: 'floral:#b8a0d8', layer: ['shoulder:#c9b57a', 'flip'] },
+    lines: { ra: 'Chè xanh mới hãm!' } },
   // khách trong trận (không vào đoàn): không nhận lệnh O, không có chiêu đôi; giu = bán kính giữ quanh chỗ đứng ban đầu
   son: {
     n: 'Sơn', nick: 'Núi', st: [200, 14, 6, 14], face: '#5a5048', khach: true,
@@ -59,11 +77,15 @@ export const TIERS = {
   giat: { n: 'Tên giật hàng', hp: .25, luc: .35, toc: 9, li: 6, block: 0, wind: .45 },
   cho: { n: 'Người đi chợ', hp: .2, luc: .1, toc: 9, li: 4, block: 0, wind: .5 },
   dan: { n: 'Dân phố', hp: .2, luc: .25, toc: 6, li: 4, block: 0, wind: .5 },
+  // tay chân có tên (đợt cuối trận): look riêng
+  baseo: { n: 'Ba Sẹo', hp: 2.2, luc: .95, toc: 8, li: 14, block: .35, wind: .48, heavy: true,
+    look: { h: 1.0, w: 1.05, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#2a2a2e', topT: 'tee', pants: '#3a3a40', shoes: '#2a2a2e', acc: ['scar'], pat: 'print:#5a5048', layer: ['hood:#2a2a2e'] } },
 };
 
 const pick = (a, r) => a[Math.floor(r() * a.length)];
 // lính áo vàng / áo đen theo extras-data.js
 export function linhLook(tier, r) {
+  if (TIERS[tier]?.look) return TIERS[tier].look;
   const vang = tier !== 'giat' && r() < .55;   // tên giật hàng ở phố: không mặc áo Đất Vàng
   if (tier === 'truong') return { h: 1.12, w: 1.3, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#c9a23a', topT: 'jacket', jk: '#141218', pants: '#141218', shoes: '#141218', acc: ['chain', 'watch', 'mustache', 'scar'], layer: ['gloves:#141218'] };
   const body = tier === 'kha' ? pick([[1.04, 1.12], [1.06, 1.2]], r) : pick([[.98, .9], [1, 1], [1.04, 1.14]], r);

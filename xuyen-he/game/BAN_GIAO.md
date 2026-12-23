@@ -134,3 +134,11 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Bộ cảnh `lang_ben_do` (bo-canh.js): đường đất dọc x ở z = 0, lõi làng phía bắc (đình, quán chè Bà Sáu, tiệm ông Bảy, nhà ông ngoại Khoa + kho thóc), gốc gạo (−32.8, 3.6), đồng lúa phía nam, bãi bồi + lều Đất Vàng (x 12–26, z 9–34), sông x > 26, cột mốc "BẾN ĐÒ" (24.6, 2.2).
 - Cảnh: `den-lang`, `gap-khoa` (Khoa nhập đoàn), `ba-sau` (lựa chọn 3 câu). Bản đồ đi bộ `?pho=ben-do`.
 - Bản đồ đi bộ thêm: điểm `tudong` (vào bản đồ là chạy ngay), `sang: '<khoá phố>'` (xong điểm thì về bản đồ khác: Đường 1 → ben-do), `dung` (xe/đồ dựng theo cờ `khi`/`den`), `het` (chữ khi xong hết điểm), `xe: [[mẫu, z, hướng ±1]]` + `xeX`, `xeV`, `thuTuong` (bot thử tường). Việc vặt có thêm loại `bao` (bao thóc → chỗ xếp `den`) và `xa` (vũng xăng loang).
+- **Phần giữa** (điểm `hung-cay` → `chuong-trau` → `lua-vit` → `giu-quan` trong `ben-do.js`):
+  - Cảnh `hung-cay` (ruộng bùn −6.4, 20.2); trận `chuong-trau` (cát, bờ tre, chuồng + trâu, 6 lính; Hùng, Khoa trong đội); trận `giu-quan` (đêm, chõng tre, Bà Sáu đứng xem, Ba Sẹo dẫn đợt 1).
+  - Nhân vật mới trong `HEROES`: `hung` (tài `quat` – tóm, kéo lê quật), `dai` (tài mới `khien` trong `TAI`: địch sắp đánh trúng Phong → lao vào đỡ thay), `basau` (khách, không đánh).
+  - `TIERS.baseo`: tay chân có tên – bậc địch có `look` riêng thì `linhLook` dùng luôn look đó; thoại `dich` ưu tiên địch có tên.
+  - Vật mới trong `VAT`: `chuong`, `trau`, `chong`, `rom`. Sân `tuong: 'tre'` = bờ tre thay tường tôn.
+- **Thoại trận thêm mục** (trong `truoc` / `sau.*`): `{ neu: { qm, co }, ds: [...] }` chỉ chạy khi đủ QM / có cờ; `{ bao: 'CHỮ LỚN' }`; `{ qm, co, tt }` ghi điểm/cờ không cần lựa chọn; `thoai.ten = { ai: 'Tên hiện' }` đặt tên cho người nói (vd. `dich` → Ba Sẹo, `lanh` → Anh Lành chỉ có giọng).
+- **Việc vặt lùa vịt** `viec.vit = { n, giay, vung, chuong, sinh, thieu, bo }` (thay cho `cho`): vịt chạy tránh Phong (hơi xuôi về cửa chuồng), đi thành đàn, vào chuồng chỉ qua cửa phía đông (cạnh x1). Mũi tên chỉ chỗ đứng sau nhóm vịt xa chuồng nhất. Hết giờ hoặc đủ con → báo xong; thiếu con thì `thieu` thay `bo` câu đầu của `sau`. Bot (`auto`) chỉ có 40 giây; `pho.cjs` in số vịt vào chuồng.
+

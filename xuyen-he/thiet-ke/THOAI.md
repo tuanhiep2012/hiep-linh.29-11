@@ -534,6 +534,8 @@
 > **Gợi ý:** Mini-game **lùa vịt**: đi vòng phía sau đàn để lùa vào chuồng tre. 90 giây.
 *(Xong.)*
 > **Đại:** Đủ ba mươi. Ba mươi mốt. Ơ, con nào lạ thế này?
+*(Nếu hết giờ mà chưa đủ – thay 3 câu trên bằng:)*
+> **Đại:** Thiếu mấy con rồi. Thôi, tối nó tự mò về. Vịt làng này khôn hơn người.
 > **Hùng:** Vịt nhà bà Sáu đấy.
 > **Đại:** Thế trả bà. *(nhìn đoàn)* Mà thằng Bá Vương về tận đây làm gì? Có đánh nhau à?
 > **Phong:** Thằng Tùng mất tích. Bọn công ty đất giữ nó.

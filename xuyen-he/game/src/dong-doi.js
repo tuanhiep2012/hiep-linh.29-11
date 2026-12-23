@@ -78,6 +78,15 @@ export const TAI = {
       G.throwVictim(f, new THREE.Vector3(dx / l, 0, dz / l)); G.pop(f, 'QUẬT!', 'big'); f.job = null; return false;
     },
   },
+  // Đại: địch sắp đánh trúng Phong (đang lấy đà, cách Phong < 2,2 m) → lao vào giữa, đỡ thay
+  khien: {
+    thu(f, G, en) {
+      const P = G.phong; if (!P || P.hp <= 0 || f.dist(P) > 6) return false;
+      const e = en.find((o) => o.up && o.state === 'atk' && o.atkPhase === 'wind' && o.target === P && o.dist(P) < 2.2); if (!e) return false;
+      f.pos.set((P.pos.x + e.pos.x) / 2, 0, (P.pos.z + e.pos.z) / 2); f.faceTo(e); e.target = f;
+      f.set('block'); f.invul = .6; f.taiCd = 5; G.pop(f, 'ĐỠ THAY!', 'big'); G.sfx('block'); G.stats.doThay = (G.stats.doThay || 0) + 1; return true;
+    },
+  },
   // Vy: chạy tới kéo đồng đội gục dậy, đưa người đi chợ bị kẹt ra khỏi trận
   keo: {
     thu(f, G) {

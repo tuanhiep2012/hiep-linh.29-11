@@ -97,6 +97,35 @@ const VAT = {
     return { bang: { g, piv, x, z, ry, fallen: 0, t: 0, dir: 1 } };
   },
 };
+// làng Bến Đò: chuồng tạm của công ty (rào tre + mái tôn), con trâu, chõng tre quán chè, đống rơm
+Object.assign(VAT, {
+  chuong: (s, x, z) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const tre = M('#a88a4a');
+    for (let i = -2; i <= 2; i++) { box(.1, 1.4, .1, tre, i * 1.2, .7, -1.8, g); box(.1, 1.4, .1, tre, i * 1.2, .7, 1.8, g); }
+    for (const zz of [-1.8, 1.8]) for (const y of [.5, 1.1]) box(4.9, .07, .07, tre, 0, y, zz, g);
+    for (const y of [.5, 1.1]) box(.07, .07, 3.6, tre, 2.4, y, 0, g);
+    box(5.2, .06, 4, M('#7a8a90', .5), 0, 2.2, 0, g); for (const [cx, cz] of [[-2.5, -1.9], [2.5, -1.9], [-2.5, 1.9], [2.5, 1.9]]) box(.1, 2.2, .1, M('#5a5a5e'), cx, 1.1, cz, g);
+    return { o: g, hw: 2.5, hd: 1.9 };
+  },
+  trau: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const da = M('#4a4a50');
+    box(.7, .65, 1.5, da, 0, .85, 0, g); box(.45, .42, .55, da, 0, 1.0, .95, g);
+    for (const sx of [-1, 1]) { box(.14, .55, .14, da, sx * .25, .28, .55, g); box(.14, .55, .14, da, sx * .25, .28, -.55, g); const sung = box(.5, .07, .07, M('#d8d0c0'), sx * .32, 1.28, .95, g); sung.rotation.z = sx * -.4; }
+    return { o: g, hw: .5, hd: .9 };
+  },
+  chong: (s, x, z) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g);
+    box(1.9, .45, .95, M('#c8a868'), 0, .225, 0, g); for (let i = 0; i < 7; i++) box(1.9, .03, .08, M('#a88848'), 0, .46, -.38 + i * .12, g);
+    const am = new THREE.Mesh(new THREE.SphereGeometry(.13, 8, 6), M('#5a4a3a', .4)); am.position.set(-.5, .6, 0); g.add(am);
+    for (const [cx, cz] of [[-1.6, -1.2], [1.6, -1.2], [-1.6, 1.2], [1.6, 1.2]]) box(.1, 2.3, .1, M('#a88a4a'), cx, 1.15, cz, g);
+    box(3.8, .12, 2.9, M('#b89a58', 1), 0, 2.35, 0, g);
+    return { o: g, hw: .95, hd: .5 };
+  },
+  rom: (s, x, z) => {
+    const o = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.8, 10), M('#d8b860')); o.position.set(x, .9, z); s.add(o);
+    return { o, hw: .9, hd: .9 };
+  },
+});
 export const LOAI_VAT = Object.keys(VAT);
 
 export function buildWorld(scene, T) {
@@ -107,7 +136,10 @@ export function buildWorld(scene, T) {
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   // tường xa: gạch + tôn; tường gần camera chỉ là bờ gạch thấp để không che người
-  const brick = M('#8a5a40'), ton = M('#6a7a80', .6), tonD = M('#55636a', .6);
+  const brick = M(S.tuong === 'tre' ? '#7a6a48' : '#8a5a40'), ton = M('#6a7a80', .6), tonD = M('#55636a', .6);
+  if (S.tuong === 'tre') {   // làng: bờ tre thay tường gạch
+    const tr = M('#6a8a3a'); for (let x = -W; x <= W; x += .7) { const h = 3 + Math.sin(x * 7.3) * .8; box(.12, h, .12, tr, x, h / 2, -(D + .4) - Math.abs(Math.sin(x * 3.1)) * .4, scene); }
+  }
   box(S.w + 1, 1.6, .4, brick, 0, .8, -(D + .2), scene);
   if (S.tuong === 'ton') for (let i = -W; i < W; i += 2) box(1.9, 1.2, .08, (i / 2) % 2 ? ton : tonD, i + 1, 2.2, -(D + .2), scene);
   box(S.w + 1, .45, .4, brick, 0, .22, D + .2, scene);

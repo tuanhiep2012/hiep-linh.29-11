@@ -9,7 +9,7 @@ export function xongDiem(id = tuPho) { if (!id) return; const L = docLuu(); L.ph
 export function nutVePho(panel, xong = true) {
   if (!tuPho || !panel) return; if (xong) xongDiem();
   let b = panel.querySelector('.vePho'); if (!b) { b = document.createElement('button'); b.className = 'big vePho'; panel.appendChild(b); }
-  b.textContent = xong ? 'Về phố ▶' : 'Về phố (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
+  const ve = (Q.get('pho') || 'khu-tro') === 'khu-tro' ? 'Về phố' : 'Về làng'; b.textContent = xong ? ve + ' ▶' : ve + ' (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
 }
 
 /* ---------- túi đồ: xh_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */
