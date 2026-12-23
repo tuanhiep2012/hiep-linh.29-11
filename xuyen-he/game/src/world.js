@@ -121,6 +121,13 @@ Object.assign(VAT, {
     box(3.8, .12, 2.9, M('#b89a58', 1), 0, 2.35, 0, g);
     return { o: g, hw: .95, hd: .5 };
   },
+  // lều bạt xanh công ty (mái chữ A), mở phía +x
+  leu: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const bat = M('#2f74a8', .9);
+    for (const sz of [-1, 1]) { const m = box(3.2, .06, 1.9, bat, 0, 1.05, sz * .78, g); m.rotation.x = sz * .95; }
+    box(.08, 1.9, 3.3, M('#255d88'), -1.6, .95, 0, g); box(3.3, .06, .06, M('#5a5a5e'), 0, 1.82, 0, g);
+    return { o: g, hw: Math.abs(Math.sin(ry)) > .5 ? 1.4 : 1.7, hd: Math.abs(Math.sin(ry)) > .5 ? 1.7 : 1.4 };
+  },
   rom: (s, x, z) => {
     const o = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.8, 10), M('#d8b860')); o.position.set(x, .9, z); s.add(o);
     return { o, hw: .9, hd: .9 };

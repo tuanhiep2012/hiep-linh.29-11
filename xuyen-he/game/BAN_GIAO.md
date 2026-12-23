@@ -45,6 +45,7 @@ Người nói `> **Tên:**` tự khớp nhân vật theo tên trong `chars-data.
 | `@cam x,y,z nhin <ai\|xe\|x,y,z> [giây]` | camera bay tới, nhìn vào |
 | `@cam <tên góc> [giây]` | góc đặt sẵn trong `goc: { tên: 'x,y,z nhin <đích> [giu]' }` của file cảnh; màn dọc tự lùi máy (≤1.8×, dừng trước tường), `giu` = không lùi |
 | `@can <ai> [giây]` | máy tự tìm góc cận mặt: thử các hướng trước mặt, tia không xuyên tường/đầu người khác, người ngồi thì hạ máy ngang mặt |
+| `@do <khoá> <số> …` | thêm đồ vào túi (khoá trong `DO` của `luu.js`) |
 | `@cho <giây>` · `@chu <chữ>` · `@toi [giây]` · `@sang [giây]` | chờ, chữ lớn, tối / sáng màn |
 | `@bo <việc> [tham số]` | việc riêng của bộ cảnh: `hem_pho` có `tv tat\|quangcao\|tin`, `giay hien\|an` (giấy giải toả trên cột điện) |
 
@@ -141,4 +142,11 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - Vật mới trong `VAT`: `chuong`, `trau`, `chong`, `rom`. Sân `tuong: 'tre'` = bờ tre thay tường tôn.
 - **Thoại trận thêm mục** (trong `truoc` / `sau.*`): `{ neu: { qm, co }, ds: [...] }` chỉ chạy khi đủ QM / có cờ; `{ bao: 'CHỮ LỚN' }`; `{ qm, co, tt }` ghi điểm/cờ không cần lựa chọn; `thoai.ten = { ai: 'Tên hiện' }` đặt tên cho người nói (vd. `dich` → Ba Sẹo, `lanh` → Anh Lành chỉ có giọng).
 - **Việc vặt lùa vịt** `viec.vit = { n, giay, vung, chuong, sinh, thieu, bo }` (thay cho `cho`): vịt chạy tránh Phong (hơi xuôi về cửa chuồng), đi thành đàn, vào chuồng chỉ qua cửa phía đông (cạnh x1). Mũi tên chỉ chỗ đứng sau nhóm vịt xa chuồng nhất. Hết giờ hoặc đủ con → báo xong; thiếu con thì `thieu` thay `bo` câu đầu của `sau`. Bot (`auto`) chỉ có 40 giây; `pho.cjs` in số vịt vào chuồng.
+- **Phần cuối** (điểm `bai-boi` → `do-ngang` (chỉ khi có cờ `hoc_do_ngang`: điểm có `neuCo`) → `ong-bay` → `cai-luc` → `bo-song`):
+  - Trận `bai-boi` (25 địch, bậc `trai` không mặc áo Đất Vàng), Tèo đứng trong `npc` rồi vào trận ở đợt có `ra: 'teo'` (bỏ người đứng, sinh địch bậc `teo` tại chỗ).
+  - Đòn `MOVES.quet` (Đò Ngang: 180°, tầm 2,4 m, đỡ được, lùi ra sau mà tránh). Địch có `TIERS.*.quet` tự dùng; đối thủ tay đôi có cách đánh `quet` (học chiêu). Phong có cờ `chieu_do_ngang`: đá nặng khi ≥ 2 địch trong 2,4 m → quét.
+  - Trận `do-ngang`: `huongDan` 1 bước có `xong: true` → đủ số lần là thắng (`G.hdXong`).
+  - Trận `cai-luc`: `TIERS.cailuc.pha2 = { linh, noi, bao }` – còn ≤ 50% máu: hô, gọi thêm lính, cứ `bao` giây quăng bao xi măng (vòng đỏ 1,2 giây) vào chỗ Phong; `T.pha2Noi = [ai, câu]` câu phụ sau 2,8 giây. Thoại có thể dùng khoá bậc địch làm người nói (`cailuc`).
+  - Địch `heavy` (đội trưởng, Ba Sẹo, Tèo, Cai Lực) là `f.trum`: giáp đòn nhẹ, không túm được, thanh máu trùm.
+  - Cảnh: lệnh mới `@do <khoá> <số> …` thêm đồ vào túi (ong-bay: `do_nghe`, `bugi`, `sam`; bo-song: `nap_ong_kinh`, `anh_so_cham_cong`).
 

@@ -24,7 +24,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   // tiến độ
   const L = docLuu(), xong = new Set(L.pho || []);
-  const next = data.diem.find((d) => !xong.has(d.id)) || null;
+  const boQua = (d) => d.neuCo && !L.co?.[d.neuCo];   // điểm tuỳ chọn: chỉ mở khi có cờ (vd. học chiêu Đò Ngang)
+  const next = data.diem.find((d) => !xong.has(d.id) && !boQua(d)) || null;
   const coDiem = (id) => xong.has(id);
 
   // nhân vật

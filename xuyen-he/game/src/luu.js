@@ -14,6 +14,10 @@ export function nutVePho(panel, xong = true) {
 
 /* ---------- túi đồ: xh_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */
 export const DO = {
+  do_nghe: { ten: 'Bộ đồ nghề', icon: '🧰', mo: 'Ông Bảy cho. Cờ lê, tua vít, miếng vá săm – xe hỏng dọc đường tự sửa được.' },
+  sam: { ten: 'Săm', icon: '⭕', mo: 'Săm dự phòng của ông Bảy. Thủng săm giữa đường thì thay luôn, khỏi dắt bộ.' },
+  nap_ong_kinh: { ten: 'Nắp ống kính', icon: '🔘', mo: 'Rơi trong cỏ ở cột mốc bờ sông. Tùng dán chữ "T" lên nắp vì sợ lẫn với máy của câu lạc bộ.' },
+  anh_so_cham_cong: { ten: 'Ảnh sổ chấm công', icon: '📒', mo: 'Bằng chứng 1/4. Sổ chấm công lều Cai Lực, dòng cuối: "chuyển lên Bản Mây – kho chè".' },
   banh_mi: { ten: 'Bánh mì', icon: '🥖', mo: 'Cô Hạnh cho. Ăn trong trận (phím H / nút 🥖): đứng ăn 1 giây, hồi 40% máu.' },
   bugi: { ten: 'Bugi', icon: '🔩', mo: 'Bugi mới – chú chủ tiệm sửa xe đã lắp vào con Wave. Đạp một phát là nổ.' },
 };

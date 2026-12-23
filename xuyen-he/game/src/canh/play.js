@@ -131,6 +131,7 @@ export async function playScene(data, { auto = false } = {}) {
       cam.follow = null; const p0 = cam.p.clone(), l0 = cam.l.clone(); return tween(num(d), (k) => { const e = ease(k); cam.p.lerpVectors(p0, p1, e); cam.l.lerpVectors(l0, l1, e); });
     },
     cho: ([d]) => tween(num(d), () => {}),   // @cho <giây>
+    do: (a) => { const L = docLuu(); L.tui ??= {}; for (let i = 0; i < a.length; i += 2) L.tui[a[i]] = (L.tui[a[i]] || 0) + (+a[i + 1] || 1); luu(L); },   // @do <khoá> <số> … : thêm đồ vào túi (DO trong luu.js)
     chu: (a) => { const el = $('cTitle'); el.textContent = a.join(' '); el.classList.add('on'); },   // @chu <chữ lớn giữa màn>
     toi: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = k; }),   // @toi [giây] – tối dần
     sang: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = 1 - k; }),   // @sang [giây] – sáng dần

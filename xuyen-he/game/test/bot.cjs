@@ -21,11 +21,14 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   // bot: tiến về địch gần nhất, đấm/đá xen kẽ
   for (let i = 0; i < 900; i++) {
     const s = await snap(); lastI = i; if (s.state === 'end') break;
+    if (process.env.DBG && i % 10 === 0) console.error(i, await pg.evaluate(() => { const G = __xh.G, e = G.fighters.find((f) => f.doiThu); return JSON.stringify({ st: G.state, hd: G.hd && [G.hd.buoc, G.hd.dem], P: [G.phong.state, +G.phong.t.toFixed(2)], e: e && [e.state, e.atkPhase, e.cach, +e.dist(G.phong).toFixed(2), +e.aiT.toFixed(2)] }); }));
     const act = await pg.evaluate(({ i, daNem }) => {
       const G = __xh.G, P = G.phong, K = __xh.keys;
       const en = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0 && f.up).sort((a, b) => (b.omHang ? 99 : 0) - (a.omHang ? 99 : 0) + P.dist(a) - P.dist(b));   // đuổi tên ôm hàng trước
       const e = en[0]; K.ax = 0; K.az = 0; if (!e) return 'wait';
       const d = P.dist(e);
+      // trận học chiêu (bước đỡ có xong: true): đứng quay mặt, giữ L khi đối thủ đang lấy đà
+      const hb = G.hd && G.tran.huongDan[G.hd.buoc]; if (hb && hb.k === 'do' && hb.xong) { P.face = P.angTo(e); if (e.state === 'atk' && e.atkPhase === 'wind' && e.t > e.windT - .3) K.down('KeyL'); else if (P.state === 'block' && P.t > .5) K.up('KeyL'); return 'do'; }
       // đi thử tới bảng quảng cáo gần nhất có địch ở gần, đá đổ
       const sign = G.world.props.find((s) => !s.fallen && en.some((o) => Math.hypot(o.pos.x - s.x, o.pos.z - s.z) < 4));
       if (sign && i > 60 && i % 7 === 0 && Math.hypot(P.pos.x - sign.x, P.pos.z - sign.z) < 6) {
@@ -36,7 +39,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
       }
       if (d > 1.3) { K.ax = (e.pos.x - P.pos.x) / d; K.az = (e.pos.z - P.pos.z) / d; K.run = d > 4; return 'move'; }
       const r = i % 9;
-      if ((r === 4 || !daNem) && e.tier !== 'truong') return 'grab';   // chưa túm được lần nào thì thử dày hơn (trận ít địch)
+      if ((r === 4 || !daNem) && !e.trum) return 'grab';   // chưa túm được lần nào thì thử dày hơn (trận ít địch)
       if (r % 3 === 2) { K.down('KeyK'); K.up('KeyK'); return 'K'; }
       K.down('KeyJ'); K.up('KeyJ'); return 'J';
     }, { i, daNem: didThrow });
@@ -49,7 +52,8 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
     if (i === 120 || i === 400) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++ && OUT) await pg.screenshot({ path: path.join(OUT, 'xh_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
     // đồng đội gục → Phong chạy tới giữ E kéo dậy (hoặc Vy kéo trước)
     // trận hướng dẫn: bot tự đấm/đá qua được bước đầu, rồi bỏ qua phần còn lại (đỡ/né cần người)
-    if (i === 70 && s.hd) { didHuongDan = await pg.evaluate(() => __xh.G.hd.buoc >= 1); await pg.evaluate(() => __xh.G.hdBo()); }
+    if (i === 70 && s.hd && !await pg.evaluate(() => __xh.G.tran.huongDan.at(-1).xong)) { didHuongDan = await pg.evaluate(() => __xh.G.hd.buoc >= 1); await pg.evaluate(() => __xh.G.hdBo()); }
+    if (s.hd && !didHuongDan) didHuongDan = await pg.evaluate(() => !!__xh.G.hdXong);
     if (i === 150) {
       await pg.evaluate(() => { __xh.gucThu(__xh.G.mates[0]?.key); __xh.keys.down('KeyO'); __xh.keys.up('KeyO'); });
       didLenh = (await snap()).lenh === 'xong';

@@ -63,7 +63,7 @@ export const TAI = {
   // Sơn: tóm địch sát bên, giữ 0,35 giây rồi quật vào sạp gần (≤ 6 m) hoặc vào đám địch đông nhất
   quat: {
     thu(f, G, en) {
-      const t = en.filter((e) => e.up && e.tier !== 'truong' && f.dist(e) < 1.25).sort((a, b) => f.dist(a) - f.dist(b))[0];
+      const t = en.filter((e) => e.up && !e.trum && f.dist(e) < 1.25).sort((a, b) => f.dist(a) - f.dist(b))[0];
       if (!t) return false;
       f.faceTo(t); if (!G.tryGrab(f)) return false;
       f.job = { loai: 'quat', w: 0 }; f.taiCd = 4.5; G.pop(f, 'TÓM!', 'big'); return true;

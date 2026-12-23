@@ -26,7 +26,7 @@ export class Fighter {
     if (this.side === 'dich') { // thanh máu nhỏ trên đầu
       this.bar = new THREE.Group(); this.bar.position.y = this.rig.top * (o.scale || 1) + .25; this.root.add(this.bar);
       this.bar.add(new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: '#141218', depthTest: false })));
-      this.barF = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: o.tier === 'truong' ? '#e8501c' : '#c9a23a', depthTest: false }));
+      this.barF = new THREE.Mesh(barGeo, new THREE.MeshBasicMaterial({ color: o.trum ? '#e8501c' : '#c9a23a', depthTest: false }));
       this.barF.position.z = .001; this.bar.add(this.barF); this.bar.visible = false; this.bar.renderOrder = 5;
     }
     this.face = 0; this.vel = new THREE.Vector3(); this.y = 0; this.vy = 0;

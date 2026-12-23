@@ -56,6 +56,14 @@ export const HEROES = {
     lines: { ra: 'Giao hàng tận nơi!', cuu: 'Em ra sau lưng nó!', guc: 'Hỏng xe rồi…', ha: 'Đơn này xong.' },
     // nhập đoàn ở Chặng 4 – khi đó thêm combo + ai (Giao Hàng Nhanh, lách sau lưng địch)
   },
+  teo: {
+    n: 'Tèo', nick: 'Đò Ngang', st: [170, 11, 10, 11], face: '#2f74a8', quet: true,
+    look: { h: 1.04, w: 1.0, skin: '#a8703f', hair: '#141218', hs: 'short', top: '#e0dcd4', topT: 'tank', pants: '#2a3a5a', shorts: true, shoes: '#5a5048', acc: ['band:#2f74a8'], layer: ['rolled', 'flip'] },
+    lines: { ra: 'Đứng vững. Tao quét ba lần.', ha: 'Đò Ngang!' },
+  },
+  loi: { n: 'Anh Lợi', st: [60, 1, 6, 4], face: '#6f8f5a', khach: true,
+    look: { h: 1, w: 1, skin: '#a8703f', hair: '#141218', hs: 'short', top: '#6f8f5a', topT: 'ao', pants: '#3a3a40', shoes: '#5a5048', acc: ['nonla'] },
+    lines: { ra: 'Không ký!' } },
   // người đứng trong trận, không đánh (npc của trận)
   basau: { n: 'Bà Sáu', st: [60, 1, 6, 4], face: '#b8a0d8', khach: true,
     look: { h: .88, w: .95, skin: '#c98f5a', hair: '#e0dcd4', hs: 'bun', top: '#5a5048', topT: 'ao', pants: '#141218', shoes: '#5a5048', acc: ['nonla'], pat: 'floral:#b8a0d8', layer: ['shoulder:#c9b57a', 'flip'] },
@@ -77,7 +85,13 @@ export const TIERS = {
   giat: { n: 'Tên giật hàng', hp: .25, luc: .35, toc: 9, li: 6, block: 0, wind: .45 },
   cho: { n: 'Người đi chợ', hp: .2, luc: .1, toc: 9, li: 4, block: 0, wind: .5 },
   dan: { n: 'Dân phố', hp: .2, luc: .25, toc: 6, li: 4, block: 0, wind: .5 },
-  // tay chân có tên (đợt cuối trận): look riêng
+  // tay chân có tên: look riêng; quet = biết Đò Ngang; pha2 = còn ≤ 50% máu thì gọi thêm lính + quăng bao xi măng
+  trai: { n: 'Trai làng bên', hp: .25, luc: .4, toc: 8, li: 6, block: 0, wind: .42 },
+  teo: { n: 'Tèo', hp: 2.0, luc: .85, toc: 10, li: 12, block: .4, wind: .42, heavy: true, quet: true,
+    look: { h: 1.04, w: 1.0, skin: '#a8703f', hair: '#141218', hs: 'short', top: '#e0dcd4', topT: 'tank', pants: '#2a3a5a', shorts: true, shoes: '#5a5048', acc: ['band:#2f74a8'], layer: ['rolled', 'flip'] } },
+  cailuc: { n: 'Cai Lực', hp: 3.4, luc: 1.05, toc: 7, li: 16, block: .3, wind: .52, heavy: true,
+    pha2: { linh: 4, noi: 'Chúng mày! Ra hết đây! Mang bao xi măng ra!', bao: 5 },
+    look: { h: 1.1, w: 1.15, skin: '#a8703f', hair: '#141218', hs: 'long', top: '#3a3a40', topT: 'tank', pants: '#2a2a2e', shoes: '#141218', acc: ['beard', 'scarf:#3a4a2a'], layer: ['gloves:#3a4a2a', 'pouch:#3a2a1a'] } },
   baseo: { n: 'Ba Sẹo', hp: 2.2, luc: .95, toc: 8, li: 14, block: .35, wind: .48, heavy: true,
     look: { h: 1.0, w: 1.05, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#2a2a2e', topT: 'tee', pants: '#3a3a40', shoes: '#2a2a2e', acc: ['scar'], pat: 'print:#5a5048', layer: ['hood:#2a2a2e'] } },
 };
@@ -86,7 +100,7 @@ const pick = (a, r) => a[Math.floor(r() * a.length)];
 // lính áo vàng / áo đen theo extras-data.js
 export function linhLook(tier, r) {
   if (TIERS[tier]?.look) return TIERS[tier].look;
-  const vang = tier !== 'giat' && r() < .55;   // tên giật hàng ở phố: không mặc áo Đất Vàng
+  const vang = tier !== 'giat' && tier !== 'trai' && r() < .55;   // tên giật hàng ở phố: không mặc áo Đất Vàng
   if (tier === 'truong') return { h: 1.12, w: 1.3, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#c9a23a', topT: 'jacket', jk: '#141218', pants: '#141218', shoes: '#141218', acc: ['chain', 'watch', 'mustache', 'scar'], layer: ['gloves:#141218'] };
   const body = tier === 'kha' ? pick([[1.04, 1.12], [1.06, 1.2]], r) : pick([[.98, .9], [1, 1], [1.04, 1.14]], r);
   const acc = [];
@@ -118,6 +132,7 @@ export const MOVES = {
   k: { dmg: 12, wind: .15, act: .1, rec: .26, range: 1.6, arc: 1.1, push: 1.2, kind: 'k', vo: 'da-tong' },
   hk: { dmg: 24, wind: .28, act: .12, rec: .42, range: 1.75, arc: 1.3, push: 4.5, kind: 'k', down: true, guardBreak: true, hard: true, vo: 'da-lai' },
   e: { dmg: 10, wind: 0, act: .1, rec: .4, range: 1.3, arc: 1.0, push: .8, kind: 'p', vo: 'dam-thang' },   // địch đấm (wind theo bậc)
+  quet: { dmg: 16, wind: .5, act: .16, rec: .55, range: 2.4, arc: 3.14, push: 4, kind: 'k', down: true, vo: 'da-lai' },   // Đò Ngang: quét ngang 180°, đỡ được, lùi ra sau là tránh
   eh: { dmg: 18, wind: 0, act: .12, rec: .6, range: 1.6, arc: 1.2, push: 3.5, kind: 'k', down: true, guardBreak: true, vo: 'da-lai' },
 };
 // tư thế (không phải đòn) dùng chiêu võ

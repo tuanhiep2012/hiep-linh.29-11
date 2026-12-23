@@ -50,8 +50,8 @@ export function combatAPI(G) {
       if (t.hpSan && t.hp < t.hpSan) t.hp = t.hpSan;   // trận hướng dẫn: chưa cho gục
       if (a.role === 'player' && t.doiThu) G.hdSu?.(m.guardBreak ? 'nang' : m.kind === 'k' ? 'da' : 'dam');
       G.pop(t, c, mult > 1.5 ? 'crit' : a.role === 'player' ? 'me' : '');
-      const armor = t.tier === 'truong' && !m.hard && !m.down;
-      const push = (opt.push ?? m.push) * (t.tier === 'truong' ? .35 : 1);
+      const armor = t.trum && !m.hard && !m.down;
+      const push = (opt.push ?? m.push) * (t.trum ? .35 : 1);
       t.vel.copy(dir).multiplyScalar(push); t.kbBase = c; t.kbBy = a;
       if (t.state === 'atk' && !armor) t.move = null;
       if (t.state === 'grab') { if (t.victim) t.victim.set('hit'); t.victim = null; }
@@ -118,7 +118,7 @@ export function combatAPI(G) {
 
     // túm + ném
     tryGrab(p) {
-      const t = foes(G, p).filter((o) => o.up && o.tier !== 'truong' && o.state !== 'block' && p.dist(o) < 1.3 && Math.abs(angDiff(p.face, p.angTo(o))) < 1).sort((x, y) => p.dist(x) - p.dist(y))[0];
+      const t = foes(G, p).filter((o) => o.up && !o.trum && o.state !== 'block' && p.dist(o) < 1.3 && Math.abs(angDiff(p.face, p.angTo(o))) < 1).sort((x, y) => p.dist(x) - p.dist(y))[0];
       if (!t) return false;
       p.set('grab'); p.victim = t; t.set('grabbed'); t.grabber = p; t.move = null; G.sfx('grab'); return true;
     },

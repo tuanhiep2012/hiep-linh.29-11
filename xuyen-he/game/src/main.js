@@ -2,7 +2,7 @@
 import { nutVePho, tui, dungDo, docLuu } from './luu.js';
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
-import { HEROES, TIERS, linhLook, danLook } from './data.js';
+import { HEROES, TIERS, MOVES, linhLook, danLook } from './data.js';
 import { TRAN, MAC_DINH } from './tran/index.js';
 import { Fighter, angDiff } from './fighter.js';
 import { combatAPI } from './combat.js';
@@ -57,6 +57,16 @@ G.say = (f, key, cd = 6) => {
   if (cd && G.time - sayT < Math.max(6, cd)) return; sayT = G.time; ui.sub(f.name, line);
 };
 let shakeA = 0; G.shake = (a) => { shakeA = Math.max(shakeA, a); };
+// bao xi măng trùm quăng: bay vòng cung 1,2 giây tới chỗ Phong đứng; trúng ai trong 1,15 m thì ngã
+const baos = [];
+function nemBao(f) {
+  const P = G.phong, x = P.pos.x, z = P.pos.z;
+  const vong = new THREE.Mesh(new THREE.RingGeometry(.85, 1.15, 28), new THREE.MeshBasicMaterial({ color: '#ff3a2a', transparent: true, opacity: .6, side: THREE.DoubleSide, depthWrite: false }));
+  vong.rotation.x = -Math.PI / 2; vong.position.set(x, .03, z); scene.add(vong);
+  const bao = new THREE.Mesh(new THREE.BoxGeometry(.6, .32, .42), new THREE.MeshStandardMaterial({ color: '#cfc8bb', roughness: 1 })); scene.add(bao);
+  f.faceTo(P); f.set('atk'); f.mk = 'e'; f.move = MOVES.e; f.windT = .2; f.hitSet.clear(); G.pop(f, 'BAO XI MĂNG!', 'big');
+  baos.push({ f, vong, bao, x, z, x0: f.pos.x, z0: f.pos.z, t: 0, T: 1.2 });
+}
 const wobs = []; G.wobble = (o) => wobs.push({ o, t: 0, r: o.rotation.z });
 
 /* ---------- dựng người ---------- */
@@ -68,7 +78,7 @@ function hero(key, role, x, z) {
 let rngS = 1; const rnd = () => ((rngS = (rngS * 16807) % 2147483647) / 2147483647);
 function enemy(tier, x, z) {
   const T = TIERS[tier], P = HEROES.phong.st;
-  const f = new Fighter({ tier, name: T.n, side: 'dich', role: 'enemy', look: linhLook(tier, rnd), wind: T.wind, st: [Math.round(P[0] * T.hp), P[1] * T.luc, T.toc, T.li] });
+  const f = new Fighter({ tier, name: T.n, trum: !!T.heavy, tt: T, side: 'dich', role: 'enemy', look: linhLook(tier, rnd), wind: T.wind, st: [Math.round(P[0] * T.hp), P[1] * T.luc, T.toc, T.li] });
   f.blockP = T.block; f.pos.set(x, 0, z); f.face = -Math.PI / 2; scene.add(f.root); G.fighters.push(f); return f;
 }
 function crowd(i, x, z) {
@@ -125,6 +135,7 @@ function hdBuoc(i) {
 G.hdSu = (k) => {
   const H = G.hd; if (!H || G.state !== 'play') return; const b = T.huongDan[H.buoc]; if (b.k !== k || !b.can) return;
   H.dem++; ui.hd(b, H.dem);
+  if (H.dem >= b.can && b.xong) { G.pop(G.phong, 'ĐƯỢC!', 'ay'); G.hdXong = true; for (const f of G.fighters) if (f.doiThu) f.cach = 'dung'; return; }   // bước cuối có xong: true → thắng luôn (trận học chiêu)
   if (H.dem >= b.can) { G.pop(G.phong, 'ĐƯỢC!', 'ay'); setTimeout(() => G.hd === H && H.buoc < T.huongDan.length - 1 && hdBuoc(H.buoc + 1), 700); }
 };
 G.hdBo = () => { if (G.hd) hdBuoc(T.huongDan.length - 1); };
@@ -151,6 +162,8 @@ function reset() {
 }
 function spawnWave(i) {
   wave = i; const w = T.dot[i];
+  // dot.ra = khoá nhân vật đang đứng xem (T.npc) bước vào đánh: bỏ người đứng, sinh địch cùng bậc ở chỗ đó (vd. Tèo đợt cuối)
+  if (w.ra) { const n = G.fighters.find((f) => f.key === w.ra && f.role === 'xem'); if (n) { scene.remove(n.root); G.fighters.splice(G.fighters.indexOf(n), 1); enemy(w.ra, n.pos.x, n.pos.z).invul = .8; } }
   const list = Object.keys(w).filter((t) => TIERS[t]).flatMap((t) => Array(w[t]).fill(t));
   list.forEach((t, k) => {
     const [gx, gz] = T.cong[k % T.cong.length], r = Math.floor(k / T.cong.length);   // lần lượt qua các cổng, xếp lùi dần
@@ -171,12 +184,12 @@ let dlgUI = null, chUI = null;
 function aiNoi(ai) {
   if (/^xem\d$/.test(ai)) return G.fighters.filter((f) => f.role === 'xem' && !f.key)[+ai.slice(3) - 1];
   if (ai === 'dich') return G.fighters.find((f) => f.side === 'dich' && f.omHang) || G.fighters.find((f) => f.side === 'dich' && TIERS[f.tier]?.look) || G.fighters.find((f) => f.side === 'dich' && f.hp > 0) || G.fighters.find((f) => f.side === 'dich');
-  return G.fighters.find((f) => f.key === ai);
+  return G.fighters.find((f) => f.key === ai) || G.fighters.find((f) => f.tier === ai);   // khoá bậc địch có tên (vd. cailuc)
 }
 async function noiDong([ai, line, cu]) {
   const f = aiNoi(ai), P = G.phong; camFocus.f = f || P;
   if (f && f !== P && f.up) f.face = f.angTo(P); if (f && f !== P && P.up && P.hp > 0) P.face = P.angTo(f);
-  await dlgUI.say({ name: T.thoai?.ten?.[ai] || HEROES[ai]?.n || TEN_AI[ai] || ai, line, cu }, HEROES[ai]?.face || '#7a5232');
+  await dlgUI.say({ name: T.thoai?.ten?.[ai] || HEROES[ai]?.n || TIERS[ai]?.n || TEN_AI[ai] || ai, line, cu }, HEROES[ai]?.face || '#7a5232');
 }
 async function chayThoai(ls) {
   for (const it of ls || []) {
@@ -263,9 +276,12 @@ function onKey(k, dn) {
   // L đang giữ + bấm hướng mới = né
   if (dn && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k) && P.state === 'block' && P.dodgeCd <= 0) dodge(P, readDir().clone());
 }
+const hocQuet = !!docLuu().co?.chieu_do_ngang;
 function kick(P, heavy) {
   P.kFired = true;
-  if (P.free) { aim(P); P.attack(heavy ? 'hk' : 'k', G); pLast = G.time; } else if (P.state === 'atk') P.queued = heavy ? 'KH' : 'K';
+  // đã học Đò Ngang (cờ chieu_do_ngang): đá nặng khi có ≥ 2 địch quanh mình 2,4 m → quét ngang 180°
+  const quet = heavy && hocQuet && G.fighters.filter((o) => o.side === 'dich' && o.up && o.dist(P) < 2.4).length >= 2;
+  if (P.free) { aim(P); P.attack(quet ? 'quet' : heavy ? 'hk' : 'k', G); if (quet) { P.windT = .2; ui.pop(P, 'ĐÒ NGANG!', 'big'); G.stats.quet = (G.stats.quet || 0) + 1; } pLast = G.time; } else if (P.state === 'atk') P.queued = heavy ? 'KH' : 'K';
 }
 function dodge(f, d) {
   if (f.role === 'player' && G.fighters.some((o) => o.doiThu && (o.state === 'atk' && o.atkPhase !== 'rec' || o.hucBao > 0 || o.state === 'charge') && o.dist(f) < 3.5)) G.hdSu('ne'); f.dodgeDir = d.clone ? d.clone() : d; f.set('dodge'); f.invul = .25; f.dodgeCd = .6; f.face = Math.atan2(d.x, d.z); }
@@ -394,12 +410,33 @@ function step(dt) {
     G.tickProps(dt);
     for (let i = wobs.length - 1; i >= 0; i--) { const w = wobs[i]; w.t += dt; w.o.rotation.z = w.r + Math.sin(w.t * 40) * .08 * (1 - w.t / .35); if (w.t > .35) { w.o.rotation.z = w.r; wobs.splice(i, 1); } }
     if (G.state === 'play') {
+      // trùm có pha 2 (TIERS.*.pha2): còn ≤ 50% máu → hô, gọi thêm lính, cứ vài giây quăng bao xi măng vào chỗ Phong đứng (vòng đỏ báo trước)
+      for (const f of G.fighters) {
+        const p2 = f.tt?.pha2; if (!p2 || f.hp <= 0) continue;
+        if (!f.pha2 && f.hp <= f.maxhp * .5) {
+          f.pha2 = true; f.baoT = 2.2; ui.sub(f.name, p2.noi); ui.banner('PHA 2', '#ff6a5a');
+          for (let k = 0; k < p2.linh; k++) { const [gx, gz] = T.cong[k % T.cong.length]; enemy('linh', gx, gz).invul = .8; }
+          if (T.pha2Noi) setTimeout(() => ui.sub(...T.pha2Noi), 2800);
+        }
+        if (f.pha2 && f.up && (f.baoT -= dt) <= 0) { f.baoT = p2.bao; nemBao(f); }
+      }
+      for (let i = baos.length - 1; i >= 0; i--) {
+        const b = baos[i]; b.t += dt; const k = Math.min(1, b.t / b.T);
+        b.bao.position.set(b.x0 + (b.x - b.x0) * k, 1.6 + Math.sin(k * Math.PI) * 3 - k * 1.4, b.z0 + (b.z - b.z0) * k); b.bao.rotation.x += dt * 6;
+        b.vong.material.opacity = .35 + .4 * Math.abs(Math.sin(b.t * 8));
+        if (k >= 1 && !b.roi) {
+          b.roi = true; scene.remove(b.vong); b.bao.position.y = .2; b.bao.rotation.set(0, b.bao.rotation.y, 0); G.shake(.2); G.sfx('kick', 30);
+          for (const t of G.fighters) if (t.side === 'ta' && t.up && Math.hypot(t.pos.x - b.x, t.pos.z - b.z) < 1.15) { const dx = t.pos.x - b.x, dz = t.pos.z - b.z, l = Math.hypot(dx, dz) || 1; G.hit(b.f, t, MOVES.eh, { x: dx / l, y: 0, z: dz / l }, { base: 20, push: 2, down: true, unblockable: true }); }
+          G.stats.bao = (G.stats.bao || 0) + 1;
+        }
+        if (b.t > b.T + 6) { scene.remove(b.bao); baos.splice(i, 1); }
+      }
       // dấu "!" (tài riêng của Khoa): địch đang vung đòn sau lưng Phong
       const kh = G.mates.find((m) => m.key === 'khoa' && m.hp > 0), P = G.phong;
       ui.marks(kh ? G.fighters.filter((e) => e.side === 'dich' && e.state === 'atk' && e.atkPhase === 'wind' && e.target === P && e.dist(P) < 2.5 && Math.abs(angDiff(P.face, P.angTo(e))) > 1.9) : []);
       // đợt lính
       const left = G.fighters.filter((f) => f.side === 'dich' && f.hp > 0).length;
-      if (left === 0 && !ended) {
+      if ((left === 0 || G.hdXong) && !ended) {
         waveT += dt;
         if (waveT > 1.6) { waveT = 0; if (wave < T.dot.length - 1) spawnWave(wave + 1); else { ended = true; ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer'); setTimeout(async () => { await thoai([...(G.stats.hang === 'mat' ? T.thoai?.sau?.matHang || [] : []), ...(T.thoai?.sau?.thang || [])]); finish(true); }, 1800); } }
       }

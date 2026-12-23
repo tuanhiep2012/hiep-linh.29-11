@@ -23,11 +23,13 @@ export function aiEnemy(f, G, dt) {
   if (!f.target || !f.target.alive || f.target.hp <= 0 || f.aiT < -4) {
     const heroes = G.fighters.filter((o) => o.side === 'ta' && o.hp > 0);
     const r = Math.random();
-    f.target = r < .62 || f.tier === 'truong' ? G.phong : r < .85 ? pickOne(heroes.filter((o) => o.role === 'mate')) : heroes.filter((o) => o.role === 'crowd').sort((a, b) => f.dist(a) - f.dist(b))[0];
+    f.target = r < .62 || f.trum ? G.phong : r < .85 ? pickOne(heroes.filter((o) => o.role === 'mate')) : heroes.filter((o) => o.role === 'crowd').sort((a, b) => f.dist(a) - f.dist(b))[0];
     if (!f.target || f.target.hp <= 0) f.target = G.phong;
     f.aiT = 1 + Math.random();
   }
   const t = f.target, d = f.dist(t);
+  // Đò Ngang (Tèo): quét ngang 180°, có tiếng hô báo trước
+  if (f.tt?.quet) { f.quetCd = (f.quetCd ?? 2.5) - dt; if (f.quetCd <= 0 && d < 2.2 && t.up) { f.faceTo(t); f.attack('quet', G); G.pop(f, 'ĐÒ NGANG!', 'big'); f.quetCd = 4 + Math.random() * 2; return; } }
   // lính khá / đội trưởng đỡ khi bị đánh
   if (f.state === 'block') { if (f.t > .6) f.set('idle'); f.faceTo(t); f.speed = 0; return; }
   const threat = G.fighters.find((o) => o.side === 'ta' && o.state === 'atk' && o.atkPhase === 'wind' && o.dist(f) < 2 && Math.abs(angDiff(o.face, o.angTo(f))) < .8);
@@ -42,9 +44,9 @@ export function aiEnemy(f, G, dt) {
     else {
       f.speed = 0; f.faceTo(t);
       if (f.aiT <= 0 && t.up) {
-        f.attack(f.tier === 'truong' && Math.random() < .4 ? 'eh' : 'e', G);
-        f.aiT = f.tier === 'truong' ? 1.1 + Math.random() * .6 : .9 + Math.random() * .9;
-        if (f.tier !== 'truong' && Math.random() < .5) f.token = false; // nhường lượt
+        f.attack(f.trum && Math.random() < .4 ? 'eh' : 'e', G);
+        f.aiT = f.trum ? 1.1 + Math.random() * .6 : .9 + Math.random() * .9;
+        if (!f.trum && Math.random() < .5) f.token = false; // nhường lượt
       }
     }
   } else {
@@ -98,6 +100,8 @@ export function aiDoiThu(f, G, dt) {
     return;
   }
   if (!f.free) { f.speed = 0; return; }
+  // học chiêu: cach 'quet' = đứng quét Đò Ngang mỗi ~2,4 giây cho Phong tập đỡ
+  if (f.cach === 'quet') { f.faceTo(P); if (d > 1.9) { f.walk(dirTo(f, P.pos.x, P.pos.z), false, dt); return; } f.speed = 0; if (f.aiT <= 0 && P.up) { f.attack('quet', G); G.pop(f, 'ĐÒ NGANG!', 'big'); f.aiT = 2.4; } return; }
   if (f.cach === 'dung') { f.speed = 0; f.faceTo(P); if (f.state === 'block') f.set('idle'); return; }
   if (f.cach === 'thu') { f.speed = 0; f.faceTo(P); if (f.state !== 'block') { f.set('block'); } f.blockT = 1; return; }
   if (f.state === 'block') { if (f.t > .7 || f.cach === 'danh') f.set('idle'); else { f.faceTo(P); return; } }

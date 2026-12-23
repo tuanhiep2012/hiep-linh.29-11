@@ -58,7 +58,7 @@ export function makeUI(G) {
         el.querySelector('.bar b').style.transform = `scaleX(${Math.max(0, m.hp / m.maxhp)})`; el.classList.toggle('out', m.hp <= 0);
       }
       $('cP').textContent = G.stats.kos[G.phong.key] || 0; $('cK').textContent = G.stats.kos[G.tran.dem] || 0;
-      const boss = G.fighters.find((f) => (f.tier === 'truong' || f.doiThu) && f.alive);
+      const boss = G.fighters.find((f) => (f.trum || f.doiThu) && f.alive);
       $('boss').classList.toggle('hide', !boss); if (boss) $('boss').firstChild.textContent = boss.doiThu ? boss.name.toUpperCase() : 'ĐỘI TRƯỞNG'; if (boss) $('bossHp').style.transform = `scaleX(${Math.max(0, boss.hp / boss.maxhp)})`;
       ui.mini();
     },
@@ -69,7 +69,7 @@ export function makeUI(G) {
       x.fillStyle = '#c9a23a'; for (const s of A.props) if (!s.fallen) x.fillRect((s.x + A.W) * sx - 3, (s.z + A.D) * sz - 1, 6, 3);
       for (const f of G.fighters) {
         if (!f.alive) continue;
-        x.fillStyle = f.role === 'player' ? '#fff' : f.side === 'dan' ? '#f2ede0' : f.side === 'ta' ? (f.role === 'crowd' ? '#6fbf6a' : '#3ad1e8') : f.tier === 'truong' ? '#ff6a2a' : '#c8141d';
+        x.fillStyle = f.role === 'player' ? '#fff' : f.side === 'dan' ? '#f2ede0' : f.side === 'ta' ? (f.role === 'crowd' ? '#6fbf6a' : '#3ad1e8') : f.trum ? '#ff6a2a' : '#c8141d';
         const r = f.role === 'player' ? 4 : 2.5; x.beginPath(); x.arc((f.pos.x + A.W) * sx, (f.pos.z + A.D) * sz, r, 0, 7); x.fill();
       }
     },

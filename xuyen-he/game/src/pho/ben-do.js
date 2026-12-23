@@ -8,7 +8,7 @@ export default {
   troi: 'chieu',
   phong: [-39, 0, 90],
   thuTuong: [-10, 0, 0, 1],   // bot: đi thẳng xuống ruộng phải bị chặn ở mép đường
-  het: '<b>Còn tiếp</b><br><i>Tèo, ông Bảy, Cai Lực… đợt sau</i>',
+  het: '<b>Hết Chặng 1 – Làng Bến Đò</b><br><i>Đường 2 lên Bản Mây: đợt sau</i>',
   // vùng đi được (x0, z0, x1, z1)
   dat: [
     [-42, -1.7, 25.4, 1.7],      // đường đất
@@ -84,6 +84,11 @@ export default {
       goi: 'Đại "Lưu Ban" nhập đoàn',
     } },
     { id: 'giu-quan', ten: 'Tiếng đổ vỡ ở quán chè', o: 'quán chè Bà Sáu (tối)', x: -5.6, z: -1.3, mo: 'tran=giu-quan' },
+    { id: 'bai-boi', ten: 'Trai làng bên vây nhà anh Lợi', o: 'đầu bãi bồi', x: 11.2, z: 8.6, mo: 'tran=bai-boi' },
+    { id: 'do-ngang', ten: 'Học chiêu Đò Ngang với Tèo', o: 'bãi bồi', x: 14.2, z: 12.4, mo: 'tran=do-ngang', neuCo: 'hoc_do_ngang' },
+    { id: 'ong-bay', ten: 'Tiệm sửa xe ông Bảy', o: 'tiệm sửa xe cuối xóm', x: -23.6, z: -2.4, mo: 'canh=ong-bay' },
+    { id: 'cai-luc', ten: 'Lều công ty – Cai Lực', o: 'lều công ty giữa bãi bồi', x: 19.8, z: 21.2, mo: 'tran=cai-luc' },
+    { id: 'bo-song', ten: 'Cột mốc bờ sông', o: 'cột mốc BẾN ĐÒ', x: 23.4, z: 1.0, mo: 'canh=bo-song' },
   ],
   // xe của Phong và Khải: ở bến khi vừa tới, ở gốc gạo sau khi chết máy
   dung: [
@@ -103,7 +108,8 @@ export default {
     { id: 'hung', x: -27.6, z: -1.0, h: 120, khi: 'chuong-trau', noi: ['Để tao.', 'Xe kêu lạ, để tao xem.', 'Cái gì đây? À, tao chưa thấy bao giờ.'] },
     { id: 'dai', x: -13.4, z: 9.6, h: 200, ngoi: 1, khi: 'chuong-trau', den: 'lua-vit', noi: ['Ê. Đuổi vịt tao thì đuổi luôn vào chuồng giùm.'] },
     { id: 'dai', x: -26.6, z: 0.9, h: 150, khi: 'lua-vit', noi: ['Tao đói rồi.', 'Cho tao ngủ tí đã.', 'Bơi thi không?'] },
-    { id: 'ongbay', x: -24, z: -4.4, h: 0, noi: ['Xe kêu thì mang ra.', 'Thằng Hùng vặn ngược ốc lần nữa là ông cho nghỉ việc.'] },
+    { id: 'teo', x: 13.2, z: 11.2, h: 200, khi: 'bai-boi', noi: ['Từ giờ bãi bồi là của bọn tao.', 'Đứa nào áo đen bén mảng tới thì xuống sông.'] },
+    { id: 'ongbay', x: -24, z: -4.4, h: 0, noi: ['Xe kêu thì mang ra.', 'Thằng Hùng vặn ngược ốc lần nữa là ông cho nghỉ việc.'], sau: { 'cai-luc': ['Nghe bảo mấy đứa đánh lão Cai ra trò. Ông mời thay dầu miễn phí.'] } },
     { id: 'bacnong', x: 11.2, z: 3.4, h: 0, noi: ['Biển tôn cắm tận bờ ruộng nhà tôi. Đất của tôi mà tôi phải xin phép bước vào à?'] },
     { id: 'chicay', x: -14, z: -2.2, h: 180, noi: ['Lúa chín vàng thế này mà công ty bảo sắp san lấp. Gặt kịp không cũng chẳng biết.'] },
   ],

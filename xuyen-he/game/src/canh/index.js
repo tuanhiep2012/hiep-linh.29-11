@@ -6,4 +6,6 @@ export const CANH = {
   'gap-khoa': () => import('./gap-khoa.js'),
   'ba-sau': () => import('./ba-sau.js'),
   'hung-cay': () => import('./hung-cay.js'),
+  'ong-bay': () => import('./ong-bay.js'),
+  'bo-song': () => import('./bo-song.js'),
 };
