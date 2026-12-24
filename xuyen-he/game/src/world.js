@@ -137,6 +137,32 @@ Object.assign(VAT, {
     for (const [r, h, y] of [[1.3, 1.8, 1.9], [1, 1.5, 2.9], [.65, 1.2, 3.8]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), M('#2f5a34')); c.position.y = y; g.add(c); }
     return { o: g, hw: .35, hd: .35 };
   },
+  bao_che: (s, x, z, ry = 0) => {   // chồng bao chè trong kho (như bao xi măng: trùm bị đẩy vào thì đổ đè)
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const m = M('#b8a878'), m2 = M('#a89868');
+    for (let i = 0; i < 3; i++) for (let k = 0; k < 3 - i; k++) box(.95, .5, 1.1, (i + k) % 2 ? m : m2, (k - (2 - i) / 2) * 1, .25 + i * .5, 0, g);
+    return { o: g, hw: 1.5, hd: .6, xm: true };
+  },
+  gia_che: (s, x, z, ry = 0) => {   // giá chè cao 3 tầng
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const w = M('#6a4a30');
+    for (const a of [-1.4, 1.4]) for (const b of [-.4, .4]) box(.1, 3.2, .1, w, a, 1.6, b, g);
+    for (const y of [.6, 1.6, 2.6]) { box(3, .08, 1, w, 0, y, 0, g); for (let k = -1; k <= 1; k++) box(.8, .35, .6, M('#b8a878'), k * .95, y + .22, 0, g); }
+    return { o: g, hw: Math.abs(Math.sin(ry)) > .5 ? .5 : 1.5, hd: Math.abs(Math.sin(ry)) > .5 ? 1.5 : .5 };
+  },
+  cau: (s, x, z) => {   // mặt cầu treo chạy từ x sang mép đông sân (không chắn – đi lên được), cột + dây cáp hai bên
+    const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); const L = 24, go = M('#7a5a3a'), cap = M('#3a3a40', .4);
+    for (let i = 0; i < L / .5; i++) box(.4, .06, 2.6, i % 4 === 1 ? M('#6a4a30') : go, .25 + i * .5, .04, 0, g);
+    for (const sz of [-1.45, 1.45]) { box(.3, 2.4, .3, M('#5a3a22'), 0, 1.2, sz, g); box(L, .05, .05, cap, L / 2, 1.05, sz, g); box(L, .04, .04, cap, L / 2, .55, sz, g);
+      for (let i = 1; i < L; i += 1.5) box(.03, .5, .03, cap, i, .8, sz, g); }
+    const k = new THREE.Mesh(new THREE.PlaneGeometry(L, 2.6), M('#10161c')); k.rotation.x = -Math.PI / 2; k.position.set(L / 2, .01, 0); g.add(k);   // khe sâu ngay dưới mặt cầu
+    return { o: g, khong: true };
+  },
+  vuc: (s, x, z, ry = 0, w = 12, d = 7.6) => {   // vực sâu (khe dưới cầu treo), chắn w×d quanh (x, z); mặt tối kéo dài thêm 12 m ra ngoài mép đông sân
+    const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g);
+    const k = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: '#0a0e14' })); k.rotation.x = -Math.PI / 2; k.position.set(6, .015, 0); k.scale.x = 2; g.add(k);
+    for (let i = -w / 2; i < w * 1.5; i += 1.2) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(.45, 0), M('#6a6258')); r.position.set(i + .6, .1, (z > 0 ? -1 : 1) * (d / 2 - .5)); r.scale.y = .5; g.add(r); }
+    const suong = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: '#9aa8b8', transparent: true, opacity: .12, depthWrite: false })); suong.rotation.x = -Math.PI / 2; suong.position.set(6, .05, 0); suong.scale.x = 2; g.add(suong);
+    return { o: g, hw: w / 2, hd: d / 2 };
+  },
   rom: (s, x, z) => {
     const o = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.8, 10), M('#d8b860')); o.position.set(x, .9, z); s.add(o);
     return { o, hw: .9, hd: .9 };
@@ -162,7 +188,7 @@ export function buildWorld(scene, T) {
   box(S.w + 1, 1.6, .4, brick, 0, .8, -(D + .2), scene);
   if (S.tuong === 'ton') for (let i = -W; i < W; i += 2) box(1.9, 1.2, .08, (i / 2) % 2 ? ton : tonD, i + 1, 2.2, -(D + .2), scene);
   box(S.w + 1, .45, .4, brick, 0, .22, D + .2, scene);
-  for (const s of [-1, 1]) box(.4, 1.6, S.d + 1, brick, s * (W + .2), .8, 0, scene);
+  for (const s of [-1, 1]) if (!(s > 0 && S.moDong)) box(.4, 1.6, S.d + 1, brick, s * (W + .2), .8, 0, scene);   // moDong: bỏ tường phía đông (cầu treo đi ra ngoài sân)
 
   for (const [loai, x, z, ry] of T.vat) {
     const r = VAT[loai](scene, x, z, ry);

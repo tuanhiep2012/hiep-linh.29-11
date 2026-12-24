@@ -152,6 +152,7 @@ function reset() {
   const [p0, ...ds] = T.doi;
   G.phong = hero(p0[0], 'player', p0[1], p0[2]);
   G.mates = ds.map(([k, x, z]) => hero(k, 'mate', x, z));
+  { const co = docLuu().co || {}; for (const [k, c, x, z] of T.doiCo || []) if (co[c]) G.mates.push(hero(k, 'mate', x, z)); }   // T.doiCo: [khoá, cờ, x, z] – bạn đã nhập đoàn (có cờ) thì vào đội
   (T.dan || []).forEach(([x, z], i) => crowd(i, x, z));
   (T.doiThu || []).forEach(([k, x, z, c]) => doiThu(k, x, z, c));
   (T.xem || []).forEach(([x, z], i) => nguoiXem(i + 2, x, z));
@@ -161,10 +162,15 @@ function reset() {
   ui.buildMates(G.mates); datLenh(G, 'theo'); ui.lenh();
 }
 function spawnWave(i) {
-  wave = i; const w = T.dot[i];
+  wave = i; let w = T.dot[i];
+  // đợt theo cờ: { chon: [{ co: 'thang_sam', …đợt }, { …đợt mặc định }] } – lấy cái đầu tiên đủ cờ
+  if (w.chon) { const co = docLuu().co || {}; w = w.chon.find((o) => !o.co || co[o.co]) || w.chon.at(-1); }
+  // viện binh giữa trận: vao: [[khoá, x, z]] vào đội ta; noi: [khoá/tên, câu]
+  for (const [k, x, z] of w.vao || []) { const m = hero(k, 'mate', x, z); m.invul = 1; G.mates.push(m); ui.buildMates(G.mates); ui.pop(m, HEROES[k].lines.ra, 'big'); }
+  if (w.noi) ui.sub(T.thoai?.ten?.[w.noi[0]] || HEROES[w.noi[0]]?.n || w.noi[0], w.noi[1]);
   // dot.ra = khoá nhân vật đang đứng xem (T.npc) bước vào đánh: bỏ người đứng, sinh địch cùng bậc ở chỗ đó (vd. Tèo đợt cuối)
   if (w.ra) { const n = G.fighters.find((f) => f.key === w.ra && f.role === 'xem'); if (n) { scene.remove(n.root); G.fighters.splice(G.fighters.indexOf(n), 1); enemy(w.ra, n.pos.x, n.pos.z).invul = .8; } }
-  const list = Object.keys(w).filter((t) => TIERS[t]).flatMap((t) => Array(w[t]).fill(t));
+  const list = Object.keys(w).filter((t) => TIERS[t] && t !== 'co').flatMap((t) => Array(w[t]).fill(t));
   list.forEach((t, k) => {
     const [gx, gz] = T.cong[k % T.cong.length], r = Math.floor(k / T.cong.length);   // lần lượt qua các cổng, xếp lùi dần
     const f = enemy(t, gx - Math.sign(gx) * r * .9, gz + (r % 2 ? .8 : -.8) * Math.min(r, 1)); f.invul = .8;

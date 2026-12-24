@@ -358,6 +358,16 @@ export const BO = {
     // đồi chè xa phía đông + kho chè cổng vàng (bên kia cầu treo)
     for (let r = 0; r < 7; r++) for (let k = 0; k < 9; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.9, 6, 4), M('#3f7a3a')); b.position.set(56 + r * 2.4, .4 + r * .6, -14 + k * 3.2); b.scale.set(1, .6, 1.6); scene.add(b); }
     { const g = new THREE.Group(); g.position.set(66, 4.2, 4); scene.add(g); box(6, 3, 4, M('#b8b0a0'), 0, 1.5, 0, g); box(2, 2, .1, M('#e0b020'), 0, 1, 2.05, g); }
+    // chợ phiên (bắc đường, x −13…7): dãy sạp, băng rôn Đất Vàng, xe tải chở chè
+    for (const [x, id] of [[-11.5, 'thocam'], [-7.5, 'matong'], [-3.5, 'thungngo'], [.5, 'che'], [4.5, 'thocam']]) { P('sap', x, -5, 0); try { P(id, x, -5.6, 0, .8); } catch (e) {} }
+    P('bangronDV', -1.5, -8, 0); P('xetai', 8.5, -7.6, Math.PI / 2); P('baoche', 6, -5.2, 0);
+    // trạm y tế đầu bản (tây bắc)
+    P('tramyte', -20, -8, 0);
+    // lửa trại trên đồi cỏ (đêm đồi chè)
+    { const g = new THREE.Group(); g.position.set(31, 0, -6); scene.add(g);
+      for (let i = 0; i < 4; i++) { const c = box(1, .14, .14, M('#5a3a22'), 0, .1, 0, g); c.rotation.y = i * .8; }
+      const lua = new THREE.Mesh(new THREE.ConeGeometry(.32, .8, 6), new THREE.MeshBasicMaterial({ color: '#ffb040' })); lua.position.y = .45; g.add(lua);
+      for (const [x, z] of [[-1.6, .4], [1.6, -.2], [.2, 1.7], [-.4, -1.7]]) { const d = new THREE.Mesh(new THREE.DodecahedronGeometry(.35, 0), M('#8a8278')); d.position.set(x, .2, z); d.scale.y = .6; g.add(d); } }
     const hemi = new THREE.HemisphereLight('#f4f8ff', '#5a6a48', 1.3); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#fff4e0', 2.2); sun.position.set(20, 30, 15); scene.add(sun);
     return { hemi, sun, nha };

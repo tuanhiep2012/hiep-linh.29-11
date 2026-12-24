@@ -163,3 +163,10 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - **Đua (`duong` có `dua`)**: `dua.doi: [[id, xe, bonus]…]` (người đầu = đối thủ chính), `cua` (càng lớn cua càng phải chậm), `vmax` (Wave khi đua), `tran` (trần tốc đối thủ), `mo`/`thang`/`thua` (thoại), `ket_thang`/`ket_thua`. Vào cua nhanh hơn giới hạn + 1,2 m/s mà vẫn ga → văng vách (tốc × 0,45, xe −4). Thắng: cờ thang_dua_sam; thua: thua_sam.
 - **Đòn mới**: Thác Đổ (`MOVES.thacdo`) – giữ K ≥ 0,8 s (hiện "THẢ!") rồi thả; có khi cờ chieu_thac_do hoặc trận có bước `k:'thacdo'`. Đối thủ `cach:'xoay'` (Sấm): đá xoay 3 nhịp, đỡ nhịp 3 → ngã 1,8 s. `doiThu: [key, x, z, cach]`. Vật mới `da`, `thong`; nền `co`; tường `da`.
 - Lệnh cảnh mới `@co <cờ…> [qm=10]`.
+
+## Bản Mây phần sau (chợ phiên → rời bản)
+- Điểm tiếp theo trên `ban-may`: `ly-ba` → `dieu-tra` (việc: 4 người, `ve.loai:'hoi'` = người đứng hỏi chuyện) → `son-ban` → `cho-phien` → `dung-sap` (việc: `ve.loai:'sap'`, việc có `qm`, `co`) → `ba-me` → `nha-ly-ba` → `apao-theo` → `gia-lu` → `giu-cau` → `kho-che` → `hac-sa` → `ruot-xe` → `chi-ban-kho` → `do-oan` → `dem-doi-che` → `roi-ban-may`. Phụ: `anh-seo` → `chan-duong` → `ban-cao` (cờ vac_xin_ban_cao).
+- **Trận – đội theo cờ**: `doiCo: [[khoá, cờ, x, z]]` – bạn đã nhập đoàn (vy_nhap_doan, mai_nhap_doan, apao_nhap_doan) tự vào đội.
+- **Đợt theo cờ / viện binh**: đợt `{ chon: [{ co, …đợt }, { …mặc định }] }`; trong đợt `vao: [[khoá, x, z]]` (vào đội ta giữa trận), `noi: [khoá|tên, câu]`. Check soát bản mặc định.
+- Tài mới `de` (A Páo: nhảy đè địch trong 1,8–5 m). Nhân vật mới: `apao`, `tnbc` (thanh niên Bản Cao, khách), trùm `hacsa` (pha 2 quăng bao). Vật mới: `bao_che` (đổ đè trùm), `gia_che`, `cau` (mặt cầu treo, không chắn).
+- **Rượt (`dua.ruot`)**: `{ dau, xa, cham, lo, co, thay, banner }` – đối thủ đầu là xe tải (id null, xe 'xetai'), xa quá `xa` thì xe tải chậm chờ; qua `lo` mà đang bám sát thì chạy `thay` + ghi `co`. Kết cục cố định (`thang`, `ket_ten`). Quãng `ruot-xe`.

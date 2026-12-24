@@ -11,5 +11,9 @@ export const TRAN = {
   'cai-luc': () => import('./cai-luc.js'),
   'tay-doi-sam': () => import('./tay-doi-sam.js'),
   'thac-do': () => import('./thac-do.js'),
+  'chan-duong': () => import('./chan-duong.js'),
+  'nha-ly-ba': () => import('./nha-ly-ba.js'),
+  'giu-cau': () => import('./giu-cau.js'),
+  'hac-sa': () => import('./hac-sa.js'),
 };
 export const MAC_DINH = 'bai-dat-sau-cho';

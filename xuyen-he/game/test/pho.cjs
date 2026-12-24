@@ -20,7 +20,7 @@ async function runPho({ id = 'khu-tro' } = {}) {
       if (D.diem[i].tudong && await pg.evaluate(() => __xh.pho.di)) break;   // điểm tự mở
       if (k % 20 === 0) { const p = await pg.evaluate(() => __xh.pho.pos); if (cu && Math.hypot(p[0] - cu[0], p[1] - cu[1]) < .3) {   // kẹt 2 s (góc bàn ghế) → lùi chéo 1 s rồi đi tiếp
         await pg.evaluate((a) => { __xh.keys.ax = Math.cos(a); __xh.keys.az = Math.sin(a); }, Math.random() * 6.28); await pg.waitForTimeout(1000); } cu = p; }
-      const s = await pg.evaluate(() => { const t = __xh.toi(), p = __xh.pho.pos; if (t) { const dx = t[0] - p[0], dz = t[1] - p[1], l = Math.hypot(dx, dz) || 1; __xh.keys.ax = dx / l; __xh.keys.az = dz / l; __xh.keys.run = true; } return { gan: __xh.pho.gan, pos: p }; });
+      const s = await pg.evaluate(() => { const t = __xh.toi(), p = __xh.pho.pos; if (t) { const dx = t[0] - p[0], dz = t[1] - p[1], l = Math.hypot(dx, dz) || 1; __xh.keys.ax = dx / l; __xh.keys.az = dz / l; __xh.keys.run = l > 2.5; } return { gan: __xh.pho.gan, pos: p }; });
       if (s.gan && s.gan.startsWith('Vào: ')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(100); break; }
       if (s.gan && /^(Nhận việc|Báo xong): /.test(s.gan)) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(3000); if (await pg.evaluate(() => __xh.pho.di)) break; continue; }
       if (s.gan && s.gan.includes('(giữ E)')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.keys.down('KeyE'); }); await pg.waitForTimeout(2600); await pg.evaluate(() => __xh.keys.up('KeyE')); continue; }

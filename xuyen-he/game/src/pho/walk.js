@@ -90,6 +90,18 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       a.root.position.set(...v.p); a.root.rotation.y = v.ry || 0; a.pose = 'ngoi'; treA.push(a);
       return (k) => { if (k >= 1 && v.den) { a.root.position.set(...v.den); a.pose = 'dung'; a.root.rotation.y = Math.PI; } else { a.root.position.set(...v.p); a.pose = k > .5 ? 'dung' : 'ngoi'; } };
     }
+    if (v.loai === 'hoi') {   // hỏi chuyện 1 người đứng ở chợ (v.look ghép vào dáng dân bản); xong thì quay mặt lại
+      const a = new Actor('hoi' + v.p.join(), { n: v.n || 'Người trong chợ', look: { h: 1, w: 1, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#2a2a3a', topT: 'ao', pants: '#2a2a2e', shoes: '#5a5048', acc: [], layer: [], ...(v.look || {}) } }, scene);
+      a.root.position.set(...v.p); a.root.rotation.y = v.ry || 0; treA.push(a);
+      return (k) => { a.pose = k > 0 && k < 1 ? 'vay' : 'dung'; };
+    }
+    if (v.loai === 'sap') {   // sạp đổ: dựng dần dậy
+      const m = new THREE.Group(); g.add(m); const go = MS('#8a6a4a');
+      const mat = new THREE.Mesh(new THREE.BoxGeometry(1.6, .08, .9), go); mat.position.y = .8; m.add(mat);
+      for (const [x, z] of [[-.7, -.35], [.7, -.35], [-.7, .35], [.7, .35]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(.08, .8, .08), go); c.position.set(x, .4, z); m.add(c); }
+      const hang = new THREE.Mesh(new THREE.BoxGeometry(1.2, .25, .6), MS('#c8a040')); hang.position.y = .97; m.add(hang);
+      return (k) => { m.rotation.z = (1 - k) * 1.45; m.position.y = (1 - k) * .3; hang.visible = k >= 1; };
+    }
     if (v.loai === 'giay') {
       const giay = new THREE.Mesh(new THREE.PlaneGeometry(.36, .48), new THREE.MeshStandardMaterial({ color: '#f2ede0', side: THREE.DoubleSide })); g.add(giay);
       const soc = new THREE.Mesh(new THREE.PlaneGeometry(.32, .07), new THREE.MeshBasicMaterial({ color: '#c8141d' })); soc.position.set(0, .16, .004); g.add(soc);
@@ -181,7 +193,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       const V = g.o.viec, mau = (n) => npcs.find((o) => o.a.name === n)?.a.color || (n === 'Phong' ? P.color : '#7a5232');
       const doc = async (ls) => { for (const [n, line, cu] of ls) await ui.say({ name: n, line, cu }, mau(n)); };
       if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = !o.da; }); if (vitCho) batVit(); }
-      else { await doc(V.vit && (vs.vit ?? 0) < V.vit.n ? [...(V.vit.thieu || []), ...V.sau.slice(V.vit.bo || 0)] : V.sau); themDo(L, V.do); veTui(); L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
+      else { await doc(V.vit && (vs.vit ?? 0) < V.vit.n ? [...(V.vit.thieu || []), ...V.sau.slice(V.vit.bo || 0)] : V.sau); themDo(L, V.do); if (V.qm) L.qm = (L.qm || 0) + V.qm; if (V.co) { L.co ??= {}; for (const c of V.co) L.co[c] = 1; } veTui(); L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
         if (!auto) setTimeout(() => location.replace(`?pho=${khoa}&tu=${g.o.id}`), 1800); }
       st.noi++; noiDang = false; return;
     }

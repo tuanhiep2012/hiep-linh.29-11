@@ -33,4 +33,27 @@ export default {
     { linh: 5, kha: 2, truong: 1, line: 'Đợt cuối · Lý Bạ gọi thêm người' },
   ],
   ket: { thang: 'GIỮ ĐƯỢC CHỢ!', thua: 'GỤC GIỮA CHỢ…' },
+  thoai: {
+    ten: { dich: 'Bảo kê chợ', ban: 'Chị Ban', lyba: 'Lý Bạ' },
+    truoc: [
+      ['khai', 'Đếm đi, hôm nay tao hạ nhiều hơn.'],
+      ['mai', 'Cười lên nào – à thôi, đánh đi.'],
+      ['vy', 'Ai gục thì gọi tớ! Bà con lùi ra sau tớ!'],
+      ['son', 'Đứa nào lại gần sạp, tao quật!'],
+    ],
+    sau: {
+      thang: [
+        ['ban', 'Tám phút. Sạp đổ ba cái. Thôi, chấp nhận được.', 'nhìn quanh'],
+        ['ban', 'Áo này của ai? Trả người ta đi.', 'còng tay Lý Bạ'],
+        ['lyba', 'Các người không biết tôi làm cho ai đâu! Anh Hắc Sa mà biết…'],
+        ['ban', 'Biết thì bảo anh ấy xuống xã mà nói chuyện với chị.'],
+        { qm: 15, co: ['ly_ba_bi_bat'] },
+        ['son', 'Tao ở lại chợ. Bốc vác cho bà con thì không lấy công. Bọn Đất Vàng thì tao không bốc nữa.', 'vác bao chè lên vai'],
+        ['son', 'Mà này đại ca. Thằng Khánh lớp trưởng giờ học luật rồi đấy. Thằng Cường Bầy Đàn mở quán trà sữa. Có việc gì to thì gọi, cả trường cũ vẫn nghe mày.'],
+        ['phong', 'Ừ. Nhớ rồi.'],
+        ['ban', 'Ai bị xước thì sang trạm y tế đầu bản. Có pin mặt trời V lắp, đêm vẫn sáng đèn, tủ thuốc vẫn lạnh.'],
+        ['vy', 'Để tớ đưa bà con sang. Trạm y tế với điểm trường là hai chỗ tớ chạy qua lại nhiều nhất.'],
+      ],
+    },
+  },
 };

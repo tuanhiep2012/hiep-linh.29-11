@@ -78,6 +78,15 @@ export const TAI = {
       G.throwVictim(f, new THREE.Vector3(dx / l, 0, dz / l)); G.pop(f, 'QUẬT!', 'big'); f.job = null; return false;
     },
   },
+  // A Páo: nhảy từ chỗ cao (≤ 5 m) xuống đè 1 địch – ngã, mất máu; trùm cũng ngã ngắn
+  de: {
+    thu(f, G, en) {
+      const t = en.filter((e) => e.up && f.dist(e) > 1.8 && f.dist(e) < 5).sort((a, b) => f.dist(a) - f.dist(b))[0]; if (!t) return false;
+      const a = Math.atan2(t.pos.x - f.pos.x, t.pos.z - f.pos.z); f.pos.set(t.pos.x - Math.sin(a) * .8, 0, t.pos.z - Math.cos(a) * .8); f.face = a; f.invul = .6;
+      t.hp = Math.max(t.trum ? 1 : 0, t.hp - (t.trum ? 18 : 30)); t.set('down'); t.downDur = t.trum ? .8 : 1.6; G.shake(.15); G.sfx('kick', 20);
+      G.pop(f, 'NHƯ ĐUỔI DÊ!', 'big'); f.taiCd = 6; G.stats.de = (G.stats.de || 0) + 1; return true;
+    },
+  },
   // Đại: địch sắp đánh trúng Phong (đang lấy đà, cách Phong < 2,2 m) → lao vào giữa, đỡ thay
   khien: {
     thu(f, G, en) {

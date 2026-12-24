@@ -183,10 +183,11 @@ export async function playRoad(D, { auto = false } = {}) {
   const rivals = (D.dua?.doi || []).map(([id, xe, bonus = 0], k) => {
     const g = buildProp(xe || 'moto').g; scene.add(g); let a = null;
     if (id && byId[id]) { a = new Actor(id, byId[id], scene); g.add(a.root); a.pose = 'lai'; a.root.position.set(0, .2, -.26); actors.push(a); }
-    const o = { g, a, id, s: 10 - k * 2.2, lat: [-2.2, 2.2, -1.2, 1.3, -2.6, 2.6][k % 6], v: 0, bonus, name: id ? byId[id]?.n : 'Đàn em' };
+    const R = D.dua?.ruot, o = { g, a, id, s: R ? (k ? R.dau - 14 - k * 5 : R.dau) : 10 - k * 2.2, lat: R && !k ? -.6 : [-2.2, 2.2, -1.2, 1.3, -2.6, 2.6][k % 6], v: 0, bonus, name: id ? byId[id]?.n : R && !k ? 'Xe tải' : 'Đàn em' };
     const p = at(o.s, o.lat); g.position.set(p.x, 0, p.z); g.rotation.y = yawAt(o.s); return o;
   });
-  const dua = { on: !!D.dua, chay: false, vang: 0 };
+  // rượt (D.dua.ruot): đối thủ đầu là xe tải – ôm cua chậm hơn (ruot.cham), xa quá ruot.xa thì chạy chậm lại chờ (để người chơi đuổi kịp), sát quá thì rú ga
+  const dua = { on: !!D.dua, chay: false, vang: 0, ruot: D.dua?.ruot, thay: false };
   Object.assign(me, { yaw: yawAt(me.s), fuel: D.xang, dur: 100, flat: false, st: 'lai', steer: 0, slowT: 0, pillion: null });
 
   /* ---- HUD ---- */
@@ -453,11 +454,17 @@ export async function playRoad(D, { auto = false } = {}) {
     // hết xăng
     if (me.fuel <= 0 && me.st === 'lai' && !hetXang) { hetXang = true; if (tramDone || me.s > tramS + 20) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; hetXang = false; }); } else say(D.het_xang); }
     if (!tramDone && tramS && me.s > tramS + 20 && me.fuel <= 0 && !sanXang) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; me.st === 'dat' && mount(); }); }
-    if (dua.on && dua.chay && !done) { const sam = rivals[0]; if (sam && sam.s >= N * .97 && !dua.thua && me.s < N * .97) { dua.thua = true; toast(`${sam.name} về nhất!`); } if (me.s >= N * .97) { done = true; ketDua(!dua.thua); } }
+    if (dua.ruot && dua.chay && !done) {
+      if (!dua.thay && me.s > N * dua.ruot.lo && dua.gap < dua.ruot.xa) { dua.thay = true; stats.co.push(...(dua.ruot.co || [])); say(dua.ruot.thay); }
+      if (me.s >= N * .97 || rivals[0].s >= N * .99) { done = true; ketDua(true); }
+    }
+    else if (dua.on && dua.chay && !done) { const sam = rivals[0]; if (sam && sam.s >= N * .97 && !dua.thua && me.s < N * .97) { dua.thua = true; toast(`${sam.name} về nhất!`); } if (me.s >= N * .97) { done = true; ketDua(!dua.thua); } }
     else if (k > .985 && !done) finish();
   }
   async function ketDua(thang) {
-    busy = true; hint(''); stats.co.push(thang ? 'thang_dua_sam' : 'thua_sam'); stats.thang = thang;
+    busy = true; hint(''); stats.thang = thang;
+    if (dua.ruot) { if (!dua.thay) { stats.co.push(...(dua.ruot.co || [])); await say(dua.ruot.thay); } $('banner').textContent = dua.ruot.banner; $('banner').style.color = '#e0dcd4'; $('banner').classList.add('on'); await wait(1.5); $('banner').classList.remove('on'); await say(D.dua.thang); done = false; finish(); return; }
+    stats.co.push(thang ? 'thang_dua_sam' : 'thua_sam');
     $('banner').textContent = thang ? 'VỀ NHẤT!' : 'VỀ SAU SẤM'; $('banner').style.color = thang ? '#ffcf4a' : '#e0dcd4'; $('banner').classList.add('on');
     await wait(1.5); $('banner').classList.remove('on'); await say(thang ? D.dua.thang : D.dua.thua); done = false; finish();
   }
@@ -466,7 +473,7 @@ export async function playRoad(D, { auto = false } = {}) {
     { const Lu = docLuu(); Lu.tt ??= {}; Lu.co ??= {}; for (const [k, v] of Object.entries(stats.ttAi)) Lu.tt[k] = (Lu.tt[k] || 0) + v; for (const c of stats.co) Lu.co[c] = 1; if (stats.tui) themDo(Lu, stats.tui); ghiLuu(Lu); }
     const t = gameT - stats.t0; $('banner').textContent = D.dich; $('banner').style.color = '#ffcf4a'; $('banner').classList.add('on');
     setTimeout(() => {
-      $('endT').textContent = dua.on ? (stats.thang ? 'THẮNG ĐUA ĐÈO' : 'THUA ĐUA ĐÈO') : 'ĐẾN ' + D.dich; $('endL').textContent = dua.on ? (stats.thang ? D.dua.ket_thang : D.dua.ket_thua) : 'Hết quãng đường thử.';
+      $('endT').textContent = dua.ruot ? D.dua.ket_ten : dua.on ? (stats.thang ? 'THẮNG ĐUA ĐÈO' : 'THUA ĐUA ĐÈO') : 'ĐẾN ' + D.dich; $('endL').textContent = dua.on ? (stats.thang ? D.dua.ket_thang : D.dua.ket_thua) : 'Hết quãng đường thử.';
       $('endTb').innerHTML = [['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')], ['Xăng còn', Math.round(me.fuel)], ['Độ bền xe', Math.round(me.dur)], [D.ttTen || 'Thân thiết Khải', '+' + stats.tt], ['Đồ nhận', stats.do.join(', ') || '—']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
       $('again').textContent = 'Lái lại'; $('again').onclick = () => location.reload(); $('end').classList.remove('hide'); hud.style.display = 'none'; nutVePho($('end'));
     }, 1800);
@@ -487,9 +494,12 @@ export async function playRoad(D, { auto = false } = {}) {
     if (mua.visible) { const a = muaG.attributes.position; for (let i = 1; i < muaP.length; i += 3) { muaP[i] -= dt * 22; if (muaP[i] < -4) muaP[i] += 24; } a.needsUpdate = true; mua.position.set(camera.position.x, camera.position.y, camera.position.z); }
     for (let i = movers.length - 1; i >= 0; i--) { const o = movers[i]; o.s += o.v * dt; const p = at(o.s, o.lat); o.g.position.set(p.x, 0, p.z); o.g.rotation.y = yawAt(o.s); if (o.s > me.s + 160 || o.s > N - 2) { scene.remove(o.g); movers.splice(i, 1); } }
     if (dua.on) {
-      for (const o of rivals) { const want = dua.chay && !done ? Math.min(vlim(o.s + 6), D.dua.tran || 14) + o.bonus : 0; o.v += Math.sign(want - o.v) * Math.min(Math.abs(want - o.v), (want > o.v ? 3.2 : 7) * dt); o.s = Math.min(N, o.s + o.v * dt);
+      for (const o of rivals) { let want = dua.chay && !done ? Math.min(vlim(o.s + 6) - (dua.ruot && o === rivals[0] ? dua.ruot.cham || 0 : 0), D.dua.tran || 14) + o.bonus : 0;
+        if (dua.ruot && dua.chay && !done) { const gap = rivals[0].s - me.s; if (o === rivals[0]) want *= gap > dua.ruot.xa * 1.3 ? .7 : gap < 14 ? 1.18 : 1; else want = Math.max(want, rivals[0].v); } o.v += Math.sign(want - o.v) * Math.min(Math.abs(want - o.v), (want > o.v ? 3.2 : 7) * dt); o.s = Math.min(N, o.s + o.v * dt);
         const p = at(o.s, o.lat), q = yawAt(o.s); o.g.position.set(p.x, 0, p.z); o.g.rotation.set(0, q, -Math.min(.35, cong(o.s) * o.v * .04)); }
-      const xh = 1 + rivals.filter((o) => o.s > me.s).length; hang.textContent = dua.chay ? `Hạng ${xh}/${rivals.length + 1}` : ''; dua.hang = xh;
+      const xh = 1 + rivals.filter((o) => o.s > me.s).length; dua.hang = xh;
+      if (dua.ruot) { const gap = Math.round(rivals[0].s - me.s); dua.gap = gap; hang.textContent = dua.chay ? `Cách xe tải ${Math.max(0, gap)} m` : ''; hang.style.color = gap > dua.ruot.xa ? '#ff6a5a' : ''; }
+      else hang.textContent = dua.chay ? `Hạng ${xh}/${rivals.length + 1}` : '';
     }
     physics(dt); convoy(dt); if (!done) events();
     for (const a of actors) a.update(dt);
@@ -514,6 +524,6 @@ export async function playRoad(D, { auto = false } = {}) {
     renderer.render(scene, camera);
   };
   requestAnimationFrame(tick);
-  if (dua.on) (async () => { await wait(.5); await say(D.dua.mo); for (const t of ['3', '2', '1', 'ĐI!']) { toast(t); await wait(.8); } dua.chay = true; hint('Vào cua nhả ga sớm, ra cua mới tăng tốc. Chạm vách mất tốc.'); setTimeout(() => hint(''), 5000); })();
+  if (dua.on) (async () => { await wait(.5); await say(D.dua.mo); for (const t of dua.ruot ? ['ĐUỔI THEO!'] : ['3', '2', '1', 'ĐI!']) { toast(t); await wait(.8); } dua.chay = true; hint(dua.ruot ? `Giữ khoảng cách dưới ${dua.ruot.xa} m. Xe tải ôm cua rộng – bám ở cua trong.` : 'Vào cua nhả ga sớm, ra cua mới tăng tốc. Chạm vách mất tốc.'); setTimeout(() => hint(''), 5000); })();
   else { hint('W ga · S phanh · A/D lái · Space phanh tay · E xuống xe / vào trạm'); setTimeout(() => hint(''), 5000); }
 }
