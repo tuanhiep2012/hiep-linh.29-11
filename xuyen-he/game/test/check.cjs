@@ -102,13 +102,16 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
   }
   // quãng đường lái xe
   const { DUONG } = await imp('src/duong/index.js'), PROPS = [...fs.readFileSync(path.join(ROOT, 'src/render/props.js'), 'utf8').matchAll(/^  (\w+)\(/gm)].map((m) => m[1]);
-  const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram'];
+  const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram', 'day', 'vuot', 'mua', 'lo', 'sau', 'betong', 'ruong'];
   for (const id of ids.length ? ids.filter((i) => DUONG[i]) : Object.keys(DUONG)) {
     const D = (await DUONG[id]()).default, bad = [];
     for (const [k, xe, sau] of D.doan) { if (!ids2.has(k)) bad.push(`đoàn: không có nhân vật "${k}"`); if (!PROPS.includes(xe)) bad.push(`đoàn: không có xe "${xe}"`); if (sau && !ids2.has(sau)) bad.push(`đoàn: không có người ngồi sau "${sau}"`); }
     for (const m of D.moc) {
       if (!LOAI_MOC.includes(m.loai)) bad.push(`mốc ${m.at}: loại "${m.loai}" chưa có`);
       if (m.vat && !PROPS.includes(m.vat)) bad.push(`mốc ${m.at}: không có vật "${m.vat}"`);
+      if (m.xe && !PROPS.includes(m.xe)) bad.push(`mốc ${m.at}: không có xe "${m.xe}"`);
+      if (m.loai === 'sau') for (const k of Object.keys(m.theo || {})) if (k && !ids2.has(k)) bad.push(`mốc ${m.at}: không có nhân vật "${k}"`);
+      if (m.loai === 'vat' && !m.vat && !m.chu) bad.push(`mốc ${m.at}: pano cần vat hoặc chu`);
       if (m.loai === 'noi' && !D.noi[m.id]) bad.push(`mốc ${m.at}: không có đoạn nói "${m.id}"`);
       if (m.at <= 0 || m.at >= 1) bad.push(`mốc ${m.at}: phải trong (0, 1)`);
     }

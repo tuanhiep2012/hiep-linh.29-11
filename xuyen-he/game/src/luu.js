@@ -21,6 +21,7 @@ export const DO = {
   nap_ong_kinh: { ten: 'Nắp ống kính', icon: '🔘', mo: 'Rơi trong cỏ ở cột mốc bờ sông. Tùng dán chữ "T" lên nắp vì sợ lẫn với máy của câu lạc bộ.' },
   anh_so_cham_cong: { ten: 'Ảnh sổ chấm công', icon: '📒', mo: 'Bằng chứng 1/4. Sổ chấm công lều Cai Lực, dòng cuối: "chuyển lên Bản Mây – kho chè".' },
   banh_mi: { ten: 'Bánh mì', icon: '🥖', mo: 'Cô Hạnh cho. Ăn trong trận (phím H / nút 🥖): đứng ăn 1 giây, hồi 40% máu.' },
+  ma_phanh: { ten: 'Má phanh', icon: '🛞', mo: 'Trong gói phụ tùng ông Bảy gửi lên chân đèo. Phanh mòn thì thay.' },
   bugi: { ten: 'Bugi', icon: '🔩', mo: 'Bugi mới – chú chủ tiệm sửa xe đã lắp vào con Wave. Đạp một phát là nổ.' },
 };
 export const tui = () => docLuu().tui || {};

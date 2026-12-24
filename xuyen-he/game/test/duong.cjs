@@ -15,21 +15,22 @@ async function runDuong({ id = 'duong-1', out = null } = {}) {
   for (let k = 0; k < 4000; k++) {
     const st = await pg.evaluate(() => {
       const X = __xh.duong, me = X.me, K = X.keys, press = (c) => { K.down(c); K.up(c); };
-      const r = { st: me.st, s: Math.round(me.s), N: X.N, fuel: Math.round(me.fuel), flat: me.flat, mg: X.MG.on, prompt: X.prompt?.t, done: X.done, back: me.back?.id, t: Math.round(X.t) };
+      const r = { lo: !!X.lo, mua: X.mua, st: me.st, s: Math.round(me.s), N: X.N, fuel: Math.round(me.fuel), flat: me.flat, mg: X.MG.on, prompt: X.prompt?.t, done: X.done, back: me.back?.id, t: Math.round(X.t) };
+      if (X.MG.on && X.MG.step === 'day') { if (X.MG.gam) K.down('KeyE'); else K.up('KeyE'); return r; }
       if (X.MG.on) { if (X.MG.step === 'chon') X.MG.pick(0); else if (X.MG.x >= X.MG.z0 + .02 && X.MG.x <= X.MG.z0 + X.MG.zw - .02) X.MG.press(); K.up('KeyW'); return r; }
       if (document.querySelector('#hud ~ div button') && X.choose.pick) {}
       if (X.prompt) { if (me.st === 'tram' && !window.__swapped) { window.__swapped = 1; press('KeyQ'); } press(X.prompt.k); return r; }
-      if (me.st === 'lai' && (me.flat || me.fuel <= 0)) { K.up('KeyW'); if (me.v < .5) press('KeyE'); else K.down('KeyS'); return r; }
+      if (me.st === 'lai' && (me.flat || me.fuel <= 0 || X.lo?.can)) { K.up('KeyW'); if (me.v < .5) press('KeyE'); else K.down('KeyS'); return r; }
       K.up('KeyS');
       // lái: ngắm điểm cách 10 m phía trước trên tim đường
-      const p = X.at(me.s + 10), dx = p.x - me.g.position.x, dz = p.z - me.g.position.z, want = Math.atan2(dx, dz);
+      const p = X.at(me.s + 10, X.lo && me.st === 'dat' ? -2.4 : 0), dx = p.x - me.g.position.x, dz = p.z - me.g.position.z, want = Math.atan2(dx, dz);
       let d = want - me.yaw; d = Math.atan2(Math.sin(d), Math.cos(d));
       K.ax = Math.max(-1, Math.min(1, -d * 3)); if (me.st !== 'tram') K.down('KeyW');
       return r;
     });
     if (st.prompt && !seen.has(st.prompt)) { seen.add(st.prompt); log.push(`${st.t}s ${Math.round(st.s / st.N * 100)}% ${st.prompt}`); }
     if (st.mg && !seen.has('mg' + st.s)) { seen.add('mg' + st.s); log.push(`${st.t}s ${Math.round(st.s / st.N * 100)}% minigame`); }
-    if (out && shots < 4 && [.1, .43, .56, .7].some((x, i) => i === shots && st.s / st.N > x)) { await pg.screenshot({ path: path.join(out, `duong_${shots++}.png`) }); }
+    if (out && shots < 4 && (process.env.MOC ? process.env.MOC.split(',').map(Number) : [.1, .43, .56, .7]).some((x, i) => i === shots && st.s / st.N > x)) { await pg.screenshot({ path: path.join(out, `duong_${shots++}.png`) }); }
     if (errs.length || st.done) { log.push(`kết: ${JSON.stringify(st)}`); break; }
     await pg.waitForTimeout(40);
   }

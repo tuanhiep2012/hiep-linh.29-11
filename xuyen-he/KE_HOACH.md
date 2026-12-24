@@ -58,7 +58,7 @@
 - **Duyệt:** chơi trọn từ đầu tới rời làng (~1–1,5 giờ chơi).
 
 ## GĐ 4 – Đường 2 + Chặng 2 Bản Mây
-- [ ] Đường 2 (đèo, xe ba gác không leo nổi, tiệm sửa xe chân đèo).
+- [x] Đường 2 (đèo, đẩy ba gác, xe tải vàng, mưa + mái lán, tiệm sửa xe chân đèo + gói đồ ông Bảy, đường lở dắt xe, trò chuyện theo người ngồi sau, đường bê tông V, CS Đến Bản Mây ngắn) – `?duong=duong-2`.
 - [ ] Bản đồ Bản Mây: đèo, ruộng bậc thang, chợ phiên, đồi chè, cầu treo, kho chè.
 - [ ] Đua đèo + tay đôi Sấm; Mai (mở nhật ký ảnh), A Páo, Vy; Bảo dạy chiêu; chị Ban.
 - [ ] Trận: chợ phiên, giữ cầu treo qua đêm, kho chè + Hắc Sa, rượt xe tải đổ đèo.
