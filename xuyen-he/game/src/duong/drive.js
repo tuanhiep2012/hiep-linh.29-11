@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { buildProp } from '../render/props.js';
 import { Actor, loadChars } from '../canh/play.js';
 import { HEROES } from '../data.js';
+import { dungCanh } from './canh-duong.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, css, html = '', parent = document.body) => { const e = document.createElement(tag); if (css) e.style.cssText = css; e.innerHTML = html; parent.appendChild(e); return e; };
@@ -165,6 +166,8 @@ export async function playRoad(D, { auto = false } = {}) {
   // cổng làng ở đích
   { const g = new THREE.Group(); for (const sd of [-1, 1]) box(.6, 4.5, .6, M('#c8b890'), sd * 5, 2.25, 0, g); box(11, .8, .7, M('#8a3a2a'), 0, 4.6, 0, g);
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(6, .7), new THREE.MeshBasicMaterial({ map: signTex([D.dich], '#8a3a2a', '#ffcf4a', 384, 48) })); sg.position.set(0, 4.6, .36); g.add(sg); place(g, N - 15, 0, true); }
+  // bối cảnh dày: nhà, cây, đồ ven đường, núi xa, mây, chim, khói, nắng đổi màu (src/duong/canh-duong.js)
+  const canhUpd = dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0 }); let troiRuong = false;
 
   /* ---- đoàn xe ---- */
   const crew = D.doan.map(([drv, xe, sau], i) => {
@@ -338,7 +341,7 @@ export async function playRoad(D, { auto = false } = {}) {
       const id = me.back?.id || '', o = m.theo[id] || m.theo['']; if (!o) return; await say(o.thoai); if (o.dat) stats.co.push(o.dat); if (o.tt) themTT(byId[id]?.n || id, o.tt); return; }
     if (m.loai === 'vuot') { for (const [k, id] of (m.ai || [null]).entries()) { const g = buildProp(m.xe || 'xetai').g; scene.add(g); if (id && byId[id]) { const a = new Actor(id, byId[id], scene); g.add(a.root); a.pose = 'lai'; a.root.position.set(0, .2, -.26); actors.push(a); } movers.push({ g, s: me.s - 35 - k * 6, lat: -2.2 + (k % 2) * .9, v: Math.max(me.v, 8) + 10 }); } setTimeout(() => toast('BÍP BÍPPP!'), 900); await wait(2.5); say(m.thoai); return; }
     if (m.loai === 'betong') { say(m.thoai); return; }
-    if (m.loai === 'ruong') { scene.fog.near = 90; scene.fog.far = 600; scene.background.set('#d8e8f0'); scene.fog.color.set('#d8e8f0'); me.slowT = 8; await say(m.thoai); return; }
+    if (m.loai === 'ruong') { troiRuong = true; scene.fog.near = 90; scene.fog.far = 600; scene.background.set('#d8e8f0'); scene.fog.color.set('#d8e8f0'); me.slowT = 8; await say(m.thoai); return; }
     if (m.loai === 'day') { await doDay(m); return; }
     if (m.loai === 'mua') { muaOn(true); say(m.thoai); return; }
     if (m.loai === 'lo') { loM = m; say(m.thoai); return; }
@@ -479,7 +482,7 @@ export async function playRoad(D, { auto = false } = {}) {
     }, 1800);
   }
 
-  window.__xh = { duong: { dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
+  window.__xh = { duong: { tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
   const tick = (now) => {
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000) * speed; last = now; gameT += dt;
@@ -502,6 +505,7 @@ export async function playRoad(D, { auto = false } = {}) {
       else hang.textContent = dua.chay ? `Hạng ${xh}/${rivals.length + 1}` : '';
     }
     physics(dt); convoy(dt); if (!done) events();
+    canhUpd(dt, me.s / N, me.g.position, me.v, mua.visible || troiRuong);
     for (const a of actors) a.update(dt);
     for (const c of crew) c.ride.pose = c === me ? me.ride.pose : (c.v < .3 ? 'lai' : 'lai');
     // camera: 0 sau lưng hơi cao · 1 cao xa điện ảnh · 2 bên hông song song

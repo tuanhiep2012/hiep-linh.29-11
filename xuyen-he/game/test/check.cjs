@@ -9,9 +9,9 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
 (async () => {
   const { TRAN } = await imp('src/tran/index.js'), { HEROES, TIERS } = await imp('src/data.js');
   const LOAI = [...fs.readFileSync(path.join(ROOT, 'src/world.js'), 'utf8').matchAll(/^  (\w+): \(s, x, z/gm)].map((m) => m[1]);
-  const { CANH } = await imp('src/canh/index.js');
+  const { CANH } = await imp('src/canh/index.js'), { DUONG: DUONG0 } = await imp('src/duong/index.js'), { PHO: PHO0 } = await imp('src/pho/index.js');
   const ids = args.filter((a) => !a.startsWith('--'));
-  const list = ids.length ? ids.filter((i) => TRAN[i] || (!CANH[i] && !i.startsWith('duong'))) : Object.keys(TRAN), canhs = ids.length ? ids.filter((i) => CANH[i]) : Object.keys(CANH);
+  const list = ids.length ? ids.filter((i) => TRAN[i] || (!CANH[i] && !DUONG0[i] && !PHO0[i])) : Object.keys(TRAN), canhs = ids.length ? ids.filter((i) => CANH[i]) : Object.keys(CANH);
   let fail = 0;
   for (const id of list) {
     const bad = [];
