@@ -59,7 +59,8 @@
 
 ## GĐ 4 – Đường 2 + Chặng 2 Bản Mây
 - [x] Đường 2 (đèo, đẩy ba gác, xe tải vàng, mưa + mái lán, tiệm sửa xe chân đèo + gói đồ ông Bảy, đường lở dắt xe, trò chuyện theo người ngồi sau, đường bê tông V, CS Đến Bản Mây ngắn) – `?duong=duong-2`.
-- [ ] Bản đồ Bản Mây: đèo, ruộng bậc thang, chợ phiên, đồi chè, cầu treo, kho chè.
+- [x] Bản đồ Bản Mây phần đầu (`?pho=ban-may`): chân đèo, ruộng bậc thang, nhà sàn, thác, điểm trường, đồi đông; đua đèo + tay đôi Sấm, gặp Mai, Bảo + học Thác Đổ, Vy + tìm 6 đứa trẻ, Vy/Mai nhập đoàn.
+- [ ] Bản Mây phần sau: chợ phiên, A Páo + Bà Mế, giữ cầu treo (đêm), Hắc Sa kho chè, CS phản diện 2, đêm đồi chè, rời Bản Mây.
 - [ ] Đua đèo + tay đôi Sấm; Mai (mở nhật ký ảnh), A Páo, Vy; Bảo dạy chiêu; chị Ban.
 - [ ] Trận: chợ phiên, giữ cầu treo qua đêm, kho chè + Hắc Sa, rượt xe tải đổ đèo.
 - [ ] Cắt cảnh: đến núi, nhập đoàn ×3, phản diện 2, đêm đồi chè (Mai), rời núi.

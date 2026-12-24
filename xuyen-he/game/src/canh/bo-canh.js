@@ -309,6 +309,59 @@ export const BO = {
     };
     return { hemi, sun, nha, lua: datLua };
   },
+  // Bản Mây (chặng 2): đường bê tông dọc x ở z = 0 (chân đèo x ≈ −44, cuối x ≈ 34); ruộng bậc thang phía nam (bờ ruộng x −24…−8, z ≈ 9.3);
+  // nhà sàn phía bắc (x −14…10); điểm trường (16, −9); lối lên thác (x ≈ −26) tới hồ thác (−26, −22.5); đồi cỏ phía đông (x 24–44, z −16…14) có suối x ≈ 41, chuồng dê (31, 11); cầu treo x ≈ 47.
+  ban_may(scene, o = {}) {
+    seed = 23; const nha = [];
+    const P = (id, x, z, ry = 0, sc = 1) => { const b = buildProp(id); b.g.position.set(x, 0, z); b.g.rotation.y = ry; b.g.scale.multiplyScalar(sc); scene.add(b.g); return b.g; };
+    const san = (w, d, c, x, z, y = .005) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), c.isMaterial ? c : M(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
+    san(500, 500, '#5f8a42', 0, 0, -.02);
+    san(80, 3.6, '#a29e94', -5, 0, .02);                       // đường bê tông
+    for (let x = -42; x < 34; x += 6) box(.12, .5, .12, M('#f2ede0'), x, .25, 2.1, scene);
+    // ruộng bậc thang phía nam: hàng đầu là ruộng nước, sau đó các bậc cao dần
+    san(70, 5, M('#8ab8c8', .2), -6, 6.4, .03); san(70, .9, '#7a6a48', -6, 9.3, .06);
+    for (let b = 0; b < 9; b++) { const h = .5 + b * 1.15, z = 12.5 + b * 4.6; box(72, h, 4.6, M(b % 3 === 1 ? '#7aa84a' : '#86b452'), -6, h / 2, z, scene); if (b % 2 === 0) san(71, 4.2, M('#9ac8d8', .2), -6, z, h + .02); box(72, .25, .35, M('#6a5a3a'), -6, h + .12, z - 2.2, scene); }
+    // vách núi phía tây (chân đèo) + núi xa
+    for (let z = -40; z <= 40; z += 4) { const h = 10 + Math.abs(Math.sin(z * .3)) * 8; if (Math.abs(z) > 3) box(6, h, 4.2, M('#7a7268'), -49, h / 2, z, scene); }
+    for (let i = 0; i < 26; i++) { const a = i / 26 * 6.28, r = 120 + rnd() * 60, h = 40 + rnd() * 50, c = new THREE.Mesh(new THREE.ConeGeometry(h * .9, h, 6), M(i % 2 ? '#5a7a6a' : '#6a8a78')); c.position.set(Math.cos(a) * r, h / 2 - 3, Math.sin(a) * r); scene.add(c); }
+    // chân đèo: cột cây số đầu bản + biển
+    { const g = new THREE.Group(); g.position.set(-31, 0, 2.4); scene.add(g); box(.5, .9, .25, M('#f2ede0'), 0, .45, 0, g); const t = box(.5, .25, .26, M('#c8141d'), 0, 1, 0, g); t.scale.z = 1;
+      const bien = new THREE.Mesh(new THREE.PlaneGeometry(2.2, .6), new THREE.MeshBasicMaterial({ map: texChu('BẢN MÂY', 256, 64, '#2f6e9e', '#f2ede0') })); bien.position.set(3, 2.2, 0); g.add(bien); box(.1, 2.2, .1, M('#6a6a6a'), 3, 1.1, -.05, g); }
+    // nhà sàn phía bắc + đường đất vào
+    san(24, 6, '#9a8566', -2, -6, .01);
+    for (const [x, z, r] of [[-11, -12, 0], [-3, -13.5, .2], [5, -12, -.15], [-8, -19, .1], [3, -20, 0]]) nha.push(P('nhasan', x, z, r, 1.6));
+    for (const [x, z] of [[-15, -8], [9, -8], [-14, -16], [11, -17]]) P('thong', x, z, rnd() * 3, 1.4);
+    // điểm trường: nhà gạch 2 phòng, mái tôn đỏ, pin mặt trời, biển xanh
+    san(14, 5, '#a8936f', 17, -4.2, .012);
+    { const g = new THREE.Group(); g.position.set(17, 0, -9); scene.add(g); nha.push(g);
+      box(9, 2.8, 4, M('#e0d8c4'), 0, 1.4, 0, g); for (const x of [-2.2, 2.2]) { box(1, 1.9, .06, M('#2f6e9e'), x, .95, 2.02, g); box(1.2, .8, .06, M('#3a4a58'), x + (x < 0 ? 1.6 : -1.6), 1.6, 2.02, g); }
+      const mai2 = box(10, .12, 5.2, M('#c8382a', .6), 0, 3, 0, g); mai2.rotation.x = .1;
+      for (const x of [-3, -1, 1]) { const p = box(1.6, .06, 1, M('#20304a', .3), x, 3.22, -.6, g); p.rotation.x = .3; }
+      const bien = new THREE.Mesh(new THREE.PlaneGeometry(4.6, .6), new THREE.MeshBasicMaterial({ map: texChu('ĐIỂM TRƯỜNG BẢN MÂY · Quỹ học bổng V', 512, 64, '#2f6e9e', '#f2ede0') })); bien.position.set(0, 2.45, 2.04); g.add(bien);
+      box(.08, 4, .08, M('#c8c8c8'), -5.8, 2, 3, g); const co = new THREE.Mesh(new THREE.PlaneGeometry(.9, .6), new THREE.MeshBasicMaterial({ color: '#c8141d', side: THREE.DoubleSide })); co.position.set(-5.35, 3.6, 3); g.add(co); }
+    // lối lên thác + thác nước + hồ
+    san(2.4, 18, '#8a765a', -26, -10, .012);
+    for (let x = -36; x <= -16; x += 2.5) { const h = 13 + Math.sin(x) * 3; box(2.6, h, 3, M('#6a6258'), x, h / 2, -27.5 - Math.abs(Math.sin(x * 1.3)), scene); }
+    const thac = new THREE.Mesh(new THREE.PlaneGeometry(3, 13), new THREE.MeshBasicMaterial({ color: '#e8f4f8', transparent: true, opacity: .85 })); thac.position.set(-26, 6.5, -25.9); scene.add(thac);
+    const ho = new THREE.Mesh(new THREE.CircleGeometry(3.2, 24), M('#5a9ab8', .15)); ho.rotation.x = -Math.PI / 2; ho.position.set(-26, .03, -23.2); scene.add(ho);
+    const bot = new THREE.Mesh(new THREE.CircleGeometry(1.4, 16), new THREE.MeshBasicMaterial({ color: '#f2f8fa', transparent: true, opacity: .7 })); bot.rotation.x = -Math.PI / 2; bot.position.set(-26, .05, -25); scene.add(bot);
+    for (const [x, z, k] of [[-22.6, -21.4, 1], [-30, -22, .8], [-29.2, -19.5, .6]]) { const d = new THREE.Mesh(new THREE.DodecahedronGeometry(k, 0), M('#8a8278')); d.position.set(x, k * .5, z); d.scale.y = .6; scene.add(d); }
+    // đồi cỏ phía đông: đá, bụi, cây to, suối, chuồng dê
+    san(22, 32, '#56803c', 34, -1, .008);
+    const suoi = san(2.2, 34, M('#6aa8c8', .15), 41.5, -1, .03);
+    for (const [x, z, k] of [[30, -10.6, 1.2], [36.5, -12.5, .9], [27, -14, .7]]) { const d = new THREE.Mesh(new THREE.DodecahedronGeometry(k, 0), M('#8a8278')); d.position.set(x, k * .55, z); d.scale.y = .7; scene.add(d); }
+    for (const [x, z] of [[28, 4.2], [33, 6], [26, 9.5], [37.5, -7]]) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(.9, 0), M('#3f6a30')); b.position.set(x, .55, z); b.scale.set(1.3, .8, 1.1); scene.add(b); }
+    { const g = new THREE.Group(); g.position.set(36, 0, -3.6); scene.add(g); box(.5, 3.4, .5, M('#5a3a22'), 0, 1.7, 0, g); for (const [y, r] of [[3.8, 2.2], [5, 1.6]]) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), M('#4e7a38')); c.position.y = y; g.add(c); } }
+    { const g = new THREE.Group(); g.position.set(31, 0, 11.5); scene.add(g); for (const [x, z] of [[-1.6, -1], [1.6, -1], [-1.6, 1], [1.6, 1]]) box(.12, 1.1, .12, M('#6a4a30'), x, .55, z, g); for (const z of [-1, 1]) box(3.3, .08, .08, M('#6a4a30'), 0, .8, z, g); box(.08, .08, 2.1, M('#6a4a30'), 1.6, .8, 0, g);
+      const mai3 = box(3.8, .08, 2.8, M('#8a7a5a'), 0, 1.6, 0, g); mai3.rotation.x = .12; for (const [x, z] of [[-.6, .2], [.5, -.3]]) { box(.7, .45, .3, M('#e8e4d8'), x, .5, z, g); box(.2, .25, .2, M('#e8e4d8'), x + .4, .75, z, g); } }
+    P('cautreo', 48, 0, Math.PI / 2, 1.2);
+    // đồi chè xa phía đông + kho chè cổng vàng (bên kia cầu treo)
+    for (let r = 0; r < 7; r++) for (let k = 0; k < 9; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.9, 6, 4), M('#3f7a3a')); b.position.set(56 + r * 2.4, .4 + r * .6, -14 + k * 3.2); b.scale.set(1, .6, 1.6); scene.add(b); }
+    { const g = new THREE.Group(); g.position.set(66, 4.2, 4); scene.add(g); box(6, 3, 4, M('#b8b0a0'), 0, 1.5, 0, g); box(2, 2, .1, M('#e0b020'), 0, 1, 2.05, g); }
+    const hemi = new THREE.HemisphereLight('#f4f8ff', '#5a6a48', 1.3); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#fff4e0', 2.2); sun.position.set(20, 30, 15); scene.add(sun);
+    return { hemi, sun, nha };
+  },
   // văn phòng tầng cao trên phố, đêm: cửa kính lớn nhìn ra đèn thành phố, bàn gỗ, ghế da, đèn bàn. Cửa kính ở z = −3, bàn ở (0, −0.6)
   van_phong(scene) {
     seed = 5;
@@ -342,4 +395,5 @@ export const TROI = {
   sang: { bg: '#f0d8a8', fog: [30, 140], hemi: 1.4, sun: 2.4, sunC: '#ffd890' },
   chieu: { bg: '#e8c89a', fog: [30, 90], hemi: 1.3, sun: 2.2, sunC: '#ffe2b8' },
   dem: { bg: '#1c2238', fog: [12, 60], hemi: .5, sun: .4, sunC: '#ffcf8a' },
+  nui: { bg: '#cfdce4', fog: [40, 170], hemi: 1.3, sun: 2.2, sunC: '#fff4e0' },
 };

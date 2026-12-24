@@ -177,6 +177,16 @@ export async function playRoad(D, { auto = false } = {}) {
     return { g, ride, back, xe, s: s0, lat, v: 0, isBagac, sau };
   });
   const me = crew[0];
+  /* ---- đua (D.dua): đối thủ chạy theo tốc độ giới hạn ở cua; Phong vào cua quá nhanh mà vẫn ga thì văng ra vách ---- */
+  const cong = (s) => { const i = Math.max(6, Math.min(N - 6, Math.round(s))); const a = T[i - 6], b = T[i + 6]; return Math.acos(Math.max(-1, Math.min(1, a.x * b.x + a.z * b.z))); };
+  const vlim = (s) => Math.max(6.5, 15 - cong(s) * (D.dua?.cua ?? 22));
+  const rivals = (D.dua?.doi || []).map(([id, xe, bonus = 0], k) => {
+    const g = buildProp(xe || 'moto').g; scene.add(g); let a = null;
+    if (id && byId[id]) { a = new Actor(id, byId[id], scene); g.add(a.root); a.pose = 'lai'; a.root.position.set(0, .2, -.26); actors.push(a); }
+    const o = { g, a, id, s: 10 - k * 2.2, lat: [-2.2, 2.2, -1.2, 1.3, -2.6, 2.6][k % 6], v: 0, bonus, name: id ? byId[id]?.n : 'Đàn em' };
+    const p = at(o.s, o.lat); g.position.set(p.x, 0, p.z); g.rotation.y = yawAt(o.s); return o;
+  });
+  const dua = { on: !!D.dua, chay: false, vang: 0 };
   Object.assign(me, { yaw: yawAt(me.s), fuel: D.xang, dur: 100, flat: false, st: 'lai', steer: 0, slowT: 0, pillion: null });
 
   /* ---- HUD ---- */
@@ -191,6 +201,7 @@ export async function playRoad(D, { auto = false } = {}) {
   const note = el('div', 'position:absolute;left:50%;top:52px;transform:translateX(-50%) rotate(-1deg);max-width:min(520px,80vw);background:#ffe680;color:#141218;font-weight:700;font-size:14px;padding:6px 12px;border-radius:2px;box-shadow:0 3px 0 #0005;display:none', '', hud);
   const choice = el('div', 'position:absolute;left:50%;bottom:130px;transform:translateX(-50%);display:none;flex-direction:column;gap:6px;pointer-events:auto', '', hud);
   const mg = el('div', 'position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:min(420px,90vw);background:#1f1a15f2;border:3px solid #c9a23a;border-radius:10px;padding:16px;text-align:center;display:none;pointer-events:auto', '', document.body);
+  const hang = el('div', 'position:absolute;right:14px;top:40px;font-weight:900;font-size:20px;color:#ffcf4a;text-shadow:0 2px 0 #141218', '', hud);
   const toastEl = el('div', 'position:absolute;left:50%;top:38%;transform:translateX(-50%);font-size:22px;font-weight:900;color:#ffcf4a;text-shadow:0 3px 0 #141218;opacity:0;transition:opacity .3s', '', hud);
   const toast = (t) => { toastEl.textContent = t; toastEl.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.style.opacity = 0; }, 1800); };
   const hint = (t) => { note.style.display = t ? 'block' : 'none'; note.textContent = t ? '📌 ' + t : ''; };
@@ -379,14 +390,17 @@ export async function playRoad(D, { auto = false } = {}) {
     const inDat = me.st === 'dat';
     if (me.st === 'tram') { me.v = 0; return; }
     const lat = latOf(me.g.position, me.s), off = Math.abs(lat) > 3.7;
-    let vmax = inDat ? 2.8 : 13.5 * (me.dur < 30 ? .8 : 1) * (me.flat ? .3 : 1) * (off ? .45 : 1) * (me.slowT > 0 ? .65 : 1);
+    let vmax = inDat ? 2.8 : (D.dua?.vmax || 13.5) * (me.dur < 30 ? .8 : 1) * (me.flat ? .3 : 1) * (off ? .45 : 1) * (me.slowT > 0 ? .65 : 1);
     if (!inDat && me.fuel <= 0) vmax = 0;
     if (busy) vmax = 0;
     me.slowT -= dt;
     let a = ga() && vmax > 0 ? (inDat ? 6 : 3.4) * Math.max(0, 1 - me.v / vmax) : -.7;
     if (phanh()) a = -8; if (held.has('Space')) a = -12; if (me.v > vmax) a = Math.min(a, -5);
+    if (dua.on && !dua.chay) a = -8;
+    if (mua.visible && !inDat && a < -3) a *= .45;   // mưa: phanh ăn kém
     me.v = Math.max(0, me.v + a * dt);
-    if (mua.visible && !inDat) { if (a < -3) a *= .45; }   // mưa: phanh ăn kém
+    if (dua.on && dua.chay && !inDat && ga() && me.v > vlim(me.s + 4) + 1.2 && dua.vang <= 0) { me.v *= .45; dua.vang = 1.2; me.dur = Math.max(0, me.dur - 4); toast('VĂNG RA VÁCH! Vào cua phải nhả ga'); stats.vang = (stats.vang || 0) + 1; }
+    dua.vang -= dt;
     if (loM && !loXong && !inDat && me.s > loM.s0 - 7 && me.s < loM.s1) { me.v = 0; if (me.s > loM.s0 - 5) { const c = at(loM.s0 - 7, latOf(me.g.position, me.s)); me.g.position.set(c.x, 0, c.z); } }   // đường lở: không cho chạy xe qua
     me.steer += (lai() - me.steer) * Math.min(1, dt * (mua.visible && !inDat ? 4 : 8));
     me.yaw += me.steer * (inDat ? 1.4 : 1.25) * Math.min(1, me.v / 3 + (inDat ? .6 : 0)) * dt;
@@ -439,20 +453,26 @@ export async function playRoad(D, { auto = false } = {}) {
     // hết xăng
     if (me.fuel <= 0 && me.st === 'lai' && !hetXang) { hetXang = true; if (tramDone || me.s > tramS + 20) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; hetXang = false; }); } else say(D.het_xang); }
     if (!tramDone && tramS && me.s > tramS + 20 && me.fuel <= 0 && !sanXang) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; me.st === 'dat' && mount(); }); }
-    if (k > .985 && !done) finish();
+    if (dua.on && dua.chay && !done) { const sam = rivals[0]; if (sam && sam.s >= N * .97 && !dua.thua && me.s < N * .97) { dua.thua = true; toast(`${sam.name} về nhất!`); } if (me.s >= N * .97) { done = true; ketDua(!dua.thua); } }
+    else if (k > .985 && !done) finish();
+  }
+  async function ketDua(thang) {
+    busy = true; hint(''); stats.co.push(thang ? 'thang_dua_sam' : 'thua_sam'); stats.thang = thang;
+    $('banner').textContent = thang ? 'VỀ NHẤT!' : 'VỀ SAU SẤM'; $('banner').style.color = thang ? '#ffcf4a' : '#e0dcd4'; $('banner').classList.add('on');
+    await wait(1.5); $('banner').classList.remove('on'); await say(thang ? D.dua.thang : D.dua.thua); done = false; finish();
   }
   function finish() {
-    done = true; me.st = 'tram'; hint('');
+    done = true; if (tramS != null) me.st = 'tram'; else busy = true; hint('');
     { const Lu = docLuu(); Lu.tt ??= {}; Lu.co ??= {}; for (const [k, v] of Object.entries(stats.ttAi)) Lu.tt[k] = (Lu.tt[k] || 0) + v; for (const c of stats.co) Lu.co[c] = 1; if (stats.tui) themDo(Lu, stats.tui); ghiLuu(Lu); }
     const t = gameT - stats.t0; $('banner').textContent = D.dich; $('banner').style.color = '#ffcf4a'; $('banner').classList.add('on');
     setTimeout(() => {
-      $('endT').textContent = 'ĐẾN ' + D.dich; $('endL').textContent = 'Hết quãng đường thử.';
+      $('endT').textContent = dua.on ? (stats.thang ? 'THẮNG ĐUA ĐÈO' : 'THUA ĐUA ĐÈO') : 'ĐẾN ' + D.dich; $('endL').textContent = dua.on ? (stats.thang ? D.dua.ket_thang : D.dua.ket_thua) : 'Hết quãng đường thử.';
       $('endTb').innerHTML = [['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')], ['Xăng còn', Math.round(me.fuel)], ['Độ bền xe', Math.round(me.dur)], [D.ttTen || 'Thân thiết Khải', '+' + stats.tt], ['Đồ nhận', stats.do.join(', ') || '—']].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
       $('again').textContent = 'Lái lại'; $('again').onclick = () => location.reload(); $('end').classList.remove('hide'); hud.style.display = 'none'; nutVePho($('end'));
     }, 1800);
   }
 
-  window.__xh = { duong: { get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
+  window.__xh = { duong: { dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
   const tick = (now) => {
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000) * speed; last = now; gameT += dt;
@@ -466,6 +486,11 @@ export async function playRoad(D, { auto = false } = {}) {
     }
     if (mua.visible) { const a = muaG.attributes.position; for (let i = 1; i < muaP.length; i += 3) { muaP[i] -= dt * 22; if (muaP[i] < -4) muaP[i] += 24; } a.needsUpdate = true; mua.position.set(camera.position.x, camera.position.y, camera.position.z); }
     for (let i = movers.length - 1; i >= 0; i--) { const o = movers[i]; o.s += o.v * dt; const p = at(o.s, o.lat); o.g.position.set(p.x, 0, p.z); o.g.rotation.y = yawAt(o.s); if (o.s > me.s + 160 || o.s > N - 2) { scene.remove(o.g); movers.splice(i, 1); } }
+    if (dua.on) {
+      for (const o of rivals) { const want = dua.chay && !done ? Math.min(vlim(o.s + 6), D.dua.tran || 14) + o.bonus : 0; o.v += Math.sign(want - o.v) * Math.min(Math.abs(want - o.v), (want > o.v ? 3.2 : 7) * dt); o.s = Math.min(N, o.s + o.v * dt);
+        const p = at(o.s, o.lat), q = yawAt(o.s); o.g.position.set(p.x, 0, p.z); o.g.rotation.set(0, q, -Math.min(.35, cong(o.s) * o.v * .04)); }
+      const xh = 1 + rivals.filter((o) => o.s > me.s).length; hang.textContent = dua.chay ? `Hạng ${xh}/${rivals.length + 1}` : ''; dua.hang = xh;
+    }
     physics(dt); convoy(dt); if (!done) events();
     for (const a of actors) a.update(dt);
     for (const c of crew) c.ride.pose = c === me ? me.ride.pose : (c.v < .3 ? 'lai' : 'lai');
@@ -489,6 +514,6 @@ export async function playRoad(D, { auto = false } = {}) {
     renderer.render(scene, camera);
   };
   requestAnimationFrame(tick);
-  hint('W ga · S phanh · A/D lái · Space phanh tay · E xuống xe / vào trạm');
-  setTimeout(() => hint(''), 5000);
+  if (dua.on) (async () => { await wait(.5); await say(D.dua.mo); for (const t of ['3', '2', '1', 'ĐI!']) { toast(t); await wait(.8); } dua.chay = true; hint('Vào cua nhả ga sớm, ra cua mới tăng tốc. Chạm vách mất tốc.'); setTimeout(() => hint(''), 5000); })();
+  else { hint('W ga · S phanh · A/D lái · Space phanh tay · E xuống xe / vào trạm'); setTimeout(() => hint(''), 5000); }
 }

@@ -99,10 +99,10 @@ const flash = new THREE.PointLight('#ffffff', 0, 12); scene.add(flash); let flas
 G.chop = (f) => { flash.position.set(f.pos.x, 1.6, f.pos.z); flashT = .25; };
 
 // đối thủ tay đôi (nhân vật trong HEROES đánh phe địch) và người đứng xem
-function doiThu(key, x, z) {
+function doiThu(key, x, z, cach = 'that') {
   const H = HEROES[key];
   const f = new Fighter({ key, name: H.n, side: 'dich', role: 'enemy', st: H.st, look: H.look, color: H.face, wind: .45 });
-  f.doiThu = true; f.cach = 'that'; f.lucGoc = f.luc; f.pos.set(x, 0, z); f.face = -Math.PI / 2; scene.add(f.root); G.fighters.push(f); return f;
+  f.doiThu = true; f.cach = cach; f.lucGoc = f.luc; f.pos.set(x, 0, z); f.face = -Math.PI / 2; scene.add(f.root); G.fighters.push(f); return f;
 }
 function npc(key, x, z, deg = 0) {   // nhân vật đứng trong trận, không đánh (vd. Quân nép tường)
   const H = HEROES[key], f = new Fighter({ key, name: H.n, side: 'dan', role: 'xem', look: H.look, color: H.face, st: [60, 1, 8, 5] });
@@ -153,7 +153,7 @@ function reset() {
   G.phong = hero(p0[0], 'player', p0[1], p0[2]);
   G.mates = ds.map(([k, x, z]) => hero(k, 'mate', x, z));
   (T.dan || []).forEach(([x, z], i) => crowd(i, x, z));
-  (T.doiThu || []).forEach(([k, x, z]) => doiThu(k, x, z));
+  (T.doiThu || []).forEach(([k, x, z, c]) => doiThu(k, x, z, c));
   (T.xem || []).forEach(([x, z], i) => nguoiXem(i + 2, x, z));
   (T.npc || []).forEach(([k, x, z, deg]) => npc(k, x, z, deg));
   if (G.thungRoi) { scene.remove(G.thungRoi); G.thungRoi = null; }
@@ -262,7 +262,7 @@ function onKey(k, dn) {
   }
   if (k === 'KeyK') {
     if (dn && P.state === 'grab') { G.knee(P); return; }
-    if (!dn && downAt.KeyK != null && !P.kFired) { const heavy = G.time - downAt.KeyK >= .3; kick(P, heavy); }
+    if (!dn && downAt.KeyK != null && !P.kFired) { const giu = G.time - downAt.KeyK; kick(P, giu >= .3, coThacDo && giu >= .8); }
     if (dn) P.kFired = false;
   }
   if (k === 'KeyL') {
@@ -277,10 +277,13 @@ function onKey(k, dn) {
   if (dn && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k) && P.state === 'block' && P.dodgeCd <= 0) dodge(P, readDir().clone());
 }
 const hocQuet = !!docLuu().co?.chieu_do_ngang;
-function kick(P, heavy) {
+// Thác Đổ (cờ chieu_thac_do, hoặc trận học có bước k: 'thacdo'): giữ K từ 0,8 giây rồi thả → đòn nặng từ trên xuống
+const coThacDo = !!docLuu().co?.chieu_thac_do || !!T.huongDan?.some((b) => b.k === 'thacdo');
+function kick(P, heavy, thac = false) {
   P.kFired = true;
   // đã học Đò Ngang (cờ chieu_do_ngang): đá nặng khi có ≥ 2 địch quanh mình 2,4 m → quét ngang 180°
   const quet = heavy && hocQuet && G.fighters.filter((o) => o.side === 'dich' && o.up && o.dist(P) < 2.4).length >= 2;
+  if (thac && P.free) { aim(P); P.attack('thacdo', G); ui.pop(P, 'THÁC ĐỔ!', 'big'); G.stats.thacdo = (G.stats.thacdo || 0) + 1; pLast = G.time; return; }
   if (P.free) { aim(P); P.attack(quet ? 'quet' : heavy ? 'hk' : 'k', G); if (quet) { P.windT = .2; ui.pop(P, 'ĐÒ NGANG!', 'big'); G.stats.quet = (G.stats.quet || 0) + 1; } pLast = G.time; } else if (P.state === 'atk') P.queued = heavy ? 'KH' : 'K';
 }
 function dodge(f, d) {
@@ -314,7 +317,9 @@ function playerTick(P, dt) {
   // giữ J 0,3 giây sát địch = túm
   if (held.has('KeyJ') && !grabTried && G.time - downAt.KeyJ >= .3 && (P.free || (P.state === 'atk' && P.atkPhase === 'rec'))) { grabTried = true; if (P.state === 'atk') P.set('idle'); G.tryGrab(P); }
   // giữ K quá 0,45 giây: tự tung đá nặng
-  if (held.has('KeyK') && !P.kFired && G.time - downAt.KeyK >= .45) kick(P, true);
+  if (held.has('KeyK') && !P.kFired && G.time - downAt.KeyK >= (coThacDo ? 1.4 : .45)) kick(P, true, coThacDo);
+  if (coThacDo && held.has('KeyK') && !P.kFired && G.time - downAt.KeyK >= .8 && !P.thacBao) { P.thacBao = true; ui.pop(P, 'THẢ!', 'chip'); }
+  if (!held.has('KeyK')) P.thacBao = false;
   // giữ E cạnh đồng đội gục: kéo dậy
   const gm = G.mates.filter((m) => m.guc && P.dist(m) < 1.5).sort((a, b) => P.dist(a) - P.dist(b))[0];
   G.cuuGan = gm || null;

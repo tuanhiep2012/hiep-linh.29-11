@@ -26,6 +26,7 @@ async function runDuong({ id = 'duong-1', out = null } = {}) {
       const p = X.at(me.s + 10, X.lo && me.st === 'dat' ? -2.4 : 0), dx = p.x - me.g.position.x, dz = p.z - me.g.position.z, want = Math.atan2(dx, dz);
       let d = want - me.yaw; d = Math.atan2(Math.sin(d), Math.cos(d));
       K.ax = Math.max(-1, Math.min(1, -d * 3)); if (me.st !== 'tram') K.down('KeyW');
+      if (X.dua?.on && me.v > X.vlim(me.s + 4) + .6) K.up('KeyW');   // đua: vào cua thì nhả ga
       return r;
     });
     if (st.prompt && !seen.has(st.prompt)) { seen.add(st.prompt); log.push(`${st.t}s ${Math.round(st.s / st.N * 100)}% ${st.prompt}`); }
@@ -34,8 +35,8 @@ async function runDuong({ id = 'duong-1', out = null } = {}) {
     if (errs.length || st.done) { log.push(`kết: ${JSON.stringify(st)}`); break; }
     await pg.waitForTimeout(40);
   }
-  await pg.waitForTimeout(2500); const end = await pg.isVisible('#end'); if (out) await pg.screenshot({ path: path.join(out, 'duong_end.png') });
-  const F = await pg.evaluate(() => ({ fuel: Math.round(__xh.duong.me.fuel), dur: Math.round(__xh.duong.me.dur), tt: __xh.duong.stats.tt, do: __xh.duong.stats.do.length, van: __xh.duong.stats.van, back: __xh.duong.me.back?.id || null }));
+  await pg.waitForTimeout(2500); try { await pg.waitForSelector('#end:not(.hide)', { timeout: 30000 }); } catch {} const end = await pg.isVisible('#end'); if (out) await pg.screenshot({ path: path.join(out, 'duong_end.png') });
+  const F = await pg.evaluate(() => ({ hang: __xh.duong.dua?.hang, vang: __xh.duong.stats.vang || 0, thang: __xh.duong.stats.thang, fuel: Math.round(__xh.duong.me.fuel), dur: Math.round(__xh.duong.me.dur), tt: __xh.duong.stats.tt, do: __xh.duong.stats.do.length, van: __xh.duong.stats.van, back: __xh.duong.me.back?.id || null }));
   await b.close(); srv.close();
   return { id, done: end, final: F, log, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
 }

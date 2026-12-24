@@ -105,6 +105,7 @@ export async function playScene(data, { auto = false } = {}) {
     xe: ([id, loai, p, h = '0']) => { const b = buildProp(loai); scene.add(b.g); const [x, z] = xz(p); b.g.position.set(x, 0, z); b.g.rotation.y = num(h) * Math.PI / 180; xe[id] = { g: b.g, riders: [] }; },   // @xe <tên> <wave|dream|…> x,z [hướng°]
     len: ([ai, x]) => { const a = actors[ai], v = xe[x]; v.g.add(a.root); a.root.position.set(0, .2 - v.riders.length * .02, -.26 - v.riders.length * .5); a.root.rotation.y = 0; a.pose = 'lai'; v.riders.push(a); },   // @len <ai> <xe>
     lam: ([ai, p]) => { actors[ai].pose = p; },
+    co: (a) => { const qm = +((a.find((x) => /^qm=/.test(x)) || 'qm=0').slice(3)); ghiLuu({ co: a.filter((x) => !/^qm=/.test(x)), qm, tt: {} }); },   // @co <cờ…> [qm=10] – ghi cờ / quý mến ngoài lựa chọn
     bo: ([k, ...a]) => { set[k]?.(...a); },   // @bo <việc> [tham số] – việc riêng của bộ cảnh (vd. @bo tv quangcao, @bo giay hien)   // @lam <ai> dung|vay|khoanh|uong|ngoi|lai|cuoi|dap
     quay: ([ai, to]) => { const a = actors[ai], o = to.includes(',') ? new THREE.Vector3(xz(to)[0], 0, xz(to)[1]) : actors[to]?.root.getWorldPosition(new THREE.Vector3()) || xe[to]?.g.position || null;   // @quay <ai> <ai2|xe|x,z|hướng°>
       const from = a.root.rotation.y, ang = o ? Math.atan2(o.x - a.root.position.x, o.z - a.root.position.z) : num(to) * Math.PI / 180; let d = ang - from; d = Math.atan2(Math.sin(d), Math.cos(d)); return tween(.35, (k) => { a.root.rotation.y = from + d * k; }); },   // @quay <ai> <ai2|xe|hướng°>

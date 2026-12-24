@@ -12,6 +12,7 @@ async function runPho({ id = 'khu-tro' } = {}) {
   const U = `http://localhost:${srv.address().port}/index.html?pho=${id}&auto=1`;
   const D = (await import(path.join(ROOT, 'src/pho', id + '.js'))).default, res = [];
   for (let i = 0; i < D.diem.length && !errs.length; i++) {
+    if (D.diem[i].phu) continue;   // điểm phụ: ngoài mạch chính
     await pg.goto(U); await pg.evaluate((xong) => localStorage.setItem('xh_luu', JSON.stringify({ pho: xong[0], co: xong[1] })), [D.diem.slice(0, i).map((d) => d.id), Object.fromEntries(D.diem.filter((d) => d.neuCo).map((d) => [d.neuCo, 1]))]);   // bật cờ của điểm tuỳ chọn để thử luôn
     await pg.goto(U); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 30000 });
     let ok = false, cu = null;

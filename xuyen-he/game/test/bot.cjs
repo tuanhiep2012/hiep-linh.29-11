@@ -29,6 +29,11 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
       const d = P.dist(e);
       // trận học chiêu (bước đỡ có xong: true): đứng quay mặt, giữ L khi đối thủ đang lấy đà
       const hb = G.hd && G.tran.huongDan[G.hd.buoc]; if (hb && hb.k === 'do' && hb.xong) { P.face = P.angTo(e); if (e.state === 'atk' && e.atkPhase === 'wind' && e.t > e.windT - .3) K.down('KeyL'); else if (P.state === 'block' && P.t > .5) K.up('KeyL'); return 'do'; }
+      // học Thác Đổ: sát đối thủ, giữ K ~0,95 giây rồi thả
+      if (hb && hb.k === 'thacdo') { if (d > 1.4) { K.ax = (e.pos.x - P.pos.x) / d; K.az = (e.pos.z - P.pos.z) / d; return 'move'; } P.face = P.angTo(e); if (!window.__kH) { if (P.free) { K.down('KeyK'); window.__kH = G.time; } } else if (G.time - window.__kH > .95) { K.up('KeyK'); window.__kH = 0; } return 'thac'; }
+      // Sấm đá xoay: đỡ nhịp thứ ba
+      if (e.cach === 'xoay' && e.xoayN === 3 && e.state === 'atk' && d < 3) { P.face = P.angTo(e); K.down('KeyL'); return 'do3'; }
+      if (e.cach === 'xoay' && P.state === 'block' && e.xoayN !== 3) K.up('KeyL');
       // đi thử tới bảng quảng cáo gần nhất có địch ở gần, đá đổ
       const sign = G.world.props.find((s) => !s.fallen && en.some((o) => Math.hypot(o.pos.x - s.x, o.pos.z - s.z) < 4));
       if (sign && i > 60 && i % 7 === 0 && Math.hypot(P.pos.x - sign.x, P.pos.z - sign.z) < 6) {

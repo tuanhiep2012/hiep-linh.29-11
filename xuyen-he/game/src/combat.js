@@ -30,6 +30,7 @@ export function combatAPI(G) {
       // đỡ
       if (t.state === 'block' && Math.abs(angDiff(t.face, t.angTo(a))) < 1.4 && !opt.unblockable) {
         if (t.role === 'player' && a.doiThu && !m.guardBreak) G.hdSu?.('do');
+        if (t.role === 'player' && a.cach === 'xoay' && a.xoayN === 3) { a.xoayN = 0; a.set('down'); a.downDur = 1.8; G.pop(a, 'MẤT THĂNG BẰNG!', 'big'); G.hdSu?.('xoay3'); G.stats.xoay3 = (G.stats.xoay3 || 0) + 1; }
         if (m.guardBreak) { G.pop(t, 'PHÁ THẾ', 'big'); }
         else if (t.blockT < .15 && t.role !== 'crowd') { // đỡ đẹp → phản đòn tự động
           G.pop(t, 'ĐỠ ĐẸP!', 'big'); a.set('hit'); a.vel.copy(dir).multiplyScalar(2);
@@ -48,7 +49,7 @@ export function combatAPI(G) {
       const c = dmgCalc(opt.base ?? m.dmg, a, t, mult);
       t.hp -= c; t.lastBy = a; t.hurtT = G.time;
       if (t.hpSan && t.hp < t.hpSan) t.hp = t.hpSan;   // trận hướng dẫn: chưa cho gục
-      if (a.role === 'player' && t.doiThu) G.hdSu?.(m.guardBreak ? 'nang' : m.kind === 'k' ? 'da' : 'dam');
+      if (a.role === 'player' && t.doiThu) { if (a.mk === 'thacdo') G.hdSu?.('thacdo'); G.hdSu?.(m.guardBreak ? 'nang' : m.kind === 'k' ? 'da' : 'dam'); }
       G.pop(t, c, mult > 1.5 ? 'crit' : a.role === 'player' ? 'me' : '');
       const armor = t.trum && !m.hard && !m.down;
       const push = (opt.push ?? m.push) * (t.trum ? .35 : 1);

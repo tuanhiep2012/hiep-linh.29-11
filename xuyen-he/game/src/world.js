@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const M = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 function box(w, h, d, m, x, y, z, p) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); p.add(o); return o; }
 
-const NEN = { dat: ['#9a8566', '#8a765a', '#a8936f', '#7e6c52', '#b09c78'], betong: ['#9a968e', '#8e8a82', '#a6a29a', '#85817a', '#aeaaa2'], cat: ['#d8c49a', '#cdb88c', '#e0cda6', '#c4ae80', '#e6d4ae'] };
+const NEN = { dat: ['#9a8566', '#8a765a', '#a8936f', '#7e6c52', '#b09c78'], betong: ['#9a968e', '#8e8a82', '#a6a29a', '#85817a', '#aeaaa2'], cat: ['#d8c49a', '#cdb88c', '#e0cda6', '#c4ae80', '#e6d4ae'], co: ['#5f8a42', '#56803c', '#6a9448', '#4f7836', '#719a50'] };
 const TROI = {
   chieu: { bg: '#e8c89a', hemi: ['#fff2dc', '#6a5a48', 1.3], sun: ['#ffe2b8', 2.2] },
   trua: { bg: '#bcd8e8', hemi: ['#ffffff', '#7a6a58', 1.5], sun: ['#fff8ee', 2.6] },
@@ -128,6 +128,15 @@ Object.assign(VAT, {
     box(.08, 1.9, 3.3, M('#255d88'), -1.6, .95, 0, g); box(3.3, .06, .06, M('#5a5a5e'), 0, 1.82, 0, g);
     return { o: g, hw: Math.abs(Math.sin(ry)) > .5 ? 1.4 : 1.7, hd: Math.abs(Math.sin(ry)) > .5 ? 1.7 : 1.4 };
   },
+  da: (s, x, z, ry = 0) => {   // tảng đá núi
+    const o = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), M('#8a8278')); o.position.set(x, .55, z); o.scale.set(1.3, .75, 1.05); o.rotation.y = ry; s.add(o);
+    return { o, hw: 1.15, hd: .95 };
+  },
+  thong: (s, x, z) => {   // cây thông
+    const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g); box(.25, 1.6, .25, M('#5a3a22'), 0, .8, 0, g);
+    for (const [r, h, y] of [[1.3, 1.8, 1.9], [1, 1.5, 2.9], [.65, 1.2, 3.8]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), M('#2f5a34')); c.position.y = y; g.add(c); }
+    return { o: g, hw: .35, hd: .35 };
+  },
   rom: (s, x, z) => {
     const o = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.8, 10), M('#d8b860')); o.position.set(x, .9, z); s.add(o);
     return { o, hw: .9, hd: .9 };
@@ -143,7 +152,10 @@ export function buildWorld(scene, T) {
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   // tường xa: gạch + tôn; tường gần camera chỉ là bờ gạch thấp để không che người
-  const brick = M(S.tuong === 'tre' ? '#7a6a48' : '#8a5a40'), ton = M('#6a7a80', .6), tonD = M('#55636a', .6);
+  const brick = M(S.tuong === 'tre' ? '#7a6a48' : S.tuong === 'da' ? '#6a6258' : '#8a5a40'), ton = M('#6a7a80', .6), tonD = M('#55636a', .6);
+  if (S.tuong === 'da') {   // núi: vách đá phía xa thay tường gạch
+    const dm = M('#7a7268'); for (let x = -W; x <= W; x += 1.6) { const h = 2.5 + Math.abs(Math.sin(x * 1.7)) * 2.5; box(1.7, h, 1.2 + Math.abs(Math.sin(x)) , dm, x, h / 2, -(D + .8), scene); }
+  }
   if (S.tuong === 'tre') {   // làng: bờ tre thay tường gạch
     const tr = M('#6a8a3a'); for (let x = -W; x <= W; x += .7) { const h = 3 + Math.sin(x * 7.3) * .8; box(.12, h, .12, tr, x, h / 2, -(D + .4) - Math.abs(Math.sin(x * 3.1)) * .4, scene); }
   }

@@ -61,6 +61,16 @@ export const HEROES = {
     look: { h: 1.04, w: 1.0, skin: '#a8703f', hair: '#141218', hs: 'short', top: '#e0dcd4', topT: 'tank', pants: '#2a3a5a', shorts: true, shoes: '#5a5048', acc: ['band:#2f74a8'], layer: ['rolled', 'flip'] },
     lines: { ra: 'Đứng vững. Tao quét ba lần.', ha: 'Đò Ngang!' },
   },
+  sam: {
+    n: 'Sấm', nick: 'Đèo', st: [190, 13, 13, 11], face: '#c8141d',
+    look: { h: 1.0, w: .95, skin: '#c98f5a', hair: '#e8501c', hs: 'spiky', top: '#141218', topT: 'jacket', jk: '#c8141d', pants: '#141218', shoes: '#141218', acc: ['goggles'], pat: 'print:#c8141d', hoodJk: true, layer: ['gloves:#141218', 'kneepad:#141218'] },
+    lines: { ra: 'Đua bằng xe thì mày ăn may.', ha: 'Xoay!' },
+  },
+  bao: {
+    n: 'Bảo', nick: 'Võ Đường', st: [200, 12, 10, 14], face: '#f2ede0',
+    look: { h: 1.02, w: 1.0, skin: '#c98f5a', hair: '#141218', hs: 'bun', top: '#f2ede0', topT: 'ao', pants: '#141218', shoes: '#141218', acc: ['band:#141218'], layer: ['sash:#c8141d'] },
+    lines: { ra: 'Nước thác rơi từ trên xuống.', ha: 'Được.' },
+  },
   loi: { n: 'Anh Lợi', st: [60, 1, 6, 4], face: '#6f8f5a', khach: true,
     look: { h: 1, w: 1, skin: '#a8703f', hair: '#141218', hs: 'short', top: '#6f8f5a', topT: 'ao', pants: '#3a3a40', shoes: '#5a5048', acc: ['nonla'] },
     lines: { ra: 'Không ký!' } },
@@ -132,6 +142,8 @@ export const MOVES = {
   k: { dmg: 12, wind: .15, act: .1, rec: .26, range: 1.6, arc: 1.1, push: 1.2, kind: 'k', vo: 'da-tong' },
   hk: { dmg: 24, wind: .28, act: .12, rec: .42, range: 1.75, arc: 1.3, push: 4.5, kind: 'k', down: true, guardBreak: true, hard: true, vo: 'da-lai' },
   e: { dmg: 10, wind: 0, act: .1, rec: .4, range: 1.3, arc: 1.0, push: .8, kind: 'p', vo: 'dam-thang' },   // địch đấm (wind theo bậc)
+  thacdo: { dmg: 30, wind: .32, act: .12, rec: .6, range: 1.9, arc: 1.7, push: 5, kind: 'k', down: true, guardBreak: true, hard: true, vo: 'da-lai' },   // Thác Đổ: giữ K ≥ 0,8 giây rồi thả – đòn nặng từ trên xuống, phá giáp + phá đỡ
+  xoay: { dmg: 13, wind: .3, act: .12, rec: .3, range: 1.7, arc: 1.6, push: 2.5, kind: 'k', vo: 'da-lai' },   // Sấm đá xoay (3 nhịp liền)
   quet: { dmg: 16, wind: .5, act: .16, rec: .55, range: 2.4, arc: 3.14, push: 4, kind: 'k', down: true, vo: 'da-lai' },   // Đò Ngang: quét ngang 180°, đỡ được, lùi ra sau là tránh
   eh: { dmg: 18, wind: 0, act: .12, rec: .6, range: 1.6, arc: 1.2, push: 3.5, kind: 'k', down: true, guardBreak: true, vo: 'da-lai' },
 };

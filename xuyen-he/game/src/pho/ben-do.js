@@ -8,7 +8,7 @@ export default {
   troi: 'chieu',
   phong: [-39, 0, 90],
   thuTuong: [-10, 0, 0, 1],   // bot: đi thẳng xuống ruộng phải bị chặn ở mép đường
-  het: '<b>Hết Chặng 1 – Làng Bến Đò</b><br><i>Đã lên tới Bản Mây – bản đồ đi bộ Bản Mây: đợt sau. Đi dạo tuỳ thích</i>',
+  het: '<b>Hết Chặng 1 – Làng Bến Đò</b><br><i>Đi Đường 2 lên Bản Mây (điểm ở bến đò). Đi dạo tuỳ thích</i>',
   // vùng đi được (x0, z0, x1, z1)
   dat: [
     [-42, -1.7, 25.4, 1.7],      // đường đất
@@ -92,7 +92,7 @@ export default {
     { id: 'cam-trai', ten: 'Đốt lửa trại bờ sông', o: 'bãi bồi sát sông', x: 22.4, z: 12.2, mo: 'canh=cam-trai' },
     { id: 'cuoc-goi', ten: 'Một cuộc gọi', o: '', x: 22.4, z: 12.2, mo: 'canh=cuoc-goi', tudong: true },
     { id: 'roi-lang', ten: 'Lên xe rời làng', o: 'bến đò', x: 17.4, z: 1.2, mo: 'canh=roi-lang' },
-    { id: 'duong-2', ten: 'Đường 2: Làng → Bản Mây', o: 'xe đã nổ máy ở bến đò', x: 15.6, z: 1.0, mo: 'duong=duong-2' },
+    { id: 'duong-2', ten: 'Đường 2: Làng → Bản Mây', o: 'xe đã nổ máy ở bến đò', x: 15.6, z: 1.0, mo: 'duong=duong-2', sang: 'ban-may' },
   ],
   // xe của Phong và Khải: ở bến khi vừa tới, ở gốc gạo sau khi chết máy
   dung: [

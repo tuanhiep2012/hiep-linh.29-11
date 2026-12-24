@@ -11,4 +11,8 @@ export const CANH = {
   'cam-trai': () => import('./cam-trai.js'),
   'cuoc-goi': () => import('./cuoc-goi.js'),
   'roi-lang': () => import('./roi-lang.js'),
+  'gap-mai': () => import('./gap-mai.js'),
+  'bao-thac': () => import('./bao-thac.js'),
+  'vy-truong': () => import('./vy-truong.js'),
+  'vy-lop': () => import('./vy-lop.js'),
 };

@@ -9,5 +9,7 @@ export const TRAN = {
   'bai-boi': () => import('./bai-boi.js'),
   'do-ngang': () => import('./do-ngang.js'),
   'cai-luc': () => import('./cai-luc.js'),
+  'tay-doi-sam': () => import('./tay-doi-sam.js'),
+  'thac-do': () => import('./thac-do.js'),
 };
 export const MAC_DINH = 'bai-dat-sau-cho';

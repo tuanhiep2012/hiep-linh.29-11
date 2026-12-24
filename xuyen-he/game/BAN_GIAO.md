@@ -155,3 +155,11 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Túi đồ: `xoi` (Xôi Bà Sáu – phím H khi hết bánh mì, cả đoàn trừ bạn gục hồi 25%), `can_xang`.
 - Chồng bao xi măng (`VAT.xi_mang` có `xm`): trùm (`f.trum`) bị đánh văng vào (tốc ≥ 1,1) → bao đổ đè: −12% máu, nằm 3 giây, mỗi chồng 1 lần.
 
+
+## Bản Mây (chặng 2, phần đầu) – `?pho=ban-may`
+- Bộ cảnh `ban_may` (bo-canh.js, trời `nui`): đường bê tông z = 0, ruộng bậc thang phía nam, nhà sàn phía bắc, điểm trường (17, −9), thác (−26, −23), đồi đông (x 24–40) có suối, chuồng dê, cầu treo x ≈ 48, đồi chè + kho chè xa.
+- Điểm: `dua-deo` (?duong=dua-deo) → `tay-doi-sam` (neuCo thang_dua_sam) → `gap-mai` → `bao-thac` → `thac-do` (trận học chiêu) → `vy-truong` → `tim-tre` (việc: 6 đứa trẻ, `ve.loai:'tre'`, chạy Shift trong 3,5 m là bé sợ, mất tiến độ) → `vy-lop` (cờ vy_nhap_doan, mai_nhap_doan, QM +10). Điểm phụ `thach-dua` (`phu: 1`, neuCo thua_sam, khongCo thang_dua_sam): luôn mở, đua lại bao lần cũng được.
+- Điểm có thêm `khongCo` (ẩn khi có cờ) và `phu` (ngoài mạch chính, luôn hiện vòng mờ khi đủ điều kiện).
+- **Đua (`duong` có `dua`)**: `dua.doi: [[id, xe, bonus]…]` (người đầu = đối thủ chính), `cua` (càng lớn cua càng phải chậm), `vmax` (Wave khi đua), `tran` (trần tốc đối thủ), `mo`/`thang`/`thua` (thoại), `ket_thang`/`ket_thua`. Vào cua nhanh hơn giới hạn + 1,2 m/s mà vẫn ga → văng vách (tốc × 0,45, xe −4). Thắng: cờ thang_dua_sam; thua: thua_sam.
+- **Đòn mới**: Thác Đổ (`MOVES.thacdo`) – giữ K ≥ 0,8 s (hiện "THẢ!") rồi thả; có khi cờ chieu_thac_do hoặc trận có bước `k:'thacdo'`. Đối thủ `cach:'xoay'` (Sấm): đá xoay 3 nhịp, đỡ nhịp 3 → ngã 1,8 s. `doiThu: [key, x, z, cach]`. Vật mới `da`, `thong`; nền `co`; tường `da`.
+- Lệnh cảnh mới `@co <cờ…> [qm=10]`.

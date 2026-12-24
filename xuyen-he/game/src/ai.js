@@ -102,6 +102,15 @@ export function aiDoiThu(f, G, dt) {
   if (!f.free) { f.speed = 0; return; }
   // học chiêu: cach 'quet' = đứng quét Đò Ngang mỗi ~2,4 giây cho Phong tập đỡ
   if (f.cach === 'quet') { f.faceTo(P); if (d > 1.9) { f.walk(dirTo(f, P.pos.x, P.pos.z), false, dt); return; } f.speed = 0; if (f.aiT <= 0 && P.up) { f.attack('quet', G); G.pop(f, 'ĐÒ NGANG!', 'big'); f.aiT = 2.4; } return; }
+  // Sấm: đá xoay ba nhịp liền; đỡ được nhịp thứ ba thì hắn mất thăng bằng (xử lý ở combat.js)
+  if (f.cach === 'xoay') {
+    if (f.xoayN && f.xoayN < 3 && f.free) { f.xoayT -= dt; f.faceTo(P); if (f.xoayT <= 0) { f.xoayN++; f.attack('xoay', G); G.pop(f, f.xoayN === 3 ? 'XOAY!!!' : 'XOAY ' + f.xoayN, f.xoayN === 3 ? 'big' : 'chip'); f.xoayT = .55; } return; }
+    if (f.xoayN >= 3 && f.free) { f.xoayN = 0; f.aiT = 1.4 + Math.random() * .8; }
+    if (d > 1.5) { f.walk(dirTo(f, P.pos.x, P.pos.z), d > 4, dt); return; }
+    f.speed = 0; f.faceTo(P); if (f.aiT > 0 || !P.up) return;
+    if (Math.random() < .35) { f.attack('e', G); f.aiT = .9; return; }
+    f.xoayN = 1; f.xoayT = .55; f.attack('xoay', G); G.pop(f, 'XOAY 1', 'chip'); return;
+  }
   if (f.cach === 'dung') { f.speed = 0; f.faceTo(P); if (f.state === 'block') f.set('idle'); return; }
   if (f.cach === 'thu') { f.speed = 0; f.faceTo(P); if (f.state !== 'block') { f.set('block'); } f.blockT = 1; return; }
   if (f.state === 'block') { if (f.t > .7 || f.cach === 'danh') f.set('idle'); else { f.faceTo(P); return; } }
