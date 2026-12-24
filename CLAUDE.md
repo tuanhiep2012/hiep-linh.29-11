@@ -24,14 +24,14 @@
 | `thiet-ke/GDD.md` | điều khiển §2, chỉ số §3, đánh nhau §4, HUD §13, đồ hoạ §16, kiến trúc §17 |
 | `thiet-ke/THOAI.md` → `thoai.html` | thoại đầy đủ 4 phần |
 | `thiet-ke/nhan-vat/chars-data.js` → `NHAN_VAT.md` | 55 nhân vật: `look`, `fight`, `lines`, `speech` |
-| `thiet-ke/vat-dung/props-data.js` → `VAT_DUNG.md` | 73 vật dụng |
+| `thiet-ke/vat-dung/props-data.js` → `VAT_DUNG.md` | 99 vật dụng (nhóm `ven` = cảnh ven đường, đường đi dựng cảnh từ đây) |
 | `thiet-ke/ban-do/map-data.js` → `BAN_DO.md` | bản đồ 4 vùng + 4 quãng đường |
 | `tien-do/index.html` | trang tiến độ (mảng `P`, mỗi việc `[tên, 0/1]`) |
 
 Sinh lại tài liệu (`xuyen-he/tools/`):
 - `node tools/md2html.js thiet-ke/THOAI.md thiet-ke/thoai.html` (cần `marked@12`: `npm i --no-save marked@12` trong thư mục tạm, chạy kèm `NODE_PATH`)
 - `node tools/gennv.js $PWD/thiet-ke/nhan-vat/chars-data.js > thiet-ke/NHAN_VAT.md`
-- `genvd.js` cần bản CommonJS của `props-data.js` (chép ra file `.cjs`, thêm `module.exports`).
+- `genvd.js` cần bản CommonJS của `props-data.js` (chép ra file `.cjs`; file đã có sẵn dòng `module.exports`).
 
 ## Xuyên Hè – mã game (`xuyen-he/game/`, xem `BAN_GIAO.md`)
 - Three.js r187 trong `lib/`, không build. ES module, `package.json` có `"type":"module"`.
@@ -43,6 +43,7 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 - **Đồng đội = hồ sơ**: AI chung ở `src/dong-doi.js`; mỗi bạn chỉ có hồ sơ `HEROES.<k>.ai` (vitri/chon/ne/nhip/tai); tài riêng thêm vào `TAI`, chiêu đôi vào `COMBO`. Lệnh O, gục → kéo dậy (E / Vy).
 - **Đi bộ = dữ liệu**: mỗi khu 1 file `src/pho/<khoá>.js` (vùng đi, vật chắn, điểm theo thứ tự, người + câu nói), đăng ký `src/pho/index.js`, mở bằng `index.html?pho=<khoá>`; động cơ `src/pho/walk.js`; tiến độ/cờ ở `src/luu.js` (`xh_luu`).
 - **Hiệu năng**: nhân vật trận được gộp bằng `gopDa` (`src/render/gop.js`, ~2 lệnh vẽ/người); thử tải ở `tai.html`, đo bằng `node test/tai.cjs`; tự hạ trần người ở `src/hieu-nang.js`. **Quy mô trận: tối đa 100 người (trận cuối)**, các trận khác ít hơn (bảng 7.5 trong KICH_BAN.md).
+- **Cảnh đường đi** (`src/duong/canh-duong.js`) dựng bằng mô hình nhóm `ven` của Bộ vật dụng: `kho(id, opt, max)` gộp món thành InstancedMesh; món mới thêm ở `thiet-ke/vat-dung/props.js` + `props-data.js` rồi chép props.js sang.
 - `src/render/painted.js`, `lowpoly.js`, `chars-data.js` (từ `thiet-ke/nhan-vat/`), `props.js` (từ `thiet-ke/vat-dung/`) là bản sao – sửa ở gốc rồi chép sang.
 
 ## Artifact (đăng bằng `publish_files`, republish cần `base_version` mới nhất – lấy bằng `get_artifact`)

@@ -482,7 +482,7 @@ export async function playRoad(D, { auto = false } = {}) {
     }, 1800);
   }
 
-  window.__xh = { duong: { tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
+  window.__xh = { duong: { ve: () => renderer.info.render.calls, tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
   const tick = (now) => {
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000) * speed; last = now; gameT += dt;

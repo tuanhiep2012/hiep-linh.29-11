@@ -7,6 +7,7 @@ Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư 
 |---|---|
 | `src/boot.js` | điểm vào: `?canh=<khoá>` cắt cảnh, `?duong=<khoá>` lái quãng đường, còn lại vào trận; `&auto=1` cho bot |
 | `src/duong/drive.js` | máy chạy quãng đường: dựng đường từ tim đường + đồng lúa, xe Phong (ga/phanh/lái/phanh tay, xăng, độ bền, ra lề), đoàn xe bám hàng dọc, thủng săm → dắt bộ → vá, hết xăng → dắt tới trạm, trò chuyện không chặn tay lái (có lựa chọn 1/2), trạm dừng (minigame nhịp, đổi người ngồi sau Q), HUD đồng hồ kim, thanh tiến độ có mốc |
+| `src/duong/canh-duong.js` | bối cảnh dày dọc đường (đồng bằng / đèo theo `canh`), dựng từ mô hình nhóm `ven` của Bộ vật dụng (`props.js`): `kho(id, opt, max)` gộp món theo chất liệu → InstancedMesh; tránh chỗ có mốc; mây, chim, khói bếp, bụi xe, nắng đổi màu theo quãng |
 | `src/duong/*.js` | **mỗi quãng 1 file dữ liệu**: tim đường, đoàn xe, xăng/hao, mốc theo %, thoại; đăng ký ở `src/duong/index.js` |
 | `src/main.js` | vòng lặp, điều khiển phím + cảm ứng, đợt lính, camera, chiêu đôi (U), âm thanh tổng hợp, móc `window.__xh` |
 | `src/fighter.js` | lớp `Fighter`: mô hình tranh vẽ, trạng thái (idle, atk, hit, down, getup, block, dodge, grab, grabbed, thrown, spin, charge, cheer, out), tư thế nội suy mượt |

@@ -587,11 +587,226 @@ Object.assign(B, {
     const F2 = G(g, 0, 0, -.25, PI); F2.rotation.x = -.16; panel(F2, .8, 1.5, 0, .82, 0, t, C.tocbac, .03);
     return g;
   },
+  // ---------- cảnh ven đường (dựng theo mét; đường đi gộp thành instance, xem game/src/duong/canh-duong.js) ----------
+  // o (tuỳ chọn) cho biến thể: màu, số tầng… – xưởng xem dùng mặc định
+  nhaong(hu, o = {}) {
+    const g = new THREE.Group(), T = o.tang || 2, W = o.rong || 4, Dp = 9, H = T * 3.1 + .2, son = o.mau || '#e8dcc0', mai = o.mai || '#a8452e', f = Dp / 2;
+    add(box(W, H, Dp), plain(son), g, 0, H / 2, 0, .01);
+    add(box(W + .06, .25, Dp + .06), plain(dk(son, .8)), g, 0, .12, 0, 0);                 // chân tường
+    add(box(W * .78, 2.5, .08), metal('#8a8e94'), g, 0, 1.25, f + .03, 0);                  // cửa cuốn
+    for (let i = 0; i < 6; i++) add(box(W * .78, .03, .02), metal('#6a6e74'), g, 0, .3 + i * .4, f + .08, 0);
+    for (let t = 1; t < T; t++) {
+      const y = t * 3.1; add(box(W + .1, .14, 1.0), plain('#d8d4c8'), g, 0, y, f + .45, 0);  // ban công
+      add(box(W + .1, .7, .05), metal(C.than), g, 0, y + .42, f + .93, 0);
+      for (const s of [-1, 1]) add(box(W * .3, 1.3, .06), plain('#6a8a9a'), g, s * W * .22, y + 1.4, f + .02, 0);   // cửa sổ kính
+      add(box(.9, 2.1, .06), wood(C.nauda), g, 0, y + 1.15, f + .02, 0);
+    }
+    if (T === 1) { const r = add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).rotateY(PI / 4), plain(mai), g, 0, H + .9, 0, .01); r.scale.set(W + .7, 1.8, Dp + .7); }
+    else {
+      add(box(W + .1, .5, Dp + .1), plain(son), g, 0, H + .25, 0, 0);                        // tường chắn mái
+      add(box(1.6, 2.2, 2.4), plain(son), g, 0, H + 1.1, -f + 1.6, 0);                       // tum cầu thang
+      const r = add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).rotateY(PI / 4), plain(mai), g, 0, H + 2.6, -f + 1.6, 0); r.scale.set(2, .9, 2.8);
+      const bon = G(g, W * .22, H + .5, -f + 4); add(cyl(.42, .42, 1.3, 10).rotateZ(PI / 2), metal('#d8dce0'), bon, 0, .65, 0, 0); for (const s of [-1, 1]) add(box(.08, .5, .6), metal(C.than), bon, s * .45, .25, 0, 0);
+    }
+    if (o.hien !== false) {
+      const hc = o.hienMau || '#c8382a'; const h = add(box(W + .2, .08, 1.8), M(hc, 'stripe|#f2ede0'), g, 0, 2.75, f + .85, 0); h.rotation.x = .18;
+      add(box(W * .86, .7, .08), plain(o.bien || '#2f6e9e'), g, 0, 3.05 + (T > 1 ? -.1 : .1), f + .05, 0);
+      for (let i = 0; i < 4; i++) add(box(W * .14, .22, .02), plain(C.kem), g, -W * .3 + i * W * .2, 3.05 + (T > 1 ? -.1 : .1), f + .1, 0);
+    }
+    return g;
+  },
+  nhangoi(hu, o = {}) {
+    const g = new THREE.Group(), W = 7, Dp = 4.6, H = 2.8, son = o.mau || '#e8d098';
+    add(box(W, .35, Dp + 1.6), plain('#a8a094'), g, 0, .17, .4, 0);                          // nền + hiên
+    add(box(W, H, Dp), plain(son), g, 0, .35 + H / 2, -.4, .01);
+    for (let i = 0; i < 4; i++) add(cyl(.12, .12, H, 6), plain(C.kem), g, -W / 2 + .5 + i * (W - 1) / 3, .35 + H / 2, 1.85);
+    for (let i = 0; i < 3; i++) add(box(1.0, 2.1, .06), wood(C.nauda), g, -2.2 + i * 2.2, 1.4, Dp / 2 - .38, 0);
+    for (const s of [-1, 1]) { const r = add(box(W + .8, .12, 3.7), M(o.mai || '#a8452e', 'straw'), g, 0, .35 + H + .85, s * 1.55 - .0, 0); r.rotation.x = s * .5; }
+    add(box(W + .9, .2, .2), plain(dk(o.mai || '#a8452e', .7)), g, 0, .35 + H + 1.75, 0, 0);
+    for (const s of [-1, 1]) add(box(.3, .5, .3), plain(dk(o.mai || '#a8452e', .7)), g, s * (W / 2 + .3), .35 + H + 1.9, 0, 0);   // đầu hồi
+    return g;
+  },
+  nhasanto(hu, o = {}) {
+    const g = new THREE.Group(), W = 7, Dp = 5, Hs = 1.8, tuong = o.mau || '#8a6a4a';
+    for (const x of [-3, -1, 1, 3]) for (const z of [-2, 2]) add(cyl(.14, .16, Hs, 6), wood(C.nausam), g, x, Hs / 2, z);
+    add(box(W + .4, .16, Dp + .4), wood(C.nauda), g, 0, Hs + .08, 0);
+    add(box(W, 2.1, Dp), wood(tuong), g, 0, Hs + 1.15, 0, .01);
+    add(box(1.0, 1.7, .06), wood(C.nausam), g, 0, Hs + 1.0, Dp / 2 + .02, 0);
+    for (const s of [-1, 1]) add(box(.9, .6, .06), plain(C.than), g, s * 2.2, Hs + 1.4, Dp / 2 + .02, 0);
+    const r = add(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).rotateY(PI / 4), M(o.mai || '#5a4a38', 'straw'), g, 0, Hs + 2.2 + 1.5, 0, .02); r.scale.set(W + 1.8, 3, Dp + 1.8);
+    for (let i = 0; i < 8; i++) add(box(1.0, .06, .2), wood(C.nauda), g, 0, .2 + i * .22, Dp / 2 + .4 + i * .14, 0);   // thang
+    for (const s of [-1, 1]) rod(g, wood(C.nausam), [s * .5, 0, Dp / 2 + .4], [s * .5, Hs, Dp / 2 + 1.5], .04);
+    return g;
+  },
+  quannuoc() {
+    const g = new THREE.Group();
+    for (const x of [-1.6, 1.6]) for (const z of [-1.2, 1.2]) rod(g, metal(C.than), [x, 0, z], [x, 2.3 - (z > 0 ? .2 : 0), z], .03);
+    const b = add(box(3.6, .05, 2.8), M('#2f6e9e', 'stripe|#e8e4d8'), g, 0, 2.2, 0, 0); b.rotation.x = .07;
+    add(box(1.4, .45, .7), wood(C.nauda), g, 0, .45, 0); for (const [x, z] of [[-1, .6], [1, .6], [-1, -.6], [1, -.6]]) add(cyl(.17, .17, .3, 7), plain('#2f6e9e'), g, x, .15, z);
+    add(box(.9, 1.0, .5), metal('#c8d8e0'), g, -1.2, .5, -1, 0); add(box(.9, .05, .5), plain(C.kem), g, -1.2, 1.02, -1, 0);
+    add(cyl(.18, .2, .4, 8), plain('#c8382a'), g, .2, .9, 0); for (let i = 0; i < 3; i++) add(cyl(.04, .03, .1, 6), plain('#f0e0a0'), g, -.4 + i * .15, .73, .1);
+    return g;
+  },
+  caytron(hu, o = {}) {
+    const g = new THREE.Group(), la = o.mau || '#5a8a3e';
+    add(cyl(.14, .22, 2.6, 6), wood(C.nausam), g, 0, 1.3, 0, .03);
+    rod(g, wood(C.nausam), [0, 2, 0], [.7, 2.9, .2], .07); rod(g, wood(C.nausam), [0, 2.2, 0], [-.6, 3, -.3], .06);
+    for (const [x, y, z, r] of [[0, 3.6, 0, 1.5], [.9, 3.1, .3, 1.0], [-.8, 3.2, -.3, 1.05], [.2, 4.3, -.2, 1.0], [-.2, 3.0, .8, .9]]) add(new THREE.IcosahedronGeometry(r, 0), M(la, 'straw'), g, x, y, z, .06);
+    return g;
+  },
+  chuoi() {
+    const g = new THREE.Group(), h = 2.4;
+    add(cyl(.13, .18, h, 6), M('#8aa04a', 'straw'), g, 0, h / 2, 0, .02);
+    for (let i = 0; i < 7; i++) { const a = i / 7 * PI * 2, l = add(box(.06, .5, 1.7), M(i % 2 ? '#6aa83a' : '#7ab842', 'straw'), g, Math.sin(a) * .7, h + .25, Math.cos(a) * .7, .02); l.rotation.set(.75, a, 0, 'YXZ'); }
+    add(new THREE.ConeGeometry(.16, .45, 6).rotateX(PI), M('#7a3a5a', 'leather'), g, .2, h - .2, .1, 0);
+    for (let i = 0; i < 4; i++) add(box(.18, .3, .1), M('#b8c840', 'straw'), g, .2 + Math.sin(i) * .1, h - .4 - i * .12, -.05, 0);
+    return g;
+  },
+  caycau() {
+    const g = new THREE.Group(), h = 7.5;
+    rod(g, M('#9a8a6a', 'wood'), [0, 0, 0], [.35, h, 0], .11, 6);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2, l = add(box(.05, .3, 1.9), M('#4e8a34', 'straw'), g, .35 + Math.sin(a) * .8, h + .1, Math.cos(a) * .8, .02); l.rotation.set(.9, a, 0, 'YXZ'); }
+    for (let i = 0; i < 6; i++) add(new THREE.IcosahedronGeometry(.1, 0), plain('#e0a020'), g, .45 + Math.sin(i) * .15, h - .4, Math.cos(i) * .15, 0);
+    return g;
+  },
+  buicay(hu, o = {}) {
+    const g = new THREE.Group(), la = o.mau || '#4a7a36';
+    for (const [x, y, z, r] of [[0, .5, 0, .75], [.6, .4, .2, .55], [-.55, .38, -.1, .55], [.1, .4, -.55, .5]]) add(new THREE.IcosahedronGeometry(r, 0), M(la, 'straw'), g, x, y, z, .05);
+    return g;
+  },
+  coven(hu, o = {}) {
+    const g = new THREE.Group(), c = o.mau || '#8aaa48';
+    for (let i = 0; i < 7; i++) { const a = i * 2.3, r = .12 + (i % 3) * .06, h = .35 + (i % 4) * .12, b = add(new THREE.ConeGeometry(.06, h, 4), M(i % 2 ? c : dk(c, .85), 'straw'), g, Math.cos(a) * r, h / 2, Math.sin(a) * r, .01); b.rotation.z = Math.cos(a) * .3; b.rotation.x = Math.sin(a) * .3; }
+    return g;
+  },
+  tangda() {
+    const g = new THREE.Group();
+    for (const [x, z, s, h] of [[0, 0, .7, .55], [.75, .3, .45, .35], [-.5, .45, .35, .3]]) { const d = add(new THREE.IcosahedronGeometry(s, 0), plain('#8a8278'), g, x, h * .6, z, .08); d.scale.y = h / s; }
+    add(new THREE.IcosahedronGeometry(.3, 0), M('#5a8442', 'straw'), g, .1, .7, -.1, .05).scale.y = .4;
+    return g;
+  },
+  nuongngo() {
+    const g = new THREE.Group();
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const x = i * .7 - 1.05 + (j % 2) * .15, z = j * .7 - 1.05, h = 1.5 + ((i * 7 + j * 3) % 5) * .1;
+      add(cyl(.025, .035, h, 5), M('#8aa040', 'straw'), g, x, h / 2, z, 0);
+      for (let k = 0; k < 3; k++) { const l = add(box(.04, .03, .7), M(k % 2 ? '#7a9a3a' : '#9ab04a', 'straw'), g, x, h * (.4 + k * .2), z, 0); l.rotation.set(.5, (i + j + k) * 2.1, 0, 'YXZ'); }
+      if ((i + j) % 2) add(cyl(.05, .04, .22, 6), M('#d8c070', 'straw'), g, x + .05, h * .55, z, 0); }
+    return g;
+  },
+  denduong() {
+    const g = new THREE.Group();
+    add(cyl(.06, .09, 6, 6), metal('#8a8e94'), g, 0, 3, 0, 0);
+    rod(g, metal('#8a8e94'), [0, 5.8, 0], [0, 6.1, 1.4], .04);
+    add(box(.3, .12, .55), metal('#5a5e64'), g, 0, 6.05, 1.55, 0); add(box(.24, .03, .45), plain('#fff2c8'), g, 0, 5.98, 1.55, 0);
+    return g;
+  },
+  cotkm(hu, o = {}) {
+    const g = new THREE.Group();
+    add(chunk(.3, .5, .14, .95), plain(C.kem), g, 0, .25, 0, 0);
+    const d = add(new THREE.CylinderGeometry(.15, .15, .14, 10, 1, false, 0, PI).rotateZ(PI / 2).rotateY(PI / 2), plain(o.dau || C.do), g, 0, .5, 0, 0); void d;
+    add(box(.2, .12, .01), plain(C.than), g, 0, .32, .075, 0);
+    return g;
+  },
+  holan() {
+    const g = new THREE.Group(), L = 4;
+    for (const z of [-L / 2 + .2, L / 2 - .2]) add(box(.12, .75, .12), metal('#9a9690'), g, 0, .37, z, 0);
+    for (const y of [.5, .64]) add(box(.05, .1, L), metal('#c8ccd0'), g, .09, y, 0, 0);
+    add(box(.02, .06, .14), plain('#e8c020'), g, .12, .58, 0, 0);
+    return g;
+  },
+  biencua(hu, o = {}) {
+    const g = new THREE.Group();
+    add(cyl(.04, .04, 2.2, 6), metal('#8a8a8a'), g, 0, 1.1, 0, 0);
+    add(new THREE.CylinderGeometry(.55, .55, .04, 3).rotateX(PI / 2), plain(C.do), g, 0, 2.3, .03, 0);
+    add(new THREE.CylinderGeometry(.42, .42, .045, 3).rotateX(PI / 2), plain('#e8c020'), g, 0, 2.27, .04, 0);
+    const s = o.trai ? -1 : 1, a = add(box(.06, .3, .02), plain(C.than), g, -.03 * s, 2.22, .07, 0); a.rotation.z = .3 * s; add(box(.06, .16, .02), plain(C.than), g, .06 * s, 2.38, .07, 0).rotation.z = -.9 * s;
+    return g;
+  },
+  nguoinon(hu, o = {}) {
+    const g = new THREE.Group(), ao = o.ao || '#2f6e9e';
+    for (const s of [-1, 1]) add(cyl(.07, .06, .8, 5), plain(o.quan || C.than), g, s * .1, .4, 0);
+    add(chunk(.38, .6, .22, .9), M(ao), g, 0, 1.1, 0); for (const s of [-1, 1]) add(cyl(.05, .045, .6, 5), M(ao), g, s * .24, 1.08, 0, .01).rotation.z = s * .15;
+    add(new THREE.IcosahedronGeometry(.13, 1), plain('#c98f5a'), g, 0, 1.55, 0, 0);
+    add(new THREE.ConeGeometry(.33, .22, 10), straw('#e8d8a0'), g, 0, 1.72, 0, 0);
+    return g;
+  },
+  nguoigui(hu, o = {}) {
+    const g = B.nguoinon(hu, { ao: o.ao || '#1f2a4a', quan: '#1f2a4a' }); g.children.at(-1).visible = false; g.remove(g.children.at(-1));
+    add(new THREE.IcosahedronGeometry(.13, 0), plain('#2a2a3a'), g, 0, 1.64, 0, 0).scale.y = .5;     // khăn
+    const gui = add(cyl(.22, .14, .55, 7), straw(C.nauda), g, 0, 1.15, -.27); gui.rotation.x = -.15;
+    add(cyl(.16, .16, .12, 7), M('#7a9a3a', 'straw'), g, 0, 1.45, -.3, 0);
+    return g;
+  },
+  trau() {
+    const g = new THREE.Group(), da = '#4a4448';
+    add(chunk(.8, .75, 1.7, .92), plain(da), g, 0, 1.0, 0, .02);
+    for (const x of [-.25, .25]) for (const z of [-.6, .6]) add(cyl(.09, .07, .7, 5), plain(da), g, x, .35, z);
+    const d = G(g, 0, 1.15, 1.0); add(chunk(.38, .38, .55, .85), plain('#3a3438'), d, 0, 0, .1); add(box(.3, .18, .12), plain('#5a5458'), d, 0, -.1, .38, 0);
+    for (const s of [-1, 1]) { const h = add(new THREE.TorusGeometry(.28, .04, 4, 8, PI * .8), plain('#d8d0c0'), d, s * .14, .2, 0, 0); h.rotation.set(PI / 2, 0, s > 0 ? -.4 : PI + .4); }
+    rod(g, plain(da), [0, 1.2, -.85], [0, .6, -1.0], .03);
+    return g;
+  },
+  cotrang() {
+    const g = new THREE.Group(), w = '#f4f2ec';
+    add(new THREE.IcosahedronGeometry(.16, 1), plain(w), g, 0, .55, 0, 0).scale.set(.8, .8, 1.4);
+    rod(g, plain(w), [0, .6, .15], [0, .9, .2], .035); add(new THREE.IcosahedronGeometry(.06, 0), plain(w), g, 0, .92, .22, 0);
+    add(new THREE.ConeGeometry(.02, .16, 4).rotateX(PI / 2), plain('#e0b020'), g, 0, .91, .34, 0);
+    for (const s of [-1, 1]) rod(g, plain(C.than), [s * .04, 0, 0], [s * .04, .45, 0], .01);
+    return g;
+  },
+  oruong(hu, o = {}) {
+    const g = new THREE.Group(), W = 8, L = 10, nuoc = !!o.nuoc;
+    add(box(W, .06, L), nuoc ? metal('#8ab0b8') : M(o.mau || '#9ab850', 'straw'), g, 0, .03, 0, 0);
+    if (!nuoc) for (let i = 0; i < 9; i++) for (let j = 0; j < 11; j++) add(new THREE.ConeGeometry(.12, .35, 4), M(o.mau || '#9ab850', 'straw'), g, -W / 2 + .45 + i * .89, .2, -L / 2 + .45 + j * .9, 0);
+    for (const [x, z, w, l] of [[0, -L / 2, W + .5, .5], [0, L / 2, W + .5, .5], [-W / 2, 0, .5, L], [W / 2, 0, .5, L]]) add(chunk(w, .3, l, .8), M('#8a7a52', 'straw'), g, x, .15, z, .01);
+    return g;
+  },
+  vachda() {
+    const g = new THREE.Group();
+    for (const [x, z, w, h, d] of [[0, 0, 3, 5, 4], [.4, 2.8, 2.6, 4, 2.4], [-.2, -2.6, 2.8, 4.4, 2.2], [-1.3, .6, 2.2, 7, 3]]) {
+      add(chunk(w, h, d, .9), plain('#7a7268'), g, x, h / 2, z, .12);
+      add(chunk(w * .9, .35, d * .9, .8), M('#5a8442', 'straw'), g, x, h + .1, z, .06);
+    }
+    for (let i = 0; i < 3; i++) add(new THREE.IcosahedronGeometry(.4, 0), M('#4a7a36', 'straw'), g, 1.3, 1 + i * 1.3, -1 + i, .05);
+    return g;
+  },
+  thacvach() {
+    const g = new THREE.Group();
+    add(chunk(2.4, 7, 1.6, .9), plain('#6e675e'), g, 0, 3.5, -.6, .1);
+    add(box(1.0, 6.8, .1), plain('#eef6fa'), g, 0, 3.5, .25, 0); for (let i = 0; i < 6; i++) add(box(.06, 6.6, .02), plain('#c8e0ec'), g, -.4 + i * .16, 3.5, .31, 0);
+    add(new THREE.CylinderGeometry(1.3, 1.3, .06, 12), metal('#7ab0c8'), g, 0, .03, 1.1, 0);
+    for (let i = 0; i < 5; i++) add(new THREE.IcosahedronGeometry(.2 + (i % 2) * .1, 0), plain('#f4f8fa'), g, -.5 + i * .25, .2, .5 + (i % 2) * .2, .05);
+    for (const s of [-1, 1]) add(new THREE.IcosahedronGeometry(.5, 0), plain('#8a8278'), g, s * 1.3, .3, 1.0, .08);
+    return g;
+  },
+  nuixa(hu, o = {}) {
+    const g = new THREE.Group(), c = o.mau || '#4f6e58';
+    add(new THREE.ConeGeometry(5, 8, 7), plain(c), g, 0, 4, 0, .5);
+    add(new THREE.ConeGeometry(3.4, 5.5, 6), plain(dk(c, .9)), g, 4, 2.75, .8, .4);
+    add(new THREE.ConeGeometry(3, 4.6, 6), plain(sh(c, .04)), g, -3.8, 2.3, -.5, .4);
+    return g;
+  },
+  cummay() {
+    const g = new THREE.Group();
+    for (const [x, y, z, r] of [[0, 0, 0, 1.6], [1.6, -.2, .2, 1.2], [-1.5, -.3, -.1, 1.15], [.6, .8, -.2, 1.1], [-.7, .6, .4, 1.0], [2.7, -.4, 0, .8], [-2.6, -.5, .1, .75]]) add(new THREE.IcosahedronGeometry(r, 1), plain('#ffffff'), g, x, y + 1.5, z, .05).scale.y = .7;
+    return g;
+  },
+  chim() {
+    const g = new THREE.Group();
+    add(new THREE.IcosahedronGeometry(.06, 0), plain(C.than), g, 0, .1, 0, 0).scale.z = 2;
+    for (const s of [-1, 1]) { const w = add(box(.32, .015, .1), plain(C.than), g, s * .16, .13, 0, 0); w.rotation.z = s * .35; }
+    return g;
+  },
+  khoibep() {
+    const g = new THREE.Group();
+    for (const [x, y, z, r] of [[0, .4, 0, .4], [.25, .7, .1, .3], [-.2, .75, -.1, .28]]) add(new THREE.IcosahedronGeometry(r, 1), plain('#d8d8d8'), g, x, y, z, .03);
+    return g;
+  },
 });
 
 export function buildProp(id, opt = {}) {
   const fn = B[id]; if (!fn) throw new Error('Không có mô hình ' + id);
-  const inner = fn(!!opt.hu), g = new THREE.Group(); inner.scale.setScalar(S); g.add(inner);
+  const inner = fn(!!opt.hu, opt), g = new THREE.Group(); inner.scale.setScalar(S); g.add(inner);
   inner.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
   const bb = new THREE.Box3().setFromObject(g), size = bb.getSize(new THREE.Vector3());
   inner.position.y -= bb.min.y;

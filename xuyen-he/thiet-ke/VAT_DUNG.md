@@ -121,3 +121,36 @@ Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) v�
 | **Chòi canh bãi** | Biển | Bày trí, chỗ đứng nhìn bãi. | Chòi gỗ trên 4 cột, mái lá, thang. |
 | **Cụm phao** | Biển (cầu cảng) | Bày trí. | Phao xốp cam, can nhựa trắng buộc chùm, dây thừng. |
 
+## Cảnh ven đường (26)
+
+Nhà, cây, đồ ven đường, địa hình và trời dọc quãng đường lái xe. Đường đi gộp mỗi món thành instance (nhiều bản, ít lệnh vẽ); món có biến thể (màu, số tầng) chọn khi dựng.
+
+| Món | Của ai / ở đâu | Dùng làm gì | Tạo hình |
+|---|---|---|---|
+| **Nhà ống** | Đường 1 (xóm ven đường) | Xóm hai bên đường; biến thể 1–3 tầng, màu sơn, có/không hiên. | Nhà mặt phố hẹp sâu, cửa cuốn, ban công lan can sắt, tầng 2+ có tum mái ngói và bồn nước inox; tầng 1 mái chóp ngói. Hiên bạt sọc + biển hiệu khối chữ (không chữ thật). |
+| **Nhà mái ngói** | Làng, Đường 1 | Hàng nhà thứ hai trong xóm. | Nhà cấp bốn tường vàng, hiên 4 cột, 3 cửa gỗ, mái ngói hai dốc, bờ nóc đậm. |
+| **Nhà sàn** | Núi (đèo, Bản Mây) | Cụm nhà sàn bên vực. | Sàn cao trên 8 cột gỗ, vách ván, mái chóp lợp gianh dốc, thang gỗ lên cửa. |
+| **Quán nước ven đường** | Đường 1, Đường 2 | Bày trí chỗ nghỉ. | Bạt sọc xanh trên 4 cột sắt, bàn gỗ thấp, ghế nhựa xanh, tủ kính, ấm trà đỏ, chén. |
+| **Cây tán tròn** | Mọi vùng | Cây ven đường; biến thể màu lá. | Thân nâu chẻ hai cành, tán là 5 khối lá góc cạnh chồng nhau. |
+| **Cây chuối** | Làng, Đường 1 | Trong xóm, sau nhà. | Thân xanh, 7 tàu lá xoè rủ, bắp chuối tím và nải xanh. |
+| **Cây cau** | Làng, Đường 1 | Trước sân nhà. | Thân mảnh cao hơi nghiêng, chùm tàu lá nhỏ trên ngọn, buồng quả vàng. |
+| **Bụi cây** | Mọi vùng | Ven đường, chân vách; biến thể màu. | 4 khối lá thấp góc cạnh. |
+| **Cụm cỏ** | Mọi vùng | Mép đường (rất dày); biến thể màu. | 7 lá cỏ nhọn xoè. |
+| **Cụm đá** | Mọi vùng | Ven đường, sườn núi. | 3 tảng đá dẹt góc cạnh, một mảng rêu. |
+| **Nương ngô** | Núi | Ruộng nương trên sườn. | Ô 4×4 cây ngô, lá chéo, vài bắp vàng. |
+| **Đèn đường** | Đường 1 (trong xóm) | Bày trí. | Cột thép xám, cần vươn ra đường, chao đèn và bóng vàng. |
+| **Cột cây số** | Mọi quãng đường | Mốc mỗi 100 m; biến thể màu đầu (đỏ đồng bằng, xanh núi). | Cột trắng đầu tròn sơn màu, ô số đen (không ghi số thật). |
+| **Hộ lan tôn sóng** | Núi (đèo) | Chắn bên vực; mỗi đoạn 4 m nối liền. | 2 cột thép, 2 dải tôn bạc, mắt phản quang vàng. |
+| **Biển báo cua** | Núi (đèo) | Đặt trước khúc cua gắt; biến thể cua trái/phải. | Cột xám, biển tam giác viền đỏ nền vàng, mũi tên gấp đen. |
+| **Người đi đường** | Đường 1, Làng | Dân ven đường, ngoài ruộng; biến thể màu áo. | Người đứng đơn giản, áo màu, đội nón lá (không phải nhân vật có tên). |
+| **Người gùi** | Núi | Dân đi ven đường núi. | Áo chàm, khăn đội đầu, gùi mây sau lưng đựng rau. |
+| **Trâu** | Làng, Đường 1 | Ngoài ruộng. | Thân xám đen, sừng cong ngà, mõm nhạt, đuôi rủ. |
+| **Cò trắng** | Làng, Đường 1 | Ngoài ruộng, bên trâu. | Cò trắng chân đen mảnh, cổ cong, mỏ vàng. |
+| **Ô ruộng có bờ** | Đường 1, Làng | Ghép thành cánh đồng; biến thể lúa / nước. | Ô 8×10 m: lúa mạ xanh từng khóm, hoặc mặt nước sáng; bờ đất nâu bao quanh. |
+| **Khối vách đá** | Núi (đèo) | Ghép thành vách nhiều tầng bên trái đường. | Cụm khối đá xám cao thấp, mặt trên phủ rêu, bụi cây bám vách. |
+| **Thác trên vách** | Núi (đèo) | Điểm nhấn trên vách đá. | Dải nước trắng chảy dọc vách, vũng xanh dưới chân, bọt và đá. |
+| **Núi xa** | Mọi quãng | Ghép nhiều lớp ở chân trời; đường đi phóng to và pha màu trời. | Cụm 3 đỉnh hình chóp góc cạnh. |
+| **Cụm mây** | Mọi quãng | Trôi trên trời; mây lưng chừng núi ở đèo. | 7 khối mây trắng dẹt chồng nhau. |
+| **Chim bay** | Mọi quãng | Đàn chim lượn trước xe. | Thân nhỏ đen, hai cánh chữ V. |
+| **Khói bếp** | Làng, Núi | Bốc lên từ mái nhà, sàn (đường đi cho bay lên, to dần). | Cụm 3 cuộn khói xám nhạt. |
+

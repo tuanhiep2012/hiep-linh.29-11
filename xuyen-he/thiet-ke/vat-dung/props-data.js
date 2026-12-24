@@ -9,6 +9,7 @@ var PROP_GROUPS = [
   { id: 'tui', n: 'Đồ trong túi', d: 'Hiện ở trang Túi đồ và khi nhặt / được tặng. Mô hình nhỏ, xoay được (GDD §6.1).' },
   { id: 'qc', n: 'Quảng cáo & băng rôn', d: 'Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) và Tập đoàn V (xanh lam, logo chữ V). Chữ in đủ dấu. Quảng cáo Đất Vàng bị dân xé, bôi sau khi hạ trùm vùng đó; của Tập đoàn V giữ nguyên.' },
   { id: 'canh', n: 'Bày trí cảnh', d: 'Đồ dựng cảnh theo 4 vùng: Phố, Làng, Núi, Biển. Khối lớn, ít chi tiết nhỏ.' },
+  { id: 'ven', n: 'Cảnh ven đường', d: 'Nhà, cây, đồ ven đường, địa hình và trời dọc quãng đường lái xe. Đường đi gộp mỗi món thành instance (nhiều bản, ít lệnh vẽ); món có biến thể (màu, số tầng) chọn khi dựng.' },
 ];
 var PROPS = [
   // ---------- xe ----------
@@ -89,5 +90,32 @@ var PROPS = [
   { id: 'dua', g: 'canh', n: 'Cây dừa', o: 'Biển', u: 'Bày trí.', d: 'Thân cong có đốt, tán lá xoè, chùm quả.' },
   { id: 'chongcanh', g: 'canh', n: 'Chòi canh bãi', o: 'Biển', u: 'Bày trí, chỗ đứng nhìn bãi.', d: 'Chòi gỗ trên 4 cột, mái lá, thang.' },
   { id: 'phao', g: 'canh', n: 'Cụm phao', o: 'Biển (cầu cảng)', u: 'Bày trí.', d: 'Phao xốp cam, can nhựa trắng buộc chùm, dây thừng.' },
+  // ---------- cảnh ven đường ----------
+  { id: 'nhaong', g: 'ven', n: 'Nhà ống', o: 'Đường 1 (xóm ven đường)', u: 'Xóm hai bên đường; biến thể 1–3 tầng, màu sơn, có/không hiên.', d: 'Nhà mặt phố hẹp sâu, cửa cuốn, ban công lan can sắt, tầng 2+ có tum mái ngói và bồn nước inox; tầng 1 mái chóp ngói. Hiên bạt sọc + biển hiệu khối chữ (không chữ thật).' },
+  { id: 'nhangoi', g: 'ven', n: 'Nhà mái ngói', o: 'Làng, Đường 1', u: 'Hàng nhà thứ hai trong xóm.', d: 'Nhà cấp bốn tường vàng, hiên 4 cột, 3 cửa gỗ, mái ngói hai dốc, bờ nóc đậm.' },
+  { id: 'nhasanto', g: 'ven', n: 'Nhà sàn', o: 'Núi (đèo, Bản Mây)', u: 'Cụm nhà sàn bên vực.', d: 'Sàn cao trên 8 cột gỗ, vách ván, mái chóp lợp gianh dốc, thang gỗ lên cửa.' },
+  { id: 'quannuoc', g: 'ven', n: 'Quán nước ven đường', o: 'Đường 1, Đường 2', u: 'Bày trí chỗ nghỉ.', d: 'Bạt sọc xanh trên 4 cột sắt, bàn gỗ thấp, ghế nhựa xanh, tủ kính, ấm trà đỏ, chén.' },
+  { id: 'caytron', g: 'ven', n: 'Cây tán tròn', o: 'Mọi vùng', u: 'Cây ven đường; biến thể màu lá.', d: 'Thân nâu chẻ hai cành, tán là 5 khối lá góc cạnh chồng nhau.' },
+  { id: 'chuoi', g: 'ven', n: 'Cây chuối', o: 'Làng, Đường 1', u: 'Trong xóm, sau nhà.', d: 'Thân xanh, 7 tàu lá xoè rủ, bắp chuối tím và nải xanh.' },
+  { id: 'caycau', g: 'ven', n: 'Cây cau', o: 'Làng, Đường 1', u: 'Trước sân nhà.', d: 'Thân mảnh cao hơi nghiêng, chùm tàu lá nhỏ trên ngọn, buồng quả vàng.' },
+  { id: 'buicay', g: 'ven', n: 'Bụi cây', o: 'Mọi vùng', u: 'Ven đường, chân vách; biến thể màu.', d: '4 khối lá thấp góc cạnh.' },
+  { id: 'coven', g: 'ven', n: 'Cụm cỏ', o: 'Mọi vùng', u: 'Mép đường (rất dày); biến thể màu.', d: '7 lá cỏ nhọn xoè.' },
+  { id: 'tangda', g: 'ven', n: 'Cụm đá', o: 'Mọi vùng', u: 'Ven đường, sườn núi.', d: '3 tảng đá dẹt góc cạnh, một mảng rêu.' },
+  { id: 'nuongngo', g: 'ven', n: 'Nương ngô', o: 'Núi', u: 'Ruộng nương trên sườn.', d: 'Ô 4×4 cây ngô, lá chéo, vài bắp vàng.' },
+  { id: 'denduong', g: 'ven', n: 'Đèn đường', o: 'Đường 1 (trong xóm)', u: 'Bày trí.', d: 'Cột thép xám, cần vươn ra đường, chao đèn và bóng vàng.' },
+  { id: 'cotkm', g: 'ven', n: 'Cột cây số', o: 'Mọi quãng đường', u: 'Mốc mỗi 100 m; biến thể màu đầu (đỏ đồng bằng, xanh núi).', d: 'Cột trắng đầu tròn sơn màu, ô số đen (không ghi số thật).' },
+  { id: 'holan', g: 'ven', n: 'Hộ lan tôn sóng', o: 'Núi (đèo)', u: 'Chắn bên vực; mỗi đoạn 4 m nối liền.', d: '2 cột thép, 2 dải tôn bạc, mắt phản quang vàng.' },
+  { id: 'biencua', g: 'ven', n: 'Biển báo cua', o: 'Núi (đèo)', u: 'Đặt trước khúc cua gắt; biến thể cua trái/phải.', d: 'Cột xám, biển tam giác viền đỏ nền vàng, mũi tên gấp đen.' },
+  { id: 'nguoinon', g: 'ven', n: 'Người đi đường', o: 'Đường 1, Làng', u: 'Dân ven đường, ngoài ruộng; biến thể màu áo.', d: 'Người đứng đơn giản, áo màu, đội nón lá (không phải nhân vật có tên).' },
+  { id: 'nguoigui', g: 'ven', n: 'Người gùi', o: 'Núi', u: 'Dân đi ven đường núi.', d: 'Áo chàm, khăn đội đầu, gùi mây sau lưng đựng rau.' },
+  { id: 'trau', g: 'ven', n: 'Trâu', o: 'Làng, Đường 1', u: 'Ngoài ruộng.', d: 'Thân xám đen, sừng cong ngà, mõm nhạt, đuôi rủ.' },
+  { id: 'cotrang', g: 'ven', n: 'Cò trắng', o: 'Làng, Đường 1', u: 'Ngoài ruộng, bên trâu.', d: 'Cò trắng chân đen mảnh, cổ cong, mỏ vàng.' },
+  { id: 'oruong', g: 'ven', n: 'Ô ruộng có bờ', o: 'Đường 1, Làng', u: 'Ghép thành cánh đồng; biến thể lúa / nước.', d: 'Ô 8×10 m: lúa mạ xanh từng khóm, hoặc mặt nước sáng; bờ đất nâu bao quanh.' },
+  { id: 'vachda', g: 'ven', n: 'Khối vách đá', o: 'Núi (đèo)', u: 'Ghép thành vách nhiều tầng bên trái đường.', d: 'Cụm khối đá xám cao thấp, mặt trên phủ rêu, bụi cây bám vách.' },
+  { id: 'thacvach', g: 'ven', n: 'Thác trên vách', o: 'Núi (đèo)', u: 'Điểm nhấn trên vách đá.', d: 'Dải nước trắng chảy dọc vách, vũng xanh dưới chân, bọt và đá.' },
+  { id: 'nuixa', g: 'ven', n: 'Núi xa', o: 'Mọi quãng', u: 'Ghép nhiều lớp ở chân trời; đường đi phóng to và pha màu trời.', d: 'Cụm 3 đỉnh hình chóp góc cạnh.' },
+  { id: 'cummay', g: 'ven', n: 'Cụm mây', o: 'Mọi quãng', u: 'Trôi trên trời; mây lưng chừng núi ở đèo.', d: '7 khối mây trắng dẹt chồng nhau.' },
+  { id: 'chim', g: 'ven', n: 'Chim bay', o: 'Mọi quãng', u: 'Đàn chim lượn trước xe.', d: 'Thân nhỏ đen, hai cánh chữ V.' },
+  { id: 'khoibep', g: 'ven', n: 'Khói bếp', o: 'Làng, Núi', u: 'Bốc lên từ mái nhà, sàn (đường đi cho bay lên, to dần).', d: 'Cụm 3 cuộn khói xám nhạt.' },
 ];
 if (typeof module !== 'undefined') module.exports = { PROP_GROUPS, PROPS };
