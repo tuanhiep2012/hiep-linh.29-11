@@ -802,6 +802,45 @@ Object.assign(B, {
     for (const [x, y, z, r] of [[0, .4, 0, .4], [.25, .7, .1, .3], [-.2, .75, -.1, .28]]) add(new THREE.IcosahedronGeometry(r, 1), plain('#d8d8d8'), g, x, y, z, .03);
     return g;
   },
+  philao() {
+    const g = new THREE.Group(), h = 7;
+    rod(g, wood('#6a5040'), [0, 0, 0], [.2, h, .1], .13, 6);
+    for (let i = 0; i < 6; i++) { const y = 2.6 + i * .8, r = 1.5 - i * .18; add(new THREE.ConeGeometry(r, 1.3, 6).rotateX(PI), M(i % 2 ? '#3e5e3a' : '#4a6a40', 'straw'), g, .2 * y / h, y + .4, .1 * y / h, .05); }
+    return g;
+  },
+  doicat() {
+    const g = new THREE.Group();
+    const d = add(new THREE.IcosahedronGeometry(2.4, 1), plain('#e8d8a8'), g, 0, 0, 0, .25); d.scale.set(1.6, .45, 1);
+    const d2 = add(new THREE.IcosahedronGeometry(1.6, 1), plain('#e0cf98'), g, 2.2, 0, .6, .2); d2.scale.set(1.4, .4, 1);
+    for (let i = 0; i < 6; i++) add(new THREE.ConeGeometry(.08, .5, 4), M('#9a9a58', 'straw'), g, -1.8 + i * .7, .7 + (i % 2) * .2, .3 - (i % 3) * .4, .01);
+    return g;
+  },
+  ruongmuoi() {
+    const g = new THREE.Group(), W = 8, L = 6;
+    add(box(W, .05, L), metal('#c8d8dc'), g, 0, .03, 0, 0);
+    for (const [x, z, w, l] of [[0, -L / 2, W + .4, .4], [0, L / 2, W + .4, .4], [-W / 2, 0, .4, L], [W / 2, 0, .4, L], [0, 0, .3, L]]) add(chunk(w, .25, l, .85), M('#8a7a62', 'straw'), g, x, .12, z, .01);
+    for (let i = 0; i < 4; i++) add(new THREE.ConeGeometry(.45, .55, 7), plain('#f8f8f4'), g, -2.8 + i * 1.8, .28, (i % 2 ? 1 : -1) * 1.4, .03);
+    rod(g, wood(C.nauda), [3, 0, 2], [3.2, 1.4, 2], .03); add(box(.6, .08, .9), wood(C.nausam), g, 3.2, .1, 2.2, 0);   // cào muối
+    return g;
+  },
+  mangnuoc() {
+    const g = new THREE.Group();
+    add(box(1.6, .5, .6), plain('#9a9690'), g, 0, .25, 0, .01); add(box(1.4, .04, .45), metal('#7ab0c8'), g, 0, .49, 0, 0);
+    rod(g, M(C.reu, 'straw'), [-.6, .55, -.1], [-1.2, 2.2, -1.4], .05, 6);   // ống tre dẫn nước từ vách
+    add(box(.05, .45, .05), plain('#cfe8f2'), g, -.55, .75, -.05, 0);
+    add(box(.5, .22, .05), plain(C.kem), g, .4, .95, -.3, 0); add(box(.4, .08, .02), plain(C.do), g, .4, .97, -.27, 0);   // biển "NƯỚC MÁT PHANH"
+    rod(g, wood(C.nausam), [.4, 0, -.3], [.4, .85, -.3], .02);
+    return g;
+  },
+  trubom(hu, o = {}) {
+    const g = new THREE.Group(), c = o.mau || '#c8382a';
+    add(box(.8, .2, .6), plain('#a8a094'), g, 0, .1, 0, 0);
+    add(chunk(.6, 1.5, .4, .95), plain(c), g, 0, .95, 0, .01); add(box(.4, .3, .02), plain('#e8f0e8'), g, 0, 1.3, .21, 0);
+    for (let i = 0; i < 3; i++) add(box(.08, .04, .02), plain(C.than), g, -.1 + i * .1, 1.32, .23, 0);
+    rod(g, plain(C.than), [.31, 1.1, .05], [.45, .5, .25], .025); add(box(.08, .2, .08), plain(C.than), g, .31, 1.0, .05, 0);
+    add(box(.62, .12, .42), plain('#f2ede0'), g, 0, 1.76, 0, 0);
+    return g;
+  },
 });
 
 export function buildProp(id, opt = {}) {

@@ -18,6 +18,12 @@ export function aiEnemy(f, G, dt) {
   steerSep(f, G);
   if (f.omHang) { aiOmHang(f, G, dt); return; }
   if (!f.free) { f.speed = 0; return; }
+  // trùm biết lao thân (TIERS.*.huc, vd. Cường Mập): gồng 0,7 giây có chữ báo, rồi lao thẳng – né sang bên
+  if (f.tt?.huc) {
+    const P = f.target?.hp > 0 ? f.target : G.phong; f.hucCd = (f.hucCd ?? 5) - dt;
+    if (f.hucBao > 0) { f.hucBao -= dt; f.speed = 0; f.faceTo(P); if (f.hucBao <= 0) { const a = f.face; f.chargeDir = new THREE.Vector3(Math.sin(a), 0, Math.cos(a)); f.chargeHit = new Set(); f.set('charge'); G.sfx('kick', 20); } return; }
+    const d = f.dist(P); if (f.hucCd <= 0 && d > 2.5 && d < 7) { f.hucBao = .7; f.hucCd = 5 + Math.random() * 2; f.faceTo(P); G.pop(f, 'LAO THÂN!', 'big'); return; }
+  }
   f.aiT -= dt;
   // chọn mục tiêu: phần lớn nhắm Phong, vài đứa đánh bạn / dân
   if (!f.target || !f.target.alive || f.target.hp <= 0 || f.aiT < -4) {

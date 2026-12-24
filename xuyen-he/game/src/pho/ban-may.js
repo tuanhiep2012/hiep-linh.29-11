@@ -5,7 +5,7 @@
    → Vy ở điểm trường → tìm 6 đứa trẻ trên đồi → về lớp (Vy, Mai nhập đoàn)
    → chợ phiên: Lý Bạ → hỏi 4 người → Sơn + chị Ban → trận chợ phiên → dựng 3 sạp (QM +5) [phụ: anh Seo → khúc cua → Bản Cao (vắc-xin)]
    → Bà Mế + A Páo → nhà Lý Bạ (trận) → A Páo nhập đoàn → Già Lù → đêm giữ cầu treo → qua cầu (chọn đi lén / đánh thẳng) → Hắc Sa (trận)
-   → rượt xe tải (lái) → chị Ban trả sổ đỏ → CS "Đổ oan" → đêm đồi chè (Mai) → rời Bản Mây. */
+   → rượt xe tải (lái) → chị Ban trả sổ đỏ → CS "Đổ oan" → đêm đồi chè (Mai) → rời Bản Mây → Đường 3 (sang bản đồ bai-gio). */
 const BAN = (o) => ({ h: 1.0, w: 1.0, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#2a2a3a', topT: 'ao', pants: '#2a2a2e', shoes: '#5a5048', acc: [], layer: [], ...o });
 export default {
   ten: 'Bản Mây',
@@ -13,7 +13,7 @@ export default {
   troi: 'nui',
   phong: [-41, 0.4, 90],
   thuTuong: [0, 0, 0, 1],   // bot: đi thẳng xuống ruộng bậc thang phải bị chặn ở mép đường
-  het: '<b>Hết Chặng 2 – Bản Mây</b><br><i>Đoàn 8 người ra biển: đợt sau. Đi dạo tuỳ thích</i>',
+  het: '<b>Hết Chặng 2 – Bản Mây</b><br><i>Đoàn 8 người đã xuống biển. Đi dạo tuỳ thích</i>',
   dat: [
     [-44, -1.8, 34, 1.8],        // đường bê tông
     [-17, 1.8, -15, 9.8],        // lối xuống ruộng bậc thang
@@ -105,6 +105,7 @@ export default {
     { id: 'do-oan', ten: '🎬 Trong lúc đó, ở Bãi Gió…', o: 'đầu cầu treo', x: 40.8, z: -1.2, mo: 'canh=do-oan' },
     { id: 'dem-doi-che', ten: 'Đêm trên đồi', o: 'lửa trại trên đồi cỏ', x: 30, z: -3.6, mo: 'canh=dem-doi-che' },
     { id: 'roi-ban-may', ten: 'Rời Bản Mây', o: 'chân cầu treo', x: 42, z: -.6, mo: 'canh=roi-ban-may' },
+    { id: 'duong-3', ten: 'Đường 3: Bản Mây → Bãi Gió', o: 'xe đỗ ở chân đèo (phía tây)', x: -42.6, z: 1.6, mo: 'duong=duong-3', sang: 'bai-gio' },
   ],
   dung: [
     ...[[-39, -3.2], [-37.6, -3.4], [-36.2, -3.2], [-34.8, -3.4]].map(([x, z]) => ({ loai: 'moto', x, z, h: 200 })),

@@ -9,7 +9,7 @@ export function xongDiem(id = tuPho) { if (!id) return; const L = docLuu(); L.ph
 export function nutVePho(panel, xong = true) {
   if (!tuPho || !panel) return; if (xong) xongDiem();
   let b = panel.querySelector('.vePho'); if (!b) { b = document.createElement('button'); b.className = 'big vePho'; panel.appendChild(b); }
-  const ve = { 'khu-tro': 'Về phố', 'ben-do': 'Về làng', 'ban-may': 'Vào Bản Mây' }[Q.get('pho') || 'khu-tro'] || 'Về bản đồ'; b.textContent = xong ? ve + ' ▶' : ve + ' (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
+  const ve = { 'khu-tro': 'Về phố', 'ben-do': 'Về làng', 'ban-may': 'Vào Bản Mây', 'bai-gio': 'Vào Bãi Gió' }[Q.get('pho') || 'khu-tro'] || 'Về bản đồ'; b.textContent = xong ? ve + ' ▶' : ve + ' (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
 }
 
 /* ---------- túi đồ: xh_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */
@@ -22,8 +22,10 @@ export const DO = {
   anh_so_cham_cong: { ten: 'Ảnh sổ chấm công', icon: '📒', mo: 'Bằng chứng 1/4. Sổ chấm công lều Cai Lực, dòng cuối: "chuyển lên Bản Mây – kho chè".' },
   banh_mi: { ten: 'Bánh mì', icon: '🥖', mo: 'Cô Hạnh cho. Ăn trong trận (phím H / nút 🥖): đứng ăn 1 giây, hồi 40% máu.' },
   ma_phanh: { ten: 'Má phanh', icon: '🛞', mo: 'Trong gói phụ tùng ông Bảy gửi lên chân đèo. Phanh mòn thì thay.' },
+  che: { ten: 'Chè Bản Mây', icon: '🍵', mo: 'Bà Mế hái, gói lá chuối. Đặc sản núi – xuống biển đổi được nhiều: 1 gói đầy bình 1 xe.' },
+  ca_kho: { ten: 'Cá khô ông Năm', icon: '🐟', mo: 'Ông Năm phơi trên giàn tre. Đặc sản biển – đổi đồ dọc đường được giá. Mỗi sáng ra khơi với ông Năm thì có thêm.' },
   bugi: { ten: 'Bugi', icon: '🔩', mo: 'Bugi mới – chú chủ tiệm sửa xe đã lắp vào con Wave. Đạp một phát là nổ.' },
 };
 export const tui = () => docLuu().tui || {};
-export function themDo(L, ds) { L.tui ??= {}; for (const [k, v] of Object.entries(ds || {})) L.tui[k] = (L.tui[k] || 0) + v; }
+export function themDo(L, ds) { L.tui ??= {}; for (const [k, v] of Object.entries(ds || {})) L.tui[k] = Math.max(0, (L.tui[k] || 0) + v); }
 export function dungDo(k) { const L = docLuu(); if (!(L.tui?.[k] > 0)) return false; L.tui[k]--; ghiLuu(L); return true; }

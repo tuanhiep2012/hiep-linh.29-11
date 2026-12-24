@@ -79,12 +79,13 @@ export async function playRoad(D, { auto = false } = {}) {
     return i + Math.max(0, Math.min(1, f)); };
   const latOf = (pos, s) => { const c = at(s), [i, f] = seg(s), n = Nr[i].clone().lerp(Nr[i + 1], f); return (pos.x - c.x) * n.x + (pos.z - c.z) * n.z; };
   const sOf = (k) => k * L;
+  const sB = D.bien != null ? Math.floor(sOf(D.bien)) : N + 1;   // D.bien: hết đèo, ra đồng cát ven biển (biển bên phải)
 
   /* ---- cảnh ---- */
   const field = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ map: texField(NUI), roughness: 1 })); field.rotation.x = -Math.PI / 2; scene.add(field);
-  const strip = (w, y, mat, vRep, i0 = 0, i1 = N) => {
+  const strip = (w, y, mat, vRep, i0 = 0, i1 = N, lat0 = 0) => {
     const pos = [], uv = [], idx = [];
-    for (let i = i0; i <= i1; i++) { for (const sd of [-1, 1]) { const p = P[i].clone().addScaledVector(Nr[i], sd * w / 2); pos.push(p.x, y, p.z); uv.push(sd < 0 ? 0 : 1, i / vRep); } if (i > i0) { const a = (i - 1 - i0) * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
+    for (let i = i0; i <= i1; i++) { for (const sd of [-1, 1]) { const p = P[i].clone().addScaledVector(Nr[i], lat0 + sd * w / 2); pos.push(p.x, y, p.z); uv.push(sd < 0 ? 0 : 1, i / vRep); } if (i > i0) { const a = (i - 1 - i0) * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     if (g.attributes.normal.getY(0) < 0) { for (let k = 0; k < idx.length; k += 3) [idx[k + 1], idx[k + 2]] = [idx[k + 2], idx[k + 1]]; g.setIndex(idx); g.computeVertexNormals(); }   // mặt úp xuống thì lật lại cho thấy từ trên
     const m = new THREE.Mesh(g, mat); scene.add(m); return m;
@@ -97,7 +98,7 @@ export async function playRoad(D, { auto = false } = {}) {
   const farRoad = (x, z, min) => { for (let i = 0; i <= N; i += 6) if ((P[i].x - x) ** 2 + (P[i].z - z) ** 2 < min * min) return false; return true; };
   const tops = new THREE.InstancedMesh(NUI ? new THREE.ConeGeometry(1.5, 3.6, 6) : new THREE.IcosahedronGeometry(1.8, 0), M(NUI ? '#2f5a34' : '#4e7a38'), 900), trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.15, .22, 2.4, 5), M('#6a4a30'), 900); let ti = 0;
   for (let s = 0; s < N && ti < 900; s += 7) for (const sd of [-1, 1]) {
-    if (rnd() < .35 || (NUI && sd < 0 && rnd() < .7)) continue; const off = sd * ((NUI && sd < 0 ? 14 : 9) + rnd() * 60), p = at(s, off); if (!farRoad(p.x, p.z, 8)) continue;
+    if (rnd() < .35 || (NUI && sd < 0 && rnd() < .7) || (s > sB - 20 && (sd > 0 || rnd() < .8))) continue; const off = sd * ((NUI && sd < 0 ? 14 : 9) + rnd() * 60), p = at(s, off); if (!farRoad(p.x, p.z, 8)) continue;
     const k = .8 + rnd() * .7, m = new THREE.Matrix4().compose(new THREE.Vector3(p.x, 1.2 * k, p.z), new THREE.Quaternion(), new THREE.Vector3(k, k, k)); trunks.setMatrixAt(ti, m);
     m.compose(new THREE.Vector3(p.x, 3.2 * k, p.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rnd() * 3, 0)), new THREE.Vector3(k, k * 1.2, k)); tops.setMatrixAt(ti++, m);
   }
@@ -105,15 +106,22 @@ export async function playRoad(D, { auto = false } = {}) {
   const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(.12, .16, 7, 6), M('#9a968e'), Math.ceil(N / 45)); let pi = 0;
   for (let s = 10; s < N; s += 45) { const p = at(s, 5.8); poles.setMatrixAt(pi++, new THREE.Matrix4().setPosition(p.x, 3.5, p.z)); } poles.count = pi; scene.add(poles);
 
+  if (D.bien != null) {
+    const i0 = Math.max(0, sB - 30);
+    strip(260, .012, M('#e2d2a2'), 1, i0, N);                                                   // cát
+    strip(900, .016, new THREE.MeshStandardMaterial({ color: '#3f86a8', roughness: .25, metalness: .1 }), 1, sB + 20, N, 48 + 450);   // biển
+    strip(5, .02, M('#f4f2ec'), 1, sB + 20, N, 48);                                             // bọt sóng mép nước
+    strip(10, .014, M('#d4c08c'), 1, sB + 20, N, 42);                                           // cát ướt
+  }
   if (NUI) {   // vách đá bên trái (mỗi 5 m một khối), cọc tiêu trắng đỏ bên phải, núi xa hai bên
     const nv = Math.ceil(N / 5), vach = new THREE.InstancedMesh(new THREE.BoxGeometry(5.4, 1, 3), M('#7a7268'), nv), mt = new THREE.Matrix4(); let vi = 0;
-    for (let s = 0; s < N; s += 5) { const p = at(s, -7.6), h = 6 + Math.sin(s * .07) * 2.5 + Math.sin(s * .23) * 1.2; mt.compose(new THREE.Vector3(p.x, h / 2, p.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yawAt(s), 0)), new THREE.Vector3(1, h, 1 + (s % 15) / 15)); vach.setMatrixAt(vi++, mt); }
+    for (let s = 0; s < Math.min(N, sB); s += 5) { const p = at(s, -7.6), h = 6 + Math.sin(s * .07) * 2.5 + Math.sin(s * .23) * 1.2; mt.compose(new THREE.Vector3(p.x, h / 2, p.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yawAt(s), 0)), new THREE.Vector3(1, h, 1 + (s % 15) / 15)); vach.setMatrixAt(vi++, mt); }
     vach.count = vi; scene.add(vach);
     const nc = Math.ceil(N / 10), coc = new THREE.InstancedMesh(new THREE.BoxGeometry(.18, .8, .18), M('#f2ede0'), nc), dau = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .2, .2), M('#c8141d'), nc); let ci = 0;
-    for (let s = 5; s < N; s += 10) { const p = at(s, 4.3); coc.setMatrixAt(ci, mt.makeTranslation(p.x, .4, p.z)); dau.setMatrixAt(ci++, mt.makeTranslation(p.x, .85, p.z)); }
+    for (let s = 5; s < Math.min(N, sB); s += 10) { const p = at(s, 4.3); coc.setMatrixAt(ci, mt.makeTranslation(p.x, .4, p.z)); dau.setMatrixAt(ci++, mt.makeTranslation(p.x, .85, p.z)); }
     coc.count = dau.count = ci; scene.add(coc, dau);
     const nui = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 6), M('#5a7a6a'), 60); let ni = 0;
-    for (let s = 0; s < N && ni < 60; s += N / 30) for (const sd of [-1, 1]) { const p = at(s, sd * (110 + rnd() * 120)), h = 40 + rnd() * 50; nui.setMatrixAt(ni++, mt.compose(new THREE.Vector3(p.x, h / 2 - 2, p.z), new THREE.Quaternion(), new THREE.Vector3(h * .9, h, h * .9))); }
+    for (let s = 0; s < Math.min(N, sB) && ni < 60; s += N / 30) for (const sd of [-1, 1]) { const p = at(s, sd * (110 + rnd() * 120)), h = 40 + rnd() * 50; nui.setMatrixAt(ni++, mt.compose(new THREE.Vector3(p.x, h / 2 - 2, p.z), new THREE.Quaternion(), new THREE.Vector3(h * .9, h, h * .9))); }
     nui.count = ni; scene.add(nui);
   }
   const place = (g, s, lat, faceBack = true) => { const p = at(s, lat); g.position.set(p.x, 0, p.z); g.rotation.y = yawAt(s) + (faceBack ? Math.PI : 0); scene.add(g); return g; };
@@ -154,8 +162,11 @@ export async function playRoad(D, { auto = false } = {}) {
       const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .5), new THREE.MeshBasicMaterial({ map: signTex(['VÁ XE'], '#f2ede0', '#c8141d', 128, 48) })); sg.position.set(0, 1.3, .05); g.add(sg);
       place(g, vaS - 2, 5); chuva = actor('chuva', vaS + 1, 6); box(.4, .45, .4, M('#2f6e9e', .4), at(vaS + 2.5, 5.6).x, .22, at(vaS + 2.5, 5.6).z, scene);
     }
+    if (m.loai === 'phanh') { m.mangS = s + (m.mang || 70); place(buildProp('mangnuoc').g, m.mangS, -5.2, false).rotation.y += Math.PI / 2; }
+    if (m.loai === 'gio') { m.s0 = s + 6; m.s1 = m.s0 + (m.dai || 160); }
     if (m.loai === 'tram') {
-      tramS = s; const g = new THREE.Group();
+      tramS = s;
+      if (m.bom) for (const [k, z] of [[0, -3.2], [1, 3.2]]) { const g = buildProp('trubom', { mau: k ? '#2f6e9e' : '#c8382a' }).g; place(g, s + z, -4.2, false).rotation.y += Math.PI / 2; } const g = new THREE.Group();
       box(5, 2.6, 4, M('#c8b890'), 0, 1.3, -1.2, g); const roof = box(6, .15, 5.4, M('#8a3a2a'), 0, 2.8, -.6, g); roof.rotation.x = -.12;
       box(1.4, .55, .8, M('#8a6a4a'), -1, .28, 1.6, g); for (const x of [-1.9, -.1]) box(.35, .3, .35, M('#2f6e9e', .4), x, .15, 1.6, g);
       const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, .7), new THREE.MeshBasicMaterial({ map: signTex([m.bien || 'NƯỚC VỐI · NGÔ LUỘC'], '#f2ede0', '#2a2a2e', 320, 70) })); sg.position.set(0, 2.2, .82); g.add(sg);
@@ -200,7 +211,7 @@ export async function playRoad(D, { auto = false } = {}) {
   const prog = el('div', 'position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(520px,52vw);height:10px;background:#141218aa;border:2px solid #141218;border-radius:6px', '', hud);
   const dot = el('div', 'position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#c8141d;border:2px solid #f2ede0', '', prog);
   el('div', 'position:absolute;right:-4px;top:14px;font-size:11px;font-weight:900;color:#ffcf4a;white-space:nowrap;transform:translateX(50%)', '🏁 ' + D.dich, prog);
-  const ICON = { vat: '📢', thung_sam: '🔧', cau: '🌉', tram: '☕', co: '🚩', ruong: '🌾', day: '💪', mua: '🌧️', lo: '⚠️', vuot: '🚚' };
+  const ICON = { phanh: '🔥', het_cat: '⛽', gio: '💨', vat: '📢', thung_sam: '🔧', cau: '🌉', tram: '☕', co: '🚩', ruong: '🌾', day: '💪', mua: '🌧️', lo: '⚠️', vuot: '🚚' };
   for (const m of D.moc) if (ICON[m.loai]) el('div', `position:absolute;left:${m.at * 100}%;top:12px;font-size:13px;transform:translateX(-50%)`, ICON[m.loai], prog);
   const note = el('div', 'position:absolute;left:50%;top:52px;transform:translateX(-50%) rotate(-1deg);max-width:min(520px,80vw);background:#ffe680;color:#141218;font-weight:700;font-size:14px;padding:6px 12px;border-radius:2px;box-shadow:0 3px 0 #0005;display:none', '', hud);
   const choice = el('div', 'position:absolute;left:50%;bottom:130px;transform:translateX(-50%);display:none;flex-direction:column;gap:6px;pointer-events:auto', '', hud);
@@ -306,7 +317,7 @@ export async function playRoad(D, { auto = false } = {}) {
   const waits = [], movers = [];
   function wait(sec, until) { return new Promise((res) => waits.push({ t: gameT + sec, res, until })); }
   const loCan = () => loM && !loXong && me.s > loM.s0 - 12 && me.s < loM.s1;
-  function dismount() { me.st = 'dat'; me.ride.pose = 'dat'; me.g.remove(me.ride.root); scene.add(me.ride.root); if (me.back) { me.g.remove(me.back.root); scene.add(me.back.root); me.back.pose = 'dung'; } hint(me.flat ? 'Dắt bộ (W) tới chỗ vá xe phía trước.' : 'Dắt bộ (W) tới quán đầu cầu.'); }
+  function dismount() { me.st = 'dat'; me.ride.pose = 'dat'; me.g.remove(me.ride.root); scene.add(me.ride.root); if (me.back) { me.g.remove(me.back.root); scene.add(me.back.root); me.back.pose = 'dung'; } hint(me.flat ? 'Dắt bộ (W) tới chỗ vá xe phía trước.' : `Dắt bộ (W) tới ${D.moc.find((m) => m.loai === 'tram')?.ten.toLowerCase() || 'trạm'} phía trước.`); }
   function mount() { me.st = 'lai'; scene.remove(me.ride.root); me.g.add(me.ride.root); me.ride.root.position.set(0, .2, -.26); me.ride.root.rotation.set(0, 0, 0); me.ride.pose = 'lai'; me.ride.walk = 0;
     if (me.back) { scene.remove(me.back.root); me.g.add(me.back.root); me.back.root.position.set(0, .18, -.76); me.back.root.rotation.set(0, 0, 0); me.back.pose = 'lai'; me.back.walk = 0; } hint(''); }
   // D.ngoi_sau = [id…]: Q xoay vòng người ngồi sau xe Phong; người cũ về chỗ của người mới (ngồi thùng / cầm lái ba gác)
@@ -338,11 +349,15 @@ export async function playRoad(D, { auto = false } = {}) {
   async function trigger(m) {
     if (m.loai === 'noi') { const n = D.noi[m.id]; if (n.co && !docLuu().co?.[n.co]) return; await say(n.thoai); if (n.dat) stats.co.push(n.dat); if (n.tt) { stats.tt += n.tt; stats.ttAi[n.ai || 'Khải'] = (stats.ttAi[n.ai || 'Khải'] || 0) + n.tt; toast(`Trò chuyện "${n.ten}" · Thân thiết ${n.ai || 'Khải'} +${n.tt}`); } return; }
     if (m.loai === 'sau') {   // trò chuyện theo người ngồi sau xe Phong (đổi ở trạm bằng Q)
-      const id = me.back?.id || '', o = m.theo[id] || m.theo['']; if (!o) return; await say(o.thoai); if (o.dat) stats.co.push(o.dat); if (o.tt) themTT(byId[id]?.n || id, o.tt); return; }
+      const id = me.back?.id || '', o = m.theo[id] || m.theo['']; if (!o) return; await say(o.thoai); if (o.dat) stats.co.push(o.dat); if (o.tt) themTT(byId[id]?.n || id, o.tt);
+      if (o.them && docLuu().co?.[o.them.co]) { await say(o.them.thoai); if (o.them.dat) stats.co.push(o.them.dat); if (o.them.tt) themTT(byId[id]?.n || id, o.them.tt); } return; }
     if (m.loai === 'vuot') { for (const [k, id] of (m.ai || [null]).entries()) { const g = buildProp(m.xe || 'xetai').g; scene.add(g); if (id && byId[id]) { const a = new Actor(id, byId[id], scene); g.add(a.root); a.pose = 'lai'; a.root.position.set(0, .2, -.26); actors.push(a); } movers.push({ g, s: me.s - 35 - k * 6, lat: -2.2 + (k % 2) * .9, v: Math.max(me.v, 8) + 10 }); } setTimeout(() => toast('BÍP BÍPPP!'), 900); await wait(2.5); say(m.thoai); return; }
     if (m.loai === 'betong') { say(m.thoai); return; }
     if (m.loai === 'ruong') { troiRuong = true; scene.fog.near = 90; scene.fog.far = 600; scene.background.set('#d8e8f0'); scene.fog.color.set('#d8e8f0'); me.slowT = 8; await say(m.thoai); return; }
     if (m.loai === 'day') { await doDay(m); return; }
+    if (m.loai === 'phanh') { phanhM = m; say(m.thoai); return; }
+    if (m.loai === 'het_cat') { await doCat(m); return; }
+    if (m.loai === 'gio') { gioM = m; say(m.thoai); return; }
     if (m.loai === 'mua') { muaOn(true); say(m.thoai); return; }
     if (m.loai === 'lo') { loM = m; say(m.thoai); return; }
     if (m.loai === 'vat') { me.slowT = 6; say(m.thoai); return; }
@@ -350,13 +365,33 @@ export async function playRoad(D, { auto = false } = {}) {
     if (m.loai === 'thung_sam') { me.flat = true; say(m.thoai); return; }
   }
   /* ---- đẩy ba gác lên dốc: giữ E khi Hùng rồ ga (đèn 🔊), buông thì xe lùi ---- */
-  async function doDay(m) {
-    busy = true; me.v = 0; await say(m.thoai);
+  async function doDay(m, o = {}) {
+    busy = true; me.v = 0; if (!o.boThoai) await say(m.thoai);
     await new Promise((res) => {
       Object.assign(MG, { on: true, step: 'day', k: 0, gam: false, gt: 0, res }); mg.style.display = 'block';
-      mg.innerHTML = `<h3 style="margin:0 0 8px;color:#ffcf4a">Đẩy ba gác lên dốc</h3><p style="margin:4px 0 10px">Giữ <b>E</b> (nút Xuống/Vào) <b>khi Hùng rồ ga 🔊</b>. Buông là xe lùi.</p><div id="mgGa" style="font-size:22px;font-weight:900;height:30px"></div><div style="position:relative;height:22px;background:#3a3128;border:2px solid #141218;border-radius:6px;overflow:hidden"><i id="mgDay" style="position:absolute;left:0;top:0;bottom:0;width:0;background:#6fbf6a"></i></div>`;
+      mg.innerHTML = `<h3 style="margin:0 0 8px;color:#ffcf4a">${o.ten || 'Đẩy ba gác lên dốc'}</h3><p style="margin:4px 0 10px">${o.huong || 'Giữ <b>E</b> (nút Xuống/Vào) <b>khi Hùng rồ ga 🔊</b>. Buông là xe lùi.'}</p><div id="mgGa" style="font-size:22px;font-weight:900;height:30px"></div><div style="position:relative;height:22px;background:#3a3128;border:2px solid #141218;border-radius:6px;overflow:hidden"><i id="mgDay" style="position:absolute;left:0;top:0;bottom:0;width:0;background:#6fbf6a"></i></div>`;
     });
-    mg.style.display = 'none'; MG.on = false; toast('Lên được dốc!'); await say(m.thoai_xong); busy = false;
+    mg.style.display = 'none'; MG.on = false; toast(o.xong || 'Lên được dốc!'); await say(m.thoai_xong); busy = false;
+  }
+  /* ---- đổ đèo nóng phanh: phanh yếu dần tới máng nước; tấp vào (E) dội nước (giữ E theo nhịp xèo); chạy qua máng thì phanh cháy ---- */
+  let phanhM = null, gioM = null, catM = null;
+  async function doPhanh(m) {
+    m.xong = true; me.v = 0; MG.goi = 'XÈO XÈO – DỘI!';
+    await doDay({ thoai_xong: m.thoai_xong }, { boThoai: true, ten: 'Dội nước làm mát phanh', huong: 'Giữ <b>E</b> dội nước <b>khi bánh còn xèo khói 🔥</b>. Dội lúc nguội là phí nước.', xong: 'Phanh nguội rồi!' });
+    MG.goi = null; me.dur = Math.min(100, me.dur + 5); ask('KeyE', 'Phanh nguội – đi tiếp (W).', () => {}); setTimeout(() => { if (prompt?.t.startsWith('Phanh nguội')) { prompt = null; hint(''); } }, 2500);
+  }
+  /* ---- hết xăng giữa đường cát: Vy chạy đi gọi, cả đoàn đẩy xe trên cát (W, chậm); Vy quay lại với can xăng ---- */
+  async function doCat(m) {
+    catM = m; m.t0 = gameT; me.fuel = 0; busy = true; await wait(.6); if (me.st === 'lai') dismount(); await say(m.thoai); busy = false;
+    const vyC = crew.find((c) => c.ride.id === 'vy' || c.back?.id === 'vy'), vyA = vyC && (vyC.ride.id === 'vy' ? vyC.ride : vyC.back);
+    if (vyA) { vyA.root.visible = false; const r = new Actor('vy', byId.vy, scene); r.pose = 'dung'; r.walk = 1; actors.push(r); m.chay = { a: r, s: me.s + 2, v: 6.5 }; }
+    hint('Đẩy xe trên cát (W) – cát lún, đi chậm. Vy đang chạy đi gọi người.');
+    await wait(m.cho || 40); m.ve = true;
+    if (m.chay) { m.chay.v = -7; m.chay.s = me.s + 60; }
+    await wait(m.chay ? 8 : 0, () => m.chay && m.chay.s < me.s + 2.5);
+    if (m.chay) { scene.remove(m.chay.a.root); actors.splice(actors.indexOf(m.chay.a), 1); vyA.root.visible = true; m.chay = null; }
+    busy = true; me.v = 0; await say(m.thoai_xong); me.fuel = m.xang || 40; stats.tui = { ...(stats.tui || {}) }; toast('Nhận: Can xăng ×2 (đã đổ)'); busy = false; catM = null;
+    ask('KeyE', 'Đổ xăng xong – lên xe (E).', mount);
   }
   /* ---- mưa rừng: hạt mưa quanh máy quay, trời tối, đường trơn; tấp vào lán (E) chờ tạnh ---- */
   const muaG = new THREE.BufferGeometry(), muaP = new Float32Array(1800 * 3); for (let i = 0; i < muaP.length; i++) muaP[i] = (rnd() - .5) * 40;
@@ -381,6 +416,7 @@ export async function playRoad(D, { auto = false } = {}) {
     if (m.qm_can != null) { const du = (docLuu().qm || 0) >= m.qm_can; await say(du ? m.du : m.thieu); const ds = du ? m.tui_du : m.tui_thieu; stats.tui = { ...(stats.tui || {}) }; for (const [k, v] of Object.entries(ds || {})) stats.tui[k] = (stats.tui[k] || 0) + v; await say(m.sau); }
     if (m.tui) { stats.tui = { ...(stats.tui || {}) }; for (const [k, v] of Object.entries(m.tui)) stats.tui[k] = (stats.tui[k] || 0) + v; }
     if (m.sua_phanh) me.dur = Math.min(100, me.dur + m.sua_phanh);
+    if (m.xang_day) { me.fuel = Math.max(me.fuel, m.xang_day); toast('Đổ đầy bình'); }
     stats.do.push(...(m.do || [])); if (m.do?.length) toast('Nhận: ' + m.do[0]);
     if (me.fuel < 25) { await say(m.xang); me.fuel = Math.min(100, me.fuel + m.them_xang); } else hint('Q: đổi người ngồi sau · E: lên đường.');
     tramDone = true; busy = false;
@@ -394,7 +430,7 @@ export async function playRoad(D, { auto = false } = {}) {
     const inDat = me.st === 'dat';
     if (me.st === 'tram') { me.v = 0; return; }
     const lat = latOf(me.g.position, me.s), off = Math.abs(lat) > 3.7;
-    let vmax = inDat ? 2.8 : (D.dua?.vmax || 13.5) * (me.dur < 30 ? .8 : 1) * (me.flat ? .3 : 1) * (off ? .45 : 1) * (me.slowT > 0 ? .65 : 1);
+    let vmax = inDat ? (catM ? 1.7 : 2.8) : (D.dua?.vmax || 13.5) * (me.dur < 30 ? .8 : 1) * (me.flat ? .3 : 1) * (off ? .45 : 1) * (me.slowT > 0 ? .65 : 1);
     if (!inDat && me.fuel <= 0) vmax = 0;
     if (busy) vmax = 0;
     me.slowT -= dt;
@@ -402,6 +438,7 @@ export async function playRoad(D, { auto = false } = {}) {
     if (phanh()) a = -8; if (held.has('Space')) a = -12; if (me.v > vmax) a = Math.min(a, -5);
     if (dua.on && !dua.chay) a = -8;
     if (mua.visible && !inDat && a < -3) a *= .45;   // mưa: phanh ăn kém
+    if (phanhM && !phanhM.xong && !inDat && a < -3) a *= .4;   // phanh nóng: bóp không ăn
     me.v = Math.max(0, me.v + a * dt);
     if (dua.on && dua.chay && !inDat && ga() && me.v > vlim(me.s + 4) + 1.2 && dua.vang <= 0) { me.v *= .45; dua.vang = 1.2; me.dur = Math.max(0, me.dur - 4); toast('VĂNG RA VÁCH! Vào cua phải nhả ga'); stats.vang = (stats.vang || 0) + 1; }
     dua.vang -= dt;
@@ -410,6 +447,10 @@ export async function playRoad(D, { auto = false } = {}) {
     me.yaw += me.steer * (inDat ? 1.4 : 1.25) * Math.min(1, me.v / 3 + (inDat ? .6 : 0)) * dt;
     if (me.flat && !inDat) me.yaw += Math.sin(gameT * 13) * .12 * dt * me.v;
     fw.set(Math.sin(me.yaw), 0, Math.cos(me.yaw)); me.g.position.addScaledVector(fw, me.v * dt);
+    if (gioM && !inDat && me.s > gioM.s0 && me.s < gioM.s1) {   // gió biển thổi ngang: đẩy xe về phía phải (biển), từng cơn
+      gioM.w = (gioM.luc || 2.4) * (.55 + .45 * Math.sin(gameT * 1.1)) * (.7 + .3 * Math.sin(gameT * 3.7)); const [i] = seg(me.s);
+      me.g.position.addScaledVector(Nr[i], gioM.w * dt * Math.min(1, me.v / 4 + .3)); me.yaw -= gioM.w * .02 * dt;
+    }
     // không cho ra xa đường quá 30 m
     if (Math.abs(lat) > 30) { const c = at(me.s); me.g.position.lerp(c, .02); }
     me.s = nearest(me.g.position, me.s);
@@ -446,6 +487,14 @@ export async function playRoad(D, { auto = false } = {}) {
       if (me.st === 'dat' && me.s > loM.s0 && me.s < loM.s1 && latOf(me.g.position, me.s) > (loM.mep ?? -.2)) { const c = at(loM.s0 - 3, -2.4); me.g.position.set(c.x, 0, c.z); me.yaw = yawAt(loM.s0); me.s = loM.s0 - 3; me.v = 0; toast('Sát mép vực! Làm lại'); stats.loLai = (stats.loLai || 0) + 1; }
       if (me.st === 'dat' && me.s > loM.s1 + 2) { loXong = true; busy = true; say(loM.thoai_xong).then(() => { busy = false; ask('KeyE', 'Qua rồi – lên xe (E).', mount); }); }
     }
+    // phanh nóng: tới máng nước thì mời tấp vào; chạy quá 50 m thì phanh cháy
+    if (phanhM && !phanhM.xong) {
+      if (!busy && Math.abs(me.s - phanhM.mangS) < 14 && !prompt) ask('KeyE', 'E: tấp vào máng nước, dội nước làm mát phanh.', () => doPhanh(phanhM));
+      if (prompt?.t.includes('máng nước') && Math.abs(me.s - phanhM.mangS) > 18) { prompt = null; hint(''); }
+      if (me.s > phanhM.mangS + 50) { phanhM.xong = true; me.dur = Math.max(0, me.dur - 15); toast('Phanh cháy – mòn thêm'); say(phanhM.thoai_chay || ''); }
+    }
+    if (gioM && !gioM.het && me.s > gioM.s1) { gioM.het = true; hang.textContent = ''; say(gioM.thoai_xong || ''); }
+    if (gioM && !gioM.het && me.s > gioM.s0) hang.textContent = (gioM.w || 0) > 1.8 ? '💨 GIÓ MẠNH →  lái ngược sang trái' : '💨 gió →';
     // vá xe
     const mv = D.moc.find((m) => m.loai === 'thung_sam');
     if (mv && me.flat && !busy && (me.st === 'dat' || me.v < 4) && Math.abs(me.s - vaS) < 9 && !prompt) ask('KeyE', 'E: nhờ chú vá xe.', () => doVa(mv));
@@ -455,8 +504,8 @@ export async function playRoad(D, { auto = false } = {}) {
     if (mt && !tramDone && !busy && Math.abs(me.s - tramS) < 14 && !prompt) ask('KeyE', `E: vào ${mt.ten}.`, () => doTram(mt));
     if (prompt && prompt.t.includes(mt?.ten) && Math.abs(me.s - tramS) > 18) { prompt = null; hint(''); }
     // hết xăng
-    if (me.fuel <= 0 && me.st === 'lai' && !hetXang) { hetXang = true; if (tramDone || me.s > tramS + 20) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; hetXang = false; }); } else say(D.het_xang); }
-    if (!tramDone && tramS && me.s > tramS + 20 && me.fuel <= 0 && !sanXang) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; me.st === 'dat' && mount(); }); }
+    if (me.fuel <= 0 && me.st === 'lai' && !hetXang && !catM) { hetXang = true; if (tramDone || me.s > tramS + 20) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; hetXang = false; }); } else say(D.het_xang); }
+    if (!tramDone && tramS && me.s > tramS + 20 && me.fuel <= 0 && !sanXang && !catM) { sanXang = true; say(D.het_xang_sau_tram).then(() => { me.fuel = 25; me.st === 'dat' && mount(); }); }
     if (dua.ruot && dua.chay && !done) {
       if (!dua.thay && me.s > N * dua.ruot.lo && dua.gap < dua.ruot.xa) { dua.thay = true; stats.co.push(...(dua.ruot.co || [])); say(dua.ruot.thay); }
       if (me.s >= N * .97 || rivals[0].s >= N * .99) { done = true; ketDua(true); }
@@ -482,7 +531,7 @@ export async function playRoad(D, { auto = false } = {}) {
     }, 1800);
   }
 
-  window.__xh = { duong: { ve: () => renderer.info.render.calls, tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
+  window.__xh = { duong: { get cat() { return !!catM; }, ve: () => renderer.info.render.calls, tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
   const tick = (now) => {
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000) * speed; last = now; gameT += dt;
@@ -491,10 +540,11 @@ export async function playRoad(D, { auto = false } = {}) {
     if (MG.on && MG.step === 'day') {   // đẩy ba gác
       MG.gt += dt; MG.gam = (MG.gt % 1.8) < 1; const giu = held.has('KeyE');
       MG.k = Math.max(0, Math.min(1, MG.k + (giu && MG.gam ? .16 : giu ? .02 : -.05) * dt)); const g = $('mgGa'), b = $('mgDay');
-      if (g) { g.textContent = MG.gam ? '🔊 RỒ GA – ĐẨY!' : '…'; g.style.color = MG.gam ? '#ffcf4a' : '#8a8478'; b.style.width = MG.k * 100 + '%'; }
+      if (g) { g.textContent = MG.gam ? (MG.goi ? '🔥 ' + MG.goi : '🔊 RỒ GA – ĐẨY!') : '…'; g.style.color = MG.gam ? '#ffcf4a' : '#8a8478'; b.style.width = MG.k * 100 + '%'; }
       if (MG.k >= 1) { MG.step = ''; MG.res(); }
     }
     if (mua.visible) { const a = muaG.attributes.position; for (let i = 1; i < muaP.length; i += 3) { muaP[i] -= dt * 22; if (muaP[i] < -4) muaP[i] += 24; } a.needsUpdate = true; mua.position.set(camera.position.x, camera.position.y, camera.position.z); }
+    if (catM?.chay) { const c = catM.chay; c.s += c.v * dt; const p = at(c.s, -2.6); c.a.root.position.set(p.x, 0, p.z); c.a.root.rotation.y = yawAt(c.s) + (c.v < 0 ? Math.PI : 0); c.a.walk = 1; c.a.root.visible = c.s < me.s + 90; }
     for (let i = movers.length - 1; i >= 0; i--) { const o = movers[i]; o.s += o.v * dt; const p = at(o.s, o.lat); o.g.position.set(p.x, 0, p.z); o.g.rotation.y = yawAt(o.s); if (o.s > me.s + 160 || o.s > N - 2) { scene.remove(o.g); movers.splice(i, 1); } }
     if (dua.on) {
       for (const o of rivals) { let want = dua.chay && !done ? Math.min(vlim(o.s + 6) - (dua.ruot && o === rivals[0] ? dua.ruot.cham || 0 : 0), D.dua.tran || 14) + o.bonus : 0;

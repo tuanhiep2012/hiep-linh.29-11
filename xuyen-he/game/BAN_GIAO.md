@@ -171,3 +171,14 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - **Đợt theo cờ / viện binh**: đợt `{ chon: [{ co, …đợt }, { …mặc định }] }`; trong đợt `vao: [[khoá, x, z]]` (vào đội ta giữa trận), `noi: [khoá|tên, câu]`. Check soát bản mặc định.
 - Tài mới `de` (A Páo: nhảy đè địch trong 1,8–5 m). Nhân vật mới: `apao`, `tnbc` (thanh niên Bản Cao, khách), trùm `hacsa` (pha 2 quăng bao). Vật mới: `bao_che` (đổ đè trùm), `gia_che`, `cau` (mặt cầu treo, không chắn).
 - **Rượt (`dua.ruot`)**: `{ dau, xa, cham, lo, co, thay, banner }` – đối thủ đầu là xe tải (id null, xe 'xetai'), xa quá `xa` thì xe tải chậm chờ; qua `lo` mà đang bám sát thì chạy `thay` + ghi `co`. Kết cục cố định (`thang`, `ket_ten`). Quãng `ruot-xe`.
+
+## Chặng 3 – Bãi Gió phần đầu (Đường 3 → cầu cảng)
+- **Đường 3** (`src/duong/duong-3.js`, `bien: .34` = từ 34% quãng là bờ biển): mốc mới `phanh` (phanh nóng: giữ E dội nước ở máng, `mang`), `het_cat` (hết xăng trên cát: dắt bộ, Vy chạy đi lấy xăng `cho` giây, đổ `xang`), `gio` (gió ngang từ biển: `dai`, `luc`), `tram.bom` (trụ bơm), `tram.xang_day`. Cảnh ven biển trong `canh-duong.js` (phi lao, đụn cát, ruộng muối, thuyền) + 5 món `ven` mới.
+- Bộ cảnh `bai_gio` (biển phía +z, đường z = −6, đê kè, bến cá, resort, trạm y tế, cầu cảng x = −30); `@bo lo va` = vá lỗ thủng thuyền ông Năm. Trời mới `bien`, `hoanghon`. Tư thế cảnh mới `@lam <ai> chup`.
+- Bản đồ đi bộ `bai-gio`: den-bien → de-ke → minh-resort → na-ben → tay-doi-na → va-thuyen (việc) → ra-khoi → cau-cang; phụ (sau thang_na): dong-rut (việc, `ve.loai:'tre'` = thằng Bin) → tram-y-te. `PHU=1 node test/pho.cjs <khoá>` thử cả điểm phụ; `TU=<điểm>` bắt đầu từ điểm đó, `SO=<n>` chỉ thử n điểm. Việc vặt (`viec`) đặt ở điểm phụ cũng nhận được (mỗi lúc 1 việc).
+- **Trận – bãi cát** `cat: { cham, uot }`: cát khô (x < uot) nhân tốc độ `cham`, cát ướt phía đông không; `HEROES.*.cat = true` quen cát (Na). **Triều lên** `trieu: { toi, giay }`: mép nước tiến từ tường đông vào tới x = toi (sân hẹp dần, `G.world.xMax`). Biển vẽ ngoài tường đông khi có `cat`/`trieu` (nên kèm `san.moDong`).
+- **Đợt**: `hoi` (hồi % máu cả đoàn khi đợt vào), `thoai` (thoại giữa trận, dừng đánh – như `thoai.truoc`). `npc` có bậc trong TIERS (Tèo, Cường Mập) đứng xem không nép, vào trận bằng `ra`.
+- **Trùm lao thân** `TIERS.*.huc` (Cường Mập): gồng 0,7 s chữ "LAO THÂN!" rồi lao thẳng.
+- Tài mới: `trao` (Long Trảo – ≥ 2 địch trong 2,6 m ngã), `uot` (Hải ×1,5 sát nước, `f.uotMul`), `danhdau` (Minh đánh dấu trùm). `ai.chon: 'manh'` = tự tìm địch mạnh nhất (Long).
+- Nhân vật mới trong HEROES: `minh`, `hai`, `long`, `na` (cat), `anhemlong`, `ongnam`, `cuong` (khách, đứng xem); bậc `cuong`, `donben`. Đồ mới `ca_kho`.
+- Cờ: den_bien, de_ke, minh_nhap_doan, biet_anh_goc, gap_na, thang_na, va_thuyen, hai_nhap_doan, sua_thuyen, keo_bin, giay_dong_rut, cuu_be_bin, long_nhap_doan, thang_cau_cang, khai_nghi_long.

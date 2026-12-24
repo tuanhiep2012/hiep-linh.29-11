@@ -106,7 +106,7 @@ function doiThu(key, x, z, cach = 'that') {
 }
 function npc(key, x, z, deg = 0) {   // nhân vật đứng trong trận, không đánh (vd. Quân nép tường)
   const H = HEROES[key], f = new Fighter({ key, name: H.n, side: 'dan', role: 'xem', look: H.look, color: H.face, st: [60, 1, 8, 5] });
-  f.nep = true; f.pos.set(x, 0, z); f.face = deg * Math.PI / 180; scene.add(f.root); G.fighters.push(f); return f;
+  f.nep = !TIERS[key]; f.pos.set(x, 0, z);   // người sẽ vào trận (Tèo, Cường Mập) thì đứng khoanh tay xem, không nép f.face = deg * Math.PI / 180; scene.add(f.root); G.fighters.push(f); return f;
 }
 // thùng hàng bị giật (T.giatHang): tên đầu tiên của đợt 1 ôm thùng chạy về T.giatHang.thoat
 const thungMat = new THREE.MeshStandardMaterial({ color: '#b8864a', roughness: .8 });
@@ -147,6 +147,7 @@ function reset() {
   G.fighters = []; G.time = 0; rngS = 7; wave = -1; waveT = 0; endT = 0; ended = false; sayT = -99;
   G.stats = { kos: {}, maxCombo: 0, combos: 0, t0: 0 };
   G.slowDich = 0; G.gioT = 0; G.anh = []; G.chupAnh = false; choT = 2; choN = 0;
+  G.trieuT = 0; G.world.xMax = undefined;
   for (const s of G.world.props) { s.fallen = 0; s.piv.rotation.x = 0; }
   for (const s of G.world.solids) if (s.sap) { const S = s.sap; S.do = 0; S.mai.rotation.z = 0; S.mai.position.y = 0; for (const h of S.hang) if (h.userData.p0) { h.position.copy(h.userData.p0); h.rotation.x = h.userData.r0; } }
   const [p0, ...ds] = T.doi;
@@ -168,6 +169,8 @@ function spawnWave(i) {
   // viện binh giữa trận: vao: [[khoá, x, z]] vào đội ta; noi: [khoá/tên, câu]
   for (const [k, x, z] of w.vao || []) { const m = hero(k, 'mate', x, z); m.invul = 1; G.mates.push(m); ui.buildMates(G.mates); ui.pop(m, HEROES[k].lines.ra, 'big'); }
   if (w.noi) ui.sub(T.thoai?.ten?.[w.noi[0]] || HEROES[w.noi[0]]?.n || w.noi[0], w.noi[1]);
+  if (w.hoi) for (const f of [G.phong, ...G.mates]) if (f.hp > 0) f.hp = Math.min(f.maxhp, f.hp + f.maxhp * w.hoi);   // hồi máu cả đoàn khi đợt vào (vd. Long tới)
+  if (w.thoai) setTimeout(() => thoai(w.thoai), 400);   // thoại giữa trận (dừng đánh, cận người nói)
   // dot.ra = khoá nhân vật đang đứng xem (T.npc) bước vào đánh: bỏ người đứng, sinh địch cùng bậc ở chỗ đó (vd. Tèo đợt cuối)
   if (w.ra) { const n = G.fighters.find((f) => f.key === w.ra && f.role === 'xem'); if (n) { scene.remove(n.root); G.fighters.splice(G.fighters.indexOf(n), 1); enemy(w.ra, n.pos.x, n.pos.z).invul = .8; } }
   const list = Object.keys(w).filter((t) => TIERS[t] && t !== 'co').flatMap((t) => Array(w[t]).fill(t));
@@ -413,6 +416,13 @@ function step(dt) {
     document.body.classList.toggle('cham', G.slowDich > 0);
     if (G.state === 'play' && T.cho && !ended && (choT -= dt) <= 0) {
       choT = T.cho.moi; if (choN < T.cho.tong && G.fighters.filter((f) => f.role === 'cho' && f.alive).length < T.cho.cung) nguoiCho();
+    }
+    // bãi cát (T.cat = { cham, uot }): cát khô (x < uot) làm chậm, cát ướt sát mép nước thì không; HEROES.*.cat = quen cát (Na)
+    // triều lên (T.trieu = { toi, giay }): mép nước tiến từ tường đông vào tới x = toi trong 'giay' giây đánh; Hải (tài 'uot') mạnh ×1,5 sát nước
+    if (T.trieu && G.state === 'play') { G.trieuT = (G.trieuT || 0) + dt; const W = G.world.W, f = Math.min(1, G.trieuT / T.trieu.giay); G.world.xMax = W - (W - T.trieu.toi) * f; const N = G.world.nuoc; if (N) { N.sea.position.x = G.world.xMax + 30; N.bot.position.x = G.world.xMax; } }
+    if (T.cat || T.trieu) for (const f of G.fighters) {
+      const H = HEROES[f.key], uot = (T.cat && f.pos.x >= T.cat.uot) || (T.trieu && f.pos.x > (G.world.xMax ?? G.world.W) - 4);
+      f.catMul = T.cat && !uot && !H?.cat ? T.cat.cham : 1; f.uotMul = H?.ai?.tai === 'uot' && uot ? 1.5 : 1;
     }
     for (const f of G.fighters) {
       const fdt = f.side === 'dich' && G.slowDich > 0 ? dt * .3 : dt;   // Khoảnh Khắc: địch chậm, phe mình vẫn nhanh

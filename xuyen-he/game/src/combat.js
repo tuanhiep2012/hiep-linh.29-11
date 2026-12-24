@@ -2,7 +2,7 @@
 import { MOVES } from './data.js';
 import { angDiff } from './fighter.js';
 
-export const dmgCalc = (base, atk, def, mult = 1) => Math.max(1, Math.round(base * atk.luc / 10 * (1 - def.li / (def.li + 40)) * (0.9 + Math.random() * 0.2) * mult));
+export const dmgCalc = (base, atk, def, mult = 1) => Math.max(1, Math.round(base * atk.luc / 10 * (1 - def.li / (def.li + 40)) * (0.9 + Math.random() * 0.2) * mult * (atk.uotMul || 1)));
 // phe 'dan' (người đi chợ) không phải đối thủ; đòn của Phong / địch vẫn quệt trúng họ (xem resolveHits)
 const foes = (G, f, dan) => G.fighters.filter((o) => o.alive && o.side !== f.side && (dan || o.side !== 'dan'));
 
@@ -96,7 +96,7 @@ export function combatAPI(G) {
         }
       }
       const lim = (v, m) => Math.max(-m, Math.min(m, v)), x0 = f.pos.x, z0 = f.pos.z;
-      f.pos.x = lim(f.pos.x, A.W - .5); f.pos.z = lim(f.pos.z, A.D - .5);
+      f.pos.x = Math.min(lim(f.pos.x, A.W - .5), (A.xMax ?? A.W) - .5); f.pos.z = lim(f.pos.z, A.D - .5);
       if ((x0 !== f.pos.x || z0 !== f.pos.z) && sp > 2.6 && f.kbBy && f.state !== 'out') G.splat(f, null);
     },
     // đẩy vào vật: x1.5 sát thương (thêm 50% đòn vừa ăn) + ngã 2 giây

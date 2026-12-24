@@ -4,4 +4,5 @@ export const DUONG = {
   'duong-2': () => import('./duong-2.js'),
   'dua-deo': () => import('./dua-deo.js'),
   'ruot-xe': () => import('./ruot-xe.js'),
+  'duong-3': () => import('./duong-3.js'),
 };

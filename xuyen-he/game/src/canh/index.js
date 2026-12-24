@@ -27,4 +27,10 @@ export const CANH = {
   'do-oan': () => import('./do-oan.js'),
   'dem-doi-che': () => import('./dem-doi-che.js'),
   'roi-ban-may': () => import('./roi-ban-may.js'),
+  'den-bien': () => import('./den-bien.js'),
+  'de-ke': () => import('./de-ke.js'),
+  'minh-resort': () => import('./minh-resort.js'),
+  'na-ben': () => import('./na-ben.js'),
+  'ra-khoi': () => import('./ra-khoi.js'),
+  'tram-y-te': () => import('./tram-y-te.js'),
 };

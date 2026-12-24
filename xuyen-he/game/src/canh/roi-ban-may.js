@@ -21,6 +21,7 @@ export default {
 > **Già Lù** *(lau tấm bia chữ V ở chân cột cầu)*: Đi đi. Cầu còn đây, lúc nào về cũng qua được.
 @can bame 0.8
 > **Bà Mế** *(với A Páo)*: Ăn cơm đúng bữa. Đừng trèo cao.
+@do che 3
 @can apao 0.8
 > **A Páo:** Biển thì không có chỗ cao đâu mế!
 @can ban 0.8

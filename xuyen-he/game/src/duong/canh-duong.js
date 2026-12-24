@@ -22,6 +22,7 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   const rr = (a, b) => a + R() * (b - a), pick = (a) => a[Math.floor(R() * a.length)];
   const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), sc = new THREE.Vector3(), eu = new THREE.Euler();
   const troi = new THREE.Color(troi0);
+  const sB = D.bien != null ? sOf(D.bien) : N + 1, NN = Math.min(N, sB), nuiS = (s) => NUI && s < sB, bienS = (s) => s >= sB - 10;   // D.bien: hết đèo, ra biển (biển bên phải từ lat 42)
 
   /* ---- kho món: buildProp → gộp theo chất liệu → InstancedMesh ---- */
   const tatCa = [];
@@ -68,24 +69,25 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   }
   const trongSong = (x, z) => songs.some(({ c, t }) => Math.abs((x - c.x) * t.x + (z - c.z) * t.y) < 15);
   const tranh = (s, lat) => cam.some(([a, b, l0, l1]) => s > a && s < b && lat > l0 && lat < l1);
-  const ok = (s, lat, r) => { if (s < 0 || s > N || tranh(s, lat)) return false; const p = at(s, lat); return !trongSong(p.x, p.z) && xaDuong(p.x, p.z, r); };
+  const ok = (s, lat, r) => { if (s < 0 || s > N || tranh(s, lat) || (bienS(s) && lat > 38)) return false; const p = at(s, lat); return !trongSong(p.x, p.z) && xaDuong(p.x, p.z, r); };
 
   /* =========== CHUNG: cỏ, bụi, cây, đá =========== */
   const co = bien('coven', (NUI ? ['#4f7a3a', '#6a8a48'] : ['#8aaa48', '#a8b858']).map((mau) => ({ mau })), 6000);
   const bui = bien('buicay', ['#3f6a30', '#56843c'].map((mau) => ({ mau })), 2400);
   const da = kho('tangda', {}, 500);
   for (let s = 0; s < N; s += .8) for (const sd of [-1, 1]) {
-    const lat = sd * rr(4.9, NUI && sd < 0 ? 6 : 9), p = at(s, lat); if (tranh(s, lat) || !xaDuong(p.x, p.z, 4.5)) continue;
+    const lat = sd * rr(4.9, nuiS(s) && sd < 0 ? 6 : 9), p = at(s, lat); if (tranh(s, lat) || !xaDuong(p.x, p.z, 4.5)) continue;
     pick(co).dat(p.x, 0, p.z, R() * 6, rr(.8, 1.5));
   }
   for (let s = 0; s < N; s += 2.2) for (const sd of [-1, 1]) {
-    if (NUI && sd < 0 && R() < .6) continue;
-    const lat = sd * rr(6, NUI && sd < 0 ? 6.4 : 16); if (!ok(s, lat, 5.2)) continue; datS(pick(bui), s, lat, rr(.7, 1.6), R() * 6);
+    if (nuiS(s) && sd < 0 && R() < .6) continue;
+    const lat = sd * rr(6, nuiS(s) && sd < 0 ? 6.4 : 16); if (!ok(s, lat, 5.2)) continue; datS(pick(bui), s, lat, rr(.7, 1.6), R() * 6);
   }
-  for (let s = 0; s < N; s += 3) for (const sd of [-1, 1]) { if (NUI && sd < 0) continue; const lat = sd * rr(7, 60); if (R() < .5 || !ok(s, lat, 6)) continue; datS(da, s, lat, rr(.6, 1.8), R() * 6); }
+  for (let s = 0; s < N; s += 3) for (const sd of [-1, 1]) { if (nuiS(s) && sd < 0) continue; const lat = sd * rr(7, 60); if (R() < .5 || !ok(s, lat, 6)) continue; datS(da, s, lat, rr(.6, 1.8), R() * 6); }
   const cayT = bien('caytron', ['#4e7a38', '#5a8a3e', '#6a9040'].map((mau) => ({ mau })), 2600), thong = kho('thong', {}, NUI ? 2600 : 200);
   for (let s = 0; s < N; s += 2.4) for (const sd of [-1, 1]) {
-    if (NUI && sd < 0) continue;   // trái là vách
+    if (nuiS(s) && sd < 0) continue;   // trái là vách
+    if (bienS(s)) continue;            // đoạn biển trồng phi lao, dừa riêng
     for (let t = 0; t < 2; t++) { const lat = sd * (10 + Math.pow(R(), 1.4) * 140); if (!ok(s, lat, 8)) continue; const k = rr(.8, 1.5);
       datS(NUI ? (R() < .7 ? thong : pick(cayT)) : (R() < .06 ? thong : pick(cayT)), s + rr(-1, 1), lat, NUI ? k * 1.3 : k, R() * 6); }
   }
@@ -93,13 +95,13 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   /* =========== NÚI XA nhiều lớp (màu pha sẵn về phía trời, không sương) + mây =========== */
   const lop = (n, l0, l1, h0, h1, c, pha) => {
     const K = kho('nuixa', {}, n, { phang: new THREE.Color(c).lerp(troi, pha) }), h8 = K.size.y;
-    for (let i = 0; i < n; i++) { const s = R() * N, sd = R() < .5 ? -1 : 1, l = rr(l0, l1), p = at(s, sd * l), k = rr(h0, h1) / h8, rad = K.size.x / 2 * k * 1.3; if (rad > l * .6 || !xaDuong(p.x, p.z, rad + 25)) continue; K.dat(p.x, -2, p.z, R() * 6, k * 1.3, k, k * 1.3); }
+    for (let i = 0; i < n; i++) { const s = R() * N, sd = R() < .5 ? -1 : 1, l = rr(l0, l1), p = at(s, sd * l), k = rr(h0, h1) / h8, rad = K.size.x / 2 * k * 1.3; if (rad > l * .6 || (s > sB - 40 && sd > 0) || !xaDuong(p.x, p.z, rad + 25)) continue; K.dat(p.x, -2, p.z, R() * 6, k * 1.3, k, k * 1.3); }
   };
   if (NUI) { lop(70, 70, 120, 30, 70, '#3f5e4c', .25); lop(80, 140, 230, 50, 110, '#5a7a74', .5); lop(70, 250, 380, 80, 160, '#7a92a0', .72); }
   else { lop(40, 170, 260, 18, 40, '#5f7e5a', .45); lop(50, 280, 420, 30, 70, '#7a90a0', .7); }
   const may = kho('cummay', {}, 30, { khongSuong: true });
   const cumMay = []; for (let i = 0; i < 30; i++) cumMay.push({ x: rr(-450, 450), z: rr(-450, 450), y: rr(75, 120), k: rr(3, 6), yaw: R() * 6 });
-  if (NUI) { const mt2 = kho('cummay', {}, 70, { mo: .5 }); for (let i = 0; i < 70; i++) { const s = R() * N, p = at(s, rr(30, 140)); mt2.dat(p.x, rr(8, 24), p.z, R() * 6, rr(4, 8), rr(1, 1.6), rr(3, 6)); } }
+  if (NUI) { const mt2 = kho('cummay', {}, 70, { mo: .5 }); for (let i = 0; i < 70; i++) { const s = R() * NN, p = at(s, rr(30, 140)); mt2.dat(p.x, rr(8, 24), p.z, R() * 6, rr(4, 8), rr(1, 1.6), rr(3, 6)); } }
 
   /* =========== ĐỒNG BẰNG =========== */
   const khoi = [];   // nguồn khói bếp
@@ -146,27 +148,45 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   /* =========== NÚI =========== */
   if (NUI) {
     const vach = kho('vachda', {}, 700), V = vach.size;
-    for (let s = 0; s < N; s += V.z * .55) {
+    for (let s = 0; s < NN; s += V.z * .55) {
       if (tranh(s, -9)) continue;
       datS(vach, s, -6.6 - V.x * .9, rr(1.3, 1.9), yawAt(s) + rr(-.3, .3));
       if (R() < .6) datS(vach, s + rr(-3, 3), -17 - R() * 4, rr(2.2, 3.2), yawAt(s) + rr(-.5, .5));
       if (R() < .35) datS(pick(bui), s, -6.2, rr(.6, 1), R() * 6, rr(.5, 4));
     }
     const thac = kho('thacvach', {}, 12);
-    for (let s = 120; s < N - 60; s += rr(200, 320)) if (!tranh(s, -6)) datS(thac, s, -6.4, 1);
+    for (let s = 120; s < NN - 60; s += rr(200, 320)) if (!tranh(s, -6)) datS(thac, s, -6.4, 1);
     const hl = kho('holan', {}, Math.ceil(N / 5) + 10), L = hl.size.z;
-    for (let s = 2; s < N; s += L) if (!tranh(s, 4.6)) datS(hl, s, 4.65, 1, yawAt(s));
+    for (let s = 2; s < NN; s += L) if (!tranh(s, 4.6)) datS(hl, s, 4.65, 1, yawAt(s));
     const cuaP = kho('biencua', {}, 60), cuaT = kho('biencua', { trai: true }, 60);
-    for (let s = 30; s < N - 20; s += 12) { const a = yawAt(s - 10), b = yawAt(s + 10), d = Math.atan2(Math.sin(b - a), Math.cos(b - a)); if (Math.abs(d) < .45 || tranh(s - 15, 5.4)) continue;
+    for (let s = 30; s < NN - 20; s += 12) { const a = yawAt(s - 10), b = yawAt(s + 10), d = Math.atan2(Math.sin(b - a), Math.cos(b - a)); if (Math.abs(d) < .45 || tranh(s - 15, 5.4)) continue;
       datS(d > 0 ? cuaT : cuaP, s - 15, 5.4, 1, yawAt(s - 15) + Math.PI); s += 30; }
     const km = kho('cotkm', { dau: '#2f6e9e' }, 40);
-    for (let s = 50; s < N; s += 100) if (!tranh(s, 5.6)) datS(km, s, 5.6);
+    for (let s = 50; s < NN; s += 100) if (!tranh(s, 5.6)) datS(km, s, 5.6);
     const san = bien('nhasanto', [{}, { mau: '#9a7a52', mai: '#4a4038' }], 120);
-    for (let s = rr(60, 140); s < N - 40; s += rr(110, 220)) { const n = 2 + Math.floor(R() * 4); for (let i = 0; i < n; i++) { const ss = s + i * rr(11, 16), lat = rr(14, 40), K = pick(san); if (!ok(ss, lat, 10)) continue; datS(K, ss, lat); if (R() < .6) { const p = at(ss, lat); khoi.push({ x: p.x, z: p.z, y: K.size.y * .9 }); } } }
+    for (let s = rr(60, 140); s < NN - 40; s += rr(110, 220)) { const n = 2 + Math.floor(R() * 4); for (let i = 0; i < n; i++) { const ss = s + i * rr(11, 16), lat = rr(14, 40), K = pick(san); if (!ok(ss, lat, 10)) continue; datS(K, ss, lat); if (R() < .6) { const p = at(ss, lat); khoi.push({ x: p.x, z: p.z, y: K.size.y * .9 }); } } }
     const ngo = kho('nuongngo', {}, 900), NG = ngo.size.x * 1.2;
-    for (let s = 20; s < N; s += rr(60, 140)) { const lat0 = rr(12, 50); for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) if (ok(s + a * NG, lat0 + b * NG, 9)) datS(ngo, s + a * NG, lat0 + b * NG, 1.2, yawAt(s)); }
+    for (let s = 20; s < NN; s += rr(60, 140)) { const lat0 = rr(12, 50); for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) if (ok(s + a * NG, lat0 + b * NG, 9)) datS(ngo, s + a * NG, lat0 + b * NG, 1.2, yawAt(s)); }
     const gui = bien('nguoigui', [{}, { ao: '#3a2a4a' }], 90);
-    for (let i = 0; i < 90; i++) { const s = R() * N, lat = R() < .7 ? rr(5.4, 6.4) : rr(14, 40); if (ok(s, lat, 5)) datS(pick(gui), s, lat, 1, yawAt(s) + (R() < .5 ? 0 : Math.PI)); }
+    for (let i = 0; i < 90; i++) { const s = R() * NN, lat = R() < .7 ? rr(5.4, 6.4) : rr(14, 40); if (ok(s, lat, 5)) datS(pick(gui), s, lat, 1, yawAt(s) + (R() < .5 ? 0 : Math.PI)); }
+  }
+  /* =========== BIỂN (D.bien → đích): đồi cát, phi lao chắn gió, ruộng muối bên trái; bãi cát, dừa, thuyền thúng, lưới, chòi canh bên phải; thuyền ngoài khơi =========== */
+  if (D.bien != null) {
+    const pl = kho('philao', {}, 1600), dua = kho('dua', {}, 300), cat = kho('doicat', {}, 400), muoi = kho('ruongmuoi', {}, 400), MW = muoi.size.x * 1.3, ML = muoi.size.z * 1.3;
+    for (let s = sB; s < N; s += 4.5) { for (const lat of [-11, -14]) if (ok(s, lat, 9)) datS(pl, s + rr(-1, 1), lat + rr(-1, 1), rr(.9, 1.3), R() * 6); if (R() < .3 && ok(s, 12, 9)) datS(pl, s + rr(-1, 1), rr(11, 14), rr(.9, 1.3), R() * 6); }
+    for (let s = sB; s < N; s += 3) { const lat = rr(-90, -20); if (R() < .45 && ok(s, lat, 12)) datS(pl, s, lat, rr(.8, 1.3), R() * 6); }
+    for (let s = sB; s < N; s += 7) { const lat = rr(20, 37); if (ok(s, lat, 14)) datS(dua, s, lat, rr(1, 1.4), R() * 6); }
+    for (let s = sB; s < N; s += 6) for (const sd of [-1, 1]) { const lat = sd > 0 ? rr(17, 30) : rr(-70, -20); if (R() < (sd > 0 ? .25 : .6) && ok(s, lat, 14)) datS(cat, s, lat, rr(.7, 1.4), R() * 6); }
+    for (let s = sB + 30; s < N; s += rr(120, 200)) { const n = 4 + Math.floor(R() * 4); for (let a = 0; a < n; a++) for (let b = 0; b < 4; b++) { const ss = s + a * ML, lat = -20 - MW / 2 - b * MW; if (ok(ss, lat, 16)) datS(muoi, ss, lat, 1.3, yawAt(ss), .01); } }
+    const thung = kho('thuyenthung', {}, 80), luoi = kho('luoi', {}, 60), choi = kho('chongcanh', {}, 12), thuyen = kho('thuyen', {}, 60), nguoi = bien('nguoinon', [{ ao: '#e0dcd4' }, { ao: '#2f6e9e' }], 80);
+    for (let s = sB + 20; s < N; s += rr(12, 30)) { if (ok(s, 34, 20)) datS(thung, s, rr(33, 38), 1.2, R() * 6); if (R() < .5 && ok(s + 5, 28, 18)) datS(luoi, s + 5, rr(24, 30), 1, yawAt(s)); if (R() < .4 && ok(s, 30, 18)) datS(pick(nguoi), s + 2, rr(26, 36), 1, R() * 6); }
+    for (let s = sB + 60; s < N; s += rr(150, 260)) if (ok(s, 30, 20)) datS(choi, s, 32, 1.2);
+    for (let i = 0; i < 60; i++) { const s = sB + R() * (N - sB), p = at(s, rr(70, 320)); thuyen.dat(p.x, .1, p.z, R() * 6, rr(1.4, 2.2)); }
+    for (let s = sB; s < N; s += rr(20, 50)) { const lat = rr(-40, -8); if (ok(s, lat, 7)) datS(pick(nguoi), s, lat, 1, R() * 6); }
+    // xóm chài gần đích (nhà 1 tầng mái ngói, quay ra đường)
+    const nha = [kho('nhaong', { tang: 1, mau: '#e0e8e8', mai: '#3f6e8a', hien: false }, 40), kho('nhaong', { tang: 1, mau: '#f0e4b8', mai: '#a8452e', hienMau: '#2f6e9e' }, 40), kho('nhangoi', { mau: '#e8e0c8', mai: '#8a5a40' }, 30)];
+    for (let s = N - 170; s < N - 35; ) { const K = pick(nha), lat = -(9 + K.size.z / 2); if (ok(s, lat, 8.5)) { datS(K, s, lat); if (R() < .4) { const p = at(s, lat); khoi.push({ x: p.x, z: p.z, y: K.size.y }); } s += K.size.x + rr(.5, 3); } else s += 3; }
+    const km = kho('cotkm', {}, 30); for (let s = Math.ceil(sB / 100) * 100 + 50; s < N; s += 100) if (!tranh(s, -4.6)) datS(km, s, -4.6);
   }
   for (const K of tatCa) for (const im of K.ims) im.instanceMatrix.needsUpdate = true;
 
@@ -176,7 +196,9 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   const buiK = kho('khoibep', {}, 40, { mo: .22 }), bp = []; let bi = 0; for (let i = 0; i < 40; i++) bp.push({ t: 9, x: 0, z: 0 });
 
   /* ---- nắng đổi theo quãng ---- */
-  const MOC_TROI = NUI
+  const MOC_TROI = D.bien != null
+    ? [[0, '#c8d4d8', '#fff0d8', 2.2, 1.4], [D.bien, '#cfdce2', '#fff8ec', 2.5, 1.5], [1, '#bfe2f2', '#fff4dc', 2.7, 1.55]]
+    : NUI
     ? [[0, '#c8d4d8', '#fff0d8', 2.2, 1.4], [.5, '#cfdce2', '#fff8ec', 2.5, 1.5], [1, '#e2d4bc', '#ffd8a0', 2.0, 1.25]]
     : [[0, '#d8e4e8', '#ffe8c0', 2.0, 1.35], [.45, '#cfe0ea', '#fff8ee', 2.6, 1.5], [1, '#f0d8b0', '#ffc888', 2.1, 1.25]];
   const cA = new THREE.Color(), cB = new THREE.Color(), tmp = new THREE.Vector3();
@@ -188,6 +210,7 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
       cA.set(b0).lerp(cB.set(b1), f); scene.background.copy(cA); scene.fog.color.copy(cA);
       sun.color.set(s0).lerp(cB.set(s1), f); sun.intensity = si0 + (si1 - si0) * f; hemi.intensity = h0 + (h1 - h0) * f;
       sun.position.set(-40, 60 - k * 28, 20 + k * 30);
+      if (D.bien != null) { const f2 = Math.max(0, Math.min(1, (k - D.bien) * 12)); scene.fog.near = 40 + f2 * 40; scene.fog.far = 220 + f2 * 180; }
     }
     // mây trôi, quấn quanh xe
     cumMay.forEach((c, i) => { c.x += dt * 2.2; const dx = c.x - pos.x, dz = c.z - pos.z; if (dx > 450) c.x -= 900; if (dx < -450) c.x += 900; if (dz > 450) c.z -= 900; if (dz < -450) c.z += 900;

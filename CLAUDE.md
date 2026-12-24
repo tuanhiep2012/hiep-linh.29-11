@@ -24,7 +24,7 @@
 | `thiet-ke/GDD.md` | điều khiển §2, chỉ số §3, đánh nhau §4, HUD §13, đồ hoạ §16, kiến trúc §17 |
 | `thiet-ke/THOAI.md` → `thoai.html` | thoại đầy đủ 4 phần |
 | `thiet-ke/nhan-vat/chars-data.js` → `NHAN_VAT.md` | 55 nhân vật: `look`, `fight`, `lines`, `speech` |
-| `thiet-ke/vat-dung/props-data.js` → `VAT_DUNG.md` | 99 vật dụng (nhóm `ven` = cảnh ven đường, đường đi dựng cảnh từ đây) |
+| `thiet-ke/vat-dung/props-data.js` → `VAT_DUNG.md` | 109 vật dụng (nhóm `ven` = cảnh ven đường, đường đi dựng cảnh từ đây) |
 | `thiet-ke/ban-do/map-data.js` → `BAN_DO.md` | bản đồ 4 vùng + 4 quãng đường |
 | `tien-do/index.html` | trang tiến độ (mảng `P`, mỗi việc `[tên, 0/1]`) |
 

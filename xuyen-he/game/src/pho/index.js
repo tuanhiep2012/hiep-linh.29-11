@@ -3,4 +3,5 @@ export const PHO = {
   'khu-tro': () => import('./khu-tro.js'),
   'ben-do': () => import('./ben-do.js'),
   'ban-may': () => import('./ban-may.js'),
+  'bai-gio': () => import('./bai-gio.js'),
 };

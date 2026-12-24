@@ -97,6 +97,24 @@ export const TAI = {
     },
   },
   // Vy: chạy tới kéo đồng đội gục dậy, đưa người đi chợ bị kẹt ra khỏi trận
+  // Long: túm quật cả hàng – ≥ 2 địch trong vòng 2,6 m phía trước ngã 1,4 giây (trùm chỉ choáng)
+  trao: {
+    thu(f, G, en) {
+      const hit = en.filter((e) => e.up && f.dist(e) < 2.6); if (hit.length < 2) return false;
+      const c = tam(hit); f.face = Math.atan2(c.x - f.pos.x, c.z - f.pos.z); f.speed = 0; f.invul = .5;
+      for (const e of hit) { const k = e.trum ? 14 : 22; e.hp = Math.max(e.trum ? 1 : 0, e.hp - k); G.pop(e, k, 'me'); if (e.trum) { e.set('hit'); e.t = -.5; } else { e.set('down'); e.downDur = 1.4; } }
+      G.shake(.2); G.sfx('kick', 20); G.pop(f, 'LONG TRẢO!', 'big'); f.taiCd = 7; G.stats.trao = (G.stats.trao || 0) + 1; return true;
+    },
+  },
+  // Hải: mạnh ×1,5 trên cát ướt / sát mép nước (tính ở main.js, f.uotMul) – không có việc chủ động
+  uot: { thu() { return false; } },
+  // Minh: đánh dấu trùm / tay chân mạnh nhất trên sân (chữ báo trên đầu), mỗi 10 giây
+  danhdau: {
+    thu(f, G, en) {
+      const t = en.filter((e) => e.trum && e.hp > 0 && !e.danhDau)[0]; if (!t) return false;
+      t.danhDau = true; G.pop(t, '◎ TRÙM Ở ĐÂY', 'big'); G.say(f, 'ra', 6); f.taiCd = 10; setTimeout(() => { t.danhDau = false; }, 9000); return true;
+    },
+  },
   keo: {
     thu(f, G) {
       const ai = [...G.mates.filter((m) => m !== f && m.guc), ...G.fighters.filter((o) => o.role === 'cho' && o.ket && o.alive && o.up)]
@@ -154,7 +172,7 @@ export function aiMate(f, G, dt) {
     const others = G.mates.filter((m) => m !== f).map((m) => m.engaged);
     let pool = enemies.filter(inR);
     if (A.chon === 'nga') { const dn = pool.filter((e) => e.state === 'down'); pool = dn.length ? dn : pool.filter((e) => e.target === f || f.dist(e) < 2); }
-    const diem = (e) => f.dist(e) - (A.chon === 'dong' ? G.crowdAt(e) * 1.5 : 0);
+    const diem = (e) => f.dist(e) - (A.chon === 'dong' ? G.crowdAt(e) * 1.5 : 0) - (A.chon === 'manh' ? e.maxhp / 25 + (e.trum ? 8 : 0) : 0);   // manh: Long tự tìm địch mạnh nhất
     f.engaged = pool.filter((e) => !others.includes(e)).sort((a, b) => diem(a) - diem(b))[0] || (A.vitri === 'sau' ? null : pool[0]) || null;
   }
   const e = f.engaged;

@@ -54,7 +54,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   // điểm: vòng sáng (điểm tiếp theo), vòng mờ (đã xong, vào lại được), còn lại ẩn
   const diemM = [];
   for (const d of data.diem) {
-    const dang = d === next, da = xong.has(d.id) || moPhu(d); if (!dang && !da) continue; if (da && d.viec) continue;   // việc vặt xong thì thôi
+    const dang = d === next, da = xong.has(d.id) || moPhu(d); if (!dang && !da) continue; if (d.viec && (xong.has(d.id) || (!dang && !moPhu(d)))) continue;   // việc vặt xong thì thôi; việc ở điểm phụ (moPhu) hiện tới khi xong
     if (da && data.diem.some((o) => o !== d && o.x === d.x && o.z === d.z && (o === next || (xong.has(o.id) && data.diem.indexOf(o) > data.diem.indexOf(d))))) continue;   // chung chỗ → chỉ hiện cái mới nhất
     const g = new THREE.Group(); g.position.set(d.x, .03, d.z); scene.add(g);
     const ring = new THREE.Mesh(new THREE.RingGeometry(.75, .95, 32), new THREE.MeshBasicMaterial({ color: dang ? '#ffcf4a' : '#f2ede0', transparent: true, opacity: dang ? .9 : .35, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; g.add(ring);
@@ -62,11 +62,14 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     diemM.push({ d, g, ring, dang });
   }
   // việc vặt (diem.viec): nhận ở điểm → giữ E ở từng chỗ (bóc giấy, lau kính…) → quay lại điểm báo xong → nhận đồ. Lưu ở xh_luu.viec
-  L.viec ??= {}; const vd = next?.viec ? next : null, vs = vd ? (L.viec[vd.id] ??= { nhan: 0, xong: [] }) : null;
+  L.viec ??= {};
+  // việc đang làm: việc ở điểm phụ đã nhận dở > việc của điểm chính kế tiếp > việc ở điểm phụ đang mở (mỗi lúc chỉ 1 việc)
+  const phuViec = data.diem.filter((d) => d.viec && moPhu(d) && !xong.has(d.id));
+  let vd = phuViec.find((d) => L.viec[d.id]?.nhan) || (next?.viec ? next : null) || phuViec[0] || null, vs = vd ? (L.viec[vd.id] ??= { nhan: 0, xong: [] }) : null;
   const cho = [];
   for (const d of data.diem) if (d.viec) d.viec.cho.forEach((c, i) => {
     const da = xong.has(d.id) || (L.viec[d.id]?.xong || []).includes(i), o = { d, c, i, da, k: da ? 1 : 0, ve: veCho(c.ve) };
-    o.ve(o.k); if (d === vd) { o.vong = new THREE.Mesh(new THREE.RingGeometry(.28, .38, 24), new THREE.MeshBasicMaterial({ color: '#7ad8ff', transparent: true, opacity: .9, side: THREE.DoubleSide })); o.vong.rotation.x = -Math.PI / 2; o.vong.position.set(c.x, .04, c.z); o.vong.visible = !!vs.nhan && !da; scene.add(o.vong); }
+    o.ve(o.k); if (d === vd || phuViec.includes(d) || d === next) { o.vong = new THREE.Mesh(new THREE.RingGeometry(.28, .38, 24), new THREE.MeshBasicMaterial({ color: '#7ad8ff', transparent: true, opacity: .9, side: THREE.DoubleSide })); o.vong.rotation.x = -Math.PI / 2; o.vong.position.set(c.x, .04, c.z); o.vong.visible = d === vd && !!vs?.nhan && !da; scene.add(o.vong); }
     cho.push(o);
   });
   // lùa vịt (viec.vit): việc chỉ có 1 "chỗ" ảo – điểm đứng sau đàn để lùa; xong khi đủ con hoặc hết giờ
@@ -189,10 +192,14 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (g.loai === 'cho') { giu = g.o; P.pose = 'vay'; return; }
     if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
+    if (g.loai === 'diem' && g.o !== vd) {   // nhận việc khác (điểm phụ ↔ điểm chính) khi chưa nhận việc nào
+      if (vs?.nhan || vitCho) { bao('Làm xong việc đang dở trước đã'); noiDang = false; return; }
+      vd = g.o; vs = (L.viec[vd.id] ??= { nhan: 0, xong: [] });
+    }
     if (g.loai === 'diem') {   // việc vặt: nhận hoặc báo xong
       const V = g.o.viec, mau = (n) => npcs.find((o) => o.a.name === n)?.a.color || (n === 'Phong' ? P.color : '#7a5232');
       const doc = async (ls) => { for (const [n, line, cu] of ls) await ui.say({ name: n, line, cu }, mau(n)); };
-      if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = !o.da; }); if (vitCho) batVit(); }
+      if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = o.d === vd && !o.da; }); if (vitCho) batVit(); }
       else { await doc(V.vit && (vs.vit ?? 0) < V.vit.n ? [...(V.vit.thieu || []), ...V.sau.slice(V.vit.bo || 0)] : V.sau); themDo(L, V.do); if (V.qm) L.qm = (L.qm || 0) + V.qm; if (V.co) { L.co ??= {}; for (const c of V.co) L.co[c] = 1; } veTui(); L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
         if (!auto) setTimeout(() => location.replace(`?pho=${khoa}&tu=${g.o.id}`), 1800); }
       st.noi++; noiDang = false; return;

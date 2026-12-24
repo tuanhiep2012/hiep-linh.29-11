@@ -195,10 +195,18 @@ export function buildWorld(scene, T) {
     if (r.bang) props.push(r.bang); else if (!r.khong) solids.push({ x: r.x ?? x, z, hw: r.hw, hd: r.hd, o: r.o, sap: r.sap, xm: r.xm });
   }
 
+  // biển phía đông (T.cat / T.trieu): cát ướt sẫm màu sát mép nước, mặt biển ngoài tường đông (sân nên để moDong)
+  let nuoc = null;
+  if (T.cat || T.trieu) {
+    const x0 = T.cat?.uot ?? W - 3, wet = new THREE.Mesh(new THREE.PlaneGeometry(W - x0 + 4, S.d + 30), new THREE.MeshStandardMaterial({ color: '#c2aa7c', roughness: .45, transparent: true, opacity: .8 })); wet.rotation.x = -Math.PI / 2; wet.position.set((x0 + W + 4) / 2, .012, 0); scene.add(wet);
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(60, S.d + 30), new THREE.MeshStandardMaterial({ color: '#3f86a8', roughness: .2, metalness: .1, transparent: true, opacity: .88 })); sea.rotation.x = -Math.PI / 2; sea.position.set(W + 30, .03, 0); scene.add(sea);
+    const bot = new THREE.Mesh(new THREE.PlaneGeometry(.8, S.d + 30), M('#f4f2ec')); bot.rotation.x = -Math.PI / 2; bot.position.set(W, .04, 0); scene.add(bot);
+    nuoc = { sea, bot };
+  }
   const L = TROI[S.troi] || TROI.chieu;
   scene.add(new THREE.HemisphereLight(...L.hemi));
   const sun = new THREE.DirectionalLight(...L.sun); sun.position.set(-10, 18, 8); scene.add(sun);
   sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 16, bottom: -16, far: 50 });
   scene.background = new THREE.Color(L.bg); scene.fog = new THREE.Fog(L.bg, 30, 60);
-  return { solids, props, sun, W, D };
+  return { solids, props, sun, W, D, nuoc };
 }

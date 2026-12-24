@@ -117,5 +117,10 @@ var PROPS = [
   { id: 'cummay', g: 'ven', n: 'Cụm mây', o: 'Mọi quãng', u: 'Trôi trên trời; mây lưng chừng núi ở đèo.', d: '7 khối mây trắng dẹt chồng nhau.' },
   { id: 'chim', g: 'ven', n: 'Chim bay', o: 'Mọi quãng', u: 'Đàn chim lượn trước xe.', d: 'Thân nhỏ đen, hai cánh chữ V.' },
   { id: 'khoibep', g: 'ven', n: 'Khói bếp', o: 'Làng, Núi', u: 'Bốc lên từ mái nhà, sàn (đường đi cho bay lên, to dần).', d: 'Cụm 3 cuộn khói xám nhạt.' },
+  { id: 'philao', g: 'ven', n: 'Cây phi lao', o: 'Biển, Đường 3', u: 'Hàng chắn gió dọc đường cát, bãi biển.', d: 'Thân nâu mảnh hơi nghiêng, tán kim xanh xám xếp tầng rủ xuống.' },
+  { id: 'doicat', g: 'ven', n: 'Đồi cát', o: 'Biển, Đường 3', u: 'Hai bên đường cát ven biển.', d: 'Hai gò cát vàng nhạt thoai thoải, vài cụm cỏ lăn trên đỉnh.' },
+  { id: 'ruongmuoi', g: 'ven', n: 'Ô ruộng muối', o: 'Biển, Đường 3', u: 'Ghép thành đồng muối bên trái đường biển.', d: 'Ô nước nông sáng bạc, bờ đất, 4 đống muối trắng, cái cào gỗ.' },
+  { id: 'mangnuoc', g: 'ven', n: 'Máng nước ven đèo', o: 'Núi (đổ đèo), Đường 3', u: 'Tấp vào dội nước làm mát phanh (giữ E).', d: 'Máng bê tông có nước, ống tre dẫn từ vách đá chảy xuống, biển gỗ nhỏ sơn đỏ.' },
+  { id: 'trubom', g: 'ven', n: 'Trụ bơm xăng', o: 'Đường 3 (cây xăng ven biển)', u: 'Bày trí trạm dừng; biến thể màu.', d: 'Trụ bơm đỏ, mặt số sáng, vòi đen treo bên hông, chân bê tông (không logo).' },
 ];
 if (typeof module !== 'undefined') module.exports = { PROP_GROUPS, PROPS };

@@ -36,8 +36,8 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     { const dd = fs.readFileSync(path.join(ROOT, 'src/dong-doi.js'), 'utf8'), CB = [...dd.matchAll(/^  (\w+)\(P, m, G/gm)].map((x) => x[1]), TA = [...dd.matchAll(/^  (\w+): \{\n    thu\(/gm)].map((x) => x[1]);
       for (const [k] of T.doi) { const H = HEROES[k]; if (!H) continue; if (H.combo && !CB.includes(H.combo.id)) bad.push(`đội: chiêu đôi "${H.combo.id}" của ${k} chưa có trong COMBO (dong-doi.js)`); if (H.ai?.tai && !TA.includes(H.ai.tai)) bad.push(`đội: tài "${H.ai.tai}" của ${k} chưa có trong TAI (dong-doi.js)`); } }
     T.dot = T.dot.map((w) => (w.chon ? w.chon.at(-1) : w)).map(({ co, vao, noi, ...w }) => w);   // đợt theo cờ: soát bản mặc định
-    T.dot.forEach((w, i) => { for (const k of Object.keys(w)) if (k !== 'line' && k !== 'ra' && !TIERS[k]) bad.push(`đợt ${i + 1}: bậc "${k}" chưa có`); if (w.ra && (!TIERS[w.ra] || !(T.npc || []).some((n) => n[0] === w.ra))) bad.push(`đợt ${i + 1}: ra "${w.ra}" cần bậc trong TIERS và người đứng trong npc`); });
-    const tong = T.dot.reduce((a, w) => a + Object.keys(w).filter((k) => k !== 'line' && k !== 'ra').reduce((b, k) => b + w[k], 0) + (w.ra ? 1 : 0), 0);
+    T.dot.forEach((w, i) => { for (const k of Object.keys(w)) if (!['line', 'ra', 'noi', 'vao', 'hoi', 'thoai', 'chon'].includes(k) && !TIERS[k]) bad.push(`đợt ${i + 1}: bậc "${k}" chưa có`); if (w.ra && (!TIERS[w.ra] || !(T.npc || []).some((n) => n[0] === w.ra))) bad.push(`đợt ${i + 1}: ra "${w.ra}" cần bậc trong TIERS và người đứng trong npc`); });
+    const tong = T.dot.reduce((a, w) => a + Object.keys(w).filter((k) => TIERS[k]).reduce((b, k) => b + w[k], 0) + (w.ra ? 1 : 0), 0);
     if (bad.length) { console.log(`✗ ${id}: dữ liệu sai\n  - ` + bad.join('\n  - ')); fail++; continue; }
     if (noBot) { console.log(`✓ ${id}: dữ liệu ổn · ${T.dot.length ? `${T.dot.length} đợt, ${tong} lính` : `tay đôi ${T.doiThu.map((d) => d[0]).join(', ')}`}${T.huongDan ? ` · ${T.huongDan.length} bước dạy` : ''}`); continue; }
     const { runBot } = require('./bot.cjs');
@@ -103,7 +103,7 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
   }
   // quãng đường lái xe
   const { DUONG } = await imp('src/duong/index.js'), PROPS = [...fs.readFileSync(path.join(ROOT, 'src/render/props.js'), 'utf8').matchAll(/^  (\w+)\(/gm)].map((m) => m[1]);
-  const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram', 'day', 'vuot', 'mua', 'lo', 'sau', 'betong', 'ruong'];
+  const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram', 'day', 'vuot', 'mua', 'lo', 'sau', 'betong', 'ruong', 'phanh', 'het_cat', 'gio'];
   for (const id of ids.length ? ids.filter((i) => DUONG[i]) : Object.keys(DUONG)) {
     const D = (await DUONG[id]()).default, bad = [];
     for (const [k, xe, sau] of D.doan) { if (!ids2.has(k)) bad.push(`đoàn: không có nhân vật "${k}"`); if (!PROPS.includes(xe)) bad.push(`đoàn: không có xe "${xe}"`); if (sau && !ids2.has(sau)) bad.push(`đoàn: không có người ngồi sau "${sau}"`); }

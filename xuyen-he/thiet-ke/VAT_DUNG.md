@@ -121,7 +121,7 @@ Biển, băng rôn của Đất Vàng (cam vàng + xanh lá, logo bông lúa) v�
 | **Chòi canh bãi** | Biển | Bày trí, chỗ đứng nhìn bãi. | Chòi gỗ trên 4 cột, mái lá, thang. |
 | **Cụm phao** | Biển (cầu cảng) | Bày trí. | Phao xốp cam, can nhựa trắng buộc chùm, dây thừng. |
 
-## Cảnh ven đường (26)
+## Cảnh ven đường (31)
 
 Nhà, cây, đồ ven đường, địa hình và trời dọc quãng đường lái xe. Đường đi gộp mỗi món thành instance (nhiều bản, ít lệnh vẽ); món có biến thể (màu, số tầng) chọn khi dựng.
 
@@ -153,4 +153,9 @@ Nhà, cây, đồ ven đường, địa hình và trời dọc quãng đường 
 | **Cụm mây** | Mọi quãng | Trôi trên trời; mây lưng chừng núi ở đèo. | 7 khối mây trắng dẹt chồng nhau. |
 | **Chim bay** | Mọi quãng | Đàn chim lượn trước xe. | Thân nhỏ đen, hai cánh chữ V. |
 | **Khói bếp** | Làng, Núi | Bốc lên từ mái nhà, sàn (đường đi cho bay lên, to dần). | Cụm 3 cuộn khói xám nhạt. |
+| **Cây phi lao** | Biển, Đường 3 | Hàng chắn gió dọc đường cát, bãi biển. | Thân nâu mảnh hơi nghiêng, tán kim xanh xám xếp tầng rủ xuống. |
+| **Đồi cát** | Biển, Đường 3 | Hai bên đường cát ven biển. | Hai gò cát vàng nhạt thoai thoải, vài cụm cỏ lăn trên đỉnh. |
+| **Ô ruộng muối** | Biển, Đường 3 | Ghép thành đồng muối bên trái đường biển. | Ô nước nông sáng bạc, bờ đất, 4 đống muối trắng, cái cào gỗ. |
+| **Máng nước ven đèo** | Núi (đổ đèo), Đường 3 | Tấp vào dội nước làm mát phanh (giữ E). | Máng bê tông có nước, ống tre dẫn từ vách đá chảy xuống, biển gỗ nhỏ sơn đỏ. |
+| **Trụ bơm xăng** | Đường 3 (cây xăng ven biển) | Bày trí trạm dừng; biến thể màu. | Trụ bơm đỏ, mặt số sáng, vòi đen treo bên hông, chân bê tông (không logo). |
 
