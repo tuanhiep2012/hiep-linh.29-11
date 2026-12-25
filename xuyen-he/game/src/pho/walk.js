@@ -10,6 +10,7 @@ import { makeTouch } from '../ui.js';
 import { docLuu, ghiLuu, DO, themDo, troiBuoi, hienDongHo, luuBan, docBan, CHIEU, coChieu } from '../luu.js';
 import { HEROES } from '../data.js';
 import { moNhatKy } from '../nhat-ky.js';
+import { nhac, NHAC_BO, khiBam, nutAm, buoc } from '../am-thanh.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, id, css, parent = document.body) => { const e = document.createElement(tag); if (id) e.id = id; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
@@ -67,6 +68,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const TRON = data.tron && coDiem(data.tron.khi) && !coDiem(data.tron.diem) && (!auto || /[?&]len=1/.test(location.search)) ? data.tron : null;
   // cõng người (diem.cong = { ai, dung }): điểm phụ đang mở có cong → người đó trên lưng Phong tới khi vào điểm; chạy làm thanh "sức" tụt, về 0 thì phải dừng cho uống nước
   const CONG = data.diem.find((d) => d.cong && moPhu(d) && !xong.has(d.id)) || null; let congSuc = 100, congDung = 0, congEl = null;
+  let buocT = 0; if (!auto) { nutAm(); khiBam(() => nhac(data.nhac || NHAC_BO[data.bo] || 'pho')); }
   let congA = null; if (CONG) { congA = new Actor(CONG.cong.ai, byId[CONG.cong.ai], scene); P.root.add(congA.root); congA.root.position.set(0, .42, -.3); congA.pose = 'ngoi';
     congEl = document.createElement('div'); congEl.style.cssText = 'position:fixed;left:50%;top:40px;transform:translateX(-50%);width:200px;height:12px;border-radius:6px;background:#141218cc;z-index:30;overflow:hidden;pointer-events:none'; congEl.innerHTML = '<div style="height:100%;width:100%"></div>'; document.body.appendChild(congEl);
     const t = document.createElement('div'); t.style.cssText = 'position:fixed;left:50%;top:22px;transform:translateX(-50%);color:#fff;font:700 13px system-ui;z-index:30;text-shadow:0 1px 3px #000;pointer-events:none'; t.textContent = '🧓 ' + (byId[CONG.cong.ai]?.n || '') + ' – đi chậm (đừng chạy)'; document.body.appendChild(t); }
@@ -228,6 +230,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     const n = npcs.map((o) => [o, Math.hypot(p.x - o.a.root.position.x, p.z - o.a.root.position.z)]).filter(([, l]) => l < 1.9).sort((a, b) => a[1] - b[1])[0];
     if (n) return { loai: 'nguoi', o: n[0], ten: 'Nói chuyện: ' + n[0].a.name };
     const v = (data.vat || []).find((o) => Math.hypot(p.x - o.x, p.z - o.z) < 1.5); if (v) return { loai: 'vat', o: v, ten: 'Xem: ' + v.ten };
+    const tr = (data.tram || []).find((o) => (!o.khi || xong.has(o.khi)) && Math.hypot(p.x - o.x, p.z - o.z) < 1.4); if (tr) return { loai: 'tram', o: tr, ten: 'Băng bó: ' + tr.ten };
     const cc = (data.canCu || []).find((o) => (!o.khi || xong.has(o.khi)) && Math.hypot(p.x - o.x, p.z - o.z) < 1.6); if (cc) return { loai: 'cancu', o: cc, ten: 'Căn cứ: ' + cc.ten };
     return null;
   }
@@ -235,6 +238,13 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (noiDang || !menu.classList.contains('hide')) return; const g = gan(); if (!g) return;
     if (g.loai === 'cho') { giu = g.o; P.pose = 'vay'; return; }
     if (g.loai === 'cancu') { moCanCu(g.o); return; }
+    if (g.loai === 'tram') {   // trạm y tế (data.tram): nhận 1 băng gạc; nhận lại sau 3 điểm mới hoặc 10 phút
+      const L2 = docLuu(), k = khoa + ':' + g.o.ten, da = L2.tramDa?.[k], n = (L2.pho || []).length;
+      if ((L2.tui?.bang_gac || 0) >= 2) { bao('Túi còn 2 cuộn băng gạc rồi'); return; }
+      if (da && n - da.n < 3 && Date.now() - da.t < 600000) { bao(`${g.o.ai || 'Y sĩ'}: "Vừa băng rồi mà. Đi đánh thêm đi rồi ghé."`); return; }
+      themDo(L2, { bang_gac: 1 }); L2.tramDa ??= {}; L2.tramDa[k] = { n, t: Date.now() }; ghiLuu(L2); veTui(); st.tram = (st.tram || 0) + 1;
+      bao(`🩹 ${g.o.ai || 'Y sĩ'}: "${g.o.noi || 'Ngồi xuống, cô băng cho.'}" · +1 Băng gạc (H trong trận)`); return;
+    }
     if (g.loai === 'diem' && !g.o.viec && g.o.mo.startsWith('pho=')) {   // điểm sang bản đồ đi bộ khác (vd. đột nhập văn phòng): ghi xong luôn rồi chuyển
       st.di = g.o.mo; if (auto) return; L.pho = [...new Set([...(L.pho || []), g.o.id])]; if (g.o.buoi && L.co?.dong_ho_3_ngay) troiBuoi(L, g.o.buoi, g.o.id); ghiLuu(L); location.search = '?' + g.o.mo; return;
     }
@@ -299,7 +309,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
         if (thoang(ex, ez)) { p.set(ex, 0, ez); if (g) lech = Math.sign(g); break; }
       }
       const want = Math.atan2(dx, dz); let d = want - P.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); P.root.rotation.y += d * Math.min(1, dt * 14);
-      P.walk = 1; P.t += dt * (run ? .7 : 0);
+      P.walk = 1; P.t += dt * (run ? .7 : 0); if ((buocT -= dt) <= 0) { buocT = run ? .28 : .4; buoc(data.bo === 'bai_gio' ? 'cat' : 'dat'); }
     } else P.walk = 0;
     if (congA) congA.update(dt);
     if (CONG) { congDung -= dt; if (!(dx || dz)) congSuc = Math.min(100, congSuc + 8 * dt); if (congEl) { congEl.firstChild.style.width = Math.max(0, congSuc) + '%'; congEl.firstChild.style.background = congSuc < 30 ? '#e0503a' : '#6ac06a'; } }

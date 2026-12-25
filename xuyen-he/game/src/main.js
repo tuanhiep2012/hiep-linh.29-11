@@ -1,4 +1,5 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
+import { getAC, amOut, nhac, dungNhac, chuong, nutAm } from './am-thanh.js';
 import { nutVePho, tui, dungDo, docLuu, coChieu, ghiLuu as ghiLuu2 } from './luu.js';
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
@@ -46,7 +47,7 @@ function sfx(kind, amt = 8) {
   const P = { punch: [160, .08, .5], kick: [90, .12, .6], block: [900, .04, .25], perfect: [1400, .12, .35], wall: [60, .2, .8], land: [70, .15, .6], crash: [45, .5, .9], creak: [300, .25, .2], grab: [220, .05, .2], throw: [180, .1, .3], 'nộ': [120, .5, .5], cut: [500, .3, .4] }[kind] || [200, .06, .3];
   const len = Math.ceil(AC.sampleRate * P[1]), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) { const k = 1 - i / len; d[i] = (Math.random() * 2 - 1) * k * k * .6 + Math.sin(i / AC.sampleRate * P[0] * 6.28 * (1 + k)) * k * .6; }
-  const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; g.gain.value = P[2] * Math.min(1.3, .6 + amt / 30) * .5; s.connect(g).connect(AC.destination); s.start(t);
+  const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; g.gain.value = P[2] * Math.min(1.3, .6 + amt / 30) * .5; s.connect(g).connect(amOut()); s.start(t);
 }
 G.sfx = sfx;
 
@@ -189,7 +190,7 @@ function reset() {
   for (const f of G.fighters) scene.remove(f.root);
   G.fighters = []; G.time = 0; rngS = 7; wave = -1; waveT = 0; endT = 0; ended = false; sayT = -99;
   G.stats = { kos: {}, maxCombo: 0, combos: 0, t0: 0 };
-  G.slowDich = 0; G.gioT = 0; G.anh = []; G.chupAnh = false; choT = 2; choN = 0;
+  G.ketThuc = null; G.slowDich = 0; G.gioT = 0; G.anh = []; G.chupAnh = false; choT = 2; choN = 0;
   if (G.phaI) { T.uot = PHA0.uot; doiSan(PHA0); T.cong = PHA0.cong; } G.phaI = 0; G.phaDang = false;   // đánh lại trận nhiều pha: về sân đầu
   G.trieuT = 0; G.world.xMax = undefined;
   for (const s of G.world.props) { s.fallen = 0; s.piv.rotation.x = 0; }
@@ -297,7 +298,7 @@ async function thoai(ls) {
   if (G.state === 'thoai') G.state = cu;
 }
 function finish(win) {
-  G.state = 'end'; const S = G.stats, t = G.time - S.t0;
+  G.state = 'end'; const S = G.stats, t = G.time - S.t0; G.ketThuc = { thang: !!win, giay: Math.round(t) }; dungNhac(.6); chuong(win);
   if (win && !/[?&]auto=1/.test(location.search)) { const L = docLuu(); L.dem ??= { phong: 0, khai: 0 }; L.dem.phong += S.kos.phong || 0; L.dem.khai += S.kos.khai || 0; ghiLuu2(L); }   // bảng đếm Phong – Khải cả game (đoạn kết đọc)
   ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ...(T.giatHang ? [['Hàng của Quân', S.hang === 'mat' ? 'Mất' : 'Giữ được']] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], '', T.ket, G.anh, mayBang());
   nutVePho($('end'), win || !!T.giaoHuu);
@@ -375,17 +376,18 @@ function dodge(f, d) {
 
 /* ---------- bánh mì trong túi (xh_luu.tui.banh_mi): phím H / nút 🥖 – đứng ăn 1 giây, hồi 40% máu ---------- */
 // xôi Bà Sáu (tui.xoi): cùng phím H khi hết bánh mì – chia cả đoàn (trừ bạn đang gục), mỗi người hồi 25%
-const monAn = () => (tui().banh_mi > 0 ? 'banh_mi' : tui().xoi > 0 ? 'xoi' : null);
+// băng gạc (tui.bang_gac, nhận ở trạm y tế): cả đoàn +40%, kéo dậy người đang gục – ưu tiên khi có bạn gục
+const monAn = () => (tui().bang_gac > 0 && G.mates.some((m) => m.guc) ? 'bang_gac' : tui().banh_mi > 0 ? 'banh_mi' : tui().xoi > 0 ? 'xoi' : tui().bang_gac > 0 ? 'bang_gac' : null);
 function veBanh() {
-  const T = tui(), b = T.banh_mi || 0, x = T.xoi || 0; let e = $('anBanh');
+  const T = tui(), b = T.banh_mi || 0, x = T.xoi || 0, bg = T.bang_gac || 0; let e = $('anBanh');
   if (!e) { e = document.createElement('div'); e.id = 'anBanh'; $('me').appendChild(e); }
-  e.textContent = b || x ? [b && `🥖 ×${b}`, x && `🍙 ×${x}`].filter(Boolean).join(' ') + ' · H: ăn' : ''; const n = $('bAn'); if (n) { n.classList.toggle('hide', !(b || x)); n.textContent = b ? '🥖' : '🍙'; }
+  e.textContent = b || x || bg ? [b && `🥖 ×${b}`, x && `🍙 ×${x}`, bg && `🩹 ×${bg}`].filter(Boolean).join(' ') + ' · H: ăn / băng' : ''; const n = $('bAn'); if (n) { n.classList.toggle('hide', !(b || x || bg)); n.textContent = b ? '🥖' : x ? '🍙' : '🩹'; }
 }
 function anBanh(P) {
   if (G.state !== 'play' || P.hp <= 0 || P.anT > 0 || !P.free) return;
   const mon = monAn(); if (!mon) return;
-  if (mon === 'banh_mi' ? P.hp >= P.maxhp : [P, ...G.mates].every((m) => m.hp >= m.maxhp)) { ui.banner('CÒN NO, ĐỂ DÀNH', '#f2ede0'); return; }
-  P.set('idle'); P.anT = 1; P.anMon = mon; ui.banner(mon === 'xoi' ? '🍙 CHIA XÔI BÀ SÁU…' : '🥖 ĂN BÁNH MÌ…', '#ffcf4a');
+  if (mon === 'banh_mi' ? P.hp >= P.maxhp : [P, ...G.mates].every((m) => m.hp >= m.maxhp && !m.guc)) { ui.banner('CÒN NO, ĐỂ DÀNH', '#f2ede0'); return; }
+  P.set('idle'); P.anT = 1; P.anMon = mon; ui.banner(mon === 'xoi' ? '🍙 CHIA XÔI BÀ SÁU…' : mon === 'bang_gac' ? '🩹 BĂNG BÓ CẢ ĐOÀN…' : '🥖 ĂN BÁNH MÌ…', '#ffcf4a');
 }
 function playerTick(P, dt) {
   if (P.hp <= 0) return;
@@ -393,7 +395,8 @@ function playerTick(P, dt) {
     if (!P.free) { P.anT = 0; ui.banner('BỊ CẮT NGANG BỮA ĂN!', '#ff6a5a'); return; }
     P.vel?.set?.(0, 0, 0); if ((P.anT -= dt) > 0) return;
     if (P.anMon === 'xoi' && dungDo('xoi')) { for (const m of [P, ...G.mates.filter((o) => !o.guc)]) m.hp = Math.min(m.maxhp, m.hp + m.maxhp * .25); ui.banner('🍙 CẢ ĐOÀN +25% MÁU', '#6fbf6a'); G.stats.anXoi = (G.stats.anXoi || 0) + 1; }
-    else if (P.anMon !== 'xoi' && dungDo('banh_mi')) { P.hp = Math.min(P.maxhp, P.hp + P.maxhp * .4); ui.banner('🥖 +40% MÁU', '#6fbf6a'); G.stats.anBanh = (G.stats.anBanh || 0) + 1; }
+    else if (P.anMon === 'bang_gac' && dungDo('bang_gac')) { for (const m of G.mates) if (m.guc) keoDay(G, m, P); for (const m of [P, ...G.mates]) m.hp = Math.min(m.maxhp, m.hp + m.maxhp * .4); ui.banner('🩹 CẢ ĐOÀN +40% MÁU', '#6fbf6a'); G.stats.bang = (G.stats.bang || 0) + 1; }
+    else if (P.anMon === 'banh_mi' && dungDo('banh_mi')) { P.hp = Math.min(P.maxhp, P.hp + P.maxhp * .4); ui.banner('🥖 +40% MÁU', '#6fbf6a'); G.stats.anBanh = (G.stats.anBanh || 0) + 1; }
     veBanh(); return;
   }
   const d = readDir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
@@ -466,6 +469,7 @@ function mayBang() {
 }
 function loop(now) {
   requestAnimationFrame(loop);
+if (!/[?&](canh|pho|duong|nhatky)=/.test(location.search)) nutAm();
   let dt = Math.min(.05, (now - last) / 1000); last = now;
   fpsN++; fpsT += dt; if (fpsT > 1) { G.fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
   document.body.classList.toggle('dang-choi', G.state === 'play');   // nút cảm ứng chỉ hiện khi đang đánh, không đè menu
@@ -479,7 +483,7 @@ function loop(now) {
 const anhC = document.createElement('canvas');
 function chup() {
   const w = 360, h = Math.round(w * canvas.height / canvas.width); anhC.width = w; anhC.height = h;
-  try { anhC.getContext('2d').drawImage(canvas, 0, 0, w, h); G.anh.push(anhC.toDataURL('image/jpeg', .72)); } catch { /* trình duyệt chặn */ }
+  try { anhC.getContext('2d').drawImage(canvas, 0, 0, w, h); G.anh.push(anhC.toDataURL('image/jpeg', .72)); if (!/[?&]auto=1/.test(location.search)) { const L = docLuu(); L.anhKK = [{ hinh: G.anh[G.anh.length - 1], tran: T.ten, t: Date.now() }, ...(L.anhKK || [])].slice(0, 12); ghiLuu2(L); } /* lưu vào Nhật ký (12 tấm mới nhất) */ } catch { /* trình duyệt chặn */ }
 }
 function step(dt) {
   if (G.state === 'play' || G.state === 'end' || G.state === 'intro' || G.state === 'thoai') {
@@ -563,7 +567,7 @@ function step(dt) {
 
 /* ---------- vào trận / dừng ---------- */
 function start() {
-  if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* không có tiếng */ }
+  if (!AC) AC = getAC(); nhac(T.nhac || (T.pha || T.lua || T.dot?.some((d) => Object.keys(d).some((k) => TIERS[k]?.trum || ['caho', 'botot', 'kinhram'].includes(k))) ? 'trum' : 'tran'));
   ['menu', 'end', 'pause'].forEach((id) => $(id).classList.add('hide'));
   reset(); mayMoi(); veBanh(); G.state = 'intro'; camT.copy(G.phong.pos);
   ui.intro([G.phong, ...G.mates, ...G.fighters.filter((f) => f.doiThu)].map((f) => { const H = HEROES[f.key]; return { n: H.n, nick: H.nick ? `"${H.nick}"` : '', line: H.lines.ra, focus: () => { camFocus.f = f; } }; }), async () => { camFocus.f = null; $('hud').classList.remove('hide'); if (T.dot.length) spawnWave(0); await thoai(T.thoai?.truoc); G.state = 'play'; G.stats.t0 = G.time; if (T.huongDan) { G.hd = {}; hdBuoc(0); } else ui.hd(null); });
@@ -588,7 +592,7 @@ window.__xh = {
   snap() {
     const P = G.phong, en = G.fighters.filter((f) => f.side === 'dich');
     return {
-      state: G.state, wave, fps: Math.round(G.fps), ...(T.pha || T.lua ? { trum: (() => { const b = G.fighters.find((f) => f.side === 'dich' && f.trum); return { pha: G.phaI || 0, hp: b ? Math.round(b.hp / b.maxhp * 100) : null, ket: Math.round(G.ket || 0), linh: G.fighters.filter((f) => f.side === 'dich' && f.hp > 0).length, cot: G.stats?.damCot || 0 }; })() } : {}), ...(T.gio || T.giu ? { giu: { gio: Math.round(gioCon), ben: Math.round(ben), song: G.fighters.filter((f) => f.hp > 0).length, ta: G.fighters.filter((f) => f.side === 'ta' && f.hp > 0).length, hang: hang.length, thang: ended && gioCon <= 0 } } : {}), may: mayBang(), time: +G.time.toFixed(1),
+      state: G.state, wave, ketThuc: G.ketThuc || null, hpDoan: Math.round([G.phong, ...G.mates].reduce((a, f) => a + Math.max(0, f.hp), 0) / [G.phong, ...G.mates].reduce((a, f) => a + f.maxhp, 0) * 100), fps: Math.round(G.fps), ...(T.pha || T.lua ? { trum: (() => { const b = G.fighters.find((f) => f.side === 'dich' && f.trum); return { pha: G.phaI || 0, hp: b ? Math.round(b.hp / b.maxhp * 100) : null, ket: Math.round(G.ket || 0), linh: G.fighters.filter((f) => f.side === 'dich' && f.hp > 0).length, cot: G.stats?.damCot || 0 }; })() } : {}), ...(T.gio || T.giu ? { giu: { gio: Math.round(gioCon), ben: Math.round(ben), song: G.fighters.filter((f) => f.hp > 0).length, ta: G.fighters.filter((f) => f.side === 'ta' && f.hp > 0).length, hang: hang.length, thang: ended && gioCon <= 0 } } : {}), may: mayBang(), time: +G.time.toFixed(1),
       phong: P && { hp: Math.round(P.hp), st: P.state, x: +P.pos.x.toFixed(2), z: +P.pos.z.toFixed(2), no: Math.round(P.no), crit: P.crit },
       mates: G.mates.map((m) => ({ k: m.key, hp: Math.round(m.hp), st: m.state, anyi: Math.round(m.anyi), guc: !!m.guc })), lenh: G.lenh,
       hd: G.hd ? { buoc: G.hd.buoc } : null, hang: G.stats?.hang || null, coHang: !!T.giatHang, cuuDay: G.stats?.cuuDay || 0, sapDo: G.stats?.sapDo || 0, coSap: G.world.solids.some((o) => o.sap), chop: G.stats?.chop || 0, danCuu: G.stats?.danCuu || 0, anh: G.anh?.length || 0,

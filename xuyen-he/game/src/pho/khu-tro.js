@@ -5,6 +5,7 @@ export default {
   ten: 'Phố khu trọ Bách Khoa',
   bo: 'hem_pho',
   troi: 'chieu',
+  tram: [{ ten: 'Trạm y tế phường', x: -11, z: -10.1, ai: 'Chị Nga', noi: 'Có trầy xước gì thì cứ ghé, chị băng cho.', khi: 'ba-chin' }],   // trạm y tế: bấm E nhận băng gạc
   phong: [0.4, -1.6, 0],
   // vùng đi được (hình chữ nhật x0, z0, x1, z1)
   dat: [

@@ -35,6 +35,8 @@ export function moNhatKy() {
       ${c && thieu.length && L.co?.het_game ? '<div style="font-size:12px;color:#7a6a50;margin-top:4px">Làm xong thì vào chơi tự do ở vùng này, bấm "Chụp lại ảnh vùng".</div>' : ''}</div>`;
   }).join('');
   o.innerHTML = `<div style="max-width:980px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;color:#f4ecd8;margin-bottom:14px"><b style="font-size:22px">📔 Nhật ký – Mùa hè</b><button id="nkDong" style="font-size:16px;padding:6px 14px;border-radius:8px;border:0">Đóng ✕</button></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px">${the}</div></div>`;
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px">${the}</div>
+    <div style="color:#f4ecd8;margin:26px 0 12px"><b style="font-size:19px">📸 Khoảnh Khắc</b> <span style="font-size:13px;opacity:.75">– ảnh chụp bằng chiêu đôi Khoảnh Khắc trong trận (12 tấm mới nhất)</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">${(L.anhKK || []).map((a) => `<div style="background:#f4ecd8;padding:8px 8px 10px;border-radius:3px;box-shadow:0 3px 10px #0008"><img src="${a.hinh}" style="width:100%;display:block"><div style="font-size:13px;margin-top:6px"><b>${a.tran}</b><br><span style="color:#7a6a50">${new Date(a.t).toLocaleDateString('vi-VN')}</span></div></div>`).join('') || '<div style="color:#d8ccb4;font-style:italic">Chưa có tấm nào – dùng chiêu đôi Khoảnh Khắc (Mai) trong trận.</div>'}</div></div>`;
   document.body.appendChild(o); document.getElementById('nkDong').onclick = () => o.remove();
 }

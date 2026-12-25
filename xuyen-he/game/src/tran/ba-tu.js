@@ -14,7 +14,7 @@ export default {
   dem: 'khai',
   cong: [[12, 0], [12, -2.4], [12, 2.4], [15, -6], [15, 6], [8, -8.5], [8, 8.5]],
   dot: [
-    { batu: 1, canve: 2, baove: 8, line: 'Pha 1/3 · Sảnh resort' },
+    { batu: 1, canve: 2, baove: 6, line: 'Pha 1/3 · Sảnh resort' },
   ],
   pha: [
     { hp: .6, ai: 'batu', line: 'PHA 2/3 · BÃI CÁT SAU RESORT',

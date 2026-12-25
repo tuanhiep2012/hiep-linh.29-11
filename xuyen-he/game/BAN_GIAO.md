@@ -248,3 +248,13 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Nhiệm vụ phụ mới: Làng – `cu-do` → `cu-do-tram` (cõng, cờ cuu_cu_do, tung_o_tram), `dot-rom` → `hoi-nha` (việc vặt 5 chỗ, đồ can_dau) → `ba-sau-chung` (QM ≥ 60, cờ ba_seo_bi_goi); Phố – `thuoc-ba-chin` → `ba-chin` (cờ giup_chi_nga). Làng thêm trụ sở xã + trạm y tế xã, phố thêm trạm y tế phường.
 - **Bot trọn game** `node test/tron-game.cjs`: một bản lưu, đi mạch chính từ khu-tro tới HẾT; cảnh chạy thật, trận / lái xe mở thử 6 s rồi ghi xong + cờ thắng (`CHOI=1` đánh thật). Báo điểm kẹt, lỗi, điểm neuCo không mở được vì thiếu cờ.
 - `test/pho.cjs PHU=1`: điểm phụ được dịch tới cạnh điểm (mũi tên chỉ mạch chính), bot chỉ bấm đúng điểm đang thử.
+
+## Âm thanh, trạm y tế, ảnh Khoảnh Khắc, đo độ khó
+- **`src/am-thanh.js`** – một AudioContext chung, nút 🔊/🔇 (phím M, lưu `localStorage.xh_am`).
+  - `nhac(kieu)` phát nhạc nền **tự tổng hợp** (không có bản quyền) – kiểu `pho, lang, ban, bien, dem, tran, trum, ket`; bộ cảnh → kiểu ở `NHAC_BO`; ghi đè bằng `data.nhac` (phố/cảnh/đường) hoặc `T.nhac` (trận). Trận có trùm tự dùng `trum`.
+  - Muốn thay bằng file nhạc tự do bản quyền: thả `nhac/<kiểu>.mp3`, thêm tên vào `nhac/danh-sach.json`, ghi nguồn ở `nhac/NGUON.md`.
+  - `buoc()` tiếng bước chân (bản đồ), `chuong(thang)` nhạc ngắn hết trận; tiếng đấm/đá cũ (`sfx` trong main.js) đi qua cùng nút tắt.
+- **Trạm y tế** – `data.tram: [{ ten, x, z, ai, noi, khi? }]` trong bản đồ phố (`khi` = điểm phải xong trước). E → +1 **Băng gạc** (`tui.bang_gac`, tối đa 2; nhận lại sau 3 điểm mới hoặc 10 phút).
+  - Trong trận phím H: ưu tiên băng gạc khi có bạn gục – kéo dậy hết + cả đoàn +40% máu. Có ở: Bến Đò (cô Mận, sau Cụ Đồ), khu trọ + phố đêm (chị Nga), Bãi Gió (chị Thơm, sau Dòng rút), Bản Mây (anh Seo).
+- **Ảnh Khoảnh Khắc** – chiêu đôi Mai chụp → lưu `xh_luu.anhKK` (12 tấm mới nhất) → mục "📸 Khoảnh Khắc" cuối Nhật ký.
+- **Đo độ khó** – `node test/can-bang.cjs [khoá…]`: bot đánh thật (`THAT=1`: không bất tử, không tự đầy nộ), 2 trận song song, in thắng/thua, % máu cả đoàn còn lại, số giây. `__xh.snap()` có thêm `ketThuc`, `hpDoan`.

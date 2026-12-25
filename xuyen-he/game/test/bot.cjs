@@ -14,13 +14,15 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   if (process.env.CO) await pg.addInitScript((co) => { if (!sessionStorage.__co) { sessionStorage.__co = 1; localStorage.setItem('xh_luu', JSON.stringify({ co: Object.fromEntries(co.split(',').map((c) => [c, 1])), qm: 0, tt: {} })); } }, process.env.CO);   // CO=cờ1,cờ2: chạy trận với các cờ đã có
   pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 3).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   await pg.goto(`http://localhost:${port}/index.html${tran ? '?tran=' + tran : ''}${process.env.GIO ? '&gio=' + process.env.GIO : ''}`); await pg.waitForTimeout(800);
+  if (process.env.THAT) { await pg.evaluate(() => { const L = JSON.parse(localStorage.getItem('xh_luu') || '{}'); L.tui = { banh_mi: 1, bang_gac: 1 }; localStorage.setItem('xh_luu', JSON.stringify(L)); }); await pg.reload(); await pg.waitForTimeout(800); }   // túi đồ bình thường
   await pg.evaluate(() => { __xh.G.tuThoai = true; }); await pg.click('#go'); await pg.waitForTimeout(600);
   await pg.evaluate(() => __xh.skipIntro()); await pg.waitForTimeout(300);
   const snap = () => pg.evaluate(() => __xh.snap());
   let lastI = 0, didHuongDan = false, didCuu = false, didLenh = false, coMai = false, shot = 0, didCut = false, didThrow = false, didProp = false, didRage = false;
-  await pg.evaluate(() => __xh.god());
+  if (!process.env.THAT) await pg.evaluate(() => __xh.god());
+  else await pg.evaluate(() => { window.__THAT = 1; if (!window.__xh.G.__dmg) { const G = __xh.G, o = G.afterDamage; G.__dmg = {}; G.afterDamage = function (a, t, c, ...r) { if (t === G.phong) { const k = (a?.tier || a?.key || '?') + (a?.trum ? '*' : ''); G.__dmg[k] = (G.__dmg[k] || 0) + c; } return o.call(this, a, t, c, ...r); }; } });   // THAT=1: đánh thật (đo độ khó)
   // bot: tiến về địch gần nhất, đấm/đá xen kẽ
-  for (let i = 0; i < 900; i++) {
+  for (let i = 0; i < (process.env.THAT ? 1600 : 900); i++) {
     const s = await snap(); lastI = i; if (s.state === 'end') break;
     if (process.env.DBG && i % 10 === 0) console.error(i, await pg.evaluate(() => { const G = __xh.G, e = G.fighters.find((f) => f.doiThu); return JSON.stringify({ st: G.state, hd: G.hd && [G.hd.buoc, G.hd.dem], P: [G.phong.state, +G.phong.t.toFixed(2)], e: e && [e.state, e.atkPhase, e.cach, +e.dist(G.phong).toFixed(2), +e.aiT.toFixed(2)] }); }));
     const act = await pg.evaluate(({ i, daNem }) => {
@@ -43,6 +45,10 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
         if (dd > .5) { K.ax = (gx - P.pos.x) / dd; K.az = (gz - P.pos.z) / dd; return 'to-sign'; }
         P.face = Math.atan2(sign.x - P.pos.x, sign.z - P.pos.z); K.down('KeyK'); K.up('KeyK'); return 'kick-sign';
       }
+      if (window.__THAT && P.free && (P.hp < P.maxhp * .5 || G.mates.some((m) => m.guc)) && !(window.__anT > G.time - 3)) { window.__anT = G.time; K.down('KeyH'); K.up('KeyH'); }   // ăn / băng bó
+      // THAT=1 (người chơi trung bình): đỡ khi kẻ nặng / trùm gần đó đang lấy đà
+      if (window.__THAT) { const nang = en.find((o) => (o.trum || o.heavy || o.tt?.heavy) && P.dist(o) < 2.6 && o.state === 'atk' && o.atkPhase === 'wind');
+        if (nang) { P.face = P.angTo(nang); K.down('KeyL'); return 'do-nang'; } if (P.state === 'block') K.up('KeyL'); }
       if (d > 1.3) { K.ax = (e.pos.x - P.pos.x) / d; K.az = (e.pos.z - P.pos.z) / d; K.run = d > 4; return 'move'; }
       const r = i % 9;
       if ((r === 4 || !daNem) && !e.trum) return 'grab';   // chưa túm được lần nào thì thử dày hơn (trận ít địch)
@@ -55,7 +61,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
       const g = await pg.evaluate(() => __xh.G.phong.state);
       if (g === 'grab') { await pg.evaluate(() => { __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); __xh.keys.down('KeyJ'); __xh.keys.up('KeyJ'); }); didThrow = true; }
     }
-    if (i === 120 || i === 400) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++ && OUT) await pg.screenshot({ path: path.join(OUT, 'xh_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
+    if (!process.env.THAT && (i === 120 || i === 400)) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++ && OUT) await pg.screenshot({ path: path.join(OUT, 'xh_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
     // đồng đội gục → Phong chạy tới giữ E kéo dậy (hoặc Vy kéo trước)
     // trận hướng dẫn: bot tự đấm/đá qua được bước đầu, rồi bỏ qua phần còn lại (đỡ/né cần người)
     if (i === 70 && s.hd && !await pg.evaluate(() => __xh.G.tran.huongDan.at(-1).xong)) { didHuongDan = await pg.evaluate(() => __xh.G.hd.buoc >= 1); await pg.evaluate(() => __xh.G.hdBo()); }
@@ -90,6 +96,8 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   }
   const s = await snap(); didProp = s.props.some((x) => x);
   await pg.waitForTimeout(2500); if (OUT) await pg.screenshot({ path: path.join(OUT, 'xh_end.png') });
+  if (process.env.THAT) console.error('TUI', tran, await pg.evaluate(() => JSON.stringify([JSON.parse(localStorage.getItem('xh_luu') || '{}').tui, __xh.G.stats.anBanh || 0, __xh.G.stats.bang || 0])));
+  if (process.env.THAT) console.error('DMG', tran, JSON.stringify(await pg.evaluate(() => __xh.G.__dmg)), await pg.evaluate(() => __xh.G.phong.maxhp));
   const F = await snap(), endShown = await pg.isVisible('#end');
   await b.close(); srv.close();
   return { tran: tran || 'mặc định', final: F, checks: { ...(F.mates.length && lastI > 160 ? { didCuu, didLenh, didCut } : {}), ...(F.coHang ? { didHang: !!F.hang } : {}), ...(F.hd ? { didHuongDan } : {}), ...(coMai ? { didAnh: F.anh > 0 } : {}), ...(F.coSap ? { didSap: F.sapDo > 0 } : {}), ...(lastI > 120 ? { didThrow } : {}), didProp: didProp || !F.props.length, ...(lastI > 210 ? { didRage } : {}), endShown }, errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };

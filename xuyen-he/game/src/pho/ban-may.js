@@ -12,6 +12,7 @@ export default {
   bo: 'ban_may',
   troi: 'nui',
   anh: ['ket-ban', 35, 0.6],   // chơi tự do: điểm "Chụp lại ảnh vùng" (cảnh, x, z)
+  tram: [{ ten: 'Trạm y tế Bản Mây', x: -17.4, z: -1.2, ai: 'Anh Seo', noi: 'Ngồi xuống. Cái này đau một tí thôi.' }],   // trạm y tế: bấm E nhận băng gạc
   phong: [-41, 0.4, 90],
   thuTuong: [0, 0, 0, 1],   // bot: đi thẳng xuống ruộng bậc thang phải bị chặn ở mép đường
   het: '<b>Hết Chặng 2 – Bản Mây</b><br><i>Đoàn 8 người đã xuống biển. Đi dạo tuỳ thích</i>',

@@ -10,6 +10,7 @@ export default {
   oKhi: { 'sang-v': { giaiToa: false } },   // sau 5.7: máy xúc bị kéo đi, giấy giải toả bóc hết
   troi: 'hoanghon',
   anh: ['ket-pho', 1.2, 36],   // chơi tự do: điểm "Chụp lại ảnh vùng" (cảnh, x, z)
+  tram: [{ ten: 'Trạm y tế phường', x: -11, z: -10.1, ai: 'Chị Nga', noi: 'Lại đánh nhau à? Ngồi xuống chị băng.' }],   // trạm y tế: bấm E nhận băng gạc
   phong: [0.4, -2.6, 0],
   het: '<b>— HẾT —</b><br><i>Hè này đánh đúng người. Chơi tự do: đi lại bốn vùng, làm nốt việc nhỏ.</i>',
   dat: [

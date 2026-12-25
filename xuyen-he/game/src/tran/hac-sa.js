@@ -17,7 +17,7 @@ export default {
   dot: [
     { chon: [
       { co: 'di_len', linh: 6, kha: 4, line: 'Đi lén vào sân sau · canh kho' },
-      { linh: 10, kha: 6, truong: 1, line: 'Đánh thẳng cổng chính!' },
+      { linh: 8, kha: 5, truong: 1, line: 'Đánh thẳng cổng chính!' },
     ] },
     { hacsa: 1, line: 'Hắc Sa!', noi: ['hacsa', 'Núi này của tao! Chạy đi đâu?'] },
   ],

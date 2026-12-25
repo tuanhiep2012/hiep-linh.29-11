@@ -51,6 +51,7 @@ export const DO = {
   anh_goc: { ten: 'Ảnh gốc của Tùng', icon: '🖼️', mo: 'Bằng chứng 3/4. Ảnh chụp ban đêm trong lều công ty, có ngày giờ trong máy: 23 giờ 12.' },
   ca_tuoi: { ten: 'Cá tươi', icon: '🐠', mo: 'Bà bán cá ở chợ hải sản đổi cho. "Ăn liền trong ngày nghen, để qua đêm là hông ngon."' },
   thuoc_ba_chin: { ten: 'Thuốc huyết áp', icon: '💊', mo: 'Chị Nga gửi cho bà Chín ở tầng 4 dãy trọ cũ. Mỗi sáng một viên, sau ăn.' },
+  bang_gac: { ten: 'Băng gạc', icon: '🩹', mo: 'Nhận ở trạm y tế. Trong trận (phím H): băng bó cả đoàn +40% máu, kéo dậy bạn đang gục.' },
   can_dau: { ten: 'Can dầu xanh', icon: '🛢️', mo: 'Nhặt ở chuồng tạm của công ty. In số lô kho công ty – bằng chứng vụ đốt rơm.' },
   bugi: { ten: 'Bugi', icon: '🔩', mo: 'Bugi mới – chú chủ tiệm sửa xe đã lắp vào con Wave. Đạp một phát là nổ.' },
 };

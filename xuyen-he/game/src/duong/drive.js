@@ -47,6 +47,7 @@ function signTex(lines, bg = '#f2ede0', fg = '#c8141d', w = 256, h = 96) {
 }
 
 export async function playRoad(D, { auto = false } = {}) {
+  if (!auto) import('../am-thanh.js').then((am) => { am.nutAm(document.body, 'position:fixed;left:10px;top:60px;z-index:45'); am.khiBam(() => am.nhac(D.nhac || 'lang')); });
   const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, .1, 600);
