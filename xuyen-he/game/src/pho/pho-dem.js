@@ -9,7 +9,7 @@ export default {
   o: { giaiToa: true },
   troi: 'hoanghon',
   phong: [0.4, -2.6, 0],
-  het: '<b>Hết Chặng 4 phần đầu</b><br><i>Đoàn 13 người. Văn phòng luật sư Khang, chú Toàn, "Gọi viện binh", đại chiến khu trọ: đợt sau.</i>',
+  het: '<b>Giữ được khu trọ!</b><br><i>Toà nhà đang xây – Ông Cả Hổ (5 tầng), cùng đêm ở Bãi Gió: đợt sau.</i>',
   dat: [
     [-30, -10.4, 32, -2.3], [-8, -2.6, -2.0, -0.95], [-1.85, -2.4, 1.85, 33.4], [-6.8, 33.2, 6.8, 42.2],
     [12.8, -2.4, 29.8, 8.1], [19.8, 7.6, 22.4, 9.2], [12.8, 8.7, 31.2, 11.3],
@@ -32,6 +32,10 @@ export default {
     { id: 'quan', ten: 'Quân "Shipper"', o: 'đầu hẻm', x: 0.4, z: -1.6, mo: 'canh=quan' },
     { id: 'tuan', ten: 'Tuấn "Chợ Đêm"', o: 'cuối chợ đêm (phía đông)', x: 25.6, z: 3.2, mo: 'canh=tuan', buoi: 1 },
     { id: 'cho-dem', ten: 'Trận chợ đêm', o: 'giữa chợ đêm', x: 21, z: 3.4, mo: 'tran=cho-dem', neuCo: 'danh_tuan' },
+    { id: 'dot-nhap', ten: 'Đột nhập văn phòng Khang', o: 'mái tôn khu trọ (đầu hẻm, trèo lên)', x: 1.2, z: 30.6, mo: 'pho=van-phong-khang', buoi: 1 },
+    { id: 'chu-toan', ten: 'Chú Toàn', o: 'quán trà đá cô Hạnh', x: 0.6, z: 1.6, mo: 'canh=chu-toan', neuCo: 'ban_sao_khang' },
+    { id: 'goi-vien-binh', ten: 'Gọi viện binh', o: 'sân khu trọ', x: 0, z: 36, mo: 'canh=goi-vien-binh', buoi: 1 },
+    { id: 'dai-chien', ten: 'Đại chiến khu trọ', o: 'sân khu trọ', x: 0, z: 37.4, mo: 'tran=dai-chien', buoi: 1 },
     { id: 'don-hang', ten: 'Phụ Tuấn dọn hàng', o: 'cuối chợ đêm', x: 26, z: 4, phu: 1, neuCo: 'hen_tuan', khongCo: 'tuan_ve_phe', viec: {
       ten: 'Phụ dọn chợ một buổi',
       truoc: [['Tuấn', 'Quay lại thật à? Thế thì khuân giùm anh mấy thùng hàng. Đứng xem không thì đừng quay lại.']],

@@ -459,6 +459,37 @@ export const BO = {
     return { hemi, sun, nha, lo: (a) => { if (o.loThung) o.loThung.visible = a !== 'va'; }, lua: (a) => { const b = a !== 'tat'; ngon.visible = b; den.intensity = b ? 30 : 0; } };   // @bo lua bat|tat   // @bo lo va: vá xong lỗ thủng thuyền ông Năm
   },
   // văn phòng tầng cao trên phố, đêm: cửa kính lớn nhìn ra đèn thành phố, bàn gỗ, ghế da, đèn bàn. Cửa kính ở z = −3, bàn ở (0, −0.6)
+  // Chặng 4 – toà văn phòng luật sư Khang, tầng 2 (đêm, không trần để nhìn từ trên). Mái tôn khu trọ ở phía tây (x −15…−8.6),
+  // cửa sổ phòng kho (x −8.4, z −4). Hàng phòng bắc: kho · phòng họp · phòng Khang (sáng đèn); hành lang z −1…1.6; hàng nam: kế toán · photo · cầu thang.
+  toa_khang(scene) {
+    seed = 11; const nha = [], H = 1.2, tuong = M('#5a5a62'), san = M('#4a4038', .7), toi = M('#22222a');
+    const ton = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 14), M('#6a7480', .5)); ton.rotation.x = -Math.PI / 2; ton.position.set(-11.8, .01, 0); scene.add(ton);
+    for (let z = -6.8; z < 7; z += .5) box(6.4, .04, .08, M('#7a8490', .5), -11.8, .03, z, scene);   // sóng tôn
+    box(.15, .5, 14, M('#4a4a50'), -15.05, .25, 0, scene);
+    const far = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), toi); far.rotation.x = -Math.PI / 2; far.position.y = -.3; scene.add(far);
+    box(18.8, .1, 14, san, 1, -.04, 0, scene);
+    const wall = (w, d, x, z) => { const g = new THREE.Group(); g.position.set(x, 0, z); box(w, H, d, tuong, 0, H / 2, 0, g); box(w + .02, .08, d + .02, M('#8a8a90'), 0, H, 0, g); scene.add(g); nha.push(g); };
+    const ngang = (z, x0, x1, gaps) => { let x = x0; for (const [a, b] of [...gaps, [x1, x1]]) { if (a > x) wall(a - x, .2, (a + x) / 2, z); x = b; } };   // tường dọc trục x, chừa cửa
+    const doc = (x, z0, z1, gaps) => { let z = z0; for (const [a, b] of [...gaps, [z1, z1]]) { if (a > z) wall(.2, a - z, x, (a + z) / 2); z = b; } };
+    ngang(-7, -8.4, 10.4, []); ngang(7, -8.4, 10.4, []);
+    doc(-8.4, -7, 7, [[-4.6, -3.4]]); doc(10.4, -7, 7, []);
+    ngang(-1, -8.4, 10.4, [[-6.1, -4.9], [-1.2, 0], [4.4, 5.6]]); ngang(1.6, -8.4, 10.4, [[-4.6, -3.4], [1.9, 3.1], [6.6, 9.4]]);
+    doc(-3.2, -7, -1, []); doc(2, -7, -1, []); doc(0, 1.6, 7, []); doc(5, 1.6, 7, []);
+    box(.1, .5, 1.2, M('#8ab0d0', .1), -8.4, .95, -4, scene);   // khung cửa sổ kho (mở)
+    // kho: kệ hồ sơ · phòng họp: bàn dài · phòng Khang: bàn, đèn bàn, tủ hồ sơ · kế toán: 3 bàn · photo: máy photo · cầu thang: bậc
+    for (const x of [-7.4, -5.6, -4.2]) box(1.4, 1.1, .5, M('#6a5a48'), x, .55, -6.5, scene);
+    box(3.2, .75, 1.2, M('#5a3a22', .5), -.6, .38, -4, scene);
+    box(2.2, .78, 1, M('#5a3a22', .4), 7, .39, -4.6, scene); box(1.2, 1.1, .5, M('#4a3a2e'), 9.6, .55, -6.4, scene); box(.7, .9, .6, M('#141218'), 7, .45, -3.6, scene);
+    const den = new THREE.PointLight('#ffcf8a', 18, 9, 1.4); den.position.set(6.4, 1.4, -4.6); scene.add(den); box(.3, .2, .3, M('#ffe2a8'), 6.4, .9, -4.6, scene).material.emissive = new THREE.Color('#ffcf8a');
+    for (const x of [-7, -4.6, -2.2]) { box(1.2, .75, .7, M('#7a6a58', .6), x, .38, 5.6, scene); box(.5, .3, .05, M('#1a2a3a', .3), x, .9, 5.5, scene).material.emissive = new THREE.Color('#2a4a6a'); }
+    box(1, 1, .8, M('#d8d4c8', .5), 3.6, .5, 5.8, scene);
+    for (let i = 0; i < 6; i++) box(1.6, .16 + i * .18, .5, M('#6a6a70'), 8.4, (.16 + i * .18) / 2, 6.6 - i * .5, scene);
+    box(.4, 1.1, .4, M('#d8e4f0', .3), -7.6, .55, 1.15, scene); box(.3, .3, .3, M('#5a9ad8', .2), -7.6, 1.25, 1.15, scene);   // cây nước
+    for (const x of [-4, 3]) { const l = new THREE.PointLight('#c8d8ff', 6, 7, 1.6); l.position.set(x, 2, .3); scene.add(l); }
+    const hemi = new THREE.HemisphereLight('#7a88b8', '#2a2028', .9); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#9ab0e0', .7); sun.position.set(-6, 10, 4); scene.add(sun);
+    return { hemi, sun, nha };
+  },
   van_phong(scene) {
     seed = 5;
     box(10, .1, 8, M('#3a2e28', .6), 0, -.05, 0, scene); box(10, 3.4, .1, M('#2a2a30'), 0, 1.7, 4, scene);

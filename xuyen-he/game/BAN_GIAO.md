@@ -208,3 +208,14 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Trận `cho-dem`: người đi chợ, sạp đổ; thoại cuối `{ truSap: 1 }` = mỗi sạp đổ trừ 1 QM.
 - Nhân vật: HEROES `trang` (tài `diemdanh`, chiêu đôi Điểm Danh), `quan` (tài `saulung`, chiêu đôi Giao Hàng Nhanh), `tuan` (khách); TIERS `tuan`, `nguoicho`.
 - Cờ mới: long_goi_bo, minh_ke_hoach, ve_pho, trang_nhap_doan, boc_giay, giu_quy_hoach, quan_nhap_doan, loi_mai_ton, gap_tuan, tuan_ve_phe, danh_tuan, hen_tuan, thang_cho_dem.
+
+## Chặng 4 – văn phòng Khang → đại chiến khu trọ
+- **Màn lén** (bản đồ đi bộ, `data.len`): `{ khi, den, lo, coLo, baoLo, canh: [{ id, n, look, duong: [[x,z]…], toc, dung, tam, goc }], cam: [{ x, z, h, quet, toc, tam, goc, tat: <điểm>, boCo: <cờ> }] }`. Vùng nhìn hình quạt trên sàn (vàng = bảo vệ, cam = camera, đỏ = đang thấy); tường chắn tầm nhìn (đường nhìn phải nằm trong `dat`). Bị thấy → về chỗ an toàn (điểm xong gần nhất + `anToan`), đếm `L.lenThay[khoá]`; đủ `lo` lần → cờ `coLo`. Không thua.
+- **Rượt** `data.duoi = { id, khi, den, tu, toc, bat, ve }`: kẻ đuổi đi theo cửa vùng tới Phong (Phong chạy 5,4 m/s, Bò Tót 4,3). Tóm → về `ve`.
+- Bot (`?auto`) tắt lén/rượt; bật lại bằng `&len=1`.
+- Điểm có `mo: 'pho=<bản đồ>'` = sang bản đồ đi bộ khác (ghi xong ngay).
+- Bộ cảnh `toa_khang` (tầng 2 văn phòng, tường thấp 1,2 m để nhìn từ trên).
+- Bản đồ `van-phong-khang`: mai-ton → cay-nuoc (tắt camera hành lang) → luc-ho-so (việc 3 chỗ) → phong-khang → chay (Bò Tót rượt) → cảnh thoat → `pho-dem`. Cảnh: khang-mai, cay-nuoc, khang-phong, thoat, chu-toan, goi-vien-binh.
+- **Trận giữ** (`dai-chien.js`): `gio` (giây; `gioCo: { cờ: ±giây }`; `?gio=` để thử), `giu: { diem: [[x,z,tên]], ben, r, tru }` (vòng xanh/vàng/đỏ; có địch mà không còn ai phe mình trong vòng → trừ độ bền `tru` × tối đa 3 địch mỗi giây), `tran` (trần người cùng lúc, dư thì xếp hàng), `dotCon` + `dot.giay` (đợt kế), `lap` (đợt lặp khi hết đợt mà còn giờ). Đợt: `vien: [[khoá, số | [[qm, số]…], x, z, cờ?]]` viện binh khách giữ chỗ (không vào thanh đồng đội), `themCo: { cờ: { bậc: thêm, noi } }`.
+- HEROES mới: sv, trailang, tnben, duadeo, hoctro, nguoichoTa, truongcu, khanh (tài `vongsang`: phe mình 4,5 m ×1,25), cuongbd (tài `goithem`: 4 đàn em / 30 s, tối đa 16). TIERS: botot, aoden.
+- Cờ mới: tat_camera, luc_ho_so, ban_sao_tay, ban_sao_khang, lo_som, gap_toan, toan_den_som, goi_vien_binh, thang_dai_chien.

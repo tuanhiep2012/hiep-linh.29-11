@@ -44,6 +44,28 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     let noi = n.noi; for (const [k, v] of Object.entries(n.sau || {})) if (coDiem(k)) noi = v;
     npcs.push({ a, n, noi, k: 0, h0: a.root.rotation.y });
   }
+  // màn lén (data.len) + rượt (data.duoi): bảo vệ / camera có vùng nhìn hình quạt trên sàn; bị thấy → về chỗ an toàn gần nhất
+  const LEN = data.len && (!data.len.khi || coDiem(data.len.khi)) && !(data.len.den && coDiem(data.len.den)) && (!auto || /[?&]len=1/.test(location.search)) ? data.len : null;
+  const veAnToan = () => { const d = [...data.diem].reverse().find((o) => xong.has(o.id) && !o.tudong && o.x != null); return d ? [d.x + (d.anToan?.[0] || 0), d.z + (d.anToan?.[1] || 1.4)] : [data.phong[0], data.phong[1]]; };
+  const quat = (tam, goc, mau) => { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CircleGeometry(tam, 24, -Math.PI / 2 - goc / 2, goc), new THREE.MeshBasicMaterial({ color: mau, transparent: true, opacity: .28, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.y = .04; g.add(m); scene.add(g); return { g, m }; };
+  const canh = [], cams = [];
+  if (LEN) {
+    for (const c of LEN.canh || []) { const a = new Actor(c.id, byId[c.id] || { n: c.n || 'Bảo vệ', look: c.look || danLook(5) }, scene); a.root.position.set(c.duong[0][0], 0, c.duong[0][1]); const q = quat(c.tam || 4.5, (c.goc || 70) * Math.PI / 180, '#ffd84a'); canh.push({ c, a, q, i: 1, cho: 0 }); }
+    for (const c of LEN.cam || []) { if ((c.boCo && L.co?.[c.boCo]) || (c.tat && coDiem(c.tat))) continue; const q = quat(c.tam || 5, (c.goc || 50) * Math.PI / 180, '#ff7a5a'); q.g.position.set(c.x, 0, c.z);
+      const hop = new THREE.Mesh(new THREE.BoxGeometry(.3, .2, .4), new THREE.MeshStandardMaterial({ color: '#2a2a2e' })); hop.position.set(c.x, 2.6, c.z); scene.add(hop); cams.push({ c, q, hop }); }
+  }
+  const DUOI = data.duoi && coDiem(data.duoi.khi) && !(data.duoi.den && coDiem(data.duoi.den)) && (!auto || /[?&]len=1/.test(location.search)) ? data.duoi : null;
+  let duoiA = null, duoiCho = 1.5;
+  if (DUOI) { duoiA = new Actor(DUOI.id, byId[DUOI.id] || { n: DUOI.n, look: danLook(2) }, scene); duoiA.root.position.set(DUOI.tu[0], 0, DUOI.tu[1]); duoiA.walk = 1; }
+  let lenNghi = 1.5, lenDong = 0;
+  const nhinThay = (ox, oz, h, tam, goc, p) => { const dx = p.x - ox, dz = p.z - oz, l = Math.hypot(dx, dz); if (l > tam) return false; let d = Math.atan2(dx, dz) - h; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) > goc / 2 && l > .9) return false;
+    for (let k = .3; k < l; k += .3) if (vung(ox + dx / l * k, oz + dz / l * k) < 0) return false; return true; };   // tường chắn: đường nhìn phải nằm trong vùng đi được
+  function biThay(ai) {
+    L.lenThay ??= {}; const n = (L.lenThay[khoa] = (L.lenThay[khoa] || 0) + 1); st.thay = n;
+    if (LEN.lo && n === LEN.lo && LEN.coLo) { L.co ??= {}; L.co[LEN.coLo] = 1; bao(LEN.baoLo || 'Bị phát hiện sớm!'); } else bao(`${ai} THẤY! (${n}${LEN.lo ? '/' + LEN.lo : ''}) · Về chỗ nấp`);
+    ghiLuu(L); lenDong = .9; lenNghi = 2.4; held.clear(); keys.ax = keys.az = 0;
+    setTimeout(() => { const [x, z] = veAnToan(); P.root.position.set(x, 0, z); for (const o of canh) { o.a.root.position.set(o.c.duong[0][0], 0, o.c.duong[0][1]); o.i = 1; o.cho = 0; } }, 700);
+  }
   // đồ dựng theo cốt truyện: dung: [{ loai, x, z, h, khi, den }] (vd. xe của Phong dựng ở chỗ vừa chết máy)
   for (const o of data.dung || []) { if (o.den && coDiem(o.den)) continue; if (o.khi && !coDiem(o.khi)) continue; const b = buildProp(o.loai); b.g.position.set(o.x, 0, o.z); b.g.rotation.y = (o.h || 0) * Math.PI / 180; scene.add(b.g); }
   // người qua lại + xe máy
@@ -194,6 +216,9 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (noiDang || !menu.classList.contains('hide')) return; const g = gan(); if (!g) return;
     if (g.loai === 'cho') { giu = g.o; P.pose = 'vay'; return; }
     if (g.loai === 'cancu') { moCanCu(g.o); return; }
+    if (g.loai === 'diem' && !g.o.viec && g.o.mo.startsWith('pho=')) {   // điểm sang bản đồ đi bộ khác (vd. đột nhập văn phòng): ghi xong luôn rồi chuyển
+      st.di = g.o.mo; if (auto) return; L.pho = [...new Set([...(L.pho || []), g.o.id])]; if (g.o.buoi && L.co?.dong_ho_3_ngay) troiBuoi(L, g.o.buoi, g.o.id); ghiLuu(L); location.search = '?' + g.o.mo; return;
+    }
     if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}${g.o.buoi ? '&buoi=' + g.o.buoi : ''}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
     if (g.loai === 'diem' && g.o !== vd) {   // nhận việc khác (điểm phụ ↔ điểm chính) khi chưa nhận việc nào
@@ -244,7 +269,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const p = P.root.position;
     // đi
-    const [dx, dz] = noiDang || !menu.classList.contains('hide') ? [0, 0] : dir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
+    const [dx, dz] = noiDang || lenDong > 0 || !menu.classList.contains('hide') ? [0, 0] : dir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
     if (dx || dz) {
       const v = (run ? 5.4 : 3.2) * dt;
       // vướng thì thử lệch hướng dần (±25°…±80°) để trượt quanh bàn ghế, người đứng
@@ -256,6 +281,28 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       const want = Math.atan2(dx, dz); let d = want - P.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); P.root.rotation.y += d * Math.min(1, dt * 14);
       P.walk = 1; P.t += dt * (run ? .7 : 0);
     } else P.walk = 0;
+    if (LEN || DUOI) {
+      lenNghi -= dt; if (lenDong > 0) lenDong -= dt;
+      for (const o of canh) {   // bảo vệ đi tuần theo đường vòng, dừng ở mỗi góc (c.dung giây) nhìn quanh
+        const q = o.a.root.position, [tx, tz] = o.c.duong[o.i], l = Math.hypot(tx - q.x, tz - q.z);
+        if (o.cho > 0) { o.cho -= dt; o.a.walk = 0; o.a.root.rotation.y += Math.sin(now * .002) * dt * .8; }
+        else if (l < .1) { o.i = (o.i + 1) % o.c.duong.length; o.cho = o.c.dung ?? 1.2; }
+        else { const v = Math.min(l, (o.c.toc || 1.3) * dt); q.x += (tx - q.x) / l * v; q.z += (tz - q.z) / l * v; o.a.root.rotation.y = Math.atan2(tx - q.x, tz - q.z); o.a.walk = 1; }
+        o.a.update(dt); o.q.g.position.set(q.x, 0, q.z); o.q.g.rotation.y = o.a.root.rotation.y;
+        const thay = lenNghi <= 0 && nhinThay(q.x, q.z, o.a.root.rotation.y, o.c.tam || 4.5, (o.c.goc || 70) * Math.PI / 180, p); o.q.m.material.color.set(thay ? '#ff3a2a' : '#ffd84a'); if (thay) biThay(o.a.name.toUpperCase());
+      }
+      for (const o of cams) {   // camera quét qua lại quanh hướng h (độ) ± quet
+        const h = ((o.c.h || 0) + Math.sin(now * .001 * (o.c.toc || .8)) * (o.c.quet || 35)) * Math.PI / 180; o.q.g.rotation.y = h; o.hop.rotation.y = h;
+        const thay = lenNghi <= 0 && nhinThay(o.c.x, o.c.z, h, o.c.tam || 5, (o.c.goc || 50) * Math.PI / 180, p); o.q.m.material.color.set(thay ? '#ff3a2a' : '#ff7a5a'); if (thay) biThay('CAMERA');
+      }
+      if (duoiA) {   // kẻ rượt: đuổi theo Phong qua các cửa vùng; tóm được → về chỗ an toàn, hắn lùi về chỗ xuất phát
+        const q = duoiA.root.position;
+        if ((duoiCho -= dt) <= 0) { const [hx, hz] = huong(q.x, q.z, p.x, p.z), l = Math.hypot(hx - q.x, hz - q.z) || 1, v = (DUOI.toc || 4.4) * dt; q.x += (hx - q.x) / l * v; q.z += (hz - q.z) / l * v; duoiA.root.rotation.y = Math.atan2(hx - q.x, hz - q.z); duoiA.walk = 1; duoiA.t += dt * .7; }
+        else duoiA.walk = 0;
+        duoiA.update(dt);
+        if (duoiCho <= 0 && Math.hypot(q.x - p.x, q.z - p.z) < .8) { st.bat = (st.bat || 0) + 1; bao((DUOI.bat || 'Bị tóm!') + ' Chạy lại!'); duoiCho = 2; const [x, z] = DUOI.ve || veAnToan(); P.root.position.set(x, 0, z); q.set(DUOI.tu[0], 0, DUOI.tu[1]); }
+      }
+    }
     P.update(dt); for (const o of npcs) o.a.update(dt); for (const a of treA) a.update(dt);
     // người qua lại
     for (const o of qua) {

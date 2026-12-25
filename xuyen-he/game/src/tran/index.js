@@ -20,5 +20,6 @@ export const TRAN = {
   'vua-ca': () => import('./vua-ca.js'),
   'ba-tu': () => import('./ba-tu.js'),
   'cho-dem': () => import('./cho-dem.js'),
+  'dai-chien': () => import('./dai-chien.js'),
 };
 export const MAC_DINH = 'bai-dat-sau-cho';

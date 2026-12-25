@@ -13,7 +13,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
   if (process.env.CO) await pg.addInitScript((co) => { if (!sessionStorage.__co) { sessionStorage.__co = 1; localStorage.setItem('xh_luu', JSON.stringify({ co: Object.fromEntries(co.split(',').map((c) => [c, 1])), qm: 0, tt: {} })); } }, process.env.CO);   // CO=cờ1,cờ2: chạy trận với các cờ đã có
   pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 3).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-  await pg.goto(`http://localhost:${port}/index.html${tran ? '?tran=' + tran : ''}`); await pg.waitForTimeout(800);
+  await pg.goto(`http://localhost:${port}/index.html${tran ? '?tran=' + tran : ''}${process.env.GIO ? '&gio=' + process.env.GIO : ''}`); await pg.waitForTimeout(800);
   await pg.evaluate(() => { __xh.G.tuThoai = true; }); await pg.click('#go'); await pg.waitForTimeout(600);
   await pg.evaluate(() => __xh.skipIntro()); await pg.waitForTimeout(300);
   const snap = () => pg.evaluate(() => __xh.snap());

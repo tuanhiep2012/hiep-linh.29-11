@@ -32,7 +32,7 @@ async function runPho({ id = 'khu-tro' } = {}) {
       await pg.waitForTimeout(100);
     }
     const di = await pg.evaluate(() => __xh.pho.di); ok = di === (D.diem[i].viec ? 'viec:' + D.diem[i].id : D.diem[i].mo); res.push([D.diem[i].id, ok]); if (process.env.LOG) console.error(D.diem[i].id, ok, di, Math.round((Date.now() - t0) / 1000) + 's'); if (D.diem[i].viec?.vit) res.push(['  vịt vào chuồng', await pg.evaluate(() => __xh.pho.vit)]); if (process.env.DBG) console.error(D.diem[i].id, ok, Math.round((Date.now() - t0) / 1000)); if (!ok) res.push(['  kẹt ở', JSON.stringify(await pg.evaluate(() => __xh.pho))]);
-    if (i === 0) {   // nói chuyện với người gần nhất + đâm tường
+    if (i === 0 && D.nguoi.some((o) => !o.khi && !o.ngoi)) {   // nói chuyện với người gần nhất + đâm tường (bản đồ không có người thì bỏ)
       const n = D.nguoi.find((o) => !o.khi && !o.ngoi); await pg.evaluate(([x, z]) => __xh.tele(x, z), [n.x + .9, n.z]); await pg.waitForTimeout(300);
       await pg.evaluate(() => __xh.press('KeyE')); await pg.waitForTimeout(1500); for (let c = 0; c < 3; c++) { await pg.mouse.click(480, 500); await pg.waitForTimeout(300); }
       res.push(['nói chuyện', (await pg.evaluate(() => __xh.pho.noi)) > 0]);

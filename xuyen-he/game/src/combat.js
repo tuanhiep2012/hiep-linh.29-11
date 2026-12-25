@@ -2,7 +2,7 @@
 import { MOVES } from './data.js';
 import { angDiff } from './fighter.js';
 
-export const dmgCalc = (base, atk, def, mult = 1) => Math.max(1, Math.round(base * atk.luc / 10 * (1 - def.li / (def.li + 40)) * (0.9 + Math.random() * 0.2) * mult * (atk.uotMul || 1)));
+export const dmgCalc = (base, atk, def, mult = 1) => Math.max(1, Math.round(base * atk.luc / 10 * (1 - def.li / (def.li + 40)) * (0.9 + Math.random() * 0.2) * mult * (atk.uotMul || 1) * (atk.sangT > performance.now() ? 1.25 : 1)));
 // phe 'dan' (người đi chợ) không phải đối thủ; đòn của Phong / địch vẫn quệt trúng họ (xem resolveHits)
 const foes = (G, f, dan) => G.fighters.filter((o) => o.alive && o.side !== f.side && (dan || o.side !== 'dan'));
 

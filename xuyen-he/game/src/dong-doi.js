@@ -35,6 +35,21 @@ export function keoDay(G, m, by) {
 /* ---- tài riêng: thu(f,G,địch) thử ra tay, trả true nếu làm; lam(f,G,dt) cho việc kéo dài (f.job) ---- */
 export const TAI = {
   // Trang: điểm danh – đồng đội quanh mình (5 m) đang dưới 60% máu thì hồi 10%
+  // Khánh: vòng sáng – phe mình trong 4,5 m mạnh ×1,25 trong 3 giây (vòng vàng dưới chân)
+  vongsang: {
+    thu(f, G) {
+      const ds = G.fighters.filter((o) => o.side === 'ta' && o.hp > 0 && o.dist(f) < 4.5); for (const o of ds) o.sangT = performance.now() + 3000;
+      if (!f.vongM && G.vong) f.vongM = G.vong(f, 4.5); f.taiCd = 2.5; return false;
+    },
+  },
+  // Cường "Bầy Đàn": gọi thêm người – mỗi 30 giây 4 đàn em trường cũ chạy vào (tối đa 16)
+  goithem: {
+    thu(f, G) {
+      f.taiCd = 30; if (!G.themVien) return false; const n = G.fighters.filter((o) => o.key === 'truongcu' && o.hp > 0).length; if (n >= 16) return false;
+      for (let k = 0; k < 4; k++) G.themVien('truongcu', f.pos.x + Math.cos(k * 1.6) * 1.4, f.pos.z + Math.sin(k * 1.6) * 1.4);
+      G.pop(f, 'GỌI THÊM NGƯỜI!', 'ay'); return false;
+    },
+  },
   diemdanh: {
     thu(f, G) {
       const ds = [G.phong, ...G.mates].filter((o) => o !== f && o.hp > 0 && !o.guc && o.dist(f) < 5 && o.hp < o.maxhp * .6); if (ds.length < 2) return false;

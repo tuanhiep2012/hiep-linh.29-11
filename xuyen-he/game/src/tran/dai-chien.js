@@ -1,0 +1,86 @@
+/* Đại chiến khu trọ (THOAI 5.5, KICH_BAN bảng 7.5: trận lớn nhất, tối đa 100 người cùng lúc).
+   Trận GIỮ: giữ 3 điểm ① đầu hẻm bắc (−14, 0) · ② ngã ba chợ (9, −7) · ③ cổng sau (9, 7) tới khi chú Toàn đến (T.gio giây; toan_den_som −60).
+   Điểm có địch mà không còn ai phe mình (bị chiếm) → trừ độ bền khu trọ; độ bền về 0 = thua. Viện binh 5 đợt theo cờ + Quý mến; thiếu cờ thì đợt đó địch tới thêm.
+   lo_som (bị lộ 3 lần ở văn phòng Khang): Bò Tót vào từ đợt 2. */
+const QM = [[140, 8], [70, 5], [0, 2]];   // số người viện binh theo Quý mến (tổng)
+export default {
+  ten: 'Đại chiến khu trọ',
+  phu: 'Đêm trước ngày phá dỡ',
+  moTa: 'Giữ <b>3 điểm</b> (vòng xanh: đầu hẻm, ngã ba chợ, cổng sau) cho tới khi <b>chú Toàn</b> đến. Điểm nào bị chiếm (có địch, không còn ai phe mình) thì khu trọ mất độ bền – ra lệnh O hoặc để viện binh giữ. Viện binh 4 vùng tới theo Quý mến và lựa chọn trên đường. Tối đa 100 người.',
+  san: { w: 40, d: 26, nen: 'betong', troi: 'dem', tuong: 'ton' },
+  dem: 'khai',
+  gio: 300, gioCo: { toan_den_som: -60 }, giuChu: 'Chú Toàn tới sau',
+  giu: { diem: [[-14, 0, 'Đầu hẻm bắc'], [9, -7, 'Ngã ba chợ'], [9, 7, 'Cổng sau']], ben: 100, r: 3.6, tru: .6 },
+  tran: 100, dotCon: 5,
+  vat: [
+    ['thung_rac', -11.4, -2.6], ['xe_dung', -10, 3.4, 1.571], ['phuy', -16.5, 4.2],
+    ['sap', 6, -10.2], ['sap', 12, -10.2], ['kiot', 16.5, -10.5], ['thung_go', 4.6, -5.2],
+    ['phuy_do', 6, 9.6], ['day_phoi', 12, 10.6], ['thung_go', 14.2, 5.2],
+    ['bang', 0, -11.4, 0], ['xe_dung', -3, 9.8],
+  ],
+  doi: [['phong', -2, 0], ['khai', -3.4, 2], ['khoa', -4, -.4], ['hung', -9.6, 1], ['dai', -9.4, -1.4], ['trang', -1.4, -1.6], ['quan', 6.4, 5.6]],
+  doiCo: [['vy', 'vy_nhap_doan', -3, 3.4], ['mai', 'mai_nhap_doan', 6.4, -5], ['apao', 'apao_nhap_doan', 7.4, 6.6], ['minh', 'minh_nhap_doan', -4.6, 1.2], ['hai', 'hai_nhap_doan', 7.6, -6.4], ['long', 'long_nhap_doan', -11, 0]],
+  cong: [[-19, -1.6], [9, -12.4], [19, 6], [-19, 1.6], [13, -12.4], [14, 12.4], [-19, 0], [19, -4], [5, 12.4]],
+  dot: [
+    { aoden: 12, linh: 6, giay: 55, line: 'Đợt 0 · đoàn 13 + sinh viên khu trọ', noi: ['botot', 'Dọn!'],
+      vien: [['sv', 2, -13, 1.6], ['sv', 2, 8, -5.6], ['sv', 2, 8, 5.6]], themCo: { giup_chi_nga: { noi: ['bachin', 'Leo nhà bà à? Xuống!'] } } },
+    { aoden: 10, kha: 4, giay: 50, line: 'Viện binh 1 · Làng Bến Đò', noi: ['teo', 'Bãi bồi giữ xong rồi. Nghe nói ở đây thiếu người?'],
+      vien: [['teo', 1, -15.4, 2], ['trailang', QM, -15, -1.4]], themCo: { lo_som: { botot: 1 } } },
+    { chon: [
+      { co: 'thang_sam', aoden: 10, kha: 4, giay: 50, line: 'Viện binh 2 · đoàn đua đèo + võ đường Bản Mây', noi: ['sam', 'Ngã ba này dốc không bằng đèo tao! Vào!'],
+        vien: [['sam', 1, 8, -4.6], ['duadeo', 4, 9.6, -5], ['bao', 1, 10.2, -3.6], ['hoctro', 4, 7.4, -3.4], ['tnbc', 3, 11, -4.4, 'vac_xin_ban_cao']] },
+      { aoden: 12, kha: 4, giay: 50, line: 'Viện binh 2 · võ đường Bản Mây', noi: ['bao', 'Thằng Sấm không đi. Tao đi đủ cho cả hai.'],
+        vien: [['bao', 1, 9, -4.4], ['hoctro', 3, 7.6, -3.6], ['tnbc', 3, 10.6, -4.6, 'vac_xin_ban_cao']] },
+    ] },
+    { aoden: 10, kha: 4, truong: 1, giay: 50, line: 'Viện binh 3 · Bãi Gió', noi: ['na', 'Bọn tao đi xe khách tám tiếng. Đánh xong thì bao ăn đấy nhé.'],
+      vien: [['na', 1, 8.4, 4.6], ['tnben', QM, 10, 4.4], ['anhemlong', 3, 7.2, 3.6]] },
+    { chon: [
+      { co: 'tuan_ve_phe', aoden: 10, kha: 3, giay: 45, line: 'Viện binh 4 · chợ đêm', noi: ['tuan', 'Chợ đêm đóng cửa một tối. Ai làm anh mất một tối chợ thì đền bằng việc.'],
+        vien: [['tuan', 1, 8, -5], ['nguoichoTa', 6, 10, -5.6]] },
+      { aoden: 14, kha: 5, giay: 45, line: 'Đợt 4 · không có viện binh – địch tới thêm' },
+    ] },
+    { chon: [
+      { co: 'gap_son', aoden: 12, kha: 4, truong: 1, giay: 50, line: 'Viện binh 5 · trường cũ Bá Vương', noi: ['son', 'Đại ca! Sơn này làm khiên!'],
+        vien: [['son', 1, 8, 5.6], ['cuongbd', 1, 10, 6], ['khanh', 1, 7, 4.4], ['truongcu', 6, 10.4, 4.4]] },
+      { aoden: 16, kha: 5, truong: 1, giay: 50, line: 'Đợt 5 · không có viện binh – địch tới thêm' },
+    ] },
+    { botot: 1, aoden: 12, truong: 2, giay: 60, line: 'Bò Tót vào trận!', noi: ['botot', 'Hai mươi lăm đứa? Tao có một trăm.'] },
+  ],
+  lap: { aoden: 6, linh: 4, con: 4, line: 'Áo đen tràn thêm' },
+  ket: { thang: 'CHÚ TOÀN ĐẾN – GIỮ ĐƯỢC KHU TRỌ!', thua: 'KHU TRỌ VỠ…' },
+  thoai: {
+    ten: { dich: 'Áo đen', botot: 'Bò Tót', bachin: 'Bà Chín', toan: 'Chú Toàn', tin: 'Tin nhắn – Long → Bố' },
+    truoc: [
+      ['botot', 'Sáng mai máy xúc vào. Đêm nay dọn người. Đứa nào còn trong khu trọ thì ra!'],
+      ['trang', 'Khu trọ còn mười bốn sinh viên, thêm mười một người bạn từ bốn vùng. Không ai ra.', 'đứng trên bậc thềm, cầm còi'],
+      ['botot', 'Hai mươi lăm đứa? Tao có một trăm.', 'cười'],
+      ['khai', 'Đếm đi, hôm nay tao hạ nhiều hơn.'],
+      ['phong', 'Đánh đúng người thôi.'],
+      ['long', 'Tránh ra.'],
+      ['quan', 'Giao hàng tận nơi!'],
+      ['hai', 'Sóng lên rồi. …Sóng người.'],
+      ['minh', 'Ba giây nữa camera tắt. …Hẻm này không có camera. Em nói cho quen.'],
+    ],
+    sau: {
+      thang: [
+        ['toan', 'Công an phường! Tất cả đứng im! Đứa nào còn cầm gậy thì bỏ xuống!', 'qua loa cầm tay'],
+        ['quan', 'Xe đấy… đi về phía toà nhà đang xây.', 'nhìn theo xe con đen'],
+        ['minh', 'Ông Cả Hổ. Trong xe con đen. Ngồi xem từ đầu đến cuối.'],
+        ['long', 'Hắn về toà nhà. Két ở đấy từ chiều qua.'],
+        ['toan', '…Chúng mày giữ được thật.', 'nhìn sân khu trọ – nồi cháo Bà Sáu bốc khói ở góc sân'],
+        ['phong', 'Chú ơi, két hồ sơ gốc ở trong toà nhà. Hắn đang về đó.'],
+        ['toan', 'Toà nhà là tài sản công ty. Muốn vào khám phải có lệnh. Sáng mai mới có lệnh, luật sư bên kia cũng tới lúc đó.'],
+        { neu: { co: 'gap_son' }, ds: [['khanh', 'Chú nói đúng ạ. Khám chỗ làm việc của doanh nghiệp phải có lệnh, có người chứng kiến. Không có lệnh thì vào được cũng không dùng được.', 'gật']] },
+        ['long', 'Đến sáng thì hắn đốt sạch két rồi.'],
+        ['phong', 'Thì bọn em giữ hắn tới sáng.'],
+        ['toan', '…Chú không vào được. Tập trung giữ người ở đây! Không ai ra đứng canh cửa sau toà nhà nhé!', 'nhìn Phong rất lâu, quay lưng nói to'],
+        ['khai', 'Chú vừa bảo không ai canh cửa sau à?'],
+        ['toan', 'Chú bảo gì đâu. Uống trà đi.'],
+        ['tin', 'Sáng mai. Toà nhà Đất Vàng. Mang luật sư.'],
+        { qm: 20, co: ['thang_dai_chien'] },
+        { bao: 'GIỮ ĐƯỢC KHU TRỌ · QUÝ MẾN PHỐ +20' },
+      ],
+      thua: [['botot', 'Dọn xong. Sáng mai máy xúc vào.'], ['trang', 'Điểm danh lại! Chưa ai được về!']],
+    },
+  },
+};

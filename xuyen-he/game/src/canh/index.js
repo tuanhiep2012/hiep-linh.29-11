@@ -44,4 +44,10 @@ export const CANH = {
   've-tro': () => import('./ve-tro.js'),
   'quan': () => import('./quan.js'),
   'tuan': () => import('./tuan.js'),
+  'khang-mai': () => import('./khang-mai.js'),
+  'cay-nuoc': () => import('./cay-nuoc.js'),
+  'khang-phong': () => import('./khang-phong.js'),
+  'thoat': () => import('./thoat.js'),
+  'chu-toan': () => import('./chu-toan.js'),
+  'goi-vien-binh': () => import('./goi-vien-binh.js'),
 };

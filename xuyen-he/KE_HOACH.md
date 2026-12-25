@@ -81,10 +81,10 @@
 
 ## GĐ 6 – Đường 4 + Chặng 4 Phố Bách Khoa + Đoạn kết
 - [x] Đường 4 (mưa giông, sửa dây curoa, quán cơm bụi 24 giờ + mâm cơm góp, chọn người chạy cùng, Long gọi bố).
-- [~] Bản đồ phố đầy đủ: khu trọ (căn cứ), chợ đêm, hẻm (xong – `pho-dem`); văn phòng Khang, toà nhà đang xây (chưa).
-- [~] Trang, Quân nhập đoàn; Tuấn (thuyết phục / đánh / hẹn dọn hàng) (xong); chú Toàn (chưa).
-- [ ] Đột nhập văn phòng Khang + rượt qua hẻm; cắt cảnh "Gọi viện binh".
-- [ ] **Đại chiến khu trọ** tối đa 100 người, 4 đợt viện binh theo Quý mến.
+- [~] Bản đồ phố đầy đủ: khu trọ (căn cứ), chợ đêm, hẻm (`pho-dem`), văn phòng Khang (`van-phong-khang`) (xong); toà nhà đang xây (chưa).
+- [x] Trang, Quân nhập đoàn; Tuấn (thuyết phục / đánh / hẹn dọn hàng); chú Toàn (thoại theo cờ, toan_den_som).
+- [x] Đột nhập văn phòng Khang (màn lén: bảo vệ + camera có vùng nhìn, lộ 3 lần = lo_som) + Bò Tót rượt; cắt cảnh "Gọi viện binh" (ô theo cờ).
+- [x] **Đại chiến khu trọ** tối đa 100 người: giữ 3 điểm + độ bền, đồng hồ tới khi chú Toàn đến, 5 đợt viện binh theo cờ + Quý mến *(chờ chơi thử)*.
 - [ ] Toà nhà: Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha (mưa đêm).
 - [ ] Tập đoàn V, cha con nhà Long, Đức chở Tùng lên, đoạn kết thăm lại 4 vùng, ảnh cổng trường, tổng kết bảng đếm Phong – Khải.
 - **Duyệt:** chơi trọn game từ đầu tới cuối.
