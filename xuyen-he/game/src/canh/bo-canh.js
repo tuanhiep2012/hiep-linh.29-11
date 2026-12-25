@@ -391,7 +391,7 @@ export const BO = {
     for (let x = -42; x < 14; x += 1.4) { const d = new THREE.Mesh(new THREE.DodecahedronGeometry(.55 + rnd() * .2, 0), M(pick(['#8a8278', '#7a7268', '#9a9288']))); d.position.set(x + rnd() * .5, .2, -1.1 + rnd() * .4); d.scale.y = .6; scene.add(d); }
     P('biaV', -30, -4.2, 0);
     // phi lao bắc đường, dừa trên bãi
-    for (let x = -60; x < 60; x += 3.4) if (!(x > 18 && x < 42) && !(x > 8 && x < 18)) P('philao', x + rnd(), -9.5 - rnd() * 2, rnd() * 6, .9 + rnd() * .3);
+    for (let x = -60; x < 60; x += 3.4) if (!(x > 8 && x < 53) && !(x > -45 && x < -30)) P('philao', x + rnd(), -9.5 - rnd() * 2, rnd() * 6, .9 + rnd() * .3);
     for (const [x, z] of [[-40, 2], [-22, 1], [-17, 3.5], [12, 1.5], [17, 3], [44, 2], [50, 4]]) P('dua', x, z, rnd() * 6, 1 + rnd() * .2);
     // xóm chài bắc đường
     for (const [x, z, r] of [[-14, -14, 0], [-7, -15, .1], [0, -14.5, -.1], [6, -15, .05], [-21, -15, 0]]) nha.push(P('nhangoi', x, z, r, 1));
@@ -423,13 +423,33 @@ export const BO = {
     san(14, 7, '#a8a49c', 30, -6.5, .013);                       // sân resort
     { const h = san(8, 4, M('#5ab8d0', .1), 30, 3, .03); }       // hồ bơi đào trên cát (chỗ dòng rút)
     box(8.6, .25, .3, M('#e8e4dc'), 30, .12, 1, scene); box(8.6, .25, .3, M('#e8e4dc'), 30, .12, 5, scene);
+    // vựa cá Sáu Lò (tây bắc, cửa (−37, −8.6)): nhà kho mái tôn, thùng xốp ướp đá, sân xi măng ướt
+    san(14, 9, M('#8a9a9e', .25), -37, -12, .013);
+    { const g = new THREE.Group(); g.position.set(-37, 0, -15); scene.add(g); nha.push(g);
+      box(12, 4, 6, M('#c8c0b0'), 0, 2, 0, g); const m = box(12.8, .12, 7, M('#7a8a90', .5), 0, 4.2, 0, g); m.rotation.x = .08;
+      box(4, 3, .08, M('#3a3a40'), 0, 1.5, 3.02, g);
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(4.6, .7), new THREE.MeshBasicMaterial({ map: texChu('VỰA CÁ SÁU LÒ', 384, 64, '#2f74a8', '#f2ede0') })); b.position.set(0, 3.5, 3.05); g.add(b); }
+    for (const [x, z] of [[-41, -10], [-40, -9.4], [-33, -10.2], [-32.2, -9.6]]) { box(.9, .55, .7, M('#e8f2f6', .4), x, .28, z, scene); }
+    // trụ sở công an xã (đông, sau resort; cửa (46, −11.5)): nhà hai tầng vôi vàng, cột cờ
+    san(10, 9, '#b8ae98', 46, -12, .013);
+    { const g = new THREE.Group(); g.position.set(46, 0, -16); scene.add(g); nha.push(g);
+      box(9, 6, 5, M('#e8c868'), 0, 3, 0, g); box(9.4, .2, 5.4, M('#c8a848'), 0, 3, 0, g);
+      for (const x of [-3, 0, 3]) { box(1.2, 1.2, .06, M('#3a5a6a', .3), x, 4.5, 2.52, g); }
+      box(1.6, 2.2, .06, M('#5a3a22'), 0, 1.1, 2.52, g);
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(5, .6), new THREE.MeshBasicMaterial({ map: texChu('CÔNG AN XÃ BÃI GIÓ', 512, 64, '#c8141d', '#f2e080') })); b.position.set(0, 2.7, 2.56); g.add(b);
+      box(.1, 7, .1, M('#c8c8c8'), -5.5, 3.5, 4, g); const co = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .8), new THREE.MeshBasicMaterial({ color: '#c8141d', side: THREE.DoubleSide })); co.position.set(-4.9, 6.4, 4); g.add(co); }
+    // lửa trại trên bãi (đêm 4.8): @bo lua bat
+    const lua = new THREE.Group(); lua.position.set(-22, 0, 8); scene.add(lua);
+    for (let i = 0; i < 4; i++) { const c = box(1, .14, .14, M('#5a3a22'), 0, .1, 0, lua); c.rotation.y = i * .8; }
+    const ngon = new THREE.Mesh(new THREE.ConeGeometry(.32, .8, 6), new THREE.MeshBasicMaterial({ color: '#ffb040' })); ngon.position.y = .45; ngon.visible = false; lua.add(ngon);
+    const den = new THREE.PointLight('#ffa040', 0, 14, 1.6); den.position.y = 1.2; lua.add(den);
     // trạm y tế xã: nhà cấp bốn tường xanh, mái tôn đỏ
     P('tramyte', 14, -11.5, 0, 1);
     // núi xa phía bắc
     for (let i = 0; i < 14; i++) { const r = 70 + rnd() * 40, x = -140 + i * 22, h = 18 + rnd() * 20, c = new THREE.Mesh(new THREE.ConeGeometry(h * 1.2, h, 6), M(i % 2 ? '#6a8a78' : '#7a9a88')); c.position.set(x, h / 2 - 2, -r); scene.add(c); }
     const hemi = new THREE.HemisphereLight('#f4f8ff', '#a89870', 1.35); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#fff0d8', 2.3); sun.position.set(-20, 30, 25); scene.add(sun);
-    return { hemi, sun, nha, lo: (a) => { if (o.loThung) o.loThung.visible = a !== 'va'; } };   // @bo lo va: vá xong lỗ thủng thuyền ông Năm
+    return { hemi, sun, nha, lo: (a) => { if (o.loThung) o.loThung.visible = a !== 'va'; }, lua: (a) => { const b = a !== 'tat'; ngon.visible = b; den.intensity = b ? 30 : 0; } };   // @bo lua bat|tat   // @bo lo va: vá xong lỗ thủng thuyền ông Năm
   },
   // văn phòng tầng cao trên phố, đêm: cửa kính lớn nhìn ra đèn thành phố, bàn gỗ, ghế da, đèn bàn. Cửa kính ở z = −3, bàn ở (0, −0.6)
   van_phong(scene) {

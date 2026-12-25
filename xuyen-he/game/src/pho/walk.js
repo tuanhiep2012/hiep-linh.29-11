@@ -209,7 +209,16 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       a.nhin = P; P.nhin = a; a.noi = 1.6;
       if (a.pose !== 'ngoi') { const q = P.root.position; a.root.rotation.y = Math.atan2(q.x - a.root.position.x, q.z - a.root.position.z); }
       P.root.rotation.y = Math.atan2(a.root.position.x - P.root.position.x, a.root.position.z - P.root.position.z);
-      await ui.say({ name: a.name, line }, a.color); a.nhin = P.nhin = null; if (a.pose !== 'ngoi') a.root.rotation.y = o.h0;
+      await ui.say({ name: a.name, line }, a.color);
+      // đổi đồ (nguoi.doi: [{ can: { khoá: số }, ra: { khoá: số }, noi, lan, qm }]): có đủ đồ thì đổi luôn món đầu tiên đổi được; lan = số lần tối đa
+      for (const d of o.n.doi || []) {
+        const L2 = docLuu(), k = o.n.id + ':' + Object.keys(d.ra).join(','), da = L2.doi?.[k] || 0;
+        if ((d.lan && da >= d.lan) || (d.qm && (L2.qm || 0) < d.qm) || !Object.entries(d.can).every(([m, n]) => (L2.tui?.[m] || 0) >= n)) continue;
+        await ui.say({ name: a.name, line: d.noi }, a.color);
+        themDo(L2, Object.fromEntries(Object.entries(d.can).map(([m, n]) => [m, -n]))); themDo(L2, d.ra); L2.doi ??= {}; L2.doi[k] = da + 1; ghiLuu(L2); veTui();
+        bao('Đổi: ' + Object.entries(d.can).map(([m, n]) => `−${n} ${DO[m]?.ten || m}`).join(', ') + ' → ' + Object.entries(d.ra).map(([m, n]) => `+${n} ${DO[m]?.ten || m}`).join(', ')); st.doi = (st.doi || 0) + 1; break;
+      }
+      a.nhin = P.nhin = null; if (a.pose !== 'ngoi') a.root.rotation.y = o.h0;
     } else { for (const line of g.o.noi) await ui.say({ name: g.o.ai || g.o.ten, line }, '#7a5232'); }
     st.noi++; noiDang = false;
   }

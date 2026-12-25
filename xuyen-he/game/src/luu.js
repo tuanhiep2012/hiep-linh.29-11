@@ -24,6 +24,10 @@ export const DO = {
   ma_phanh: { ten: 'Má phanh', icon: '🛞', mo: 'Trong gói phụ tùng ông Bảy gửi lên chân đèo. Phanh mòn thì thay.' },
   che: { ten: 'Chè Bản Mây', icon: '🍵', mo: 'Bà Mế hái, gói lá chuối. Đặc sản núi – xuống biển đổi được nhiều: 1 gói đầy bình 1 xe.' },
   ca_kho: { ten: 'Cá khô ông Năm', icon: '🐟', mo: 'Ông Năm phơi trên giàn tre. Đặc sản biển – đổi đồ dọc đường được giá. Mỗi sáng ra khơi với ông Năm thì có thêm.' },
+  banh_can: { ten: 'Bánh căn', icon: '🥞', mo: 'Cô Út đổ lò than, gói cho cả đoàn ăn đường. Đổi đồ được.' },
+  gao_ben: { ten: 'Gạo bến', icon: '🍚', mo: 'Ông Năm gửi lên phố. "Gạo bến này nấu cơm thơm lắm."' },
+  anh_goc: { ten: 'Ảnh gốc của Tùng', icon: '🖼️', mo: 'Bằng chứng 3/4. Ảnh chụp ban đêm trong lều công ty, có ngày giờ trong máy: 23 giờ 12.' },
+  ca_tuoi: { ten: 'Cá tươi', icon: '🐠', mo: 'Bà bán cá ở chợ hải sản đổi cho. "Ăn liền trong ngày nghen, để qua đêm là hông ngon."' },
   bugi: { ten: 'Bugi', icon: '🔩', mo: 'Bugi mới – chú chủ tiệm sửa xe đã lắp vào con Wave. Đạp một phát là nổ.' },
 };
 export const tui = () => docLuu().tui || {};

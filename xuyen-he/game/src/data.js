@@ -105,6 +105,10 @@ export const HEROES = {
   cuong: { n: 'Cường Mập', st: [200, 10, 7, 12], face: '#2a2a2e', khach: true,
     look: { h: 1.05, w: 1.35, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#2a2a2e', topT: 'tank', pants: '#2a3a5a', shoes: '#2a2a2e', acc: ['belly', 'chain:#c9a23a'], layer: ['flip', 'pouch:#8a6a4a'] },
     lines: { ra: 'Dọn sạch!', ha: 'Dọn!' } },
+  saulo: { n: 'Sáu Lò', st: [160, 9, 7, 10], face: '#2a3a5a', khach: true, look: { h: .95, w: 1.1, skin: '#c98f5a', hair: '#5a5048', hs: 'bald', top: '#e0dcd4', topT: 'ao', pants: '#3a3a40', shoes: '#3a4a2a', acc: ['apron:#2a3a5a'], layer: ['rolled', 'boots:#6f8f5a'] },
+    lines: { ra: 'Tụi bây đâu! Ra hết đây!', ha: 'Dọn!' } },
+  batu: { n: 'Bà Tư Cảng', st: [260, 12, 8, 14], face: '#7a2420', khach: true, look: { h: .98, w: 1.2, skin: '#c98f5a', hair: '#141218', hs: 'bun', top: '#7a2420', topT: 'ao', pants: '#141218', shoes: '#c9a23a', acc: ['chain', 'watch', 'glasses:#141218'], pat: 'floral:#c9a23a', layer: ['shoulder:#c9a23a'] },
+    lines: { ra: 'Còn bọn đi xe máy?', ha: 'Đánh!' } },
   ongnam: { n: 'Ông Năm Lưới', st: [60, 1, 6, 5], face: '#e0dcd4', khach: true,
     look: { h: .92, w: .95, skin: '#a8703f', hair: '#e0dcd4', hs: 'short', top: '#e0dcd4', topT: 'ao', pants: '#2a3a5a', shorts: true, shoes: '#3a3a40', acc: ['nonla', 'beard'], layer: ['flip'] },
     lines: { ra: 'Thuyền ông không ai được đụng.' } },
@@ -150,6 +154,13 @@ export const TIERS = {
   cuong: { n: 'Cường Mập', hp: 3.2, luc: 1.05, toc: 7, li: 15, block: .25, wind: .52, heavy: true, huc: true,
     look: { h: 1.05, w: 1.35, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#2a2a2e', topT: 'tank', pants: '#2a3a5a', shoes: '#2a2a2e', acc: ['belly', 'chain'], layer: ['flip', 'pouch:#8a6a4a'] } },
   donben: { n: 'Đám dọn bến', hp: .3, luc: .42, toc: 8, li: 7, block: .1, wind: .42 },
+  saulo: { n: 'Sáu Lò', hp: 2.6, luc: 1.0, toc: 7, li: 14, block: .3, wind: .5, heavy: true, look: { h: .95, w: 1.1, skin: '#c98f5a', hair: '#5a5048', hs: 'bald', top: '#e0dcd4', topT: 'ao', pants: '#3a3a40', shoes: '#3a4a2a', acc: ['apron:#2a3a5a'], layer: ['rolled', 'boots:#6f8f5a'] } },
+  donvua: { n: 'Tay chân vựa cá', hp: .32, luc: .44, toc: 8, li: 7, block: .1, wind: .42 },
+  batu: { n: 'Bà Tư Cảng', hp: 5.2, luc: 1.1, toc: 8, li: 18, block: .3, wind: .48, heavy: true, canVe: 'canve', look: { h: .98, w: 1.2, skin: '#c98f5a', hair: '#141218', hs: 'bun', top: '#7a2420', topT: 'ao', pants: '#141218', shoes: '#c9a23a', acc: ['chain', 'watch', 'glasses:#141218'], pat: 'floral:#c9a23a', layer: ['shoulder:#c9a23a'] } },
+  canve: { n: 'Cận vệ', hp: 1.6, luc: .8, toc: 9, li: 14, block: .5, wind: .45, heavy: true,
+    look: { h: 1.08, w: 1.15, skin: '#d9a77c', hair: '#141218', hs: 'buzz', top: '#f2ede0', topT: 'shirt', jk: '#141218', pants: '#141218', shoes: '#141218', acc: ['glasses:#141218', 'tie:#141218'], layer: [] } },
+  baove: { n: 'Bảo vệ resort', hp: .36, luc: .48, toc: 8, li: 8, block: .15, wind: .44,
+    look: { h: 1.02, w: 1.05, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#4a5a7a', topT: 'shirt', pants: '#2a2a3a', shoes: '#141218', acc: ['cap:#2a2a3a', 'badge'], layer: [] } },
   hacsa: { n: 'Hắc Sa', hp: 3.8, luc: 1.1, toc: 8, li: 16, block: .35, wind: .5, heavy: true,
     pha2: { linh: 5, noi: 'Núi này của tao! Đứng im!', bao: 4.5 },
     look: { h: 1.1, w: 1.15, skin: '#a8703f', hair: '#141218', hs: 'long', top: '#3a3a40', topT: 'jacket', jk: '#3a4a2a', pants: '#2a2a2e', shoes: '#141218', acc: ['beard', 'scarf:#3a4a2a'], layer: ['gloves:#3a4a2a', 'pouch:#3a2a1a'] } },
@@ -161,7 +172,7 @@ const pick = (a, r) => a[Math.floor(r() * a.length)];
 // lính áo vàng / áo đen theo extras-data.js
 export function linhLook(tier, r) {
   if (TIERS[tier]?.look) return TIERS[tier].look;
-  const vang = tier !== 'giat' && tier !== 'trai' && tier !== 'donben' && r() < .55;   // đám dọn bến: áo ba lỗ, không áo Đất Vàng   // tên giật hàng ở phố: không mặc áo Đất Vàng
+  const vang = tier !== 'giat' && tier !== 'trai' && tier !== 'donben' && tier !== 'donvua' && r() < .55;   // đám dọn bến: áo ba lỗ, không áo Đất Vàng   // tên giật hàng ở phố: không mặc áo Đất Vàng
   if (tier === 'truong') return { h: 1.12, w: 1.3, skin: '#c98f5a', hair: '#141218', hs: 'buzz', top: '#c9a23a', topT: 'jacket', jk: '#141218', pants: '#141218', shoes: '#141218', acc: ['chain', 'watch', 'mustache', 'scar'], layer: ['gloves:#141218'] };
   const body = tier === 'kha' ? pick([[1.04, 1.12], [1.06, 1.2]], r) : pick([[.98, .9], [1, 1], [1.04, 1.14]], r);
   const acc = [];
@@ -170,7 +181,7 @@ export function linhLook(tier, r) {
   if (!vang && r() < .25) acc.push('beard');
   return {
     h: body[0], w: body[1], skin: pick(['#e0b08a', '#c98f5a', '#a8703f'], r), hair: '#141218', hs: pick(['buzz', 'short', 'spiky', 'side'], r),
-    top: vang ? '#c9a23a' : pick(['#141218', '#2a2a2e'], r), topT: vang ? 'tee' : tier === 'donben' ? 'tank' : pick(['tee', 'tank'], r), pat: vang ? 'print:#141218' : 'print:#c9a23a',
+    top: vang ? '#c9a23a' : pick(['#141218', '#2a2a2e'], r), topT: vang ? 'tee' : tier === 'donben' || tier === 'donvua' ? 'tank' : pick(['tee', 'tank'], r), pat: vang ? 'print:#141218' : 'print:#c9a23a',
     pants: pick(['#2a2a2e', '#141218', '#3a3a40'], r), shoes: '#141218', acc, layer: tier === 'kha' || r() < .3 ? ['gloves:#141218'] : [],
   };
 }

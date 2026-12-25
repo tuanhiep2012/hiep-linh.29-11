@@ -33,4 +33,11 @@ export const CANH = {
   'na-ben': () => import('./na-ben.js'),
   'ra-khoi': () => import('./ra-khoi.js'),
   'tram-y-te': () => import('./tram-y-te.js'),
+  'sau-lo': () => import('./sau-lo.js'),
+  'duc': () => import('./duc.js'),
+  'may-chu': () => import('./may-chu.js'),
+  'don-dep': () => import('./don-dep.js'),
+  'gap-tung': () => import('./gap-tung.js'),
+  'dem-bai-bien': () => import('./dem-bai-bien.js'),
+  'roi-bai-gio': () => import('./roi-bai-gio.js'),
 };

@@ -70,11 +70,11 @@
 
 ## GĐ 5 – Đường 3 + Chặng 3 Bãi Gió
 - [x] Đường 3 (đổ đèo nóng phanh, hết xăng đường cát, cây xăng ven biển).
-- [~] Bản đồ Bãi Gió: bến cá, cầu cảng (triều lên), resort đang xây, trạm y tế (xong); vựa cá, trụ sở xã (chưa).
+- [x] Bản đồ Bãi Gió: bến cá, cầu cảng (triều lên), resort đang xây, trạm y tế, vựa cá, trụ sở xã, lửa trại; điều tra Sáu Lò, đổi đồ biển, ra khơi buổi sáng (cá khô).
 - [x] Minh, Hải nhập đoàn; tay đôi Na; sửa thuyền và ra khơi với ông Năm.
-- [~] Trận: cầu cảng + Long xuất hiện (~65 người) (xong), vựa cá Sáu Lò, resort + Bà Tư Cảng 3 pha.
-- [ ] Trung uý Đức, gặp Tùng, đồng hồ 3 ngày.
-- [ ] Cắt cảnh: đến biển, Long tháo mũ, phản diện 3, hồi tưởng 2, đêm bãi biển (Long), rời biển.
+- [x] Trận: cầu cảng + Long xuất hiện (~65 người), vựa cá Sáu Lò (sàn ướt, thùng đá), resort + Bà Tư Cảng 3 pha (1 trận, đổi sân tại chỗ).
+- [~] Trung uý Đức, gặp Tùng (xong); đồng hồ 3 ngày (mới ghi cờ `dong_ho_3_ngay`, chưa hiện trên màn hình).
+- [x] Cắt cảnh: đến biển, Long tháo mũ, phản diện 3, hồi tưởng 2 (màn chữ), đêm bãi biển (Long), rời biển.
 - [ ] Nhạc biển.
 - **Duyệt:** chơi từ rời núi tới rời biển.
 

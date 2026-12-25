@@ -14,7 +14,8 @@ async function runPho({ id = 'khu-tro' } = {}) {
   for (let i = 0; i < D.diem.length && !errs.length; i++) {
     if (process.env.SO && res.filter((r) => D.diem.some((d) => d.id === r[0])).length >= +process.env.SO) break;   // SO=<n>: chỉ thử n điểm
     if (process.env.TU && i < D.diem.findIndex((d) => d.id === process.env.TU)) continue;   // TU=<điểm>: thử từ điểm đó
-    if (D.diem[i].phu && !process.env.PHU) continue;   // điểm phụ: ngoài mạch chính (PHU=1: thử cả điểm phụ)
+    if (D.diem[i].phu && !process.env.PHU) continue;
+    if (D.diem[i].khongCo && D.diem.some((d) => d.neuCo === D.diem[i].khongCo)) continue;   // biến thể 'chưa có cờ' – bot gieo sẵn mọi cờ neuCo   // điểm phụ: ngoài mạch chính (PHU=1: thử cả điểm phụ)
     await pg.goto(U); await pg.evaluate((xong) => localStorage.setItem('xh_luu', JSON.stringify({ pho: xong[0], co: xong[1] })), [D.diem.slice(0, i).map((d) => d.id), Object.fromEntries(D.diem.filter((d) => d.neuCo).map((d) => [d.neuCo, 1]))]);   // bật cờ của điểm tuỳ chọn để thử luôn
     await pg.goto(U); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 30000 });
     let ok = false, cu = null;
@@ -26,10 +27,11 @@ async function runPho({ id = 'khu-tro' } = {}) {
       if (s.gan && s.gan.startsWith('Vào: ')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(100); break; }
       if (s.gan && /^(Nhận việc|Báo xong): /.test(s.gan)) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(3000); if (await pg.evaluate(() => __xh.pho.di)) break; continue; }
       if (s.gan && s.gan.includes('(giữ E)')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.keys.down('KeyE'); }); await pg.waitForTimeout(2600); await pg.evaluate(() => __xh.keys.up('KeyE')); continue; }
+      if (process.env.LOG > 1 && k % 50 === 0) console.error(k, JSON.stringify(s));
       if (process.env.ANH && k === 150) await pg.screenshot({ path: process.env.ANH + '/' + D.diem[i].id + '.png' });
       await pg.waitForTimeout(100);
     }
-    const di = await pg.evaluate(() => __xh.pho.di); ok = di === (D.diem[i].viec ? 'viec:' + D.diem[i].id : D.diem[i].mo); res.push([D.diem[i].id, ok]); if (D.diem[i].viec?.vit) res.push(['  vịt vào chuồng', await pg.evaluate(() => __xh.pho.vit)]); if (process.env.DBG) console.error(D.diem[i].id, ok, Math.round((Date.now() - t0) / 1000)); if (!ok) res.push(['  kẹt ở', JSON.stringify(await pg.evaluate(() => __xh.pho))]);
+    const di = await pg.evaluate(() => __xh.pho.di); ok = di === (D.diem[i].viec ? 'viec:' + D.diem[i].id : D.diem[i].mo); res.push([D.diem[i].id, ok]); if (process.env.LOG) console.error(D.diem[i].id, ok, di, Math.round((Date.now() - t0) / 1000) + 's'); if (D.diem[i].viec?.vit) res.push(['  vịt vào chuồng', await pg.evaluate(() => __xh.pho.vit)]); if (process.env.DBG) console.error(D.diem[i].id, ok, Math.round((Date.now() - t0) / 1000)); if (!ok) res.push(['  kẹt ở', JSON.stringify(await pg.evaluate(() => __xh.pho))]);
     if (i === 0) {   // nói chuyện với người gần nhất + đâm tường
       const n = D.nguoi.find((o) => !o.khi && !o.ngoi); await pg.evaluate(([x, z]) => __xh.tele(x, z), [n.x + .9, n.z]); await pg.waitForTimeout(300);
       await pg.evaluate(() => __xh.press('KeyE')); await pg.waitForTimeout(1500); for (let c = 0; c < 3; c++) { await pg.mouse.click(480, 500); await pg.waitForTimeout(300); }

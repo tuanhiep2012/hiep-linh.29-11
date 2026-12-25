@@ -147,6 +147,7 @@ function reset() {
   G.fighters = []; G.time = 0; rngS = 7; wave = -1; waveT = 0; endT = 0; ended = false; sayT = -99;
   G.stats = { kos: {}, maxCombo: 0, combos: 0, t0: 0 };
   G.slowDich = 0; G.gioT = 0; G.anh = []; G.chupAnh = false; choT = 2; choN = 0;
+  if (G.phaI) { doiSan(PHA0); T.cong = PHA0.cong; } G.phaI = 0; G.phaDang = false;   // đánh lại trận nhiều pha: về sân đầu
   G.trieuT = 0; G.world.xMax = undefined;
   for (const s of G.world.props) { s.fallen = 0; s.piv.rotation.x = 0; }
   for (const s of G.world.solids) if (s.sap) { const S = s.sap; S.do = 0; S.mai.rotation.z = 0; S.mai.position.y = 0; for (const h of S.hang) if (h.userData.p0) { h.position.copy(h.userData.p0); h.rotation.x = h.userData.r0; } }
@@ -161,6 +162,26 @@ function reset() {
   if (G.thungRoi) { scene.remove(G.thungRoi); G.thungRoi = null; }
   G.hd = null; $('tWave').textContent = T.phu || '';
   ui.buildMates(G.mates); datLenh(G, 'theo'); ui.lenh();
+}
+/* ---------- trận nhiều pha (T.pha): trùm còn ≤ hp phần máu → dừng, đổi sân tại chỗ (giữ máu cả đoàn), đổi cách đánh, thêm lính
+   T.pha = [{ hp: .6, ai: <bậc trùm>, line, san, vat, doi: [[x, z]…], trum: [x, z], cong, linh: { bậc: số }, tt: { quet, huc… }, thoai: [...] }] */
+const PHA0 = { san: T.san, vat: T.vat, cong: T.cong };
+function doiSan(o) {
+  const sh = G.world.sun.castShadow; scene.remove(G.world.root);
+  G.world = buildWorld(scene, { ...T, san: o.san || T.san, vat: o.vat || T.vat }); G.world.sun.castShadow = sh;
+}
+async function chuyenPha(p, b) {
+  G.phaI = (G.phaI || 0) + 1; G.phaDang = true; b.invul = 99;
+  await thoai([{ bao: p.line }]);
+  doiSan(p); if (p.cong) T.cong = p.cong;
+  const ta = [G.phong, ...G.mates];
+  ta.forEach((f, i) => { const [x, z] = p.doi[i % p.doi.length]; f.pos.set(x + (i >= p.doi.length ? .8 : 0), 0, z); f.vel?.set(0, 0, 0); if (f.hp > 0 && f.state !== 'down') f.set('idle'); });
+  G.fighters.filter((f) => f.side === 'dich' && f !== b && f.hp > 0).forEach((f, i) => { const [x, z] = T.cong[i % T.cong.length]; f.pos.set(x, 0, z); });
+  for (const f of G.fighters) if (f.role === 'xem' || f.side === 'dan') f.pos.set(f.pos.x, 0, f.pos.z);
+  b.pos.set(...(p.trum ? [p.trum[0], 0, p.trum[1]] : [T.cong[0][0], 0, T.cong[0][1]])); b.tt = { ...b.tt, ...(p.tt || {}) }; b.hp = Math.max(b.hp, 1); b.set('idle'); b.root.visible = true;
+  Object.entries(p.linh || {}).flatMap(([t, n]) => Array(n).fill(t)).forEach((t, k) => { const [x, z] = T.cong[k % T.cong.length]; enemy(t, x - Math.sign(x) * Math.floor(k / T.cong.length) * .9, z).invul = .8; });
+  await thoai(p.thoai);
+  b.invul = 1; G.phaDang = false;
 }
 function spawnWave(i) {
   wave = i; let w = T.dot[i];
@@ -419,9 +440,14 @@ function step(dt) {
     }
     // bãi cát (T.cat = { cham, uot }): cát khô (x < uot) làm chậm, cát ướt sát mép nước thì không; HEROES.*.cat = quen cát (Na)
     // triều lên (T.trieu = { toi, giay }): mép nước tiến từ tường đông vào tới x = toi trong 'giay' giây đánh; Hải (tài 'uot') mạnh ×1,5 sát nước
+    if (T.pha && G.state === 'play' && !G.phaDang) {   // trận nhiều pha: giữ trùm sống tới mốc máu của pha kế
+      const p = T.pha[G.phaI || 0], b = p && G.fighters.find((f) => f.tier === p.ai && f.side === 'dich' && !f.xong);
+      if (b) { const thr = Math.floor(b.maxhp * p.hp); b.hpSan = thr; if (b.hp <= thr) { b.hp = thr; b.koed = false; b.fade = 0; chuyenPha(p, b); } }
+      else if (!p) for (const f of G.fighters) if (f.tier === T.pha[0].ai) f.hpSan = 0;
+    }
     if (T.trieu && G.state === 'play') { G.trieuT = (G.trieuT || 0) + dt; const W = G.world.W, f = Math.min(1, G.trieuT / T.trieu.giay); G.world.xMax = W - (W - T.trieu.toi) * f; const N = G.world.nuoc; if (N) { N.sea.position.x = G.world.xMax + 30; N.bot.position.x = G.world.xMax; } }
-    if (T.cat || T.trieu) for (const f of G.fighters) {
-      const H = HEROES[f.key], uot = (T.cat && f.pos.x >= T.cat.uot) || (T.trieu && f.pos.x > (G.world.xMax ?? G.world.W) - 4);
+    if (T.cat || T.trieu || T.uot) for (const f of G.fighters) {
+      const H = HEROES[f.key], uot = T.uot || (T.cat && f.pos.x >= T.cat.uot) || (T.trieu && f.pos.x > (G.world.xMax ?? G.world.W) - 4);
       f.catMul = T.cat && !uot && !H?.cat ? T.cat.cham : 1; f.uotMul = H?.ai?.tai === 'uot' && uot ? 1.5 : 1;
     }
     for (const f of G.fighters) {

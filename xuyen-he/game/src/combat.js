@@ -49,6 +49,7 @@ export function combatAPI(G) {
       const c = dmgCalc(opt.base ?? m.dmg, a, t, mult);
       t.hp -= c; t.lastBy = a; t.hurtT = G.time;
       if (t.hpSan && t.hp < t.hpSan) t.hp = t.hpSan;   // trận hướng dẫn: chưa cho gục
+      if (t.tt?.canVe && G.fighters.some((o) => o.tier === t.tt.canVe && o.hp > 0)) { t.hp += Math.round(c * .85); if (G.time - (t.canVeT || -9) > 1.2) { t.canVeT = G.time; G.pop(t, 'CẬN VỆ ĐỠ!', 'chip'); } }   // trùm có cận vệ (TIERS.*.canVe): còn cận vệ thì chỉ ăn 15% sát thương
       if (a.role === 'player' && t.doiThu) { if (a.mk === 'thacdo') G.hdSu?.('thacdo'); G.hdSu?.(m.guardBreak ? 'nang' : m.kind === 'k' ? 'da' : 'dam'); }
       G.pop(t, c, mult > 1.5 ? 'crit' : a.role === 'player' ? 'me' : '');
       const armor = t.trum && !m.hard && !m.down;

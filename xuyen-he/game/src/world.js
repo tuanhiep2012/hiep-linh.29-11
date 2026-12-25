@@ -168,9 +168,38 @@ Object.assign(VAT, {
     return { o, hw: .9, hd: .9 };
   },
 });
+// Bãi Gió: thùng cá ướp đá (đẩy trùm vào thì đổ đè), giàn giáo (đá đổ đè địch như bảng), hồ bơi cạn (chỉ để nhìn), ghế bành
+Object.assign(VAT, {
+  thung_da: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const xa = M('#2f74a8', .5), tr = M('#e8f2f6', .3);
+    for (let i = 0; i < 2; i++) for (let k = 0; k < 2 - i; k++) { box(1, .6, .8, xa, (k - (1 - i) / 2) * 1.05, .3 + i * .6, 0, g); box(.9, .08, .7, tr, (k - (1 - i) / 2) * 1.05, .62 + i * .6, 0, g); }
+    return { o: g, hw: 1.1, hd: .45, xm: true };
+  },
+  gian_giao: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g);
+    const piv = new THREE.Group(); g.add(piv); const ong = M('#8a8a90', .4), van = M('#a8804a');
+    for (const k of [-1.4, 0, 1.4]) box(.08, 3.6, .08, ong, k, 1.8, 0, piv);
+    for (const y of [1.2, 2.4, 3.5]) { box(2.9, .07, .07, ong, 0, y, 0, piv); box(2.9, .06, .45, van, 0, y + .05, .2, piv); }
+    const c = box(3.2, .06, .06, ong, 0, 1.8, 0, piv); c.rotation.z = .9;
+    return { bang: { g, piv, x, z, ry, fallen: 0, t: 0, dir: 1 } };
+  },
+  ho_boi: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g);
+    const day = new THREE.Mesh(new THREE.PlaneGeometry(7, 4), M('#7aa8b8', .6)); day.rotation.x = -Math.PI / 2; day.position.y = .02; g.add(day);
+    for (const [w, d, xx, zz] of [[7.4, .2, 0, -2.1], [7.4, .2, 0, 2.1], [.2, 4.4, -3.6, 0], [.2, 4.4, 3.6, 0]]) box(w, .18, d, M('#e8e4dc'), xx, .09, zz, g);
+    return { khong: true };
+  },
+  ghe_banh: (s, x, z, ry = 0) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); const d = M('#7a2420', .6);
+    box(1.2, .45, 1, d, 0, .25, 0, g); box(1.2, .8, .2, d, 0, .8, -.42, g); for (const k of [-1, 1]) box(.2, .65, 1, d, k * .55, .45, 0, g);
+    return { o: g, hw: .7, hd: .6 };
+  },
+});
 export const LOAI_VAT = Object.keys(VAT);
 
-export function buildWorld(scene, T) {
+export function buildWorld(scene0, T) {
+  // mọi thứ của sân nằm trong 1 nhóm (root) – đổi sân giữa trận (T.pha) thì bỏ nhóm cũ, dựng nhóm mới
+  const scene = new THREE.Group(); scene0.add(scene);
   const S = T.san, W = S.w / 2, D = S.d / 2;
   const solids = [], props = [];
   kiotN = 0;
@@ -207,6 +236,7 @@ export function buildWorld(scene, T) {
   scene.add(new THREE.HemisphereLight(...L.hemi));
   const sun = new THREE.DirectionalLight(...L.sun); sun.position.set(-10, 18, 8); scene.add(sun);
   sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 16, bottom: -16, far: 50 });
-  scene.background = new THREE.Color(L.bg); scene.fog = new THREE.Fog(L.bg, 30, 60);
-  return { solids, props, sun, W, D, nuoc };
+  scene0.background = new THREE.Color(L.bg); scene0.fog = new THREE.Fog(L.bg, 30, 60);
+  if (T.uot) { const u = new THREE.Mesh(new THREE.PlaneGeometry(S.w, S.d), new THREE.MeshStandardMaterial({ color: '#5a7a88', roughness: .15, metalness: .2, transparent: true, opacity: .28, depthWrite: false })); u.rotation.x = -Math.PI / 2; u.position.y = .015; scene.add(u); }   // sàn ướt: lớp nước bóng
+  return { root: scene, solids, props, sun, W, D, nuoc };
 }

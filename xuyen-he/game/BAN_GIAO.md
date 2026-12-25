@@ -182,3 +182,15 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Tài mới: `trao` (Long Trảo – ≥ 2 địch trong 2,6 m ngã), `uot` (Hải ×1,5 sát nước, `f.uotMul`), `danhdau` (Minh đánh dấu trùm). `ai.chon: 'manh'` = tự tìm địch mạnh nhất (Long).
 - Nhân vật mới trong HEROES: `minh`, `hai`, `long`, `na` (cat), `anhemlong`, `ongnam`, `cuong` (khách, đứng xem); bậc `cuong`, `donben`. Đồ mới `ca_kho`.
 - Cờ: den_bien, de_ke, minh_nhap_doan, biet_anh_goc, gap_na, thang_na, va_thuyen, hai_nhap_doan, sua_thuyen, keo_bin, giay_dong_rut, cuu_be_bin, long_nhap_doan, thang_cau_cang, khai_nghi_long.
+
+## Chặng 3 – Bãi Gió phần sau (Sáu Lò → rời Bãi Gió)
+- Bản đồ `bai-gio` nối tiếp sau cau-cang: sau-lo (cảnh) → điều tra (việc 4 chỗ: Cô Út đổ bánh, phơi lưới, hỏi Bin hoặc bé gái bán ốc – 2 biến thể `dieu-tra` / `dieu-tra-2` theo cờ `cuu_be_bin`, Minh mở ngăn kéo sổ) → vua-ca (trận) → duc → ba-tu (trận) → may-chu → don-dep (tự chạy) → gap-tung → dem-bai-bien → roi-bai-gio. Phụ: `ra-khoi-sang` (kéo lưới 3 chỗ → Cá khô ×2).
+- Bộ cảnh `bai_gio` thêm: vựa cá Sáu Lò (cửa (−37, −8.6), sân ướt), trụ sở công an xã (cửa (46, −13.5), cột cờ (40.5, −12)), lửa trại (−22, 8) – `@bo lua bat|tat`.
+- **Sàn ướt cả sân** `T.uot: true`: lớp nước bóng trên nền, Hải (tài `uot`) ×1,5 ở mọi chỗ.
+- **Vật mới**: `thung_da` (thùng cá ướp đá – như bao xi măng, đẩy trùm vào thì đổ đè), `gian_giao` (đá đổ như bảng), `ho_boi` (hồ bơi cạn, chỉ để nhìn), `ghe_banh`.
+- **Cận vệ đỡ đòn** `TIERS.*.canVe = '<bậc>'`: còn địch bậc đó sống thì trùm chỉ ăn 15% sát thương (chữ "CẬN VỆ ĐỠ!").
+- **Trận nhiều pha** `T.pha = [{ hp, ai, line, san, vat, doi, trum, cong, linh, tt, thoai }]`: trùm (bậc `ai`) bị giữ ở mốc `hp` × máu tối đa; chạm mốc → dừng, chữ `line`, dựng lại sân (`buildWorld` giờ dựng vào 1 nhóm `G.world.root`, bỏ được), xếp đội ta theo `doi`, trùm về `trum`, thêm lính `linh`, đổi cách đánh trùm (`tt`: `quet`, `huc`…), rồi thoại `thoai`. Máu cả đoàn giữ nguyên. Đánh lại thì về sân đầu. Lưu ý: trùm vào thẳng đợt 1 thì ghi bậc trong `dot` (vd. `batu: 1`), không dùng `ra` ở đợt đầu (npc chưa có lúc đợt 1 sinh).
+- **Đổi đồ** (không tiền) `nguoi.doi: [{ can: { món: số }, ra: { món: số }, noi, lan, qm }]`: nói chuyện mà đủ đồ thì đổi luôn món đầu tiên đổi được; `lan` = số lần tối đa (đếm ở `xh_luu.doi`). Ở Bãi Gió: ông Năm (chè → cá khô), chị bán cá khô (chè → cá khô), Cô Út (xôi → bánh căn), bà bán cá (chè → cá tươi).
+- Nhân vật mới: HEROES `saulo`, `batu` (khách); TIERS `saulo`, `donvua`, `batu` (canVe), `canve`, `baove`. Đồ mới: `banh_can`, `gao_ben`, `anh_goc`, `ca_tuoi`.
+- Cờ mới: dieu_tra_sau_lo, tra_so_vua_ca, sau_lo_lo_mat, gap_duc, thang_ba_tu, ha_ba_tu, dong_ho_3_ngay, cs_don_dep, gap_tung, long_ke_chuyen, long_se_goi_bo, lua_trai, roi_bai_gio.
+- Chưa làm: đồng hồ 3 ngày trên màn hình, lưu game ở lửa trại, đổi chiêu trong Nhật ký, nhạc biển; chọn đường vào resort (cống thoát nước / cổng chính) – hiện luôn đi cổng chính như Long.
