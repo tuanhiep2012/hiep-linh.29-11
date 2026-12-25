@@ -14,6 +14,7 @@ export default {
 @vai khoa -7.6,-13.2 180
 @vai mai -4.8,-12.8 210
 @vai vy -8.8,-13.4 170
+@nhac buon
 @cam nha
 @sang 1
 @can apao 0.8

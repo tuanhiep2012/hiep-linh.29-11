@@ -50,7 +50,7 @@
 - [x] **Làng Bến Đò – phần giữa**: cảnh Hùng kéo cày + trận chuồng trâu (Hùng nhập đoàn, Khoa vào trận đứng sau hiện dấu !), Đại + mini-game lùa vịt (Đại nhập đoàn, tài đỡ đòn thay Phong), nhiệm vụ phụ Giữ quán qua đêm (Ba Sẹo, Bà Sáu làm chứng với anh Lành khi QM ≥ 60).
 - [x] **Làng Bến Đò – phần cuối**: trận bãi bồi 5 vs 25 (Tèo vào trận đợt cuối, đòn quét Đò Ngang), học chiêu Đò Ngang (đỡ 3 cú; học xong đá nặng giữa đám đông = quét 180°), cảnh ông Bảy (đồ nghề, bugi, săm), trận trùm Cai Lực 2 pha (gọi thêm lính, quăng bao xi măng), cảnh bờ sông (nắp ống kính, anh Lành, ảnh sổ chấm công – bằng chứng 1/4, Ba Sẹo trốn).
 - [x] **Kết Chặng 1**: 2.7 Đêm cắm trại bờ sông (lửa trại, hồi tưởng lớp 11 ảnh ngả vàng, chọn ngồi cạnh 1 người TT +2), CS phản diện 1 "Một cuộc gọi" (bộ cảnh văn phòng mới), CS Rời Làng Bến Đò (Xôi Bà Sáu ×5 – cả đoàn hồi 25%, Can xăng); trận Cai Lực: đá nặng đẩy hắn vào chồng bao xi măng → bao đổ đè.
-- [ ] Chưa làm ở Chặng 1: lưu game / hồi máu ở lửa trại (game đang tự lưu), Đổi chiêu trong Nhật ký.
+- [x] Chặng 1: lưu game (3 ô) + nghỉ ở lửa trại, Đổi chiêu trong Nhật ký (đợt âm thanh – ô lưu).
 - [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".
 - [ ] Hệ thống: Quý mến, bảng manh mối, sửa xe, đêm cắm trại, màn ra sân, chỉ số cuối trận.
 - [ ] Cắt cảnh: rời phố, đến làng, nhập đoàn ×4, phản diện 1, hồi tưởng 1 và 3, rời làng.
@@ -61,7 +61,7 @@
 - [x] Đường 2 (đèo, đẩy ba gác, xe tải vàng, mưa + mái lán, tiệm sửa xe chân đèo + gói đồ ông Bảy, đường lở dắt xe, trò chuyện theo người ngồi sau, đường bê tông V, CS Đến Bản Mây ngắn) – `?duong=duong-2`.
 - [x] Bản đồ Bản Mây phần đầu (`?pho=ban-may`): chân đèo, ruộng bậc thang, nhà sàn, thác, điểm trường, đồi đông; đua đèo + tay đôi Sấm, gặp Mai, Bảo + học Thác Đổ, Vy + tìm 6 đứa trẻ, Vy/Mai nhập đoàn.
 - [x] Bản Mây phần sau: chợ phiên (Lý Bạ, hỏi 4 người, Sơn + chị Ban, trận, dựng sạp), phụ: vắc-xin lên Bản Cao (anh Seo, khúc cua); A Páo + Bà Mế + nhà Lý Bạ (A Páo nhập đoàn, tài nhảy đè); giữ cầu treo (đêm, 4 đợt, Bản Cao/Sấm tới theo cờ); kho chè – Hắc Sa 2 pha; rượt xe tải đổ đèo (thấy Tùng); chị Ban trả sổ đỏ; CS Đổ oan; đêm đồi chè; rời Bản Mây.
-- [ ] Chưa làm: đồng hồ 40 phút thùng vắc-xin, đẩy địch vào cáp cầu, Song Phi Dốc (chiêu đôi A Páo), lưu game ở lửa trại.
+- [x] Đồng hồ 40 phút thùng vắc-xin, đẩy địch vào cáp cầu, Song Phi Dốc (chiêu đôi A Páo), lưu game ở lửa trại.
 - [ ] Đua đèo + tay đôi Sấm; Mai (mở nhật ký ảnh), A Páo, Vy; Bảo dạy chiêu; chị Ban.
 - [ ] Trận: chợ phiên, giữ cầu treo qua đêm, kho chè + Hắc Sa, rượt xe tải đổ đèo.
 - [ ] Cắt cảnh: đến núi, nhập đoàn ×3, phản diện 2, đêm đồi chè (Mai), rời núi.
@@ -91,7 +91,7 @@
 
 ## GĐ 7 – Đánh bóng & phát hành
 - [ ] Cân bằng độ khó, quy mô trận theo độ đông (tối đa 100); thua là đánh lại.
-- [ ] Hiệu năng điện thoại (mặc định đồ hoạ Thấp), điều khiển cảm ứng.
+- [x] Hiệu năng điện thoại (mặc định đồ hoạ Thấp, tự hạ độ phân giải, lái xe chia ô), điều khiển cảm ứng.
 - [~] Nhật ký ảnh (phím J / nút 📔 / menu): 4 ảnh vùng + ảnh nhập học, ảnh thu nhỏ thật, ghi ai còn thiếu và cách gọi về *(xong)*; chơi tự do sau HẾT + "Chụp lại ảnh vùng" *(xong)*; nhiệm vụ phụ Cụ Đồ say nắng (cõng), Ai đốt rơm?, Thuốc cho bà Chín *(xong)*; bot chơi trọn game `test/tron-game.cjs` *(xong)*. Còn: nhạc, tiếng động, ảnh chiêu Khoảnh Khắc vào nhật ký.
 - [ ] Bot test chơi trọn game, sửa lỗi kẹt.
 - [ ] Bản phát hành chính thức trên artifact.

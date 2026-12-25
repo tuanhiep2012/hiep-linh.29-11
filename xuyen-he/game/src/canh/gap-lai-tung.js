@@ -22,6 +22,7 @@ export default {
 @vai mai -0.6,1.4 180
 @vai dai -1.2,3 160
 @lam dai ngoi
+@nhac vui
 @cam xe
 @sang 1.2
 @chu CHIỀU TỐI · ĐẦU HẺM KHU TRỌ

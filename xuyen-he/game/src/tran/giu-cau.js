@@ -4,13 +4,14 @@
 export default {
   ten: 'Giữ cầu treo',
   phu: 'Đêm ở Bản Mây · đầu cầu tây',
-  moTa: 'Bọn Hắc Sa định <b>cắt cầu treo</b> trong đêm. Giữ <b>đầu cầu tây</b> qua 4 đợt đến sáng, Già Lù gõ mõ. Địch dồn qua cầu từ bờ đông – chặn chúng ngay đầu cầu.',
+  moTa: 'Bọn Hắc Sa định <b>cắt cầu treo</b> trong đêm. Giữ <b>đầu cầu tây</b> qua 4 đợt đến sáng, Già Lù gõ mõ. Địch dồn qua cầu từ bờ đông – chặn chúng ngay đầu cầu. Đánh tên đứng trên cầu dạt vào <b>dây cáp</b> thì nó mất thăng bằng, ngã lâu.',
   san: { w: 34, d: 18, nen: 'co', troi: 'dem', tuong: 'da', moDong: true },
   vat: [['cau', 5, 0], ['vuc', 11.2, 5.2], ['vuc', 11.2, -5.2], ['da', 2, -6.4], ['da', 1.5, 6.6, 1], ['thong', -12, -6.5], ['thong', -14.5, 6], ['thong', -4, -7.4], ['thung_go', -9, 4.6]],
   doi: [['phong', -2, 0], ['khai', -3.4, 2.2], ['hung', -3, -2.2], ['dai', -1.4, -3.6], ['khoa', -9.6, .6]],
   doiCo: [['vy', 'vy_nhap_doan', -6, 3], ['mai', 'mai_nhap_doan', -6.4, -2.6], ['apao', 'apao_nhap_doan', -4.6, 4.2]],
   dem: 'khai',
   cong: [[16.5, 0], [16.5, -.9], [16.5, .9], [16.5, -1.4], [16.5, 1.4]],
+  cau: { x0: 5.4, x1: 29, z: 0, r: 1.45 },   // mặt cầu: đánh địch dạt vào dây cáp → VÀO CÁP! (ngã 2,4 giây)
   dot: [
     { linh: 8, line: 'Đợt 1/4 · tay chân Hắc Sa', noi: ['dich', 'Cầu này đêm nay xuống suối!'] },
     { chon: [

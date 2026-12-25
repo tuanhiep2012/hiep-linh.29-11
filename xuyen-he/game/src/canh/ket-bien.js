@@ -17,6 +17,7 @@ ${hang(5.6, 3.4, 180,
 @vai duc 8.4,3.8 180
 ?sua_thuyen @vai ongnam 2,6 180
 ?!sua_thuyen @vai ongnam -0.6,5.6 160
+@nhac ket
 @cam xa
 @sang 1.2
 @chu BÃI GIÓ

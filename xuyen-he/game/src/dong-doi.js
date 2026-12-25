@@ -265,6 +265,13 @@ export const COMBO = {
     if (e) { const f = e.fwd(); P.pos.set(e.pos.x - f.x * 1.1, 0, e.pos.z - f.z * 1.1); P.faceTo(e); e.set('hit'); e.t = -.6; }
     P.crit = Math.max(P.crit || 0, 2); m.set('cheer'); G.pop(P, 'GIAO HÀNG NHANH!', 'crit');
   },
+  songphi(P, m, G) {      // A Páo – Song Phi Dốc: hai người bật nhảy, đá từ trên cao xuống giữa đám địch đông nhất trong 7 m
+    const en = G.fighters.filter((o) => o.side === 'dich' && o.up && o.dist(P) < 7);
+    const e = en.sort((a, b) => en.filter((o) => o.dist(b) < 2.2).length - en.filter((o) => o.dist(a) < 2.2).length)[0];
+    const toi = e ? e.pos.clone() : P.pos.clone().addScaledVector(P.fwd(), 3.5);
+    for (const [o, l] of [[P, -.5], [m, .5]]) { o.faceTo?.({ pos: toi }); const f = o.fwd(); o.bayTu = o.pos.clone(); o.bayToi = toi.clone().add({ x: -f.z * l - f.x * .6, y: 0, z: f.x * l - f.z * .6 }); o.invul = 1; o.set('bay'); o.songPhi = o === P; }
+    G.pop(m, 'SONG PHI DỐC!', 'crit'); G.sfx('nộ');
+  },
   gioloc(P, m, G) {       // cả đoàn tăng tốc 8 giây
     G.gioT = 8; for (const o of [P, ...G.mates]) if (o.hp > 0) o.tocMul = 1.5;
     m.set('cheer'); G.pop(P, 'GIÓ LỐC', 'crit');

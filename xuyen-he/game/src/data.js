@@ -89,6 +89,7 @@ export const HEROES = {
     look: { h: .82, w: .8, skin: '#c98f5a', hair: '#141218', hs: 'short', top: '#2a2a3a', topT: 'ao', pants: '#2a2a3a', shoes: '#5a5048', acc: ['band:#c8382a'], layer: [] },
     lines: { ra: 'Em nhảy trước nhé!', cuu: 'Anh ơi đứng dậy!', guc: 'Dê ơi…', ha: 'Như đuổi dê!' },
     ai: { vitri: 'ngoai', chon: 'gan', ne: .7, nhip: [.45, .25], tai: 'de' },
+    combo: { id: 'songphi', n: 'SONG PHI DỐC', d: 'Cùng A Páo bật nhảy đá từ trên cao xuống giữa đám địch đông nhất: hạ gục cả vòng.' },
   },
   minh: {
     n: 'Minh', nick: 'Máy Tính', st: [100, 7, 9, 7], face: '#2a3a5a',

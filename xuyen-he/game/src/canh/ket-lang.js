@@ -14,6 +14,7 @@ ${hang(-12.8, -1.8, 0,
     ['basau', 'phong', 'tung', 'khai', 'mai'],
     ['teo', 'trai1', 'trai2', 'ongbay', 'hung', 'khoa', 'dai', '?cuu_cu_do cudo', '?cuu_cu_do man', '?qm>=40 hoa'],
     ['apao', 'vy', 'minh', 'hai', 'long', 'trang', 'quan', '?qm>=240 xom1', '?qm>=240 xom2', '?qm>=240 xom3'])}
+@nhac ket
 @cam xa
 @sang 1.4
 @chu CHUYẾN XE CUỐI HÈ

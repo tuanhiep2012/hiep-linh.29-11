@@ -31,6 +31,9 @@ const KIEU = {
   dem: { bpm: 96, goc: 55, giai: [0, 3, 5, 6, 7, 10], vong: [0, 0, 5, 4], dan: 'phim', trong: 'nhe', nen: 'hiss', vol: .45 },  // đêm phố / toà nhà: căng
   tran: { bpm: 132, goc: 52, giai: [0, 3, 5, 7, 10], vong: [0, 0, 3, 4], dan: 'xe', trong: 'manh', nen: null, vol: .42 },    // trận
   trum: { bpm: 148, goc: 50, giai: [0, 1, 3, 5, 7, 8], vong: [0, 1, 0, 5], dan: 'xe', trong: 'manh', nen: null, vol: .42 },  // trùm
+  buon: { bpm: 60, goc: 57, giai: [0, 2, 3, 7, 8], vong: [0, 4, 3, 1], dan: 'pad', trong: null, nen: null, vol: .5 },       // buồn: hồi tưởng, chia tay
+  vui: { bpm: 108, goc: 62, giai: [0, 2, 4, 7, 9], vong: [0, 3, 4, 0], dan: 'gay', trong: 'nhe', nen: null, vol: .45 },      // vui: đoàn tụ, đùa
+  cang: { bpm: 88, goc: 50, giai: [0, 1, 3, 6, 7], vong: [0, 0, 1, 0], dan: 'pad', trong: 'trong', nen: null, vol: .45 },    // căng: đối đầu, phản diện
   ket: { bpm: 72, goc: 60, giai: [0, 2, 4, 7, 9], vong: [0, 3, 5, 4], dan: 'phim', trong: null, nen: null, vol: .5 },          // đoạn kết
 };
 export const NHAC_BO = { hem_pho: 'pho', lang_ben_do: 'lang', ban_may: 'ban', bai_gio: 'bien', toa_nha: 'dem', toa_khang: 'dem', van_phong: 'dem', cong_truong: 'ket' };

@@ -75,10 +75,14 @@ export class Fighter {
       if (this.state === 'thrown' && this.y <= 0 && this.t > .15) G.land(this, 1);
     } else if (s === 'spin') { this.face += dt * 18; G.spinTick(this, dt); if (this.t > 1.2) { this.set('idle'); } }
     else if (s === 'charge') { this.vel.copy(this.chargeDir).multiplyScalar(12); G.chargeTick(this); if (this.t > .55) { this.set('idle'); this.vel.set(0, 0, 0); } }
+    else if (s === 'bay') {   // Song Phi Dốc: bay theo đường cong từ bayTu tới bayToi trong 0,6 giây rồi đáp xuống
+      const k = Math.min(1, this.t / .6); this.pos.lerpVectors(this.bayTu, this.bayToi, k); this.y = Math.sin(k * Math.PI) * 1.9; this.vel.set(0, 0, 0);
+      if (k >= 1) { this.y = 0; this.set('idle'); G.bayDap?.(this); }
+    }
     else if (s === 'cheer' && this.t > .8) this.set('idle');
 
     // đẩy lùi + va vào vật cứng
-    if (!['dodge', 'charge', 'grabbed'].includes(s)) { const k = Math.exp(-dt * (s === 'thrown' ? .5 : 7)); this.vel.multiplyScalar(k); }
+    if (!['dodge', 'charge', 'grabbed', 'bay'].includes(s)) { const k = Math.exp(-dt * (s === 'thrown' ? .5 : 7)); this.vel.multiplyScalar(k); }
     if (this.vel.lengthSq() > 1e-4 || this.speed) {
       this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
       G.collideSolids(this);
@@ -128,6 +132,7 @@ export class Fighter {
     if (s === 'grabbed') Object.assign(P, { bx: -.25, a0: [-.2, 0, -.4], a1: [-.2, 0, .4], a0l: -.3, a1l: -.3, py: .08 });
     if (s === 'thrown') Object.assign(P, { prx: -1.2 - this.t * 4, py: this.y + .2 });
     if (s === 'spin') Object.assign(P, { a0: [0, 0, -1.45], a1: [0, 0, 1.45], a0l: -.2, a1l: -.2, l0: -.4, l1: .4, bx: 0 });
+    if (s === 'bay') Object.assign(P, { bx: -.3, a0: [-1.2, 0, -.4], a1: [-1.2, 0, .4], a0l: -.6, a1l: -.6, l0: -1.5, l0k: .1, l1: .9, l1k: 1.6 });
     if (s === 'charge') Object.assign(P, { bx: .55, a0: [-.9, 0, -.2], a1: [-.4, 0, .5], a0l: -2.2, a1l: -1.8, l0: -1.0, l0k: .6, l1: .8, l1k: 1.0 });
     if (s === 'cheer') Object.assign(P, { a1: [-2.9, 0, .2], a1l: -.2, bx: -.05 });
     if (this.grabHold) Object.assign(P, { a0: [-1.4, 0, .2], a1: [-1.4, 0, -.2], a0l: -.5, a1l: -.5 });

@@ -1,5 +1,5 @@
 /* 3.4 Nhiệm vụ phụ – lên tới Bản Cao (THOAI.md). Dùng góc nhà sàn phía bắc bộ cảnh ban_may, trời sương.
-   Cờ vac_xin_ban_cao (ở 3.6 ba thanh niên Bản Cao xuống giữ cầu cùng đoàn), QM +10; mở trạm y tế. */
+   Đồng hồ thùng đá 40 phút (L.vx, cờ vx_kip nếu tới kịp – đặt ở walk.js). Kịp: cờ vac_xin_ban_cao (ở 3.6 ba thanh niên Bản Cao xuống giữ cầu cùng đoàn), QM +10; mở trạm y tế. */
 const BAN = (o) => ({ h: 1.0, w: 1.0, skin: '#c98f5a', hair: '#141218', hs: 'bun', top: '#2a2a3a', topT: 'ao', pants: '#2a2a3a', shoes: '#5a5048', acc: ['towel:#c8382a'], layer: [], ...o });
 export default {
   ten: 'Bản Cao',
@@ -27,9 +27,11 @@ export default {
 @vai seo -3,-11 230
 @di seo -6.8,-14.6 1.6
 @can seo 0.8
-> **Anh Seo** *(thở dốc)*: Kịp. Còn mười hai phút lạnh.
-> **Anh Seo:** Từ giờ đứa nào trong đoàn bị đánh thì về trạm anh. Không mất gì. Mất một cái là phải kể anh nghe đánh ai.
-@co vac_xin_ban_cao qm=10
+?vx_kip > **Anh Seo** *(thở dốc)*: Kịp. Còn {vx_phut} phút lạnh.
+?vx_kip > **Anh Seo:** Từ giờ đứa nào trong đoàn bị đánh thì về trạm anh. Không mất gì. Mất một cái là phải kể anh nghe đánh ai.
+?vx_kip @co vac_xin_ban_cao qm=10
+?!vx_kip > **Anh Seo** *(mở thùng, im lặng)*: …Hỏng rồi. Không sao. Tuần sau anh xin đợt khác. Cảm ơn mấy đứa đã lên.
+?!vx_kip @co vac_xin_hong qm=3
 @chu MỞ TRẠM Y TẾ BẢN MÂY
 @cho 1.8
 @chu

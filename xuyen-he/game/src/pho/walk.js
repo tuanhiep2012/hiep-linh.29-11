@@ -2,12 +2,14 @@
    Dữ liệu: src/pho/<khoá>.js (dat, chan, diem, vat, phu, nguoi, qua, xe). Máy quay giống trận đánh (trên cao chéo sau lưng).
    Nhà che giữa máy và Phong tự ẩn. Tiến độ: xh_luu.pho (src/luu.js). */
 import * as THREE from 'three';
+import { taoRenderer, tuHa } from '../do-hoa.js';
 import { Actor, loadChars, dialogUI } from '../canh/play.js';
 import { BO, TROI } from '../canh/bo-canh.js';
 import { buildProp } from '../render/props.js';
 import { danLook } from '../data.js';
 import { makeTouch } from '../ui.js';
-import { docLuu, ghiLuu, DO, themDo, troiBuoi, hienDongHo, luuBan, docBan, CHIEU, coChieu } from '../luu.js';
+import { docLuu, ghiLuu, DO, themDo, troiBuoi, hienDongHo, luuBan, docBan, oDang } from '../luu.js';
+import { veChieu } from '../chieu-ui.js';
 import { HEROES } from '../data.js';
 import { moNhatKy } from '../nhat-ky.js';
 import { nhac, NHAC_BO, khiBam, nutAm, buoc } from '../am-thanh.js';
@@ -17,8 +19,7 @@ const el = (tag, id, css, parent = document.body) => { const e = document.create
 
 export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   document.body.classList.add('pho', 'dang-choi');
-  const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  const canvas = $('c'), renderer = taoRenderer(canvas), doKhung = tuHa(renderer);   // mức đồ hoạ chung + tự hạ độ phân giải (src/do-hoa.js)
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
   const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
   addEventListener('resize', resize); resize();
@@ -27,6 +28,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   // tiến độ
   const L = docLuu(), xong = new Set(L.pho || []);
+  if (!auto && L.ban !== khoa) { L.ban = khoa; ghiLuu(L); }   // nhớ vùng đang đi để menu "Chơi tiếp" mở đúng chỗ
   // chơi tự do (sau HẾT – cờ het_game): mạch chính coi như xong hết, còn điểm phụ chưa làm; thêm điểm "Chụp lại ảnh vùng" (data.anh = [cảnh, x, z])
   const TUDO = !!L.co?.het_game;
   if (TUDO) { for (const d of data.diem) if (!d.phu) xong.add(d.id); if (data.anh && !data.diem.some((d) => d.id === 'chup-lai')) data.diem.push({ id: 'chup-lai', phu: 1, ten: 'Chụp lại ảnh vùng', o: 'cả đoàn đứng chờ', x: data.anh[1], z: data.anh[2], mo: `canh=${data.anh[0]}&mot=1` }); }
@@ -68,7 +70,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const TRON = data.tron && coDiem(data.tron.khi) && !coDiem(data.tron.diem) && (!auto || /[?&]len=1/.test(location.search)) ? data.tron : null;
   // cõng người (diem.cong = { ai, dung }): điểm phụ đang mở có cong → người đó trên lưng Phong tới khi vào điểm; chạy làm thanh "sức" tụt, về 0 thì phải dừng cho uống nước
   const CONG = data.diem.find((d) => d.cong && moPhu(d) && !xong.has(d.id)) || null; let congSuc = 100, congDung = 0, congEl = null;
-  let buocT = 0; if (!auto) { nutAm(); khiBam(() => nhac(data.nhac || NHAC_BO[data.bo] || 'pho')); }
+  let buocT = 0; if (!auto) { nutAm(document.body, 'position:fixed;left:10px;top:84px;z-index:45'); khiBam(() => nhac(data.nhac || NHAC_BO[data.bo] || 'pho')); }
   let congA = null; if (CONG) { congA = new Actor(CONG.cong.ai, byId[CONG.cong.ai], scene); P.root.add(congA.root); congA.root.position.set(0, .42, -.3); congA.pose = 'ngoi';
     congEl = document.createElement('div'); congEl.style.cssText = 'position:fixed;left:50%;top:40px;transform:translateX(-50%);width:200px;height:12px;border-radius:6px;background:#141218cc;z-index:30;overflow:hidden;pointer-events:none'; congEl.innerHTML = '<div style="height:100%;width:100%"></div>'; document.body.appendChild(congEl);
     const t = document.createElement('div'); t.style.cssText = 'position:fixed;left:50%;top:22px;transform:translateX(-50%);color:#fff;font:700 13px system-ui;z-index:30;text-shadow:0 1px 3px #000;pointer-events:none'; t.textContent = '🧓 ' + (byId[CONG.cong.ai]?.n || '') + ' – đi chậm (đừng chạy)'; document.body.appendChild(t); }
@@ -182,7 +184,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   function veMo() { const d = DO[tuiChon]; tuiMo.style.display = d ? '' : 'none'; if (d) tuiMo.innerHTML = `<b>${d.icon} ${d.ten}</b><br>${d.mo}`; }
   addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) tuiEl.classList.toggle('dong'), tuiChon = null, veMo(); });
   addEventListener('keydown', (e) => { if (e.code === 'KeyJ' && !e.repeat) moNhatKy(); });
-  { const b = el('button', 'phoNk', '📔'); b.title = 'Nhật ký (J)'; b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff'; b.onclick = () => moNhatKy(); document.body.appendChild(b); }
+  { const b = el('button', 'phoNk'); b.textContent = '📔'; b.title = 'Nhật ký (J)'; b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff'; b.onclick = () => moNhatKy(); document.body.appendChild(b); }
   const menu = el('div', 'phoMenu', ''); menu.className = 'panel hide';
   menu.innerHTML = `<h2>${data.ten}</h2><p class="ln">Đã xong ${xong.size}/${data.diem.length} việc</p><button class="big" id="phoTiep">Đi tiếp</button><button id="phoVe">Về menu</button><button id="phoXoa">Chơi lại phần phố (xoá tiến độ)</button>`;
   const pause = () => menu.classList.toggle('hide');
@@ -248,6 +250,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (g.loai === 'diem' && !g.o.viec && g.o.mo.startsWith('pho=')) {   // điểm sang bản đồ đi bộ khác (vd. đột nhập văn phòng): ghi xong luôn rồi chuyển
       st.di = g.o.mo; if (auto) return; L.pho = [...new Set([...(L.pho || []), g.o.id])]; if (g.o.buoi && L.co?.dong_ho_3_ngay) troiBuoi(L, g.o.buoi, g.o.id); ghiLuu(L); location.search = '?' + g.o.mo; return;
     }
+    if (g.loai === 'diem' && DH && g.o.id === DH.xong) { const l = docLuu(); l.co ??= {}; if (dhCon !== null) l[DH.khoa] = dhCon; if ((l[DH.khoa] ?? DH.phut) > 0) l.co[DH.kip] = 1; else delete l.co[DH.kip]; ghiLuu(l); }
     if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}${g.o.buoi ? '&buoi=' + g.o.buoi : ''}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
     if (g.loai === 'diem' && g.o !== vd) {   // nhận việc khác (điểm phụ ↔ điểm chính) khi chưa nhận việc nào
@@ -296,7 +299,10 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const tick = (now) => {
     requestAnimationFrame(tick);
     const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (!auto) doKhung(now);
+
     const p = P.root.position;
+    dhPhu(dt);
     // đi
     const [dx, dz] = noiDang || lenDong > 0 || !menu.classList.contains('hide') ? [0, 0] : dir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
     if (dx || dz) {
@@ -461,21 +467,29 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   /* ---- căn cứ (data.canCu = [{ x, z, ten, khi }]): lưu / tải bản lưu, hồi sức cả đoàn, đổi chiêu của Phong, chiêu đôi ưu tiên ---- */
   const ccEl = el('div', 'phoCanCu', ''); ccEl.className = 'panel hide';
   function moCanCu(o) {
-    const L2 = docLuu(), ban = docBan(), hoc = Object.entries(CHIEU).filter(([, c]) => L2.co?.[c.co]);
-    const doi = Object.entries(HEROES).filter(([k, h]) => h.combo && (k === 'khai' || k === 'khoa' || L2.co?.[k + '_nhap_doan']));
-    ccEl.innerHTML = `<h2>🔥 ${o.ten}</h2><p class="ln">Cả đoàn ngồi nghỉ – máu hồi đầy cho trận sau.</p>
-      <button class="big" id="ccLuu">Lưu game</button><button id="ccTai" ${ban ? '' : 'disabled'}>Tải bản lưu${ban ? ' (' + new Date(ban.t).toLocaleString('vi-VN') + ')' : ''}</button>
-      <h3 style="margin:10px 0 4px">Chiêu của Phong</h3>${hoc.length ? hoc.map(([k, c]) => `<label style="display:block;margin:3px 0"><input type="checkbox" data-ch="${k}" ${coChieu(k, L2) ? 'checked' : ''}> <b>${c.ten}</b> – ${c.mo}</label>`).join('') : '<i>Chưa học chiêu nào.</i>'}
-      <h3 style="margin:10px 0 4px">Chiêu đôi ưu tiên (U)</h3><select id="ccUu"><option value="">Người gần nhất</option>${doi.map(([k, h]) => `<option value="${k}" ${L2.uuTien === k ? 'selected' : ''}>${h.n} – ${h.combo.n}</option>`).join('')}</select>
+    const L2 = docLuu(), ban = docBan(); L2.nghi = 1; ghiLuu(L2);   // nghỉ ở căn cứ: trận kế tiếp vào với sẵn 40 nộ (main.js)
+    ccEl.innerHTML = `<h2>🔥 ${o.ten}</h2><p class="ln">Cả đoàn ngồi nghỉ, ăn, băng bó – trận sau vào đầy máu, sẵn <b>40 nộ</b>. Đang chơi <b>ô lưu ${oDang()}</b>.</p>
+      <button class="big" id="ccLuu">Lưu game (ô ${oDang()})</button><button id="ccTai" ${ban ? '' : 'disabled'}>Tải bản lưu${ban ? ' (' + new Date(ban.t).toLocaleString('vi-VN') + (ban.noi ? ' · ' + ban.noi : '') + ')' : ''}</button>
+      <div id="ccChieu"></div>
       <p><button class="big" id="ccDong">Đứng dậy</button></p>`;
+    veChieu($('ccChieu'), 'inherit');
     ccEl.classList.remove('hide'); noiDang = true; st.canCu = (st.canCu || 0) + 1;
-    $('ccLuu').onclick = () => { luuBan(); bao('Đã lưu game ở ' + o.ten); ccEl.classList.add('hide'); noiDang = false; };
+    $('ccLuu').onclick = () => { luuBan(o.ten); bao('Đã lưu game ở ' + o.ten + ' · ô ' + oDang()); ccEl.classList.add('hide'); noiDang = false; };
     $('ccTai').onclick = () => { const b = docBan(); if (b) { ghiLuu(b.L); location.reload(); } };
-    for (const c of ccEl.querySelectorAll('[data-ch]')) c.onchange = () => { const l = docLuu(); l.tat ??= {}; if (c.checked) delete l.tat[c.dataset.ch]; else l.tat[c.dataset.ch] = 1; ghiLuu(l); };
-    $('ccUu').onchange = (e) => { const l = docLuu(); if (e.target.value) l.uuTien = e.target.value; else delete l.uuTien; ghiLuu(l); };
     $('ccDong').onclick = () => { ccEl.classList.add('hide'); noiDang = false; };
   }
   hienDongHo();
+  /* ---- đồng hồ việc phụ (data.dongHoPhu = { co, xong, phut, giay, ten, khoa, kip }): từ lúc có cờ `co` đến khi điểm `xong` được vào; mỗi `giay` giây thật = 1 phút.
+     Còn phút khi vào điểm `xong` → cờ `kip`. Lưu số phút còn ở L[khoa] (trận cũng trừ tiếp: T.thung). ---- */
+  const DH = data.dongHoPhu; let dhEl = null, dhLuu = 0, dhCon = null;
+  function dhPhu(dt) {
+    if (!DH || noiDang) return;
+    if (dhCon === null) { const L2 = docLuu(); if (!L2.co?.[DH.co] || xong.has(DH.xong)) { if (dhEl) dhEl.style.display = 'none'; return; } dhCon = L2[DH.khoa] ?? DH.phut; }
+    dhCon = Math.max(0, dhCon - dt / DH.giay);
+    if (!dhEl) { dhEl = el('div', 'phoDhPhu', '', hud); dhEl.style.cssText = 'position:fixed;top:40px;left:50%;transform:translateX(-50%);z-index:30;padding:4px 12px;border-radius:14px;background:#141218cc;font:700 14px system-ui;pointer-events:none'; }
+    const con = Math.ceil(dhCon); dhEl.style.display = ''; dhEl.textContent = con > 0 ? `${DH.ten}: còn ${con} phút` : `${DH.ten}: đã hết lạnh`; dhEl.style.color = con > 10 ? '#9fd8ff' : '#ff7a5a';
+    if ((dhLuu += dt) > 1) { dhLuu = 0; const l = docLuu(); if (!l.co?.[DH.co] || xong.has(DH.xong)) { dhCon = null; return; } l[DH.khoa] = dhCon; ghiLuu(l); }
+  }
   function bao(t) { const b = $('phoBao') || el('div', 'phoBao', '', hud); b.textContent = t; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
   if (next && !xong.size) bao('WASD / cần trái: đi · E: nói chuyện, vào điểm sáng');
 }

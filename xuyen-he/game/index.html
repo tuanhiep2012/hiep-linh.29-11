@@ -44,6 +44,8 @@
   </table>
   <div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div>
   <button id="go" class="big">VÀO TRẬN</button>
+  <button id="toO" class="big">💾 Ô LƯU</button>
+  <div id="oLuu" class="hide" style="display:grid;gap:8px;margin:6px 0"></div>
   <button id="toPho" class="big" onclick="location.search='pho=khu-tro'">🚶 PHỐ KHU TRỌ (đi bộ, theo cốt truyện)</button>
   <button id="toLang" onclick="location.search='pho=ben-do'">🌾 LÀNG BẾN ĐÒ (đi bộ – vào thẳng chặng 1)</button>
   <button id="toBan" onclick="location.search='pho=ban-may'">⛰️ BẢN MÂY (đi bộ – vào thẳng chặng 2)</button>
@@ -76,5 +78,21 @@
 <div id="canhStart" class="panel hide"><h2>🎬 <span id="cName"></span></h2><p>Cắt cảnh camera động. Bấm / Space / J để qua câu thoại.</p><button id="canhGo" class="big">XEM</button></div>
 <div id="canhEnd" class="panel hide"><h2>Hết cảnh</h2><button id="canhReplay" class="big">Xem lại</button><button id="canhMenu">Về menu</button></div>
 <script type="module" src="src/boot.js"></script>
+<script type="module">
+  // 3 ô lưu (src/luu.js): chơi tiếp / chơi mới / xoá
+  import { O_SO, oDang, tomTat, chonO, xoaO } from './src/luu.js';
+  const box = document.getElementById('oLuu'), nut = document.getElementById('toO');
+  const ve = () => {
+    nut.textContent = `💾 Ô LƯU (đang chơi: ô ${oDang()})`;
+    box.innerHTML = Array.from({ length: O_SO }, (_, k) => { const i = k + 1, t = tomTat(i), d = i === oDang();
+      return `<div style="padding:8px 10px;border-radius:10px;background:${d ? '#3a2a1a' : '#1c1a20'};border:1px solid ${d ? '#ffcf4a' : '#3a3640'};text-align:left;font-size:14px">
+        <b>Ô ${i}</b>${d ? ' · <span style="color:#ffcf4a">đang chơi</span>' : ''}<br>
+        ${t ? `${t.het ? '🏁 Đã xong game · ' : ''}${t.vung} · ${t.diem} điểm · Quý mến ${t.qm} · ${t.anh}/5 ảnh${t.tay ? `<br><span style="opacity:.7">Lưu tay: ${new Date(t.tay).toLocaleString('vi-VN')}${t.noi ? ' · ' + t.noi : ''}</span>` : ''}` : '<i style="opacity:.7">Trống</i>'}
+        <div class="row" style="margin-top:6px"><button data-choi="${i}">${t ? '▶ Chơi tiếp' : '✚ Chơi mới'}</button>${t ? `<button data-xoa="${i}">🗑 Xoá</button>` : ''}</div></div>`; }).join('');
+    for (const b of box.querySelectorAll('[data-choi]')) b.onclick = () => { const L = chonO(+b.dataset.choi); location.search = 'pho=' + (L.ban || 'khu-tro'); };
+    for (const b of box.querySelectorAll('[data-xoa]')) b.onclick = () => { if (confirm(`Xoá hẳn ô ${b.dataset.xoa}? Không lấy lại được.`)) { xoaO(+b.dataset.xoa); ve(); } };
+  };
+  nut.onclick = () => { box.classList.toggle('hide'); ve(); }; ve();
+</script>
 </body>
 </html>

@@ -15,6 +15,7 @@ ${hang(0, 38.6, 180,
     ['phong', 'khai', 'tung', 'mai', 'cohanh'],
     ['trang', 'sv1', 'sv2', 'quan', 'toan', 'khoa', 'hung', 'dai', '?giup_chi_nga nga', '?giup_chi_nga bachin'],
     ['apao', 'vy', 'minh', 'hai', 'long', '?tuan_ve_phe tuan', '?tuan_ve_phe cho1', '?gap_son cuongbd', '?gap_son khanh'])}
+@nhac ket
 @cam xa
 @sang 1.2
 @chu PHỐ BÁCH KHOA

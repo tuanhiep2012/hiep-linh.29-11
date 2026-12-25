@@ -1,4 +1,5 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
+import { mucQ, datQ, dprQ, tuHa } from './do-hoa.js';
 import { getAC, amOut, nhac, dungNhac, chuong, nutAm } from './am-thanh.js';
 import { nutVePho, tui, dungDo, docLuu, coChieu, ghiLuu as ghiLuu2 } from './luu.js';
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
@@ -14,7 +15,7 @@ import { buildWorld } from './world.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: mucQ() > 0, powerPreference: 'high-performance' });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, .1, 120);
@@ -29,8 +30,8 @@ Object.assign(G, { pop: ui.pop, banner: ui.banner });
 
 /* ---------- đồ hoạ ---------- */
 function setQ(q) {
-  G.q = q; const dpr = Math.min(devicePixelRatio || 1, 2);
-  renderer.setPixelRatio([Math.min(dpr, 1) * .75, Math.min(dpr, 1.5), dpr][q]);
+  G.q = q; datQ(q); renderer.xhQ = q;
+  renderer.setPixelRatio(dprQ(q));
   renderer.shadowMap.enabled = q === 2; G.world.sun.castShadow = q === 2;
   scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
   document.querySelectorAll('[data-q]').forEach((b) => b.classList.toggle('on', +b.dataset.q === q));
@@ -38,7 +39,7 @@ function setQ(q) {
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 document.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => setQ(+b.dataset.q)));
-setQ(matchMedia('(pointer:coarse)').matches ? 0 : 1);
+setQ(mucQ());
 
 /* ---------- âm thanh: tiếng đấm / đá tổng hợp ---------- */
 let AC = null;
@@ -444,7 +445,7 @@ function camTick(dt) {
 }
 
 /* ---------- vòng lặp ---------- */
-let last = performance.now(), fpsN = 0, fpsT = 0; G.fps = 0;
+let last = performance.now(), fpsN = 0, fpsT = 0; G.fps = 0; const doKhung = tuHa(renderer);
 // đo máy người chơi trong trận: FPS từng giây (thời gian thật, không bị kẹp dt), đông nhất, lệnh vẽ → bảng cuối trận
 const MUC = ['Thấp', 'Vừa', 'Cao'];
 let may = null;
@@ -469,7 +470,7 @@ function mayBang() {
 }
 function loop(now) {
   requestAnimationFrame(loop);
-if (!/[?&](canh|pho|duong|nhatky)=/.test(location.search)) nutAm();
+  if (!/[?&]auto=1/.test(location.search) && G.state === 'play') doKhung(now);
   let dt = Math.min(.05, (now - last) / 1000); last = now;
   fpsN++; fpsT += dt; if (fpsT > 1) { G.fps = fpsN / fpsT; fpsN = 0; fpsT = 0; }
   document.body.classList.toggle('dang-choi', G.state === 'play');   // nút cảm ứng chỉ hiện khi đang đánh, không đè menu
@@ -490,6 +491,7 @@ function step(dt) {
     G.time += dt;
     if (G.state === 'play') playerTick(G.phong, dt);
     if (G.slowDich > 0) G.slowDich -= dt;
+    if (T.thung && !/[?&]auto=1/.test(location.search)) thungTick(dt);
     if (G.gioT > 0 && (G.gioT -= dt) <= 0) for (const f of G.fighters) f.tocMul = 1;
     if (flashT > 0) { flashT -= dt; flash.intensity = Math.max(0, flashT / .25) * 60; } else flash.intensity = 0;
     document.body.classList.toggle('cham', G.slowDich > 0);
@@ -565,11 +567,22 @@ function step(dt) {
   }
 }
 
+/* ---------- thùng hàng cần giữ (T.thung = { x, z, khoa, tru, giay, ten }): phút còn lại lưu ở xh_luu[khoa]; địch đang ra đòn sát thùng → trừ `tru` phút ---------- */
+let thungT = 0, thungCd = 0, thungEl = null, thungCon;
+function thungTick(dt) {
+  const H = T.thung; if (thungCon === undefined) thungCon = docLuu()[H.khoa] ?? null; if (thungCon === null) return;   // chưa nhận thùng (mở trận thẳng) thì thôi
+  thungCon = Math.max(0, thungCon - dt / H.giay); thungCd -= dt;
+  if (thungCd <= 0) for (const f of G.fighters) if (f.side === 'dich' && f.up && f.state === 'atk' && f.atkPhase === 'act' && Math.hypot(f.pos.x - H.x, f.pos.z - H.z) < 1.2) { thungCon = Math.max(0, thungCon - H.tru); thungCd = 3; G.pop({ pos: { x: H.x, z: H.z }, rig: { top: 1.2 } }, `${H.ten} BỊ ĐÁ! −${H.tru} PHÚT`, 'big'); G.sfx('wall'); G.stats.thungBiDa = (G.stats.thungBiDa || 0) + 1; break; }
+  if (!thungEl) { thungEl = document.createElement('div'); thungEl.style.cssText = 'position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:20;padding:3px 12px;border-radius:12px;background:#141218cc;color:#9fd8ff;font:700 14px system-ui;pointer-events:none'; document.body.appendChild(thungEl); }
+  thungEl.textContent = `🧊 ${H.ten}: còn ${Math.ceil(thungCon)} phút lạnh`;
+  if ((thungT += dt) > 1) { thungT = 0; const L = docLuu(); L[H.khoa] = thungCon; ghiLuu2(L); }
+}
 /* ---------- vào trận / dừng ---------- */
 function start() {
   if (!AC) AC = getAC(); nhac(T.nhac || (T.pha || T.lua || T.dot?.some((d) => Object.keys(d).some((k) => TIERS[k]?.trum || ['caho', 'botot', 'kinhram'].includes(k))) ? 'trum' : 'tran'));
   ['menu', 'end', 'pause'].forEach((id) => $(id).classList.add('hide'));
-  reset(); mayMoi(); veBanh(); G.state = 'intro'; camT.copy(G.phong.pos);
+  reset(); mayMoi(); veBanh();
+  if (!/[?&]auto=1/.test(location.search)) { const Ln = docLuu(); if (Ln.nghi) { delete Ln.nghi; ghiLuu2(Ln); G.phong.no = Math.max(G.phong.no, 40); setTimeout(() => ui.banner('🔥 ĐÃ NGHỈ Ở CĂN CỨ · +40 NỘ', '#ffcf4a'), 1800); } }   // nghỉ ở căn cứ (walk.js) G.state = 'intro'; camT.copy(G.phong.pos);
   ui.intro([G.phong, ...G.mates, ...G.fighters.filter((f) => f.doiThu)].map((f) => { const H = HEROES[f.key]; return { n: H.n, nick: H.nick ? `"${H.nick}"` : '', line: H.lines.ra, focus: () => { camFocus.f = f; } }; }), async () => { camFocus.f = null; $('hud').classList.remove('hide'); if (T.dot.length) spawnWave(0); await thoai(T.thoai?.truoc); G.state = 'play'; G.stats.t0 = G.time; if (T.huongDan) { G.hd = {}; hdBuoc(0); } else ui.hd(null); });
 }
 function togglePause() {
@@ -584,6 +597,7 @@ $('restart2').addEventListener('click', start);
 $('resume').addEventListener('click', togglePause);
 if (matchMedia('(pointer:coarse)').matches || /[?&]touch/.test(location.search)) makeTouch(keys, togglePause);
 requestAnimationFrame(loop);
+if (!/[?&](canh|pho|duong|nhatky)=/.test(location.search)) nutAm();
 
 /* ---------- móc cho bot thử (GDD §17) ---------- */
 window.__xh = {

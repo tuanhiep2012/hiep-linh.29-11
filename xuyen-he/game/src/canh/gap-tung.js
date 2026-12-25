@@ -28,12 +28,14 @@ export default {
 > **Tùng:** Tao thấy chúng đóng dấu giả, chụp được mấy tấm thì bị phát hiện. Chạy ra tới bờ sông thì chỉ kịp nhắn mày một tin.
 > **Tùng:** Sau đó chúng giữ tao, chuyển lên núi, rồi ra đây.
 @toi 1
+@nhac cang
 @chu ĐÊM BỜ SÔNG
 @cho 1.6
 @chu
 *(Đêm ở Làng Bến Đò, 9 ngày trước. Tùng ôm máy ảnh chạy dọc bờ sông, đèn pin quét sau lưng. Tới cột mốc "BẾN ĐÒ", Tùng dừng, giơ điện thoại – ảnh mờ, rung. Gõ "Đừng ký gì hết". Gửi.)*
 *(Một bàn tay túm vai. Nắp ống kính dán chữ "T" rơi xuống cỏ.)*
 @sang 1
+@nhac buon
 @cam tung 1
 > **Tùng:** Ra đây chúng bảo tao trộm máy ảnh của công ty, rồi giao tao cho đồn. Máy của tao. Tao mua từ hồi lớp 11, nhịn ăn sáng ba tháng.
 > **Tùng:** Ba lô có hoá đơn bị chúng thu. Giờ nằm trong két văn phòng chúng trên phố. Cùng với hồ sơ gốc.

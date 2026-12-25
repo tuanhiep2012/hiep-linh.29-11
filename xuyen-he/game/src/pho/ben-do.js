@@ -7,6 +7,7 @@ export default {
   bo: 'lang_ben_do',
   troi: 'chieu',
   anh: ['ket-lang', -12.8, -3],   // chơi tự do: điểm "Chụp lại ảnh vùng" (cảnh, x, z)
+  canCu: [{ x: 20.6, z: 14, ten: 'Lửa trại bờ sông', khi: 'cam-trai' }],   // căn cứ: lưu game, nghỉ (40 nộ trận sau), đổi chiêu
   tram: [{ ten: 'Trạm y tế xã', x: 9.4, z: -3.6, ai: 'Cô Mận', noi: 'Lại sứt đầu à? Ngồi xuống.', khi: 'cu-do-tram' }],   // trạm y tế: bấm E nhận băng gạc
   phong: [-39, 0, 90],
   thuTuong: [-10, 0, 0, 1],   // bot: đi thẳng xuống ruộng phải bị chặn ở mép đường

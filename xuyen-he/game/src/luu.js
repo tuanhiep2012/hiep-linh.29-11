@@ -22,8 +22,28 @@ export function hienDongHo(cha) {   // ô đồng hồ góc trên (bản đồ, 
 }
 
 /* ---------- căn cứ (lửa trại, khu trọ): lưu / tải bản lưu, hồi sức, đổi chiêu ---------- */
-export function luuBan() { const L = docLuu(); try { localStorage.setItem('xh_luu_ban', JSON.stringify({ t: Date.now(), L })); } catch { /* */ } }
-export function docBan() { try { return JSON.parse(localStorage.getItem('xh_luu_ban')); } catch { return null; } }
+/* ---------- 3 ô lưu: localStorage 'xh_o1..3' = { tay: { t, L, noi } (lưu tay ở căn cứ), tu: { t, L } (cất khi đổi sang ô khác) }; 'xh_o' = ô đang chơi.
+   'xh_luu' luôn là bản đang chơi của ô hiện tại (game tự ghi liên tục). ---------- */
+export const O_SO = 3;
+const ls = globalThis.localStorage;
+export const oDang = () => Math.min(O_SO, Math.max(1, +(ls?.getItem('xh_o') || 1)));
+export function docO(i) { try { return JSON.parse(ls.getItem('xh_o' + i)) || null; } catch { return null; } }
+function ghiO(i, v) { try { ls.setItem('xh_o' + i, JSON.stringify(v)); } catch { /* đầy bộ nhớ */ } }
+try { if (ls && !ls.getItem('xh_o1') && ls.getItem('xh_luu_ban')) ghiO(1, { tay: JSON.parse(ls.getItem('xh_luu_ban')) }); } catch { /* bản lưu cũ hỏng */ }   // bản lưu 1 ô cũ → ô 1
+export function luuBan(noi = '') { const o = docO(oDang()) || {}; o.tay = { t: Date.now(), L: docLuu(), noi }; ghiO(oDang(), o); }
+export function docBan() { return docO(oDang())?.tay || null; }
+export function chonO(i) {   // đổi sang ô i: cất bản đang chơi vào ô cũ, nạp bản mới nhất của ô i (trống thì chơi mới)
+  const cu = oDang(); if (i !== cu) { const o = docO(cu) || {}; o.tu = { t: Date.now(), L: docLuu() }; ghiO(cu, o); }
+  ls.setItem('xh_o', i); const n = docO(i); if (i === cu) return docLuu();
+  const L = n?.tu && (!n.tay || n.tu.t >= n.tay.t) ? n.tu.L : n?.tay?.L || {}; ghiLuu(L); return L;
+}
+export function xoaO(i) { ls.removeItem('xh_o' + i); if (i === oDang()) ghiLuu({}); }
+const VUNG = { 'khu-tro': 'Phố khu trọ', 'ben-do': 'Làng Bến Đò', 'ban-may': 'Bản Mây', 'bai-gio': 'Bãi Gió', 'pho-dem': 'Phố đêm' };
+export function tomTat(i) {   // tóm tắt một ô cho menu
+  const o = docO(i), dang = i === oDang(), L = dang ? docLuu() : (o?.tu && (!o.tay || o.tu.t >= o.tay.t) ? o.tu.L : o?.tay?.L);
+  if (!L || !Object.keys(L).length) return null;
+  return { vung: VUNG[L.ban] || 'Phố khu trọ', ban: L.ban || 'khu-tro', diem: (L.pho || []).length, qm: L.qm || 0, het: !!L.co?.het_game, anh: Object.keys(L.anh || {}).length, tay: o?.tay?.t || 0, noi: o?.tay?.noi || '' };
+}
 // chiêu của Phong đã học (cờ) – tắt/bật ở căn cứ: L.tat = { do_ngang: 1 }; chiêu đôi ưu tiên: L.uuTien = khoá đồng đội
 export const CHIEU = { do_ngang: { ten: 'Đò Ngang', co: 'chieu_do_ngang', mo: 'Đòn nặng khi ≥ 2 địch quanh mình: quét ngang.' }, thac_do: { ten: 'Thác Đổ', co: 'chieu_thac_do', mo: 'Giữ K 0,8 giây rồi thả: đòn nặng phá đỡ.' } };
 export const coChieu = (k, L = docLuu()) => !!L.co?.[CHIEU[k].co] && !L.tat?.[k];

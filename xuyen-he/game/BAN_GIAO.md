@@ -258,3 +258,29 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - Trong trận phím H: ưu tiên băng gạc khi có bạn gục – kéo dậy hết + cả đoàn +40% máu. Có ở: Bến Đò (cô Mận, sau Cụ Đồ), khu trọ + phố đêm (chị Nga), Bãi Gió (chị Thơm, sau Dòng rút), Bản Mây (anh Seo).
 - **Ảnh Khoảnh Khắc** – chiêu đôi Mai chụp → lưu `xh_luu.anhKK` (12 tấm mới nhất) → mục "📸 Khoảnh Khắc" cuối Nhật ký.
 - **Đo độ khó** – `node test/can-bang.cjs [khoá…]`: bot đánh thật (`THAT=1`: không bất tử, không tự đầy nộ), 2 trận song song, in thắng/thua, % máu cả đoàn còn lại, số giây. `__xh.snap()` có thêm `ketThuc`, `hpDoan`.
+
+## Ô lưu, căn cứ, chiêu, cơ chế Bản Mây, nhạc cảnh, đồ hoạ điện thoại
+- **3 ô lưu** (`src/luu.js`): `xh_o1..3 = { tay: {t, L, noi}, tu: {t, L} }`, `xh_o` = ô đang chơi, `xh_luu` = bản đang chơi.
+  - `chonO(i)` cất bản đang chơi vào ô cũ (`tu`), nạp bản mới nhất của ô i (trống thì chơi mới). Còn có `xoaO(i)`, `tomTat(i)`.
+  - Menu: nút "💾 Ô LƯU" → Chơi tiếp (mở đúng vùng: `L.ban`, walk.js tự ghi) / Chơi mới / Xoá. Bản lưu 1 ô cũ (`xh_luu_ban`) tự chuyển vào ô 1.
+- **Căn cứ** (`data.canCu`): có ở cả 5 vùng – Lửa trại bờ sông (Bến Đò, sau cắm trại), Lửa trại đồi chè (Bản Mây), Ghế đá sân bóng (khu trọ), Lửa trại trên bãi (Bãi Gió), Sân khu trọ (phố đêm).
+  - E: lưu tay vào ô đang chơi, tải lại, **nghỉ** (`L.nghi` → trận kế tiếp vào sẵn 40 nộ), bảng chiêu.
+- **Bảng chiêu** `src/chieu-ui.js` – `veChieu(el)`: bật/tắt chiêu đã học (`L.tat`), chiêu đôi ưu tiên (`L.uuTien`); chiêu chưa học / bạn chưa nhập đoàn hiện mờ kèm chỗ học. Dùng ở căn cứ và nút "🥋 Chiêu" trong Nhật ký.
+- **Đồng hồ việc phụ** (bản đồ): `data.dongHoPhu = { co, xong, phut, giay, ten, khoa, kip }`.
+  - Bản Mây: thùng đá vắc-xin 40 phút (6 giây thật / phút) từ cờ `nhan_vac_xin` tới điểm `ban-cao`; còn phút → cờ `vx_kip`.
+  - Cảnh `ban-cao` rẽ nhánh `?vx_kip` / `?!vx_kip`, chỗ trống `{vx_phut}`.
+- **Thùng hàng trong trận**: `T.thung = { x, z, khoa, tru, giay, ten }` – trận vẫn trôi giờ; địch ra đòn sát thùng thì trừ `tru` phút (hồi 3 giây). Dùng ở `chan-duong`.
+- **Dây cáp cầu treo**: `T.cau = { x0, x1, z, r }` – địch (không phải trùm) trên mặt cầu bị phe ta đánh dạt ra mép hoặc đánh ngang → "VÀO CÁP!" ngã 2,4 giây, −6 máu (`G.stats.cap`). Dùng ở `giu-cau`.
+- **Song Phi Dốc** (chiêu đôi A Páo, `COMBO.songphi`): hai người bay (trạng thái `bay`, 0,6 giây, cao 1,9 m) tới đám địch đông nhất trong 7 m. Đáp xuống (`G.bayDap`): địch trong 2,2 m ngã, không đỡ được.
+- **`@nhac <kiểu>`** trong kịch bản cảnh: đổi nhạc (`buon`, `vui`, `cang` + các kiểu vùng); `@nhac vung` về nhạc vùng; `@nhac tat` tắt dần. Đã gắn vào các cảnh rời vùng, đối đầu, hồi tưởng, đoàn tụ, đoạn kết.
+- **Đồ hoạ** `src/do-hoa.js`:
+  - Mức chung cho cả 4 chế độ (`xh_q`); máy cảm ứng mặc định Thấp (không khử răng cưa).
+  - `tuHa(renderer)`: dưới 28 khung/giây thì hạ độ phân giải (tới 0,5), máy khoẻ thì nâng lại dần.
+- **Lái xe**: cảnh ven đường chia ô 100 m (khung bao riêng, bỏ ô ngoài tầm nhìn và ô quá sương).
+  - Mức Thấp: sương gần lại 25%, món dày bớt một nửa.
+  - Đường 1 (giả lập điện thoại, CPU chậm 4 lần): từ 5 lên 13–19 khung/giây; tam giác mỗi khung từ 1,7 triệu xuống khoảng 0,2 triệu.
+- Sửa thêm:
+  - Màn lái xe trên điện thoại không hiện cần lái (thiếu `dang-choi`) và bị sập vì thừa nút.
+  - Nút 🔊 bị tạo lại mỗi khung trong trận.
+  - Nút 📔 trên bản đồ không có chữ.
+  - Nhãn góc máy lái xe thành nút chạm.

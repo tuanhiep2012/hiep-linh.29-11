@@ -2,6 +2,7 @@
    trò chuyện trên xe, trạm dừng đổi người ngồi sau. Dữ liệu quãng: src/duong/<khoá>.js. */
 import { nutVePho, docLuu, ghiLuu, themDo, hienDongHo } from '../luu.js';
 import * as THREE from 'three';
+import { taoRenderer, tuHa } from '../do-hoa.js';
 import { buildProp } from '../render/props.js';
 import { Actor, loadChars } from '../canh/play.js';
 import { HEROES } from '../data.js';
@@ -47,15 +48,14 @@ function signTex(lines, bg = '#f2ede0', fg = '#c8141d', w = 256, h = 96) {
 }
 
 export async function playRoad(D, { auto = false } = {}) {
-  if (!auto) import('../am-thanh.js').then((am) => { am.nutAm(document.body, 'position:fixed;left:10px;top:60px;z-index:45'); am.khiBam(() => am.nhac(D.nhac || 'lang')); });
-  const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  if (!auto) import('../am-thanh.js').then((am) => { am.nutAm(document.body, 'position:fixed;right:10px;top:64px;z-index:45'); am.khiBam(() => am.nhac(D.nhac || 'lang')); });
+  const canvas = $('c'), renderer = taoRenderer(canvas), doKhung = tuHa(renderer);   // mức đồ hoạ chung + tự hạ độ phân giải (src/do-hoa.js)
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, .1, 600);
   const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
   addEventListener('resize', resize); resize();
   const NUI = D.canh === 'nui';   // đường đèo: vách đá bên trái, cọc tiêu bên phải, thông, núi xa, sương
   const troi0 = NUI ? '#c8d4d8' : '#cfe0e8';
-  scene.background = new THREE.Color(troi0); scene.fog = new THREE.Fog(troi0, NUI ? 40 : 60, NUI ? 220 : 320);
+  scene.background = new THREE.Color(troi0); scene.fog = new THREE.Fog(troi0, NUI ? 40 : 60, NUI ? 220 : 320); scene.userData.fogK = renderer.xhQ === 0 ? .75 : 1; scene.fog.near *= scene.userData.fogK; scene.fog.far *= scene.userData.fogK;   // đồ hoạ Thấp: sương gần hơn → ít ô cảnh phải vẽ
   const hemi = new THREE.HemisphereLight('#fff6e0', '#6a7a48', 1.4); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#ffe8c0', 2.2); sun.position.set(-40, 60, 20); scene.add(sun);
 
@@ -298,12 +298,14 @@ export async function playRoad(D, { auto = false } = {}) {
     else if (k === 'KeyE' && me.st === 'dat' && loM && !loXong) return;   // đang dắt qua đoạn lở: không lên xe giữa chừng
     else if (k === 'KeyE' && me.st === 'dat' && me.fuel > 0 && !busy) mount();
     if (k === 'KeyQ' && me.st === 'tram') swapPillion();
-    if (k === 'KeyC') { camMode = (camMode + 1) % CAMS.length; camLab.textContent = '🎥 ' + CAMS[camMode] + ' · C đổi góc'; }
+    if (k === 'KeyC') { camMode = (camMode + 1) % CAMS.length; camLab.textContent = '🎥 ' + CAMS[camMode] + (document.body.classList.contains('dang-choi') ? ' · chạm đổi góc' : ' · C đổi góc'); }
   }
   if (matchMedia('(pointer:coarse)').matches || /[?&]touch/.test(location.search)) {
     const { makeTouch } = await import('../ui.js');
+    document.body.classList.add('dang-choi');   // style.css chỉ hiện #touch khi body có dang-choi
+    Object.assign(camLab.style, { bottom: 'auto', top: '64px', left: '50%', transform: 'translateX(-50%)', fontSize: '14px', padding: '6px 12px' }); camLab.textContent = '🎥 ' + CAMS[camMode] + ' · chạm đổi góc';   // cảm ứng: chạm nhãn để đổi góc, khỏi đè cần lái
     const lab = [['KeyE', 'Xuống<br>Vào'], ['Space', 'Phanh<br>tay'], ['KeyQ', 'Đổi<br>người'], ['KeyJ', 'Tiếp'], ['Digit1', '1']];
-    document.querySelectorAll('#btns button').forEach((b, i) => { b.dataset.k = lab[i][0]; b.innerHTML = lab[i][1]; });
+    document.querySelectorAll('#btns button').forEach((b, i) => { if (!lab[i]) { b.style.display = 'none'; return; } b.dataset.k = lab[i][0]; b.innerHTML = lab[i][1]; });   // nút thừa của trận (ăn, lệnh…) ẩn đi
     keys.down = (k) => { held.add(k); if (k === 'Digit1') choose.pick?.(0); else onKey(k); };
     makeTouch(keys, () => {});
   }
@@ -361,7 +363,7 @@ export async function playRoad(D, { auto = false } = {}) {
       if (o.them && docLuu().co?.[o.them.co]) { await say(o.them.thoai); if (o.them.dat) stats.co.push(o.them.dat); if (o.them.tt) themTT(byId[id]?.n || id, o.them.tt); } return; }
     if (m.loai === 'vuot') { for (const [k, id] of (m.ai || [null]).entries()) { const g = buildProp(m.xe || 'xetai').g; scene.add(g); if (id && byId[id]) { const a = new Actor(id, byId[id], scene); g.add(a.root); a.pose = 'lai'; a.root.position.set(0, .2, -.26); actors.push(a); } movers.push({ g, s: me.s - 35 - k * 6, lat: -2.2 + (k % 2) * .9, v: Math.max(me.v, 8) + 10 }); } setTimeout(() => toast('BÍP BÍPPP!'), 900); await wait(2.5); say(m.thoai); return; }
     if (m.loai === 'betong') { say(m.thoai); return; }
-    if (m.loai === 'ruong') { troiRuong = true; scene.fog.near = 90; scene.fog.far = 600; scene.background.set('#d8e8f0'); scene.fog.color.set('#d8e8f0'); me.slowT = 8; await say(m.thoai); return; }
+    if (m.loai === 'ruong') { troiRuong = true; scene.fog.near = 90 * scene.userData.fogK; scene.fog.far = 600 * scene.userData.fogK; scene.background.set('#d8e8f0'); scene.fog.color.set('#d8e8f0'); me.slowT = 8; await say(m.thoai); return; }
     if (m.loai === 'day') { await doDay(m); return; }
     if (m.loai === 'phanh') { phanhM = m; say(m.thoai); return; }
     if (m.loai === 'het_cat') { await doCat(m); return; }
@@ -558,9 +560,10 @@ export async function playRoad(D, { auto = false } = {}) {
     }, 1800);
   }
 
-  window.__xh = { duong: { get cat() { return !!catM; }, ve: () => renderer.info.render.calls, tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
+  window.__xh = { duong: { scene, camera, get cat() { return !!catM; }, ve: () => renderer.info.render.calls, tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
   const tick = (now) => {
     requestAnimationFrame(tick);
+    if (!auto) doKhung(now);
     const dt = Math.min(.05, (now - last) / 1000) * speed; last = now; gameT += dt;
     for (let i = waits.length - 1; i >= 0; i--) { const w = waits[i]; if (gameT >= w.t || w.until?.()) { waits.splice(i, 1); w.res(); } }
     if (MG.on && MG.step === 'nhip') { MG.x += MG.dir * dt * .9; if (MG.x > 1 || MG.x < 0) { MG.dir *= -1; MG.x = Math.max(0, Math.min(1, MG.x)); } const n = $('mgN'), z = $('mgZ'); if (n) { n.style.left = MG.x * 100 + '%'; z.style.left = MG.z0 * 100 + '%'; z.style.width = MG.zw * 100 + '%'; } }

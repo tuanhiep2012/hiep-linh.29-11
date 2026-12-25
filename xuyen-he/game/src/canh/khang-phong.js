@@ -9,6 +9,7 @@ export default {
 @vai phong 4.6,-0.4 180
 @vai minh 5.4,-0.2 180
 @vai quan 3.8,-0.2 170
+@nhac cang
 @cam cua
 @sang .8
 *(Phòng Khang hé cửa. Ông ta đang nghe điện thoại, lưng quay ra cửa. Giọng đều như đọc văn bản.)*

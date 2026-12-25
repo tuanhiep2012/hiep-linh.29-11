@@ -25,7 +25,7 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   const sB = D.bien != null ? sOf(D.bien) : N + 1, NN = Math.min(N, sB), nuiS = (s) => NUI && s < sB, bienS = (s) => s >= sB - 10;   // D.bien: hết đèo, ra biển (biển bên phải từ lat 42)
 
   /* ---- kho món: buildProp → gộp theo chất liệu → InstancedMesh ---- */
-  const tatCa = [];
+  const tatCa = [], nuiXa = [];
   function kho(id, opt, max, cfg = {}) {
     const { g, size } = buildProp(id, opt); g.updateMatrixWorld(true);
     const theoMat = new Map(); g.traverse((o) => { if (o.isMesh && o.visible) (theoMat.get(o.material) || theoMat.set(o.material, []).get(o.material)).push(o); });
@@ -94,7 +94,7 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
 
   /* =========== NÚI XA nhiều lớp (màu pha sẵn về phía trời, không sương) + mây =========== */
   const lop = (n, l0, l1, h0, h1, c, pha) => {
-    const K = kho('nuixa', {}, n, { phang: new THREE.Color(c).lerp(troi, pha) }), h8 = K.size.y;
+    const K = kho('nuixa', {}, n, { phang: new THREE.Color(c).lerp(troi, pha) }), h8 = K.size.y; nuiXa.push(K);
     for (let i = 0; i < n; i++) { const s = R() * N, sd = R() < .5 ? -1 : 1, l = rr(l0, l1), p = at(s, sd * l), k = rr(h0, h1) / h8, rad = K.size.x / 2 * k * 1.3; if (rad > l * .6 || (s > sB - 40 && sd > 0) || !xaDuong(p.x, p.z, rad + 25)) continue; K.dat(p.x, -2, p.z, R() * 6, k * 1.3, k, k * 1.3); }
   };
   if (NUI) { lop(70, 70, 120, 30, 70, '#3f5e4c', .25); lop(80, 140, 230, 50, 110, '#5a7a74', .5); lop(70, 250, 380, 80, 160, '#7a92a0', .72); }
@@ -189,6 +189,24 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
     const km = kho('cotkm', {}, 30); for (let s = Math.ceil(sB / 100) * 100 + 50; s < N; s += 100) if (!tranh(s, -4.6)) datS(km, s, -4.6);
   }
   for (const K of tatCa) for (const im of K.ims) im.instanceMatrix.needsUpdate = true;
+  /* ---- chia ô: món đứng yên → mỗi ô 100 m một InstancedMesh có khung bao riêng; máy bỏ qua ô ngoài tầm nhìn (frustum) và ô xa quá sương (o.visible ở upd).
+     Trước đây cả quãng (hàng nghìn món, ~1,7 triệu tam giác) bị vẽ mỗi khung. Không chia: mây (động) và núi xa (luôn ở xa). ---- */
+  const O = 100, oDuong = [], khongChia = new Set([may, ...nuiXa]);
+  for (const K of tatCa) {
+    if (khongChia.has(K) || K.n < 8) continue;
+    const moi = [], thua = (scene.userData.fogK || 1) < 1 && K.n >= 40;   // đồ hoạ Thấp: món dày (≥ 40 bản) bớt một nửa
+    for (const im of K.ims) {
+      const nhom = new Map(), m4 = new THREE.Matrix4(), p3 = new THREE.Vector3();
+      for (let i = 0; i < im.count; i++) { if (thua && i % 2) continue; im.getMatrixAt(i, m4); p3.setFromMatrixPosition(m4); const k = Math.floor(p3.x / O) + ',' + Math.floor(p3.z / O); (nhom.get(k) || nhom.set(k, []).get(k)).push(m4.clone()); }
+      for (const [k, ds] of nhom) {
+        const c = new THREE.InstancedMesh(im.geometry, im.material, ds.length); ds.forEach((m, i) => c.setMatrixAt(i, m)); c.instanceMatrix.needsUpdate = true;
+        c.computeBoundingSphere(); c.frustumCulled = true; c.renderOrder = im.renderOrder; scene.add(c); moi.push(c);
+        const [gx, gz] = k.split(',').map(Number); oDuong.push({ c, x: (gx + .5) * O, z: (gz + .5) * O });
+      }
+      scene.remove(im);
+    }
+    K.ims = moi;
+  }
 
   /* ---- động: chim, khói bếp, bụi sau xe ---- */
   const chim = kho('chim', {}, 30), dan = []; for (let i = 0; i < 30; i++) dan.push({ a: R() * 6, r: rr(6, 18), h: rr(18, 34), f: R() * 6 });
@@ -204,14 +222,16 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
     : [[0, '#d8e4e8', '#ffe8c0', 2.0, 1.35], [.45, '#cfe0ea', '#fff8ee', 2.6, 1.5], [1, '#f0d8b0', '#ffc888', 2.1, 1.25]];
   const cA = new THREE.Color(), cB = new THREE.Color(), tmp = new THREE.Vector3();
 
+  let oT = 0;
   return function upd(dt, k, pos, v, khoa) {
+    if ((oT -= dt) <= 0) { oT = .25; const xa = (scene.fog?.far || 400) * .9 + O * .5; for (const o of oDuong) o.c.visible = (o.x - pos.x) ** 2 + (o.z - pos.z) ** 2 < xa * xa; }   // ô xa quá sương: không vẽ
     if (!khoa) {
       let i = 0; while (i < MOC_TROI.length - 2 && k > MOC_TROI[i + 1][0]) i++;
       const [k0, b0, s0, si0, h0] = MOC_TROI[i], [k1, b1, s1, si1, h1] = MOC_TROI[i + 1], f = Math.max(0, Math.min(1, (k - k0) / (k1 - k0)));
       cA.set(b0).lerp(cB.set(b1), f); scene.background.copy(cA); scene.fog.color.copy(cA);
       sun.color.set(s0).lerp(cB.set(s1), f); sun.intensity = si0 + (si1 - si0) * f; hemi.intensity = h0 + (h1 - h0) * f;
       sun.position.set(-40, 60 - k * 28, 20 + k * 30);
-      if (D.bien != null) { const f2 = Math.max(0, Math.min(1, (k - D.bien) * 12)); scene.fog.near = 40 + f2 * 40; scene.fog.far = 220 + f2 * 180; }
+      if (D.bien != null) { const f2 = Math.max(0, Math.min(1, (k - D.bien) * 12)); const fk = scene.userData.fogK || 1; scene.fog.near = (40 + f2 * 40) * fk; scene.fog.far = (220 + f2 * 180) * fk; }
     }
     // mây trôi, quấn quanh xe
     cumMay.forEach((c, i) => { c.x += dt * 2.2; const dx = c.x - pos.x, dz = c.z - pos.z; if (dx > 450) c.x -= 900; if (dx < -450) c.x += 900; if (dz > 450) c.z -= 900; if (dz < -450) c.z += 900;

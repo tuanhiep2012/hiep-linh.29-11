@@ -17,6 +17,7 @@ export default {
 @lam bv2 ngoi
 @vai kinhram 46,-4 180
 @vai aoden 45,-3.4 180
+@nhac cang
 @cam cong
 @sang 1.2
 @chu 23:00 · ĐỒN CÔNG AN XÃ BÃI GIÓ

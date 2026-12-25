@@ -14,6 +14,7 @@ export default {
 @vai khai 0,0
 @len phong wave
 @len khai dream
+@nhac buon
 @cam 0,5,-15 nhin 0,1.5,4
 @sang 1.5
 

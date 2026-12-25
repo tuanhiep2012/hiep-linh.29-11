@@ -14,6 +14,7 @@ ${hang(36, 0, 270,
     ['bame', 'phong', 'tung', 'apao', 'khai', 'mai'],
     ['ban', 'bao', 'tro1', 'tro2', 'hung', 'khoa', '?vy_hua_quay_lai vy', '?gap_son son', '?vac_xin_ban_cao seo', '?vac_xin_ban_cao thanhnien'],
     ['?!vy_hua_quay_lai vy', 'dai', 'minh', 'hai', 'long', 'trang', 'quan', '?thang_sam sam', '?qm>=240 xom1', '?qm>=240 xom2'])}
+@nhac ket
 @cam cau
 @sang 1.2
 @chu BẢN MÂY

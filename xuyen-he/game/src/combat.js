@@ -59,6 +59,10 @@ export function combatAPI(G) {
       if (t.state === 'atk' && !armor) t.move = null;
       if (t.state === 'grab') { if (t.victim) t.victim.set('hit'); t.victim = null; }
       if (t.hp <= 0) { t.hp = 0; t.set('down'); t.downDur = t.side === 'dich' ? 1.6 : t.role === 'mate' ? Infinity : 99; if (t.role === 'mate') t.guc = true; G.ko(a, t); }
+      else if (G.tran?.cau && t.side === 'dich' && !t.trum && a.side === 'ta' && (() => { const C = G.tran.cau; return t.pos.x > C.x0 && t.pos.x < C.x1 && Math.abs(t.pos.z - C.z) < C.r && (Math.abs(t.pos.z - C.z) > C.r - .75 || Math.abs(dir.z) > .55); })()) {
+        // trận cầu treo (T.cau = { x0, x1, z, r }): địch trên mặt cầu bị đánh dạt vào dây cáp → mất thăng bằng, ngã lâu
+        t.set('down'); t.downDur = 2.4; t.hp = Math.max(1, t.hp - 6); t.vel.z += Math.sign(t.pos.z - G.tran.cau.z || dir.z || 1) * 2; G.pop(t, 'VÀO CÁP!', 'big'); G.stats.cap = (G.stats.cap || 0) + 1;
+      }
       else if (m.down || opt.down) { t.set('down'); t.downDur = opt.downDur || 1.2; }
       else if (!armor || t.state !== 'atk') { if (!armor) t.set('hit'); }
       G.sfx(m.kind === 'k' ? 'kick' : 'punch', c);
@@ -189,6 +193,13 @@ export function combatAPI(G) {
     spinTick(p, dt) {
       p.spinAcc += dt; if (p.spinAcc < .25) return; p.spinAcc = 0; const last = p.t > .95;
       for (const t of foes(G, p)) { if (!t.up || p.dist(t) > 2.7) continue; const d = { x: t.pos.x - p.pos.x, z: t.pos.z - p.pos.z }, l = Math.hypot(d.x, d.z) || 1; G.hit(p, t, MOVES.p1, { x: d.x / l, z: d.z / l, y: 0 }, { base: 14, push: 2.5, down: last, unblockable: true }); }
+    },
+    // Song Phi Dốc: đáp xuống – mọi địch trong 2,2 m ngã, không đỡ được (người đáp sau đánh trúng ai chưa bị trúng)
+    bayDap(f) {
+      G.shake(.35); G.sfx('crash');
+      for (const t of foes(G, f)) { if (!t.up || f.dist(t) > 2.2) continue; const d = { x: t.pos.x - f.pos.x, z: t.pos.z - f.pos.z }, l = Math.hypot(d.x, d.z) || 1;
+        G.hit(f, t, MOVES.hk, { x: d.x / l, z: d.z / l, y: 0 }, { base: t.trum ? 16 : 24, push: 5, down: true, unblockable: true }); }
+      if (f.songPhi) { G.stats.songPhi = (G.stats.songPhi || 0) + 1; f.songPhi = false; }
     },
     // Song Sơn: húc đôi
     chargeTick(f) {

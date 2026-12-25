@@ -4,6 +4,7 @@
    @lệnh tham số … [&]               – lệnh; thêm & cuối dòng để chạy song song, không chờ
    Lệnh: xem LENH bên dưới (mỗi lệnh 1 dòng mô tả). */
 import * as THREE from 'three';
+import { taoRenderer, tuHa } from '../do-hoa.js';
 import { buildPaint } from '../render/painted.js';
 import { buildProp } from '../render/props.js';
 import { HEROES } from '../data.js';
@@ -80,8 +81,7 @@ function engine(kind) {
 }
 
 export async function playScene(data, { auto = false } = {}) {
-  const canvas = $('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  const canvas = $('c'), renderer = taoRenderer(canvas), doKhung = tuHa(renderer);   // mức đồ hoạ chung + tự hạ độ phân giải (src/do-hoa.js)
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, .1, 300);
   const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight;
     camera.fov = Math.min(68, Math.max(40, 2 * Math.atan(Math.tan(17 * Math.PI / 180) / camera.aspect) * 180 / Math.PI)); camera.updateProjectionMatrix(); };   // màn dọc: mở rộng fov để vẫn thấy ngang ≥ 34°
@@ -150,6 +150,9 @@ export async function playScene(data, { auto = false } = {}) {
         if (x >= 1) el.style.opacity = 0;
       });
     },
+    nhac: (a) => {   // @nhac <kiểu> – đổi nhạc nền (buon, vui, cang, pho, lang, ban, bien, dem, tran, trum, ket); @nhac tat – tắt dần; @nhac vung – về nhạc của vùng
+      import('../am-thanh.js').then((am) => { if (a[0] === 'tat') am.dungNhac(1.5); else am.nhac(a[0] === 'vung' ? (data.nhac || am.NHAC_BO[data.bo] || 'pho') : a[0], { vol: .6 }); });
+    },
     sau: (a) => {   // @sau <chữ…> – dòng "Sau này" (nghiêng, góc dưới trái); @sau tat – ẩn
       let el = $('cSau'); if (!el) { el = document.createElement('div'); el.id = 'cSau'; el.style.cssText = 'position:fixed;left:4vw;right:30vw;bottom:24vh;z-index:39;pointer-events:none;font:italic 500 19px Georgia,serif;color:#fff6e0;text-shadow:0 2px 6px #000c;transition:opacity .5s;opacity:0'; document.body.appendChild(el); }
       if (a[0] === 'tat') { el.style.opacity = 0; return; } el.textContent = a.join(' '); el.style.opacity = 1;
@@ -205,6 +208,7 @@ export async function playScene(data, { auto = false } = {}) {
   let last = performance.now(), speed = auto ? 6 : 1, stop = false;
   const tick = (now) => {
     if (stop) return; requestAnimationFrame(tick);
+    if (!auto) doKhung(now);
     const dt = Math.min(.05, (now - last) / 1000) * speed; last = now;
     for (let i = tw.length - 1; i >= 0; i--) { const t = tw[i]; t.t += dt; const k = Math.min(1, t.t / t.d); t.fn(k); if (k >= 1) { tw.splice(i, 1); t.done?.(); t.res(); } }
     if (skyTo && skyD) { skyT += dt; const k = Math.min(1, skyT / skyD); const c = new THREE.Color(skyFrom.bg).lerp(new THREE.Color(skyTo.bg), k); Object.assign(sky, { bg: '#' + c.getHexString(), fog: [skyFrom.fog[0] + (skyTo.fog[0] - skyFrom.fog[0]) * k, skyFrom.fog[1] + (skyTo.fog[1] - skyFrom.fog[1]) * k], hemi: skyFrom.hemi + (skyTo.hemi - skyFrom.hemi) * k, sun: skyFrom.sun + (skyTo.sun - skyFrom.sun) * k, sunC: skyTo.sunC }); applySky(sky); if (k >= 1) skyTo = null; }
@@ -245,6 +249,7 @@ export async function playScene(data, { auto = false } = {}) {
         const P = actors.phong; if (!/^\(/.test(o.text)) { noiVoi(P); await ui.say({ id: 'phong', name: P?.name || 'Phong', line: o.text }, P?.color || '#c8141d'); }   // lựa chọn viết trong ngoặc = hành động, Phong không nói
         await run(o.steps); continue;
       }
+      if (s.talk && /\{vx_phut\}/.test(s.talk.line)) s.talk = { ...s.talk, line: s.talk.line.replace('{vx_phut}', Math.max(0, Math.round(docLuu().vx ?? 12))) };   // phút lạnh còn lại của thùng vắc-xin
       if (s.talk && /\{dem_/.test(s.talk.line)) { const D = docLuu().dem || {}, p = D.phong || 0, k = D.khai || 0; s.talk = { ...s.talk, line: s.talk.line.replace('{dem_phong}', p).replace('{dem_khai}', k).replace('{dem_chenh}', Math.abs(p - k)) }; }
       if (s.talk) { const a = actors[s.talk.id]; noiVoi(a); if (a && s.talk.cu && /cười/.test(s.talk.cu) && a.pose === 'dung') a.pose = 'cuoi'; await ui.say(s.talk, a?.color || '#5a5048'); if (a && a.pose === 'cuoi') a.pose = 'dung'; continue; }
       const p = LENH[s.c](s.a); if (!s.par && p) await p;
