@@ -10,7 +10,7 @@ export default {
   oKhi: { 'sang-v': { giaiToa: false } },   // sau 5.7: máy xúc bị kéo đi, giấy giải toả bóc hết
   troi: 'hoanghon',
   phong: [0.4, -2.6, 0],
-  het: '<b>Hết Chặng 4.</b><br><i>Tùng về khu trọ – đoàn 14 người. Đoạn kết "Chuyến xe cuối hè": đợt sau.</i>',
+  het: '<b>— HẾT —</b><br><i>Hè này đánh đúng người. Chơi tự do: đi lại bốn vùng, làm nốt việc nhỏ.</i>',
   dat: [
     [-30, -10.4, 32, -2.3], [-8, -2.6, -2.0, -0.95], [-1.85, -2.4, 1.85, 33.4], [-6.8, 33.2, 6.8, 42.2],
     [12.8, -2.4, 29.8, 8.1], [19.8, 7.6, 22.4, 9.2], [12.8, 8.7, 31.2, 11.3],
@@ -43,6 +43,7 @@ export default {
     { id: 'toa-nha', ten: 'Lên toà nhà đang xây', o: 'đầu hẻm (đường lớn)', x: 0.4, z: -2.6, mo: 'pho=toa-nha' },
     { id: 'gap-lai-tung', ten: 'Gặp lại Tùng', o: 'đầu hẻm khu trọ', x: 0.4, z: -1.6, mo: 'canh=gap-lai-tung', buoi: 1 },
     { id: 'bat-xanh', ten: 'Bạt xanh', o: 'sân khu trọ', x: 0, z: 36, mo: 'canh=bat-xanh' },
+    { id: 'chuyen-xe', ten: 'Chuyến xe cuối hè', o: 'đầu hẻm – cả đoàn lên xe', x: 0.4, z: -2.6, mo: 'canh=ket-lang' },   // chuỗi cảnh liền: ket-lang → ket-ban → ket-bien → ket-pho → nhap-hoc
     { id: 'don-hang', ten: 'Phụ Tuấn dọn hàng', o: 'cuối chợ đêm', x: 26, z: 4, phu: 1, neuCo: 'hen_tuan', khongCo: 'tuan_ve_phe', viec: {
       ten: 'Phụ dọn chợ một buổi',
       truoc: [['Tuấn', 'Quay lại thật à? Thế thì khuân giùm anh mấy thùng hàng. Đứng xem không thì đừng quay lại.']],

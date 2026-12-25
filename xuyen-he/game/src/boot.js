@@ -10,12 +10,13 @@ if (canh) {
     $('canhStart').classList.add('hide'); $('canhUI').classList.remove('hide');
     if (!auto) try { setAudio(new (window.AudioContext || window.webkitAudioContext)()); } catch { /* không tiếng */ }
     await playScene(data, { auto });
+    if (data.tiep && !auto) { const u = new URLSearchParams(location.search); u.set('canh', data.tiep); u.set('lien', '1'); location.search = u.toString(); return; }   // chuỗi cảnh liền: data.tiep = khoá cảnh kế
     $('canhEnd').classList.remove('hide'); nutVePho($('canhEnd'));
   };
   $('cName').textContent = data.ten;
   $('canhReplay').onclick = () => location.reload();
   $('canhMenu').onclick = () => { location.search = ''; };
-  if (auto) go(); else { $('canhStart').classList.remove('hide'); $('canhGo').onclick = go; }
+  if (auto || q.has('lien')) go(); else { $('canhStart').classList.remove('hide'); $('canhGo').onclick = go; }
 } else if (duong) {
   $('menu').classList.add('hide');
   const { DUONG } = await import('./duong/index.js'), { playRoad } = await import('./duong/drive.js');

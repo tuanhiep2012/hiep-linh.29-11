@@ -459,6 +459,28 @@ export const BO = {
     return { hemi, sun, nha, lo: (a) => { if (o.loThung) o.loThung.visible = a !== 'va'; }, lua: (a) => { const b = a !== 'tat'; ngon.visible = b; den.intensity = b ? 30 : 0; } };   // @bo lua bat|tat   // @bo lo va: vá xong lỗ thủng thuyền ông Năm
   },
   // văn phòng tầng cao trên phố, đêm: cửa kính lớn nhìn ra đèn thành phố, bàn gỗ, ghế da, đèn bàn. Cửa kính ở z = −3, bàn ở (0, −0.6)
+  // Đoạn kết – cổng trường đại học ngày nhập học (sáng): đường trước cổng z 4…14, cổng (cột 2 bên x ±5, z 0) + chữ trên xà; sân trường z < 0;
+  // bảng "Quỹ học bổng V" cạnh cổng (−7.4, 1.2) có tờ danh sách, dòng đầu "Tùng – Phố Bách Khoa"; hàng cây, xe máy dựng ven đường.
+  cong_truong(scene) {
+    seed = 7; const nha = [];
+    const g0 = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), M('#6a8a4a')); g0.rotation.x = -Math.PI / 2; g0.position.y = -.02; scene.add(g0);
+    box(60, .04, 10, M('#6a6a70', .95), 0, .01, 9, scene); box(60, .06, 4, M('#c8c0b0', .95), 0, .02, 2.4, scene); box(14, .05, 30, M('#c8c0b0', .95), 0, .02, -15, scene);
+    for (const x of [-5, 5]) box(1, 4.6, 1, M('#e8e0d0'), x, 2.3, 0, scene);
+    box(11.4, 1.1, .7, M('#8a2a2a'), 0, 5.1, 0, scene);
+    const chu = new THREE.Mesh(new THREE.PlaneGeometry(10.6, .9), new THREE.MeshBasicMaterial({ map: texChu('TRƯỜNG ĐẠI HỌC BÁCH KHOA', 1024, 88, '#f4d27a', '#8a2a2a') })); chu.position.set(0, 5.1, .36); scene.add(chu);
+    for (const x of [-26, -14, 14, 26]) { box(16, 3.2, .4, M('#d8d0c0'), x > 0 ? x - 2 : x + 2, 1.6, 0, scene); }   // tường rào
+    box(12, 6, 8, M('#d8cfc0'), -8, 3, -20, scene); box(12, 8, 8, M('#cfc6b6'), 8, 4, -22, scene);   // giảng đường
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 5; j++) box(1.2, 1, .05, M('#6a8ab0'), 8 - 4.8 + j * 2.4, 1.6 + i * 1.8, -17.95, scene);
+    // bảng quỹ học bổng
+    const bq = new THREE.Group(); bq.position.set(-7.4, 0, 1.4); scene.add(bq);
+    box(.12, 2.4, .12, M('#4a4a50'), -1.1, 1.2, 0, bq); box(.12, 2.4, .12, M('#4a4a50'), 1.1, 1.2, 0, bq);
+    const tb = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), new THREE.MeshBasicMaterial({ map: texChu('QUỸ HỌC BỔNG V · 1. Tùng – Phố Bách Khoa', 512, 300, '#1f3a6a', '#f4f0e6') })); tb.position.set(0, 1.9, .08); bq.add(tb);
+    for (const x of [-20, -12, 12, 20, 30, -30]) { box(.3, 2.4, .3, M('#6a4a30'), x, 1.2, 4.6, scene); const t = new THREE.Mesh(new THREE.SphereGeometry(1.6, 8, 6), M('#4a7a3a')); t.position.set(x, 3.4, 4.6); scene.add(t); }
+    for (const [x, m] of [[-15, 'wave'], [-13.6, 'dream'], [12.4, 'wave'], [14, 'wave'], [16, 'dream']]) { try { const b = buildProp(m); b.g.position.set(x, 0, 6.6); b.g.rotation.y = Math.PI / 2; scene.add(b.g); } catch (e) { /* */ } }
+    const hemi = new THREE.HemisphereLight('#dff0ff', '#6a7a4a', 1.2); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#fff4dc', 1.5); sun.position.set(10, 16, 12); scene.add(sun);
+    return { hemi, sun, nha };
+  },
   // Chặng 4 – toà nhà đang xây (đêm): sân trước x −20…20, z −3…14; khung bê tông 5 tầng x −12…12, z −14…−4; giàn giáo + lối ván dọc mặt trước z ≈ −3.6;
   // cổng + biển "ĐẤT VÀNG TOWER" ở z 14; thùng lửa trên sân thượng (ánh cam); cần cẩu. o.bat: biển phủ bạt xanh (sau 5.7).
   toa_nha(scene, o = {}) {

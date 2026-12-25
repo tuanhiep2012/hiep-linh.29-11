@@ -231,3 +231,11 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Bộ cảnh `toa_nha` (o.bat: biển phủ bạt xanh). Bản đồ `toa-nha`: truoc-toa → tang-3 (trận bo-tot) → rượt Khang → bat-khang → san-thuong (trận ca-ho) → sang-v → pho-dem.
 - pho-dem thêm: cung-dem → giu-don → tin-bo → toa-nha → gap-lai-tung → bat-xanh; người nói chuyện sau khi Tùng về (tung, khoa, mai), câu "phố xé bảng" (cô Hạnh, Quân).
 - HEROES: thach, duc, baovev, tung; TIERS: kinhram, caho. Cờ: thach_giu_tung, tung_tray, ha_bo_tot, so_tay_khang, ha_ca_ho, ket_chay_nhieu, sang_v, tung_ve.
+
+## Đoạn kết – "Chuyến xe cuối hè"
+- pho-dem điểm `chuyen-xe` (sau bat-xanh) mở chuỗi cảnh liền: `ket-lang → ket-ban → ket-bien → ket-pho → nhap-hoc`. Cảnh có `tiep: '<khoá>'` thì xong tự sang cảnh kế (`&lien=1` bỏ màn bấm bắt đầu; bot `?auto` không nối).
+- Lệnh cảnh mới: `@anh <khoá> <tên ảnh>` (đèn hẹn giờ 3·2·1, loé, khung ảnh có tên; lưu `xh_luu.anh[khoá] = { ten, nguoi }`), `@sau <chữ>` / `@sau tat` (dòng "Sau này").
+- Điều kiện dòng mới: `?qm>=N` (Quý mến tổng; đoạn kết dùng 40 = chị Hoa, 240 = cả xóm đứng sau), `?dem_phong` / `?dem_khai` / `?dem_hoa`. Thoại và `@chu` thay `{dem_phong}`, `{dem_khai}`, `{dem_chenh}`.
+- Bảng đếm: mỗi trận thắng (không phải bot) cộng số người Phong / Khải hạ vào `xh_luu.dem`.
+- `src/canh/ket-chung.js`: `hang(x, z, hướng, [hàng]…)` xếp người chụp ảnh (hàng đầu ngồi, phần tử `'?cờ id'` chỉ đứng khi đúng cờ), `dan(tên, look)` người phụ.
+- Bộ cảnh `cong_truong` (cổng trường, bảng Quỹ học bổng V). Cờ `het_game`.

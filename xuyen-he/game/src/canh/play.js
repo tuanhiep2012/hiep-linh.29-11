@@ -136,9 +136,24 @@ export async function playScene(data, { auto = false } = {}) {
     cho: ([d]) => tween(num(d), () => {}),   // @cho <giây>
     mau: ([m]) => { renderer.domElement.style.filter = m === 'vang' ? 'sepia(.75) saturate(1.2) brightness(1.05)' : ''; },   // @mau vang|thuong : ảnh ngả vàng (hồi tưởng)
     do: (a) => { const L = docLuu(); L.tui ??= {}; for (let i = 0; i < a.length; i += 2) L.tui[a[i]] = (L.tui[a[i]] || 0) + (+a[i + 1] || 1); luu(L); },   // @do <khoá> <số> … : thêm đồ vào túi (DO trong luu.js)
-    chu: (a) => { const el = $('cTitle'); el.textContent = a.join(' '); el.classList.add('on'); },   // @chu <chữ lớn giữa màn>
+    chu: (a) => { const el = $('cTitle'), D = docLuu().dem || {}; el.textContent = a.join(' ').replace('{dem_phong}', D.phong || 0).replace('{dem_khai}', D.khai || 0); el.classList.add('on'); },   // @chu <chữ lớn giữa màn>
     toi: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = k; }),   // @toi [giây] – tối dần
     sang: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = 1 - k; }),   // @sang [giây] – sáng dần
+    anh: ([k, ...ten]) => {   // @anh <khoá vùng> <tên ảnh…> – đèn hẹn giờ 3·2·1, "tách" (loé trắng), khung ảnh viền + tên đứng 2,6 giây; lưu vào Nhật ký: xh_luu.anh[khoá] = { ten, nguoi }
+      const t = ten.join(' '), L = docLuu(); L.anh ??= {}; L.anh[k] = { ten: t, nguoi: Object.values(actors).filter((a) => a.root.visible).length }; luu(L);
+      let el = $('cAnh'); if (!el) { el = document.createElement('div'); el.id = 'cAnh'; el.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:flex-end;justify-content:center;font:700 22px Georgia,serif;color:#3a2a1a;transition:opacity .4s;opacity:0'; document.body.appendChild(el); }
+      const dem = $('cTitle'); let lo = 0;
+      return tween(auto ? .4 : 5.2, (x) => {
+        const s = x * (auto ? 13 : 5.2);
+        if (s < 3) { dem.textContent = '● ' + (3 - Math.floor(s)); dem.classList.add('on'); }
+        else { dem.classList.remove('on'); if (!lo) { lo = 1; el.innerHTML = '<div style="position:absolute;inset:0;background:#fff;transition:opacity .5s" id="cAnhLoe"></div><div style="position:absolute;inset:3vmin;border:2.4vmin solid #f4ecd8;border-bottom-width:10vmin;box-shadow:0 0 0 100vmax #00000055"></div><div style="position:relative;margin-bottom:4vmin">' + t + '</div>'; el.style.opacity = 1; requestAnimationFrame(() => { const f = $('cAnhLoe'); if (f) f.style.opacity = 0; }); } }
+        if (x >= 1) el.style.opacity = 0;
+      });
+    },
+    sau: (a) => {   // @sau <chữ…> – dòng "Sau này" (nghiêng, góc dưới trái); @sau tat – ẩn
+      let el = $('cSau'); if (!el) { el = document.createElement('div'); el.id = 'cSau'; el.style.cssText = 'position:fixed;left:4vw;right:30vw;bottom:24vh;z-index:39;pointer-events:none;font:italic 500 19px Georgia,serif;color:#fff6e0;text-shadow:0 2px 6px #000c;transition:opacity .5s;opacity:0'; document.body.appendChild(el); }
+      if (a[0] === 'tat') { el.style.opacity = 0; return; } el.textContent = a.join(' '); el.style.opacity = 1;
+    },
   };
   // góc cận: thử các hướng quanh mặt (ưu tiên 3/4), tia từ mặt → máy và ngực → máy không vướng gì (trừ chính người đó)
   const ray = new THREE.Raycaster();
@@ -170,7 +185,7 @@ export async function playScene(data, { auto = false } = {}) {
   data.kich.split('\n').forEach((raw, i) => {
     let s = raw.trim(); if (!s || s.startsWith('#') || s.startsWith('*(') || s === '---') return;
     // dòng có điều kiện: "?bugi …" chỉ chạy khi có bugi trong túi / cờ bugi; "?!bugi …" khi không có
-    const dk = s.match(/^\?(!?)([\w-]+)\s+/); let neu = null; if (dk) { neu = { k: dk[2], khong: !!dk[1] }; s = s.slice(dk[0].length); }
+    const dk = s.match(/^\?(!?)([\w>=-]+)\s+/); let neu = null; if (dk) { neu = { k: dk[2], khong: !!dk[1] }; s = s.slice(dk[0].length); }
     const truocN = steps.length; parse1(s, i); if (neu && steps.length > truocN) steps[steps.length - 1].neu = neu;
   });
   function parse1(s, i) {
@@ -223,13 +238,14 @@ export async function playScene(data, { auto = false } = {}) {
     for (const s of list) {
       if (st.skipped) return;
       st.i++;
-      if (s.neu) { const L = docLuu(); if (!!(L.tui?.[s.neu.k] || L.co?.[s.neu.k]) === s.neu.khong) continue; }
+      if (s.neu && dieuKien(s.neu.k) === s.neu.khong) continue;
       if (s.chon) {   // bỏ qua cảnh ở chỗ chọn → lấy lựa chọn 1
         const k = await chonUI.ask(s.chon.map((o) => o.text)); if (st.skipped && k < 0) return; const o = s.chon[Math.max(0, k)];
         st.chon.push(k); s.daGhi = 1; ghiLuu(o);
         const P = actors.phong; if (!/^\(/.test(o.text)) { noiVoi(P); await ui.say({ id: 'phong', name: P?.name || 'Phong', line: o.text }, P?.color || '#c8141d'); }   // lựa chọn viết trong ngoặc = hành động, Phong không nói
         await run(o.steps); continue;
       }
+      if (s.talk && /\{dem_/.test(s.talk.line)) { const D = docLuu().dem || {}, p = D.phong || 0, k = D.khai || 0; s.talk = { ...s.talk, line: s.talk.line.replace('{dem_phong}', p).replace('{dem_khai}', k).replace('{dem_chenh}', Math.abs(p - k)) }; }
       if (s.talk) { const a = actors[s.talk.id]; noiVoi(a); if (a && s.talk.cu && /cười/.test(s.talk.cu) && a.pose === 'dung') a.pose = 'cuoi'; await ui.say(s.talk, a?.color || '#5a5048'); if (a && a.pose === 'cuoi') a.pose = 'dung'; continue; }
       const p = LENH[s.c](s.a); if (!s.par && p) await p;
     }
@@ -241,6 +257,12 @@ export async function playScene(data, { auto = false } = {}) {
   return { stop: () => { stop = true; } };
 }
 
+/* điều kiện dòng ?k: cờ / đồ trong túi; qm>=N (Quý mến tổng); dem_phong · dem_khai · dem_hoa (bảng đếm cả game, đã cộng cú Song Sơn cho cả hai) */
+export function dieuKien(k, L = docLuu()) {
+  const q = k.match(/^qm>=(\d+)$/); if (q) return (L.qm || 0) >= +q[1];
+  if (/^dem_(phong|khai|hoa)$/.test(k)) { const p = L.dem?.phong || 0, kh = L.dem?.khai || 0; return k === 'dem_phong' ? p > kh : k === 'dem_khai' ? kh > p : p === kh; }
+  return !!(L.tui?.[k] || L.co?.[k]);
+}
 /* ---------- lựa chọn: cờ cốt truyện + Quý mến vùng (QM) + thân thiết (TT) lưu ở localStorage 'xh_luu' ---------- */
 export function hieuChon(s) {
   const co = [...s.matchAll(/⟨cờ:\s*([\w-]+)\s*⟩/g)].map((m) => m[1]), qm = +(s.match(/QM\s*([+-]\d+)/) || [0, 0])[1];

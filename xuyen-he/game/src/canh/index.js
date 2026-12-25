@@ -57,4 +57,9 @@ export const CANH = {
   'sang-v': () => import('./sang-v.js'),
   'gap-lai-tung': () => import('./gap-lai-tung.js'),
   'bat-xanh': () => import('./bat-xanh.js'),
+  'ket-lang': () => import('./ket-lang.js'),
+  'ket-ban': () => import('./ket-ban.js'),
+  'ket-bien': () => import('./ket-bien.js'),
+  'ket-pho': () => import('./ket-pho.js'),
+  'nhap-hoc': () => import('./nhap-hoc.js'),
 };
