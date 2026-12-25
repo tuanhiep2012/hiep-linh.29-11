@@ -32,6 +32,7 @@ const VAT = {
   phuy_do: (s, x, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, 1.1, 10), M('#8a3a2a', .5)); o.position.set(x, .55, z); s.add(o); return { o, hw: .42, hd: .42 }; },
   xi_mang: (s, x, z) => ({ o: box(2.2, .9, 1.2, M('#cfc8bb'), x, .45, z, s), hw: 1.1, hd: .6 , xm: true}),
   thung_go: (s, x, z) => ({ o: box(1.2, 1, 1.2, M('#8a6a4a'), x, .5, z, s), hw: .6, hd: .6 }),
+  cot_be_tong: (s, x, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(.7, 3.2, .7), M('#9a968e', .95)); o.position.set(x, 1.6, z); o.castShadow = true; s.add(o); const r = new THREE.Mesh(new THREE.BoxGeometry(.06, 3.2, .06), M('#6a4a3a')); r.position.set(x + .3, 1.6, z + .36); s.add(r); return { o, hw: .35, hd: .35 }; },
   cot_dien: (s, x, z) => {
     const o = new THREE.Mesh(new THREE.CylinderGeometry(.18, .22, 7, 8), M('#9a968e')); o.position.set(x, 3.5, z); s.add(o);
     box(1.6, .1, .1, M('#6a665e'), x, 6.6, z, s); return { o, hw: .25, hd: .25 };

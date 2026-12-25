@@ -85,8 +85,8 @@
 - [x] Trang, Quân nhập đoàn; Tuấn (thuyết phục / đánh / hẹn dọn hàng); chú Toàn (thoại theo cờ, toan_den_som).
 - [x] Đột nhập văn phòng Khang (màn lén: bảo vệ + camera có vùng nhìn, lộ 3 lần = lo_som) + Bò Tót rượt; cắt cảnh "Gọi viện binh" (ô theo cờ).
 - [x] **Đại chiến khu trọ** tối đa 100 người: giữ 3 điểm + độ bền, đồng hồ tới khi chú Toàn đến, 5 đợt viện binh theo cờ + Quý mến *(chờ chơi thử)*.
-- [ ] Toà nhà: Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha (mưa đêm).
-- [ ] Tập đoàn V, cha con nhà Long, Đức chở Tùng lên, đoạn kết thăm lại 4 vùng, ảnh cổng trường, tổng kết bảng đếm Phong – Khải.
+- [x] Cùng đêm Bãi Gió: điều khiển Thạch giữ cửa phòng tạm giữ (thanh Cửa, không thua). Toà nhà: Bò Tót (đâm cột choáng) → rượt Khang dọc giàn giáo (né thùng sơn) → Cả Hổ 3 pha (thanh Két, cận vệ, mưa + Khải lên) *(chờ chơi thử)*.
+- [~] Tập đoàn V, cha con nhà Long, Đức chở Tùng lên, gặp lại Tùng, CS Bạt xanh (xong); đoạn kết thăm lại 4 vùng, ảnh kỷ niệm, tổng kết bảng đếm Phong – Khải (chưa).
 - **Duyệt:** chơi trọn game từ đầu tới cuối.
 
 ## GĐ 7 – Đánh bóng & phát hành

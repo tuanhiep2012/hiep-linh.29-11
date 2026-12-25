@@ -6,4 +6,5 @@ export const PHO = {
   'bai-gio': () => import('./bai-gio.js'),
   'pho-dem': () => import('./pho-dem.js'),
   'van-phong-khang': () => import('./van-phong-khang.js'),
+  'toa-nha': () => import('./toa-nha.js'),
 };

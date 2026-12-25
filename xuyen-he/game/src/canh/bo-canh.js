@@ -459,6 +459,36 @@ export const BO = {
     return { hemi, sun, nha, lo: (a) => { if (o.loThung) o.loThung.visible = a !== 'va'; }, lua: (a) => { const b = a !== 'tat'; ngon.visible = b; den.intensity = b ? 30 : 0; } };   // @bo lua bat|tat   // @bo lo va: vá xong lỗ thủng thuyền ông Năm
   },
   // văn phòng tầng cao trên phố, đêm: cửa kính lớn nhìn ra đèn thành phố, bàn gỗ, ghế da, đèn bàn. Cửa kính ở z = −3, bàn ở (0, −0.6)
+  // Chặng 4 – toà nhà đang xây (đêm): sân trước x −20…20, z −3…14; khung bê tông 5 tầng x −12…12, z −14…−4; giàn giáo + lối ván dọc mặt trước z ≈ −3.6;
+  // cổng + biển "ĐẤT VÀNG TOWER" ở z 14; thùng lửa trên sân thượng (ánh cam); cần cẩu. o.bat: biển phủ bạt xanh (sau 5.7).
+  toa_nha(scene, o = {}) {
+    seed = 13; const nha = [], bt = M('#8e8a82', .95), toi = M('#2a2a30');
+    const g0 = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), M('#3a3a3e')); g0.rotation.x = -Math.PI / 2; g0.position.y = -.02; scene.add(g0);
+    box(40, .06, 17, M('#7a766e', .95), 0, .01, 5.5, scene);
+    for (let f = 0; f < 6; f++) box(24, .3, 10, bt, 0, f * 3.2 + (f ? 0 : -.1), -9, scene);   // sàn các tầng
+    for (const x of [-11.6, -6, 0, 6, 11.6]) for (const z of [-13.6, -9, -4.4]) box(.6, 16, .6, bt, x, 8, z, scene);
+    const luoi = new THREE.MeshStandardMaterial({ color: '#2e7a4a', transparent: true, opacity: .45, side: THREE.DoubleSide, roughness: 1 });
+    const lg = new THREE.Mesh(new THREE.PlaneGeometry(24.6, 12), luoi); lg.position.set(0, 10.2, -3.2); scene.add(lg);
+    for (let x = -12; x <= 12; x += 2) { box(.08, 16, .08, M('#c9a23a', .5), x, 8, -3.1, scene); box(.08, 16, .08, M('#c9a23a', .5), x, 8, -4.1, scene); }   // giàn giáo
+    for (let y = 1.6; y < 16; y += 1.6) box(24.2, .06, .06, M('#c9a23a', .5), 0, y, -3.1, scene);
+    for (let x = -11.5; x <= 11.5; x += 1) box(.95, .05, 1, M('#8a6a4a', .8), x, .06, -3.6, scene);   // lối ván dưới chân giàn giáo
+    // cần cẩu
+    box(.5, 10, .5, M('#e0a020', .6), 8, 21, -11, scene); box(16, .4, .4, M('#e0a020', .6), 4, 26, -11, scene); box(1.4, 1, 1, M('#3a3a40'), 11.4, 25.4, -11, scene);
+    // thùng lửa sân thượng
+    const lua = new THREE.PointLight('#ff8a3a', 40, 22, 1.4); lua.position.set(3, 17.4, -9); scene.add(lua);
+    const ngon = new THREE.Mesh(new THREE.ConeGeometry(.5, 1.2, 8), new THREE.MeshBasicMaterial({ color: '#ff9a3a' })); ngon.position.set(3, 17.2, -9); scene.add(ngon); box(.8, 1, .8, M('#8a3a2a'), 3, 16.5, -9, scene);
+    // cổng + biển quảng cáo
+    for (const x of [-4, 4]) box(.4, 3, .4, M('#5a5a60'), x, 1.5, 14, scene);
+    const bien = new THREE.Group(); bien.position.set(10, 0, 12.6); scene.add(bien);
+    box(.2, 4.4, .2, M('#4a4a50'), -2.6, 2.2, 0, bien); box(.2, 4.4, .2, M('#4a4a50'), 2.6, 2.2, 0, bien);
+    const tb = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.4), o.bat ? M('#2a6ab0', .9) : new THREE.MeshBasicMaterial({ map: texChu('ĐẤT VÀNG TOWER', 512, 200, '#c9a23a', '#141218') })); tb.position.set(0, 3.6, .12); tb.rotation.y = Math.PI; bien.add(tb);
+    if (!o.bat) { const t2 = new THREE.Mesh(new THREE.PlaneGeometry(6, .6), new THREE.MeshBasicMaterial({ map: texChu('Gieo đất vàng – Gặt tương lai', 512, 64, '#141218', '#c9a23a') })); t2.position.set(0, 2.1, .12); t2.rotation.y = Math.PI; bien.add(t2); }
+    for (const [x, z] of [[-14, 6], [14, 2], [-16, 12]]) box(1.6, .8, 1, M('#b8b0a0'), x, .4, z, scene);   // bao xi măng chồng
+    for (const x of [-14, 0, 14]) { const l = new THREE.PointLight('#ffd890', 8, 14, 1.6); l.position.set(x, 4, 8); scene.add(l); box(.12, 4, .12, M('#4a4a50'), x, 2, 9, scene); }
+    const hemi = new THREE.HemisphereLight('#7a88b8', '#2a2028', .7); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#9ab0e0', .6); sun.position.set(-8, 14, 10); scene.add(sun);
+    return { hemi, sun, nha };
+  },
   // Chặng 4 – toà văn phòng luật sư Khang, tầng 2 (đêm, không trần để nhìn từ trên). Mái tôn khu trọ ở phía tây (x −15…−8.6),
   // cửa sổ phòng kho (x −8.4, z −4). Hàng phòng bắc: kho · phòng họp · phòng Khang (sáng đèn); hành lang z −1…1.6; hàng nam: kế toán · photo · cầu thang.
   toa_khang(scene) {

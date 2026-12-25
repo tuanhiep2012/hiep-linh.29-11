@@ -20,7 +20,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
   const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
   addEventListener('resize', resize); resize();
-  const set = BO[data.bo](scene, { pho: true, ...(data.o || {}) }), sky = TROI[data.troi || 'chieu'];
+  const L0 = docLuu(), set = BO[data.bo](scene, { pho: true, ...(data.o || {}), ...Object.assign({}, ...Object.entries(data.oKhi || {}).filter(([k]) => (L0.pho || []).includes(k)).map(([, v]) => v)) }), sky = TROI[data.troi || 'chieu'];
   scene.background = new THREE.Color(sky.bg); scene.fog = new THREE.Fog(sky.bg, sky.fog[0], sky.fog[1]); set.hemi.intensity = sky.hemi; set.sun.intensity = sky.sun; set.sun.color.set(sky.sunC);
 
   // tiến độ
@@ -58,6 +58,12 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   let duoiA = null, duoiCho = 1.5;
   if (DUOI) { duoiA = new Actor(DUOI.id, byId[DUOI.id] || { n: DUOI.n, look: danLook(2) }, scene); duoiA.root.position.set(DUOI.tu[0], 0, DUOI.tu[1]); duoiA.walk = 1; }
   let lenNghi = 1.5, lenDong = 0;
+  // rượt kẻ chạy trốn (data.tron = { id, khi, diem, duong: [[x,z]…], toc, bat, ve, nem: giây, chu }): hắn chạy theo đường, ném đồ (vòng đỏ báo trước, trúng thì chậm);
+  // bắt kịp → vào điểm `diem`; hắn tới cuối đường trước → cả hai về chỗ cũ
+  const TRON = data.tron && coDiem(data.tron.khi) && !coDiem(data.tron.diem) && (!auto || /[?&]len=1/.test(location.search)) ? data.tron : null;
+  let tronA = null, tronI = 1, tronCho = 1.2, nemT = 2, cham = 0; const nems = [];
+  if (TRON) { tronA = new Actor(TRON.id, byId[TRON.id] || { n: TRON.n, look: danLook(4) }, scene); tronA.root.position.set(TRON.duong[0][0], 0, TRON.duong[0][1]); }
+  const tronLai = () => { tronA.root.position.set(TRON.duong[0][0], 0, TRON.duong[0][1]); tronI = 1; tronCho = 1.5; P.root.position.set(...[TRON.ve[0], 0, TRON.ve[1]]); for (const n of nems) scene.remove(n.m); nems.length = 0; };
   const nhinThay = (ox, oz, h, tam, goc, p) => { const dx = p.x - ox, dz = p.z - oz, l = Math.hypot(dx, dz); if (l > tam) return false; let d = Math.atan2(dx, dz) - h; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) > goc / 2 && l > .9) return false;
     for (let k = .3; k < l; k += .3) if (vung(ox + dx / l * k, oz + dz / l * k) < 0) return false; return true; };   // tường chắn: đường nhìn phải nằm trong vùng đi được
   function biThay(ai) {
@@ -193,7 +199,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     // cửa có thể là cả một cạnh chung: lấy điểm trên cạnh đó gần đích nhất (chừa mép)
     const [a, b, c, d] = data.dat[s], [e, f, g, h] = data.dat[v], kep = (t, lo, hi) => { const m = Math.min(.8, (hi - lo) / 2); return Math.min(Math.max(t, lo + m), hi - m); };
     const cx = kep(tx, Math.max(a, e), Math.min(c, g)), cz = kep(tz, Math.max(b, f), Math.min(d, h));
-    if (Math.hypot(cx - x, cz - z) < 1) return [(cx + (e + g) / 2) / 2, (cz + (f + h) / 2) / 2];   // tới cửa rồi → hướng vào giữa vùng kế
+    if (Math.hypot(cx - x, cz - z) < 1) return [Math.min(Math.max(tx, e + .4), g - .4), Math.min(Math.max(tz, f + .4), h - .4)];   // tới cửa rồi → hướng về đích, kẹp trong vùng kế (vùng chữ nhật nên đi thẳng được)
     return [cx, cz];
   }
 
@@ -204,7 +210,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   function gan() {
     const p = P.root.position;
     if (vs?.nhan && !vitCho) { const c = conCho().map((o) => [o, Math.hypot(p.x - o.c.x, p.z - o.c.z)]).filter(([, l]) => l < .7).sort((a, b) => a[1] - b[1])[0]; if (c) return { loai: 'cho', o: c[0], ten: c[0].c.ten + ' (giữ E)' }; }
-    const d = diemM.filter((o) => Math.hypot(p.x - o.d.x, p.z - o.d.z) < 1.2 && !(o.d === vd && vs.nhan && conCho().length)).sort((a, b) => b.dang - a.dang)[0];   // điểm đang mở được ưu tiên hơn điểm cũ ở gần
+    const d = diemM.filter((o) => !(TRON && o.d.id === TRON.diem) && Math.hypot(p.x - o.d.x, p.z - o.d.z) < 1.2 && !(o.d === vd && vs.nhan && conCho().length)).sort((a, b) => b.dang - a.dang)[0];   // điểm đang mở được ưu tiên hơn điểm cũ ở gần
     if (d) return { loai: 'diem', o: d.d, ten: d.d.viec ? (vs.nhan ? 'Báo xong: ' : 'Nhận việc: ') + d.d.ten : (d.dang ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
     const n = npcs.map((o) => [o, Math.hypot(p.x - o.a.root.position.x, p.z - o.a.root.position.z)]).filter(([, l]) => l < 1.9).sort((a, b) => a[1] - b[1])[0];
     if (n) return { loai: 'nguoi', o: n[0], ten: 'Nói chuyện: ' + n[0].a.name };
@@ -271,7 +277,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     // đi
     const [dx, dz] = noiDang || lenDong > 0 || !menu.classList.contains('hide') ? [0, 0] : dir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
     if (dx || dz) {
-      const v = (run ? 5.4 : 3.2) * dt;
+      const v = (run ? 5.4 : 3.2) * dt * (cham > 0 ? .45 : 1);
       // vướng thì thử lệch hướng dần (±25°…±80°) để trượt quanh bàn ghế, người đứng
       // nhớ phía đã lệch lần trước để không giật qua lại trước vật dài (bảng tin)
       for (const g of [0, .45 * lech, .9 * lech, 1.4 * lech, 1.62 * lech, -.45 * lech, -.9 * lech, -1.4 * lech, -1.62 * lech]) {
@@ -281,6 +287,22 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       const want = Math.atan2(dx, dz); let d = want - P.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); P.root.rotation.y += d * Math.min(1, dt * 14);
       P.walk = 1; P.t += dt * (run ? .7 : 0);
     } else P.walk = 0;
+    if (TRON && !noiDang) {
+      const q = tronA.root.position; cham -= dt;
+      if ((tronCho -= dt) <= 0) {
+        const [tx, tz] = TRON.duong[tronI], l = Math.hypot(tx - q.x, tz - q.z), xa = Math.hypot(q.x - p.x, q.z - p.z);
+        if (l < .15) { if (++tronI >= TRON.duong.length) { bao(TRON.thoat || 'Hắn chạy thoát! Đuổi lại'); st.thoat = (st.thoat || 0) + 1; tronLai(); } }
+        else { const sp = Math.min(l, (TRON.toc || 3.8) * (xa > 9 ? .55 : 1) * dt); q.x += (tx - q.x) / l * sp; q.z += (tz - q.z) / l * sp; tronA.root.rotation.y = Math.atan2(tx - q.x, tz - q.z); tronA.walk = 1; tronA.t += dt * .7; }
+        if ((nemT -= dt) <= 0 && xa < 10) {   // ném thùng sơn / cốp pha về phía Phong
+          nemT = TRON.nem || 2.6; const m = new THREE.Mesh(new THREE.RingGeometry(.75, 1, 24), new THREE.MeshBasicMaterial({ color: '#ff3a2a', transparent: true, opacity: .8, side: THREE.DoubleSide, depthWrite: false }));
+          m.rotation.x = -Math.PI / 2; m.position.set(p.x, .05, p.z); scene.add(m); nems.push({ m, t: 1.1 }); bao(TRON.chu || 'Né!');
+        }
+        if (Math.hypot(q.x - p.x, q.z - p.z) < (TRON.bat || .9)) { const d = data.diem.find((o) => o.id === TRON.diem); st.di = d.mo; st.bat = 1; noiDang = true; bao('BẮT ĐƯỢC!'); setTimeout(() => { location.search = `${d.mo}&ve=pho&diem=${d.id}&pho=${d.sang || khoa}`; }, 600); }
+      } else tronA.walk = 0;
+      tronA.update(dt);
+      for (let i = nems.length - 1; i >= 0; i--) { const n = nems[i]; n.t -= dt; n.m.material.opacity = .4 + .4 * Math.abs(Math.sin(n.t * 9));
+        if (n.t <= 0) { if (Math.hypot(p.x - n.m.position.x, p.z - n.m.position.z) < 1) { cham = 1.4; bao('Trúng thùng sơn – chậm lại!'); st.trung = (st.trung || 0) + 1; } scene.remove(n.m); nems.splice(i, 1); } }
+    }
     if (LEN || DUOI) {
       lenNghi -= dt; if (lenDong > 0) lenDong -= dt;
       for (const o of canh) {   // bảo vệ đi tuần theo đường vòng, dừng ở mỗi góc (c.dung giây) nhìn quanh
@@ -317,7 +339,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       if (Math.abs(dxp) < 1.1 && Math.abs(dzp) < .7) { const nz = o.g.position.z + Math.sign(dzp || 1) * .72; if (thoang(p.x, nz)) p.z = nz; if (!o.coi || now - o.coi > 1500) { o.coi = now; bao('Bíp bíp!'); } }
     }
     // điểm sáng nhấp nháy
-    for (const o of diemM) if (o.dang) { o.ring.scale.setScalar(1 + Math.sin(now * .004) * .06); o.g.visible = !(o.d === vd && vs.nhan && conCho().length); }
+    for (const o of diemM) if (o.dang) { o.ring.scale.setScalar(1 + Math.sin(now * .004) * .06); o.g.visible = !(o.d === vd && vs.nhan && conCho().length) && !(TRON && o.d.id === TRON.diem); }
     // mũi tên chỉ đường
     if (next) {
       const t = dich(), [hx, hz] = huong(p.x, p.z, t[0], t[1]), l = Math.hypot(t[0] - p.x, t[1] - p.z);

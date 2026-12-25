@@ -191,6 +191,8 @@ export function combatAPI(G) {
     },
     // Song Sơn: húc đôi
     chargeTick(f) {
+      // lao thân đâm vào cột / vật cứng (TIERS.*.cot): ngã choáng 3 giây
+      if (f.tt?.cot && f.t > .08) for (const o of G.world.solids) if (!o.sap && Math.abs(f.pos.x - o.x) < o.hw + .45 && Math.abs(f.pos.z - o.z) < o.hd + .45) { f.vel.set(0, 0, 0); f.downDur = 3; f.set('down'); G.pop(f, 'ĐÂM CỘT! CHOÁNG', 'big'); G.shake(.3); G.sfx('kick', 30); G.stats.damCot = (G.stats.damCot || 0) + 1; if (o.o) G.wobble?.(o.o); return; }
       for (const t of foes(G, f)) {
         if (!t.up || f.dist(t) > 1.35 || (f.chargeHit ||= new Set()).has(t)) continue;
         f.chargeHit.add(t); G.hit(f, t, MOVES.hk, f.chargeDir, { base: 28, push: 7, down: true, unblockable: true });

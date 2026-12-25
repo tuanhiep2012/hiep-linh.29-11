@@ -219,3 +219,15 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - **Trận giữ** (`dai-chien.js`): `gio` (giây; `gioCo: { cờ: ±giây }`; `?gio=` để thử), `giu: { diem: [[x,z,tên]], ben, r, tru }` (vòng xanh/vàng/đỏ; có địch mà không còn ai phe mình trong vòng → trừ độ bền `tru` × tối đa 3 địch mỗi giây), `tran` (trần người cùng lúc, dư thì xếp hàng), `dotCon` + `dot.giay` (đợt kế), `lap` (đợt lặp khi hết đợt mà còn giờ). Đợt: `vien: [[khoá, số | [[qm, số]…], x, z, cờ?]]` viện binh khách giữ chỗ (không vào thanh đồng đội), `themCo: { cờ: { bậc: thêm, noi } }`.
 - HEROES mới: sv, trailang, tnben, duadeo, hoctro, nguoichoTa, truongcu, khanh (tài `vongsang`: phe mình 4,5 m ×1,25), cuongbd (tài `goithem`: 4 đàn em / 30 s, tối đa 16). TIERS: botot, aoden.
 - Cờ mới: tat_camera, luc_ho_so, ban_sao_tay, ban_sao_khang, lo_som, gap_toan, toan_den_som, goi_vien_binh, thang_dai_chien.
+
+## Chặng 4 – cùng đêm Bãi Gió → toà nhà → gặp lại Tùng
+- **Trận Thạch** `giu-don`: người chơi là `thach` (doi[0] không cần là Phong). `giu.ten` (tên thanh, vd. "Cửa"), `giu.noi30` (thoại khi độ bền < 30), `giu.khongThua: { co, noi }` (về 0 = vẫn thắng, ghi cờ – tung_tray).
+- **Mốc máu** `T.moc: [{ ai: bậc, hp: .5, noi: [[ai, câu]…] }]` – thoại chạy nền khi trùm còn ≤ hp.
+- **Lao thân đâm cột** `TIERS.*.cot` (Bò Tót): lao vào vật cứng → ngã choáng 3 giây (`G.stats.damCot`). Vật mới `cot_be_tong`.
+- **Thanh Két** `T.lua = { ai, x, z, r, toc, lui, noi, co }`: trùm đứng trong vòng r quanh thùng lửa thì két cháy (%/giây = toc); cứ `lui` giây trùm lùi về thùng lửa; > 50% lúc thắng → cờ `ket_chay_nhieu`. (`T.ket` vẫn là chữ thắng/thua.)
+- **Pha** thêm: `uot` (sàn ướt từ pha này), `ketDung` (két thôi cháy), `vao: [[khoá, x, z]]` (người vào đội giữa trận – Khải pha 3).
+- **Rượt kẻ chạy** (bản đồ đi bộ) `data.tron = { id, khi, diem, duong, toc, nem, bat, ve, chu, thoat }`: hắn chạy theo đường (Phong xa > 9 m thì chậm lại), ném đồ (vòng đỏ 1,1 s; trúng thì Phong chậm 1,4 s); bắt kịp → mở điểm `diem`; tới cuối đường → làm lại. Bot tắt (bật bằng `&len=1`).
+- `data.oKhi: { điểm: { tuỳ chọn bộ cảnh } }` – đổi bộ cảnh theo điểm đã xong (pho-dem: sau `sang-v` thì hết máy xúc + giấy giải toả). Người trên bản đồ được đổi câu theo điểm ở bản đồ khác.
+- Bộ cảnh `toa_nha` (o.bat: biển phủ bạt xanh). Bản đồ `toa-nha`: truoc-toa → tang-3 (trận bo-tot) → rượt Khang → bat-khang → san-thuong (trận ca-ho) → sang-v → pho-dem.
+- pho-dem thêm: cung-dem → giu-don → tin-bo → toa-nha → gap-lai-tung → bat-xanh; người nói chuyện sau khi Tùng về (tung, khoa, mai), câu "phố xé bảng" (cô Hạnh, Quân).
+- HEROES: thach, duc, baovev, tung; TIERS: kinhram, caho. Cờ: thach_giu_tung, tung_tray, ha_bo_tot, so_tay_khang, ha_ca_ho, ket_chay_nhieu, sang_v, tung_ve.

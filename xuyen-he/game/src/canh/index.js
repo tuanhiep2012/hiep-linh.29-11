@@ -50,4 +50,11 @@ export const CANH = {
   'thoat': () => import('./thoat.js'),
   'chu-toan': () => import('./chu-toan.js'),
   'goi-vien-binh': () => import('./goi-vien-binh.js'),
+  'cung-dem': () => import('./cung-dem.js'),
+  'tin-bo': () => import('./tin-bo.js'),
+  'truoc-toa': () => import('./truoc-toa.js'),
+  'bat-khang': () => import('./bat-khang.js'),
+  'sang-v': () => import('./sang-v.js'),
+  'gap-lai-tung': () => import('./gap-lai-tung.js'),
+  'bat-xanh': () => import('./bat-xanh.js'),
 };
