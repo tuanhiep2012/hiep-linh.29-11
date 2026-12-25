@@ -47,6 +47,10 @@
   <button id="toPho" class="big" onclick="location.search='pho=khu-tro'">🚶 PHỐ KHU TRỌ (đi bộ, theo cốt truyện)</button>
   <button id="toLang" onclick="location.search='pho=ben-do'">🌾 LÀNG BẾN ĐÒ (đi bộ – vào thẳng chặng 1)</button>
   <button id="toBan" onclick="location.search='pho=ban-may'">⛰️ BẢN MÂY (đi bộ – vào thẳng chặng 2)</button>
+  <button id="toTuDo" class="hide" onclick="document.getElementById('tuDoChon').classList.toggle('hide')">🗺️ CHƠI TỰ DO (sau HẾT)</button>
+  <div id="tuDoChon" class="row hide"><button onclick="location.search='pho=ben-do'">🌾 Làng</button><button onclick="location.search='pho=ban-may'">⛰️ Bản Mây</button><button onclick="location.search='pho=bai-gio'">🌊 Bãi Gió</button><button onclick="location.search='pho=pho-dem'">🏙️ Phố</button></div>
+  <button id="toNk" onclick="location.search='nhatky=1'">📔 Nhật ký ảnh</button>
+  <script>try { if (JSON.parse(localStorage.getItem('xh_luu') || '{}').co?.het_game) document.getElementById('toTuDo').classList.remove('hide'); } catch (e) {}</script>
   <button id="toCanh" onclick="location.search='canh=roi-pho'">🎬 Xem cắt cảnh "Rời phố"</button>
   <button id="toCanh2" onclick="location.search='canh=tra-da'">🎬 Xem cảnh 1.4 "Quán trà đá cô Hạnh"</button>
   <button id="toTran">🔁 Đổi trận</button>

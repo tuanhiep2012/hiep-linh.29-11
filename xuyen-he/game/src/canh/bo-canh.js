@@ -51,6 +51,12 @@ function nhaOng(p, x, z, w, d, n, face, mats) {
 
 // phần thêm cho bản đồ đi bộ: chợ, hẻm sau chợ, sân bóng khu trọ, tiệm sửa xe đầu ngõ, bảng tin, xe để trong hẻm
 function dungPho(scene, mats, nha) {
+  { // trạm y tế phường: nhà ống sơn trắng phía bắc đường lớn (x −13.2, mặt z ≈ −12), biển xanh chữ thập đỏ, hàng ghế chờ inox
+    box(4.1, 6.4, .06, M('#f4f2ec'), -13.2, 3.2, -11.92, scene);
+    const b = box(3.4, .6, .06, new THREE.MeshBasicMaterial({ map: texChu('✚ TRẠM Y TẾ PHƯỜNG', 384, 68, '#fff', '#2a6a9a') }), -13.2, 3.1, -11.86, scene); b.userData.sign = 1;
+    box(1.4, 2.1, .05, M('#9ab8c8', .3), -13.2, 1.05, -11.86, scene);
+    box(2.4, .06, .5, M('#c8ccd4', .3), -15.4, .45, -11.4, scene); for (const x of [-16.4, -14.4]) box(.06, .45, .45, M('#a8acb4'), x, .22, -11.4, scene);
+  }
   const P = (id, x, z, ry = 0, sc = 1) => { const b = buildProp(id); b.g.position.set(x, 0, z); b.g.rotation.y = ry; b.g.scale.multiplyScalar(sc); scene.add(b.g); return b.g; };
   const san = (w, d, c, x, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, .006, z); scene.add(m); return m; };
   // chợ: nền gạch, 2 dãy sạp có mái bạt
@@ -130,6 +136,16 @@ function dungLang(scene, o) {
   const nha = [];
   const P = (id, x, z, ry = 0, sc = 1) => { const b = buildProp(id); b.g.position.set(x, 0, z); b.g.rotation.y = ry; b.g.scale.multiplyScalar(sc); scene.add(b.g); return b.g; };
   const san = (w, d, c, x, z, y = .005) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), c.isMaterial ? c : M(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
+  // trụ sở xã (vôi vàng, 5, −7) + trạm y tế xã (vôi xanh, giàn mướp, 11.4, −7) phía bắc đường, sân đất z −9…−1.5
+  san(13, 7.4, '#b8a47a', 8, -5.2, .02);
+  for (const [x, mau, chu, nen] of [[5, '#e0c870', 'UBND XÃ BẾN ĐÒ', '#c8141d'], [11.4, '#9ac8c0', '✚ TRẠM Y TẾ XÃ', '#2a6a9a']]) {
+    const g = new THREE.Group(); g.position.set(x, 0, -8.2); scene.add(g); nha.push(g);
+    box(5, 2.6, 3.2, M(mau), 0, 1.3, 0, g); mai(g, 5.8, 4, .9, M('#9a4a2a', .8), 0, 2.6, 0);
+    box(.9, 1.8, .05, M('#5a4a3a'), 0, .9, 1.63, g); for (const sx of [-1.6, 1.6]) box(.9, .8, .05, M('#3a4a5a'), sx, 1.4, 1.63, g);
+    const b = box(2.4, .42, .05, new THREE.MeshBasicMaterial({ map: texChu(chu, 256, 44, '#fff', nen) }), 0, 2.25, 1.66, g); b.userData.sign = 1;
+  }
+  { const gm = new THREE.Group(); gm.position.set(11.4, 0, -5.4); scene.add(gm); for (const [x, z] of [[-1.6, -.6], [1.6, -.6], [-1.6, .9], [1.6, .9]]) box(.08, 2, .08, M('#6a5a3a'), x, 1, z, gm); box(3.4, .06, 1.7, M('#4a8a3a', .9), 0, 2, .15, gm); }   // giàn mướp
+  box(1.6, .4, .4, M('#a8a8b0'), 4.2, .2, -5.8, scene);   // ghế trước trụ sở
   // nền xa + đồng lúa hai phía + đường đất
   san(400, 400, '#7a8a4a', 0, 0, -.02);
   const lt = texLua(); lt.repeat.set(14, 10);

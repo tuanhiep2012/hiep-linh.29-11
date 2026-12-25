@@ -38,6 +38,9 @@ export default {
       cho: [-2.1, -1.7, -1.3].map((z) => ({ x: -3.1, z, ten: 'Lau kính tủ', giu: 1.6, ve: { loai: 'kinh', p: [-3.92, .78, z], ry: Math.PI / 2, s: [.38, .46] } })),
       sau: [['Ông chủ tiệm sửa xe đầu ngõ', 'Bugi mới rồi đấy. Lần này đạp một phát là nổ.', 'lắp bugi vào con Wave']], do: { bugi: 1 }, goi: 'Nhận Bugi – chú chủ tiệm thay luôn vào con Wave',
     } },
+    // nhiệm vụ phụ (phu) – "Thuốc cho bà Chín": trạm y tế phường (bắc đường lớn) → dãy trọ cũ trong hẻm (tầng 4) → về trạm
+    { id: 'thuoc-ba-chin', ten: 'Chị Nga ở trạm y tế phường', o: 'trạm y tế phường (bắc đường lớn)', x: -13.2, z: -10, mo: 'canh=chi-nga', phu: 1, truoc: 'tra-da' },
+    { id: 'ba-chin', ten: 'Mang thuốc lên tầng 4 cho bà Chín', o: 'dãy trọ cũ trong hẻm', x: -1.5, z: 22, mo: 'canh=ba-chin', phu: 1, truoc: 'thuoc-ba-chin' },
     { id: 'cuu-quan', ten: 'Tiếng hét trong hẻm sau chợ', o: 'hẻm sau chợ', x: 29.5, z: 9.9, mo: 'tran=cuu-quan' },
     { id: 'roi-pho', ten: 'Lên xe rời phố', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'canh=roi-pho' },
     { id: 'duong-1', ten: 'Đường 1: Phố → Làng Bến Đò', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'duong=duong-1', sang: 'ben-do' },
@@ -51,6 +54,7 @@ export default {
     tiem: { n: 'Ông chủ tiệm sửa xe đầu ngõ', look: { h: .98, w: 1.12, skin: '#a8703f', hair: '#3a3a3a', hs: 'bald', top: '#5a5a50', topT: 'tank', pants: '#2a3a5a', shoes: '#141218', acc: [], layer: [] } },
   },
   nguoi: [
+    { id: 'nga', x: -14.4, z: -10.6, h: 160, noi: ['Có trầy xước gì thì cứ ghé, chị băng cho.', 'Trạm có mỗi chị thôi.'] },
     { id: 'cohanh', x: -1.25, z: -0.45, h: 60, noi: ['Hai đứa ngồi đi. Trà đá hai cốc, hướng dương cô mời.', 'Lại cái quảng cáo này. Ngày chiếu chục lần, cô thuộc cả bài nhạc rồi.'], sau: { 'tra-da': ['Đi sớm về sớm nhá!', 'Tìm được bạn thì đưa nó về đây, cô cho ở trọ… miễn là khu trọ còn.'] } },
     { id: 'toan', x: -1.3, z: 3.0, h: 90, ngoi: 1, noi: ['Công ty này mới nổi được hai năm nay thôi. Trước đấy chẳng ai nghe tên.'], sau: { 'tra-da': ['Có chuyện gì thì báo công an xã ở đấy, đừng tự làm liều.'] } },
     { id: 'khai', x: 0, z: 39.5, h: 180, den: 'ti-thi', noi: ['Ra sân bóng khu trọ, đấu lại một trận. Giao hữu thôi. Thua thì đừng khóc.', 'Vai tao lành lâu rồi. Cái tự ái thì chưa.'] },

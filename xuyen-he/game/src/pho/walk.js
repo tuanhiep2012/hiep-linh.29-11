@@ -9,6 +9,7 @@ import { danLook } from '../data.js';
 import { makeTouch } from '../ui.js';
 import { docLuu, ghiLuu, DO, themDo, troiBuoi, hienDongHo, luuBan, docBan, CHIEU, coChieu } from '../luu.js';
 import { HEROES } from '../data.js';
+import { moNhatKy } from '../nhat-ky.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, id, css, parent = document.body) => { const e = document.createElement(tag); if (id) e.id = id; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
@@ -25,9 +26,12 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   // tiến độ
   const L = docLuu(), xong = new Set(L.pho || []);
+  // chơi tự do (sau HẾT – cờ het_game): mạch chính coi như xong hết, còn điểm phụ chưa làm; thêm điểm "Chụp lại ảnh vùng" (data.anh = [cảnh, x, z])
+  const TUDO = !!L.co?.het_game;
+  if (TUDO) { for (const d of data.diem) if (!d.phu) xong.add(d.id); if (data.anh && !data.diem.some((d) => d.id === 'chup-lai')) data.diem.push({ id: 'chup-lai', phu: 1, ten: 'Chụp lại ảnh vùng', o: 'cả đoàn đứng chờ', x: data.anh[1], z: data.anh[2], mo: `canh=${data.anh[0]}&mot=1` }); }
   { let doi = false; for (const d of data.diem) if (d.buoi && xong.has(d.id) && !(L.buoiDa || []).includes(d.id) && L.co?.dong_ho_3_ngay) { troiBuoi(L, d.buoi, d.id); doi = true; } if (doi) ghiLuu(L); }   // đồng hồ 3 ngày: điểm có buoi vừa xong thì trôi
   const boQua = (d) => (d.neuCo && !L.co?.[d.neuCo]) || (d.khongCo && L.co?.[d.khongCo]) || d.phu;   // điểm tuỳ chọn: chỉ mở khi có cờ (neuCo) / khi chưa có cờ (khongCo); phu = điểm phụ, không nằm trong mạch chính
-  const moPhu = (d) => d.phu && !(d.neuCo && !L.co?.[d.neuCo]) && !(d.khongCo && L.co?.[d.khongCo]);   // điểm tuỳ chọn: chỉ mở khi có cờ (vd. học chiêu Đò Ngang)
+  const moPhu = (d) => d.phu && !(d.neuCo && !L.co?.[d.neuCo]) && !(d.khongCo && L.co?.[d.khongCo]) && (!d.truoc || xong.has(d.truoc)) && (!d.qm || (L.qm || 0) >= d.qm);   // truoc: cần xong điểm đó trước; qm: cần đủ Quý mến   // điểm tuỳ chọn: chỉ mở khi có cờ (vd. học chiêu Đò Ngang)
   const next = data.diem.find((d) => !xong.has(d.id) && !boQua(d)) || null;
   const coDiem = (id) => xong.has(id);
 
@@ -61,6 +65,11 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   // rượt kẻ chạy trốn (data.tron = { id, khi, diem, duong: [[x,z]…], toc, bat, ve, nem: giây, chu }): hắn chạy theo đường, ném đồ (vòng đỏ báo trước, trúng thì chậm);
   // bắt kịp → vào điểm `diem`; hắn tới cuối đường trước → cả hai về chỗ cũ
   const TRON = data.tron && coDiem(data.tron.khi) && !coDiem(data.tron.diem) && (!auto || /[?&]len=1/.test(location.search)) ? data.tron : null;
+  // cõng người (diem.cong = { ai, dung }): điểm phụ đang mở có cong → người đó trên lưng Phong tới khi vào điểm; chạy làm thanh "sức" tụt, về 0 thì phải dừng cho uống nước
+  const CONG = data.diem.find((d) => d.cong && moPhu(d) && !xong.has(d.id)) || null; let congSuc = 100, congDung = 0, congEl = null;
+  let congA = null; if (CONG) { congA = new Actor(CONG.cong.ai, byId[CONG.cong.ai], scene); P.root.add(congA.root); congA.root.position.set(0, .42, -.3); congA.pose = 'ngoi';
+    congEl = document.createElement('div'); congEl.style.cssText = 'position:fixed;left:50%;top:40px;transform:translateX(-50%);width:200px;height:12px;border-radius:6px;background:#141218cc;z-index:30;overflow:hidden;pointer-events:none'; congEl.innerHTML = '<div style="height:100%;width:100%"></div>'; document.body.appendChild(congEl);
+    const t = document.createElement('div'); t.style.cssText = 'position:fixed;left:50%;top:22px;transform:translateX(-50%);color:#fff;font:700 13px system-ui;z-index:30;text-shadow:0 1px 3px #000;pointer-events:none'; t.textContent = '🧓 ' + (byId[CONG.cong.ai]?.n || '') + ' – đi chậm (đừng chạy)'; document.body.appendChild(t); }
   let tronA = null, tronI = 1, tronCho = 1.2, nemT = 2, cham = 0; const nems = [];
   if (TRON) { tronA = new Actor(TRON.id, byId[TRON.id] || { n: TRON.n, look: danLook(4) }, scene); tronA.root.position.set(TRON.duong[0][0], 0, TRON.duong[0][1]); }
   const tronLai = () => { tronA.root.position.set(TRON.duong[0][0], 0, TRON.duong[0][1]); tronI = 1; tronCho = 1.5; P.root.position.set(...[TRON.ve[0], 0, TRON.ve[1]]); for (const n of nems) scene.remove(n.m); nems.length = 0; };
@@ -106,7 +115,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const vitCho = vd?.viec.vit ? { d: vd, c: { x: vd.x, z: vd.z, ten: 'Lùa vịt' }, vit: true, da: vs.xong.length > 0 } : null;
   let vit = null;
   const conCho = () => vitCho ? (vitCho.da ? [] : [vitCho]) : cho.filter((o) => o.d === vd && !o.da);
-  function veCho(v) {   // vật của 1 chỗ; trả hàm vẽ theo tiến độ k (0 → 1)
+  function veCho(v) {   // vật của 1 chỗ; trả hàm vẽ theo tiến độ k (0 → 1); không có ve thì chỉ là chỗ đứng (hỏi chuyện…)
+    if (!v) return () => {};
     const g = new THREE.Group(); g.position.set(...v.p); g.rotation.y = v.ry || 0; scene.add(g);
     const MS = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, ...o });
     if (v.loai === 'bao') {   // bao thóc: nhấc dần lên, xong thì hiện ở chỗ xếp (v.den)
@@ -152,6 +162,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const hud = el('div', 'phoHud', '');
   const viec = el('div', 'phoViec', '', hud), goi = el('div', 'phoGoi', '', hud);
   const capNhat = () => {
+    if (!next && TUDO) { viec.innerHTML = '<b>Chơi tự do</b><br><i>Làm nốt việc nhỏ, chụp lại ảnh vùng · J: Nhật ký</i>'; return; }
     if (!next) { viec.innerHTML = data.het || '<b>Xong phần phố</b><br><i>Đi dạo tuỳ thích</i>'; return; }
     const n = vd?.viec.cho.length, con = vs ? conCho().length : 0;
     viec.innerHTML = vitCho && vs?.nhan && con ? `<b>Lùa vịt</b> vào chuồng tre: ${vit ? vit.vao : 0}/${vd.viec.vit.n} · <span id="phoVitT">${vit ? Math.ceil(vit.t) : ''}</span> s<br><i>đi vòng ra sau đàn, vịt chạy tránh mình</i> · <span id="phoM"></span>` : vs?.nhan ? (con ? `<b>Việc tiếp</b> ${vd.viec.ten} (${n - con}/${n})<br><i>giữ E ở chỗ sáng xanh</i> · <span id="phoM"></span>` : `<b>Việc tiếp</b> Báo xong: ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`) : `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`;
@@ -168,6 +179,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   }
   function veMo() { const d = DO[tuiChon]; tuiMo.style.display = d ? '' : 'none'; if (d) tuiMo.innerHTML = `<b>${d.icon} ${d.ten}</b><br>${d.mo}`; }
   addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) tuiEl.classList.toggle('dong'), tuiChon = null, veMo(); });
+  addEventListener('keydown', (e) => { if (e.code === 'KeyJ' && !e.repeat) moNhatKy(); });
+  { const b = el('button', 'phoNk', '📔'); b.title = 'Nhật ký (J)'; b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff'; b.onclick = () => moNhatKy(); document.body.appendChild(b); }
   const menu = el('div', 'phoMenu', ''); menu.className = 'panel hide';
   menu.innerHTML = `<h2>${data.ten}</h2><p class="ln">Đã xong ${xong.size}/${data.diem.length} việc</p><button class="big" id="phoTiep">Đi tiếp</button><button id="phoVe">Về menu</button><button id="phoXoa">Chơi lại phần phố (xoá tiến độ)</button>`;
   const pause = () => menu.classList.toggle('hide');
@@ -204,14 +217,14 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   }
 
   // đích của mũi tên: chỗ việc vặt gần nhất chưa xong, hoặc điểm tiếp theo
-  const dich = () => { const p = P.root.position, c = vs?.nhan ? conCho().sort((a, b) => Math.hypot(p.x - a.c.x, p.z - a.c.z) - Math.hypot(p.x - b.c.x, p.z - b.c.z))[0] : null; return c ? [c.c.x, c.c.z] : [next.x, next.z]; };
+  const dich = () => { const p = P.root.position, c = vs?.nhan ? conCho().sort((a, b) => Math.hypot(p.x - a.c.x, p.z - a.c.z) - Math.hypot(p.x - b.c.x, p.z - b.c.z))[0] : null; return c ? [c.c.x, c.c.z] : vs?.nhan && vd && !xong.has(vd.id) ? [vd.x, vd.z] : next ? [next.x, next.z] : [p.x, p.z]; };   // xong hết chỗ thì chỉ về điểm báo xong
   // nói chuyện / vào điểm
   const ui = dialogUI(auto); let noiDang = false, giu = null;
   function gan() {
     const p = P.root.position;
     if (vs?.nhan && !vitCho) { const c = conCho().map((o) => [o, Math.hypot(p.x - o.c.x, p.z - o.c.z)]).filter(([, l]) => l < .7).sort((a, b) => a[1] - b[1])[0]; if (c) return { loai: 'cho', o: c[0], ten: c[0].c.ten + ' (giữ E)' }; }
     const d = diemM.filter((o) => !(TRON && o.d.id === TRON.diem) && Math.hypot(p.x - o.d.x, p.z - o.d.z) < 1.2 && !(o.d === vd && vs.nhan && conCho().length)).sort((a, b) => b.dang - a.dang)[0];   // điểm đang mở được ưu tiên hơn điểm cũ ở gần
-    if (d) return { loai: 'diem', o: d.d, ten: d.d.viec ? (vs.nhan ? 'Báo xong: ' : 'Nhận việc: ') + d.d.ten : (d.dang ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
+    if (d) return { loai: 'diem', o: d.d, ten: d.d.viec ? (vs.nhan ? 'Báo xong: ' : 'Nhận việc: ') + d.d.ten : (d.dang || !xong.has(d.d.id) ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
     const n = npcs.map((o) => [o, Math.hypot(p.x - o.a.root.position.x, p.z - o.a.root.position.z)]).filter(([, l]) => l < 1.9).sort((a, b) => a[1] - b[1])[0];
     if (n) return { loai: 'nguoi', o: n[0], ten: 'Nói chuyện: ' + n[0].a.name };
     const v = (data.vat || []).find((o) => Math.hypot(p.x - o.x, p.z - o.z) < 1.5); if (v) return { loai: 'vat', o: v, ten: 'Xem: ' + v.ten };
@@ -266,7 +279,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   // điểm tự mở (tudong): vừa vào bản đồ là chạy luôn (vd. cắt cảnh đến làng)
   if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => location.replace(`?${next.mo}&ve=pho&diem=${next.id}&pho=${khoa}`), 400); }
   veTui();
-  window.__xh = { nha: () => boxes, keys, toi: () => next ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
+  window.__xh = { nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
   const camT = P.root.position.clone();
   let last = performance.now(), lech = 1;
@@ -277,7 +290,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     // đi
     const [dx, dz] = noiDang || lenDong > 0 || !menu.classList.contains('hide') ? [0, 0] : dir(), run = held.has('ShiftLeft') || held.has('ShiftRight') || keys.run;
     if (dx || dz) {
-      const v = (run ? 5.4 : 3.2) * dt * (cham > 0 ? .45 : 1);
+      if (CONG) { if (run) congSuc -= 18 * dt; else congSuc = Math.min(100, congSuc + 4 * dt); if (congSuc <= 0) { congSuc = 55; congDung = 2.6; bao(CONG.cong.dung || 'Dừng lại cho người trên lưng uống nước…'); st.congDung = (st.congDung || 0) + 1; } }
+      const v = (run ? (CONG ? 4.6 : 5.4) : 3.2) * dt * (cham > 0 ? .45 : 1) * (congDung > 0 ? 0 : 1);
       // vướng thì thử lệch hướng dần (±25°…±80°) để trượt quanh bàn ghế, người đứng
       // nhớ phía đã lệch lần trước để không giật qua lại trước vật dài (bảng tin)
       for (const g of [0, .45 * lech, .9 * lech, 1.4 * lech, 1.62 * lech, -.45 * lech, -.9 * lech, -1.4 * lech, -1.62 * lech]) {
@@ -287,6 +301,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       const want = Math.atan2(dx, dz); let d = want - P.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); P.root.rotation.y += d * Math.min(1, dt * 14);
       P.walk = 1; P.t += dt * (run ? .7 : 0);
     } else P.walk = 0;
+    if (congA) congA.update(dt);
+    if (CONG) { congDung -= dt; if (!(dx || dz)) congSuc = Math.min(100, congSuc + 8 * dt); if (congEl) { congEl.firstChild.style.width = Math.max(0, congSuc) + '%'; congEl.firstChild.style.background = congSuc < 30 ? '#e0503a' : '#6ac06a'; } }
     if (TRON && !noiDang) {
       const q = tronA.root.position; cham -= dt;
       if ((tronCho -= dt) <= 0) {
@@ -350,8 +366,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     // giữ E ở chỗ việc vặt
     if (giu) {
       const o = giu, l = Math.hypot(p.x - o.c.x, p.z - o.c.z);
-      if (!held.has('KeyE') || l > .9) { if (o.c.ve.loai === 'giay') o.k = 0; o.ve(o.k); giu = null; P.pose = 'dung'; }
-      else { o.k = Math.min(1, o.k + dt / (o.c.giu || 1)); o.ve(o.k); P.root.rotation.y = Math.atan2(o.c.ve.p[0] - p.x, o.c.ve.p[2] - p.z);
+      if (!held.has('KeyE') || l > .9) { if (o.c.ve?.loai === 'giay') o.k = 0; o.ve(o.k); giu = null; P.pose = 'dung'; }
+      else { o.k = Math.min(1, o.k + dt / (o.c.giu || 1)); o.ve(o.k); { const q = o.c.ve?.p || [o.c.x, 0, o.c.z - 1]; P.root.rotation.y = Math.atan2(q[0] - p.x, q[2] - p.z); }
         if (o.k >= 1) { o.da = true; o.vong && (o.vong.visible = false); vs.xong.push(o.i); ghiLuu(L); giu = null; P.pose = 'dung'; const con = conCho().length; bao((o.c.noi ? o.c.noi + ' · ' : '') + (con ? `Còn ${con} chỗ` : 'Xong! Quay lại ' + vd.o)); capNhat(); st.cho++; } }
     }
     for (const o of cho) if (o.vong && !o.da) o.vong.scale.setScalar(1 + Math.sin(now * .006) * .1);

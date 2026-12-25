@@ -2,6 +2,7 @@
 const q = new URLSearchParams(location.search), canh = q.get('canh'), duong = q.get('duong'), auto = q.has('auto');
 const $ = (id) => document.getElementById(id);
 const { nutVePho } = await import('./luu.js');
+if (q.has('nhatky')) { (await import('./nhat-ky.js')).moNhatKy(); document.getElementById('nkDong').onclick = () => { location.search = ''; }; }
 if (canh) {
   $('menu').classList.add('hide');
   const { CANH } = await import('./canh/index.js'), { playScene, setAudio } = await import('./canh/play.js');
@@ -10,7 +11,7 @@ if (canh) {
     $('canhStart').classList.add('hide'); $('canhUI').classList.remove('hide');
     if (!auto) try { setAudio(new (window.AudioContext || window.webkitAudioContext)()); } catch { /* không tiếng */ }
     await playScene(data, { auto });
-    if (data.tiep && !auto) { const u = new URLSearchParams(location.search); u.set('canh', data.tiep); u.set('lien', '1'); location.search = u.toString(); return; }   // chuỗi cảnh liền: data.tiep = khoá cảnh kế
+    if (data.tiep && !auto && !q.has('mot')) { const u = new URLSearchParams(location.search); u.set('canh', data.tiep); u.set('lien', '1'); location.search = u.toString(); return; }   // chuỗi cảnh liền: data.tiep = khoá cảnh kế
     $('canhEnd').classList.remove('hide'); nutVePho($('canhEnd'));
   };
   $('cName').textContent = data.ten;

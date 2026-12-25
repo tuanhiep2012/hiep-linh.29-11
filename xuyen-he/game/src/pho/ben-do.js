@@ -6,6 +6,7 @@ export default {
   ten: 'Làng Bến Đò',
   bo: 'lang_ben_do',
   troi: 'chieu',
+  anh: ['ket-lang', -12.8, -3],   // chơi tự do: điểm "Chụp lại ảnh vùng" (cảnh, x, z)
   phong: [-39, 0, 90],
   thuTuong: [-10, 0, 0, 1],   // bot: đi thẳng xuống ruộng phải bị chặn ở mép đường
   het: '<b>Hết Chặng 1 – Làng Bến Đò</b><br><i>Đi Đường 2 lên Bản Mây (điểm ở bến đò). Đi dạo tuỳ thích</i>',
@@ -23,6 +24,7 @@ export default {
     [-11.4, 17.2, -1.4, 18.2],   // bờ ngang trước ruộng bùn
     [-21.6, 1.5, -20, 6.4],      // bờ ruộng xuống ruộng gặt
     [-27.8, 6.2, -12.4, 15.8],   // ruộng gặt – Đại chăn vịt (chuồng tre ở góc tây)
+    [1.6, -6.4, 14.4, -1.5],     // sân trụ sở xã + trạm y tế xã
   ],
   chan: [
     [-32.8, 3.6, .75], [-31.6, 2.3, .3], [-31.6, -6, 1.2],                 // gốc gạo, rễ, đống rơm
@@ -86,6 +88,26 @@ export default {
     { id: 'giu-quan', ten: 'Tiếng đổ vỡ ở quán chè', o: 'quán chè Bà Sáu (tối)', x: -5.6, z: -1.3, mo: 'tran=giu-quan' },
     { id: 'bai-boi', ten: 'Trai làng bên vây nhà anh Lợi', o: 'đầu bãi bồi', x: 11.2, z: 8.6, mo: 'tran=bai-boi' },
     { id: 'do-ngang', ten: 'Học chiêu Đò Ngang với Tèo', o: 'bãi bồi', x: 14.2, z: 12.4, mo: 'tran=do-ngang', neuCo: 'hoc_do_ngang' },
+    // nhiệm vụ phụ (phu) – "Cụ Đồ say nắng": cõng cụ từ bờ ruộng về trạm y tế xã (đi chậm, chạy thì cụ lả)
+    { id: 'cu-do', ten: 'Cụ Đồ say nắng', o: 'bờ ruộng phía nam đường', x: -6.4, z: 7.4, mo: 'canh=cu-do-nang', phu: 1, truoc: 'ba-sau' },
+    { id: 'cu-do-tram', ten: 'Cõng Cụ Đồ về trạm y tế xã', o: 'trạm y tế xã (phía bắc đường)', x: 11.4, z: -5.2, mo: 'canh=cu-do-tram', phu: 1, truoc: 'cu-do', cong: { ai: 'cudo', dung: 'Cụ lả đi – dừng lại cho cụ uống nước từng ngụm…' } },
+    // nhiệm vụ phụ – "Ai đốt rơm?": anh Lành ở trụ sở xã → hỏi 4 nhà bị cháy + nhặt can dầu (việc vặt) → Bà Sáu làm chứng (Quý mến ≥ 60)
+    { id: 'dot-rom', ten: 'Anh Lành – ai đốt rơm?', o: 'trụ sở xã', x: 5, z: -5.4, mo: 'canh=dot-rom-lanh', phu: 1, truoc: 'ba-sau' },
+    { id: 'hoi-nha', ten: 'Hỏi bốn nhà bị cháy rơm', o: 'anh Lành ở trụ sở xã', x: 4.2, z: -4.4, phu: 1, truoc: 'dot-rom', viec: {
+      ten: 'Hỏi 4 nhà bị cháy rơm, theo vết dầu tìm chứng cứ',
+      truoc: [['Anh Lành', 'Bác Tình ở cạnh tiệm ông Bảy, chị Hoa với cụ Đồ ở xóm đình, anh Lợi ở đầu bãi bồi. Hỏi thôi nhé.'], ['Khoa', 'Ai thấy gì thì ghi lại. Tớ có sổ.']],
+      cho: [
+        { x: -25.4, z: -3.2, ten: 'Hỏi bác Tình', giu: 1.2, noi: 'Bác Tình: "Cháy thì cháy, rơm ấy mà…" – rồi: "Bác nghe tiếng xe máy, đèn tắt, chạy về phía bãi bồi."' },
+        { x: -9, z: -2.2, ten: 'Hỏi chị Hoa', giu: 1.2, noi: 'Chị Hoa: "Sáng ra em thấy vết dầu nhớt dọc bờ ruộng. Đừng nói em kể nhá."' },
+        { x: -15.6, z: -2.2, ten: 'Hỏi cụ Đồ', giu: 1.2, noi: 'Cụ Đồ: "Cụ nhìn thấy cái can màu xanh. Mắt cụ kém chứ chưa mù."' },
+        { x: 11.2, z: 5.4, ten: 'Hỏi anh Lợi', giu: 1.2, noi: 'Anh Lợi: "Đi đi! Hỏi nữa là nhà tôi cháy nốt!" – đóng sầm cửa.' },
+        { x: 19.2, z: 30.2, ten: 'Theo vết dầu – nhặt can dầu xanh', giu: 1.6, noi: 'Can dầu xanh, in số lô.' },
+      ],
+      sau: [['Khoa', 'Can này có in số lô. Số lô của kho công ty. Tớ thề là bọn này chưa bao giờ học cách giấu đồ.'],
+        ['Anh Lành', 'Một cái can. Giờ cần một người dám đứng ra làm chứng.'], ['Phong', 'Cháu nghĩ cả làng này, chỉ Bà Sáu là dám.']],
+      do: { can_dau: 1 }, goi: 'Có can dầu – tìm người làm chứng',
+    } },
+    { id: 'ba-sau-chung', ten: 'Bà Sáu làm chứng', o: 'quán chè Bà Sáu', x: -4.4, z: -1.2, mo: 'canh=dot-rom-chung', phu: 1, truoc: 'hoi-nha', qm: 60 },
     { id: 'ong-bay', ten: 'Tiệm sửa xe ông Bảy', o: 'tiệm sửa xe cuối xóm', x: -23.6, z: -2.4, mo: 'canh=ong-bay' },
     { id: 'cai-luc', ten: 'Lều công ty – Cai Lực', o: 'lều công ty giữa bãi bồi', x: 19.8, z: 21.2, mo: 'tran=cai-luc' },
     { id: 'bo-song', ten: 'Cột mốc bờ sông', o: 'cột mốc BẾN ĐÒ', x: 23.4, z: 1.0, mo: 'canh=bo-song' },
@@ -100,14 +122,25 @@ export default {
     { loai: 'wave', x: -30.6, z: 0.5, h: 270, khi: 'gap-khoa' }, { loai: 'dream', x: -29.2, z: -0.5, h: 270, khi: 'gap-khoa' },
   ],
   phu: {
+    hoa: { n: 'Chị Hoa', look: LANG({ skin: '#c98f5a', hs: 'long', top: '#c8506a', acc: ['nonla'] }) },
+    tinh: { n: 'Bác Tình', look: LANG({ skin: '#a8703f', top: '#7a6a5a', old: 1 }) },
+    loi: { n: 'Anh Lợi', look: LANG({ skin: '#a8703f', top: '#4a5a3a', hs: 'buzz' }) },
     bacnong: { n: 'Bác nông dân', look: LANG({ skin: '#a8703f', top: '#4f6b8a', acc: ['nonla'], old: 1 }) },
     chicay: { n: 'Chị đi cấy về', look: LANG({ skin: '#c98f5a', hs: 'bun', top: '#c87a3a', pants: '#2a2a2e', acc: ['nonla'] }) },
   },
   nguoi: [
+    { id: 'cudo', x: -6.9, z: 8.6, h: 0, ngoi: 1, khi: 'ba-sau', den: 'cu-do', noi: ['…Nóng… nóng quá…'] },
+    { id: 'hoa', x: -5.6, z: 9.2, h: 200, khi: 'ba-sau', den: 'cu-do', noi: ['Các em ơi! Cụ Đồ say nắng rồi! Em cõng không nổi!'] },
+    { id: 'man', x: 12.6, z: -5.2, h: 180, noi: ['Lại sứt đầu à? Ngồi xuống.', 'Uống nước vào. Nắng thế này mà đánh nhau thì say nắng trước khi thắng.'], sau: { 'cai-luc': ['Cả lều công ty vào đây băng bó. Cô băng hết, rồi gọi anh Lành sang đón.'] } },
+    { id: 'cudo', x: -15.6, z: -3.4, h: 180, ngoi: 1, khi: 'cu-do-tram', noi: ['Phố về mà lưng khoẻ ra phết.', 'Mắt cụ kém chứ chưa mù.'] },
+    { id: 'lanh', x: 3.6, z: -5.6, h: 160, noi: ['Cả xã có mỗi anh. Ba đêm cháy ba đống rơm.', 'Có người dám nói thì anh làm được.'], sau: { 'ba-sau-chung': ['Có người dám nói, có can dầu. Anh gọi nó lên xã rồi.'] } },
+    { id: 'tinh', x: -25.4, z: -4.2, h: 180, khi: 'dot-rom', noi: ['Cháy thì cháy, rơm ấy mà, không sao.'] },
+    { id: 'hoa', x: -9, z: -3.4, h: 180, khi: 'cu-do', noi: ['Em không biết gì đâu, em đi ngủ sớm.', 'Cảm ơn các em hôm cõng cụ.'] },
+    { id: 'loi', x: 11.2, z: 6.6, h: 180, khi: 'dot-rom', noi: ['Đi đi! Hỏi nữa là nhà tôi cháy nốt!'] },
     { id: 'khai', x: 21.2, z: -1.4, h: 270, khi: 'den-lang', den: 'gap-khoa', noi: ['Còn kia là ai thì khỏi đoán.', 'Vậy là nó đứng đúng chỗ này. Chín ngày trước.'] },
     { id: 'khai', x: -28.6, z: -1.2, h: 250, khi: 'gap-khoa', noi: ['Ba phát chưa đủ, giờ đòi bốn.'], sau: { 'xa-xang': ['Một phát nổ luôn. Có thằng đọc sách đi cùng cũng được việc.'] } },
     { id: 'khoa', x: -31.9, z: -1.1, h: 160, khi: 'gap-khoa', noi: ['Can để lâu trong kho thì đọng nước. Hiểu rồi. Xả bình đi rồi đổ xăng mới.'], sau: { 'xa-xang': ['Nhưng Bà Sáu đầu đình thì biết hết mọi chuyện. Cả chuyện nhà tớ có mấy con gà.'] } },
-    { id: 'basau', x: -7.0, z: -3.6, h: 110, noi: ['Uống chè không cháu?', 'Ông Bảy thợ xe ở cuối xóm, xe hỏng thì ra đấy.', 'Thằng Hùng nhà bên kéo cày thay trâu đấy, khổ thân nó.'] },
+    { id: 'basau', x: -7.0, z: -3.6, h: 110, sau: { 'hoi-nha': ['Bà già rồi cháu ạ. Bà sợ cháy quán. Để bà nghĩ đã.'], 'ba-sau-chung': ['Bà làm chứng rồi. Bà không sợ nữa.'] }, noi: ['Uống chè không cháu?', 'Ông Bảy thợ xe ở cuối xóm, xe hỏng thì ra đấy.', 'Thằng Hùng nhà bên kéo cày thay trâu đấy, khổ thân nó.'] },
     { id: 'hung', x: -6.4, z: 20.4, h: 180, den: 'hung-cay', noi: ['Bằng vai chứ. Trâu bị bọn công ty dắt đi rồi.'] },
     { id: 'hung', x: -27.6, z: -1.0, h: 120, khi: 'chuong-trau', noi: ['Để tao.', 'Xe kêu lạ, để tao xem.', 'Cái gì đây? À, tao chưa thấy bao giờ.'] },
     { id: 'dai', x: -13.4, z: 9.6, h: 200, ngoi: 1, khi: 'chuong-trau', den: 'lua-vit', noi: ['Ê. Đuổi vịt tao thì đuổi luôn vào chuồng giùm.'] },

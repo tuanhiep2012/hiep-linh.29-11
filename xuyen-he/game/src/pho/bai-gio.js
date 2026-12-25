@@ -25,6 +25,7 @@ export default {
   ten: 'Bãi Gió',
   bo: 'bai_gio',
   troi: 'bien',
+  anh: ['ket-bien', 5.6, 1.6],   // chơi tự do: điểm "Chụp lại ảnh vùng" (cảnh, x, z)
   phong: [-40, -6, 90],
   thuTuong: [0, 13, 0, 1],   // bot: đi thẳng xuống biển phải bị chặn ở mép nước
   het: '<b>Hết Chặng 3 – Bãi Gió</b><br><i>Đoàn 11 người, 8 xe. Ảnh gốc của Tùng đã trong tay, két hồ sơ ở văn phòng Đất Vàng trên phố. Đồng hồ 3 ngày đang chạy. Đi tiếp ở bản đồ Phố Bách Khoa.</i>',

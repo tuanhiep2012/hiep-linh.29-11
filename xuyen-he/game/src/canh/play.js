@@ -135,18 +135,18 @@ export async function playScene(data, { auto = false } = {}) {
     },
     cho: ([d]) => tween(num(d), () => {}),   // @cho <giây>
     mau: ([m]) => { renderer.domElement.style.filter = m === 'vang' ? 'sepia(.75) saturate(1.2) brightness(1.05)' : ''; },   // @mau vang|thuong : ảnh ngả vàng (hồi tưởng)
-    do: (a) => { const L = docLuu(); L.tui ??= {}; for (let i = 0; i < a.length; i += 2) L.tui[a[i]] = (L.tui[a[i]] || 0) + (+a[i + 1] || 1); luu(L); },   // @do <khoá> <số> … : thêm đồ vào túi (DO trong luu.js)
+    do: (a) => { const L = docLuu(); L.tui ??= {}; for (let i = 0; i < a.length; i += 2) L.tui[a[i]] = Math.max(0, (L.tui[a[i]] || 0) + (+a[i + 1] || 1)); luu(L); },   // @do <khoá> <số> … : thêm đồ vào túi (DO trong luu.js)
     chu: (a) => { const el = $('cTitle'), D = docLuu().dem || {}; el.textContent = a.join(' ').replace('{dem_phong}', D.phong || 0).replace('{dem_khai}', D.khai || 0); el.classList.add('on'); },   // @chu <chữ lớn giữa màn>
     toi: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = k; }),   // @toi [giây] – tối dần
     sang: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = 1 - k; }),   // @sang [giây] – sáng dần
     anh: ([k, ...ten]) => {   // @anh <khoá vùng> <tên ảnh…> – đèn hẹn giờ 3·2·1, "tách" (loé trắng), khung ảnh viền + tên đứng 2,6 giây; lưu vào Nhật ký: xh_luu.anh[khoá] = { ten, nguoi }
-      const t = ten.join(' '), L = docLuu(); L.anh ??= {}; L.anh[k] = { ten: t, nguoi: Object.values(actors).filter((a) => a.root.visible).length }; luu(L);
+      const t = ten.join(' '), L = docLuu(); L.anh ??= {}; L.anh[k] = { ten: t, nguoi: Object.values(actors).filter((a) => a.root.visible).length };
       let el = $('cAnh'); if (!el) { el = document.createElement('div'); el.id = 'cAnh'; el.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:flex-end;justify-content:center;font:700 22px Georgia,serif;color:#3a2a1a;transition:opacity .4s;opacity:0'; document.body.appendChild(el); }
       const dem = $('cTitle'); let lo = 0;
       return tween(auto ? .4 : 5.2, (x) => {
         const s = x * (auto ? 13 : 5.2);
         if (s < 3) { dem.textContent = '● ' + (3 - Math.floor(s)); dem.classList.add('on'); }
-        else { dem.classList.remove('on'); if (!lo) { lo = 1; el.innerHTML = '<div style="position:absolute;inset:0;background:#fff;transition:opacity .5s" id="cAnhLoe"></div><div style="position:absolute;inset:3vmin;border:2.4vmin solid #f4ecd8;border-bottom-width:10vmin;box-shadow:0 0 0 100vmax #00000055"></div><div style="position:relative;margin-bottom:4vmin">' + t + '</div>'; el.style.opacity = 1; requestAnimationFrame(() => { const f = $('cAnhLoe'); if (f) f.style.opacity = 0; }); } }
+        else { dem.classList.remove('on'); if (!lo) { lo = 1; try { renderer.render(scene, camera); const cv = document.createElement('canvas'), w = 360, src = renderer.domElement; cv.width = w; cv.height = Math.round(w * src.height / src.width); cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height); L.anh[k].hinh = cv.toDataURL('image/jpeg', .72); } catch (e) { /* không chụp được */ } luu(L); el.innerHTML = '<div style="position:absolute;inset:0;background:#fff;transition:opacity .5s" id="cAnhLoe"></div><div style="position:absolute;inset:3vmin;border:2.4vmin solid #f4ecd8;border-bottom-width:10vmin;box-shadow:0 0 0 100vmax #00000055"></div><div style="position:relative;margin-bottom:4vmin">' + t + '</div>'; el.style.opacity = 1; requestAnimationFrame(() => { const f = $('cAnhLoe'); if (f) f.style.opacity = 0; }); } }
         if (x >= 1) el.style.opacity = 0;
       });
     },

@@ -62,4 +62,10 @@ export const CANH = {
   'ket-bien': () => import('./ket-bien.js'),
   'ket-pho': () => import('./ket-pho.js'),
   'nhap-hoc': () => import('./nhap-hoc.js'),
+  'cu-do-nang': () => import('./cu-do-nang.js'),
+  'cu-do-tram': () => import('./cu-do-tram.js'),
+  'dot-rom-lanh': () => import('./dot-rom-lanh.js'),
+  'dot-rom-chung': () => import('./dot-rom-chung.js'),
+  'chi-nga': () => import('./chi-nga.js'),
+  'ba-chin': () => import('./ba-chin.js'),
 };

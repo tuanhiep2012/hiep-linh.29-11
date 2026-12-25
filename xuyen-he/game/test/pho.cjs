@@ -15,16 +15,18 @@ async function runPho({ id = 'khu-tro' } = {}) {
     if (process.env.SO && res.filter((r) => D.diem.some((d) => d.id === r[0])).length >= +process.env.SO) break;   // SO=<n>: chỉ thử n điểm
     if (process.env.TU && i < D.diem.findIndex((d) => d.id === process.env.TU)) continue;   // TU=<điểm>: thử từ điểm đó
     if (D.diem[i].phu && !process.env.PHU) continue;
+    if (D.diem[i].phu && D.diem[i].truoc && !D.diem.slice(0, i).some((d) => d.id === D.diem[i].truoc)) continue;
     if (D.diem[i].khongCo && D.diem.some((d) => d.neuCo === D.diem[i].khongCo)) continue;   // biến thể 'chưa có cờ' – bot gieo sẵn mọi cờ neuCo   // điểm phụ: ngoài mạch chính (PHU=1: thử cả điểm phụ)
-    await pg.goto(U); await pg.evaluate((xong) => localStorage.setItem('xh_luu', JSON.stringify({ pho: xong[0], co: xong[1] })), [D.diem.slice(0, i).map((d) => d.id), Object.fromEntries(D.diem.filter((d) => d.neuCo).map((d) => [d.neuCo, 1]))]);   // bật cờ của điểm tuỳ chọn để thử luôn
+    await pg.goto(U); await pg.evaluate((xong) => localStorage.setItem('xh_luu', JSON.stringify({ pho: xong[0], co: xong[1], qm: 999 })), [D.diem.slice(0, i).map((d) => d.id), Object.fromEntries(D.diem.filter((d) => d.neuCo).map((d) => [d.neuCo, 1]))]);   // bật cờ của điểm tuỳ chọn để thử luôn
     await pg.goto(U); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 30000 });
     let ok = false, cu = null;
+    if (D.diem[i].phu) { const d = D.diem[i]; for (const [ox, oz] of [[.8, 0], [-.8, 0], [0, .8], [0, -.8]]) if (D.dat.some(([a, b, c, e]) => d.x + ox > a && d.x + ox < c && d.z + oz > b && d.z + oz < e)) { await pg.evaluate(([x, z]) => __xh.tele(x, z), [d.x + ox, d.z + oz]); break; } }   // điểm phụ: mũi tên chỉ mạch chính nên dịch tới cạnh điểm
     for (let k = 0; k < 1500 && !errs.length; k++) {   // ≤ ~150 s mỗi điểm
       if (D.diem[i].tudong && await pg.evaluate(() => __xh.pho.di)) break;   // điểm tự mở
-      if (k % 20 === 0) { const p = await pg.evaluate(() => __xh.pho.pos); if (cu && Math.hypot(p[0] - cu[0], p[1] - cu[1]) < .3) {   // kẹt 2 s (góc bàn ghế) → lùi chéo 1 s rồi đi tiếp
+      if (!(D.diem[i].phu && !D.diem[i].viec) && k % 20 === 0) { const p = await pg.evaluate(() => __xh.pho.pos); if (cu && Math.hypot(p[0] - cu[0], p[1] - cu[1]) < .3) {   // kẹt 2 s (góc bàn ghế) → lùi chéo 1 s rồi đi tiếp
         await pg.evaluate((a) => { __xh.keys.ax = Math.cos(a); __xh.keys.az = Math.sin(a); }, Math.random() * 6.28); await pg.waitForTimeout(1000); } cu = p; }
-      const s = await pg.evaluate(() => { const t = __xh.toi(), p = __xh.pho.pos; if (t) { const dx = t[0] - p[0], dz = t[1] - p[1], l = Math.hypot(dx, dz) || 1; __xh.keys.ax = dx / l; __xh.keys.az = dz / l; __xh.keys.run = l > 2.5; } return { gan: __xh.pho.gan, pos: p }; });
-      if (s.gan && s.gan.startsWith('Vào: ')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(100); break; }
+      const s = await pg.evaluate((phu) => { const t = phu ? null : __xh.toi(), p = __xh.pho.pos; if (t) { const dx = t[0] - p[0], dz = t[1] - p[1], l = Math.hypot(dx, dz) || 1; __xh.keys.ax = dx / l; __xh.keys.az = dz / l; __xh.keys.run = l > 2.5; } return { gan: __xh.pho.gan, pos: p }; }, !!(D.diem[i].phu && !D.diem[i].viec));
+      if (s.gan && s.gan === 'Vào: ' + D.diem[i].ten) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(100); break; }
       if (s.gan && /^(Nhận việc|Báo xong): /.test(s.gan)) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(3000); if (await pg.evaluate(() => __xh.pho.di)) break; continue; }
       if (s.gan && s.gan.includes('(giữ E)')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.keys.down('KeyE'); }); await pg.waitForTimeout(2600); await pg.evaluate(() => __xh.keys.up('KeyE')); continue; }
       if (process.env.LOG > 1 && k % 50 === 0) console.error(k, JSON.stringify(s));

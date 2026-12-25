@@ -239,3 +239,12 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Bảng đếm: mỗi trận thắng (không phải bot) cộng số người Phong / Khải hạ vào `xh_luu.dem`.
 - `src/canh/ket-chung.js`: `hang(x, z, hướng, [hàng]…)` xếp người chụp ảnh (hàng đầu ngồi, phần tử `'?cờ id'` chỉ đứng khi đúng cờ), `dan(tên, look)` người phụ.
 - Bộ cảnh `cong_truong` (cổng trường, bảng Quỹ học bổng V). Cờ `het_game`.
+
+## Chơi tự do, Nhật ký, nhiệm vụ phụ, bot trọn game
+- **Điểm bản đồ** thêm: `truoc: '<điểm>'` (điểm phụ chỉ mở khi xong điểm đó), `qm: N` (cần Quý mến ≥ N), `cong: { ai, dung }` (cõng người: người đó trên lưng Phong tới khi vào điểm; chạy làm thanh sức tụt, về 0 phải dừng 2,6 s). Chỗ việc vặt (`cho`) không cần `ve` (chỉ đứng hỏi chuyện).
+- Đang làm việc vặt mà xong hết chỗ thì mũi tên chỉ về điểm báo xong.
+- **Chơi tự do**: có cờ `het_game` thì mọi bản đồ coi mạch chính là xong, chỉ còn điểm phụ; bản đồ có `anh: [cảnh, x, z]` thêm điểm "Chụp lại ảnh vùng" (mở cảnh với `&mot=1` = không nối cảnh kế). Menu có nút "Chơi tự do" (hiện khi có het_game) và "Nhật ký ảnh" (`?nhatky=1`).
+- **Nhật ký** `src/nhat-ky.js`: phím J / nút 📔 trên bản đồ. `@anh` lưu kèm ảnh thu nhỏ jpeg (`xh_luu.anh[k].hinh`). Danh sách ai thiếu + cách gọi về ở mảng `ANH`.
+- Nhiệm vụ phụ mới: Làng – `cu-do` → `cu-do-tram` (cõng, cờ cuu_cu_do, tung_o_tram), `dot-rom` → `hoi-nha` (việc vặt 5 chỗ, đồ can_dau) → `ba-sau-chung` (QM ≥ 60, cờ ba_seo_bi_goi); Phố – `thuoc-ba-chin` → `ba-chin` (cờ giup_chi_nga). Làng thêm trụ sở xã + trạm y tế xã, phố thêm trạm y tế phường.
+- **Bot trọn game** `node test/tron-game.cjs`: một bản lưu, đi mạch chính từ khu-tro tới HẾT; cảnh chạy thật, trận / lái xe mở thử 6 s rồi ghi xong + cờ thắng (`CHOI=1` đánh thật). Báo điểm kẹt, lỗi, điểm neuCo không mở được vì thiếu cờ.
+- `test/pho.cjs PHU=1`: điểm phụ được dịch tới cạnh điểm (mũi tên chỉ mạch chính), bot chỉ bấm đúng điểm đang thử.

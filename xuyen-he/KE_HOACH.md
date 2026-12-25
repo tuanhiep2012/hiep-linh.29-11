@@ -92,7 +92,7 @@
 ## GĐ 7 – Đánh bóng & phát hành
 - [ ] Cân bằng độ khó, quy mô trận theo độ đông (tối đa 100); thua là đánh lại.
 - [ ] Hiệu năng điện thoại (mặc định đồ hoạ Thấp), điều khiển cảm ứng.
-- [ ] Hoàn thiện nhạc và tiếng động; nhật ký ảnh đủ 6 điểm + 1 ảnh ẩn mỗi vùng.
+- [~] Nhật ký ảnh (phím J / nút 📔 / menu): 4 ảnh vùng + ảnh nhập học, ảnh thu nhỏ thật, ghi ai còn thiếu và cách gọi về *(xong)*; chơi tự do sau HẾT + "Chụp lại ảnh vùng" *(xong)*; nhiệm vụ phụ Cụ Đồ say nắng (cõng), Ai đốt rơm?, Thuốc cho bà Chín *(xong)*; bot chơi trọn game `test/tron-game.cjs` *(xong)*. Còn: nhạc, tiếng động, ảnh chiêu Khoảnh Khắc vào nhật ký.
 - [ ] Bot test chơi trọn game, sửa lỗi kẹt.
 - [ ] Bản phát hành chính thức trên artifact.
 
