@@ -7,7 +7,8 @@ import { BO, TROI } from '../canh/bo-canh.js';
 import { buildProp } from '../render/props.js';
 import { danLook } from '../data.js';
 import { makeTouch } from '../ui.js';
-import { docLuu, ghiLuu, DO, themDo } from '../luu.js';
+import { docLuu, ghiLuu, DO, themDo, troiBuoi, hienDongHo, luuBan, docBan, CHIEU, coChieu } from '../luu.js';
+import { HEROES } from '../data.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, id, css, parent = document.body) => { const e = document.createElement(tag); if (id) e.id = id; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
@@ -19,11 +20,12 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
   const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
   addEventListener('resize', resize); resize();
-  const set = BO[data.bo](scene, { pho: true }), sky = TROI[data.troi || 'chieu'];
+  const set = BO[data.bo](scene, { pho: true, ...(data.o || {}) }), sky = TROI[data.troi || 'chieu'];
   scene.background = new THREE.Color(sky.bg); scene.fog = new THREE.Fog(sky.bg, sky.fog[0], sky.fog[1]); set.hemi.intensity = sky.hemi; set.sun.intensity = sky.sun; set.sun.color.set(sky.sunC);
 
   // tiến độ
   const L = docLuu(), xong = new Set(L.pho || []);
+  { let doi = false; for (const d of data.diem) if (d.buoi && xong.has(d.id) && !(L.buoiDa || []).includes(d.id) && L.co?.dong_ho_3_ngay) { troiBuoi(L, d.buoi, d.id); doi = true; } if (doi) ghiLuu(L); }   // đồng hồ 3 ngày: điểm có buoi vừa xong thì trôi
   const boQua = (d) => (d.neuCo && !L.co?.[d.neuCo]) || (d.khongCo && L.co?.[d.khongCo]) || d.phu;   // điểm tuỳ chọn: chỉ mở khi có cờ (neuCo) / khi chưa có cờ (khongCo); phu = điểm phụ, không nằm trong mạch chính
   const moPhu = (d) => d.phu && !(d.neuCo && !L.co?.[d.neuCo]) && !(d.khongCo && L.co?.[d.khongCo]);   // điểm tuỳ chọn: chỉ mở khi có cờ (vd. học chiêu Đò Ngang)
   const next = data.diem.find((d) => !xong.has(d.id) && !boQua(d)) || null;
@@ -185,12 +187,14 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     const n = npcs.map((o) => [o, Math.hypot(p.x - o.a.root.position.x, p.z - o.a.root.position.z)]).filter(([, l]) => l < 1.9).sort((a, b) => a[1] - b[1])[0];
     if (n) return { loai: 'nguoi', o: n[0], ten: 'Nói chuyện: ' + n[0].a.name };
     const v = (data.vat || []).find((o) => Math.hypot(p.x - o.x, p.z - o.z) < 1.5); if (v) return { loai: 'vat', o: v, ten: 'Xem: ' + v.ten };
+    const cc = (data.canCu || []).find((o) => (!o.khi || xong.has(o.khi)) && Math.hypot(p.x - o.x, p.z - o.z) < 1.6); if (cc) return { loai: 'cancu', o: cc, ten: 'Căn cứ: ' + cc.ten };
     return null;
   }
   async function act() {
     if (noiDang || !menu.classList.contains('hide')) return; const g = gan(); if (!g) return;
     if (g.loai === 'cho') { giu = g.o; P.pose = 'vay'; return; }
-    if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
+    if (g.loai === 'cancu') { moCanCu(g.o); return; }
+    if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}${g.o.buoi ? '&buoi=' + g.o.buoi : ''}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
     if (g.loai === 'diem' && g.o !== vd) {   // nhận việc khác (điểm phụ ↔ điểm chính) khi chưa nhận việc nào
       if (vs?.nhan || vitCho) { bao('Làm xong việc đang dở trước đã'); noiDang = false; return; }
@@ -359,6 +363,24 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     }
   }
   if (vitCho && vs.nhan && !vitCho.da) batVit();
+  /* ---- căn cứ (data.canCu = [{ x, z, ten, khi }]): lưu / tải bản lưu, hồi sức cả đoàn, đổi chiêu của Phong, chiêu đôi ưu tiên ---- */
+  const ccEl = el('div', 'phoCanCu', ''); ccEl.className = 'panel hide';
+  function moCanCu(o) {
+    const L2 = docLuu(), ban = docBan(), hoc = Object.entries(CHIEU).filter(([, c]) => L2.co?.[c.co]);
+    const doi = Object.entries(HEROES).filter(([k, h]) => h.combo && (k === 'khai' || k === 'khoa' || L2.co?.[k + '_nhap_doan']));
+    ccEl.innerHTML = `<h2>🔥 ${o.ten}</h2><p class="ln">Cả đoàn ngồi nghỉ – máu hồi đầy cho trận sau.</p>
+      <button class="big" id="ccLuu">Lưu game</button><button id="ccTai" ${ban ? '' : 'disabled'}>Tải bản lưu${ban ? ' (' + new Date(ban.t).toLocaleString('vi-VN') + ')' : ''}</button>
+      <h3 style="margin:10px 0 4px">Chiêu của Phong</h3>${hoc.length ? hoc.map(([k, c]) => `<label style="display:block;margin:3px 0"><input type="checkbox" data-ch="${k}" ${coChieu(k, L2) ? 'checked' : ''}> <b>${c.ten}</b> – ${c.mo}</label>`).join('') : '<i>Chưa học chiêu nào.</i>'}
+      <h3 style="margin:10px 0 4px">Chiêu đôi ưu tiên (U)</h3><select id="ccUu"><option value="">Người gần nhất</option>${doi.map(([k, h]) => `<option value="${k}" ${L2.uuTien === k ? 'selected' : ''}>${h.n} – ${h.combo.n}</option>`).join('')}</select>
+      <p><button class="big" id="ccDong">Đứng dậy</button></p>`;
+    ccEl.classList.remove('hide'); noiDang = true; st.canCu = (st.canCu || 0) + 1;
+    $('ccLuu').onclick = () => { luuBan(); bao('Đã lưu game ở ' + o.ten); ccEl.classList.add('hide'); noiDang = false; };
+    $('ccTai').onclick = () => { const b = docBan(); if (b) { ghiLuu(b.L); location.reload(); } };
+    for (const c of ccEl.querySelectorAll('[data-ch]')) c.onchange = () => { const l = docLuu(); l.tat ??= {}; if (c.checked) delete l.tat[c.dataset.ch]; else l.tat[c.dataset.ch] = 1; ghiLuu(l); };
+    $('ccUu').onchange = (e) => { const l = docLuu(); if (e.target.value) l.uuTien = e.target.value; else delete l.uuTien; ghiLuu(l); };
+    $('ccDong').onclick = () => { ccEl.classList.add('hide'); noiDang = false; };
+  }
+  hienDongHo();
   function bao(t) { const b = $('phoBao') || el('div', 'phoBao', '', hud); b.textContent = t; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
   if (next && !xong.size) bao('WASD / cần trái: đi · E: nói chuyện, vào điểm sáng');
 }

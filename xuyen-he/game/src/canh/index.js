@@ -40,4 +40,8 @@ export const CANH = {
   'gap-tung': () => import('./gap-tung.js'),
   'dem-bai-bien': () => import('./dem-bai-bien.js'),
   'roi-bai-gio': () => import('./roi-bai-gio.js'),
+  've-pho': () => import('./ve-pho.js'),
+  've-tro': () => import('./ve-tro.js'),
+  'quan': () => import('./quan.js'),
+  'tuan': () => import('./tuan.js'),
 };

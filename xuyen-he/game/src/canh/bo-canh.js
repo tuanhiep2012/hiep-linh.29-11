@@ -238,6 +238,13 @@ export const BO = {
     }
     for (let x = -66; x < 70; x += 4.4) nha.push(nhaOng(scene, x, -16, 4.2, 8, 2 + Math.floor(rnd() * 4), [0, 1], mats));
     if (o.pho) dungPho(scene, mats, nha);
+    if (o.giaiToa) {   // Chặng 4: máy xúc đậu đầu hẻm, gầu hạ sát đất; giấy GIẢI TOẢ dán kín tường hẻm
+      const mx = new THREE.Group(); mx.position.set(5.2, 0, -5.4); mx.rotation.y = -.5; scene.add(mx); const v = M('#e0a020', .6), dk = M('#2a2a2e');
+      box(3.2, .7, 2, dk, 0, .35, 0, mx); box(2.6, 1.2, 1.8, v, -.2, 1.3, 0, mx); box(1.2, 1.1, 1.4, M('#3a5a6a', .2), .6, 2.4, -.1, mx);
+      const can = box(.3, .3, 3.2, v, 0, 2, -2, mx); can.rotation.x = .5; const can2 = box(.28, .28, 2, v, 0, 1.4, -3.9, mx); can2.rotation.x = -.7; box(1.2, .6, .7, dk, 0, .3, -4.6, mx);
+      const t = new THREE.MeshBasicMaterial({ map: texChu('GIẢI TOẢ', 256, 128, '#f2ede0', '#c8141d') });
+      for (let i = 0; i < 16; i++) { const sd = i % 2 ? 1 : -1, g = new THREE.Mesh(new THREE.PlaneGeometry(.55, .75), t); g.position.set(sd * 2.02, 1.2 + (i % 3) * .5, -1.5 + Math.floor(i / 2) * 1.6 + rnd() * .4); g.rotation.y = -sd * Math.PI / 2; g.rotation.z = (rnd() - .5) * .3; scene.add(g); }
+    }
     // dây điện chằng chịt + cột điện đầu hẻm
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(.15, .2, 8, 8), M('#9a968e')); pole.position.set(2.6, 4, -3.4); scene.add(pole);
     const wire = M('#141218');

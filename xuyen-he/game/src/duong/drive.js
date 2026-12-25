@@ -1,6 +1,6 @@
 /* Máy chạy quãng đường (GDD §7): lái Wave, đoàn xe bám hàng dọc, xăng / độ bền, thủng săm + vá, hết xăng + dắt bộ,
    trò chuyện trên xe, trạm dừng đổi người ngồi sau. Dữ liệu quãng: src/duong/<khoá>.js. */
-import { nutVePho, docLuu, ghiLuu, themDo } from '../luu.js';
+import { nutVePho, docLuu, ghiLuu, themDo, hienDongHo } from '../luu.js';
 import * as THREE from 'three';
 import { buildProp } from '../render/props.js';
 import { Actor, loadChars } from '../canh/play.js';
@@ -211,7 +211,7 @@ export async function playRoad(D, { auto = false } = {}) {
   const prog = el('div', 'position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(520px,52vw);height:10px;background:#141218aa;border:2px solid #141218;border-radius:6px', '', hud);
   const dot = el('div', 'position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#c8141d;border:2px solid #f2ede0', '', prog);
   el('div', 'position:absolute;right:-4px;top:14px;font-size:11px;font-weight:900;color:#ffcf4a;white-space:nowrap;transform:translateX(50%)', '🏁 ' + D.dich, prog);
-  const ICON = { phanh: '🔥', het_cat: '⛽', gio: '💨', vat: '📢', thung_sam: '🔧', cau: '🌉', tram: '☕', co: '🚩', ruong: '🌾', day: '💪', mua: '🌧️', lo: '⚠️', vuot: '🚚' };
+  const ICON = { sua: '🔧', chon: '💬', phanh: '🔥', het_cat: '⛽', gio: '💨', vat: '📢', thung_sam: '🔧', cau: '🌉', tram: '☕', co: '🚩', ruong: '🌾', day: '💪', mua: '🌧️', lo: '⚠️', vuot: '🚚' };
   for (const m of D.moc) if (ICON[m.loai]) el('div', `position:absolute;left:${m.at * 100}%;top:12px;font-size:13px;transform:translateX(-50%)`, ICON[m.loai], prog);
   const note = el('div', 'position:absolute;left:50%;top:52px;transform:translateX(-50%) rotate(-1deg);max-width:min(520px,80vw);background:#ffe680;color:#141218;font-weight:700;font-size:14px;padding:6px 12px;border-radius:2px;box-shadow:0 3px 0 #0005;display:none', '', hud);
   const choice = el('div', 'position:absolute;left:50%;bottom:130px;transform:translateX(-50%);display:none;flex-direction:column;gap:6px;pointer-events:auto', '', hud);
@@ -344,9 +344,16 @@ export async function playRoad(D, { auto = false } = {}) {
   }
   who.innerHTML = me.back ? `Ngồi sau: <span style="color:#ffcf4a">${me.back.name}</span>` : 'Ngồi sau: —';
 
+  hienDongHo();   // đồng hồ 3 ngày (có cờ dong_ho_3_ngay)
   /* ---- mốc ---- */
   const fired = new Set(); let tramDone = false, sanXang = false, hetXang = false;
   async function trigger(m) {
+    if ((m.khiChon && stats.chon !== m.khiChon) || (m.truChon && stats.chon === m.truChon)) return;   // mốc chỉ chạy khi (không) chọn người đó ở mốc 'chon'
+    if (m.loai === 'loi') { await say(m.thoai); if (m.dat) stats.co.push(m.dat); return; }   // chỉ là thoại (vd. thoại thay thế khi không chọn ai)
+    if (m.loai === 'sua') {   // dừng cả đoàn sửa xe: giữ E theo nhịp (MG.goi = chữ hiệu lệnh), xong thì cộng thân thiết m.tt = { tên: số }
+      MG.goi = m.goi || 'SIẾT!'; await doDay(m, { ten: m.ten || 'Sửa xe', huong: m.huong, xong: m.xong || 'Sửa xong!' }); MG.goi = null;
+      for (const [ai, n] of Object.entries(m.tt || {})) themTT(ai, n); ask('KeyE', 'Đi tiếp (W).', () => {}); setTimeout(() => { if (prompt?.t === 'Đi tiếp (W).') { prompt = null; hint(''); } }, 2500); return; }
+    if (m.loai === 'chon') { await chonAi(m); return; }
     if (m.loai === 'noi') { const n = D.noi[m.id]; if (n.co && !docLuu().co?.[n.co]) return; await say(n.thoai); if (n.dat) stats.co.push(n.dat); if (n.tt) { stats.tt += n.tt; stats.ttAi[n.ai || 'Khải'] = (stats.ttAi[n.ai || 'Khải'] || 0) + n.tt; toast(`Trò chuyện "${n.ten}" · Thân thiết ${n.ai || 'Khải'} +${n.tt}`); } return; }
     if (m.loai === 'sau') {   // trò chuyện theo người ngồi sau xe Phong (đổi ở trạm bằng Q)
       const id = me.back?.id || '', o = m.theo[id] || m.theo['']; if (!o) return; await say(o.thoai); if (o.dat) stats.co.push(o.dat); if (o.tt) themTT(byId[id]?.n || id, o.tt);
@@ -363,6 +370,20 @@ export async function playRoad(D, { auto = false } = {}) {
     if (m.loai === 'vat') { me.slowT = 6; say(m.thoai); return; }
     if (m.loai === 'cau' || m.loai === 'co') { say(m.thoai); return; }
     if (m.loai === 'thung_sam') { me.flat = true; say(m.thoai); return; }
+  }
+  /* ---- chọn người chạy cùng (m.ds = [{ id, p: chữ nút, tt, dat, thoai }]): dừng xe, bấm 1–n; người được chọn → stats.chon ---- */
+  async function chonAi(m) {
+    busy = true; me.v = 0; if (m.thoai) await say(m.thoai);
+    const ds = m.ds.filter((o) => !o.co || docLuu().co?.[o.co]);
+    const k = await new Promise((res) => {
+      choice.innerHTML = ''; choice.style.display = 'flex'; let done = false;
+      const pick = (i) => { if (done) return; done = true; choice.style.display = 'none'; removeEventListener('keydown', kd); res(i); };
+      el('div', 'font-size:14px;color:#f2ede0;margin-bottom:4px', m.hoi || 'Chọn người chạy cùng', choice);
+      ds.forEach((o, i) => { const b = el('button', 'text-align:left;font-size:15px;background:#141218dd', `<b style="color:#ffcf4a">${i + 1}</b> ${o.p}`, choice); b.onclick = () => pick(i); });
+      const kd = (e) => { const i = +e.key - 1; if (i >= 0 && i < ds.length) pick(i); }; addEventListener('keydown', kd);
+      wait(12).then(() => pick(0));
+    });
+    const o = ds[k]; stats.chon = o.id; busy = false; await say(o.thoai); if (o.dat) stats.co.push(o.dat); themTT(byId[o.id]?.n || o.id, o.tt);
   }
   /* ---- đẩy ba gác lên dốc: giữ E khi Hùng rồ ga (đèn 🔊), buông thì xe lùi ---- */
   async function doDay(m, o = {}) {
@@ -412,7 +433,12 @@ export async function playRoad(D, { auto = false } = {}) {
     busy = true; me.st = 'tram'; me.v = 0; hint('');
     if (me.ride.root.parent === me.g) { me.g.remove(me.ride.root); scene.add(me.ride.root); }
     const p = at(tramS, -4.4); me.ride.root.position.set(p.x, 0, p.z); me.ride.root.rotation.y = yawAt(tramS) - Math.PI / 2; me.ride.pose = 'dung'; me.ride.walk = 0;
-    await say(m.vao); await nhip(m.viec || { ten: 'Sửa quạt cho bà', lan: 3 }); if (m.viec2) { await say(m.giua); await nhip(m.viec2); } await say(m.xong);
+    await say(m.vao);
+    if (m.mam) {   // mâm cơm góp: mỗi món còn trong túi → một câu của người mang món đó (không mất đồ)
+      const T = { ...(docLuu().tui || {}) }; for (const [k, v] of Object.entries(stats.tui || {})) T[k] = (T[k] || 0) + v;
+      const co = m.mam.filter((x) => !x.mon || T[x.mon] > 0); if (co.length) { hint('Mâm cơm góp: bày những món còn trong túi.'); await say(co.map((x) => x.thoai).join('\n')); }
+    }
+    await nhip(m.viec || { ten: 'Sửa quạt cho bà', lan: 3 }); if (m.viec2) { await say(m.giua); await nhip(m.viec2); } await say(m.xong);
     if (m.qm_can != null) { const du = (docLuu().qm || 0) >= m.qm_can; await say(du ? m.du : m.thieu); const ds = du ? m.tui_du : m.tui_thieu; stats.tui = { ...(stats.tui || {}) }; for (const [k, v] of Object.entries(ds || {})) stats.tui[k] = (stats.tui[k] || 0) + v; await say(m.sau); }
     if (m.tui) { stats.tui = { ...(stats.tui || {}) }; for (const [k, v] of Object.entries(m.tui)) stats.tui[k] = (stats.tui[k] || 0) + v; }
     if (m.sua_phanh) me.dur = Math.min(100, me.dur + m.sua_phanh);

@@ -27,7 +27,7 @@ export default {
   troi: 'bien',
   phong: [-40, -6, 90],
   thuTuong: [0, 13, 0, 1],   // bot: đi thẳng xuống biển phải bị chặn ở mép nước
-  het: '<b>Hết Chặng 3 – Bãi Gió</b><br><i>Đoàn 11 người, 8 xe. Ảnh gốc của Tùng đã trong tay, két hồ sơ ở văn phòng Đất Vàng trên phố. Đồng hồ 3 ngày đang chạy. Đường 4 về phố: đợt sau.</i>',
+  het: '<b>Hết Chặng 3 – Bãi Gió</b><br><i>Đoàn 11 người, 8 xe. Ảnh gốc của Tùng đã trong tay, két hồ sơ ở văn phòng Đất Vàng trên phố. Đồng hồ 3 ngày đang chạy. Đi tiếp ở bản đồ Phố Bách Khoa.</i>',
   dat: [
     [-46, -7.5, 46, -4.5],       // đường nhựa
     [-44, -4.5, 46, 15],         // đê kè + bãi cát tới mép nước
@@ -46,7 +46,8 @@ export default {
     [-2, 4, .5], [-1.2, 4.6, .5], [5, 4.2, .5],                                  // thùng cá
     [-41, -10, .6], [-40, -9.4, .6], [-33, -10.2, .6], [-32.2, -9.6, .6], [40.5, -12, .3], [-22, 8, .7],   // thùng đá vựa cá, cột cờ, lửa trại
   ],
-  chanHop: [[25.6, .8, 34.4, 5.2]],   // hồ bơi resort đào trên cát
+  chanHop: [[25.6, .8, 34.4, 5.2]],
+  canCu: [{ x: -22, z: 9.6, ten: 'Lửa trại trên bãi', khi: 'dem-bai-bien' }],   // hồ bơi resort đào trên cát
   diem: [
     { id: 'den-bien', ten: 'Đến biển', o: 'bãi cát dưới chân đê (phía tây)', x: -36, z: -2.6, mo: 'canh=den-bien' },
     { id: 'de-ke', ten: 'Đê kè – bia V', o: 'ông già vá lưới cạnh bia', x: -29, z: -3, mo: 'canh=de-ke' },
@@ -99,6 +100,7 @@ export default {
     { id: 'gap-tung', ten: 'Gặp Tùng – mười phút', o: 'trụ sở công an xã', x: 46, z: -11.2, mo: 'canh=gap-tung' },
     { id: 'dem-bai-bien', ten: 'Đêm lửa trại', o: 'lửa trại trên bãi (giữa bãi, phía tây)', x: -23.6, z: 6.2, mo: 'canh=dem-bai-bien' },
     { id: 'roi-bai-gio', ten: 'Rời Bãi Gió', o: 'xe dựng ở bến cá', x: -8.6, z: -3.6, mo: 'canh=roi-bai-gio' },
+    { id: 'duong-4', ten: 'Đường 4: Bãi Gió → Phố', o: 'xe dựng ở bến cá', x: -8.6, z: -3.6, mo: 'duong=duong-4', sang: 'pho-dem', buoi: 2 },
     // việc phụ: ra khơi buổi sáng với ông Năm → cá khô (sau khi Hải nhập đoàn)
     { id: 'ra-khoi-sang', ten: 'Ra khơi buổi sáng', o: 'thuyền ông Năm (mép nước)', x: 4.6, z: 10.4, phu: 1, neuCo: 'sau_lo_lo_mat', viec: {
       ten: 'Kéo lưới sáng với ông Năm',

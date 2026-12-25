@@ -89,7 +89,8 @@ export async function playScene(data, { auto = false } = {}) {
   const chars = await loadChars(), byId = Object.fromEntries(chars.map((c) => [c.id, c])), byName = Object.fromEntries(chars.map((c) => [c.n, c.id]));
   // nhân vật phụ chỉ có trong cảnh này (data.phu: { id: { n, look? } }) – người không có look chỉ là giọng (TV, người ngoài khung)
   for (const [id, p] of Object.entries(data.phu || {})) { byId[id] = { id, n: p.n, look: p.look }; byName[p.n] = id; }
-  const set = BO[data.bo](scene); scene.fog = new THREE.Fog('#ccc', 10, 60); scene.background = new THREE.Color('#ccc');
+  const set = BO[data.bo](scene, data.o || {});   // data.o: tuỳ chọn bộ cảnh (vd. { pho: true, giaiToa: true })
+  scene.fog = new THREE.Fog('#ccc', 10, 60); scene.background = new THREE.Color('#ccc');
   const actors = {}, xe = {}, tw = [], smokes = [];
   const sky = { ...TROI.suong }; let skyFrom = null, skyTo = null, skyT = 0, skyD = 0;
   const applySky = (s) => { scene.background.set(s.bg); scene.fog.color.set(s.bg); [scene.fog.near, scene.fog.far] = s.fog; set.hemi.intensity = s.hemi; set.sun.intensity = s.sun; set.sun.color.set(s.sunC); };

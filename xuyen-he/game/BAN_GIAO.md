@@ -194,3 +194,17 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - Nhân vật mới: HEROES `saulo`, `batu` (khách); TIERS `saulo`, `donvua`, `batu` (canVe), `canve`, `baove`. Đồ mới: `banh_can`, `gao_ben`, `anh_goc`, `ca_tuoi`.
 - Cờ mới: dieu_tra_sau_lo, tra_so_vua_ca, sau_lo_lo_mat, gap_duc, thang_ba_tu, ha_ba_tu, dong_ho_3_ngay, cs_don_dep, gap_tung, long_ke_chuyen, long_se_goi_bo, lua_trai, roi_bai_gio.
 - Chưa làm: đồng hồ 3 ngày trên màn hình, lưu game ở lửa trại, đổi chiêu trong Nhật ký, nhạc biển; chọn đường vào resort (cống thoát nước / cổng chính) – hiện luôn đi cổng chính như Long.
+
+## Đường 4 + Phố phần đầu (Chặng 4: khu trọ → chợ đêm)
+- **Đường 4** (`src/duong/duong-4.js`): `troi` = bảng màu trời tự đặt `[[k, nền, nắng, độ nắng, độ trời]…]` (trưa → giông → chiều → nửa đêm). Mốc mới:
+  - `sua` – dừng sửa xe: giữ E theo hiệu lệnh `goi` (dùng minigame của `day`), `tt: { tên: số }`.
+  - `chon` – chọn người chạy cùng: `ds: [{ id, p, tt, dat, thoai }]`, bấm 1–n; người được chọn ghi vào `stats.chon`.
+  - `loi` – chỉ là thoại. Mọi mốc nhận thêm `khiChon` / `truChon` (chỉ chạy khi chọn / không chọn người đó ở mốc `chon`).
+  - `tram.mam` – mâm cơm góp: `[{ mon, thoai }]`, món còn trong túi thì nói câu đó (không mất đồ).
+- **Đồng hồ 3 ngày** (`luu.js`: `dongHo`, `troiBuoi`, `hienDongHo`): bật bằng cờ `dong_ho_3_ngay` (cảnh may-chu). 9 buổi; điểm bản đồ có `buoi: n` → xong điểm trôi n buổi (truyền `&buoi=` qua URL, `xongDiem` ghi; `L.buoiDa` chống trôi 2 lần). Hiện ở bản đồ đi bộ và đường. Quá 9 buổi chỉ báo + cờ `qua_han` (không thua). Hiện có buoi: duong-4 (2), ve-tro (1), tuan (1).
+- **Căn cứ** `data.canCu = [{ x, z, ten, khi }]` trên bản đồ: E mở bảng – lưu game (`xh_luu_ban`), tải bản lưu, bật/tắt chiêu đã học (`L.tat`, `CHIEU` + `coChieu` trong luu.js, main.js dùng cho Đò Ngang / Thác Đổ), chiêu đôi ưu tiên (`L.uuTien`, hàm `duo()` chọn người đó trước). Có ở lửa trại Bãi Gió (khi dem-bai-bien) và sân khu trọ (khi ve-tro).
+- **Bộ cảnh** `hem_pho` thêm `o.giaiToa` (máy xúc đầu hẻm (5.2, −5.4), giấy GIẢI TOẢ kín tường hẻm). Cảnh nhận `data.o` (tuỳ chọn bộ cảnh), bản đồ nhận `data.o`.
+- Bản đồ `pho-dem`: ve-pho (tự chạy) → ve-tro (Trang nhập đoàn) → boc-giay (6 chỗ, loại `giay`) → quan → tuan (chọn: quy hoạch → `tuan_ve_phe` / đánh → `danh_tuan` → trận `cho-dem` / để sau → `hen_tuan` → phụ `don-hang`).
+- Trận `cho-dem`: người đi chợ, sạp đổ; thoại cuối `{ truSap: 1 }` = mỗi sạp đổ trừ 1 QM.
+- Nhân vật: HEROES `trang` (tài `diemdanh`, chiêu đôi Điểm Danh), `quan` (tài `saulung`, chiêu đôi Giao Hàng Nhanh), `tuan` (khách); TIERS `tuan`, `nguoicho`.
+- Cờ mới: long_goi_bo, minh_ke_hoach, ve_pho, trang_nhap_doan, boc_giay, giu_quy_hoach, quan_nhap_doan, loi_mai_ton, gap_tuan, tuan_ve_phe, danh_tuan, hen_tuan, thang_cho_dem.

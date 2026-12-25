@@ -73,15 +73,16 @@
 - [x] Bản đồ Bãi Gió: bến cá, cầu cảng (triều lên), resort đang xây, trạm y tế, vựa cá, trụ sở xã, lửa trại; điều tra Sáu Lò, đổi đồ biển, ra khơi buổi sáng (cá khô).
 - [x] Minh, Hải nhập đoàn; tay đôi Na; sửa thuyền và ra khơi với ông Năm.
 - [x] Trận: cầu cảng + Long xuất hiện (~65 người), vựa cá Sáu Lò (sàn ướt, thùng đá), resort + Bà Tư Cảng 3 pha (1 trận, đổi sân tại chỗ).
-- [~] Trung uý Đức, gặp Tùng (xong); đồng hồ 3 ngày (mới ghi cờ `dong_ho_3_ngay`, chưa hiện trên màn hình).
+- [x] Trung uý Đức, gặp Tùng; đồng hồ 3 ngày (theo sự kiện, 9 buổi, hiện trên bản đồ và đường).
+- [x] Căn cứ (lửa trại, khu trọ): lưu / tải bản lưu, bật tắt chiêu đã học, chọn chiêu đôi ưu tiên.
 - [x] Cắt cảnh: đến biển, Long tháo mũ, phản diện 3, hồi tưởng 2 (màn chữ), đêm bãi biển (Long), rời biển.
 - [ ] Nhạc biển.
 - **Duyệt:** chơi từ rời núi tới rời biển.
 
 ## GĐ 6 – Đường 4 + Chặng 4 Phố Bách Khoa + Đoạn kết
-- [ ] Đường 4 (mưa giông đêm, quán cơm bụi 24 giờ, Long gọi bố).
-- [ ] Bản đồ phố đầy đủ: khu trọ, chợ đêm, hẻm, văn phòng Khang, toà nhà đang xây.
-- [ ] Trang, Quân nhập đoàn; Tuấn (thuyết phục hoặc đánh); chú Toàn.
+- [x] Đường 4 (mưa giông, sửa dây curoa, quán cơm bụi 24 giờ + mâm cơm góp, chọn người chạy cùng, Long gọi bố).
+- [~] Bản đồ phố đầy đủ: khu trọ (căn cứ), chợ đêm, hẻm (xong – `pho-dem`); văn phòng Khang, toà nhà đang xây (chưa).
+- [~] Trang, Quân nhập đoàn; Tuấn (thuyết phục / đánh / hẹn dọn hàng) (xong); chú Toàn (chưa).
 - [ ] Đột nhập văn phòng Khang + rượt qua hẻm; cắt cảnh "Gọi viện binh".
 - [ ] **Đại chiến khu trọ** tối đa 100 người, 4 đợt viện binh theo Quý mến.
 - [ ] Toà nhà: Bò Tót → rượt Khang trên giàn giáo → Cả Hổ 3 pha (mưa đêm).

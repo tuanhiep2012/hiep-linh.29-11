@@ -196,7 +196,8 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   const buiK = kho('khoibep', {}, 40, { mo: .22 }), bp = []; let bi = 0; for (let i = 0; i < 40; i++) bp.push({ t: 9, x: 0, z: 0 });
 
   /* ---- nắng đổi theo quãng ---- */
-  const MOC_TROI = D.bien != null
+  const MOC_TROI = D.troi ? D.troi   // D.troi = [[k, nền, nắng, độ nắng, độ trời]…] tự đặt (vd. Đường 4: trưa → chiều → nửa đêm)
+    : D.bien != null
     ? [[0, '#c8d4d8', '#fff0d8', 2.2, 1.4], [D.bien, '#cfdce2', '#fff8ec', 2.5, 1.5], [1, '#bfe2f2', '#fff4dc', 2.7, 1.55]]
     : NUI
     ? [[0, '#c8d4d8', '#fff0d8', 2.2, 1.4], [.5, '#cfdce2', '#fff8ec', 2.5, 1.5], [1, '#e2d4bc', '#ffd8a0', 2.0, 1.25]]

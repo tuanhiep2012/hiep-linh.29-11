@@ -103,7 +103,7 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
   }
   // quãng đường lái xe
   const { DUONG } = await imp('src/duong/index.js'), PROPS = [...fs.readFileSync(path.join(ROOT, 'src/render/props.js'), 'utf8').matchAll(/^  (\w+)\(/gm)].map((m) => m[1]);
-  const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram', 'day', 'vuot', 'mua', 'lo', 'sau', 'betong', 'ruong', 'phanh', 'het_cat', 'gio'];
+  const LOAI_MOC = ['noi', 'vat', 'cau', 'co', 'thung_sam', 'tram', 'day', 'vuot', 'mua', 'lo', 'sau', 'betong', 'ruong', 'phanh', 'het_cat', 'gio', 'sua', 'chon', 'loi'];
   for (const id of ids.length ? ids.filter((i) => DUONG[i]) : Object.keys(DUONG)) {
     const D = (await DUONG[id]()).default, bad = [];
     for (const [k, xe, sau] of D.doan) { if (!ids2.has(k)) bad.push(`đoàn: không có nhân vật "${k}"`); if (!PROPS.includes(xe)) bad.push(`đoàn: không có xe "${xe}"`); if (sau && !ids2.has(sau)) bad.push(`đoàn: không có người ngồi sau "${sau}"`); }

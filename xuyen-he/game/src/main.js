@@ -1,5 +1,5 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
-import { nutVePho, tui, dungDo, docLuu } from './luu.js';
+import { nutVePho, tui, dungDo, docLuu, coChieu } from './luu.js';
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
 import { HEROES, TIERS, MOVES, linhLook, danLook } from './data.js';
@@ -226,6 +226,7 @@ async function chayThoai(ls) {
     if (Array.isArray(it)) { await noiDong(it); continue; }
     if (it.neu) { const L = docLuu(); if ((L.qm || 0) >= (it.neu.qm || 0) && (!it.neu.co || L.co?.[it.neu.co])) await chayThoai(it.ds); continue; }   // { neu: { qm: 60 }, ds: [...] }
     if (it.bao) { ui.banner(it.bao, '#ffcf4a'); await new Promise((r) => setTimeout(r, G.tuThoai ? 300 : 1600)); continue; }   // chữ lớn (vd. "HÙNG NHẬP ĐOÀN")
+    if (it.truSap) { const n = G.stats?.sapDo || 0; if (n) { ghiChon({ co: [], qm: -n * it.truSap, tt: {} }); ui.banner(`ĐỔ ${n} SẠP · QUÝ MẾN −${n * it.truSap}`, '#ff9a7a'); } continue; }   // { truSap: 1 } – mỗi sạp đổ trừ QM
     if ((it.co || it.qm || it.tt) && !it.chon) { ghiChon({ co: it.co || [], qm: it.qm || 0, tt: it.tt || {} }); continue; }
     if (it.chon) {
       const k = await chUI.ask(it.chon.map((o) => o.noi)), o = it.chon[Math.max(0, k)];
@@ -306,9 +307,9 @@ function onKey(k, dn) {
   // L đang giữ + bấm hướng mới = né
   if (dn && ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(k) && P.state === 'block' && P.dodgeCd <= 0) dodge(P, readDir().clone());
 }
-const hocQuet = !!docLuu().co?.chieu_do_ngang;
+const hocQuet = coChieu('do_ngang');
 // Thác Đổ (cờ chieu_thac_do, hoặc trận học có bước k: 'thacdo'): giữ K từ 0,8 giây rồi thả → đòn nặng từ trên xuống
-const coThacDo = !!docLuu().co?.chieu_thac_do || !!T.huongDan?.some((b) => b.k === 'thacdo');
+const coThacDo = coChieu('thac_do') || !!T.huongDan?.some((b) => b.k === 'thacdo');
 function kick(P, heavy, thac = false) {
   P.kFired = true;
   // đã học Đò Ngang (cờ chieu_do_ngang): đá nặng khi có ≥ 2 địch quanh mình 2,4 m → quét ngang 180°
@@ -367,7 +368,7 @@ function playerTick(P, dt) {
 let slowT = 0, slowDo = null;
 function duo() {
   const P = G.phong; if (!P.free && P.state !== 'atk') return;
-  const m = G.mates.filter((o) => o.combo && o.hp > 0 && o.anyi >= 100 && o.up).sort((a, b) => a.dist(P) - b.dist(P))[0];
+  const uu = docLuu().uuTien, m = G.mates.filter((o) => o.combo && o.hp > 0 && o.anyi >= 100 && o.up).sort((a, b) => (a.key === uu ? -99 : 0) + a.dist(P) - (b.key === uu ? -99 : 0) - b.dist(P))[0];   // chiêu đôi ưu tiên (đặt ở căn cứ)
   if (!m) { ui.pop(P, 'Ăn ý chưa đầy', 'chip'); return; }
   m.anyi = 0; G.stats.combos++; P.set('idle'); P.move = null;
   if (!m.free) { m.set('idle'); m.move = null; }

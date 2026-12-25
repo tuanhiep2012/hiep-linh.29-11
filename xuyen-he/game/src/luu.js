@@ -4,12 +4,34 @@ export function docLuu() { try { return JSON.parse(localStorage.getItem('xh_luu'
 export function ghiLuu(L) { try { localStorage.setItem('xh_luu', JSON.stringify(L)); } catch { /* không lưu được */ } }
 const Q = new URLSearchParams(globalThis.location?.search || '');
 export const tuPho = Q.get('ve') === 'pho' ? Q.get('diem') : null;
-export function xongDiem(id = tuPho) { if (!id) return; const L = docLuu(); L.pho ??= []; if (!L.pho.includes(id)) L.pho.push(id); ghiLuu(L); }
+export function xongDiem(id = tuPho) { if (!id) return; const L = docLuu(); L.pho ??= []; if (!L.pho.includes(id)) L.pho.push(id); if (Q.get('buoi')) troiBuoi(L, +Q.get('buoi'), id); ghiLuu(L); }
+/* ---------- đồng hồ 3 ngày (Trung uý Đức giữ hồ sơ): bật bằng cờ dong_ho_3_ngay; trôi theo sự kiện – điểm bản đồ có buoi: n
+   thì xong điểm là trôi n buổi (L.buoi). 3 ngày = 9 buổi (sáng · chiều · tối). Không thua vì hết giờ: quá hạn chỉ báo + cờ qua_han. ---------- */
+export const BUOI_TONG = 9;
+export function dongHo(L = docLuu()) {
+  if (!L.co?.dong_ho_3_ngay) return null;
+  const da = Math.min(BUOI_TONG, L.buoi || 0), con = BUOI_TONG - da, ngay = Math.min(3, Math.floor(da / 3) + 1), b = ['sáng', 'chiều', 'tối'][da % 3];
+  return { da, con, text: con > 0 ? `⏳ Ngày ${ngay}/3 · ${b} — còn ${con} buổi` : '⏳ Quá 3 ngày – hồ sơ đã chuyển lên huyện', gap: con <= 2 };
+}
+export function troiBuoi(L, n, id) { if (!L.co?.dong_ho_3_ngay || !n) return; L.buoiDa ??= []; if (id && L.buoiDa.includes(id)) return; if (id) L.buoiDa.push(id); L.buoi = (L.buoi || 0) + n; if (L.buoi >= BUOI_TONG) L.co.qua_han = 1; }
+export function hienDongHo(cha) {   // ô đồng hồ góc trên (bản đồ, đường); trả về hàm cập nhật
+  if (!globalThis.document) return () => {};
+  const e = document.createElement('div'); e.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:30;padding:4px 12px;border-radius:14px;background:#141218cc;color:#ffcf4a;font:700 14px system-ui;pointer-events:none;display:none';
+  (cha || document.body).appendChild(e);
+  const cn = () => { const d = dongHo(); e.style.display = d ? '' : 'none'; if (d) { e.textContent = d.text; e.style.color = d.gap ? '#ff7a5a' : '#ffcf4a'; } }; cn(); return cn;
+}
+
+/* ---------- căn cứ (lửa trại, khu trọ): lưu / tải bản lưu, hồi sức, đổi chiêu ---------- */
+export function luuBan() { const L = docLuu(); try { localStorage.setItem('xh_luu_ban', JSON.stringify({ t: Date.now(), L })); } catch { /* */ } }
+export function docBan() { try { return JSON.parse(localStorage.getItem('xh_luu_ban')); } catch { return null; } }
+// chiêu của Phong đã học (cờ) – tắt/bật ở căn cứ: L.tat = { do_ngang: 1 }; chiêu đôi ưu tiên: L.uuTien = khoá đồng đội
+export const CHIEU = { do_ngang: { ten: 'Đò Ngang', co: 'chieu_do_ngang', mo: 'Đòn nặng khi ≥ 2 địch quanh mình: quét ngang.' }, thac_do: { ten: 'Thác Đổ', co: 'chieu_thac_do', mo: 'Giữ K 0,8 giây rồi thả: đòn nặng phá đỡ.' } };
+export const coChieu = (k, L = docLuu()) => !!L.co?.[CHIEU[k].co] && !L.tat?.[k];
 // gắn nút "Về phố ▶" vào bảng cuối (trận, cảnh, đường) khi mở từ bản đồ phố
 export function nutVePho(panel, xong = true) {
   if (!tuPho || !panel) return; if (xong) xongDiem();
   let b = panel.querySelector('.vePho'); if (!b) { b = document.createElement('button'); b.className = 'big vePho'; panel.appendChild(b); }
-  const ve = { 'khu-tro': 'Về phố', 'ben-do': 'Về làng', 'ban-may': 'Vào Bản Mây', 'bai-gio': 'Vào Bãi Gió' }[Q.get('pho') || 'khu-tro'] || 'Về bản đồ'; b.textContent = xong ? ve + ' ▶' : ve + ' (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
+  const ve = { 'khu-tro': 'Về phố', 'ben-do': 'Về làng', 'ban-may': 'Vào Bản Mây', 'bai-gio': 'Vào Bãi Gió', 'pho-dem': 'Về khu trọ' }[Q.get('pho') || 'khu-tro'] || 'Về bản đồ'; b.textContent = xong ? ve + ' ▶' : ve + ' (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
 }
 
 /* ---------- túi đồ: xh_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */

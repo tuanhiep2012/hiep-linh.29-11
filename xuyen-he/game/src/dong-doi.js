@@ -34,6 +34,22 @@ export function keoDay(G, m, by) {
 
 /* ---- tài riêng: thu(f,G,địch) thử ra tay, trả true nếu làm; lam(f,G,dt) cho việc kéo dài (f.job) ---- */
 export const TAI = {
+  // Trang: điểm danh – đồng đội quanh mình (5 m) đang dưới 60% máu thì hồi 10%
+  diemdanh: {
+    thu(f, G) {
+      const ds = [G.phong, ...G.mates].filter((o) => o !== f && o.hp > 0 && !o.guc && o.dist(f) < 5 && o.hp < o.maxhp * .6); if (ds.length < 2) return false;
+      for (const o of ds) { o.hp = Math.min(o.maxhp, o.hp + Math.round(o.maxhp * .1)); G.pop(o, '+10%', 'ay'); }
+      f.speed = 0; G.pop(f, 'ĐIỂM DANH!', 'big'); f.taiCd = 9; return true;
+    },
+  },
+  // Quân: lách ra sau lưng tên đang đánh đồng đội, đánh nặng vào lưng
+  saulung: {
+    thu(f, G, en) {
+      const e = en.filter((o) => o.up && o.state === 'atk' && o.target && o.target !== f && o.target.side === 'ta' && f.dist(o) < 9)[0]; if (!e) return false;
+      const w = e.fwd(); f.pos.set(e.pos.x - w.x * 1, 0, e.pos.z - w.z * 1); f.faceTo(e); f.attack('hk', G);
+      G.pop(f, 'SAU LƯNG!', 'big'); f.taiCd = 6; return true;
+    },
+  },
   // Khải: húc vai vào chỗ có ≥ 3 địch trong 4 m
   huc: {
     thu(f, G, en) {
@@ -224,6 +240,15 @@ export const COMBO = {
   khoanhkhac(P, m, G) {   // địch chậm 3 giây, Phong vẫn nhanh; chụp 1 tấm vào nhật ký
     G.slowDich = 3; G.chupAnh = true; m.set('cheer'); G.chop?.(m);
     G.pop(m, 'TÁCH!', 'crit');
+  },
+  diemdanh(P, m, G) {     // Trang: hồi 30% máu cho đồng đội (và Phong) trong 6 m quanh Phong
+    for (const o of [P, ...G.mates]) if (o.hp > 0 && !o.guc && o.dist(P) < 6) { o.hp = Math.min(o.maxhp, o.hp + Math.round(o.maxhp * .3)); G.pop(o, '+30%', 'ay'); }
+    m.set('cheer'); G.pop(P, 'ĐIỂM DANH!', 'crit');
+  },
+  giaohang(P, m, G) {     // Quân: đưa Phong lướt ra sau lưng địch mạnh nhất gần đó, 2 đòn kế tiếp chí mạng
+    const e = G.fighters.filter((o) => o.side === 'dich' && o.up && o.dist(P) < 12).sort((a, b) => (b.trum ? 9 : 0) + b.hp / 40 - (a.trum ? 9 : 0) - a.hp / 40)[0];
+    if (e) { const f = e.fwd(); P.pos.set(e.pos.x - f.x * 1.1, 0, e.pos.z - f.z * 1.1); P.faceTo(e); e.set('hit'); e.t = -.6; }
+    P.crit = Math.max(P.crit || 0, 2); m.set('cheer'); G.pop(P, 'GIAO HÀNG NHANH!', 'crit');
   },
   gioloc(P, m, G) {       // cả đoàn tăng tốc 8 giây
     G.gioT = 8; for (const o of [P, ...G.mates]) if (o.hp > 0) o.tocMul = 1.5;
