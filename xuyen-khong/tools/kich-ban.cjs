@@ -40,7 +40,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 </style></head><body>
 <header><div class="hw"><h1>Bá Vương Xuyên Không</h1>
 <p>Phong cứu người ở bãi cọc Bạch Đằng, chìm xuống, rồi sống ba năm ở thời Trần. Tỉnh dậy, mới có 30 phút trôi qua.</p>
-<span class="tag">Kịch bản nháp 4 · chờ duyệt</span></div>
+<span class="tag">Kịch bản nháp 5 · chờ duyệt</span></div>
 <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 70 Q150 55 300 70 T600 70 T900 70 T1200 70 V120 H0Z" fill="#1d5560"/>
 <path d="M0 88 Q150 76 300 88 T600 88 T900 88 T1200 88 V120 H0Z" fill="#2a6f7a"/>
@@ -53,6 +53,6 @@ ${Array.from({length:34},(_,i)=>{const x=20+i*35+(i*37%13),h=30+(i*53%28);return
 <li>Mở đầu ở bãi cọc: Khải, Tùng, Mai, bà Tư giảng "con nước", Phong cứu bé Nam rồi chìm.</li>
 <li>Bốn cảnh chen ở bãi cọc (3, 9, 18, 27 phút) và đoạn kết "Ba mươi phút".</li>
 <li>23 người thời Trần giống hệt bạn cũ Xuyên Hè, tên khác hẳn (bảng ở mục 1). Bột Nhĩ giống Long.</li>
-<li>Quốc Toản mất sau trận Như Nguyệt (hư cấu: sử không thống nhất).</li>
+<li>Trần Quốc Toản sát sử hơn: có đội quân riêng, có mặt ở Hàm Tử, Chương Dương dưới quyền Trần Quang Khải. Cái chết ở Như Nguyệt được nói rõ trong truyện là chưa chắc.</li><li>Bốn cảnh 🎺 Hưng Đạo Đại vương hô hào quân sĩ: Hịch tướng sĩ (3.3b), "Chém đầu thần trước" (4.8), trước phản công (5.1b), lời thề trên sông (6.6b). Một số câu cần đối chiếu Toàn thư (mục 9).</li>
 <li>Bốn chặng giữa mới là dàn ý, chưa có thoại.</li></ul></div></section>
 <main>${body}</main></body></html>`);
