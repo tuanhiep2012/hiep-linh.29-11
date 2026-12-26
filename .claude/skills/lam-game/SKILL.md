@@ -39,6 +39,7 @@ Cảnh dựng bằng "bộ cảnh" trong `src/canh/bo-canh.js`; vật ven đư�
 - Vùng đi hở khe / chỉ chạm góc = tường ẩn → `npm run check` báo.
 - Điểm quay về phải có chỗ đứng thoáng (ngoài `chan`) → check báo.
 - Dựng nhà / quán theo khung cục bộ: kiểm tra mặt tiền quay ra đường; vách đá, hàng rào dọc đường phải chừa chỗ.
+- Bản đồ đi bộ: máy quay luôn đứng phía +z nhìn xuống → mọi biển / chữ phải quay mặt về +z (hoặc in cả hai mặt), kẻo người chơi chỉ thấy mặt sau trống.
 - Chữ tiếng Việt: dùng font có dấu chồng (`"Noto Serif"`, sans-serif), không Georgia. Biển chữ dài: hàm tự co chữ.
 - Hộp thoại phải ẩn sau mỗi câu (khoá phím dựa vào đó).
 - Số người / xe trong đoàn đúng kịch bản từng quãng.

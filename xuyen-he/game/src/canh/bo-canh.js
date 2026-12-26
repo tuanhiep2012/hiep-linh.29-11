@@ -228,14 +228,14 @@ function dungLang(scene, o) {
     for (const sx of [-1.3, 1.3]) box(.08, 2.2, .08, M('#5a5a5e'), sx, 1.1, 0, g);
     for (const r of [0, Math.PI]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.6, .42), new THREE.MeshBasicMaterial({ map: bt })); m.position.set(0, 1.9, r ? -.01 : .01); m.rotation.y = r; g.add(m); }
   }
-  for (let x = 13; x <= 25; x += 4) { const b = buildProp('bientonDV'); b.g.position.set(x, 0, 4.2); b.g.rotation.y = Math.PI; scene.add(b.g); }
+  for (let x = 13; x <= 25; x += 4) { const b = buildProp('bientonDV'); b.g.position.set(x, 0, 4.2); scene.add(b.g); }   // mặt chữ quay +z: máy quay đi bộ luôn đứng phía +z (xoay π trước đây → chỉ thấy mặt sau trống)
   // sông + bến đò + cột mốc
   const song = new THREE.Mesh(new THREE.PlaneGeometry(60, 140), new THREE.MeshStandardMaterial({ color: '#5a8aa0', roughness: .25, metalness: .1 })); song.rotation.x = -Math.PI / 2; song.position.set(56, -.008, 0); scene.add(song);   // phải cao hơn nền cỏ (−0,02) kẻo bị che
   san(1.6, 140, '#a89878', 26.2, 0, .01);
   box(4, .2, 1.6, M('#7a5a3a'), 27.6, .15, 0, scene); for (const x of [26, 29.4]) for (const z of [-.7, .7]) box(.14, .8, .14, M('#5a4a3a'), x, -.2, z, scene);
   P('thuyen', 31, 1.8, Math.PI / 2).position.y = -.3;
   const cm = new THREE.Group(); cm.position.set(24.6, 0, 2.2); scene.add(cm);
-  box(.5, 1.1, .3, M('#e8e4d8'), 0, .55, 0, cm); const ch = box(.48, .3, .02, new THREE.MeshBasicMaterial({ map: texChu('BẾN ĐÒ', 96, 40, '#e8e4d8', '#c8141d') }), 0, .85, -.16, cm); ch.rotation.y = Math.PI;
+  box(.5, 1.1, .3, M('#e8e4d8'), 0, .55, 0, cm); const ch = box(.48, .3, .02, new THREE.MeshBasicMaterial({ map: texChu('BẾN ĐÒ', 96, 40, '#e8e4d8', '#c8141d') }), 0, .85, -.16, cm); ch.rotation.y = Math.PI; { const c2 = ch.clone(); c2.position.z = .16; c2.rotation.y = 0; cm.add(c2); }   // chữ cả hai mặt
   box(.5, .12, .3, M('#c8141d'), 0, 1.16, 0, cm);
   // xe máy dựng trước quán, cột điện thưa dọc đường
   for (const x of [-20, -2, 14]) { const c = buildProp('cotdien'); c.g.position.set(x, 0, -2.4); scene.add(c.g); }
