@@ -14,6 +14,7 @@ export default {
   anh: ['ket-ban', 35, 0.6],   // chơi tự do: điểm "Chụp lại ảnh vùng" (cảnh, x, z)
   dongHoPhu: { co: 'nhan_vac_xin', xong: 'ban-cao', phut: 40, giay: 6, ten: '🧊 Thùng đá vắc-xin', khoa: 'vx', kip: 'vx_kip' },   // 40 phút (6 giây thật / phút); trận chan-duong trừ tiếp
   canCu: [{ x: 31.8, z: -5.4, ten: 'Lửa trại đồi chè', khi: 'dem-doi-che' }],   // căn cứ: lưu game, nghỉ (40 nộ trận sau), đổi chiêu
+  tiem: { x: 2, z: -2.5, h: 0, ai: 'Chú Vàng – sửa xe chợ phiên', noi: 'Lên đèo thì má phanh với xăng là quý nhất.' },
   tram: [{ ten: 'Trạm y tế Bản Mây', x: -17.4, z: -1.2, ai: 'Anh Seo', noi: 'Ngồi xuống. Cái này đau một tí thôi.' }],   // trạm y tế: bấm E nhận băng gạc
   phong: [-41, 0.4, 90],
   thuTuong: [0, 0, 0, 1],   // bot: đi thẳng xuống ruộng bậc thang phải bị chặn ở mép đường

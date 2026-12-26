@@ -18,7 +18,7 @@ const log = (...a) => process.env.LOG && console.error(...a);
   let map = process.argv[2] || 'khu-tro'; const xong = [], ket = [], loi = [], daThay = new Set(); let buoc = 0;
   while (buoc++ < 400) {
     const Lc = await L(); if (Lc.co?.het_game) break;
-    errs = []; await pg.goto(`${B}?pho=${map}&auto=1`); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 40000 }).catch(() => {});
+    errs = []; await pg.goto(`${B}?pho=${map}&auto=1`); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 40000 }).catch(() => {}); await pg.evaluate(() => window.__xh?.ghepMM?.());   // người chơi ghép bảng manh mối (thẻ đã có đủ thì ra kết luận)
     const D = (await import(path.join(ROOT, 'src/pho', map + '.js'))).default;
     const nx = await pg.evaluate(() => __xh.pho?.next); if (errs.length) { loi.push([map, 'mở bản đồ', errs[0]]); break; }
     if (!nx) { ket.push([map, 'hết điểm mạch chính nhưng chưa có cờ het_game']); break; }

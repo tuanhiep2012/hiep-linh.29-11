@@ -29,7 +29,18 @@
 <div id="intro" class="hide"><div class="card"><div class="nm" id="inNm"></div><div class="nk" id="inNk"></div><div class="ln" id="inLn"></div></div><div class="skip">bấm phím bất kỳ để bỏ qua</div></div>
 <div id="menu" class="panel">
   <h1>BÁ VƯƠNG <span>XUYÊN HÈ</span></h1>
-  <p class="sub">Bản thử: đánh nhau + chiêu đôi · cắt cảnh · lái xe</p>
+  <p class="sub"><span class="ph-chi">Một mùa hè · bốn vùng đất · một người bạn mất tích</span><span class="tran-chi">Trận đánh</span></p>
+  <script>if (!/[?&](tran|dev)=/.test(location.search)) document.body.classList.add('ph');</script>
+  <div id="ph">
+    <button id="phTiep" class="big hide">▶ CHƠI TIẾP</button>
+    <button id="phMoi" class="big">✚ CHƠI MỚI</button>
+    <div id="phGioi" class="hide" style="text-align:left;background:#14121899;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15px;line-height:1.55">
+      <p style="margin:0 0 6px">Hè năm cuối cấp. <b>Tùng</b> – thằng bạn chụp ảnh của Phong – đi chụp ảnh rồi mất liên lạc. Tin cuối cùng là một tấm ảnh mờ chụp ban đêm, chỉ có mép nước và một cái cột.</p>
+      <p style="margin:0 0 6px">Phong không có tiền, không có xe xịn, không cầm vũ khí. Chỉ có cái Wave cũ, mấy thằng bạn và bàn tay không.</p>
+      <p style="margin:0 0 8px;opacity:.8">Đi bộ tìm manh mối, lái xe qua bốn vùng, đánh nhau khi buộc phải đánh. Tiến độ tự lưu.</p>
+      <button id="phBatDau" class="big">BẮT ĐẦU</button>
+    </div>
+  </div>
   <p id="moTa">Phong, Khải, Khoa cùng dân phố giữ bãi đất sau chợ trước <b>20 lính Đất Vàng</b> (3 đợt).<br>Đẩy địch vào thùng phuy, cột điện, tường để thêm sát thương. Đá vào chân bảng quảng cáo để đổ đè lên chúng.</p>
   <table class="keys">
     <tr><td>WASD / mũi tên</td><td>đi · Shift chạy</td></tr>
@@ -44,15 +55,26 @@
   </table>
   <div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div>
   <button id="go" class="big">VÀO TRẬN</button>
-  <button id="toO" class="big">💾 Ô LƯU</button>
+  <button id="toO">💾 Ô LƯU</button>
   <div id="oLuu" class="hide" style="display:grid;gap:8px;margin:6px 0"></div>
-  <button id="toPho" class="big" onclick="location.search='pho=khu-tro'">🚶 PHỐ KHU TRỌ (đi bộ, theo cốt truyện)</button>
-  <button id="toLang" onclick="location.search='pho=ben-do'">🌾 LÀNG BẾN ĐÒ (đi bộ – vào thẳng chặng 1)</button>
-  <button id="toBan" onclick="location.search='pho=ban-may'">⛰️ BẢN MÂY (đi bộ – vào thẳng chặng 2)</button>
   <button id="toTuDo" class="hide" onclick="document.getElementById('tuDoChon').classList.toggle('hide')">🗺️ CHƠI TỰ DO (sau HẾT)</button>
   <div id="tuDoChon" class="row hide"><button onclick="location.search='pho=ben-do'">🌾 Làng</button><button onclick="location.search='pho=ban-may'">⛰️ Bản Mây</button><button onclick="location.search='pho=bai-gio'">🌊 Bãi Gió</button><button onclick="location.search='pho=pho-dem'">🏙️ Phố</button></div>
   <button id="toNk" onclick="location.search='nhatky=1'">📔 Nhật ký ảnh</button>
+  <button id="toHd" onclick="document.getElementById('hdChoi').classList.toggle('hide')">❓ Cách chơi</button>
+  <div id="hdChoi" class="hide" style="text-align:left;font-size:14px;line-height:1.5;background:#14121899;border-radius:10px;padding:8px 12px">
+    <b>🚶 Đi bộ</b>: WASD / mũi tên · Shift chạy · <b>E</b> nói chuyện, vào điểm, chụp ảnh 📷, sửa xe 🔧 · <b>J</b> nhật ký · <b>B</b> bảng manh mối 📌 · <b>M</b> tắt / bật tiếng. Mũi tên vàng chỉ việc tiếp theo.<br>
+    <b>🥊 Đánh nhau</b>: J đấm · K đá (giữ = đá nặng) · L đỡ, L + hướng = né · U chiêu đôi · I Lốc Xoáy khi đầy nộ · O lệnh đồng đội · giữ E kéo bạn dậy · H băng gạc · Esc dừng.<br>
+    <b>🛵 Lái xe</b>: W ga · S phanh · A/D lái · E xuống / lên xe · Q đổi người ngồi sau (ở trạm) · <b>R</b> dùng đồ dự phòng (săm, can xăng) · C đổi góc nhìn.<br>
+    <b>🎬 Cắt cảnh</b>: chạm / Space / J qua câu.<br>
+    <b>📱 Điện thoại</b>: xoay ngang màn hình, dùng nút chạm hiện trên màn.<br>
+    <b>📌 Manh mối</b>: mỗi vùng ghép đúng các thẻ trên bảng mới ra kết luận – có kết luận mới rời vùng được. Nối sai không sao.
+  </div>
   <script>try { if (JSON.parse(localStorage.getItem('xh_luu') || '{}').co?.het_game) document.getElementById('toTuDo').classList.remove('hide'); } catch (e) {}</script>
+  <details id="dev"><summary>🛠 Cho người làm game (bản thử từng phần)</summary>
+  <button id="toPho" onclick="location.search='pho=khu-tro'">🚶 Phố khu trọ (đi bộ)</button>
+  <button id="toLang" onclick="location.search='pho=ben-do'">🌾 Làng Bến Đò (vào thẳng chặng 1)</button>
+  <button id="toBan" onclick="location.search='pho=ban-may'">⛰️ Bản Mây (vào thẳng chặng 2)</button>
+  <button id="toGoTran" onclick="location.search='tran=cuu-quan'">🥊 Thử một trận đánh</button>
   <button id="toCanh" onclick="location.search='canh=roi-pho'">🎬 Xem cắt cảnh "Rời phố"</button>
   <button id="toCanh2" onclick="location.search='canh=tra-da'">🎬 Xem cảnh 1.4 "Quán trà đá cô Hạnh"</button>
   <button id="toTran">🔁 Đổi trận</button>
@@ -60,6 +82,7 @@
   <button onclick="location.search='duong=duong-2'">⛰️ Lái Đường 2: Làng → Bản Mây</button>
   <button id="toXuong" onclick="location.href='xuong.html'">🥋 Xưởng võ: tự thiết kế chiêu</button>
   <button id="toTai" onclick="location.href='tai.html'">📊 Thử tải 100 người (đo khung hình)</button>
+  </details>
 </div>
 <div id="pause" class="panel hide"><h2>Tạm dừng</h2><div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div><button id="resume" class="big">Đánh tiếp</button><button id="restart2">Đánh lại từ đầu</button></div>
 <div id="end" class="panel hide"><h2 id="endT"></h2><p id="endL" class="ln"></p><table id="endTb"></table><div id="endAnh" class="hide"></div><div id="endMay" class="hide"></div><button id="again" class="big">Đánh lại</button></div>
@@ -93,6 +116,15 @@
     for (const b of box.querySelectorAll('[data-xoa]')) b.onclick = () => { if (confirm(`Xoá hẳn ô ${b.dataset.xoa}? Không lấy lại được.`)) { xoaO(+b.dataset.xoa); ve(); } };
   };
   nut.onclick = () => { box.classList.toggle('hide'); ve(); }; ve();
+  // màn chính bản phát hành: chơi tiếp (ô đang chơi có tiến độ) / chơi mới (ô trống đầu tiên, hoặc chọn ô nếu đầy)
+  const tt = tomTat(oDang()), tiep = document.getElementById('phTiep');
+  if (tt) { tiep.classList.remove('hide'); tiep.innerHTML = `▶ CHƠI TIẾP<br><small style="font-size:13px;letter-spacing:0;opacity:.85">${tt.vung} · ${tt.diem} điểm · Quý mến ${tt.qm}</small>`; tiep.onclick = () => { location.search = 'pho=' + tt.ban; }; document.getElementById('phMoi').classList.remove('big'); }
+  document.getElementById('phMoi').onclick = () => { document.getElementById('phGioi').classList.toggle('hide'); };
+  document.getElementById('phBatDau').onclick = () => {
+    let o = tt ? Array.from({ length: O_SO }, (_, k) => k + 1).find((i) => !tomTat(i)) : oDang();
+    if (!o) { box.classList.remove('hide'); ve(); alert('Ba ô lưu đã đầy – xoá một ô rồi chọn "Chơi mới".'); return; }
+    chonO(o); location.search = 'pho=khu-tro';
+  };
 </script>
 </body>
 </html>

@@ -203,7 +203,11 @@ export async function playRoad(D, { auto = false } = {}) {
   });
   // rượt (D.dua.ruot): đối thủ đầu là xe tải – ôm cua chậm hơn (ruot.cham), xa quá ruot.xa thì chạy chậm lại chờ (để người chơi đuổi kịp), sát quá thì rú ga
   const dua = { on: !!D.dua, chay: false, vang: 0, ruot: D.dua?.ruot, thay: false };
-  Object.assign(me, { yaw: yawAt(me.s), fuel: D.xang, dur: 100, flat: false, st: 'lai', steer: 0, slowT: 0, pillion: null });
+  // đồ dự phòng trong túi (xh_luu.tui): săm + bộ đồ nghề = tự thay khi thủng; can xăng = đổ khi cạn. L.xe.xang: tiệm sửa xe đổ thêm cho quãng kế tiếp
+  const tuiD = () => { const T = { ...(docLuu().tui || {}) }; for (const [k, v] of Object.entries(stats.tui || {})) T[k] = Math.max(0, (T[k] || 0) + v); return T; };
+  const dungTui = (k) => { stats.tui = { ...(stats.tui || {}) }; stats.tui[k] = (stats.tui[k] || 0) - 1; };
+  let xangThem = 0; if (!auto) { const Lx = docLuu(); xangThem = Lx.xe?.xang || 0; if (xangThem) { delete Lx.xe.xang; ghiLuu(Lx); } }
+  Object.assign(me, { yaw: yawAt(me.s), fuel: Math.min(100, D.xang + xangThem), dur: 100, flat: false, st: 'lai', steer: 0, slowT: 0, pillion: null });
 
   /* ---- HUD ---- */
   const hud = el('div', 'position:fixed;inset:0;pointer-events:none;font-family:inherit');
@@ -220,6 +224,7 @@ export async function playRoad(D, { auto = false } = {}) {
   const hang = el('div', 'position:absolute;right:14px;top:40px;font-weight:900;font-size:20px;color:#ffcf4a;text-shadow:0 2px 0 #141218', '', hud);
   const toastEl = el('div', 'position:absolute;left:50%;top:38%;transform:translateX(-50%);font-size:22px;font-weight:900;color:#ffcf4a;text-shadow:0 3px 0 #141218;opacity:0;transition:opacity .3s', '', hud);
   const toast = (t) => { toastEl.textContent = t; toastEl.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.style.opacity = 0; }, 1800); };
+  note.style.pointerEvents = 'auto'; note.onpointerdown = () => { if (duPhong) { const f = duPhong; duPhong = null; f(); } };   // chạm vào gợi ý = phím R (điện thoại)
   const hint = (t) => { note.style.display = t ? 'block' : 'none'; note.textContent = t ? '📌 ' + t : ''; };
   function drawGauges() {
     const x = gauges.getContext('2d'); x.clearRect(0, 0, 400, 220);
@@ -289,11 +294,12 @@ export async function playRoad(D, { auto = false } = {}) {
   const CAMS = ['Sau lưng, hơi cao', 'Cao xa kiểu điện ảnh', 'Bên hông (song song)'];
   let camMode = +(new URLSearchParams(location.search).get('cam') || 0) % CAMS.length;
   const camLab = el('div', 'position:fixed;left:10px;bottom:10px;z-index:30;font:12px system-ui;color:#fff;background:#0008;padding:4px 8px;border-radius:6px;cursor:pointer', '🎥 ' + CAMS[camMode] + ' · C đổi góc'); camLab.onclick = () => onKey('KeyC');
-  let zoom = 1, prompt = null;   // prompt: { k, t, fn } – việc đang chờ bấm phím
+  let zoom = 1, prompt = null, duPhong = null;   // duPhong: việc phím R (đồ dự phòng), không chặn các gợi ý khác   // prompt: { k, t, fn } – việc đang chờ bấm phím
   const ask = (k, t, fn) => { prompt = { k, t, fn }; hint(t); };
   function onKey(k) {
     if (k === 'KeyJ' || k === 'Enter') skipLine = true;
     if (prompt && k === prompt.k) { const p = prompt; prompt = null; p.fn(); return; }
+    if (k === 'KeyR' && duPhong) { const f = duPhong; duPhong = null; f(); return; }
     if (k === 'KeyE' && me.st === 'lai' && me.v < 1 && (me.flat || me.fuel <= 0 || loCan())) dismount();
     else if (k === 'KeyE' && me.st === 'dat' && loM && !loXong) return;   // đang dắt qua đoạn lở: không lên xe giữa chừng
     else if (k === 'KeyE' && me.st === 'dat' && me.fuel > 0 && !busy) mount();
@@ -372,7 +378,7 @@ export async function playRoad(D, { auto = false } = {}) {
     if (m.loai === 'lo') { loM = m; say(m.thoai); return; }
     if (m.loai === 'vat') { me.slowT = 6; say(m.thoai); return; }
     if (m.loai === 'cau' || m.loai === 'co') { say(m.thoai); return; }
-    if (m.loai === 'thung_sam') { me.flat = true; say(m.thoai); return; }
+    if (m.loai === 'thung_sam') { me.flat = true; say(m.thoai).then(() => { const T = tuiD(); if (T.sam > 0 && T.do_nghe > 0 && me.flat) { duPhong = thaySam; hint(`R / chạm vào đây: tự thay săm dự phòng (còn ${T.sam} săm) – hoặc dắt tới chỗ vá`); } }); return; }
   }
   /* ---- chọn người chạy cùng (m.ds = [{ id, p: chữ nút, tt, dat, thoai }]): dừng xe, bấm 1–n; người được chọn → stats.chon ---- */
   async function chonAi(m) {
@@ -426,10 +432,15 @@ export async function playRoad(D, { auto = false } = {}) {
   async function doLan(m) {
     busy = true; me.v = 0; m.daTru = true; hint(''); await say(m.thoai_lan); muaOn(false); toast('Tạnh mưa'); busy = false; hint('Tạnh rồi – đi tiếp (W).'); setTimeout(() => hint(''), 3000);
   }
+  async function thaySam() {   // săm dự phòng + bộ đồ nghề ông Bảy: thay ngay tại chỗ
+    if (!me.flat || busy) return; busy = true; me.v = 0; if (me.st === 'lai') dismount(); hint('');
+    await nhip({ ten: 'Thay săm', chon: ['Săm', 'Bugi', 'Xích', 'Má phanh'], dung: 0 }); dungTui('sam'); me.flat = false; stats.tuThay = (stats.tuThay || 0) + 1;
+    toast('Đã thay săm dự phòng'); busy = false; ask('KeyE', 'Lên xe (E) đi tiếp.', mount);
+  }
   async function doVa(m) {
     busy = true; if (me.st === 'lai') dismount(); hint(''); await say(m.thoai_va);
     await nhip({ ten: 'Vá săm', chon: ['Săm', 'Bugi', 'Xích', 'Má phanh'], dung: 0 });
-    me.flat = false; me.dur = Math.min(100, me.dur + 10); stats.van++;
+    me.flat = false; duPhong = null; me.dur = Math.min(100, me.dur + 10); stats.van++;
     await say(m.thoai_xong); busy = false; ask('KeyE', 'Lên xe (E) đi tiếp.', mount);
   }
   async function doTram(m) {
@@ -483,6 +494,7 @@ export async function playRoad(D, { auto = false } = {}) {
     // không cho ra xa đường quá 30 m
     if (Math.abs(lat) > 30) { const c = at(me.s); me.g.position.lerp(c, .02); }
     me.s = nearest(me.g.position, me.s);
+    if (me.fuel <= 0 && !catM && !busy && !duPhong && me.st === 'lai' && tuiD().can_xang > 0) { hint('Cạn xăng! R / chạm vào đây: đổ can xăng dự phòng'); duPhong = () => { if (me.fuel > 0) return; dungTui('can_xang'); me.fuel = 40; toast('Đổ can xăng dự phòng +40'); stats.doCan = (stats.doCan || 0) + 1; hint(''); }; }
     if (!inDat) { me.fuel = Math.max(0, me.fuel - D.hao * me.v * dt * (me.back ? 1.15 : 1)); if (off) me.dur = Math.max(0, me.dur - me.v * dt * .06); }
     me.g.rotation.set(0, me.yaw, -me.steer * Math.min(1, me.v / 13) * .32 + (off ? Math.sin(gameT * 30) * .02 : 0));
     if (inDat) { me.ride.root.position.copy(me.g.position).addScaledVector(new THREE.Vector3(-fw.z, 0, fw.x), -.7); me.ride.root.rotation.y = me.yaw; me.ride.walk = me.v > .2 ? 1 : 0;
@@ -560,7 +572,7 @@ export async function playRoad(D, { auto = false } = {}) {
     }, 1800);
   }
 
-  window.__xh = { duong: { scene, camera, get cat() { return !!catM; }, ve: () => renderer.info.render.calls, tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
+  window.__xh = { duong: { scene, camera, get cat() { return !!catM; }, get duPhong() { return !!duPhong; }, ve: () => renderer.info.render.calls, tele: (k) => { me.s = k * N; const p = at(me.s, 1.5); me.g.position.set(p.x, 0, p.z); me.yaw = yawAt(me.s); }, dua, vlim, rivals, get lo() { return loM && !loXong ? { s0: loM.s0, s1: loM.s1, can: loCan() } : null; }, get mua() { return mua.visible; }, me, crew, MG, get prompt() { return prompt; }, get talking() { return talking; }, keys, N, tramS, vaS, at, yawAt, choose, get done() { return done; }, stats, get t() { return gameT; } } };
   const tick = (now) => {
     requestAnimationFrame(tick);
     if (!auto) doKhung(now);

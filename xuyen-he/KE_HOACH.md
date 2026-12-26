@@ -52,7 +52,7 @@
 - [x] **Kết Chặng 1**: 2.7 Đêm cắm trại bờ sông (lửa trại, hồi tưởng lớp 11 ảnh ngả vàng, chọn ngồi cạnh 1 người TT +2), CS phản diện 1 "Một cuộc gọi" (bộ cảnh văn phòng mới), CS Rời Làng Bến Đò (Xôi Bà Sáu ×5 – cả đoàn hồi 25%, Can xăng); trận Cai Lực: đá nặng đẩy hắn vào chồng bao xi măng → bao đổ đè.
 - [x] Chặng 1: lưu game (3 ô) + nghỉ ở lửa trại, Đổi chiêu trong Nhật ký (đợt âm thanh – ô lưu).
 - [ ] Trận: giữ quán, chuồng trâu, bãi bồi, Cai Lực 2 pha; nhiệm vụ "Ai đốt rơm?".
-- [ ] Hệ thống: Quý mến, bảng manh mối, sửa xe, đêm cắm trại, màn ra sân, chỉ số cuối trận.
+- [x] Hệ thống: Quý mến, bảng manh mối (📌 nối dây đỏ, kết luận mở đường rời vùng), sửa xe (tiệm đổi đồ + săm / can xăng dự phòng), đêm cắm trại, màn ra sân, chỉ số cuối trận.
 - [ ] Cắt cảnh: rời phố, đến làng, nhập đoàn ×4, phản diện 1, hồi tưởng 1 và 3, rời làng.
 - [ ] Nhạc phố + làng; lưu game.
 - **Duyệt:** chơi trọn từ đầu tới rời làng (~1–1,5 giờ chơi).
@@ -94,7 +94,8 @@
 - [x] Hiệu năng điện thoại (mặc định đồ hoạ Thấp, tự hạ độ phân giải, lái xe chia ô), điều khiển cảm ứng.
 - [~] Nhật ký ảnh (phím J / nút 📔 / menu): 4 ảnh vùng + ảnh nhập học, ảnh thu nhỏ thật, ghi ai còn thiếu và cách gọi về *(xong)*; chơi tự do sau HẾT + "Chụp lại ảnh vùng" *(xong)*; nhiệm vụ phụ Cụ Đồ say nắng (cõng), Ai đốt rơm?, Thuốc cho bà Chín *(xong)*; bot chơi trọn game `test/tron-game.cjs` *(xong)*. Còn: nhạc, tiếng động, ảnh chiêu Khoảnh Khắc vào nhật ký.
 - [ ] Bot test chơi trọn game, sửa lỗi kẹt.
-- [ ] Bản phát hành chính thức trên artifact.
+- [~] Bản phát hành chính thức trên artifact. *(màn chính cho người chơi: Chơi tiếp / Chơi mới + lời dẫn / Cách chơi, nút thử gom vào "Cho người làm game"; còn: chơi thử toàn bộ rồi đăng link riêng)*
+- [x] Điểm chụp ảnh tự do (GDD §9): 6 điểm 📷 + 1 góc ẩn mỗi vùng, điện thoại mờ / máy Mai nét, mục "Ảnh dọc đường" trong Nhật ký.
 
 ---
 

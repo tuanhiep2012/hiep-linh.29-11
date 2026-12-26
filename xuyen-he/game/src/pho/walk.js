@@ -10,6 +10,8 @@ import { danLook } from '../data.js';
 import { makeTouch } from '../ui.js';
 import { docLuu, ghiLuu, DO, themDo, troiBuoi, hienDongHo, luuBan, docBan, oDang } from '../luu.js';
 import { veChieu } from '../chieu-ui.js';
+import { MANH, theCo, coKet, ghepHet, moBangManhMoi } from '../manh-moi.js';
+import { DIEM_CHUP, VUNG_CHUP, chupCuaVung } from '../diem-chup.js';
 import { HEROES } from '../data.js';
 import { moNhatKy } from '../nhat-ky.js';
 import { nhac, NHAC_BO, khiBam, nutAm, buoc } from '../am-thanh.js';
@@ -184,6 +186,64 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   function veMo() { const d = DO[tuiChon]; tuiMo.style.display = d ? '' : 'none'; if (d) tuiMo.innerHTML = `<b>${d.icon} ${d.ten}</b><br>${d.mo}`; }
   addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) tuiEl.classList.toggle('dong'), tuiChon = null, veMo(); });
   addEventListener('keydown', (e) => { if (e.code === 'KeyJ' && !e.repeat) moNhatKy(); });
+  /* ---- 📷 điểm chụp tự do (src/diem-chup.js): biểu tượng máy ảnh nổi trên điểm (trừ góc ẩn); E chụp – điện thoại mờ, máy Mai nét ---- */
+  const CHUP = DIEM_CHUP[khoa] || [], coMai = () => !!docLuu().co?.mai_nhap_doan, iconChup = [];
+  { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'); c.font = '48px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('📷', 32, 36);
+    const tex = new THREE.CanvasTexture(cv), mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
+    for (const o of CHUP) { if (o.an) continue; const sp = new THREE.Sprite(mat); sp.scale.set(.7, .7, .7); sp.position.set(o.x, 2.1, o.z); sp.renderOrder = 9; scene.add(sp); iconChup.push([sp, o]); } }
+  const veIconChup = () => { const C = docLuu().chup || {}, m = coMai(); for (const [sp, o] of iconChup) { const a = C[o.vung + ':' + o.id]; sp.visible = !a || (m && !a.net); } };
+  veIconChup();
+  function chupAnh(o) {
+    const net = coMai(), w = 320, h = Math.round(w * innerHeight / innerWidth), cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d');
+    const an = iconChup.map(([sp]) => [sp, sp.visible]); for (const [sp] of an) sp.visible = false;   // không chụp dính biểu tượng
+    try { renderer.render(scene, camera); if (!net) c.filter = 'blur(1.6px) saturate(.8)'; c.drawImage(renderer.domElement, 0, 0, w, h); } catch { /* trình duyệt chặn */ }
+    const L2 = docLuu(); L2.chup ??= {}; L2.chup[o.vung + ':' + o.id] = { ten: o.ten, hinh: cv.toDataURL('image/jpeg', .7), net, t: Date.now() };
+    const tong = chupCuaVung(o.vung), du = tong.every((d) => L2.chup[d.vung + ':' + d.id]), moiDu = du && !L2.co?.['chup_du_' + o.vung];
+    if (moiDu) { L2.co ??= {}; L2.co['chup_du_' + o.vung] = 1; }
+    ghiLuu(L2); veIconChup(); st.chup = (st.chup || 0) + 1;
+    const fl = el('div', '', 'position:fixed;inset:0;background:#fff;z-index:60;pointer-events:none;transition:opacity .5s'); requestAnimationFrame(() => { fl.style.opacity = 0; setTimeout(() => fl.remove(), 600); });
+    const n = tong.filter((d) => L2.chup[d.vung + ':' + d.id]).length;
+    bao(`📷 "${o.ten}"${net ? ' – máy Mai, nét' : ' – điện thoại, hơi mờ'} · ${VUNG_CHUP[o.vung].ten} ${n}/${tong.length}${o.an ? ' · tìm được góc ẩn!' : ''}`);
+    if (moiDu) setTimeout(() => bao(net ? `Mai: "${VUNG_CHUP[o.vung].mai}"` : `📷 Đủ ảnh ${VUNG_CHUP[o.vung].ten}! Có máy Mai thì chụp lại cho nét.`), 2600);
+  }
+  /* ---- 🔧 tiệm sửa xe (data.tiem): đổi món ăn trong túi lấy xăng cho quãng sau / săm / can xăng; phụ thợ 1 lần mỗi tiệm = xăng miễn phí ---- */
+  const TIEM = data.tiem || null, AN = ['xoi', 'banh_mi', 'che', 'ca_kho', 'banh_can', 'gao_ben', 'ca_tuoi'];
+  if (TIEM && !TIEM.nguoi) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; const c = cv.getContext('2d'); c.fillStyle = '#f2ede0'; c.fillRect(0, 0, 256, 96); c.fillStyle = '#c8141d'; c.font = 'bold 50px system-ui'; c.textAlign = 'center'; c.fillText('SỬA XE', 128, 66);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), side: THREE.DoubleSide })); sg.position.set(TIEM.x, 1.5, TIEM.z); sg.rotation.y = (TIEM.h || 0) * Math.PI / 180; scene.add(sg);
+    const lop = new THREE.Mesh(new THREE.TorusGeometry(.3, .1, 6, 14), new THREE.MeshLambertMaterial({ color: '#1a1a1a' })); lop.position.set(TIEM.x + .5, .32, TIEM.z + .3); scene.add(lop);
+    const cot = new THREE.Mesh(new THREE.BoxGeometry(.07, 1.3, .07), new THREE.MeshLambertMaterial({ color: '#6a4a30' })); cot.position.set(TIEM.x, .65, TIEM.z - .02); scene.add(cot); }
+  const doiTiem = (i) => {   // → câu trả lời; i: 0 xăng chặng sau, 1 săm, 2 can xăng, 3 phụ thợ
+    const L2 = docLuu(), T = L2.tui || {}, an = AN.filter((k) => T[k] > 0), tra = (n) => { for (let j = 0; j < n; j++) { const k = AN.find((k2) => (L2.tui[k2] || 0) > 0); L2.tui[k]--; } };
+    L2.xe ??= {}; const pt = L2.xe.phu?.[khoa];
+    if (i === 3) { if (pt) return 'Hôm nay phụ rồi. Cảm ơn nhé.'; L2.xe.phu = { ...(L2.xe.phu || {}), [khoa]: 1 }; L2.xe.xang = 30; ghiLuu(L2); return 'Lau xích, bơm lốp giỏi đấy. Chú đổ cho bình xăng đầy – chặng sau đi xa thoải mái.'; }
+    const can = [1, 2, 1][i], tong = an.reduce((t, k) => t + T[k], 0);
+    if (i === 0 && L2.xe.xang) return 'Bình đầy rồi, đổ nữa tràn ra.';
+    if (i === 1 && (T.sam || 0) >= 2) return 'Hai cái săm dự phòng là đủ rồi, mang nặng xe.';
+    if (i === 2 && (T.can_xang || 0) >= 2) return 'Hai can là đủ. Chở thêm cháy xe đấy.';
+    if (tong < can) return `Chú không lấy tiền, nhưng ${can > 1 ? 'hai' : 'một'} món ăn thì phải có. Đi chợ, giúp ai đó rồi quay lại.`;
+    tra(can); if (i === 0) L2.xe.xang = 30; else themDo(L2, i === 1 ? { sam: 1 } : { can_xang: 1 }); ghiLuu(L2); veTui(); st.tiem = (st.tiem || 0) + 1;
+    return ['Đổ đầy rồi. Chặng sau xe có thêm xăng.', 'Săm mới đây. Có bộ đồ nghề thì thủng giữa đường tự thay được (R).', 'Can xăng đầy. Cạn giữa đường thì đổ (R).'][i];
+  };
+  function moTiem() {
+    noiDang = true; const o = el('div', 'tiemUI', 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:#f4ecd8;color:#2a1e14;padding:16px 18px;border-radius:10px;width:min(440px,92vw);font:15px system-ui;box-shadow:0 8px 30px #000a');
+    const ve = (cau) => { const T = docLuu().tui || {}, an = AN.filter((k) => T[k] > 0).map((k) => `${DO[k]?.ten || k} ×${T[k]}`).join(', ') || 'không có món ăn nào';
+      o.innerHTML = `<b style="font-size:18px">🔧 ${TIEM.ai}</b><div style="margin:6px 0 10px;font-style:italic">"${cau || TIEM.noi || 'Xe cộ thế nào? Ở đây đổi đồ, không lấy tiền.'}"</div><div style="font-size:13px;margin-bottom:8px">Túi: ${an} · săm ${T.sam || 0} · can xăng ${T.can_xang || 0}${T.do_nghe ? ' · có đồ nghề' : ''}</div>
+      ${[['⛽ Đổ đầy bình cho chặng sau', '1 món ăn'], ['🛞 Săm dự phòng', '2 món ăn'], ['🛢️ Can xăng dự phòng', '1 món ăn'], ['🧽 Phụ thợ lau xe', 'việc vặt · 1 lần']].map(([t, g], i) => `<button data-i="${i}" style="display:flex;justify-content:space-between;width:100%;margin:5px 0;padding:9px 12px;border:0;border-radius:8px;background:#2a1e14;color:#fff;font:600 15px system-ui;cursor:pointer"><span>${t}</span><span style="opacity:.7">${g}</span></button>`).join('')}
+      <button id="tiemDong" style="width:100%;margin-top:6px;padding:8px;border:0;border-radius:8px;background:#c8382a;color:#fff;font:700 15px system-ui;cursor:pointer">Xong (E)</button>`;
+      for (const b of o.querySelectorAll('[data-i]')) b.onclick = () => ve(doiTiem(+b.dataset.i)); o.querySelector('#tiemDong').onclick = dong; };
+    const dong = () => { o.remove(); noiDang = false; removeEventListener('keydown', kE); }, kE = (e) => { if (e.code === 'KeyE' || e.code === 'Escape') { e.stopPropagation(); dong(); } };
+    ve(); setTimeout(() => addEventListener('keydown', kE), 200);
+  }
+  /* ---- 📌 bảng manh mối (src/manh-moi.js): nút + phím B; điểm `chan` (rời vùng) cần kết luận; báo khi có thẻ mới ---- */
+  const MM = MANH[khoa], chanMM = (d) => MM && d.id === MM.chan && !xong.has(d.id) && !coKet(khoa) && !TUDO;
+  if (MM) {
+    const b = el('button', 'phoMM'); b.textContent = '📌'; b.title = 'Bảng manh mối (B)';
+    b.style.cssText = 'position:fixed;right:58px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff;cursor:pointer';
+    const mo = () => { noiDang = true; moBangManhMoi(khoa, () => { noiDang = false; }); };
+    b.onclick = mo; addEventListener('keydown', (e) => { if (e.code === 'KeyB' && !e.repeat && !document.getElementById('manhMoi')) mo(); });
+    const Lm = docLuu(), n = theCo(khoa, Lm).length, da = Lm.mmThay?.[khoa] || 0;
+    if (n > da) { Lm.mmThay = { ...(Lm.mmThay || {}), [khoa]: n }; ghiLuu(Lm); setTimeout(() => bao(`📌 Có ${n - da} manh mối mới – bấm B / nút 📌 để ghép`), 2500); b.style.boxShadow = '0 0 0 3px #ffcf4a'; }
+  }
   { const b = el('button', 'phoNk'); b.textContent = '📔'; b.title = 'Nhật ký (J)'; b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff'; b.onclick = () => moNhatKy(); document.body.appendChild(b); }
   const menu = el('div', 'phoMenu', ''); menu.className = 'panel hide';
   menu.innerHTML = `<h2>${data.ten}</h2><p class="ln">Đã xong ${xong.size}/${data.diem.length} việc</p><button class="big" id="phoTiep">Đi tiếp</button><button id="phoVe">Về menu</button><button id="phoXoa">Chơi lại phần phố (xoá tiến độ)</button>`;
@@ -228,8 +288,11 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     const p = P.root.position;
     if (vs?.nhan && !vitCho) { const c = conCho().map((o) => [o, Math.hypot(p.x - o.c.x, p.z - o.c.z)]).filter(([, l]) => l < .7).sort((a, b) => a[1] - b[1])[0]; if (c) return { loai: 'cho', o: c[0], ten: c[0].c.ten + ' (giữ E)' }; }
     const d = diemM.filter((o) => !(TRON && o.d.id === TRON.diem) && Math.hypot(p.x - o.d.x, p.z - o.d.z) < 1.2 && !(o.d === vd && vs.nhan && conCho().length)).sort((a, b) => b.dang - a.dang)[0];   // điểm đang mở được ưu tiên hơn điểm cũ ở gần
-    if (d) return { loai: 'diem', o: d.d, ten: d.d.viec ? (vs.nhan ? 'Báo xong: ' : 'Nhận việc: ') + d.d.ten : (d.dang || !xong.has(d.d.id) ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
     const n = npcs.map((o) => [o, Math.hypot(p.x - o.a.root.position.x, p.z - o.a.root.position.z)]).filter(([, l]) => l < 1.9).sort((a, b) => a[1] - b[1])[0];
+    const tm = TIEM && (!TIEM.khi || xong.has(TIEM.khi)) && (TIEM.nguoi ? n && n[0].n.id === TIEM.nguoi : Math.hypot(p.x - TIEM.x, p.z - TIEM.z) < 1.4); if (tm && (!d || (xong.has(d.d.id) && !d.dang && (!n || n[1] < Math.hypot(p.x - d.d.x, p.z - d.d.z))))) return { loai: 'tiem', o: TIEM, ten: '🔧 Sửa xe: ' + TIEM.ai };
+    if (d && chanMM(d.d)) return { loai: 'diem', o: d.d, chanMM: 1, ten: '📌 Cần kết luận manh mối: ' + d.d.ten };
+    if (d) return { loai: 'diem', o: d.d, ten: d.d.viec ? (vs.nhan ? 'Báo xong: ' : 'Nhận việc: ') + d.d.ten : (d.dang || !xong.has(d.d.id) ? 'Vào: ' : 'Vào lại: ') + d.d.ten };
+    const ch = CHUP.find((o) => Math.hypot(p.x - o.x, p.z - o.z) < 1); if (ch) { const cu = docLuu().chup?.[ch.vung + ':' + ch.id]; return { loai: 'chup', o: ch, ten: (cu ? (cu.net || !coMai() ? '📷 Chụp lại: ' : '📷 Chụp nét bằng máy Mai: ') : '📷 Chụp: ') + ch.ten }; }
     if (n) return { loai: 'nguoi', o: n[0], ten: 'Nói chuyện: ' + n[0].a.name };
     const v = (data.vat || []).find((o) => Math.hypot(p.x - o.x, p.z - o.z) < 1.5); if (v) return { loai: 'vat', o: v, ten: 'Xem: ' + v.ten };
     const tr = (data.tram || []).find((o) => (!o.khi || xong.has(o.khi)) && Math.hypot(p.x - o.x, p.z - o.z) < 1.4); if (tr) return { loai: 'tram', o: tr, ten: 'Băng bó: ' + tr.ten };
@@ -250,6 +313,9 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (g.loai === 'diem' && !g.o.viec && g.o.mo.startsWith('pho=')) {   // điểm sang bản đồ đi bộ khác (vd. đột nhập văn phòng): ghi xong luôn rồi chuyển
       st.di = g.o.mo; if (auto) return; L.pho = [...new Set([...(L.pho || []), g.o.id])]; if (g.o.buoi && L.co?.dong_ho_3_ngay) troiBuoi(L, g.o.buoi, g.o.id); ghiLuu(L); location.search = '?' + g.o.mo; return;
     }
+    if (g.loai === 'chup') { chupAnh(g.o); return; }
+    if (g.loai === 'tiem') { moTiem(); return; }
+    if (g.chanMM) { st.chanMM = 1; bao(`📌 Khoa: "Chưa rõ Tùng bị đưa đi đâu. Ghép manh mối đã." – bấm B hoặc nút 📌`); return; }
     if (g.loai === 'diem' && DH && g.o.id === DH.xong) { const l = docLuu(); l.co ??= {}; if (dhCon !== null) l[DH.khoa] = dhCon; if ((l[DH.khoa] ?? DH.phut) > 0) l.co[DH.kip] = 1; else delete l.co[DH.kip]; ghiLuu(l); }
     if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}${g.o.buoi ? '&buoi=' + g.o.buoi : ''}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
@@ -292,7 +358,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   // điểm tự mở (tudong): vừa vào bản đồ là chạy luôn (vd. cắt cảnh đến làng)
   if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => location.replace(`?${next.mo}&ve=pho&diem=${next.id}&pho=${khoa}`), 400); }
   veTui();
-  window.__xh = { nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
+  window.__xh = { nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tiem: doiTiem, chup: () => { const o = CHUP[0]; if (o) chupAnh(o); }, ghepMM: () => { if (MM) { ghepHet(khoa); st.chanMM = 0; } }, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
   const camT = P.root.position.clone();
   let last = performance.now(), lech = 1;

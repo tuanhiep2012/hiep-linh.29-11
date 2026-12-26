@@ -6,6 +6,7 @@ export default {
   bo: 'hem_pho',
   troi: 'chieu',
   canCu: [{ x: -5.6, z: 34.2, ten: 'Ghế đá sân bóng', khi: 'tra-da' }],   // căn cứ: lưu game, nghỉ (40 nộ trận sau), đổi chiêu
+  tiem: { nguoi: 'tiem', ai: 'Ông chủ tiệm sửa xe đầu ngõ', khi: 'bugi', noi: 'Xe Wave đời đó chăm là đi khắp nước. Đổi đồ thì chú nhận.' },   // tiệm sửa xe (walk.js): đổi món ăn lấy xăng / săm / can xăng
   tram: [{ ten: 'Trạm y tế phường', x: -11, z: -10.1, ai: 'Chị Nga', noi: 'Có trầy xước gì thì cứ ghé, chị băng cho.', khi: 'ba-chin' }],   // trạm y tế: bấm E nhận băng gạc
   phong: [0.4, -1.6, 0],
   // vùng đi được (hình chữ nhật x0, z0, x1, z1)

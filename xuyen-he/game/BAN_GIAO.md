@@ -284,3 +284,32 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - Nút 🔊 bị tạo lại mỗi khung trong trận.
   - Nút 📔 trên bản đồ không có chữ.
   - Nhãn góc máy lái xe thành nút chạm.
+
+## Bảng manh mối, điểm chụp ảnh, tiệm sửa xe, màn chính phát hành
+- **📌 Bảng manh mối** (`src/manh-moi.js`, GDD §8): `MANH[bản đồ] = { ten, chan, the[], noi[], ket }`.
+  - Thẻ hiện khi điểm `khi` xong; `vang: 1` = bằng chứng chính (khung vàng).
+  - Chạm 2 thẻ để nối: cặp nằm trong `noi` thì dây đỏ ở lại và Khoa nói câu thứ 3; nối sai thì Khoa nhận xét, không phạt.
+  - Đủ dây thì đặt cờ `ket.co` (`kl_ben_do`, `kl_ban_may`, `kl_bai_gio`, `kl_ve_pho`).
+  - Điểm `chan` (rời vùng) chỉ vào được khi đã có kết luận; chơi tự do không chặn.
+  - Lưu `L.mm`. Mở bằng phím B, nút 📌 trên bản đồ, hoặc nút "📌 Manh mối" trong Nhật ký. Có thẻ mới thì báo khi vào bản đồ.
+  - Bot: `__xh.ghepMM()` (tron-game gọi mỗi lần vào bản đồ).
+- **📷 Điểm chụp** (`src/diem-chup.js`, GDD §9): `DIEM_CHUP[bản đồ]`, mỗi vùng 6 điểm + 1 góc ẩn (`an: 1`, không biểu tượng). Vùng Phố gồm khu-tro + pho-dem.
+  - Bấm E để chụp: lấy khung hình thật 320 px, lưu `L.chup['vùng:id']`.
+  - Chưa có cờ `mai_nhap_doan` thì ảnh mờ; có rồi thì nét và chụp lại được.
+  - Đủ một vùng: cờ `chup_du_<vùng>` + câu của Mai.
+  - Nhật ký có mục "📷 Ảnh dọc đường".
+- **🔧 Tiệm sửa xe** (`data.tiem` của bản đồ): `{ nguoi: id }` (gắn vào người có sẵn) hoặc `{ x, z, h, ai, noi, khi }` (dựng biển SỬA XE + lốp).
+  - Không có tiền, chỉ đổi món ăn trong túi:
+    - 1 món: đổ đầy bình cho quãng sau (`L.xe.xang = 30`, quãng kế tiếp cộng vào xăng đầu);
+    - 2 món: săm dự phòng (tối đa 2);
+    - 1 món: can xăng (tối đa 2).
+  - "Phụ thợ lau xe" mỗi tiệm 1 lần: xăng miễn phí.
+  - Lái xe:
+    - thủng săm mà túi có săm + bộ đồ nghề thì R (hoặc chạm vào gợi ý) để tự thay;
+    - cạn xăng có can thì R đổ +40.
+  - Biến `duPhong` tách riêng nên không chặn các gợi ý E khác.
+  - Có tiệm ở: khu-tro (ông chủ tiệm, sau bugi), pho-dem, ben-do (ông Bảy, sau `ong-bay`), ban-may (chú Vàng, chợ phiên), bai-gio (bác Tư, bến cá).
+- **Màn chính phát hành** (`index.html`):
+  - Không có `?tran=` / `?dev=` thì `body.ph`: hiện Chơi tiếp (tóm tắt ô đang chơi) / Chơi mới (lời dẫn → BẮT ĐẦU vào ô trống đầu tiên), Ô lưu, Nhật ký, Cách chơi (phím cả 4 chế độ), Chơi tự do.
+  - Nút thử từng phần gom vào `<details id="dev">` "Cho người làm game".
+  - Có `?tran=` thì hiện bảng trận như cũ (VÀO TRẬN).

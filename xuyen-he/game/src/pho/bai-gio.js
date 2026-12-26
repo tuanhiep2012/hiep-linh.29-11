@@ -26,6 +26,7 @@ export default {
   bo: 'bai_gio',
   troi: 'bien',
   anh: ['ket-bien', 5.6, 1.6],   // chơi tự do: điểm "Chụp lại ảnh vùng" (cảnh, x, z)
+  tiem: { x: -3, z: -3.6, h: 0, ai: 'Bác Tư – vá xe bến cá', noi: 'Gió biển ăn xích lắm. Cá khô, bánh căn đổi được.' },
   tram: [{ ten: 'Trạm y tế xã Bãi Gió', x: 11.4, z: -6.6, ai: 'Chị Thơm', noi: 'Ngồi yên, nước muối rát chút xíu thôi.', khi: 'dong-rut' }],   // trạm y tế: bấm E nhận băng gạc
   phong: [-40, -6, 90],
   thuTuong: [0, 13, 0, 1],   // bot: đi thẳng xuống biển phải bị chặn ở mép nước
