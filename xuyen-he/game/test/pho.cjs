@@ -28,6 +28,7 @@ async function runPho({ id = 'khu-tro' } = {}) {
       const s = await pg.evaluate((phu) => { const t = phu ? null : __xh.toi(), p = __xh.pho.pos; if (t) { const dx = t[0] - p[0], dz = t[1] - p[1], l = Math.hypot(dx, dz) || 1; __xh.keys.ax = dx / l; __xh.keys.az = dz / l; __xh.keys.run = l > 2.5; } return { gan: __xh.pho.gan, pos: p }; }, !!(D.diem[i].phu && !D.diem[i].viec));
       if (s.gan && s.gan === 'Vào: ' + D.diem[i].ten) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(100); break; }
       if (s.gan && /^(Nhận việc|Báo xong): /.test(s.gan)) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.press('KeyE'); }); await pg.waitForTimeout(3000); if (await pg.evaluate(() => __xh.pho.di)) break; continue; }
+      if (s.gan && s.gan.startsWith('📌 Cần kết luận')) { await pg.evaluate(() => __xh.ghepMM()); await pg.waitForTimeout(500); continue; }   // điểm chặn bởi bảng manh mối: bot ghép đúng rồi đi tiếp
       if (s.gan && s.gan.includes('(giữ E)')) { await pg.evaluate(() => { __xh.keys.ax = __xh.keys.az = 0; __xh.keys.down('KeyE'); }); await pg.waitForTimeout(2600); await pg.evaluate(() => __xh.keys.up('KeyE')); continue; }
       if (process.env.LOG > 1 && k % 50 === 0) console.error(k, JSON.stringify(s));
       if (process.env.ANH && k === 150) await pg.screenshot({ path: process.env.ANH + '/' + D.diem[i].id + '.png' });

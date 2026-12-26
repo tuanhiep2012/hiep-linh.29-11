@@ -46,3 +46,4 @@ Cảnh dựng bằng "bộ cảnh" trong `src/canh/bo-canh.js`; vật ven đư�
 
 ## 5. Artifact
 Mỗi game: một bản thử + một bản phát hành (riêng tư tới khi người dùng tự chia sẻ) + tiến độ + tài liệu (thoại, nhân vật, bản đồ) nếu cần. Ghi slug vào `CLAUDE.md`. Republish cần `base_version` mới nhất (`get_artifact`), artifact công khai cần `shared_live:"public"` + `artifact_title`. Không tự đổi quyền chia sẻ.
+- Rà cảnh bằng máy trước khi giao: hộp bao từng vật gốc trong scene → vật **lơ lửng** (đáy > 0,08 m), **chìm** (đáy < −0,06), **đè nhau** (giao > 25 %). Hay gặp: nhà đè lên nhà khác, đồ đặt dưới đất trong khi hiên / nền cao 0,3 m, đồ lọt vào trong rào, người ngồi không có ghế (đã có `ghe-ngoi.js` tự đặt).

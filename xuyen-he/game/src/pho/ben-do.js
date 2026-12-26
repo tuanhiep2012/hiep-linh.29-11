@@ -36,8 +36,10 @@ export default {
     [-7, -4.5, .12], [-4, -4.5, .12], [-7, -2.3, .12], [-4, -2.3, .12], [-4.3, -5.6, .35],   // cột quán, chum
     [-20, -2.4, .2], [-2, -2.4, .2], [14, -2.4, .2],                        // cột điện
     [17.5, 19, 1.4], [22, 23.5, 1.4], [15.2, 16.5, .5], [24, 27, .5],       // lều, băng rôn công ty
+    [-40.2, -3.4, .75], [29, .55, .4], [-15.2, -4.8, .4],                   // giếng nhà ông ngoại, ông câu cá đầu cầu, cô phơi thóc
   ],
-  chanHop: [[-39.8, -6.9, -37.4, -4.7], [-6.7, -3.55, -4.9, -2.65], [-6.6, -2.3, -5.0, -2.0], [-17.3, -11.2, -8.3, -5.75],
+  chanHop: [[-41.6, -1.95, -40.0, -1.55], [-36.8, -1.95, -33.0, -1.55], [-33.35, -3.75, -30.25, -3.45],   // + dây phơi giữa sân   // rào dâm bụt + trụ cổng nhà ông ngoại (lang-que.js)
+    [-39.8, -6.9, -37.4, -4.7], [-6.7, -3.55, -4.9, -2.65], [-6.6, -2.3, -5.0, -2.0], [-17.3, -11.2, -8.3, -5.75],
     [-27.55, 11.9, -24.5, 12.1], [-27.55, 14.9, -24.5, 15.1], [-27.6, 11.9, -27.4, 15.1]],   // rào chuồng vịt (mở phía đông)   // kho thóc, chõng, ghế băng, nền đình
   diem: [
     { id: 'den-lang', ten: 'Đến Làng Bến Đò', o: 'bến sông', x: 23.4, z: 0.4, mo: 'canh=den-lang', tudong: 1 },
@@ -153,9 +155,22 @@ export default {
     { id: 'teo', x: 13.2, z: 11.2, h: 200, khi: 'bai-boi', noi: ['Từ giờ bãi bồi là của bọn tao.', 'Đứa nào áo đen bén mảng tới thì xuống sông.'] },
     { id: 'ongbay', x: -24, z: -4.4, h: 0, noi: ['Xe kêu thì mang ra.', 'Thằng Hùng vặn ngược ốc lần nữa là ông cho nghỉ việc.'], sau: { 'cai-luc': ['Nghe bảo mấy đứa đánh lão Cai ra trò. Ông mời thay dầu miễn phí.'] } },
     { id: 'bacnong', x: 11.2, z: 3.4, h: 0, noi: ['Biển tôn cắm tận bờ ruộng nhà tôi. Đất của tôi mà tôi phải xin phép bước vào à?'] },
+    // dân làng có việc làm (look riêng, không có trong chars-data; ghe: 0 = không tự đặt khúc gỗ)
+    { id: 'dan-giat', ten: 'Cô Thắm', x: 25.95, z: -2.9, h: 90, ngoi: 1, look: { h: .97, w: 1, skin: '#c98f5a', hair: '#2a2a2e', hs: 'long', top: '#6a8ac8', topT: 'shirt', pants: '#2a2a2e', shoes: '#5a5048', acc: ['nonla'], layer: ['rolled'] },
+      noi: ['Nước sông chiều nay trong, giặt sướng tay.', 'Ngày xưa cả xóm ra bến này giặt. Giờ nhà nào cũng máy giặt, còn mỗi cô với cái chậu.', 'Biển tôn kia cắm tới đâu thì cô giặt tới đó.'] },
+    { id: 'dan-cau', ten: 'Ông Sáng', x: 29, z: .55, h: 90, ngoi: 1, look: { h: .95, w: .95, skin: '#a8703f', hair: '#d8d8d0', hs: 'buzz', top: '#e8e0d0', topT: 'tank', pants: '#3a3a40', shoes: '#5a5048', acc: ['nonla'], layer: ['rolled'] },
+      noi: ['Suỵt. Cá đang ăn.', 'Ngồi đây từ trưa được ba con rô. Đủ nồi canh chua.', 'Đò ngang chạy mấy chục năm rồi. Cầu thì người ta hứa mãi.'] },
+    { id: 'dan-gat1', ten: 'Bác Lụa', x: -2.6, z: 24.2, h: 20, pose: 'cay', look: { h: .96, w: 1, skin: '#a8703f', hair: '#2a2a2e', hs: 'long', top: '#8a5a3a', topT: 'shirt', pants: '#2a2a2e', shoes: '#5a5048', acc: ['nonla'], layer: ['rolled'] }, noi: ['Lúa chín rồi, gặt nhanh kẻo mưa.'] },
+    { id: 'dan-gat2', ten: 'Chú Tư', x: .8, z: 26.4, h: -30, pose: 'cay', look: { h: 1, w: 1.05, skin: '#a8703f', hair: '#141218', hs: 'short', top: '#4f6b8a', topT: 'shirt', pants: '#3a3a40', shoes: '#5a5048', acc: ['nonla'], layer: ['rolled'] }, noi: ['Năm nay được mùa.'] },
+    { id: 'dan-thoc', ten: 'Cô Nhài', x: -15.2, z: -4.8, h: 70, pose: 'dat', look: { h: .97, w: 1, skin: '#e0b08a', hair: '#141218', hs: 'long', top: '#d8a040', topT: 'shirt', pants: '#3a3a40', shoes: '#5a5048', acc: ['nonla'], layer: [] },
+      noi: ['Nắng thế này phơi hai buổi là thóc khô giòn.', 'Đi đứng cẩn thận, đừng giẫm vào thóc của cô.'] },
+    { id: 'dan-che', ten: 'Cụ Bảng', x: -5.8, z: -2.15, h: 180, ngoi: 1, look: { h: .93, w: .95, skin: '#c98f5a', hair: '#e8e8e0', hs: 'short', top: '#c8c0a8', topT: 'shirt', pants: '#3a3a40', shoes: '#5a5048', acc: [], layer: [] },
+      noi: ['Chè Bà Sáu đặc thế này, uống một bát là tỉnh cả chiều.', 'Hồi trẻ tôi chèo đò bến này. Giờ chỉ ngồi nhìn.'] },
     { id: 'chicay', x: -14, z: -2.2, h: 180, noi: ['Lúa chín vàng thế này mà công ty bảo sắp san lấp. Gặt kịp không cũng chẳng biết.'] },
   ],
-  qua: [[[-40, 0.7], [22, 0.7]], [[-8, -0.6], [-38, -0.6]], [[-16, -3.2], [-4, -3.2]]],
+  qua: [[[-40, 0.7], [22, 0.7]], [[-8, -0.6], [-38, -0.6]], [[-16, -3.2], [-4, -3.2]],
+    { ten: 'Bé Na', v: 2.2, duong: [[-17, -2.4], [-10.2, -5.2], [-8, -2.6], [-17, -2.4]], look: { h: .62, w: .8, skin: '#e0b08a', hair: '#141218', hs: 'long', top: '#e85a7a', topT: 'tee', pants: '#2a2a2e', shoes: '#c8382a', acc: [], layer: [] } },
+    { ten: 'Cu Tí', v: 2.4, duong: [[-16.4, -2.8], [-9.6, -5], [-7.6, -2.2], [-16.4, -2.8]], look: { h: .6, w: .82, skin: '#a8703f', hair: '#141218', hs: 'spiky', top: '#3a8ac8', topT: 'tank', pants: '#2a2a2e', shoes: '#5a5048', acc: [], layer: ['flip'] } }],
   xe: [['xebo', 1.0, 1], ['xedapdien', -1.0, -1]],
   xeX: [-42, 24],
   xeV: 2.2,

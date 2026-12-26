@@ -2,6 +2,7 @@
    hem_pho: hẻm khu trọ Bách Khoa chạy dọc trục z (z −3,5 → 30), mở ra đường lớn chạy dọc trục x ở z = −7. */
 import * as THREE from 'three';
 import { buildProp } from '../render/props.js';
+import { trangTriLang } from './lang-que.js';
 
 const M = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 const box = (w, h, d, m, x, y, z, p, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; p.add(o); return o; };
@@ -164,7 +165,7 @@ function dungLang(scene, o) {
   san(10.4, 4.4, '#a89a84', -12.8, -3.8, .03);                    // sân gạch đình
   san(30, 6, '#a8946e', -24, -4.4, .025);                         // đất trước nhà
   // lõi làng: nhà mái ngói dọc phía bắc đường, tre sau nhà
-  for (const x of [-40, -29.5, -19, -1.5, 3.5, 8.5]) nha.push(nhaLang(scene, x, -10, 4.2, 4));
+  for (const x of [-40, -29.5, -20.5, -1.5]) nha.push(nhaLang(scene, x, -10, 4.2, 4));   // (bỏ nhà 3.5 / 8.5 đè lên trụ sở xã + trạm y tế; nhà −19 dời −20.5 khỏi mái đình)
   for (let x = -42; x < 12; x += 5.5) tre(scene, x + rnd() * 2, -15 - rnd() * 2, 5);
   // đình làng: nền cao, cột đỏ, mái hai tầng cong
   const dinh = new THREE.Group(); dinh.position.set(-12.8, 0, -8.5); scene.add(dinh); nha.push(dinh);
@@ -239,6 +240,7 @@ function dungLang(scene, o) {
   box(.5, .12, .3, M('#c8141d'), 0, 1.16, 0, cm);
   // xe máy dựng trước quán, cột điện thưa dọc đường
   for (const x of [-20, -2, 14]) { const c = buildProp('cotdien'); c.g.position.set(x, 0, -2.4); scene.add(c.g); }
+  nha.tick = trangTriLang(scene, { box, M, san, rnd });   // sân vườn, cây, ruộng, bến sông, gà chó mèo (lang-que.js)
   return nha;
 }
 
@@ -347,7 +349,7 @@ export const BO = {
       const nhay = () => { if (!lua || lua.g !== g) return; requestAnimationFrame(nhay); const t = (performance.now() - t0) / 1000; ngon.forEach((m, k) => { m.scale.set(1, .85 + Math.sin(t * (9 + k * 4)) * .15 + Math.sin(t * 23) * .05, 1); m.rotation.y = t * (2 + k); }); den.intensity = 3.3 + Math.sin(t * 13) * .6 + Math.sin(t * 31) * .3; };
       nhay();
     };
-    return { hemi, sun, nha, lua: datLua };
+    return { hemi, sun, nha, lua: datLua, tick: (dt, t) => nha.tick(dt, t) };
   },
   // Bản Mây (chặng 2): đường bê tông dọc x ở z = 0 (chân đèo x ≈ −44, cuối x ≈ 34); ruộng bậc thang phía nam (bờ ruộng x −24…−8, z ≈ 9.3);
   // nhà sàn phía bắc (x −14…10); điểm trường (16, −9); lối lên thác (x ≈ −26) tới hồ thác (−26, −22.5); đồi cỏ phía đông (x 24–44, z −16…14) có suối x ≈ 41, chuồng dê (31, 11); cầu treo x ≈ 47.

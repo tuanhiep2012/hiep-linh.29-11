@@ -64,11 +64,11 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const npcs = [], treA = [];
   for (const n of data.nguoi) {
     if (n.den && coDiem(n.den)) continue; if (n.khi && !coDiem(n.khi)) continue;
-    const a = new Actor(n.id, byId[n.id], scene); a.root.position.set(n.x, 0, n.z); a.root.rotation.y = (n.h || 0) * Math.PI / 180; if (n.ngoi) a.pose = 'ngoi';
+    const a = new Actor(n.id, byId[n.id] || { id: n.id, n: n.ten || 'Dân làng', look: n.look || danLook(n.dan || 0) }, scene); a.root.position.set(n.x, 0, n.z); a.root.rotation.y = (n.h || 0) * Math.PI / 180; if (n.ngoi) a.pose = 'ngoi'; if (n.pose) a.pose = n.pose;   // dân làng: id riêng + ten + look (không cần có trong chars-data)
     let noi = n.noi; for (const [k, v] of Object.entries(n.sau || {})) if (coDiem(k)) noi = v;
     npcs.push({ a, n, noi, k: 0, h0: a.root.rotation.y });
   }
-  for (const o of npcs) if (o.n.ngoi) { const { x, z } = o.a.root.position; if (!coChoNgoi(scene, x, z, npcs.map((q) => q.a.root))) datGhe(scene, x, z, o.a.root.rotation.y, Math.round(x * 7 + z * 3)); }   // người ngồi mà dưới không có gì → khúc gỗ / hòn đá
+  for (const o of npcs) if (o.n.ngoi && o.n.ghe !== 0) { const { x, z } = o.a.root.position; if (!coChoNgoi(scene, x, z, npcs.map((q) => q.a.root))) datGhe(scene, x, z, o.a.root.rotation.y, Math.round(x * 7 + z * 3)); }   // người ngồi mà dưới không có gì → khúc gỗ / hòn đá
   // màn lén (data.len) + rượt (data.duoi): bảo vệ / camera có vùng nhìn hình quạt trên sàn; bị thấy → về chỗ an toàn gần nhất
   const LEN = data.len && (!data.len.khi || coDiem(data.len.khi)) && !(data.len.den && coDiem(data.len.den)) && (!auto || /[?&]len=1/.test(location.search)) ? data.len : null;
   const veAnToan = () => { const d = [...data.diem].reverse().find((o) => xong.has(o.id) && !o.tudong && o.x != null); return d ? [d.x + (d.anToan?.[0] || 0), d.z + (d.anToan?.[1] || 1.4)] : [data.phong[0], data.phong[1]]; };
@@ -106,7 +106,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   // đồ dựng theo cốt truyện: dung: [{ loai, x, z, h, khi, den }] (vd. xe của Phong dựng ở chỗ vừa chết máy)
   for (const o of data.dung || []) { if (o.den && coDiem(o.den)) continue; if (o.khi && !coDiem(o.khi)) continue; const b = buildProp(o.loai); b.g.position.set(o.x, 0, o.z); b.g.rotation.y = (o.h || 0) * Math.PI / 180; scene.add(b.g); }
   // người qua lại + xe máy
-  const qua = data.qua.map((path, i) => { const a = new Actor('qua' + i, { n: 'Người qua đường', look: danLook(i + 3) }, scene); a.root.position.set(path[0][0], 0, path[0][1]); a.walk = 1; return { a, path, i: 1, dir: 1, v: .9 + (i % 3) * .2 }; });
+  const qua = data.qua.map((q, i) => { const path = q.duong || q, a = new Actor('qua' + i, { n: q.ten || 'Người qua đường', look: q.look || danLook(i + 3) }, scene);   // qua: [điểm…] hoặc { duong, look, ten, v } (vd. trẻ con chạy chơi)
+    a.root.position.set(path[0][0], 0, path[0][1]); a.walk = 1; return { a, path, i: 1, dir: 1, v: q.v || .9 + (i % 3) * .2 }; });
   const xe = data.xe.map(([loai, z], i) => {
     const b = buildProp(loai); scene.add(b.g); const r = new Actor('xe' + i, { n: 'Người đi xe', look: danLook(i + 7) }, scene); b.g.add(r.root); r.root.position.set(0, .2, -.26); r.pose = 'lai';
     const hz = data.xe[i][2] ?? (z > -7 ? 1 : -1), [x0, x1] = data.xeX || [-32, 34]; b.g.position.set(x0 + (i * 16) % (x1 - x0), 0, z); b.g.rotation.y = hz * Math.PI / 2; return { g: b.g, r, dir: hz, v: (data.xeV || 6) + i * .8, x0, x1 };
@@ -376,7 +377,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     }
     if (g.loai === 'chup') { chupAnh(g.o); return; }
     if (g.loai === 'tiem') { moTiem(); return; }
-    if (g.chanMM) { st.chanMM = 1; bao(`📌 Khoa: "Chưa rõ Tùng bị đưa đi đâu. Ghép manh mối đã." – bấm B hoặc nút 📌`); return; }
+    if (g.chanMM) { st.chanMM = 1; bao(`📌 Khoa: "Chưa rõ Tùng bị đưa đi đâu. Ghép manh mối đã." – Tab → Manh mối, hoặc nút 📌`); return; }
     if (g.loai === 'diem' && DH && g.o.id === DH.xong) { const l = docLuu(); l.co ??= {}; if (dhCon !== null) l[DH.khoa] = dhCon; if ((l[DH.khoa] ?? DH.phut) > 0) l.co[DH.kip] = 1; else delete l.co[DH.kip]; ghiLuu(l); }
     if (g.loai === 'diem' && g.o.noiNhanh) {   // thoại nhanh ngay trên bản đồ (không dựng cảnh): noiNhanh [[ai, câu]], co [cờ]
       st.di = 'noi:' + g.o.id; noiDang = true; held.clear(); keys.ax = keys.az = 0;
@@ -429,7 +430,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   if (next && !next.tudong && next.mo && !next.viec && !next.noiNhanh && vuaXong && vuaXong !== next && Math.hypot(vuaXong.x - next.x, vuaXong.z - next.z) < .6) next.tudong = 1;
   if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => diTo(`${next.mo}&ve=pho&diem=${next.id}&pho=${next.sang || khoa}${next.buoi ? '&buoi=' + next.buoi : ''}`, next.ten, '', { thay: true }), 400); }
   veTui();
-  window.__xh = { get phong() { return P.root.position; }, nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tiem: doiTiem, chup: () => { const o = CHUP[0]; if (o) chupAnh(o); }, ghepMM: () => { if (MM) { ghepHet(khoa); st.chanMM = 0; } }, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
+  window.__xh = { camera, scene, get phong() { return P.root.position; }, nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tiem: doiTiem, chup: () => { const o = CHUP[0]; if (o) chupAnh(o); }, ghepMM: () => { if (MM) { ghepHet(khoa); st.chanMM = 0; } }, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
   const camT = P.root.position.clone(); let zk = 1;   // zk: máy xích lại gần khi đang nói chuyện
   let last = performance.now(), lech = 1;
@@ -515,6 +516,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       muiG.visible = l > 2.5; muiG.position.set(p.x, .05, p.z); muiG.rotation.y = Math.atan2(hx - p.x, hz - p.z);
       const m = $('phoM'); if (m) m.textContent = Math.round(l) + ' m';
     } else muiG.visible = false;
+    set.tick?.(dt, now / 1000, camera);   // bộ cảnh có vật chuyển động (gà, chó, mèo…)
     if (vit) chayVit(dt);
     // giữ E ở chỗ việc vặt
     if (giu) {
