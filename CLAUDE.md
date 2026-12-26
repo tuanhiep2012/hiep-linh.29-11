@@ -4,7 +4,7 @@
 - `index.html`, `img/`, `media/`, các thư mục mã ngắn (`247pd`…): **thiệp cưới – không đụng**.
 - `game/`: game 1 **Bá Vương Học Đường** (xong, chỉ đọc khi cần đối chiếu canon).
 - `xuyen-he/`: game 2 **Bá Vương Xuyên Hè** – đang làm.
-- `thoi-xua/`: game 3 **Bá Vương Thời Xưa** (tên tạm) – Phong xuyên không về thời xưa, đánh trận. GĐ 0 – kịch bản nháp 1 ở `thoi-xua/KICH_BAN.md`, chờ duyệt. Làm bằng skill `/lam-game`; tài liệu `thoi-xua/KE_HOACH.md`, động cơ `thoi-xua/game/` (lưu `tx_`). Luật riêng đã chốt: nhà Trần 1285–1288, Phong **được cầm vũ khí**, **có tiền đồng**, chỉ huy toán quân (xem `KE_HOACH.md`). Nhánh làm việc: `claude/tender-euler-am33yk`.
+- `thoi-xua/`: game 3 **Bá Vương Thời Xưa** (tên tạm) – Phong xuyên không về thời xưa, đánh trận. GĐ 0 – kịch bản nháp 2 ở `thoi-xua/KICH_BAN.md`, chờ duyệt. Làm bằng skill `/lam-game`; tài liệu `thoi-xua/KE_HOACH.md`, động cơ `thoi-xua/game/` (lưu `tx_`). Luật riêng đã chốt: nhà Trần 1285–1288, Phong **được cầm vũ khí**, **có tiền đồng**, chỉ huy toán quân (xem `KE_HOACH.md`). Nhánh làm việc: `claude/tender-euler-am33yk`.
 - `khung/`: **khung làm game mới** của loạt (lệnh `node khung/tao.js <thư-mục> --ten "…" --ma xx`, khuôn tài liệu `khung/mau-tai-lieu/`); quy trình ở skill `/lam-game` (`.claude/skills/lam-game/SKILL.md`). Động cơ gốc vẫn là `xuyen-he/game/`.
 - Nhánh làm việc: `claude/truong-loan-game-design-3gof6k`. Không đụng `main`, không tạo PR.
 
