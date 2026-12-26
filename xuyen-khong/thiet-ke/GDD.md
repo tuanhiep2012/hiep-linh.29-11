@@ -25,5 +25,6 @@ Phong xuyên không về thời xưa – đánh trận
 ## 12. Lưu game (localStorage, tiền tố `xk_`, 3 ô lưu)
 ## 13. Âm thanh (WebAudio tự tạo)
 ## 14. Đồ hoạ và hiệu năng (tối đa người / trận, gộp hình `gopDa`)
+- Hướng đã chốt: xem `KICH_BAN.md` mục 8.5. Giữ low-poly tranh vẽ của loạt; hai bảng màu (hiện đại: 32 màu Xuyên Hè · thời Trần: gốm hoa nâu + sơn son); chuyển thời bằng nước loang; mặt nước có con nước; điểm gắn vũ khí trên khung xương; quân phục ba phe; ánh sáng theo trận; cảnh hô hào kiểu tranh cuộn; HUD hoa văn gốm.
 ## 15. Kiến trúc (xem `game/BAN_GIAO.md`, `game/KHUNG.md`)
 ## 16. Còn để ngỏ

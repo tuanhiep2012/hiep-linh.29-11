@@ -1,6 +1,6 @@
 # BÁ VƯƠNG THỜI XƯA – Kịch bản chi tiết
 
-> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 9, chờ duyệt.** Mới thêm: Trần Quốc Toản ngầm đoán ra mình mất sớm, hi sinh có chủ đích (5.6, 5.7, 6.2). Nháp 8: Hưng Đạo Đại vương và Phạm Ngũ Lão biết Phong đến từ tương lai (mục 1). Nháp 7: vũ khí và võ công đa dạng hơn (mục 8.1). Nháp 6: biên chế và chức của Phong (đầu ngũ → phó đô → chánh đô), sổ công của Mực (mục 8.5). Nháp 5: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
+> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 10, chờ duyệt.** Mới thêm: hướng đồ hoạ (mục 8.5). Nháp 9: Trần Quốc Toản ngầm đoán ra mình mất sớm, hi sinh có chủ đích (5.6, 5.7, 6.2). Nháp 8: Hưng Đạo Đại vương và Phạm Ngũ Lão biết Phong đến từ tương lai (mục 1). Nháp 7: vũ khí và võ công đa dạng hơn (mục 8.1). Nháp 6: biên chế và chức của Phong (đầu ngũ → phó đô → chánh đô), sổ công của Mực (mục 8.5). Nháp 5: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
 
 ## 0. Tổng quan
 
@@ -497,6 +497,48 @@ Quân thời Trần chia theo **quân → đô → ngũ**: đầu ngũ chỉ huy
 | Bạch Đằng · trùm Bột Nhĩ | 4 | 4 | 100 |
 
 ---
+
+### 8.5 Đồ hoạ
+Giữ kiểu của loạt: **low-poly tranh vẽ**, tô bóng 3 bậc, nhân vật khoảng 5 đầu, texture pixel 16×16. Nhờ vậy dùng lại được động cơ, khung xương, hoạt ảnh của Xuyên Hè; chỉ đổi màu, vải, cảnh vật cho đúng thời Trần.
+
+**Hai thời, hai bảng màu**
+| Thời | Bảng màu | Dùng ở |
+|---|---|---|
+| Hiện đại | 32 màu tươi của Xuyên Hè | Mở đầu, 4 cảnh chen, đoạn kết |
+| Thời Trần | **Gốm hoa nâu + sơn son thếp vàng** (khoảng 32 màu, chốt ở GĐ thiết kế) | Bốn chặng |
+
+Bảng thời Trần gồm các họ màu: men trắng ngà, ngà sẫm · nâu sắt, nâu đất (nét hoa văn trên gốm) · men ngọc nhạt, men ngọc sẫm · đỏ son, son sẫm · vàng thếp · chàm (áo vải), chàm nhạt · xanh rêu, phù sa · xám sương · đen sơn mài · ba tông da. Không thêm màu ngoài bảng. Hoa văn gốm hoa nâu (sen, dây lá, chim) dùng cho viền HUD, cờ hiệu, mạn thuyền, ô chức vụ và sổ công.
+
+- **Chuyển thời bằng nước loang:** mỗi lần xuyên không (chìm ở 1.3, mỗi cảnh chen, chìm ở 6.8), nước loang ra như giọt mực rơi vào bát nước. Chỗ nào nước loang tới thì đổi từ bảng màu này sang bảng màu kia. Âm thanh tắt dần thành tiếng nước.
+
+**Nước và con nước** (trục của truyện, nên làm kỹ nhất)
+- Mực nước lên xuống thật theo đồng hồ trận: nước lớn thì bãi ngập, thuyền vào được; nước ròng thì bãi lầy lộ ra, đi chậm, thuyền mắc cạn.
+- Chân cọc có **vạch rêu** (bà Liên chỉ ở 1.2, bà hàng nước ở 6.5); nhìn vạch là biết giờ nước.
+- Bạch Đằng: nước rút, **cọc nhô lên trước mắt người chơi**, thuyền giặc mắc cọc nghiêng dần, vỡ.
+- Làm nhẹ máy: một mặt nước gợn sóng bằng đỉnh, đổi độ cao theo thời gian; bọt trắng quanh cọc và mạn thuyền.
+
+**Vũ khí và quân phục ba phe**
+- Khung xương thêm **điểm gắn vũ khí** ở hai bàn tay (và lưng để đeo món thứ hai); vũ khí là mô hình low-poly cùng bảng màu. Hoạt ảnh chiêu làm ở xưởng võ như Xuyên Hè.
+- **Quân Trần:** áo vải ngắn màu chàm, nâu; khăn quấn đầu; quần ống xắn, chân đất hoặc dép cói; chữ "Sát Thát" mực đen trên cánh tay (ai đã thích). Tướng: giáp vảy sơn son. Dân binh mỗi người một kiểu, ngũ của Phong dần có cờ hiệu riêng.
+- **Quân Nguyên:** mũ viền lông, áo dày cài chéo, giáp da xếp vảy, ủng; kỵ binh đeo cung bên hông ngựa.
+- **Lính người Hán trong quân Nguyên:** mũ sắt tròn, khiên dài chữ nhật, giáo dài; đứng thành hàng.
+- **Không dùng:** nón dấu, áo dài, đồ của các thời sau. Chi tiết trang phục cần tra ở GĐ 1.
+
+**Ánh sáng và thời tiết theo trận**
+| Trận | Ánh sáng · thời tiết |
+|---|---|
+| Giữ bến Vạn Kiếp · cầu phao | Chiều tà chuyển đêm, đuốc, cầu phao cháy |
+| Trong thành · Thiên Mạc | Thành rỗng giữa trưa, khói bếp nguội; bãi cát lộng gió |
+| Hàm Tử · Chương Dương | Sương sông sáng sớm tan dần; nắng gắt mùa hè |
+| Như Nguyệt | Mưa to, sấm, nước sông đục |
+| Vân Đồn | Biển xám, khói đen thuyền lương cháy |
+| Bạch Đằng | Sáng sớm, nước lớn, rồi nắng lên đúng lúc nước rút |
+
+**Cảnh hô hào kiểu tranh cuộn** (4 cảnh 🎺)
+- Khung hình viền như cuộn tranh mở dần. Máy quay lướt ngang thật chậm qua hàng nghìn quân, cờ bay, rồi dừng ở Đại vương.
+- Lời hô hiện chữ lớn, nét bút lông. Quân ở xa vẽ gộp thành nhóm (một lệnh vẽ cho cả đám), chỉ hàng gần là nhân vật thật, nên vẫn nhẹ máy.
+
+**HUD:** khung nâu sắt viền hoa văn gốm; ô chức vụ (đầu ngũ, phó đô, chánh đô) như con dấu son; sổ công là cuốn sổ nhỏ góc màn hình, mở ra thấy nét chữ của Mực. Ở đoạn hiện đại, HUD trở lại kiểu Xuyên Hè.
 
 ## 9. Sử và hư cấu
 - **Bám sử:** thứ tự các trận, các tướng (Quốc Toản là tướng chính ở Hàm Tử cùng Trần Nhật Duật; Chương Dương do Trần Quang Khải làm chủ tướng), Hịch tướng sĩ viết năm 1284 và đọc khi duyệt quân, chủ trương bỏ trống kinh thành, trận thuyền lương, ngày 9/4/1288, việc Ngô Quyền dùng cọc năm 938.
