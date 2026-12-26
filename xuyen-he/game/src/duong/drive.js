@@ -236,7 +236,7 @@ export async function playRoad(D, { auto = false } = {}) {
   }
 
   /* ---- thoại không chặn tay lái ---- */
-  const dlg = $('dlg'); let talking = false, skipLine = null;
+  const dlg = $('dlg'); let talking = false, skipLine = null; dlg.addEventListener('pointerdown', () => { skipLine = true; });
   async function say(txt, { block = false } = {}) {
     while (talking) await wait(.2);
     talking = true; const items = parse(txt, names);
@@ -272,12 +272,12 @@ export async function playRoad(D, { auto = false } = {}) {
       mg.style.display = 'block';
       const render = () => {
         if (MG.step === 'chon') { mg.innerHTML = `<h3 style="margin:0 0 8px;color:#ffcf4a">${ten}</h3><p style="margin:4px 0 10px">Chọn đúng phụ tùng:</p>` + chon.map((c, k) => `<button data-k="${k}" style="margin:3px">${k + 1}. ${c}</button>`).join(''); mg.querySelectorAll('button').forEach((b) => { b.onclick = () => pick(+b.dataset.k); }); }
-        else mg.innerHTML = `<h3 style="margin:0 0 8px;color:#ffcf4a">${ten}</h3><p style="margin:4px 0 10px">Bấm <b>Space / J / chạm</b> khi kim vào ô xanh · ${MG.hit}/${lan}</p><div id="mgBar" style="position:relative;height:26px;background:#3a3128;border:2px solid #f2ede0;border-radius:4px"><div id="mgZ" style="position:absolute;top:0;bottom:0;background:#6fbf6a"></div><div id="mgN" style="position:absolute;top:-6px;bottom:-6px;width:4px;background:#ffcf4a"></div></div>`;
+        else mg.innerHTML = `<h3 style="margin:0 0 8px;color:#ffcf4a">${ten}</h3><p style="margin:4px 0 10px">Bấm <b>Space / Enter / chạm</b> khi kim vào ô xanh · ${MG.hit}/${lan}</p><div id="mgBar" style="position:relative;height:26px;background:#3a3128;border:2px solid #f2ede0;border-radius:4px"><div id="mgZ" style="position:absolute;top:0;bottom:0;background:#6fbf6a"></div><div id="mgN" style="position:absolute;top:-6px;bottom:-6px;width:4px;background:#ffcf4a"></div></div>`;
       };
       const pick = (k) => { if (k === dung) { MG.step = 'nhip'; render(); } else { toast('Không phải cái này'); } };
       MG.pick = pick;
       MG.press = () => { if (MG.step !== 'nhip') return; if (MG.x >= MG.z0 && MG.x <= MG.z0 + MG.zw) { MG.hit++; MG.z0 = .1 + rnd() * .6; MG.zw = Math.max(.14, MG.zw - .03); if (MG.hit >= lan) { MG.on = false; mg.style.display = 'none'; toast('Xong!'); removeEventListener('keydown', kd); res(); return; } render(); } else { mg.style.transform = 'translate(-48%,-50%)'; setTimeout(() => { mg.style.transform = 'translate(-50%,-50%)'; }, 90); } };
-      const kd = (e) => { if (['Space', 'KeyJ', 'Enter'].includes(e.code)) { e.preventDefault(); MG.press(); } else { const k = +e.key - 1; if (MG.step === 'chon' && k >= 0) pick(k); } };
+      const kd = (e) => { if (['Space', 'Enter'].includes(e.code)) { e.preventDefault(); MG.press(); } else { const k = +e.key - 1; if (MG.step === 'chon' && k >= 0) pick(k); } };
       addEventListener('keydown', kd); mg.onpointerdown = (e) => { if (e.target.tagName !== 'BUTTON') MG.press(); };
       render();
     });
@@ -294,7 +294,7 @@ export async function playRoad(D, { auto = false } = {}) {
   let zoom = 1, prompt = null, duPhong = null;   // duPhong: việc phím R (đồ dự phòng), không chặn các gợi ý khác   // prompt: { k, t, fn } – việc đang chờ bấm phím
   const ask = (k, t, fn) => { prompt = { k, t, fn }; hint(t); };
   function onKey(k) {
-    if (k === 'KeyJ' || k === 'Enter') skipLine = true;
+    if ((k === 'Space' && talking) || k === 'Enter') { skipLine = true; if (k === 'Space') return; }   // tiếp thoại: Space / Enter / bấm hộp thoại (đang thoại thì Space không phanh tay – phanh bằng S)
     if (prompt && k === prompt.k) { const p = prompt; prompt = null; p.fn(); return; }
     if (k === 'KeyR' && duPhong) { const f = duPhong; duPhong = null; f(); return; }
     if (k === 'KeyE' && me.st === 'lai' && me.v < 1 && (me.flat || me.fuel <= 0 || loCan())) dismount();
@@ -307,7 +307,7 @@ export async function playRoad(D, { auto = false } = {}) {
     const { makeTouch } = await import('../ui.js');
     document.body.classList.add('dang-choi');   // style.css chỉ hiện #touch khi body có dang-choi
     Object.assign(camLab.style, { bottom: 'auto', top: '64px', left: '50%', transform: 'translateX(-50%)', fontSize: '14px', padding: '6px 12px' }); camLab.textContent = '🎥 ' + CAMS[camMode] + ' · chạm đổi góc';   // cảm ứng: chạm nhãn để đổi góc, khỏi đè cần lái
-    const lab = [['KeyE', 'Xuống<br>Vào'], ['Space', 'Phanh<br>tay'], ['KeyQ', 'Đổi<br>người'], ['KeyJ', 'Tiếp'], ['Digit1', '1']];
+    const lab = [['KeyE', 'Xuống<br>Vào'], ['Space', 'Phanh<br>tay'], ['KeyQ', 'Đổi<br>người'], ['Enter', 'Tiếp'], ['Digit1', '1']];
     document.querySelectorAll('#btns button').forEach((b, i) => { if (!lab[i]) { b.style.display = 'none'; return; } b.dataset.k = lab[i][0]; b.innerHTML = lab[i][1]; });   // nút thừa của trận (ăn, lệnh…) ẩn đi
     keys.down = (k) => { held.add(k); if (k === 'Digit1') choose.pick?.(0); else onKey(k); };
     makeTouch(keys, () => {});
@@ -478,7 +478,7 @@ export async function playRoad(D, { auto = false } = {}) {
     if (busy) vmax = 0;
     me.slowT -= dt;
     let a = ga() && vmax > 0 ? (inDat ? 6 : 3.4) * Math.max(0, 1 - me.v / vmax) : -.7;
-    if (phanh()) a = -8; if (held.has('Space')) a = -12; if (me.v > vmax) a = Math.min(a, -5);
+    if (phanh()) a = -8; if (held.has('Space') && !talking) a = -12; if (me.v > vmax) a = Math.min(a, -5);
     if (dua.on && !dua.chay) a = -8;
     if (mua.visible && !inDat && a < -3) a *= .45;   // mưa: phanh ăn kém
     if (phanhM && !phanhM.xong && !inDat && a < -3) a *= .4;   // phanh nóng: bóp không ăn

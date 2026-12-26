@@ -34,12 +34,13 @@
 | U | Phối hợp (khi thanh Ăn ý đầy) |
 | I | Nộ (khi thanh Nộ đầy) |
 | E | Nói chuyện / tương tác / nhặt / lên xe |
-| Tab | Mở Nhật ký phượt |
+| Space / Enter / bấm chuột | Tiếp câu thoại (đang thoại hoặc đang chọn: mọi phím khác bị khoá, chọn bằng 1–9) |
+| Tab / Esc | Menu: ẩn/hiện túi đồ · Nhật ký · Manh mối · Về menu (trên bản đồ) |
 | M | Bản đồ vùng |
 | + / − | Zoom camera |
-| Esc | Tạm dừng |
+| Esc | Tạm dừng (trong trận) |
 
-**Khi lái xe:** W/S ga – phanh, A/D lái, Space phanh tay, E xuống xe / vào trạm, Q đổi người ngồi sau (chỉ ở trạm dừng).
+**Khi lái xe:** W/S ga – phanh, A/D lái, Space phanh tay (đang thoại: Space tiếp câu, phanh bằng S), E xuống xe / vào trạm, Q đổi người ngồi sau (chỉ ở trạm dừng).
 
 ### Cảm ứng (điện thoại)
 - **Trái:** cần ảo (kéo xa hơn = chạy).

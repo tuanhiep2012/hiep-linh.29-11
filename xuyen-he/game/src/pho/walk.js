@@ -171,13 +171,13 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   const hud = el('div', 'phoHud', '');
   const viec = el('div', 'phoViec', '', hud), goi = el('div', 'phoGoi', '', hud);
   const capNhat = () => {
-    if (!next && TUDO) { viec.innerHTML = '<b>Chơi tự do</b><br><i>Làm nốt việc nhỏ, chụp lại ảnh vùng · J: Nhật ký</i>'; return; }
+    if (!next && TUDO) { viec.innerHTML = '<b>Chơi tự do</b><br><i>Làm nốt việc nhỏ, chụp lại ảnh vùng · Tab: Nhật ký</i>'; return; }
     if (!next) { viec.innerHTML = data.het || '<b>Xong phần phố</b><br><i>Đi dạo tuỳ thích</i>'; return; }
     const n = vd?.viec.cho.length, con = vs ? conCho().length : 0;
     viec.innerHTML = vitCho && vs?.nhan && con ? `<b>Lùa vịt</b> vào chuồng tre: ${vit ? vit.vao : 0}/${vd.viec.vit.n} · <span id="phoVitT">${vit ? Math.ceil(vit.t) : ''}</span> s<br><i>đi vòng ra sau đàn, vịt chạy tránh mình</i> · <span id="phoM"></span>` : vs?.nhan ? (con ? `<b>Việc tiếp</b> ${vd.viec.ten} (${n - con}/${n})<br><i>giữ E ở chỗ sáng xanh</i> · <span id="phoM"></span>` : `<b>Việc tiếp</b> Báo xong: ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`) : `<b>Việc tiếp</b> ${next.ten}<br><i>${next.o}</i> · <span id="phoM"></span>`;
   };
   capNhat();
-  // túi đồ: dải ô góc phải, bấm ô xem tên / mô tả; phím I mở / đóng
+  // túi đồ: dải ô góc phải, bấm ô xem tên / mô tả; mở từ menu Tab
   const tuiEl = el('div', 'phoTui', ''), tuiMo = el('div', 'phoTuiMo', '');
   let tuiChon = null;
   function veTui() {
@@ -187,8 +187,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     st.tui = T; veMo();
   }
   function veMo() { const d = DO[tuiChon]; tuiMo.style.display = d ? '' : 'none'; if (d) tuiMo.innerHTML = `<b>${d.icon} ${d.ten}</b><br>${d.mo}`; }
-  addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) tuiEl.classList.toggle('dong'), tuiChon = null, veMo(); });
-  addEventListener('keydown', (e) => { if (e.code === 'KeyJ' && !e.repeat) moNhatKy(); });
+  const moTui = () => { tuiEl.classList.toggle('dong'); tuiChon = null; veMo(); };   // túi đồ, nhật ký, manh mối: mở từ menu Tab (bỏ phím lẻ I / J / B cho khỏi bấm nhầm)
   /* ---- 📷 điểm chụp tự do (src/diem-chup.js): biểu tượng máy ảnh nổi trên điểm (trừ góc ẩn); E chụp – điện thoại mờ, máy Mai nét ---- */
   const CHUP = DIEM_CHUP[khoa] || [], coMai = () => !!docLuu().co?.mai_nhap_doan, iconChup = [];
   { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'); c.font = '48px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('📷', 32, 36);
@@ -237,19 +236,21 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     const dong = () => { o.remove(); noiDang = false; removeEventListener('keydown', kE); }, kE = (e) => { if (e.code === 'KeyE' || e.code === 'Escape') { e.stopPropagation(); dong(); } };
     ve(); setTimeout(() => addEventListener('keydown', kE), 200);
   }
-  /* ---- 📌 bảng manh mối (src/manh-moi.js): nút + phím B; điểm `chan` (rời vùng) cần kết luận; báo khi có thẻ mới ---- */
-  const MM = MANH[khoa], chanMM = (d) => MM && d.id === MM.chan && !xong.has(d.id) && !coKet(khoa) && !TUDO;
+  /* ---- 📌 bảng manh mối (src/manh-moi.js): nút 📌 hoặc menu Tab; điểm `chan` (rời vùng) cần kết luận; báo khi có thẻ mới ---- */
+  let moMM = null; const MM = MANH[khoa], chanMM = (d) => MM && d.id === MM.chan && !xong.has(d.id) && !coKet(khoa) && !TUDO;
   if (MM) {
-    const b = el('button', 'phoMM'); b.textContent = '📌'; b.title = 'Bảng manh mối (B)';
+    const b = el('button', 'phoMM'); b.textContent = '📌'; b.title = 'Bảng manh mối (Tab)';
     b.style.cssText = 'position:fixed;right:58px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff;cursor:pointer';
     const mo = () => { noiDang = true; moBangManhMoi(khoa, () => { noiDang = false; }); };
-    b.onclick = mo; addEventListener('keydown', (e) => { if (e.code === 'KeyB' && !e.repeat && !document.getElementById('manhMoi')) mo(); });
+    b.onclick = mo; moMM = mo;
     const Lm = docLuu(), n = theCo(khoa, Lm).length, da = Lm.mmThay?.[khoa] || 0;
-    if (n > da) { Lm.mmThay = { ...(Lm.mmThay || {}), [khoa]: n }; ghiLuu(Lm); setTimeout(() => bao(`📌 Có ${n - da} manh mối mới – bấm B / nút 📌 để ghép`), 2500); b.style.boxShadow = '0 0 0 3px #ffcf4a'; }
+    if (n > da) { Lm.mmThay = { ...(Lm.mmThay || {}), [khoa]: n }; ghiLuu(Lm); setTimeout(() => bao(`📌 Có ${n - da} manh mối mới – Tab → Manh mối / nút 📌 để ghép`), 2500); b.style.boxShadow = '0 0 0 3px #ffcf4a'; }
   }
-  { const b = el('button', 'phoNk'); b.textContent = '📔'; b.title = 'Nhật ký (J)'; b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff'; b.onclick = () => moNhatKy(); document.body.appendChild(b); }
+  { const b = el('button', 'phoNk'); b.textContent = '📔'; b.title = 'Nhật ký (Tab)'; b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:25;font-size:20px;padding:4px 8px;border-radius:10px;border:0;background:#141218cc;color:#fff'; b.onclick = () => moNhatKy(); document.body.appendChild(b); }
   const menu = el('div', 'phoMenu', ''); menu.className = 'panel hide';
   menu.innerHTML = `<h2>${data.ten}</h2><p class="ln">Đã xong ${xong.size}/${data.diem.length} việc</p><button class="big" id="phoTiep">Đi tiếp</button><button id="phoVe">Về menu</button><button id="phoXoa">Chơi lại phần phố (xoá tiến độ)</button>`;
+  { const tab = document.createElement('div'); tab.style.cssText = 'display:flex;gap:6px;margin:6px 0 10px'; const nut = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'flex:1;padding:8px 4px;font:700 14px system-ui'; b.onclick = () => { menu.classList.add('hide'); f(); }; tab.appendChild(b); };
+    nut('🎒 Ẩn / hiện túi', moTui); nut('📔 Nhật ký', moNhatKy); if (moMM) nut('📌 Manh mối', moMM); menu.querySelector('.ln').after(tab); }
   const pause = () => menu.classList.toggle('hide');
   $('phoTiep').onclick = pause; $('phoVe').onclick = () => { location.search = ''; };
   $('phoXoa').onclick = () => { const l = docLuu(); delete l.pho; delete l.viec; delete l.do; delete l.tui; ghiLuu(l); location.reload(); };
@@ -257,7 +258,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   // điều khiển
   const held = new Set(), keys = { ax: 0, az: 0, run: false, down(k) { if (held.has(k)) return; held.add(k); if (k === 'KeyE') act(); }, up(k) { held.delete(k); } };
-  addEventListener('keydown', (e) => { if (e.code === 'Escape') return pause(); if (!e.repeat) keys.down(e.code); });
+  addEventListener('keydown', (e) => { if (e.code === 'Escape' || e.code === 'Tab') { e.preventDefault(); if (!e.repeat) pause(); return; } if (!e.repeat) keys.down(e.code); });   // Tab / Esc: menu (túi đồ · nhật ký · manh mối · về menu)
   addEventListener('keyup', (e) => keys.up(e.code)); addEventListener('blur', () => held.clear());
   if (matchMedia('(pointer:coarse)').matches || /[?&]touch/.test(location.search)) makeTouch(keys, pause);
   const dir = () => {

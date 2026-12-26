@@ -316,7 +316,10 @@ export function choiceUI(auto) {
 /* ---------- hộp thoại: dải dưới + mặt tròn, chữ chạy dần ---------- */
 export function dialogUI(auto) {
   const box = $('dlg'); let next = null, full = null;
-  const adv = (e) => { if (e.type === 'keydown' && !['Space', 'Enter', 'KeyJ'].includes(e.code)) return; if (e.target?.id === 'skip') return; if (full) full(); else if (next) next(); };
+  // tiếp thoại: Space / Enter / bấm chuột (J bỏ – trùng đấm, nhật ký). Đang thoại hoặc đang chọn: chặn mọi phím khác (đi, đánh, menu) để khỏi bấm nhầm
+  const mo = () => !box.classList.contains('hide') || !$('chon')?.classList.contains('hide');
+  addEventListener('keydown', (e) => { if (mo() && !['Space', 'Enter', 'Escape'].includes(e.code) && !/^(Digit|Numpad)[1-9]$/.test(e.code)) { e.stopImmediatePropagation(); e.preventDefault(); } else if (mo() && e.code === 'Space') e.preventDefault(); }, true);
+  const adv = (e) => { if (e.type === 'keydown' && (!['Space', 'Enter'].includes(e.code) || e.repeat)) return; if (e.target?.id === 'skip') return; if (full) full(); else if (next) next(); };
   addEventListener('keydown', adv); $('dlg').addEventListener('pointerdown', adv); $('c').addEventListener('pointerdown', adv);
   return {
     say({ name, cu, line }, color) {
