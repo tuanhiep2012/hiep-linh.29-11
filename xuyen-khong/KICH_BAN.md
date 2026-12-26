@@ -403,7 +403,7 @@ Tay không giữ đòn cũ từ Xuyên Hè; người thời Trần thấy lạ, 
 | Trên ngựa | Quốc Toản, Đường 2 và chặng 3 | Đâm khi phi, chém ngang; cưỡi ngựa ở Chương Dương |
 | Đêm, bắt sống | A Sáng, chặng 1–3 | Nép bụi, hạ lính canh không gây tiếng, bắt tù binh lấy tin |
 
-**Chiêu ghép của riêng Phong** *(chặng 4)*: một chiêu không ai dạy. Phong mở bằng chuỗi đòn tay không hiện đại, rồi nối vào đòn mạnh nhất của vũ khí đang cầm. Cùng một chiêu nhưng **nhát cuối đổi theo món**, nên người chơi dùng vũ khí nào cũng có. Ra đời ở trận Vân Đồn (6.4), dùng ở Bạch Đằng. Mực đặt cho mỗi nhóm vũ khí một tên riêng trong sổ *(tên tạm, bạn đổi được)*:
+**Chiêu ghép của riêng Phong** *(chặng 4)*: một chiêu không ai dạy. Phong mở bằng chuỗi đòn tay không hiện đại, rồi nối vào đòn mạnh nhất của vũ khí đang cầm. Cùng một chiêu nhưng **nhát cuối đổi theo món**, nên người chơi dùng vũ khí nào cũng có. Ra đời ở trận Vân Đồn (6.4), dùng ở Bạch Đằng. Mực đặt cho mỗi nhóm vũ khí một tên riêng trong sổ *(đã chốt)*:
 
 | Nhóm | Vũ khí | Nhát cuối | Tên Mực đặt |
 |---|---|---|---|
