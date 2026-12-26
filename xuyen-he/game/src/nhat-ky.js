@@ -28,7 +28,7 @@ export function moNhatKy() {
   let o = document.getElementById('nhatKy'); if (o) { o.remove(); return; }
   const L = docLuu(), A = L.anh || {};
   o = document.createElement('div'); o.id = 'nhatKy';
-  o.style.cssText = 'position:fixed;inset:0;z-index:60;background:#2a2018ee;overflow:auto;padding:16px;font:15px Georgia,serif;color:#3a2a1a';
+  o.style.cssText = 'position:fixed;inset:0;z-index:60;background:#2a2018ee;overflow:auto;padding:16px;font:15px "Noto Serif","Times New Roman",Times,serif;color:#3a2a1a';
   const the = ANH.map((a) => {
     const c = A[a.k], thieu = a.thieu.filter((t) => (t.co && !L.co?.[t.co]) || (t.qm && (L.qm || 0) < t.qm));
     const hinh = c?.hinh ? `<img src="${c.hinh}" style="width:100%;display:block;border-radius:2px">` : `<div style="aspect-ratio:16/9;background:#d8ccb4;display:flex;align-items:center;justify-content:center;color:#8a7a60">${c ? 'ảnh đã chụp' : 'chưa chụp'}</div>`;

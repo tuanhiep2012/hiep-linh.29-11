@@ -364,7 +364,10 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   const st = { pos: [0, 0], next: next?.id || null, gan: null, noi: 0, di: null, an: 0, cho: 0 };
   // điểm tự mở (tudong): vừa vào bản đồ là chạy luôn (vd. cắt cảnh đến làng)
-  if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => diTo(`${next.mo}&ve=pho&diem=${next.id}&pho=${khoa}`, next.ten, '', { thay: true }), 400); }
+  // vừa xong điểm ở đúng chỗ điểm kế tiếp (vd. cảnh "Lên xe rời phố" → Đường 1): đi tiếp luôn, khỏi bấm E lần nữa
+  const vuaXong = data.diem.find((d) => d.id === new URLSearchParams(location.search).get('tu'));
+  if (next && !next.tudong && next.mo && !next.viec && !next.noiNhanh && vuaXong && vuaXong !== next && Math.hypot(vuaXong.x - next.x, vuaXong.z - next.z) < .6) next.tudong = 1;
+  if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => diTo(`${next.mo}&ve=pho&diem=${next.id}&pho=${next.sang || khoa}${next.buoi ? '&buoi=' + next.buoi : ''}`, next.ten, '', { thay: true }), 400); }
   veTui();
   window.__xh = { nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tiem: doiTiem, chup: () => { const o = CHUP[0]; if (o) chupAnh(o); }, ghepMM: () => { if (MM) { ghepHet(khoa); st.chanMM = 0; } }, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 

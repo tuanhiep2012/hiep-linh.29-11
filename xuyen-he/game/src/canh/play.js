@@ -141,7 +141,7 @@ export async function playScene(data, { auto = false } = {}) {
     sang: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = 1 - k; }),   // @sang [giây] – sáng dần
     anh: ([k, ...ten]) => {   // @anh <khoá vùng> <tên ảnh…> – đèn hẹn giờ 3·2·1, "tách" (loé trắng), khung ảnh viền + tên đứng 2,6 giây; lưu vào Nhật ký: xh_luu.anh[khoá] = { ten, nguoi }
       const t = ten.join(' '), L = docLuu(); L.anh ??= {}; L.anh[k] = { ten: t, nguoi: Object.values(actors).filter((a) => a.root.visible).length };
-      let el = $('cAnh'); if (!el) { el = document.createElement('div'); el.id = 'cAnh'; el.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:flex-end;justify-content:center;font:700 22px Georgia,serif;color:#3a2a1a;transition:opacity .4s;opacity:0'; document.body.appendChild(el); }
+      let el = $('cAnh'); if (!el) { el = document.createElement('div'); el.id = 'cAnh'; el.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:flex-end;justify-content:center;font:700 22px "Noto Serif","Times New Roman",Times,serif;color:#3a2a1a;transition:opacity .4s;opacity:0'; document.body.appendChild(el); }
       const dem = $('cTitle'); let lo = 0;
       return tween(auto ? .4 : 5.2, (x) => {
         const s = x * (auto ? 13 : 5.2);
@@ -154,7 +154,7 @@ export async function playScene(data, { auto = false } = {}) {
       import('../am-thanh.js').then((am) => { if (a[0] === 'tat') am.dungNhac(1.5); else am.nhac(a[0] === 'vung' ? (data.nhac || am.NHAC_BO[data.bo] || 'pho') : a[0], { vol: .6 }); });
     },
     sau: (a) => {   // @sau <chữ…> – dòng "Sau này" (nghiêng, góc dưới trái); @sau tat – ẩn
-      let el = $('cSau'); if (!el) { el = document.createElement('div'); el.id = 'cSau'; el.style.cssText = 'position:fixed;left:4vw;right:30vw;bottom:24vh;z-index:39;pointer-events:none;font:italic 500 19px Georgia,serif;color:#fff6e0;text-shadow:0 2px 6px #000c;transition:opacity .5s;opacity:0'; document.body.appendChild(el); }
+      let el = $('cSau'); if (!el) { el = document.createElement('div'); el.id = 'cSau'; el.style.cssText = 'position:fixed;left:4vw;right:30vw;bottom:24vh;z-index:39;pointer-events:none;font:italic 500 19px "Noto Serif","Times New Roman",Times,serif;color:#fff6e0;text-shadow:0 2px 6px #000c;transition:opacity .5s;opacity:0'; document.body.appendChild(el); }
       if (a[0] === 'tat') { el.style.opacity = 0; return; } el.textContent = a.join(' '); el.style.opacity = 1;
     },
   };

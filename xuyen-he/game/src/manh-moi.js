@@ -69,7 +69,7 @@ export function moBangManhMoi(vung, onDong) {
   const L0 = docLuu(), ds = Object.keys(MANH).filter((v) => theCo(v, L0).length);
   let v = MANH[vung] && theCo(vung, L0).length ? vung : ds[ds.length - 1] || 'khu-tro', chon = null;
   const o = document.createElement('div'); o.id = 'manhMoi';
-  o.style.cssText = 'position:fixed;inset:0;z-index:70;overflow:auto;background:#2a1e14ee;font-family:Georgia,serif;padding:14px';
+  o.style.cssText = 'position:fixed;inset:0;z-index:70;overflow:auto;background:#2a1e14ee;font-family:"Noto Serif","Times New Roman",Times,serif;padding:14px';
   document.body.appendChild(o);
   const ve = () => {
     const M = MANH[v], L = docLuu(), ts = theCo(v, L), noi = daNoi(v, L), xong = coKet(v, L);
