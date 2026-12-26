@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sân tập một ngũ — Bá Vương Xuyên Không</title>
+<meta name="claude:search" content="Bản chơi thử cơ chế trận của game Bá Vương Xuyên Không: điều khiển Phong đánh tay có nhịp (đỡ, gạt, né, phá Trụ, bắt sống) và chỉ huy một ngũ lính thời Trần trên bãi tập ven sông. Ba bài: đánh tay, lệnh và đội hình (hàng khiên, mũi giáo chặn kỵ), trận giả giữ bến theo con nước. Game hành động chiến thuật 3D low-poly.">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden;background:#221c19;color:#efe6cf;font:14px system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+kbd{background:#efe6cf;color:#3a2417;border-radius:4px;padding:0 5px;font:700 12px system-ui;border-bottom:2px solid #a88232}
+button{background:#5a3420;color:#efe6cf;border:1px solid #7a4527;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px}
+button:hover{background:#7a4527}
+#hud{position:fixed;inset:0;pointer-events:none}
+.khung{background:#2b211bdd;border:2px solid #7a4527;border-radius:10px;padding:8px 10px;box-shadow:0 2px 0 #3a2417}
+#hudP{position:absolute;left:10px;top:10px;width:230px}
+.dong{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11.5px}.dong span{width:52px;color:#c8b183}
+.thanh{flex:1;height:9px;background:#221c19;border-radius:5px;overflow:hidden}.thanh i{display:block;height:100%;width:100%;transition:width .12s}
+#bMau{background:#c0392b}#bThe{background:#d0a540}#bTru{background:#8fae95}#bKhi{background:#7a6a50}#bKhi.day{background:#ff8a3a;box-shadow:0 0 6px #ff8a3a}
+#vkNow{font-size:11.5px;color:#e2d3ad;margin-top:4px}
+#hudNgu{position:absolute;left:10px;top:122px;width:230px}
+#tvNgu{display:flex;gap:4px;margin:4px 0}#tvNgu i{width:14px;height:14px;border-radius:50%;background:#5ec4a0;border:2px solid #221c19}#tvNgu i.p{background:#f0d070}#tvNgu i.d{background:#b23a2c}#tvNgu i.nga{opacity:.25}
+#bSk{background:#5ec4a0}#bSkD{background:#d0523a}#bBen{background:#d0523a}
+#lenhNow{font-size:12px;color:#bff0d8}
+#hudDich{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(320px,60vw);text-align:center;font-size:11.5px}
+#hudBen{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:min(240px,50vw);font-size:11.5px;text-align:center}
+#hudNuoc{position:absolute;right:12px;top:10px;width:46px;height:170px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;text-align:center}
+#cot{position:relative;flex:1;width:18px;background:#3a2417;border-radius:4px;overflow:hidden}
+#nuocMuc{position:absolute;left:0;right:0;bottom:0;background:#5e7f69cc}
+#reu{position:absolute;left:-2px;right:-2px;top:8%;height:6px;background:#5b6b3a;border-top:2px solid #8a9a5c}
+#loiBox{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(680px,94vw);font-size:14px;line-height:1.45}
+#loiBox .ai{color:#d0a540;font-weight:700;font-size:12px;display:flex;justify-content:space-between}
+#tienDo{color:#bff0d8}
+#noi{position:absolute;left:50%;top:118px;transform:translateX(-50%);max-width:min(560px,90vw);background:#3a2417ee;border:2px solid #d0a540;border-radius:10px;padding:7px 12px;font-size:13.5px;opacity:0}
+#noi.hien{animation:noi 5.5s ease}
+@keyframes noi{0%{opacity:0;transform:translate(-50%,-8px)}6%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+#dau{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px #c0392b;opacity:0}
+#chuNoi .noi{position:fixed;left:0;top:0;font-weight:800;text-shadow:0 2px 0 #221c19,0 0 6px #221c19;pointer-events:none;white-space:nowrap}
+#banh{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(circle,#221c1900 20%,#221c19aa 70%);pointer-events:auto}
+#banh.mo{display:flex}
+#banh .vong{position:relative;width:min(420px,92vw);height:min(420px,92vw)}
+#banh .tam{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#d0a540;font-weight:700}
+#banh button{position:absolute;transform:translate(-50%,-50%);width:108px;font-size:12.5px;padding:6px 4px;line-height:1.2}
+#banh button small{display:block;color:#c8b183;font-size:10.5px}
+#banh button.on{background:#b23a2c;border-color:#ff8a6a}
+#dk{position:fixed;inset:auto 0 0 0;height:0;pointer-events:none}
+#can{position:fixed;left:18px;bottom:110px;width:120px;height:120px;border-radius:50%;background:#2b211b88;border:2px solid #7a4527;pointer-events:auto;touch-action:none;display:none}
+#nub{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#7a4527}
+#nut{position:fixed;right:12px;bottom:110px;display:none;grid-template-columns:repeat(3,58px);gap:8px;pointer-events:auto}
+#nut button{width:58px;height:58px;border-radius:50%;padding:0;font-size:11.5px;min-height:0;touch-action:none}
+#nut button.on{background:#b23a2c}
+#nutLenh{position:fixed;right:12px;bottom:310px;display:none;gap:6px;pointer-events:auto}
+#nutLenh button{min-height:36px;padding:4px 9px;font-size:12px;touch-action:none}
+@media (pointer:coarse){#can,#nut{display:grid}#can{display:block}#nutLenh{display:flex}#hudP{width:190px}#hudNgu{width:190px}#loiBox{width:auto;left:8px;right:8px;transform:none;bottom:8px;font-size:12.5px}#noi{top:150px}}
+body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visibility:hidden}
+#banh{z-index:2}#nutLenh{z-index:3}
+#menu,#ketqua{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#221c19ee,#3a2417ee);padding:16px;overflow:auto}
+#menu h1{margin:0;font-size:clamp(26px,5vw,42px);color:#efe6cf;line-height:1.05;text-align:center}
+#menu p{margin:0;color:#c8b183;max-width:640px;text-align:center;line-height:1.5}
+#dsBai{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:min(820px,94vw)}
+.the{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px;border-width:2px;min-height:120px}.the b{font-size:16px;color:#d0a540}.the span{color:#e2d3ad;font-size:13px;line-height:1.4}.the em{color:#5ec4a0;font-style:normal;font-size:12px}
+#phim{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 14px;width:min(820px,94vw);font-size:12.5px;color:#e2d3ad}
+#ketqua{display:none}#ketqua .khung{max-width:520px;text-align:center;padding:18px}
+#kqTieuDe{font-size:30px;margin:0 0 8px;color:#d0a540}
+#kqSo{color:#c8b183;margin:10px 0;font-size:13px}
+@media (prefers-reduced-motion:reduce){#noi.hien{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="dau"></div>
+<div id="chuNoi"></div>
+<div id="hud" style="display:none">
+  <div id="hudP" class="khung">
+    <div style="font-weight:700;color:#d0a540;font-size:12px" id="tenBai"></div>
+    <div class="dong"><span>Máu</span><div class="thanh"><i id="bMau"></i></div></div>
+    <div class="dong"><span>Thể lực</span><div class="thanh"><i id="bThe"></i></div></div>
+    <div class="dong"><span>Trụ</span><div class="thanh"><i id="bTru"></i></div></div>
+    <div class="dong"><span>Khí</span><div class="thanh"><i id="bKhi"></i></div></div>
+    <div id="vkNow"></div>
+  </div>
+  <div id="hudNgu" class="khung">
+    <div style="font-weight:700;color:#d0a540;font-size:12px">Ngũ của Phong</div>
+    <div class="dong"><span>Sĩ khí <b id="skSo"></b></span><div class="thanh"><i id="bSk"></i></div></div>
+    <div id="tvNgu"></div>
+    <div id="lenhNow"></div>
+  </div>
+  <div id="hudDich" class="khung" style="display:none"><div id="skDTen" style="color:#e0a090"></div><div class="dong"><span>Sĩ khí giặc</span><div class="thanh"><i id="bSkD"></i></div></div></div>
+  <div id="hudBen" class="khung" style="display:none"><div class="dong"><span>Mất bến</span><div class="thanh"><i id="bBen"></i></div></div></div>
+  <div id="hudNuoc" class="khung"><div>Nước</div><div id="cot"><div id="nuocMuc"></div><div id="reu" title="vạch rêu: nước lớn"></div></div></div>
+  <div id="noi"></div>
+  <div id="loiBox" class="khung"><div class="ai"><span>Phạm Ngũ Lão · <span id="buoc"></span></span><span id="tienDo"></span></div><div id="loi"></div></div>
+</div>
+<div id="banh">
+  <div class="vong">
+    <div class="tam">Vòng lệnh<br><small style="color:#c8b183;font-weight:400">thời gian chậm lại</small></div>
+    <button data-l="theo" style="left:50%;top:8%">Theo ta<small>Z</small></button>
+    <button data-l="giu" style="left:92%;top:50%">Giữ chỗ<small>X</small></button>
+    <button data-l="xong" style="left:50%;top:92%">Xông<small>C · chỗ đang nhìn</small></button>
+    <button data-l="rut" style="left:8%;top:50%">Rút<small>V</small></button>
+    <button data-dh="tudo" style="left:22%;top:20%">Tự do<small>1</small></button>
+    <button data-dh="hangKhien" style="left:78%;top:20%">Hàng khiên<small>2 · chặn tên</small></button>
+    <button data-dh="muiGiao" style="left:80%;top:80%">Mũi giáo<small>3 · chặn kỵ</small></button>
+    <button data-dh="tan" style="left:20%;top:80%">Tản ra<small>4 · tránh tên</small></button>
+    <button data-dh="vong" style="left:50%;top:30%">Vòng tròn<small>5 · không hở sườn</small></button>
+    <button data-dh="hangBan" style="left:50%;top:70%">Hàng bắn<small>6</small></button>
+  </div>
+</div>
+<div id="can"><div id="nub"></div></div>
+<div id="nutLenh"><button data-k="z">Theo</button><button data-k="x">Giữ</button><button data-k="c">Xông</button><button data-k="v">Rút</button><button data-k="lenh" id="btnLenh">⟳ Lệnh</button></div>
+<div id="nut">
+  <button data-k="h">Hô</button><button data-k="f">Ném</button><button data-k="e">Dùng</button>
+  <button data-k="q">Đổi</button><button data-k="k">Mạnh</button><button data-k=" ">Né</button>
+  <button data-k="shift">Chạy</button><button data-k="j">Đánh</button><button data-k="l">Đỡ</button>
+</div>
+<div id="menu">
+  <h1>Sân tập một ngũ</h1>
+  <p>Bãi tập Vạn Kiếp, cuối năm 1284. Phạm Ngũ Lão cho Phong tập với lính đóng giặc trước khi giao ngũ ra trận. Bản thử cơ chế trận của <b>Bá Vương Xuyên Không</b>.</p>
+  <div id="dsBai"></div>
+  <div id="phim">
+    <div><kbd>WASD</kbd> đi · <kbd>Shift</kbd> chạy · kéo chuột xoay máy</div>
+    <div><kbd>J</kbd> đánh · <kbd>K</kbd> đánh mạnh</div>
+    <div><kbd>L</kbd> giữ đỡ · bấm đúng lúc: gạt</div>
+    <div><kbd>Space</kbd> né · <kbd>Q</kbd> đổi vũ khí</div>
+    <div><kbd>F</kbd> ném đá · <kbd>H</kbd> hô Sát Thát</div>
+    <div><kbd>E</kbd> nhặt cờ · giữ <kbd>O</kbd> vòng lệnh</div>
+    <div><kbd>Z</kbd> theo · <kbd>X</kbd> giữ · <kbd>C</kbd> xông · <kbd>V</kbd> rút</div>
+    <div><kbd>1</kbd>–<kbd>6</kbd> đội hình</div>
+  </div>
+</div>
+<div id="ketqua"><div class="khung"><h2 id="kqTieuDe"></h2><div id="kqLoi"></div><div id="kqSo"></div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="kqLai">Tập lại</button><button id="kqTiep">Bài tiếp</button><button id="kqMenu">Chọn bài</button></div></div></div>
+<script type="module" src="./src/san-tap/san-tap.js"></script>
+</body>
+</html>
