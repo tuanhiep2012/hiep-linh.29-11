@@ -595,7 +595,10 @@ export const BO = {
     const tg = M('#e8dcc0'), tg2 = M('#d8c8a8');
     box(10, 2.6, .12, tg, -1, 1.3, -3, scene); box(.12, 2.6, 5, tg, -6, 1.3, -.5, scene); box(.12, 2.6, 5, tg, 4, 1.3, -.5, scene);
     box(.12, 2.6, 2.6, tg2, 0, 1.3, -1.7, scene);                                   // vách phòng – bếp (chừa cửa phía trước)
-    box(7.2, .6, .12, tg2, -2.4, .3, 2, scene); box(1.4, .6, .12, tg2, 3.3, .3, 2, scene);   // tường trước thấp (máy nhìn vào được)
+    box(7.2, 2.6, .12, tg, -2.4, 1.3, 2, scene); box(1.4, 2.6, .12, tg, 3.3, 1.3, 2, scene); box(1.4, .5, .12, tg, 1.9, 2.35, 2, scene);   // tường trước, cửa ra sân x 1.2–2.6
+    for (const [x, z, ry] of [[-3.4, 2, 0], [-.9, 2, 0], [-1.6, -3, 0]]) { box(1.1, .9, .14, M('#5a3a22'), x, 1.5, z, scene, ry); box(.95, .78, .16, new THREE.MeshStandardMaterial({ color: '#cfe4ee', emissive: '#cfe4ee', emissiveIntensity: .5, roughness: .2 }), x, 1.5, z, scene, ry); }   // cửa sổ
+    box(10.2, .1, 5.2, M('#efe6d2'), -1, 2.65, -.5, scene); box(10.8, .22, 5.8, M('#a8502e', .8), -1, 2.82, -.5, scene);   // trần + mái
+    for (const [x, z] of [[-3, -.5], [2, -1]]) { const l = new THREE.PointLight('#fff0d0', 2.6, 8, 1.4); l.position.set(x, 2.3, z); scene.add(l); box(.5, .04, .1, M('#fffaf0'), x, 2.58, z, scene).material.emissive = new THREE.Color('#fff4e0'); }   // đèn ống
     // phòng Phong: giường, bàn học (giấy báo đỗ + tờ rơi vàng), ảnh lớp trên tường, tủ có ngăn kéo
     box(2, .45, 1.1, M('#6a4a30'), -4.8, .22, -1.6, scene); box(1.9, .12, 1, M('#5a7aa0'), -4.8, .5, -1.6, scene); box(.5, .12, .35, M('#f2ede0'), -5.5, .6, -1.6, scene);
     box(1.4, .06, .7, M('#7a5232'), -2, .76, -2.5, scene); for (const [a, b] of [[-2.6, -2.8], [-1.4, -2.8], [-2.6, -2.2], [-1.4, -2.2]]) box(.05, .76, .05, M('#4a3020'), a, .38, b, scene);
