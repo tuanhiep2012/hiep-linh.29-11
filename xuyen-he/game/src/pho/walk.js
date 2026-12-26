@@ -46,7 +46,9 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   for (const [id, p] of Object.entries(data.phu || {})) byId[id] = { id, n: p.n, look: p.look };
   const P = new Actor('phong', byId.phong, scene); P.root.position.set(data.phong[0], 0, data.phong[1]); P.root.rotation.y = (data.phong[2] || 0) * Math.PI / 180;
   { const tu = data.diem.find((d) => d.id === new URLSearchParams(location.search).get('tu'));   // vừa xong trận/cảnh → đứng cạnh điểm đó
-    if (tu) for (const [ox, oz] of [[0, -1.6], [0, 1.6], [1.6, 0], [-1.6, 0]]) if (data.dat.some(([a, b, c, d]) => tu.x + ox > a && tu.x + ox < c && tu.z + oz > b && tu.z + oz < d)) { P.root.position.set(tu.x + ox, 0, tu.z + oz); break; } }
+    // về từ điểm vừa xong: đứng cạnh điểm, trong vùng đi và KHÔNG trong vật chắn (trước đây chỉ xét vùng đi → đứng lọt vào chõng quán Bà Sáu, kẹt cứng)
+    const choTrong = (x, z) => data.dat.some(([a, b, c, d]) => x > a + .3 && x < c - .3 && z > b + .3 && z < d - .3) && !data.chan.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r + .45) && !(data.chanHop || []).some(([a, b, c, d]) => x > a - .45 && x < c + .45 && z > b - .45 && z < d + .45);
+    if (tu) for (const r of [1.6, 2.4, 1, 3.2]) { const o = [[0, -r], [0, r], [r, 0], [-r, 0], [r * .7, -r * .7], [-r * .7, -r * .7], [r * .7, r * .7], [-r * .7, r * .7]].find(([ox, oz]) => choTrong(tu.x + ox, tu.z + oz)); if (o) { P.root.position.set(tu.x + o[0], 0, tu.z + o[1]); break; } } }
   const npcs = [], treA = [];
   for (const n of data.nguoi) {
     if (n.den && coDiem(n.den)) continue; if (n.khi && !coDiem(n.khi)) continue;
@@ -369,7 +371,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   if (next && !next.tudong && next.mo && !next.viec && !next.noiNhanh && vuaXong && vuaXong !== next && Math.hypot(vuaXong.x - next.x, vuaXong.z - next.z) < .6) next.tudong = 1;
   if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => diTo(`${next.mo}&ve=pho&diem=${next.id}&pho=${next.sang || khoa}${next.buoi ? '&buoi=' + next.buoi : ''}`, next.ten, '', { thay: true }), 400); }
   veTui();
-  window.__xh = { nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tiem: doiTiem, chup: () => { const o = CHUP[0]; if (o) chupAnh(o); }, ghepMM: () => { if (MM) { ghepHet(khoa); st.chanMM = 0; } }, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
+  window.__xh = { get phong() { return P.root.position; }, nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tiem: doiTiem, chup: () => { const o = CHUP[0]; if (o) chupAnh(o); }, ghepMM: () => { if (MM) { ghepHet(khoa); st.chanMM = 0; } }, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
   const camT = P.root.position.clone(); let zk = 1;   // zk: máy xích lại gần khi đang nói chuyện
   let last = performance.now(), lech = 1;

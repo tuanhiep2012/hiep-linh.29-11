@@ -149,7 +149,7 @@ export function dungCanh(scene, { at, yawAt, N, P, NUI, D, sOf, sun, hemi, troi0
   if (NUI) {
     const vach = kho('vachda', {}, 700), V = vach.size;
     for (let s = 0; s < NN; s += V.z * .55) {
-      if (tranh(s, -9)) continue;
+      if ([-.6, 0, .6].some((k) => tranh(s + k * V.z * 1.9, -9))) continue;   // khối vách dài: xét cả hai đầu, kẻo trùm sang trạm / mốc
       datS(vach, s, -6.6 - V.x * .9, rr(1.3, 1.9), yawAt(s) + rr(-.3, .3));
       if (R() < .6) datS(vach, s + rr(-3, 3), -17 - R() * 4, rr(2.2, 3.2), yawAt(s) + rr(-.5, .5));
       if (R() < .35) datS(pick(bui), s, -6.2, rr(.6, 1), R() * 6, rr(.5, 4));

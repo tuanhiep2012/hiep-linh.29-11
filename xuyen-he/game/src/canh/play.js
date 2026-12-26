@@ -192,7 +192,7 @@ export async function playScene(data, { auto = false } = {}) {
     const truocN = steps.length; parse1(s, i); if (neu && steps.length > truocN) steps[steps.length - 1].neu = neu;
   });
   function parse1(s, i) {
-    if (/^▸\s*Chọn/.test(s)) { if (chon) throw new Error(`dòng ${i + 1}: ▸ Chọn lồng nhau`); chon = { chon: [], line: i + 1 }; top.push(chon); return; }
+    if (/^▸\s*(Chọn|Hỏi)/.test(s)) { if (chon) throw new Error(`dòng ${i + 1}: ▸ Chọn lồng nhau`); chon = { chon: [], line: i + 1, hoi: /Hỏi/.test(s) }; top.push(chon); return; }   // ▸ Hỏi: hỏi lần lượt mọi câu (câu đã hỏi gạch đi; câu cuối là câu chốt – chọn là thôi hỏi)
     if (/^▸\s*Hết/.test(s)) { if (!chon) throw new Error(`dòng ${i + 1}: ▸ Hết thừa`); if (chon.chon.length < 2) throw new Error(`dòng ${chon.line}: cần ít nhất 2 lựa chọn`); chon = null; steps = top; return; }
     if (s.startsWith('- ')) { if (!chon) throw new Error(`dòng ${i + 1}: "- " ngoài ▸ Chọn`); const o = hieuChon(s.slice(2)); chon.chon.push(o); steps = o.steps; return; }
     if (s.startsWith('>')) {
@@ -234,7 +234,7 @@ export async function playScene(data, { auto = false } = {}) {
   }
 
   // chạy từng bước
-  const dem = (L) => L.reduce((n, s) => n + 1 + (s.chon ? Math.max(...s.chon.map((o) => dem(o.steps))) : 0), 0);
+  const dem = (L) => L.reduce((n, s) => n + 1 + (s.chon ? (s.hoi ? s.chon.reduce((a, o) => a + 1 + dem(o.steps), 0) : Math.max(...s.chon.map((o) => dem(o.steps)))) : 0), 0);
   const st = { i: 0, n: dem(top), done: false, skipped: false, chon: [] };
   window.__xh = { canh: st };
   $('skip').onclick = () => { st.skipped = true; ui.cancel(); chonUI.cancel(); };
@@ -244,6 +244,17 @@ export async function playScene(data, { auto = false } = {}) {
       if (st.skipped) return;
       st.i++;
       if (s.neu && dieuKien(s.neu.k) === s.neu.khong) continue;
+      if (s.hoi) {   // hỏi hết: mỗi lượt chọn một câu chưa hỏi, tới khi hết câu
+        const con = s.chon.map((_, k) => k), chot = s.chon.length - 1; s.daGhi = 1;   // câu cuối = câu chốt: luôn có, chọn là thôi hỏi
+        while (con.length && !st.skipped) {
+          const k = await chonUI.ask(con.map((j) => s.chon[j].text)); if (st.skipped && k < 0) break; const j = con.splice(Math.max(0, k), 1)[0], o = s.chon[j]; if (j === chot) con.length = 0;
+          st.chon.push(j); ghiLuu(o); o.daGhi = 1;
+          const P = actors.phong; if (!/^\(/.test(o.text)) { noiVoi(P); await ui.say({ id: 'phong', name: P?.name || 'Phong', line: o.text }, P?.color || '#c8141d'); }
+          await run(o.steps);
+        }
+        if (st.skipped) for (const o of s.chon) if (!o.daGhi) { ghiLuu(o); o.daGhi = 1; }
+        continue;
+      }
       if (s.chon) {   // bỏ qua cảnh ở chỗ chọn → lấy lựa chọn 1
         const k = await chonUI.ask(s.chon.map((o) => o.text)); if (st.skipped && k < 0) return; const o = s.chon[Math.max(0, k)];
         st.chon.push(k); s.daGhi = 1; ghiLuu(o);
@@ -258,7 +269,7 @@ export async function playScene(data, { auto = false } = {}) {
   }
   await run(top);
   // bỏ qua cảnh: lựa chọn chưa tới vẫn ghi lựa chọn 1 (cờ không bị thiếu)
-  if (st.skipped) { const con = (L) => L.forEach((s) => { if (s.chon && !s.daGhi) { ghiLuu(s.chon[0]); con(s.chon[0].steps); } }); con(top); }
+  if (st.skipped) { const con = (L) => L.forEach((s) => { if (s.chon && !s.daGhi) { if (s.hoi) for (const o of s.chon) { ghiLuu(o); con(o.steps); } else { ghiLuu(s.chon[0]); con(s.chon[0].steps); } } }); con(top); }
   ui.hide(); st.done = true;
   return { stop: () => { stop = true; } };
 }

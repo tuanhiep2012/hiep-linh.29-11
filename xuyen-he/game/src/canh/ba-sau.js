@@ -1,5 +1,5 @@
 /* 2.2 Quán nước chè Bà Sáu (THOAI.md). Quán đầu đình, toạ độ bộ lang_ben_do: chõng tre (−5.8, −3.1), ghế băng (−5.8, −2.15).
-   Hướng 0° = nhìn +z (ra đường), 180° = nhìn vào quán. Lựa chọn 3 câu như THOAI. */
+   Hướng 0° = nhìn +z (ra đường), 180° = nhìn vào quán. Lựa chọn 3 câu như THOAI, viết ▸ Hỏi: hỏi được cả hai câu, "Cháu sẽ tìm ra nó." là câu chốt. */
 export default {
   ten: 'Quán nước chè Bà Sáu',
   bo: 'lang_ben_do',
@@ -38,7 +38,7 @@ export default {
 @can basau 0.8
 > **Bà Sáu:** Thế mới lạ chứ lị! Bà hỏi thì thằng Ba Sẹo nó lườm bà. Giời ạ, cái mặt nó.
 @cam quan 0.8
-▸ Chọn
+▸ Hỏi
 - **"Ba Sẹo là ai ạ?"** ⟨cờ: biet_baseo⟩
 @can basau 0.8
 > **Bà Sáu:** Tay chân của lão Cai Lực, cai công trường. Mặt có cái sẹo ba vệt. Đêm nào nó cũng mò quanh làng.

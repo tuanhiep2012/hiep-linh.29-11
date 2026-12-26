@@ -62,7 +62,7 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
     let mo = 0, nOpt = 0;   // ▸ Chọn … - lựa chọn … ▸ Hết
     C.kich.split('\n').forEach((l, i) => {
       l = l.trim().replace(/^\?!?[\w-]+\s+/, '');   // dòng có điều kiện ?bugi / ?!bugi
-      if (/^▸\s*Chọn/.test(l)) { if (mo) bad.push(`dòng ${i + 1}: ▸ Chọn lồng nhau`); mo = i + 1; nOpt = 0; return; }
+      if (/^▸\s*(Chọn|Hỏi)/.test(l)) { if (mo) bad.push(`dòng ${i + 1}: ▸ Chọn lồng nhau`); mo = i + 1; nOpt = 0; return; }
       if (/^▸\s*Hết/.test(l)) { if (!mo) bad.push(`dòng ${i + 1}: ▸ Hết thừa`); else if (nOpt < 2) bad.push(`dòng ${mo}: cần ≥ 2 lựa chọn`); mo = 0; return; }
       if (l.startsWith('- ')) { if (!mo) bad.push(`dòng ${i + 1}: "- " ngoài ▸ Chọn`); nOpt++; return; }
       if (l.startsWith('@')) { const [c, a1, a2] = l.slice(1).replace(/&$/, '').trim().split(/\s+/); if (!LENH.includes(c)) bad.push(`dòng ${i + 1}: không có lệnh @${c}`); if (c === 'vai' && !ids3.has(a1)) bad.push(`dòng ${i + 1}: không có nhân vật "${a1}"`); }
@@ -92,6 +92,9 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
         const o = (x, z) => { const i = R.findIndex(([a, b, c, d]) => x > a && x < c && z > b && z < d); return i < 0 ? -1 : goc(i); }, st = o(D.phong[0], D.phong[1]);
         const toi = (x, z, r = 1.4) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].some(([dx, dz]) => o(x + dx, z + dz) === st);
         for (const d of D.diem) if (!toi(d.x, d.z)) bad.push(`điểm ${d.id} không đi tới được (vùng đi hở khe / chỉ chạm góc)`);
+        // về từ điểm (…&tu=id): walk.js đặt Phong cạnh điểm ở chỗ thoáng (vùng đi, ngoài vật chắn) – phải có ít nhất một chỗ như vậy
+        const thoang = (x, z) => R.some(([a, b, c, d]) => x > a + .3 && x < c - .3 && z > b + .3 && z < d - .3) && !(D.chan || []).some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r + .45) && !(D.chanHop || []).some(([a, b, c, d]) => x > a - .45 && x < c + .45 && z > b - .45 && z < d + .45);
+        for (const d of D.diem) if (d.mo && ![1.6, 2.4, 1, 3.2].some((r) => [[0, -r], [0, r], [r, 0], [-r, 0], [r * .7, -r * .7], [-r * .7, -r * .7], [r * .7, r * .7], [-r * .7, r * .7]].some(([ox, oz]) => thoang(d.x + ox, d.z + oz)))) bad.push(`điểm ${d.id}: quay về không có chỗ đứng thoáng (kẹt vào vật chắn)`);
         for (const t of [...(D.tram || []), ...(D.tiem?.x !== undefined ? [D.tiem] : [])]) if (!toi(t.x, t.z)) bad.push(`${t.ten || 'tiệm'} không đi tới được`);
       }
       if (bad.length) { console.log(`✗ phố ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
