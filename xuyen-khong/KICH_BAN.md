@@ -37,7 +37,7 @@
 |---|---|---|---|---|
 | **Phong** | 19 | Sắp lên năm hai Bách Khoa, ngành Cơ khí động lực. Ít nói, lì, hài khô | Người chơi điều khiển | – |
 | **Đá** | 19 | Thợ rèn Vạn Kiếp, to khoẻ, ồn ào, **giống hệt Khải**. Phong cứ gọi nhầm | Búa lớn · toán khiên | **Song Sơn**: cùng húc đổ cả hàng |
-| **Lụa** | 18 | Cô lái đò, bắn nỏ giỏi, nói thẳng, không sợ quan. Chị của Cò. **Giống hệt Mai**, cũng hay hỏi vặn, cũng nhớ dai: Mai giữ ảnh, Lụa giữ lịch con nước | Nỏ · toán nỏ | **Mưa Tên**: Phong ghim địch, Lụa gọi một loạt nỏ |
+| **Lụa** | 20 | Cô lái đò, bắn nỏ giỏi, nói thẳng, không sợ quan. Chị của Cò. **Giống hệt Mai**, cũng hơn Phong một tuổi, cũng hay hỏi vặn, cũng nhớ dai: Mai giữ ảnh, Lụa giữ lịch con nước | Nỏ · toán nỏ | **Mưa Tên**: Phong ghim địch, Lụa gọi một loạt nỏ |
 | **Cò** | 10 → 13 | Em Lụa, đứa bé Phong kéo lên bờ năm 1285; **giống hệt đứa bé ở bãi cọc ngày nay** | Không đánh; đưa tin, thổi tù và | – |
 | **Mực** | 20 | Học trò thi hỏng, nhát gan, ham ăn, chép mọi thứ Phong nói. **Giống hệt Tùng**, cũng đọc kỹ từng chữ trước khi điểm chỉ | Không đánh giỏi; đọc thế trận, báo phục kích | **Kế Trong Sổ**: lộ điểm yếu, 3 đòn kế tiếp chí mạng |
 | **A Sáng** | 22 | Thợ săn người Tày, chạy từ Lạng Sơn về báo tin. **Giống hệt A Páo**, lớn hơn sáu tuổi, cũng leo như sóc | Dao, bẫy · toán mai phục | **Sập Bẫy**: Phong nhử, A Sáng giật lưới |
@@ -80,9 +80,9 @@
 ### Bạn bè ngày nay (mở đầu và đoạn kết)
 | Tên | Ở đây làm gì |
 |---|---|
-| **Khải "Phù Sa"** | Cùng khoá, vẫn giữ bảng đếm. Người nhảy xuống kéo Phong lên |
-| **Tùng "Béo"** | Cùng khoá, nhận Quỹ học bổng V. Ham ăn, đọc kỹ mọi tờ giấy, kể cả nội quy bãi cọc |
-| **Mai** | Đàn chị hơn Phong một tuổi, sắp lên năm ba, đi chụp ảnh tư liệu cho trường |
+| **Khải "Phù Sa"** | 19 tuổi, cùng khoá với Phong, vẫn giữ bảng đếm. Người nhảy xuống kéo Phong lên |
+| **Tùng "Béo"** | 19 tuổi, cùng khoá, nhận Quỹ học bổng V. Ham ăn, đọc kỹ mọi tờ giấy, kể cả nội quy bãi cọc |
+| **Mai** | 20 tuổi, hơn Phong một tuổi và trên một khoá: hè năm ngoái Mai sắp lên năm hai thì Phong sắp vào năm nhất, nay Mai sắp lên năm ba. Đi chụp ảnh tư liệu cho trường |
 | **Thầy Lâm** *(mới)* | Dẫn đoàn, giảng về bãi cọc. Hiền, nói say sưa. Giao bài thu hoạch. Gọi cấp cứu |
 | **Bà Liên hàng nước** *(mới)* | Người địa phương, bán nước chè trên đê bốn mươi năm. Người giải thích "con nước". Bà hàng nước năm 1288 (6.5) giống hệt bà |
 | **Bé Nam** *(mới)* | Mười tuổi, trẻ trong xóm, trượt chân khi gỡ diều mắc trên cọc |
@@ -263,7 +263,7 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 ## 6. CHẶNG 4 – VÂN ĐỒN & BẠCH ĐẰNG (cuối 1287 – 4/1288)
 *Bài học chỉ huy: bốn toán, thời điểm quyết định theo con nước.*
 
-- **6.1 – Ba năm.** Phong ngoi lên ở biển Vân Đồn, với mình mới một hơi thở. **Cò đã 13 tuổi**, vẫn giữ con diều cá chép đã vá ba lần, **Lụa 21 tuổi** chỉ huy thuyền thật, Đá có con, sổ của Mực thành sách. Mọi người đã lập mộ gió cho Phong.
+- **6.1 – Ba năm.** Phong ngoi lên ở biển Vân Đồn, với mình mới một hơi thở. **Cò đã 13 tuổi**, vẫn giữ con diều cá chép đã vá ba lần, **Lụa 23 tuổi** chỉ huy thuyền thật, Đá có con, sổ của Mực thành sách. Mọi người đã lập mộ gió cho Phong.
 - **6.2 – Quốc Toản.** Phong hỏi. Lụa đưa Phong mảnh cờ. Cậu ấy được kéo lên bờ, sống thêm đủ để hỏi *"Phong đâu?"*. Phong không đổi được lịch sử, nhưng bạn mình đã không chết một mình dưới sông. *(Sử không thống nhất về nơi và cách ông mất; đây là phần hư cấu.)*
 - **6.3 – Phong đặt vũ khí xuống.** Phong không muốn đánh nữa, đi làm việc vặt ở bến cá. Cò tìm tới: em sắp ra trận. Phong cầm lại ngọn giáo, vì lý do khác.
 - **6.4 – Trận Vân Đồn.** Trần Khánh Dư đã thua một trận, đang chờ tội, đoán thuyền lương sẽ tới sau. Đánh đoàn thuyền của Trương Văn Hổ: thợ lặn **Rái** đục thuyền, toán Phong đốt và cướp lương. Trùm phụ: **Mụ Cả Lường**, kẻ chở lương lậu cho giặc.
