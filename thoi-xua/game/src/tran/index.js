@@ -1,0 +1,5 @@
+/* Danh sách trận. Thêm trận mới: tạo file trong thư mục này rồi thêm 1 dòng. Mở bằng index.html?tran=<khoá>. */
+export const TRAN = {
+  'ti-thi-khai': () => import('./ti-thi-khai.js'),
+};
+export const MAC_DINH = 'bai-dat-sau-cho';

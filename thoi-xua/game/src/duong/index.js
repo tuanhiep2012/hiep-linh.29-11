@@ -1,0 +1,4 @@
+/* Danh sách quãng đường. Thêm quãng: tạo file trong thư mục này rồi thêm 1 dòng. Mở bằng index.html?duong=<khoá>. */
+export const DUONG = {
+  'duong-1': () => import('./duong-1.js'),
+};

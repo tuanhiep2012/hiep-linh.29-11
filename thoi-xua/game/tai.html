@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Thử tải 100 người — Bá Vương Thời Xưa</title>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font:13px system-ui,sans-serif;color:#fff}
+#c{width:100%;height:100%;display:block}
+#hud{position:fixed;left:8px;top:8px;background:#000b;padding:8px 10px;border-radius:8px;line-height:1.5;max-width:calc(100% - 16px)}
+#bar{position:fixed;left:8px;bottom:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#000b;padding:8px;border-radius:8px}
+button{background:#34313a;color:#eee;border:1px solid #4a4652;border-radius:6px;padding:6px 10px;font:inherit} button.on{background:#c8141d;border-color:#e23a42}
+a{color:#c9a23a}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">Đang dựng…</div>
+<div id="bar">
+  <b>Số người:</b><button data-n="50">50</button><button data-n="75">75</button><button data-n="100">100</button>
+  <b style="margin-left:8px">Cách vẽ:</b><button data-che="tho" title="Mọi người đủ chi tiết, chưa gộp">Thô</button><button data-che="gop" title="Mọi người đủ chi tiết, gộp lưới theo khớp">Gộp lưới</button><button data-che="da" title="Mọi người đủ chi tiết, gộp cả người thành 1–2 khối có khung xương">Gộp cả người</button><button data-che="lod" title="60 người gần camera đủ chi tiết + người xa vẽ gộp">Gộp + xa vẽ gộp</button>
+  <label style="margin-left:8px"><input type="checkbox" id="tu"> Tự hạ trần khi &lt; 30 khung/giây</label>
+  <a href="index.html" style="margin-left:auto">← Về bản thử</a>
+</div>
+<script type="module" src="src/tai.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Bá Vương Thời Xưa – Kế hoạch dự án
+
+> Phong xuyên không về thời xưa – đánh trận
+
+**Cách làm đã chốt** *(sửa khi bắt đầu)*
+- Nền: động cơ Xuyên Hè chép bằng `node khung/tao.js` (Three.js, ES module, không build). Nội dung = dữ liệu: trận, cảnh, bản đồ đi bộ, quãng đường, chiêu võ.
+- Phát hành: artifact web – một bản thử (công khai khi người dùng muốn) + một bản phát hành riêng tư.
+- Chia giai đoạn **theo chặng chơi được**. Hết mỗi giai đoạn: bot test → bản chơi thử → báo cáo ngắn → **người dùng duyệt** → sang giai đoạn sau.
+- Âm thanh tự tạo bằng WebAudio (không nhạc thương mại).
+- Luật chung của loạt Bá Vương *(giữ / đổi cho game này)*: Phong không cầm vũ khí · không tiền (đổi đồ, việc vặt) · không dựng lại nhân vật / thương hiệu game thật, không logo thật.
+- Luật riêng game này: …
+
+---
+
+## GĐ 0 – Kịch bản
+- [ ] Ý tưởng một câu, bối cảnh, thời lượng, giọng văn.
+- [ ] Cốt truyện theo phần / chặng (`KICH_BAN.md`), danh sách nhân vật, trùm mỗi chặng.
+- [ ] **Người dùng duyệt.**
+
+## GĐ 1 – Thiết kế (tài liệu, chưa code)
+- [ ] GDD (`thiet-ke/GDD.md`): điều khiển, chỉ số, đánh nhau, hệ thống riêng của game này.
+- [ ] Thoại đầy đủ (`thiet-ke/THOAI.md`).
+- [ ] Hồ sơ nhân vật (`look`, `fight`, `lines`), vật dụng, bản đồ vùng.
+- [ ] **Người dùng duyệt.**
+
+## GĐ 2 – Nền móng + bản thử lõi
+- [ ] Thay nội dung mẫu: 1 trận, 1 cảnh, 1 bản đồ, 1 quãng đường của game này; đổi `HEROES`, `chars-data`, tên vùng trong `luu.js`.
+- [ ] Cơ chế riêng (nếu có) – thử sớm, đo hiệu năng (`tai.html`).
+
+## GĐ 3… – Từng chặng
+- [ ] Chặng 1: bản đồ + trận + cảnh + quãng đường + nhiệm vụ phụ.
+- [ ] …
+
+## GĐ cuối – Đánh bóng & phát hành
+- [ ] Cân bằng độ khó, quy mô trận, hiệu năng điện thoại, cảm ứng.
+- [ ] Bot chơi trọn game, sửa lỗi kẹt.
+- [ ] Bản phát hành (`tools/phat-hanh.js` – chép từ xuyen-he/tools nếu cần).

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bá Vương Thời Xưa — Bản thử đánh nhau</title>
+<link rel="stylesheet" href="style.css">
+<script src="src/ngang.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<script>/* màn chuyển cảnh: vừa mở trang đã phủ đen nếu đến từ một lần chuyển (src/chuyen.js), tránh loé menu */
+try { const t = JSON.parse(sessionStorage.getItem('tx_the') || 'null'); if (t && Date.now() - t.t < 15000) document.write('<div id="chuyen" style="position:fixed;inset:0;z-index:200;background:#0d0b0a;opacity:1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f2ede0;font-family:system-ui,sans-serif;text-align:center;padding:20px"></div>'); } catch (e) {}
+</script>
+<script type="module">import('./src/chuyen.js').then((m) => m.moMan());</script>
+<canvas id="c"></canvas>
+<div id="hud" class="hide">
+  <div id="me">
+    <div class="face" id="meFace">P</div>
+    <div class="bars"><div class="nm">PHONG <i>"Bá Vương"</i></div><div class="bar hp"><b id="meHp"></b></div><div class="bar no"><b id="meNo"></b><span>NỘ</span></div></div>
+  </div>
+  <div id="mates"></div>
+  <div id="title"><div id="tName">Bãi đất sau chợ</div><div id="tWave">Đợt 1/3</div><div id="lenh" class="hide"></div></div>
+  <div id="tr"><canvas id="mini" width="136" height="104"></canvas><div id="count"><span>Phong <b id="cP">0</b></span><span class="vs">–</span><span><b id="cK">0</b> <i id="cKn"></i></span></div><div id="fpsBox"></div></div>
+  <div id="hd" class="hide"><span id="hdT"></span> <b id="hdN"></b><button id="hdBo">Bỏ qua hướng dẫn ›</button></div>
+  <div id="boss" class="hide"><div class="nm">ĐỘI TRƯỞNG</div><div class="bar"><b id="bossHp"></b></div></div>
+  <div id="sub"></div>
+  <div id="help">J đấm (giữ = túm) · K đá (giữ = đá nặng) · L đỡ / L+hướng né · U phối hợp · I nộ · O lệnh · giữ E kéo bạn dậy · Shift chạy · Esc dừng</div>
+</div>
+<div id="fx"></div>
+<div id="banner"></div>
+<div id="cut" class="hide"><div class="half a"></div><div class="half b"></div><div class="fc fa" id="cutA"></div><div class="fc fb" id="cutB"></div><div class="mv" id="cutMv"></div><div class="who" id="cutWho"></div></div>
+<div id="intro" class="hide"><div class="card"><div class="nm" id="inNm"></div><div class="nk" id="inNk"></div><div class="ln" id="inLn"></div></div><div class="skip">bấm phím bất kỳ để bỏ qua</div></div>
+<div id="menu" class="panel">
+  <h1>BÁ VƯƠNG <span>XUYÊN HÈ</span></h1>
+  <p class="sub"><span class="ph-chi">Một mùa hè · bốn vùng đất · một người bạn mất tích</span><span class="tran-chi">Trận đánh</span></p>
+  <script>if (!/[?&](tran|dev)=/.test(location.search)) document.body.classList.add('ph');</script>
+  <div id="ph">
+    <button id="phTiep" class="big hide">▶ CHƠI TIẾP</button>
+    <button id="phMoi" class="big">✚ CHƠI MỚI</button>
+    <div id="phGioi" class="hide" style="text-align:left;background:#14121899;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15px;line-height:1.55">
+      <p style="margin:0 0 6px">Hè năm cuối cấp. <b>Tùng</b> – thằng bạn chụp ảnh của Phong – đi chụp ảnh rồi mất liên lạc. Tin cuối cùng là một tấm ảnh mờ chụp ban đêm, chỉ có mép nước và một cái cột.</p>
+      <p style="margin:0 0 6px">Phong không có tiền, không có xe xịn, không cầm vũ khí. Chỉ có cái Wave cũ, mấy thằng bạn và bàn tay không.</p>
+      <p style="margin:0 0 8px;opacity:.8">Đi bộ tìm manh mối, lái xe qua bốn vùng, đánh nhau khi buộc phải đánh. Tiến độ tự lưu.</p>
+      <button id="phBatDau" class="big">BẮT ĐẦU</button>
+    </div>
+  </div>
+  <p id="moTa">Phong, Khải, Khoa cùng dân phố giữ bãi đất sau chợ trước <b>20 lính Đất Vàng</b> (3 đợt).<br>Đẩy địch vào thùng phuy, cột điện, tường để thêm sát thương. Đá vào chân bảng quảng cáo để đổ đè lên chúng.</p>
+  <table class="keys">
+    <tr><td>WASD / mũi tên</td><td>đi · Shift chạy</td></tr>
+    <tr><td>J</td><td>đấm 3 đòn · giữ 0,3 giây sát địch = túm · túm rồi hướng + J = ném · túm rồi K = gối</td></tr>
+    <tr><td>K</td><td>đá · giữ = đá nặng (phá thế đỡ, quật ngã) · đấm xen đá: đòn 5 +20%</td></tr>
+    <tr><td>L</td><td>đỡ (giảm 80%) · đỡ đúng lúc = phản đòn · L + hướng = né</td></tr>
+    <tr><td>U</td><td>chiêu đôi khi vòng Ăn ý của bạn đầy</td></tr>
+    <tr><td>I</td><td>Nộ đầy: Lốc Xoáy</td></tr>
+    <tr><td>O</td><td>Lệnh đồng đội: Theo tôi · Xông lên · Giữ chỗ</td></tr>
+    <tr><td>E (giữ)</td><td>Kéo bạn gục dậy</td></tr>
+    <tr><td>+ / −</td><td>phóng to / thu nhỏ · Esc dừng</td></tr>
+  </table>
+  <div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div>
+  <button id="go" class="big">VÀO TRẬN</button>
+  <button id="toO">💾 Ô LƯU</button>
+  <div id="oLuu" class="hide" style="display:grid;gap:8px;margin:6px 0"></div>
+  <button id="toTuDo" class="hide" onclick="document.getElementById('tuDoChon').classList.toggle('hide')">🗺️ CHƠI TỰ DO (sau HẾT)</button>
+  <div id="tuDoChon" class="row hide"></div>
+  <button id="toNk" onclick="location.search='nhatky=1'">📔 Nhật ký ảnh</button>
+  <button id="toHd" onclick="document.getElementById('hdChoi').classList.toggle('hide')">❓ Cách chơi</button>
+  <div id="hdChoi" class="hide" style="text-align:left;font-size:14px;line-height:1.5;background:#14121899;border-radius:10px;padding:8px 12px">
+    <b>🚶 Đi bộ</b>: WASD / mũi tên · Shift chạy · <b>E</b> nói chuyện, vào điểm, chụp ảnh 📷, sửa xe 🔧 · <b>Tab</b> / Esc menu (túi đồ, nhật ký, bảng manh mối 📌) · <b>M</b> tắt / bật tiếng. Mũi tên vàng chỉ việc tiếp theo.<br>
+    <b>🥊 Đánh nhau</b>: J đấm · K đá (giữ = đá nặng) · L đỡ, L + hướng = né · U chiêu đôi · I Lốc Xoáy khi đầy nộ · O lệnh đồng đội · giữ E kéo bạn dậy · H băng gạc · Esc dừng.<br>
+    <b>🛵 Lái xe</b>: W ga · S phanh · A/D lái · Space phanh tay · E xuống / lên xe · Q đổi người ngồi sau (ở trạm) · <b>R</b> dùng đồ dự phòng (săm, can xăng) · C đổi góc nhìn.<br>
+    <b>💬 Hội thoại</b>: chạm / Space / Enter qua câu (đang thoại các phím khác tạm khoá; lựa chọn bấm 1–9).<br>
+    <b>📱 Điện thoại</b>: xoay ngang màn hình, dùng nút chạm hiện trên màn.<br>
+    <b>📌 Manh mối</b>: mỗi vùng ghép đúng các thẻ trên bảng mới ra kết luận – có kết luận mới rời vùng được. Nối sai không sao.
+  </div>
+  <script>try { if (JSON.parse(localStorage.getItem('tx_luu') || '{}').co?.het_game) document.getElementById('toTuDo').classList.remove('hide'); } catch (e) {}</script>
+  <details id="dev"><summary>🛠 Cho người làm game (bản thử từng phần)</summary>
+  <button id="toPho" onclick="location.search='pho=khu-tro'">🚶 Phố khu trọ (đi bộ)</button>
+  
+  
+  
+  
+  
+  <button id="toTran">🔁 Đổi trận</button>
+  <button id="toDuong" onclick="location.search='duong=duong-1'">🛵 Lái Đường 1: Phố → Làng Bến Đò</button>
+  
+  <button id="toXuong" onclick="location.href='xuong.html'">🥋 Xưởng võ: tự thiết kế chiêu</button>
+  <button id="toTai" onclick="location.href='tai.html'">📊 Thử tải 100 người (đo khung hình)</button>
+  </details>
+</div>
+<div id="pause" class="panel hide"><h2>Tạm dừng</h2><div class="row"><span>Đồ hoạ</span><button data-q="0">Thấp</button><button data-q="1" class="on">Vừa</button><button data-q="2">Cao</button></div><button id="resume" class="big">Đánh tiếp</button><button id="restart2">Đánh lại từ đầu</button></div>
+<div id="end" class="panel hide"><h2 id="endT"></h2><p id="endL" class="ln"></p><table id="endTb"></table><div id="endAnh" class="hide"></div><div id="endMay" class="hide"></div><button id="again" class="big">Đánh lại</button></div>
+<div id="touch" class="hide">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="btns">
+    <button data-k="KeyJ" class="b1">Đấm</button><button data-k="KeyK" class="b2">Đá</button><button data-k="KeyL" class="b3">Đỡ<br>Né</button><button data-k="KeyO" class="b6">Lệnh</button><button data-k="KeyE" class="b7">Kéo<br>dậy</button><button data-k="KeyU" class="b4">Phối<br>hợp</button><button data-k="KeyI" class="b5">Nộ</button><button data-k="KeyH" class="b8 hide" id="bAn">🥖</button>
+  </div>
+  <button id="tPause">II</button>
+</div>
+<div id="canhUI" class="hide">
+  <div id="fade"></div><div id="cTitle"></div>
+  <button id="skip">Bỏ qua ⏭</button>
+  <div id="chon" class="hide"></div><div id="chonBao"></div><div id="dlg" class="hide"><div class="face" id="dFace"></div><div class="tx"><div class="nm"><span id="dName"></span> <i id="dCu"></i></div><div id="dText"></div></div><div class="nx">▼</div></div>
+</div>
+<div id="canhStart" class="panel hide"><h2>🎬 <span id="cName"></span></h2><p>Cắt cảnh camera động. Bấm chuột / Space / Enter để qua câu thoại.</p><button id="canhGo" class="big">XEM</button></div>
+<div id="canhEnd" class="panel hide"><h2>Hết cảnh</h2><button id="canhReplay" class="big">Xem lại</button><button id="canhMenu">Về menu</button></div>
+<script type="module" src="src/boot.js"></script>
+<script type="module">
+  // 3 ô lưu (src/luu.js): chơi tiếp / chơi mới / xoá
+  import { O_SO, oDang, tomTat, chonO, xoaO } from './src/luu.js';
+  const box = document.getElementById('oLuu'), nut = document.getElementById('toO');
+  const ve = () => {
+    nut.textContent = `💾 Ô LƯU (đang chơi: ô ${oDang()})`;
+    box.innerHTML = Array.from({ length: O_SO }, (_, k) => { const i = k + 1, t = tomTat(i), d = i === oDang();
+      return `<div style="padding:8px 10px;border-radius:10px;background:${d ? '#3a2a1a' : '#1c1a20'};border:1px solid ${d ? '#ffcf4a' : '#3a3640'};text-align:left;font-size:14px">
+        <b>Ô ${i}</b>${d ? ' · <span style="color:#ffcf4a">đang chơi</span>' : ''}<br>
+        ${t ? `${t.het ? '🏁 Đã xong game · ' : ''}${t.vung} · ${t.diem} điểm · Quý mến ${t.qm} · ${t.anh}/5 ảnh${t.tay ? `<br><span style="opacity:.7">Lưu tay: ${new Date(t.tay).toLocaleString('vi-VN')}${t.noi ? ' · ' + t.noi : ''}</span>` : ''}` : '<i style="opacity:.7">Trống</i>'}
+        <div class="row" style="margin-top:6px"><button data-choi="${i}">${t ? '▶ Chơi tiếp' : '✚ Chơi mới'}</button>${t ? `<button data-xoa="${i}">🗑 Xoá</button>` : ''}</div></div>`; }).join('');
+    for (const b of box.querySelectorAll('[data-choi]')) b.onclick = () => { const L = chonO(+b.dataset.choi); vao(L); };
+    for (const b of box.querySelectorAll('[data-xoa]')) b.onclick = () => { if (confirm(`Xoá hẳn ô ${b.dataset.xoa}? Không lấy lại được.`)) { xoaO(+b.dataset.xoa); ve(); } };
+  };
+  // vào game: ô mới tinh → cảnh mở đầu (1.1 nhà Phong → 1.2 cổng Bách Khoa → trận tỉ thí), còn lại → bản đồ đang dở
+  const vao = (L) => import('./src/chuyen.js').then(({ diTo }) => {
+    if (!(L.pho || []).length && !L.ban) diTo('canh=nha-phong&ve=pho&diem=mo-dau&pho=khu-tro', 'Hè năm ấy', 'Phong vừa đỗ Bách Khoa. Thằng bạn thân thì mất liên lạc đã chín ngày.');
+    else diTo('pho=' + (L.ban || 'khu-tro'), '', '');
+  });
+  nut.onclick = () => { box.classList.toggle('hide'); ve(); }; ve();
+  // màn chính bản phát hành: chơi tiếp (ô đang chơi có tiến độ) / chơi mới (ô trống đầu tiên, hoặc chọn ô nếu đầy)
+  const tt = tomTat(oDang()), tiep = document.getElementById('phTiep');
+  if (tt) { tiep.classList.remove('hide'); tiep.innerHTML = `▶ CHƠI TIẾP<br><small style="font-size:13px;letter-spacing:0;opacity:.85">${tt.vung} · ${tt.diem} điểm · Quý mến ${tt.qm}</small>`; tiep.onclick = () => vao({ ban: tt.ban, pho: [1] }); document.getElementById('phMoi').classList.remove('big'); }
+  document.getElementById('phMoi').onclick = () => { document.getElementById('phGioi').classList.toggle('hide'); };
+  document.getElementById('phBatDau').onclick = () => {
+    let o = tt ? Array.from({ length: O_SO }, (_, k) => k + 1).find((i) => !tomTat(i)) : oDang();
+    if (!o) { box.classList.remove('hide'); ve(); alert('Ba ô lưu đã đầy – xoá một ô rồi chọn "Chơi mới".'); return; }
+    vao(chonO(o));
+  };
+</script>
+</body>
+</html>
