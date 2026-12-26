@@ -276,7 +276,7 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 - **6.2 – Quốc Toản.** Phong hỏi. Lụa đưa Phong mảnh cờ. Lụa kể: cậu ấy được kéo lên bờ, sống thêm đủ để hỏi *"Phong đâu?"*. Mực giở sổ: trong quân người ta kể khác nhau, có người bảo Hoài Văn hầu mất ở trận khác, có người bảo người mất ở Như Nguyệt là một vị vương khác. *"Ta chép cả hai. Ta không ở đó, nên ta không dám chép một."* Phong không đổi được lịch sử, và cũng không biết chắc lịch sử. Phong chỉ biết bạn mình đã không chết một mình dưới sông. *(Sử không thống nhất về nơi và cách ông mất; game giữ Như Nguyệt và nói rõ trong truyện là chưa chắc.)*
 - **6.3 – Phong đặt vũ khí xuống.** Phong không muốn đánh nữa, đi làm việc vặt ở bến cá. Cò tìm tới: em sắp ra trận. Phong cầm lại ngọn giáo, vì lý do khác.
 - **6.3b – Phục chức.** Đội quân của Quốc Toản đã về dưới cờ Hưng Đạo Đại vương. Phong theo Cò vào doanh. Đức ông đi qua, dừng lại, nhìn Phong rất lâu. Người này không già đi. Ông không hỏi, chỉ bảo Mực đưa sổ công, đọc một dòng rồi gấp lại: trả Phong chức cũ và cho làm **chánh đô**. Đô ba năm trước nay hao quân, gom lại chỉ còn bốn ngũ. Đá, Lụa, A Sáng mỗi người cầm một ngũ, ngũ thứ tư Phong cầm lấy.
-- **6.4 – Trận Vân Đồn.** Trần Khánh Dư đã thua một trận, đang chờ tội, đoán thuyền lương sẽ tới sau. Đánh đoàn thuyền của Trương Văn Hổ: thợ lặn **Rái** đục thuyền, toán Phong đốt và cướp lương. Giữa trận, Phong lần đầu tung **chiêu ghép** của riêng mình; Mực ghi vào sổ là "Chiêu Không Ai Dạy". Trùm phụ: **Mụ Cả Lường**, kẻ chở lương lậu cho giặc.
+- **6.4 – Trận Vân Đồn.** Trần Khánh Dư đã thua một trận, đang chờ tội, đoán thuyền lương sẽ tới sau. Đánh đoàn thuyền của Trương Văn Hổ: thợ lặn **Rái** đục thuyền, toán Phong đốt và cướp lương. Giữa trận, Phong lần đầu tung **chiêu ghép** của riêng mình. Mực hỏi tên, Phong bảo chưa có; Mực tự đặt và ghi vào sổ (tên theo vũ khí Phong đang cầm, xem 8.1). Trùm phụ: **Mụ Cả Lường**, kẻ chở lương lậu cho giặc.
 - **6.5 – Chuyến cọc.** Một bà hàng nước ven sông chỉ lịch con nước bằng vạch rêu trên chân cọc. Bà giống hệt bà Liên, và nói đúng câu ấy: *"Không thuộc thì sông nó dạy cho."* Đốn gỗ, kéo cọc, đóng trong đêm, làm theo giờ triều. Phong nhớ lời thầy Lâm về con nước, ngồi tính giờ nước rút cùng cậu bé giữ sổ **Toán**. Toán tính nhanh hơn, bà hàng nước còn tính nhẩm nhanh hơn nữa. Đóng xong cây cọc gần bờ nhất, cả đoàn khắc tên lên, khắc cả tên Quốc Toản; Mực khắc hộ Phong chữ **"ok"**.
 - **6.6 – Đêm trước Bạch Đằng.** Đức ông đi dọc bờ sông như đêm ở Vạn Kiếp ba năm trước, dừng ở chỗ Phong. Vẫn không hỏi Phong đi đâu ba năm. *"Bây giờ mới là lúc."*
 - 🎺 **6.6b – Lời thề trên sông.** Sáng hôm sau, khi qua sông, Hưng Đạo Đại vương chỉ xuống dòng nước mà thề: trận này không phá xong giặc thì không trở về sông này nữa. Cả quân im lặng. Rồi Cò thổi tù và, tiếng tù và đầu tiên của trận.
@@ -403,7 +403,15 @@ Tay không giữ đòn cũ từ Xuyên Hè; người thời Trần thấy lạ, 
 | Trên ngựa | Quốc Toản, Đường 2 và chặng 3 | Đâm khi phi, chém ngang; cưỡi ngựa ở Chương Dương |
 | Đêm, bắt sống | A Sáng, chặng 1–3 | Nép bụi, hạ lính canh không gây tiếng, bắt tù binh lấy tin |
 
-**Chiêu ghép của riêng Phong** *(chặng 4)*: Phong ghép đòn tay không hiện đại với đường giáo học được, thành chiêu không ai dạy. Ra đời ở trận Vân Đồn (6.4), dùng ở Bạch Đằng. Mực đặt tên tạm trong sổ là **"Chiêu Không Ai Dạy"** *(tên chính thức: chờ bạn đặt)*.
+**Chiêu ghép của riêng Phong** *(chặng 4)*: một chiêu không ai dạy. Phong mở bằng chuỗi đòn tay không hiện đại, rồi nối vào đòn mạnh nhất của vũ khí đang cầm. Cùng một chiêu nhưng **nhát cuối đổi theo món**, nên người chơi dùng vũ khí nào cũng có. Ra đời ở trận Vân Đồn (6.4), dùng ở Bạch Đằng. Mực đặt cho mỗi nhóm vũ khí một tên riêng trong sổ *(tên tạm, bạn đổi được)*:
+
+| Nhóm | Vũ khí | Nhát cuối | Tên Mực đặt |
+|---|---|---|---|
+| Cán dài | Giáo, câu liêm, đao dài, gậy tre | Đâm xuyên một hàng / móc kéo rồi quật / chém vòng | **Xuyên Cọc** |
+| Tay ngắn | Gươm, khiên + đao ngắn | Chém liền ba nhát / húc khiên rồi chém | **Sóng Vỗ Mạn** |
+| Nặng | Chuỳ, rìu | Đập đất, hất ngã cả vòng quanh | **Đá Lở Bờ** |
+| Bắn | Cung, nỏ | Lăn người, bắn ba phát liền | **Mưa Đầu Mùa** |
+| Không cầm gì | Tay không | Chuỗi đòn Xuyên Hè, kết bằng cú quật | **Bảy Trăm Năm** |
 
 **Võ của địch**
 - **Kỵ binh cung ngựa:** vừa phi vừa bắn, đánh xong chạy. Hạ bằng câu liêm, dây vấp hoặc giáo.
