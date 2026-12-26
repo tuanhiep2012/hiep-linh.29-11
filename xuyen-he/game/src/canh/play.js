@@ -210,6 +210,7 @@ export async function playScene(data, { auto = false } = {}) {
     if (stop) return; requestAnimationFrame(tick);
     if (!auto) doKhung(now);
     const dt = Math.min(.05, (now - last) / 1000) * speed; last = now;
+    set.tick?.(dt, now / 1000, camera);   // bộ cảnh có vật chuyển động (quạt, rèm, mèo, xe qua ngõ…)
     for (let i = tw.length - 1; i >= 0; i--) { const t = tw[i]; t.t += dt; const k = Math.min(1, t.t / t.d); t.fn(k); if (k >= 1) { tw.splice(i, 1); t.done?.(); t.res(); } }
     if (skyTo && skyD) { skyT += dt; const k = Math.min(1, skyT / skyD); const c = new THREE.Color(skyFrom.bg).lerp(new THREE.Color(skyTo.bg), k); Object.assign(sky, { bg: '#' + c.getHexString(), fog: [skyFrom.fog[0] + (skyTo.fog[0] - skyFrom.fog[0]) * k, skyFrom.fog[1] + (skyTo.fog[1] - skyFrom.fog[1]) * k], hemi: skyFrom.hemi + (skyTo.hemi - skyFrom.hemi) * k, sun: skyFrom.sun + (skyTo.sun - skyFrom.sun) * k, sunC: skyTo.sunC }); applySky(sky); if (k >= 1) skyTo = null; }
     for (const a of Object.values(actors)) a.update(dt);

@@ -9,7 +9,7 @@ if (canh) {
   const data = (await (CANH[canh] || CANH['roi-pho'])()).default;
   const go = async () => {
     $('canhStart').classList.add('hide'); $('canhUI').classList.remove('hide');
-    if (!auto) { const am = await import('./am-thanh.js'); setAudio(am.getAC()); am.nutAm(); am.khiBam(() => {}); am.nhac(data.nhac || am.NHAC_BO[data.bo] || 'pho', { vol: .6 }); }
+    if (!auto) { const am = await import('./am-thanh.js'); setAudio(am.getAC()); am.nutAm(); am.khiBam(() => {}); am.nhac(data.nhac || am.NHAC_BO[data.bo] || 'pho', { vol: .6 }); if (data.nen === 'sang') am.tiengSang(); }
     await playScene(data, { auto });
     if (data.tiep && !auto && !q.has('mot')) { const u = new URLSearchParams(location.search); u.set('canh', data.tiep); u.set('lien', '1'); diTo(u.toString(), '', '', { thay: true }); return; }   // chuỗi cảnh liền: data.tiep = khoá cảnh kế
     if (data.sau && !auto && !q.has('mot')) { const u = new URLSearchParams(location.search); u.delete('canh'); u.delete('lien'); for (const [k, v] of new URLSearchParams(data.sau.mo)) u.set(k, v); if (data.sau.diem) u.set('diem', data.sau.diem); diTo(u.toString(), data.sau.ten || '', data.sau.o || '', { thay: true }); return; }   // cảnh nối thẳng vào trận: data.sau = { mo: 'tran=…', diem, ten, o }

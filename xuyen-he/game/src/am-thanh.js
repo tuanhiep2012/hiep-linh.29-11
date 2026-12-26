@@ -94,3 +94,20 @@ export function bam() { if (!AC) return; not(AC.currentTime, 880, .07, 'phim', .
 export function chuong(vui = true) {   // nhạc ngắn khi thắng / thua trận
   if (!AC) return; const t = AC.currentTime; (vui ? [0, 4, 7, 12] : [7, 3, 0, -5]).forEach((b, i) => not(t + i * .14, N(60 + b), .5, 'phim', .12, OUT));
 }
+// 🐦 tiếng nền ngõ phố buổi sáng (cảnh mở đầu): chim hót, gà gáy xa, xe máy đi qua, chuông xe đạp – tự tổng hợp, lặp ngẫu nhiên tới khi gọi dừng()
+export function tiengSang() {
+  if (!getAC()) return () => {};
+  let dung = false; const R = (a, b) => a + Math.random() * (b - a), hen = (fn, a, b) => { if (!dung) setTimeout(() => { if (dung) return; if (!tat() && AC.state === 'running') fn(AC.currentTime + .05); hen(fn, a, b); }, R(a, b)); };
+  const chim = (t) => { const n = 2 + Math.floor(R(0, 4)), f = R(2600, 3800); for (let i = 0; i < n; i++) { const o = AC.createOscillator(), g = AC.createGain(), s = t + i * R(.09, .16);
+    o.frequency.setValueAtTime(f, s); o.frequency.exponentialRampToValueAtTime(f * R(1.15, 1.5), s + .05); o.frequency.exponentialRampToValueAtTime(f * .9, s + .09);
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.035, s + .01); g.gain.exponentialRampToValueAtTime(.0005, s + .1); o.connect(g).connect(OUT); o.start(s); o.stop(s + .12); } };
+  const ga = (t) => { const o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(), l = AC.createOscillator(), lg = AC.createGain(); o.type = 'sawtooth'; f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 3;
+    o.frequency.setValueAtTime(520, t); o.frequency.linearRampToValueAtTime(760, t + .25); o.frequency.setValueAtTime(820, t + .35); o.frequency.linearRampToValueAtTime(900, t + .9); o.frequency.exponentialRampToValueAtTime(480, t + 1.4);
+    l.frequency.value = 22; lg.gain.value = 25; l.connect(lg).connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.025, t + .08); g.gain.setValueAtTime(.025, t + 1.1); g.gain.exponentialRampToValueAtTime(.0005, t + 1.5);
+    o.connect(f).connect(g).connect(OUT); o.start(t); l.start(t); o.stop(t + 1.6); l.stop(t + 1.6); };
+  const xe = (t) => { const o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter(), d = R(3, 4.5); o.type = 'sawtooth'; o.frequency.setValueAtTime(R(46, 60), t); o.frequency.linearRampToValueAtTime(R(62, 78), t + d * .5); o.frequency.linearRampToValueAtTime(R(50, 58), t + d);
+    f.type = 'lowpass'; f.frequency.value = 420; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + d * .5); g.gain.linearRampToValueAtTime(0, t + d); o.connect(f).connect(g).connect(OUT); o.start(t); o.stop(t + d + .1); };
+  const chuongXe = (t) => { for (const s of [0, .22]) for (const h of [1, 2.76]) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = 1850 * h; g.gain.setValueAtTime(.03 / h, t + s); g.gain.exponentialRampToValueAtTime(.0004, t + s + .5); o.connect(g).connect(OUT); o.start(t + s); o.stop(t + s + .55); } };
+  hen(chim, 900, 3200); hen(chim, 2500, 6000); hen(ga, 9000, 22000); hen(xe, 7000, 16000); hen(chuongXe, 14000, 30000);
+  return () => { dung = true; };
+}

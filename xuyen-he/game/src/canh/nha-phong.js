@@ -4,11 +4,12 @@ export default {
   ten: 'Sáng đầu hè',
   bo: 'nha_phong',
   nhac: 'pho',
+  nen: 'sang',   // tiếng nền buổi sáng: chim, gà, xe qua ngõ (am-thanh.js tiengSang)
   tiep: 'cong-bk',
   phu: { tin: { n: 'Tin nhắn – Tùng (23:47, 9 ngày trước)' }, tongdai: { n: 'Tổng đài' }, goiy: { n: 'Gợi ý' } },   // chỉ là giọng (không có look)
   goc: {
     phong: '-1,1.7,1.4 nhin -2,.9,-2.4', ban: '-.4,1.6,-1.9 nhin -2.1,.9,-2.4', anh: '-2.2,1.6,-1.4 nhin -3.6,1.55,-2.9', ngan: '-4.4,1.6,1.8 nhin -5.3,.8,.6',
-    bep: '1.8,1.6,1.4 nhin 1.8,1.1,-2.1', san: '-3,2.2,8 nhin .6,.8,5', binh: '4.6,1.8,8.4 nhin 8.4,1,5.8', wave: '1.2,1.3,7.6 nhin -.2,.7,5.6', ra: '-.6,2.2,3.2 nhin 2.5,.6,10',
+    bep: '1.8,1.6,1.4 nhin 1.8,1.1,-2.1', san: '-3,2.2,8 nhin .6,.8,5', binh: '4.6,1.8,8.4 nhin 8.4,1,5.8', wave: '1.2,1.3,7.6 nhin -.2,.7,5.6', ra: '-.6,2.2,3.2 nhin 2.5,.6,10', toan: '3,6.2,11.6 nhin -1.5,.8,4.5',
   },
   kich: `
 @troi sang
@@ -56,8 +57,12 @@ export default {
 @quay mephong phong
 > **Mẹ Phong:** Con Wave của bố để ngoài sân. Xăng hết rồi đấy, tự lo.
 > **Mẹ Phong:** Đừng có để mẹ phải lên đồn công an đón đấy nhá.
-@di phong 1.9,2.8 .9
+@di phong 2.7,-.4 .7
+@di phong 2.3,1.3 .6
+@di phong 1.9,2.8 .6
 @di phong 1.2,5.2 .8
+@cam toan 1.6
+@cho 1.2
 @cam san 1.2
 *(Kim xăng chạm đáy. Bên kia rào, chú Bình hàng xóm đang vật lộn với chồng bao xi măng.)*
 @quay binh phong
