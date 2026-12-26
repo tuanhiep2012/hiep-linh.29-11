@@ -15,7 +15,7 @@ import { MANH, theCo, coKet, ghepHet, moBangManhMoi } from '../manh-moi.js';
 import { DIEM_CHUP, VUNG_CHUP, chupCuaVung } from '../diem-chup.js';
 import { HEROES } from '../data.js';
 import { moNhatKy } from '../nhat-ky.js';
-import { nhac, NHAC_BO, khiBam, nutAm, buoc } from '../am-thanh.js';
+import { nhac, NHAC_BO, khiBam, nutAm, buoc, getAC, amOut } from '../am-thanh.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, id, css, parent = document.body) => { const e = document.createElement(tag); if (id) e.id = id; if (css) e.style.cssText = css; parent.appendChild(e); return e; };
@@ -530,12 +530,38 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
   // ---- lùa vịt ----
   function batVit() {
     const V = vd.viec.vit, [a, b, c, d] = V.vung, N = V.n, MS = (m) => new THREE.MeshStandardMaterial({ color: m, roughness: .8 });
-    const than = new THREE.InstancedMesh(new THREE.BoxGeometry(.26, .2, .36), MS('#f2ede0'), N), dau = new THREE.InstancedMesh(new THREE.BoxGeometry(.15, .16, .15), MS('#f2ede0'), N), mo = new THREE.InstancedMesh(new THREE.BoxGeometry(.07, .04, .11), MS('#e8901c'), N);
-    for (const m of [than, dau, mo]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); }
+    // 🦆 dáng vịt gộp từ khối cơ bản (màu theo đỉnh) → 4 InstancedMesh: thân (+đuôi, chân), cổ-đầu (gập khi mổ), 2 cánh (vỗ khi hoảng)
+    const gop = (ds) => { let P = [], Nn = [], C = []; for (const [g, mau, f] of ds) { f?.(g); const q = g.index ? g.toNonIndexed() : g; q.computeVertexNormals(); const c = new THREE.Color(mau), n = q.attributes.position.count; P.push(...q.attributes.position.array); Nn.push(...q.attributes.normal.array); for (let k = 0; k < n; k++) C.push(c.r, c.g, c.b); }
+      const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return G; };
+    const S = (r, w = 10, h = 8) => new THREE.SphereGeometry(r, w, h), T = '#f6f2e6', CAM = '#f09a2a';
+    const gThan = gop([[S(.15), T, (g) => g.scale(1, .78, 1.35).translate(0, .2, 0)], [new THREE.ConeGeometry(.09, .16, 8), T, (g) => g.rotateX(-2.2).translate(0, .25, -.2)],
+      [new THREE.CylinderGeometry(.014, .014, .1, 5), CAM, (g) => g.translate(-.055, .06, .02)], [new THREE.CylinderGeometry(.014, .014, .1, 5), CAM, (g) => g.translate(.055, .06, .02)],
+      [new THREE.BoxGeometry(.07, .012, .08), CAM, (g) => g.translate(-.055, .008, .045)], [new THREE.BoxGeometry(.07, .012, .08), CAM, (g) => g.translate(.055, .008, .045)]]);
+    const gCo = gop([[new THREE.CylinderGeometry(.038, .05, .17, 7), T, (g) => g.rotateX(.35).translate(0, .08, .02)], [S(.075), T, (g) => g.scale(.9, .95, 1.1).translate(0, .19, .06)],
+      [new THREE.BoxGeometry(.075, .022, .1), CAM, (g) => g.translate(0, .175, .15)], [S(.014, 5, 4), '#1a1410', (g) => g.translate(-.055, .21, .09)], [S(.014, 5, 4), '#1a1410', (g) => g.translate(.055, .21, .09)]]);
+    const gCanh = (b) => gop([[S(.1), '#e6e0d0', (g) => g.scale(.22, .55, 1.15).translate(b * .02, -.035, -.02)]]);
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85 });
+    const than = new THREE.InstancedMesh(gThan, mat, N), dau = new THREE.InstancedMesh(gCo, mat, N), mo = new THREE.InstancedMesh(gCanh(-1), mat, N), canhP = new THREE.InstancedMesh(gCanh(1), mat, N);
+    const mauLong = ['#ffffff', '#ffffff', '#ffffff', '#c8a070', '#9a7048', '#ffffff', '#e0c898'];   // vài con lông nâu xen trắng
+    for (let i = 0; i < N; i++) { const c = new THREE.Color(mauLong[(i * 5 + 3) % mauLong.length]); than.setColorAt(i, c); dau.setColorAt(i, c.clone().lerp(new THREE.Color('#fff'), .3)); mo.setColorAt(i, c); canhP.setColorAt(i, c); }
+    for (const m of [than, dau, mo, canhP]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.castShadow = true; m.frustumCulled = false; scene.add(m); }
     const r = (() => { let x = 7; return () => (x = (x * 16807) % 2147483647) / 2147483647; })(), ds = [];
-    for (let i = 0; i < N; i++) ds.push({ x: V.sinh[0] + r() * (V.sinh[2] - V.sinh[0]), z: V.sinh[1] + r() * (V.sinh[3] - V.sinh[1]), h: r() * 6.28, vao: false, so: 0, lac: r() * 9 });
-    vit = { ds, than, dau, mo, t: auto ? 40 : V.giay, vao: 0, V, o: new THREE.Object3D(), xong: false };
+    for (let i = 0; i < N; i++) ds.push({ x: V.sinh[0] + r() * (V.sinh[2] - V.sinh[0]), z: V.sinh[1] + r() * (V.sinh[3] - V.sinh[1]), h: r() * 6.28, vao: false, so: 0, lac: r() * 9, buoc: r() * 6, mo: 0, moT: 1 + r() * 4, vo: 0, kho: 0 });
+    vit = { ds, than, dau, mo, canhP, t: auto ? 40 : V.giay, vao: 0, V, o: new THREE.Object3D(), xong: false };
     capNhat(); bao(`Lùa ${N} con vịt vào chuồng tre – ${Math.round(vit.t)} giây!`);
+  }
+  // 🦆 tiếng cạc cạc tự tổng hợp: sóng răng cưa qua lọc dải, giọng mũi tụt cao độ; bị đuổi thì kêu dồn dập, to hơn; nhỏ dần theo khoảng cách
+  let quacT = 1;
+  function quac(dt, hoang, ds) {
+    quacT -= dt; if (quacT > 0) return; quacT = hoang ? .12 + Math.random() * .35 : 1.6 + Math.random() * 3;
+    const ac = getAC(); if (!ac || ac.state !== 'running') return;
+    const p = P.root.position, v = ds[(Math.random() * ds.length) | 0], l = Math.hypot(v.x - p.x, v.z - p.z), to = (hoang ? .22 : .1) / (1 + l * .25), t0 = ac.currentTime, f0 = 520 + Math.random() * 160;
+    for (let k = 0; k < (hoang && Math.random() < .6 ? 2 : 1); k++) {
+      const t = t0 + k * .14, os = ac.createOscillator(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      os.type = 'sawtooth'; os.frequency.setValueAtTime(f0, t); os.frequency.exponentialRampToValueAtTime(f0 * .62, t + .11);
+      bp.type = 'bandpass'; bp.frequency.value = 1300; bp.Q.value = 3.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(to, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .12);
+      os.connect(bp).connect(g).connect(amOut()); os.start(t); os.stop(t + .13);
+    }
   }
   function chayVit(dt) {
     const { V, ds, o } = vit, [a, b, c, d] = V.vung, [e, f, g, h] = V.chuong, p = P.root.position, cuaZ = (f + h) / 2;
@@ -556,6 +582,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
         if (n) { vx += (sx / n - v.x) * .25; vz += (sz / n - v.z) * .25; }
         const ex = v.x - (g + .4), ez = v.z - cuaZ; if (Math.hypot(ex, ez) < 1.8 && v.x > g - .3) { vx = -1.3; vz = -ez * 1.2; v.h = Math.atan2(vx, vz); }
       }
+      for (const u of ds) { if (u === v || u.vao !== v.vao) continue; const ex = v.x - u.x, ez = v.z - u.z, l2 = ex * ex + ez * ez; if (l2 < .2 && l2 > 1e-6) { const l = Math.sqrt(l2), k = (.45 - l) / .45 * 2.2; vx += ex / l * k; vz += ez / l * k; } }   // giữ khoảng cách ~0,45 m, không chồng lên nhau
+      v.toc = Math.hypot(vx, vz);
       let nx = v.x + vx * dt, nz = v.z + vz * dt;
       if (v.vao) { if (!trongC(nx, nz, .2)) { v.h += Math.PI * .7; nx = v.x; nz = v.z; } }
       else {
@@ -567,11 +595,21 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       }
       v.x = nx; v.z = nz;
     }
+    let hoang = 0;
     ds.forEach((v, i) => {
-      o.position.set(v.x, .2, v.z); o.rotation.set(0, v.h, 0); o.updateMatrix(); vit.than.setMatrixAt(i, o.matrix);
-      o.translateZ(.17); o.translateY(.12); o.updateMatrix(); vit.dau.setMatrixAt(i, o.matrix); o.translateZ(.11); o.translateY(-.03); o.updateMatrix(); vit.mo.setMatrixAt(i, o.matrix);
+      const di = Math.min(1, (v.toc || 0) / 1.2); v.buoc += dt * (4 + (v.toc || 0) * 7); if (v.so > 0) hoang++;
+      v.moT -= dt; if (v.moT < 0) { v.moT = 1.5 + Math.random() * 4; if (v.so <= 0) v.mo = .9; } v.mo = Math.max(0, v.mo - dt);   // thỉnh thoảng cúi mổ đất khi không bị đuổi
+      v.vo = v.so > 0 ? Math.min(1, v.vo + dt * 6) : Math.max(0, v.vo - dt * 3);   // vỗ cánh khi hoảng
+      v.kho = v.vao && (v.toc || 0) < .5 ? Math.min(1, v.kho + dt * 1.5) : Math.max(0, v.kho - dt * 3);   // vào chuồng đứng yên → ngồi xuống
+      const lac = Math.sin(v.buoc) * (.05 + di * .18), nhun = Math.abs(Math.sin(v.buoc)) * .025 * di;
+      o.position.set(v.x, nhun - v.kho * .07, v.z); o.rotation.set(0, v.h, 0); o.rotateZ(lac); o.rotateX(-di * .12); o.updateMatrix(); vit.than.setMatrixAt(i, o.matrix);
+      const ga = Math.sin(v.buoc * 3.2) * .9 * v.vo + .15 * v.vo;
+      o.translateY(.25); o.translateX(-.13); o.rotateZ(-ga); o.updateMatrix(); vit.mo.setMatrixAt(i, o.matrix); o.rotateZ(ga); o.translateX(.26); o.rotateZ(ga); o.updateMatrix(); vit.canhP.setMatrixAt(i, o.matrix); o.rotateZ(-ga); o.translateX(-.13); o.translateY(-.25);
+      const cui = v.mo > 0 ? Math.sin(v.mo / .9 * Math.PI) * (1.9 + Math.sin(v.mo * 30) * .15) : 0;
+      o.translateY(.26); o.translateZ(.14); o.rotateX(cui + di * .25); o.updateMatrix(); vit.dau.setMatrixAt(i, o.matrix);
     });
-    for (const m of [vit.than, vit.dau, vit.mo]) m.instanceMatrix.needsUpdate = true;
+    quac(dt, hoang, ds);
+    for (const m of [vit.than, vit.dau, vit.mo, vit.canhP]) m.instanceMatrix.needsUpdate = true;
     // chỗ nên đứng: sau con vịt xa cửa chuồng nhất; nếu đang đứng phía chuồng thì đi vòng sang bên
     const ngoai = ds.filter((v) => !v.vao);
     if (ngoai.length && !vit.xong) {
