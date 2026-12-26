@@ -1,7 +1,7 @@
-/* Lưu game (tạm, localStorage 'tx_luu'): { co: {cờ:1}, qm, tt: {tên: số}, pho: [điểm đã xong], viec, tui: {đồ: số} }.
+/* Lưu game (tạm, localStorage 'xk_luu'): { co: {cờ:1}, qm, tt: {tên: số}, pho: [điểm đã xong], viec, tui: {đồ: số} }.
    Trận / cảnh / đường mở từ bản đồ phố mang ?ve=pho&diem=<id>: xong thì gọi xongDiem() và hiện nút "Về phố". */
-export function docLuu() { try { return JSON.parse(localStorage.getItem('tx_luu')) || {}; } catch { return {}; } }
-export function ghiLuu(L) { try { localStorage.setItem('tx_luu', JSON.stringify(L)); } catch { /* không lưu được */ } }
+export function docLuu() { try { return JSON.parse(localStorage.getItem('xk_luu')) || {}; } catch { return {}; } }
+export function ghiLuu(L) { try { localStorage.setItem('xk_luu', JSON.stringify(L)); } catch { /* không lưu được */ } }
 const Q = new URLSearchParams(globalThis.location?.search || '');
 export const tuPho = Q.get('ve') === 'pho' ? Q.get('diem') : null;
 export function xongDiem(id = tuPho) { if (!id) return; const L = docLuu(); L.pho ??= []; if (!L.pho.includes(id)) L.pho.push(id); if (Q.get('buoi')) troiBuoi(L, +Q.get('buoi'), id); ghiLuu(L); }
@@ -22,22 +22,22 @@ export function hienDongHo(cha) {   // ô đồng hồ góc trên (bản đồ, 
 }
 
 /* ---------- căn cứ (lửa trại, khu trọ): lưu / tải bản lưu, hồi sức, đổi chiêu ---------- */
-/* ---------- 3 ô lưu: localStorage 'tx_o1..3' = { tay: { t, L, noi } (lưu tay ở căn cứ), tu: { t, L } (cất khi đổi sang ô khác) }; 'tx_o' = ô đang chơi.
-   'tx_luu' luôn là bản đang chơi của ô hiện tại (game tự ghi liên tục). ---------- */
+/* ---------- 3 ô lưu: localStorage 'xk_o1..3' = { tay: { t, L, noi } (lưu tay ở căn cứ), tu: { t, L } (cất khi đổi sang ô khác) }; 'xk_o' = ô đang chơi.
+   'xk_luu' luôn là bản đang chơi của ô hiện tại (game tự ghi liên tục). ---------- */
 export const O_SO = 3;
 const ls = globalThis.localStorage;
-export const oDang = () => Math.min(O_SO, Math.max(1, +(ls?.getItem('tx_o') || 1)));
-export function docO(i) { try { return JSON.parse(ls.getItem('tx_o' + i)) || null; } catch { return null; } }
-function ghiO(i, v) { try { ls.setItem('tx_o' + i, JSON.stringify(v)); } catch { /* đầy bộ nhớ */ } }
-try { if (ls && !ls.getItem('tx_o1') && ls.getItem('tx_luu_ban')) ghiO(1, { tay: JSON.parse(ls.getItem('tx_luu_ban')) }); } catch { /* bản lưu cũ hỏng */ }   // bản lưu 1 ô cũ → ô 1
+export const oDang = () => Math.min(O_SO, Math.max(1, +(ls?.getItem('xk_o') || 1)));
+export function docO(i) { try { return JSON.parse(ls.getItem('xk_o' + i)) || null; } catch { return null; } }
+function ghiO(i, v) { try { ls.setItem('xk_o' + i, JSON.stringify(v)); } catch { /* đầy bộ nhớ */ } }
+try { if (ls && !ls.getItem('xk_o1') && ls.getItem('xk_luu_ban')) ghiO(1, { tay: JSON.parse(ls.getItem('xk_luu_ban')) }); } catch { /* bản lưu cũ hỏng */ }   // bản lưu 1 ô cũ → ô 1
 export function luuBan(noi = '') { const o = docO(oDang()) || {}; o.tay = { t: Date.now(), L: docLuu(), noi }; ghiO(oDang(), o); }
 export function docBan() { return docO(oDang())?.tay || null; }
 export function chonO(i) {   // đổi sang ô i: cất bản đang chơi vào ô cũ, nạp bản mới nhất của ô i (trống thì chơi mới)
   const cu = oDang(); if (i !== cu) { const o = docO(cu) || {}; o.tu = { t: Date.now(), L: docLuu() }; ghiO(cu, o); }
-  ls.setItem('tx_o', i); const n = docO(i); if (i === cu) return docLuu();
+  ls.setItem('xk_o', i); const n = docO(i); if (i === cu) return docLuu();
   const L = n?.tu && (!n.tay || n.tu.t >= n.tay.t) ? n.tu.L : n?.tay?.L || {}; ghiLuu(L); return L;
 }
-export function xoaO(i) { ls.removeItem('tx_o' + i); if (i === oDang()) ghiLuu({}); }
+export function xoaO(i) { ls.removeItem('xk_o' + i); if (i === oDang()) ghiLuu({}); }
 const VUNG = { 'khu-tro': 'Phố khu trọ', 'ben-do': 'Làng Bến Đò', 'ban-may': 'Bản Mây', 'bai-gio': 'Bãi Gió', 'pho-dem': 'Phố đêm' };
 export function tomTat(i) {   // tóm tắt một ô cho menu
   const o = docO(i), dang = i === oDang(), L = dang ? docLuu() : (o?.tu && (!o.tay || o.tu.t >= o.tay.t) ? o.tu.L : o?.tay?.L);
@@ -62,7 +62,7 @@ export function nutVePho(panel, xong = true, { ngay = false, giay = 3 } = {}) {
   if (tuDong) { let n = giay; b.textContent = `${ve} ▶ (${n})`; const t = setInterval(() => { if (--n <= 0) { clearInterval(t); di(); } else b.textContent = `${ve} ▶ (${n})`; }, 1000); }
 }
 
-/* ---------- túi đồ: tx_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */
+/* ---------- túi đồ: xk_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */
 export const DO = {
   xoi: { ten: 'Xôi Bà Sáu', icon: '🍙', mo: 'Bà Sáu dúi cho. Ăn trong trận (phím H / nút ăn, ăn bánh mì trước): chia cả đoàn, mỗi người hồi 25% máu.' },
   can_xang: { ten: 'Can xăng', icon: '⛽', mo: 'Ông Bảy buộc lên xe ba gác của Hùng. Hết xăng giữa đường thì đổ.' },

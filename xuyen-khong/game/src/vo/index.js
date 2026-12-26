@@ -19,7 +19,7 @@ export const VO = { 'dam-thang': damThang, 'da-tong': daTong, 'do-don': doDon,
 // "Thử trong trận" ở xưởng mở trận với ?vo=thu: chiêu đang làm dở (lưu ở máy) thay bản trong file
 try {
   if (/[?&]vo=thu/.test(location.search)) {
-    Object.assign(VO, JSON.parse(localStorage.getItem('tx_vo') || '{}'));
-    for (const [m, k] of Object.entries(JSON.parse(localStorage.getItem('tx_vo_gan') || '{}'))) if (MOVES[m]) MOVES[m].vo = k; else { VO_THE[m] = k; if (m === 'down') VO_THE.out = k; }
+    Object.assign(VO, JSON.parse(localStorage.getItem('xk_vo') || '{}'));
+    for (const [m, k] of Object.entries(JSON.parse(localStorage.getItem('xk_vo_gan') || '{}'))) if (MOVES[m]) MOVES[m].vo = k; else { VO_THE[m] = k; if (m === 'down') VO_THE.out = k; }
   }
 } catch { /* không có localStorage */ }

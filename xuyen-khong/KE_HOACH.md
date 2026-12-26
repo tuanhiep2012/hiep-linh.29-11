@@ -1,4 +1,4 @@
-# Bá Vương Thời Xưa – Kế hoạch dự án
+# Bá Vương Xuyên Không – Kế hoạch dự án
 
 > Phong xuyên không về thời xưa – đánh trận
 
@@ -16,6 +16,11 @@
 - [x] Ý tưởng một câu, bối cảnh, thời lượng, giọng văn.
 - [x] Cốt truyện theo phần / chặng (`KICH_BAN.md`), danh sách nhân vật, trùm mỗi chặng.
 - [ ] **Người dùng duyệt.**
+
+## GĐ 0b – Thoại mở đầu + Chặng 1, bản chơi thử sớm *(người dùng chọn)*
+- [ ] Thoại đầy đủ mở đầu + Chặng 1 (`thiet-ke/THOAI.md`).
+- [ ] Bản thử: bơi cứu bé Nam · trận bến đò (vũ khí) · giữ bến Vạn Kiếp (chỉ huy 1 toán).
+- [ ] **Người dùng chơi thử** → rồi mới viết chặng 2–4.
 
 ## GĐ 1 – Thiết kế (tài liệu, chưa code)
 - [ ] GDD (`thiet-ke/GDD.md`): điều khiển, chỉ số, đánh nhau, hệ thống riêng của game này.

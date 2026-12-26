@@ -1,4 +1,4 @@
-# Kịch bản thoại – Bá Vương Thời Xưa
+# Kịch bản thoại – Bá Vương Xuyên Không
 
 ## Quy ước
 | Mục | Quy ước |

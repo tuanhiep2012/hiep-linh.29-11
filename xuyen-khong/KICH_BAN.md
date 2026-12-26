@@ -1,6 +1,6 @@
 # BÁ VƯƠNG THỜI XƯA – Kịch bản chi tiết
 
-> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 2, chờ duyệt** (mở đầu và đoạn kết theo ý người dùng: chuyến thực địa ở bãi cọc, 30 phút bất tỉnh).
+> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 3, chờ duyệt.** Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
 
 ## 0. Tổng quan
 
@@ -37,11 +37,13 @@
 |---|---|---|---|---|
 | **Phong** | 19 | Sắp lên năm hai Bách Khoa, ngành Cơ khí động lực. Ít nói, lì, hài khô | Người chơi điều khiển | – |
 | **Đá** | 19 | Thợ rèn Vạn Kiếp, to khoẻ, ồn ào, **giống hệt Khải**. Phong cứ gọi nhầm | Búa lớn · toán khiên | **Song Sơn**: cùng húc đổ cả hàng |
-| **Lụa** | 18 | Cô lái đò, bắn nỏ giỏi, nói thẳng, không sợ quan. Chị của Cò | Nỏ · toán nỏ | **Mưa Tên**: Phong ghim địch, Lụa gọi một loạt nỏ |
+| **Lụa** | 18 | Cô lái đò, bắn nỏ giỏi, nói thẳng, không sợ quan. Chị của Cò. **Giống hệt Mai**, cũng hay hỏi vặn, cũng nhớ dai: Mai giữ ảnh, Lụa giữ lịch con nước | Nỏ · toán nỏ | **Mưa Tên**: Phong ghim địch, Lụa gọi một loạt nỏ |
 | **Cò** | 10 → 13 | Em Lụa, đứa bé Phong kéo lên bờ năm 1285; **giống hệt đứa bé ở bãi cọc ngày nay** | Không đánh; đưa tin, thổi tù và | – |
-| **Mực** | 20 | Học trò thi hỏng, nhát gan, chép mọi thứ Phong nói | Không đánh giỏi; đọc thế trận, báo phục kích | **Kế Trong Sổ**: lộ điểm yếu, 3 đòn kế tiếp chí mạng |
+| **Mực** | 20 | Học trò thi hỏng, nhát gan, ham ăn, chép mọi thứ Phong nói. **Giống hệt Tùng**, cũng đọc kỹ từng chữ trước khi điểm chỉ | Không đánh giỏi; đọc thế trận, báo phục kích | **Kế Trong Sổ**: lộ điểm yếu, 3 đòn kế tiếp chí mạng |
 | **A Sáng** | 22 | Thợ săn người Tày, chạy từ Lạng Sơn về báo tin | Dao, bẫy · toán mai phục | **Sập Bẫy**: Phong nhử, A Sáng giật lưới |
 | **Trần Quốc Toản** | 18 | Hoài Văn hầu. Nóng, thẳng, cười to, ghét bị coi là trẻ con | Giáo ngựa · toán kỵ | **Phá Cường Địch**: hai ngựa xuyên trận |
+
+**Ba người giống hệt bạn cũ.** Phong gọi nhầm tên suốt chặng 1, rồi tự bỏ dần. Từ chặng 2, Phong chỉ gọi nhầm vào lúc nguy hiểm. Đến lúc quý họ vì chính họ thì Phong không gọi nhầm nữa, và đó là một nấc trong mạch truyện. Không ai giải thích vì sao họ giống nhau.
 
 ### Bạn bè ngày nay (mở đầu và đoạn kết)
 | Tên | Ở đây làm gì |
@@ -49,7 +51,8 @@
 | **Khải "Phù Sa"** | Cùng khoá, vẫn giữ bảng đếm. Người nhảy xuống kéo Phong lên |
 | **Tùng "Béo"** | Cùng khoá, nhận Quỹ học bổng V. Ham ăn, đọc kỹ mọi tờ giấy, kể cả nội quy bãi cọc |
 | **Mai** | Đàn chị, sắp lên năm tư, đi chụp ảnh tư liệu cho trường |
-| **Thầy Lâm** *(mới)* | Dẫn đoàn, giảng về bãi cọc. Hiền, nói say sưa. Gọi cấp cứu |
+| **Thầy Lâm** *(mới)* | Dẫn đoàn, giảng về bãi cọc. Hiền, nói say sưa. Giao bài thu hoạch. Gọi cấp cứu |
+| **Bà Tư hàng nước** *(mới)* | Người địa phương, bán nước chè trên đê bốn mươi năm. Người giải thích "con nước". Bà hàng nước năm 1288 (6.5) giống hệt bà |
 | **Bé Nam** *(mới)* | Mười tuổi, trẻ trong xóm, trượt chân khi gỡ diều mắc trên cọc |
 
 ### Người có thật, xuất hiện như khách
@@ -71,8 +74,11 @@ Quân Nguyên không phải một khối ác: có lính bị bắt đi, nhớ nh
 ## 2. MỞ ĐẦU – "Bãi cọc"
 
 ### Cảnh 1.1 – Chuyến thực địa *(ngày nay, cửa sông Bạch Đằng, chiều hè)*
-*(Một năm sau Xuyên Hè. Kỳ học hè trước năm hai, trường tổ chức một buổi học về thăm địa danh lịch sử. Xe khách dừng trên đê. Dưới kia là bãi cọc: nước đang lên, những đầu cọc đen lô nhô sát mép sóng. Gió mạnh, có đứa trẻ thả diều.)*
+*(Một năm sau Xuyên Hè. Kỳ học hè trước năm hai, trường tổ chức một buổi học về thăm địa danh lịch sử. Xe khách dừng trên đê. Dưới kia là bãi cọc: nước đang lên, những đầu cọc đen lô nhô sát mép sóng. Gió mạnh. Một thằng bé thả con diều đỏ hình cá chép. Trên đê có quán nước của bà Tư, che ô bạc màu.)*
 > **Thầy Lâm:** Các em nhìn xuống đây. Cọc này đóng năm 1288. Hơn bảy trăm năm rồi mà lõi gỗ vẫn còn cứng.
+> **Thầy Lâm:** Về nhà mỗi em nộp một bài thu hoạch. Đề: *"Nếu em sống ở năm 1288."* Ít nhất ba trang.
+> **Khải:** Ba trang. Em sống năm 1288 thì em đi đánh giặc, hết.
+> **Phong:** Thế là một dòng.
 > **Tùng** *(đọc bảng nội quy)*: "Không trèo lên cọc. Không ăn uống trong khu di tích." *(nhìn ổ bánh mì trên tay)* …Biển này mới dán à?
 > **Khải:** Mày đọc biển làm gì, năm nào cũng chỉ có thế.
 > **Tùng:** Hè năm ngoái tao đọc kỹ một tờ giấy, thế là đi luôn cả mùa hè. Từ đó tao đọc hết.
@@ -88,14 +94,32 @@ Quân Nguyên không phải một khối ác: có lính bị bắt đi, nhớ nh
 > **Khải:** Hè này không có Cả Hổ, không có Đất Vàng. Bảng đếm để trống từ đầu hè. Chán chết.
 > **Mai:** Hè này đi học, các bạn ạ. Học.
 > **Phong:** Yên thế này cũng được.
+> **Tùng:** Tối về kịp không? Tao hẹn cô Hạnh rồi, tối nay cả bọn ăn ở quán. Tao bao.
+> **Khải:** Mày bao thật à? Ghi lại đi Mai, có nhân chứng.
+> **Mai** *(đã giơ máy lên, nhưng lại chụp con diều cá chép trên trời)*: Đẹp. Tấm này tên "Diều đỏ trên bãi cọc".
 
 ⟨Người chơi chọn một câu, đổi nhẹ lời đáp:⟩
 - **"Hè năm ngoái đánh đúng người."** → **Khải:** "Câu đấy cũ rồi. Hè này nghĩ câu khác đi."
 - **"Nhớ mọi người bốn vùng."** → **Mai:** "Cuối hè mình về thăm nhé. Lần này không ai phải mất tích."
 
 ### Cảnh 1.2 – Con nước *(người chơi tập đi lại, nói chuyện)*
-*(Đi dọc bãi cọc, bấm vào ba chỗ: bảng thuyết minh, mô hình thuyền, một cây cọc.)*
-> **Thầy Lâm:** Mấu chốt là con nước. Nước lên thì cọc chìm, thuyền giặc đi qua không biết. Nước rút thì hết đường về. Ngô Quyền làm một lần năm 938, đến…
+*(Đi dọc đê và bãi cọc, bấm vào năm chỗ: quán bà Tư, bảng thuyết minh, bia đá, mô hình thuyền, một cây cọc. Đi chỗ nào trước cũng được.)*
+
+**Quán bà Tư** *(cả nhóm ghé mua nước)*
+> **Bà Tư:** Bốn cốc chè, mười nghìn một cốc. Uống xong thì đứng trên này xem thôi, đừng xuống nhé. Chiều nay con nước lớn.
+> **Tùng:** Con nước là gì hả bà?
+> **Bà Tư:** Là nước lên nước xuống ấy. Nước dâng là con nước lớn, nước rút là con nước ròng. Ngày hai lần, giờ mỗi hôm một khác.
+> **Bà Tư:** Người đi sông phải thuộc con nước như thuộc đường về nhà. Không thuộc thì sông nó dạy cho.
+> **Khải:** Bà xem bằng gì ạ? Điện thoại à?
+> **Bà Tư** *(chỉ vạch rêu trên chân cọc gần bờ)*: Xem bằng cái này. Nước chạm vạch rêu thì đang lên. Hở vạch rêu thì đang rút. Bốn mươi năm bà chưa sai lần nào.
+> **Mai:** Thế giờ đang lên hay rút ạ?
+> **Bà Tư:** Đang lên. Nhanh lắm. Trẻ con trong xóm bà dặn mãi rồi mà vẫn ra đấy thả diều.
+
+**Bia đá** *(cạnh bảng thuyết minh)*
+> **Thầy Lâm:** Bia này dựng mới, chép theo sử cũ. Sau trận, giặc thua, có một viên thiên hộ được tha về, đi thì thề không quay lại. Tên chép bằng chữ Hán, phiên âm ra là… *(nheo mắt)* …chữ mòn mất rồi.
+> **Tùng:** Đánh xong còn tha à?
+> **Thầy Lâm:** Ông cha mình đánh để giặc về, có phải đánh để giết hết đâu.
+> **Thầy Lâm:** Bà Tư nói đúng rồi đấy, mấu chốt là con nước. Nước lên thì cọc chìm, thuyền giặc đi qua không biết. Nước rút thì hết đường về. Ngô Quyền làm một lần năm 938, đến…
 > **Khải** *(thì thầm)*: Mày nghe không đấy?
 > **Phong:** Có. Cọc. Nước.
 > **Khải:** Thi cuối kỳ mà viết thế thì đẹp.
@@ -105,7 +129,8 @@ Quân Nguyên không phải một khối ác: có lính bị bắt đi, nhớ nh
 ### Cảnh 1.3 – Tiếng kêu cứu 🎬
 > **Giọng trẻ con** *(xa, đứt quãng)*: Cứu… cứu với!
 
-*(Giữa bãi cọc, con diều mắc trên đầu cọc. Bé Nam đang chới với, nước xoáy quanh các thân gỗ.)*
+*(Con diều cá chép đỏ mắc trên đầu một cây cọc giữa bãi. Bé Nam lội ra gỡ, con nước lớn dâng tới, thằng bé hụt chân. Nước xoáy quanh các thân gỗ.)*
+> **Bà Tư** *(đứng bật dậy, cốc chè đổ)*: Thằng Nam! Con nước đang lên!
 > **Tùng:** Có người! Chỗ kia kìa!
 > **Mai:** Phong, khoan, nước đang…
 
@@ -153,7 +178,7 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 ## 3. CHẶNG 1 – VẠN KIẾP (đầu 1285)
 *Bài học chỉ huy: một toán, hai lệnh (Theo ta, Giữ chỗ).*
 
-- **3.1 – Làng bến.** Đi bộ trong làng: lò rèn, chợ, đình, bãi tập. Phong xin về nhà bằng cách nhảy sông ba lần. Gặp **Đá**; Phong tưởng là Khải và ôm chầm lấy. Gặp **Mực**, người tin Phong từ trên trời xuống.
+- **3.1 – Làng bến.** Đi bộ trong làng: lò rèn, chợ, đình, bãi tập. Phong xin về nhà bằng cách nhảy sông ba lần. Gặp **Đá**; Phong tưởng là Khải và ôm chầm lấy. Gặp **Mực**; Phong gọi "Tùng!", Mực giật mình đánh rơi bánh đúc. Lúc này Phong mới nhìn kỹ Lụa và đứng im: chị của Cò giống hệt Mai. Cò thả một con diều đỏ hình cá chép trên bãi.
 - **3.2 – Tiền đồng đầu tiên.** Tờ 200 nghìn vô dụng. Phong kéo bễ, vác thóc, đưa đò để có tiền. Mua ngọn giáo đầu tiên ở lò của Đá; Đá không bớt một đồng.
 - **3.3 – Bãi tập.** Bị Yết Kiêu và Dã Tượng bắt vì tội khả nghi. Phạm Ngũ Lão thử sức Phong (tay đôi, thua vẫn đi tiếp). Phong được giao một toán mười hai dân binh, phần lớn là người chưa từng đánh ai.
 - **3.4 – A Sáng.** Người chạy từ Lạng Sơn về, bị nghi là gian tế. Phong đi cùng A Sáng kiểm tra lời khai: **trận đường rừng**, thử bẫy và mai phục.
@@ -161,6 +186,8 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 - **3.6 – Trận lớn: Giữ bến Vạn Kiếp.** Quân ta chủ động rút. Nhiệm vụ của Phong là giữ bến đủ lâu cho dân xuống thuyền. **Lần đầu Bột Nhĩ xuất hiện**: đấu ngang tay, dừng khi thấy trẻ con phía sau Phong.
 - **3.7 – Trùm: Thiết Lặc.** Đánh trên cầu phao đang cháy. Hạ được trùm nhưng làng mất. Lưu Quỳ đã chỉ đường tắt cho giặc.
 - **Rời vùng.** Đoàn thuyền xuôi trong đêm. Lụa ngoái nhìn bến cũ, không khóc. Phong lần đầu tự gọi mười hai người kia là "người của mình"; còn chín.
+
+⏱️ **Cảnh chen 1 – 3 phút** *(bãi cọc ngày nay)*: Khải và Tùng lặn xuống gỡ được chân Phong, kéo lên bờ. Mai gào tên Phong. Phong ở thời Trần, đang nằm trên thuyền, nghe tiếng ai đó gọi tên mình rất xa, ngoảnh lại chỉ thấy sương.
 
 🚣 **Đường 1 – Xuôi sông về Thăng Long:** chèo thuyền ban đêm, tránh thuyền tuần, đón người dân trên bờ.
 
@@ -177,6 +204,8 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 - **4.6 – Trùm: Bột Nhĩ, lần hai.** Hai pha, trên bãi cát lúc nước lên. Thắng, nhưng Bột Nhĩ được cứu.
 - **4.7 – Cảnh lắng.** Tin về Trần Bình Trọng và câu ông trả lời giặc. Không ai trong đoàn nói gì. Mực gấp sổ, lần đầu không chép. Quốc Toản hỏi Phong: *"Ngươi biết trước, phải không?"* Người chơi chọn câu trả lời (ghi cờ).
 
+⏱️ **Cảnh chen 2 – 9 phút**: Phong còn thở nhưng gọi không tỉnh. Thầy Lâm gọi cấp cứu, giọng run. Bé Nam ngồi co trên đê, ôm con diều rách. Bà Tư lấy khăn lau mặt cho Phong: *"Con nước nó trả người về rồi. Nó sẽ trả cả hồn về."* Ở thời Trần, Phong nhìn con nước rút qua bãi Thiên Mạc và không hiểu vì sao lại nhớ câu này.
+
 🐎 **Đường 2 – Rút về Thiên Trường:** cưỡi ngựa, Quốc Toản dạy Phong. Ngựa không có phanh tay.
 
 ---
@@ -192,6 +221,8 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 - **5.6 – Cảnh lắng: đêm Như Nguyệt.** Quốc Toản bóp quả cam, kể chuyện Bình Than, cười mình. Hẹn khi hết giặc sẽ xem "Bách Khoa" là chốn nào.
 - **5.7 – Trận sông Như Nguyệt.** Truy kích trong mưa. Trùm: đội cận vệ giữ cầu phao cho Thoát Hoan chạy. Quốc Toản trúng tên, ngã xuống sông. Phong nhảy theo, đẩy được bạn tới tay Đá. Nước cuốn Phong đi.
 
+⏱️ **Cảnh chen 3 – 18 phút**: Phong ngừng thở. Khải ép tim, Tùng đếm to *"một, hai, ba…"*, Mai giữ đầu Phong. Mười giây dài nhất trong game. Phong ho ra nước, thở lại, nhưng vẫn không tỉnh. Tiếng đếm của Tùng chuyển thành tiếng trống trận.
+
 ⟨Tối màn. Tiếng sóng biển.⟩
 
 ---
@@ -199,18 +230,19 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 ## 6. CHẶNG 4 – VÂN ĐỒN & BẠCH ĐẰNG (cuối 1287 – 4/1288)
 *Bài học chỉ huy: bốn toán, thời điểm quyết định theo con nước.*
 
-- **6.1 – Ba năm.** Phong ngoi lên ở biển Vân Đồn, với mình mới một hơi thở. **Cò đã 13 tuổi**, **Lụa 21 tuổi** chỉ huy thuyền thật, Đá có con, sổ của Mực thành sách. Mọi người đã lập mộ gió cho Phong.
+- **6.1 – Ba năm.** Phong ngoi lên ở biển Vân Đồn, với mình mới một hơi thở. **Cò đã 13 tuổi**, vẫn giữ con diều cá chép đã vá ba lần, **Lụa 21 tuổi** chỉ huy thuyền thật, Đá có con, sổ của Mực thành sách. Mọi người đã lập mộ gió cho Phong.
 - **6.2 – Quốc Toản.** Phong hỏi. Lụa đưa Phong mảnh cờ. Cậu ấy được kéo lên bờ, sống thêm đủ để hỏi *"Phong đâu?"*. Phong không đổi được lịch sử, nhưng bạn mình đã không chết một mình dưới sông. *(Sử không thống nhất về nơi và cách ông mất; đây là phần hư cấu.)*
 - **6.3 – Phong đặt vũ khí xuống.** Phong không muốn đánh nữa, đi làm việc vặt ở bến cá. Cò tìm tới: em sắp ra trận. Phong cầm lại ngọn giáo, vì lý do khác.
 - **6.4 – Trận Vân Đồn.** Trần Khánh Dư đã thua một trận, đang chờ tội, đoán thuyền lương sẽ tới sau. Đánh đoàn thuyền của Trương Văn Hổ: đục, đốt, cướp lương.
-- **6.5 – Chuyến cọc.** Bà hàng nước chỉ lịch con nước. Đốn gỗ, kéo cọc, đóng trong đêm, làm theo giờ triều. Phong nhớ lời thầy Lâm về con nước, ngồi tính giờ nước rút. Bà hàng nước tính nhẩm nhanh hơn. Đóng xong cây cọc gần bờ nhất, cả đoàn khắc tên lên, khắc cả tên Quốc Toản; Mực khắc hộ Phong chữ **"ok"**.
+- **6.5 – Chuyến cọc.** Một bà hàng nước ven sông chỉ lịch con nước bằng vạch rêu trên chân cọc. Bà giống hệt bà Tư, và nói đúng câu ấy: *"Không thuộc thì sông nó dạy cho."* Đốn gỗ, kéo cọc, đóng trong đêm, làm theo giờ triều. Phong nhớ lời thầy Lâm về con nước, ngồi tính giờ nước rút. Bà hàng nước tính nhẩm nhanh hơn. Đóng xong cây cọc gần bờ nhất, cả đoàn khắc tên lên, khắc cả tên Quốc Toản; Mực khắc hộ Phong chữ **"ok"**.
 - **6.6 – Đêm trước Bạch Đằng.** Đức ông nhận ra Phong, thấy người này không già đi. Ông không hỏi. *"Bây giờ mới là lúc."*
+- ⏱️ **Cảnh chen 4 – 27 phút**: Xe cấp cứu vào tới đầu đê. Mai cầm tay Phong: *"Tối nay Tùng bao ở quán cô Hạnh đấy. Cậu không dậy là mất phần."* Phong ở thời Trần, đêm trước trận, chợt bật cười một mình. Lụa hỏi cười gì, Phong đáp: *"Có người hẹn tôi ăn tối."*
 - **6.7 – Trận lớn nhất: Bạch Đằng, 9/4/1288.** Bốn pha:
   1. Nhử: chèo thuyền nhẹ, giả thua, giữ địch đuổi theo.
   2. Chờ: Cò canh nước, người chơi chọn lúc thổi tù và. Sớm hay muộn đều đánh tiếp nhưng khó hơn.
   3. Nước rút: cọc nhô lên, bốn toán đổ ra, trận đông nhất game.
   4. Trùm: **Bột Nhĩ, lần cuối**, trên con thuyền mắc cọc đang nghiêng. Ô Mã Nhi bị quân ta bắt trong cắt cảnh.
-- **6.8 – Buông.** 🎬 Bột Nhĩ thua, chờ nhát cuối. Phong hạ giáo xuống. Thuyền vỡ, Cò rơi xuống nước giữa bãi cọc. Phong nhìn ngọn giáo, bỏ lại, và nhảy. Phong đẩy Cò vào tay Đá, rồi chân kẹt giữa hai thân cọc, **đúng như lần đầu**. Trước mắt là cây cọc có chữ "ok" còn mới nguyên.
+- **6.8 – Buông.** 🎬 Bột Nhĩ thua, chờ nhát cuối. Phong hạ giáo xuống: *"Về đi. Đừng quay lại."* Bột Nhĩ thề không quay lại. Thuyền vỡ, Cò rơi xuống nước giữa bãi cọc. Phong nhìn ngọn giáo, bỏ lại, và nhảy. Phong đẩy Cò vào tay Đá, rồi chân kẹt giữa hai thân cọc, **đúng như lần đầu**. Trước mắt là cây cọc có chữ "ok" còn mới nguyên.
 > **Đá:** Phong! PHONG!
 
 *(Tiếng Đá gọi chồng lên tiếng Khải gọi. Tối màn.)*
@@ -226,7 +258,9 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 > **Khải:** Đá nào? Tao Khải đây. Đập đầu à?
 > **Tùng:** Thằng bé không sao. Nó đang ăn bánh mì của tao kia kìa.
 > **Phong** *(nhìn quanh: con đê, xe khách, cột điện)*: Tao đi bao lâu rồi?
-> **Mai:** Đi đâu mà đi. Khải với Tùng lặn xuống gỡ chân cho cậu, kéo lên. Cậu thở nhưng gọi không tỉnh. *(giơ đồng hồ, tay vẫn run)* Ba mươi phút.
+> **Phong** *(nhìn Mai, nhìn Tùng)*: …Lụa. Mực.
+> **Tùng:** Mực gì? Nó đói à?
+> **Mai:** Đi đâu mà đi. Khải với Tùng lặn xuống gỡ chân cho cậu, kéo lên. Có lúc cậu ngừng thở, Khải phải ép tim. *(giơ đồng hồ, tay vẫn run)* Ba mươi phút.
 > **Phong:** …Ba mươi phút.
 > **Thầy Lâm:** Nằm yên, xe cấp cứu đang vào. Em làm cả đoàn hết hồn.
 
@@ -241,7 +275,15 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 > **Khải:** Bảy trăm năm trước mà ok. Mày vẫn chưa tỉnh.
 > **Mai** *(ngắm qua ống kính, bỗng im)*: …Mà giống thật.
 
+*(Bà Tư đứng sau lưng cả nhóm.)*
+> **Bà Tư:** Con nước ròng rồi đấy. Nó trả người về rồi.
+
 *(Tách. Mai chụp. Khi người chơi rê theo cây cọc, từng cái tên khắc bên cạnh hiện lên cùng một dòng "sau này" của Đá, Lụa, Cò, Mực, A Sáng, thay đổi theo cờ và Lòng dân. Dòng cuối là Quốc Toản.)*
+
+### Cảnh 7.2b – Bia đá
+*(Phong tới tấm bia hồi chiều, chạm vào chỗ chữ mòn.)*
+> **Thầy Lâm:** Em đọc được à?
+> **Phong:** Không. Nhưng em biết ông ấy giữ lời.
 
 ### Cảnh 7.3 – Bé Nam
 > **Nam:** Anh ơi, em cảm ơn anh. *(chìa con diều rách)* Em cho anh này.
@@ -257,9 +299,19 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 > **Mai:** Tấm lúc nãy đặt tên gì?
 > **Phong** *(nhìn bãi cọc xa dần qua cửa kính)*: "Con nước."
 
+### Cảnh 7.5 – Quán cô Hạnh *(tối cùng ngày)*
+*(Đèn vàng, mâm cơm dọn ra giữa sân trọ. Phong treo con diều cá chép rách lên vách quán.)*
+> **Cô Hạnh:** Nghe bảo hôm nay có đứa nhảy xuống sông cứu người. Lại thằng Phong chứ gì.
+> **Tùng:** Tối nay cháu bao ạ.
+> **Khải:** Có nhân chứng.
+> **Mai:** Có cả ảnh.
+> **Phong** *(nhìn ba người bạn rất lâu)*: Ăn đi. Tao đói ba năm rồi.
+> **Khải:** Ba mươi phút.
+> **Phong:** Ừ. Ba mươi phút.
+
 *— HẾT —*
 
-**Sau chữ HẾT:** bài thu hoạch chuyến thực địa của Phong, dài mười hai trang. Điểm chín. Lời phê của thầy Lâm: *"Rất sống động. Trừ một điểm vì bịa thêm nhân vật Đá."*
+**Sau chữ HẾT:** bài thu hoạch của Phong, đề *"Nếu em sống ở năm 1288"*, dài mười hai trang (đề yêu cầu ba trang). Điểm chín. Lời phê của thầy Lâm: *"Rất sống động. Trừ một điểm vì bịa thêm nhân vật Đá."*
 
 ---
 
@@ -306,12 +358,13 @@ Mang theo hai món cùng lúc, đổi nhanh trong trận. Đánh sống dao ho�
 
 ## 9. Sử và hư cấu
 - **Bám sử:** thứ tự các trận, các tướng, chủ trương bỏ trống kinh thành, trận thuyền lương, ngày 9/4/1288, việc Ngô Quyền dùng cọc năm 938.
+- **Bia thiên hộ được tha về** (1.2, 7.2b) là bia hư cấu trong game, không có ở di tích thật.
 - **Bãi cọc trong game:** dựng theo tinh thần các bãi cọc Bạch Đằng, không mô phỏng một di tích cụ thể.
-- **Hư cấu:** thầy Lâm, bé Nam, Phong, Đá, Lụa, Cò, Mực, A Sáng, Bột Nhĩ, Lưu Quỳ, Thiết Lặc và mọi việc họ làm.
+- **Hư cấu:** thầy Lâm, bà Tư, bé Nam, Phong, Đá, Lụa, Cò, Mực, A Sáng, Bột Nhĩ, Lưu Quỳ, Thiết Lặc và mọi việc họ làm.
 - **Còn tranh cãi:** nơi và cách Trần Quốc Toản mất; Ô Mã Nhi bị bắt hay chết tại trận (game chọn bị bắt).
 - **Cần tra thêm ở GĐ 1:** trang phục, vũ khí, thuyền, tiền đồng thời Trần; cách xưng hô.
 - Màn hình đầu game có dòng: "Truyện hư cấu trên nền lịch sử".
 
-## 10. Cần người dùng quyết
-1. Quốc Toản mất (như bản nháp) hay để ngỏ số phận.
-2. Tên game.
+## 10. Đã chốt thêm
+- Tên game: **Bá Vương Xuyên Không**. Quốc Toản mất như bản nháp.
+- Thứ tự làm: viết thoại đầy đủ cho mở đầu + Chặng 1 → làm bản chơi thử (bơi cứu bé Nam, trận bến đò, giữ bến Vạn Kiếp) → người dùng chơi → viết tiếp chặng 2–4.

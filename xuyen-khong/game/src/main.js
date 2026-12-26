@@ -1,4 +1,4 @@
-/* Bá Vương Thời Xưa – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
+/* Bá Vương Xuyên Không – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
 import { mucQ, datQ, dprQ, tuHa } from './do-hoa.js';
 import { getAC, amOut, nhac, dungNhac, chuong, nutAm, khiBam } from './am-thanh.js';
 import { nutVePho, tui, dungDo, docLuu, coChieu, ghiLuu as ghiLuu2, tuPho } from './luu.js';
@@ -399,7 +399,7 @@ function kick(P, heavy, thac = false) {
 function dodge(f, d) {
   if (f.role === 'player' && G.fighters.some((o) => o.doiThu && (o.state === 'atk' && o.atkPhase !== 'rec' || o.hucBao > 0 || o.state === 'charge') && o.dist(f) < 3.5)) G.hdSu('ne'); f.dodgeDir = d.clone ? d.clone() : d; f.set('dodge'); f.invul = .25; f.dodgeCd = .6; f.face = Math.atan2(d.x, d.z); }
 
-/* ---------- bánh mì trong túi (tx_luu.tui.banh_mi): phím H / nút 🥖 – đứng ăn 1 giây, hồi 40% máu ---------- */
+/* ---------- bánh mì trong túi (xk_luu.tui.banh_mi): phím H / nút 🥖 – đứng ăn 1 giây, hồi 40% máu ---------- */
 // xôi Bà Sáu (tui.xoi): cùng phím H khi hết bánh mì – chia cả đoàn (trừ bạn đang gục), mỗi người hồi 25%
 // băng gạc (tui.bang_gac, nhận ở trạm y tế): cả đoàn +40%, kéo dậy người đang gục – ưu tiên khi có bạn gục
 const monAn = () => (tui().bang_gac > 0 && G.mates.some((m) => m.guc) ? 'bang_gac' : tui().banh_mi > 0 ? 'banh_mi' : tui().xoi > 0 ? 'xoi' : tui().bang_gac > 0 ? 'bang_gac' : null);
@@ -593,7 +593,7 @@ function step(dt) {
   }
 }
 
-/* ---------- thùng hàng cần giữ (T.thung = { x, z, khoa, tru, giay, ten }): phút còn lại lưu ở tx_luu[khoa]; địch đang ra đòn sát thùng → trừ `tru` phút ---------- */
+/* ---------- thùng hàng cần giữ (T.thung = { x, z, khoa, tru, giay, ten }): phút còn lại lưu ở xk_luu[khoa]; địch đang ra đòn sát thùng → trừ `tru` phút ---------- */
 let thungT = 0, thungCd = 0, thungEl = null, thungCon;
 function thungTick(dt) {
   const H = T.thung; if (thungCon === undefined) thungCon = docLuu()[H.khoa] ?? null; if (thungCon === null) return;   // chưa nhận thùng (mở trận thẳng) thì thôi

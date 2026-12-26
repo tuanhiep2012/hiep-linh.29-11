@@ -1,11 +1,11 @@
-/* Mức đồ hoạ dùng chung (trận, bản đồ, cảnh, lái xe): 0 Thấp · 1 Vừa · 2 Cao, nhớ ở localStorage 'tx_q'.
+/* Mức đồ hoạ dùng chung (trận, bản đồ, cảnh, lái xe): 0 Thấp · 1 Vừa · 2 Cao, nhớ ở localStorage 'xk_q'.
    Điện thoại / máy cảm ứng mặc định Thấp. taoRenderer(canvas) tạo WebGLRenderer đúng mức; tuHa(renderer) theo dõi khung hình:
    dưới 28 khung/giây 3 giây liền thì hạ độ phân giải một nấc (đến 0,5), trên 50 khung lâu thì nâng lại dần (không quá mức đã chọn). */
 import * as THREE from 'three';
 import { DoKhung } from './hieu-nang.js';
 export const cam = () => matchMedia('(pointer:coarse)').matches || /[?&]touch/.test(location.search);
-export function mucQ() { const v = localStorage.getItem('tx_q'); return v === null ? (cam() ? 0 : 1) : Math.max(0, Math.min(2, +v)); }
-export function datQ(q) { localStorage.setItem('tx_q', q); }
+export function mucQ() { const v = localStorage.getItem('xk_q'); return v === null ? (cam() ? 0 : 1) : Math.max(0, Math.min(2, +v)); }
+export function datQ(q) { localStorage.setItem('xk_q', q); }
 export const dprQ = (q) => { const d = Math.min(devicePixelRatio || 1, 2); return [Math.min(d, 1) * .75, Math.min(d, 1.5), d][q]; };
 export function taoRenderer(canvas, opt = {}) {
   const q = mucQ(), r = new THREE.WebGLRenderer({ canvas, antialias: q > 0, powerPreference: 'high-performance', ...opt });

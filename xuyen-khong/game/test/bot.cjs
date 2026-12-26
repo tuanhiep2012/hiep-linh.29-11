@@ -11,10 +11,10 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   const port = srv.address().port, errs = [], t0 = Date.now();
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] });
   const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  if (process.env.CO) await pg.addInitScript((co) => { if (!sessionStorage.__co) { sessionStorage.__co = 1; localStorage.setItem('tx_luu', JSON.stringify({ co: Object.fromEntries(co.split(',').map((c) => [c, 1])), qm: 0, tt: {} })); } }, process.env.CO);   // CO=cờ1,cờ2: chạy trận với các cờ đã có
+  if (process.env.CO) await pg.addInitScript((co) => { if (!sessionStorage.__co) { sessionStorage.__co = 1; localStorage.setItem('xk_luu', JSON.stringify({ co: Object.fromEntries(co.split(',').map((c) => [c, 1])), qm: 0, tt: {} })); } }, process.env.CO);   // CO=cờ1,cờ2: chạy trận với các cờ đã có
   pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 3).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   await pg.goto(`http://localhost:${port}/index.html${tran ? '?tran=' + tran : ''}${process.env.GIO ? '&gio=' + process.env.GIO : ''}`); await pg.waitForTimeout(800);
-  if (process.env.THAT) { await pg.evaluate(() => { const L = JSON.parse(localStorage.getItem('tx_luu') || '{}'); L.tui = { banh_mi: 1, bang_gac: 1 }; localStorage.setItem('tx_luu', JSON.stringify(L)); }); await pg.reload(); await pg.waitForTimeout(800); }   // túi đồ bình thường
+  if (process.env.THAT) { await pg.evaluate(() => { const L = JSON.parse(localStorage.getItem('xk_luu') || '{}'); L.tui = { banh_mi: 1, bang_gac: 1 }; localStorage.setItem('xk_luu', JSON.stringify(L)); }); await pg.reload(); await pg.waitForTimeout(800); }   // túi đồ bình thường
   await pg.evaluate(() => { __xh.G.tuThoai = true; }); await pg.click('#go'); await pg.waitForTimeout(600);
   await pg.evaluate(() => __xh.skipIntro()); await pg.waitForTimeout(300);
   const snap = () => pg.evaluate(() => __xh.snap());
@@ -61,7 +61,7 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
       const g = await pg.evaluate(() => __xh.G.phong.state);
       if (g === 'grab') { await pg.evaluate(() => { __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); __xh.keys.down('KeyJ'); __xh.keys.up('KeyJ'); }); didThrow = true; }
     }
-    if (!process.env.THAT && (i === 120 || i === 400)) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++ && OUT) await pg.screenshot({ path: path.join(OUT, 'tx_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
+    if (!process.env.THAT && (i === 120 || i === 400)) { await pg.evaluate(() => __xh.fill()); await pg.evaluate(() => { __xh.keys.down('KeyU'); __xh.keys.up('KeyU'); }); await pg.waitForTimeout(120); if (!shot++ && OUT) await pg.screenshot({ path: path.join(OUT, 'xk_cut.png') }); await pg.waitForTimeout(600); didCut = true; }
     // đồng đội gục → Phong chạy tới giữ E kéo dậy (hoặc Vy kéo trước)
     // trận hướng dẫn: bot tự đấm/đá qua được bước đầu, rồi bỏ qua phần còn lại (đỡ/né cần người)
     if (i === 70 && s.hd && !await pg.evaluate(() => __xh.G.tran.huongDan.at(-1).xong)) { didHuongDan = await pg.evaluate(() => __xh.G.hd.buoc >= 1); await pg.evaluate(() => __xh.G.hdBo()); }
@@ -90,13 +90,13 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
         __xh.keys.down('KeyK'); __xh.keys.up('KeyK'); });
       await pg.waitForTimeout(1200);
     }
-    if (i === 90 && OUT) await pg.screenshot({ path: path.join(OUT, 'tx_fight.png') });
+    if (i === 90 && OUT) await pg.screenshot({ path: path.join(OUT, 'xk_fight.png') });
     await pg.waitForTimeout(70);
     if (verbose && i % 60 === 0) console.log(JSON.stringify(await snap()));
   }
   const s = await snap(); didProp = s.props.some((x) => x);
-  await pg.waitForTimeout(2500); if (OUT) await pg.screenshot({ path: path.join(OUT, 'tx_end.png') });
-  if (process.env.THAT) console.error('TUI', tran, await pg.evaluate(() => JSON.stringify([JSON.parse(localStorage.getItem('tx_luu') || '{}').tui, __xh.G.stats.anBanh || 0, __xh.G.stats.bang || 0])));
+  await pg.waitForTimeout(2500); if (OUT) await pg.screenshot({ path: path.join(OUT, 'xk_end.png') });
+  if (process.env.THAT) console.error('TUI', tran, await pg.evaluate(() => JSON.stringify([JSON.parse(localStorage.getItem('xk_luu') || '{}').tui, __xh.G.stats.anBanh || 0, __xh.G.stats.bang || 0])));
   if (process.env.THAT) console.error('DMG', tran, JSON.stringify(await pg.evaluate(() => __xh.G.__dmg)), await pg.evaluate(() => __xh.G.phong.maxhp));
   const F = await snap(), endShown = await pg.isVisible('#end');
   await b.close(); srv.close();

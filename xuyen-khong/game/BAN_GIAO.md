@@ -1,4 +1,4 @@
-# Bàn giao – mã game Bá Vương Thời Xưa
+# Bàn giao – mã game Bá Vương Xuyên Không
 
 ## Hiện có (GĐ 2): bản thử đánh nhau + chiêu đôi · khung AI đồng đội + trận chợ phiên (`?tran=cho-phien`) · trận hướng dẫn tỉ thí Khải (`?tran=ti-thi-khai`) · trận cứu Quân (`?tran=cuu-quan`) · cảnh 1.4 quán trà đá (`?canh=tra-da`) · đo FPS trong trận · cắt cảnh "Rời phố" · lái xe Đường 1
 Mở `index.html` qua máy chủ tĩnh (vd. `python3 -m http.server` trong thư mục `xuyen-he/game/`). Không cần cài gì; Three.js r187 nằm trong `lib/`.
@@ -50,7 +50,7 @@ Người nói `> **Tên:**` tự khớp nhân vật theo tên trong `chars-data.
 | `@cho <giây>` · `@chu <chữ>` · `@toi [giây]` · `@sang [giây]` | chờ, chữ lớn, tối / sáng màn |
 | `@bo <việc> [tham số]` | việc riêng của bộ cảnh: `hem_pho` có `tv tat\|quangcao\|tin`, `giay hien\|an` (giấy giải toả trên cột điện) |
 
-Lựa chọn (giống THOAI.md): dòng `▸ Chọn`, mỗi lựa chọn 1 dòng `- **"câu của Phong"** ⟨cờ: x⟩ QM +2 TT Khải +1`, dưới nó là thoại/lệnh của nhánh, kết bằng `▸ Hết`. Phong tự nói câu đã chọn; cờ/QM/TT lưu ở `localStorage['tx_luu'] = {co, qm, tt}` (`docLuu()` trong play.js); góc trái hiện "Quý mến vùng +2 · … · Ai đó sẽ nhớ điều này…". Bot chọn câu 1, `?chon=2` chọn câu 2 (`node test/canh.cjs <khoá> "" 2`). Bỏ qua cảnh = lấy lựa chọn 1.
+Lựa chọn (giống THOAI.md): dòng `▸ Chọn`, mỗi lựa chọn 1 dòng `- **"câu của Phong"** ⟨cờ: x⟩ QM +2 TT Khải +1`, dưới nó là thoại/lệnh của nhánh, kết bằng `▸ Hết`. Phong tự nói câu đã chọn; cờ/QM/TT lưu ở `localStorage['xk_luu'] = {co, qm, tt}` (`docLuu()` trong play.js); góc trái hiện "Quý mến vùng +2 · … · Ai đó sẽ nhớ điều này…". Bot chọn câu 1, `?chon=2` chọn câu 2 (`node test/canh.cjs <khoá> "" 2`). Bỏ qua cảnh = lấy lựa chọn 1.
 Hỏi chuyện lấy tin: viết `▸ Hỏi` thay `▸ Chọn` – Phong hỏi lần lượt được mọi câu (câu đã hỏi gạch khỏi danh sách); **câu cuối là câu chốt**, luôn có, chọn là thôi hỏi. Mọi câu đã hỏi đều ghi cờ / QM; bỏ qua cảnh thì ghi tất cả. Đang dùng: `ba-sau`.
 
 Nhân vật phụ chỉ có trong 1 cảnh (sinh viên, gã áo đen, giọng TV): khai trong file cảnh `phu: { id: { n, look? } }` – không có `look` thì chỉ là giọng. `@quay <ai> x,z` quay về một điểm. Tự động khi thoại: người nói gật nhẹ + đưa tay và quay đầu về người nghe, người trong bán kính 4.5 m quay đầu nhìn người nói; giọng không hình (TV) → mọi người nhìn thẳng. Màn dọc: fov tự mở để ngang ≥ 34°.
@@ -60,7 +60,7 @@ Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh
 ## Viết quãng đường (không sửa mã)
 Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `noi` (trò chuyện, id trong `noi`), `vat` (pano, xe chậm lại 6 giây), `cau` (sông + cầu + biển), `thung_sam` (`va`: chỗ vá), `tram` (quán, việc vặt, tiếp tế xăng), `co` (dây cờ). Lựa chọn: dòng `? câu Phong | Tên: câu đáp | TT +1`. Câu thêm cho bản thử đánh `[thử]` (không hiện trong game).
 
-**Đường 2 (`duong-2.js`) – loại mốc mới:** `day` (đẩy ba gác: giữ E khi Hùng rồ ga, thoai + thoai_xong) · `vuot` (xe vượt mặt bên trái: `xe`, tuỳ chọn `ai:[id…]` người lái) · `mua` (mưa + trời tối + phanh trơn; mái lán cách `lan` m, E tấp vào → `thoai_lan`; bỏ qua 200 m thì tự tạnh, xe −12) · `lo` (đường lở nửa phải dài `dai` m: phải xuống dắt sát vách trái, lệch quá `mep` (mặc định −0.2) là làm lại; `thoai_xong`) · `sau` (`theo: {id: {thoai, tt, dat}}` – trò chuyện theo người ngồi sau xe Phong) · `betong` (từ đây tới đích đường bê tông + bia V) · `ruong` (ruộng bậc thang bên phải, tan sương) · `vat` có `chu:[dòng…]` = pano tự vẽ chữ. Quãng: `canh:'nui'` (vách đá trái, cọc tiêu, thông, núi xa), `ngoi_sau:[id…]` (Q ở trạm xoay vòng người ngồi sau, người cũ về chỗ người mới – cả ghế lái ba gác), `noi.*.co` (chỉ nói khi có cờ), `noi.*.dat` (ghi cờ). Trạm: `viec`/`viec2` (minigame nhịp, `giua` thoại giữa), `sua_phanh`, `qm_can` + `du`/`thieu` + `tui_du`/`tui_thieu` + `sau`, `tui` (thêm túi đồ), `bien` (chữ biển). Hết quãng: cộng TT theo tên + cờ + túi đồ vào `tx_luu`.
+**Đường 2 (`duong-2.js`) – loại mốc mới:** `day` (đẩy ba gác: giữ E khi Hùng rồ ga, thoai + thoai_xong) · `vuot` (xe vượt mặt bên trái: `xe`, tuỳ chọn `ai:[id…]` người lái) · `mua` (mưa + trời tối + phanh trơn; mái lán cách `lan` m, E tấp vào → `thoai_lan`; bỏ qua 200 m thì tự tạnh, xe −12) · `lo` (đường lở nửa phải dài `dai` m: phải xuống dắt sát vách trái, lệch quá `mep` (mặc định −0.2) là làm lại; `thoai_xong`) · `sau` (`theo: {id: {thoai, tt, dat}}` – trò chuyện theo người ngồi sau xe Phong) · `betong` (từ đây tới đích đường bê tông + bia V) · `ruong` (ruộng bậc thang bên phải, tan sương) · `vat` có `chu:[dòng…]` = pano tự vẽ chữ. Quãng: `canh:'nui'` (vách đá trái, cọc tiêu, thông, núi xa), `ngoi_sau:[id…]` (Q ở trạm xoay vòng người ngồi sau, người cũ về chỗ người mới – cả ghế lái ba gác), `noi.*.co` (chỉ nói khi có cờ), `noi.*.dat` (ghi cờ). Trạm: `viec`/`viec2` (minigame nhịp, `giua` thoại giữa), `sua_phanh`, `qm_can` + `du`/`thieu` + `tui_du`/`tui_thieu` + `sau`, `tui` (thêm túi đồ), `bien` (chữ biển). Hết quãng: cộng TT theo tên + cờ + túi đồ vào `xk_luu`.
 
 ## Thêm đồng đội mới (khung AI chung, `src/dong-doi.js`)
 1. Thêm vào `HEROES` trong `data.js`: `st`, `look`, `lines`, `combo: { id, n, d }` và hồ sơ `ai`:
@@ -82,7 +82,7 @@ Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `
 **Người đi chợ** (`cho` trong file trận: `moi`, `cung`, `tong`, `duong`): phe `dan`, không mất máu; Phong đánh trúng → "ĐỪNG ĐÁNH DÂN!" và tính vào bảng cuối.
 
 ## Bot thử
-`npm run check` – soát dữ liệu mọi trận + bot đánh từng trận, in 1 dòng/trận. `node test/bot.cjs <khoá> <thư mục ảnh>` – chạy 1 trận có log và ảnh. Bot vào trận, bật bất tử, đánh hết 3 đợt, thử túm–ném, đá đổ bảng, chiêu đôi, Nộ; in trạng thái, ảnh `tx_fight.png`, `tx_cut.png`, `tx_end.png` và lỗi console.
+`npm run check` – soát dữ liệu mọi trận + bot đánh từng trận, in 1 dòng/trận. `node test/bot.cjs <khoá> <thư mục ảnh>` – chạy 1 trận có log và ảnh. Bot vào trận, bật bất tử, đánh hết 3 đợt, thử túm–ném, đá đổ bảng, chiêu đôi, Nộ; in trạng thái, ảnh `xk_fight.png`, `xk_cut.png`, `xk_end.png` và lỗi console.
 
 `node test/duong.cjs <khoá> <thư mục ảnh>` – bot lái hết quãng (tự bám đường, xử lý vá xe, trạm, minigame).
 
@@ -97,7 +97,7 @@ Nóng máy, mưa, đường lở; lưu game; hồi tưởng (lọc vàng), ảnh
 - `src/vo/rig.js`: `nangCap(rig)` tách rig painted thành 15 khớp (hông, ngực, đầu, vai/khuỷu/cổ tay ×2, đùi/gối/cổ chân ×2) mà không xê dịch lưới; `layTuThe(chiêu, t)` nội suy Catmull-Rom (kiểu nối: mượt / bật / thẳng / giữ), kẹp theo giới hạn khớp `TRUC`; `doiGio` co giãn chiêu theo wind/act/rec của đòn; `guong` đổi tay.
 - File chiêu `src/vo/chieu/<khoá>.js`: `{ ten, mon, giu?, moc:{vung,trung,het}, khung:[{ t, kieu?, p:{ khớp:[gập,xoay,nghiêng] độ, goc:[cao m, tiến m, ngả độ] } }] }`. Khớp bỏ trống = thế thủ `THE_THU`.
 - Gắn: `MOVES.p1.vo = 'dam-thang'` (+ `guong:'tay'`), tư thế không phải đòn: `VO_THE.block`. Đòn không có `vo` dùng tư thế cũ trong `fighter.js`.
-- `xuong.html` (+ `src/vo/xuong.js`): chọn khớp, thanh trượt, dòng thời gian, mốc, vệt đường đi nắm đấm/bàn chân, bao cát ở tầm 1,35 m. Lưu nháp ở localStorage `tx_vo_nhap`; "Thử trong trận" ghi `tx_vo` + `tx_vo_gan` rồi mở `index.html?vo=thu`. "Chép mã" xuất đúng định dạng file chiêu.
+- `xuong.html` (+ `src/vo/xuong.js`): chọn khớp, thanh trượt, dòng thời gian, mốc, vệt đường đi nắm đấm/bàn chân, bao cát ở tầm 1,35 m. Lưu nháp ở localStorage `xk_vo_nhap`; "Thử trong trận" ghi `xk_vo` + `xk_vo_gan` rồi mở `index.html?vo=thu`. "Chép mã" xuất đúng định dạng file chiêu.
 
 ## Hiệu năng: thử tải + gộp lưới
 - `src/render/gop.js`: `gopDa(rig.g, THREE)` gộp cả người thành 1–2 SkinnedMesh (ảnh chung ghép từ các ô 16×16, mỗi đỉnh bám nhóm cha, các Group làm xương) → ~2 lệnh vẽ/người, nhìn như cũ. **Đã dùng trong `Fighter`** (gọi sau `nangCap`). Không dùng cho Actor cắt cảnh (đồ cầm tay bật/tắt sẽ bị gộp mất). `gopLuoi` (gộp theo khớp + chất liệu) giữ lại để so.
@@ -120,16 +120,16 @@ Góc phải trên (dưới bản đồ nhỏ) hiện FPS từng giây (xanh ≥ 
 
 ## Bản đồ đi bộ (phố, làng…) – `?pho=<khoá>`
 - Dữ liệu: `src/pho/<khoá>.js`, đăng ký ở `src/pho/index.js`; động cơ `src/pho/walk.js` (dùng lại bộ cảnh `bo-canh.js` với `{ pho: true }`, diễn viên `Actor`, hộp thoại `dialogUI` của cắt cảnh).
-- Trường: `dat` (vùng đi được: hình chữ nhật [x0,z0,x1,z1], vùng chạm nhau = có lối; mũi tên chỉ đường tự tìm lối qua các vùng), `chan` (vật chắn tròn [x,z,r]), `chanHop` (vật chắn chữ nhật [x0,z0,x1,z1]), `diem` (điểm theo thứ tự: `{id, ten, o, x, z, mo:'tran=…'|'canh=…'|'duong=…'}` hoặc việc vặt `viec: {ten, truoc:[[người, câu, cử chỉ?]], cho:[{x, z, ten, giu: giây, ve:{loai:'giay'|'kinh', p:[x,y,z], ry, s}}], sau, do:[đồ], goi}` – nhận ở điểm → giữ E ở từng chỗ (vòng xanh) → quay lại báo xong → nhận đồ; lưu `tx_luu.viec`, đồ vào `tx_luu.do`), `vat` (chỗ xem, tạm "sắp có"), `phu` (người riêng của bản đồ), `nguoi` (`{id, x, z, h, noi:[câu], sau:{điểm:[câu]}, den:'điểm' (chỉ có trước), khi:'điểm' (chỉ có sau), ngoi}`), `qua` (đường đi của người qua lại), `xe` (xe máy chạy đường lớn [loại, làn z]).
+- Trường: `dat` (vùng đi được: hình chữ nhật [x0,z0,x1,z1], vùng chạm nhau = có lối; mũi tên chỉ đường tự tìm lối qua các vùng), `chan` (vật chắn tròn [x,z,r]), `chanHop` (vật chắn chữ nhật [x0,z0,x1,z1]), `diem` (điểm theo thứ tự: `{id, ten, o, x, z, mo:'tran=…'|'canh=…'|'duong=…'}` hoặc việc vặt `viec: {ten, truoc:[[người, câu, cử chỉ?]], cho:[{x, z, ten, giu: giây, ve:{loai:'giay'|'kinh', p:[x,y,z], ry, s}}], sau, do:[đồ], goi}` – nhận ở điểm → giữ E ở từng chỗ (vòng xanh) → quay lại báo xong → nhận đồ; lưu `xk_luu.viec`, đồ vào `xk_luu.do`), `vat` (chỗ xem, tạm "sắp có"), `phu` (người riêng của bản đồ), `nguoi` (`{id, x, z, h, noi:[câu], sau:{điểm:[câu]}, den:'điểm' (chỉ có trước), khi:'điểm' (chỉ có sau), ngoi}`), `qua` (đường đi của người qua lại), `xe` (xe máy chạy đường lớn [loại, làn z]).
 - Điểm tiếp theo: vòng vàng + cột sáng; điểm đã xong: vòng mờ (vào lại được). E / nút "Nói Vào": nói chuyện (mỗi lần 1 câu, lần lượt) hoặc vào điểm.
-- Tiến độ: `src/luu.js` – `tx_luu.pho`. Trận/cảnh/đường mở từ phố mang `?ve=pho&diem=<id>`; xong (trận: thắng hoặc giao hữu) thì ghi điểm và hiện nút "Về phố ▶" (quay về đứng cạnh điểm vừa xong, `&tu=<id>`).
+- Tiến độ: `src/luu.js` – `xk_luu.pho`. Trận/cảnh/đường mở từ phố mang `?ve=pho&diem=<id>`; xong (trận: thắng hoặc giao hữu) thì ghi điểm và hiện nút "Về phố ▶" (quay về đứng cạnh điểm vừa xong, `&tu=<id>`).
 - Nhà nằm giữa máy và Phong tự ẩn. Bot: `node test/pho.cjs [khoá]` (đi theo mũi tên tới từng điểm, nói chuyện, thử tường); `npm run check` có chạy.
 
 ## Thoại trong trận (`T.thoai`)
-`thoai: { truoc: [dòng…], sau: { thang, thua, matHang } }` trong file trận. Dòng = `[ai, câu, cử chỉ?]`; `ai` là khoá HEROES có trong trận (phong, khai, quan…), `xem1`/`xem2` (người xem thứ 1/2), `dich` (tên ôm hàng / tên địch đầu). `{ chon: [{ noi, co, qm, tt, sau }] }` = lựa chọn (Phong tự nói câu đã chọn, lưu `tx_luu`); `{ co: [...] }` = chỉ ghi cờ.
+`thoai: { truoc: [dòng…], sau: { thang, thua, matHang } }` trong file trận. Dòng = `[ai, câu, cử chỉ?]`; `ai` là khoá HEROES có trong trận (phong, khai, quan…), `xem1`/`xem2` (người xem thứ 1/2), `dich` (tên ôm hàng / tên địch đầu). `{ chon: [{ noi, co, qm, tt, sau }] }` = lựa chọn (Phong tự nói câu đã chọn, lưu `xk_luu`); `{ co: [...] }` = chỉ ghi cờ.
 `truoc` chạy sau thẻ giới thiệu, khi địch đã đứng sẵn; `sau.thang` chạy sau khi hạ hết (thêm `matHang` lên đầu nếu để mất hàng); `sau.thua` chạy sau khi Phong gục. Máy cận người nói, người nói quay về Phong. `check.cjs` soát `ai` có trong trận; bot đặt `__xh.G.tuThoai = true` để tự qua thoại.
 
-## Túi đồ (`tx_luu.tui`)
+## Túi đồ (`xk_luu.tui`)
 Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: số})`, `dungDo(khoá)`. Việc vặt trên phố trả đồ bằng `viec.do: { banh_mi: 2 }` (check.cjs soát khoá có trong `DO`).
 - Phố: dải ô góc phải (`#phoTui`), bấm ô xem mô tả, phím I mở/đóng.
 - Trận: phím H / nút 🥖 (`#bAn`, chỉ hiện khi có bánh) – đứng ăn 1 giây, hồi 40% máu; bị đánh trúng thì bỏ dở, không mất bánh.
@@ -191,7 +191,7 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - **Vật mới**: `thung_da` (thùng cá ướp đá – như bao xi măng, đẩy trùm vào thì đổ đè), `gian_giao` (đá đổ như bảng), `ho_boi` (hồ bơi cạn, chỉ để nhìn), `ghe_banh`.
 - **Cận vệ đỡ đòn** `TIERS.*.canVe = '<bậc>'`: còn địch bậc đó sống thì trùm chỉ ăn 15% sát thương (chữ "CẬN VỆ ĐỠ!").
 - **Trận nhiều pha** `T.pha = [{ hp, ai, line, san, vat, doi, trum, cong, linh, tt, thoai }]`: trùm (bậc `ai`) bị giữ ở mốc `hp` × máu tối đa; chạm mốc → dừng, chữ `line`, dựng lại sân (`buildWorld` giờ dựng vào 1 nhóm `G.world.root`, bỏ được), xếp đội ta theo `doi`, trùm về `trum`, thêm lính `linh`, đổi cách đánh trùm (`tt`: `quet`, `huc`…), rồi thoại `thoai`. Máu cả đoàn giữ nguyên. Đánh lại thì về sân đầu. Lưu ý: trùm vào thẳng đợt 1 thì ghi bậc trong `dot` (vd. `batu: 1`), không dùng `ra` ở đợt đầu (npc chưa có lúc đợt 1 sinh).
-- **Đổi đồ** (không tiền) `nguoi.doi: [{ can: { món: số }, ra: { món: số }, noi, lan, qm }]`: nói chuyện mà đủ đồ thì đổi luôn món đầu tiên đổi được; `lan` = số lần tối đa (đếm ở `tx_luu.doi`). Ở Bãi Gió: ông Năm (chè → cá khô), chị bán cá khô (chè → cá khô), Cô Út (xôi → bánh căn), bà bán cá (chè → cá tươi).
+- **Đổi đồ** (không tiền) `nguoi.doi: [{ can: { món: số }, ra: { món: số }, noi, lan, qm }]`: nói chuyện mà đủ đồ thì đổi luôn món đầu tiên đổi được; `lan` = số lần tối đa (đếm ở `xk_luu.doi`). Ở Bãi Gió: ông Năm (chè → cá khô), chị bán cá khô (chè → cá khô), Cô Út (xôi → bánh căn), bà bán cá (chè → cá tươi).
 - Nhân vật mới: HEROES `saulo`, `batu` (khách); TIERS `saulo`, `donvua`, `batu` (canVe), `canve`, `baove`. Đồ mới: `banh_can`, `gao_ben`, `anh_goc`, `ca_tuoi`.
 - Cờ mới: dieu_tra_sau_lo, tra_so_vua_ca, sau_lo_lo_mat, gap_duc, thang_ba_tu, ha_ba_tu, dong_ho_3_ngay, cs_don_dep, gap_tung, long_ke_chuyen, long_se_goi_bo, lua_trai, roi_bai_gio.
 - Chưa làm: đồng hồ 3 ngày trên màn hình, lưu game ở lửa trại, đổi chiêu trong Nhật ký, nhạc biển; chọn đường vào resort (cống thoát nước / cổng chính) – hiện luôn đi cổng chính như Long.
@@ -203,7 +203,7 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - `loi` – chỉ là thoại. Mọi mốc nhận thêm `khiChon` / `truChon` (chỉ chạy khi chọn / không chọn người đó ở mốc `chon`).
   - `tram.mam` – mâm cơm góp: `[{ mon, thoai }]`, món còn trong túi thì nói câu đó (không mất đồ).
 - **Đồng hồ 3 ngày** (`luu.js`: `dongHo`, `troiBuoi`, `hienDongHo`): bật bằng cờ `dong_ho_3_ngay` (cảnh may-chu). 9 buổi; điểm bản đồ có `buoi: n` → xong điểm trôi n buổi (truyền `&buoi=` qua URL, `xongDiem` ghi; `L.buoiDa` chống trôi 2 lần). Hiện ở bản đồ đi bộ và đường. Quá 9 buổi chỉ báo + cờ `qua_han` (không thua). Hiện có buoi: duong-4 (2), ve-tro (1), tuan (1).
-- **Căn cứ** `data.canCu = [{ x, z, ten, khi }]` trên bản đồ: E mở bảng – lưu game (`tx_luu_ban`), tải bản lưu, bật/tắt chiêu đã học (`L.tat`, `CHIEU` + `coChieu` trong luu.js, main.js dùng cho Đò Ngang / Thác Đổ), chiêu đôi ưu tiên (`L.uuTien`, hàm `duo()` chọn người đó trước). Có ở lửa trại Bãi Gió (khi dem-bai-bien) và sân khu trọ (khi ve-tro).
+- **Căn cứ** `data.canCu = [{ x, z, ten, khi }]` trên bản đồ: E mở bảng – lưu game (`xk_luu_ban`), tải bản lưu, bật/tắt chiêu đã học (`L.tat`, `CHIEU` + `coChieu` trong luu.js, main.js dùng cho Đò Ngang / Thác Đổ), chiêu đôi ưu tiên (`L.uuTien`, hàm `duo()` chọn người đó trước). Có ở lửa trại Bãi Gió (khi dem-bai-bien) và sân khu trọ (khi ve-tro).
 - **Bộ cảnh** `hem_pho` thêm `o.giaiToa` (máy xúc đầu hẻm (5.2, −5.4), giấy GIẢI TOẢ kín tường hẻm). Cảnh nhận `data.o` (tuỳ chọn bộ cảnh), bản đồ nhận `data.o`.
 - Bản đồ `pho-dem`: ve-pho (tự chạy) → ve-tro (Trang nhập đoàn) → boc-giay (6 chỗ, loại `giay`) → quan → tuan (chọn: quy hoạch → `tuan_ve_phe` / đánh → `danh_tuan` → trận `cho-dem` / để sau → `hen_tuan` → phụ `don-hang`).
 - Trận `cho-dem`: người đi chợ, sạp đổ; thoại cuối `{ truSap: 1 }` = mỗi sạp đổ trừ 1 QM.
@@ -235,9 +235,9 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 
 ## Đoạn kết – "Chuyến xe cuối hè"
 - pho-dem điểm `chuyen-xe` (sau bat-xanh) mở chuỗi cảnh liền: `ket-lang → ket-ban → ket-bien → ket-pho → nhap-hoc`. Cảnh có `tiep: '<khoá>'` thì xong tự sang cảnh kế (`&lien=1` bỏ màn bấm bắt đầu; bot `?auto` không nối).
-- Lệnh cảnh mới: `@anh <khoá> <tên ảnh>` (đèn hẹn giờ 3·2·1, loé, khung ảnh có tên; lưu `tx_luu.anh[khoá] = { ten, nguoi }`), `@sau <chữ>` / `@sau tat` (dòng "Sau này").
+- Lệnh cảnh mới: `@anh <khoá> <tên ảnh>` (đèn hẹn giờ 3·2·1, loé, khung ảnh có tên; lưu `xk_luu.anh[khoá] = { ten, nguoi }`), `@sau <chữ>` / `@sau tat` (dòng "Sau này").
 - Điều kiện dòng mới: `?qm>=N` (Quý mến tổng; đoạn kết dùng 40 = chị Hoa, 240 = cả xóm đứng sau), `?dem_phong` / `?dem_khai` / `?dem_hoa`. Thoại và `@chu` thay `{dem_phong}`, `{dem_khai}`, `{dem_chenh}`.
-- Bảng đếm: mỗi trận thắng (không phải bot) cộng số người Phong / Khải hạ vào `tx_luu.dem`.
+- Bảng đếm: mỗi trận thắng (không phải bot) cộng số người Phong / Khải hạ vào `xk_luu.dem`.
 - `src/canh/ket-chung.js`: `hang(x, z, hướng, [hàng]…)` xếp người chụp ảnh (hàng đầu ngồi, phần tử `'?cờ id'` chỉ đứng khi đúng cờ), `dan(tên, look)` người phụ.
 - Bộ cảnh `cong_truong` (cổng trường, bảng Quỹ học bổng V). Cờ `het_game`.
 
@@ -245,25 +245,25 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - **Điểm bản đồ** thêm: `truoc: '<điểm>'` (điểm phụ chỉ mở khi xong điểm đó), `qm: N` (cần Quý mến ≥ N), `cong: { ai, dung }` (cõng người: người đó trên lưng Phong tới khi vào điểm; chạy làm thanh sức tụt, về 0 phải dừng 2,6 s). Chỗ việc vặt (`cho`) không cần `ve` (chỉ đứng hỏi chuyện).
 - Đang làm việc vặt mà xong hết chỗ thì mũi tên chỉ về điểm báo xong.
 - **Chơi tự do**: có cờ `het_game` thì mọi bản đồ coi mạch chính là xong, chỉ còn điểm phụ; bản đồ có `anh: [cảnh, x, z]` thêm điểm "Chụp lại ảnh vùng" (mở cảnh với `&mot=1` = không nối cảnh kế). Menu có nút "Chơi tự do" (hiện khi có het_game) và "Nhật ký ảnh" (`?nhatky=1`).
-- **Nhật ký** `src/nhat-ky.js`: menu Tab / nút 📔 trên bản đồ. `@anh` lưu kèm ảnh thu nhỏ jpeg (`tx_luu.anh[k].hinh`). Danh sách ai thiếu + cách gọi về ở mảng `ANH`.
+- **Nhật ký** `src/nhat-ky.js`: menu Tab / nút 📔 trên bản đồ. `@anh` lưu kèm ảnh thu nhỏ jpeg (`xk_luu.anh[k].hinh`). Danh sách ai thiếu + cách gọi về ở mảng `ANH`.
 - Nhiệm vụ phụ mới: Làng – `cu-do` → `cu-do-tram` (cõng, cờ cuu_cu_do, tung_o_tram), `dot-rom` → `hoi-nha` (việc vặt 5 chỗ, đồ can_dau) → `ba-sau-chung` (QM ≥ 60, cờ ba_seo_bi_goi); Phố – `thuoc-ba-chin` → `ba-chin` (cờ giup_chi_nga). Làng thêm trụ sở xã + trạm y tế xã, phố thêm trạm y tế phường.
 - **Bot trọn game** `node test/tron-game.cjs`: một bản lưu, đi mạch chính từ khu-tro tới HẾT; cảnh chạy thật, trận / lái xe mở thử 6 s rồi ghi xong + cờ thắng (`CHOI=1` đánh thật). Báo điểm kẹt, lỗi, điểm neuCo không mở được vì thiếu cờ.
 - `test/pho.cjs PHU=1`: điểm phụ được dịch tới cạnh điểm (mũi tên chỉ mạch chính), bot chỉ bấm đúng điểm đang thử.
 
 ## Âm thanh, trạm y tế, ảnh Khoảnh Khắc, đo độ khó
-- **`src/am-thanh.js`** – một AudioContext chung, nút 🔊/🔇 (phím M, lưu `localStorage.tx_am`).
+- **`src/am-thanh.js`** – một AudioContext chung, nút 🔊/🔇 (phím M, lưu `localStorage.xk_am`).
   - `nhac(kieu)` phát nhạc nền **tự tổng hợp** (không có bản quyền) – kiểu `pho, lang, ban, bien, dem, tran, trum, ket`; bộ cảnh → kiểu ở `NHAC_BO`; ghi đè bằng `data.nhac` (phố/cảnh/đường) hoặc `T.nhac` (trận). Trận có trùm tự dùng `trum`.
   - Muốn thay bằng file nhạc tự do bản quyền: thả `nhac/<kiểu>.mp3`, thêm tên vào `nhac/danh-sach.json`, ghi nguồn ở `nhac/NGUON.md`.
   - `buoc()` tiếng bước chân (bản đồ), `chuong(thang)` nhạc ngắn hết trận; tiếng đấm/đá cũ (`sfx` trong main.js) đi qua cùng nút tắt.
 - **Trạm y tế** – `data.tram: [{ ten, x, z, ai, noi, khi? }]` trong bản đồ phố (`khi` = điểm phải xong trước). E → +1 **Băng gạc** (`tui.bang_gac`, tối đa 2; nhận lại sau 3 điểm mới hoặc 10 phút).
   - Trong trận phím H: ưu tiên băng gạc khi có bạn gục – kéo dậy hết + cả đoàn +40% máu. Có ở: Bến Đò (cô Mận, sau Cụ Đồ), khu trọ + phố đêm (chị Nga), Bãi Gió (chị Thơm, sau Dòng rút), Bản Mây (anh Seo).
-- **Ảnh Khoảnh Khắc** – chiêu đôi Mai chụp → lưu `tx_luu.anhKK` (12 tấm mới nhất) → mục "📸 Khoảnh Khắc" cuối Nhật ký.
+- **Ảnh Khoảnh Khắc** – chiêu đôi Mai chụp → lưu `xk_luu.anhKK` (12 tấm mới nhất) → mục "📸 Khoảnh Khắc" cuối Nhật ký.
 - **Đo độ khó** – `node test/can-bang.cjs [khoá…]`: bot đánh thật (`THAT=1`: không bất tử, không tự đầy nộ), 2 trận song song, in thắng/thua, % máu cả đoàn còn lại, số giây. `__xh.snap()` có thêm `ketThuc`, `hpDoan`.
 
 ## Ô lưu, căn cứ, chiêu, cơ chế Bản Mây, nhạc cảnh, đồ hoạ điện thoại
-- **3 ô lưu** (`src/luu.js`): `tx_o1..3 = { tay: {t, L, noi}, tu: {t, L} }`, `tx_o` = ô đang chơi, `tx_luu` = bản đang chơi.
+- **3 ô lưu** (`src/luu.js`): `xk_o1..3 = { tay: {t, L, noi}, tu: {t, L} }`, `xk_o` = ô đang chơi, `xk_luu` = bản đang chơi.
   - `chonO(i)` cất bản đang chơi vào ô cũ (`tu`), nạp bản mới nhất của ô i (trống thì chơi mới). Còn có `xoaO(i)`, `tomTat(i)`.
-  - Menu: nút "💾 Ô LƯU" → Chơi tiếp (mở đúng vùng: `L.ban`, walk.js tự ghi) / Chơi mới / Xoá. Bản lưu 1 ô cũ (`tx_luu_ban`) tự chuyển vào ô 1.
+  - Menu: nút "💾 Ô LƯU" → Chơi tiếp (mở đúng vùng: `L.ban`, walk.js tự ghi) / Chơi mới / Xoá. Bản lưu 1 ô cũ (`xk_luu_ban`) tự chuyển vào ô 1.
 - **Căn cứ** (`data.canCu`): có ở cả 5 vùng – Lửa trại bờ sông (Bến Đò, sau cắm trại), Lửa trại đồi chè (Bản Mây), Ghế đá sân bóng (khu trọ), Lửa trại trên bãi (Bãi Gió), Sân khu trọ (phố đêm).
   - E: lưu tay vào ô đang chơi, tải lại, **nghỉ** (`L.nghi` → trận kế tiếp vào sẵn 40 nộ), bảng chiêu.
 - **Bảng chiêu** `src/chieu-ui.js` – `veChieu(el)`: bật/tắt chiêu đã học (`L.tat`), chiêu đôi ưu tiên (`L.uuTien`); chiêu chưa học / bạn chưa nhập đoàn hiện mờ kèm chỗ học. Dùng ở căn cứ và nút "🥋 Chiêu" trong Nhật ký.
@@ -275,7 +275,7 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - **Song Phi Dốc** (chiêu đôi A Páo, `COMBO.songphi`): hai người bay (trạng thái `bay`, 0,6 giây, cao 1,9 m) tới đám địch đông nhất trong 7 m. Đáp xuống (`G.bayDap`): địch trong 2,2 m ngã, không đỡ được.
 - **`@nhac <kiểu>`** trong kịch bản cảnh: đổi nhạc (`buon`, `vui`, `cang` + các kiểu vùng); `@nhac vung` về nhạc vùng; `@nhac tat` tắt dần. Đã gắn vào các cảnh rời vùng, đối đầu, hồi tưởng, đoàn tụ, đoạn kết.
 - **Đồ hoạ** `src/do-hoa.js`:
-  - Mức chung cho cả 4 chế độ (`tx_q`); máy cảm ứng mặc định Thấp (không khử răng cưa).
+  - Mức chung cho cả 4 chế độ (`xk_q`); máy cảm ứng mặc định Thấp (không khử răng cưa).
   - `tuHa(renderer)`: dưới 28 khung/giây thì hạ độ phân giải (tới 0,5), máy khoẻ thì nâng lại dần.
 - **Lái xe**: cảnh ven đường chia ô 100 m (khung bao riêng, bỏ ô ngoài tầm nhìn và ô quá sương).
   - Mức Thấp: sương gần lại 25%, món dày bớt một nửa.
@@ -324,7 +324,7 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - Từ lần 1: bảng trước trận hiện mẹo `TIERS.*.meo` (của trùm có trong trận).
   - Từ lần 2: trùm (`heavy`) hụt 10% máu mỗi lần thua thêm, tối đa 30%.
 - **Đò Ngang**: lỡ không xin học sau trận bãi bồi thì có điểm phụ `nho-teo`; thắng trận học chiêu đặt cả `hoc_do_ngang`.
-- **Bản phát hành**: `node tools/phat-hanh.js <thư mục>` chép `game/` bỏ test / xưởng võ / thử tải / mục dev, in danh sách file để đăng artifact "Bá Vương Thời Xưa".
+- **Bản phát hành**: `node tools/phat-hanh.js <thư mục>` chép `game/` bỏ test / xưởng võ / thử tải / mục dev, in danh sách file để đăng artifact "Bá Vương Xuyên Không".
   - `main.js` phải chịu được khi thiếu nút của mục dev (`$('toTran')` có thể null).
 - Thử: `__xh.thang()` thắng ngay để xem thoại sau trận.
 - **Sửa lỗi nặng (26/12)**: từ bản đồ vào trận (địa chỉ `?tran=…&pho=<bản đồ về>`), `boot.js` lại mở bản đồ vì xét `pho=` trước, khiến người chơi kẹt ngay trận đầu (Tỉ thí). Lỗi có từ 23/12. Giờ có `tran=` thì luôn vào trận. Bot trọn game kiểm thêm việc trang mở đúng chế độ (trận có `__xh.G`, lái xe có `__xh.duong`).
@@ -332,7 +332,7 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 ## Mở đầu game + chuyển cảnh mượt
 - **Mở đầu**: ô lưu mới tinh (menu "Chơi mới" hoặc ô trống) → `?canh=nha-phong` (1.1 nhà Phong: điện thoại, đồ trong phòng, mẹ – chọn `me_biet`/`me_khong_biet`, chú Bình đổi can xăng, ảnh đầu tiên `anh.wave`, đạp nổ Wave) → `tiep: 'cong-bk'` (1.2 cổng Bách Khoa, gặp Khải, hồi tưởng bãi sông) → `sau` vào thẳng trận `ti-thi-khai` (diem `ti-thi`) → thắng thì tự về bản đồ khu trọ. Bộ cảnh mới `nha_phong`, `cong_bk` trong `bo-canh.js` (thêm `texChu2`: chữ nhiều dòng, tự thu cỡ).
 - **Cảnh nối vào trận**: `sau: { mo: 'tran=…', diem, ten, o }` trong file cảnh (giữ `ve=pho&pho=…` của địa chỉ hiện tại).
-- **`src/chuyen.js`**: `diTo(địa chỉ, tên, phụ, {thay})` tối dần 0,35 s → cất thẻ tên (sessionStorage `tx_the`) → chuyển trang; trang mới phủ đen ngay từ đầu (`<script>` đầu `<body>`), `moMan()` hiện thẻ tên rồi sáng dần khi `window.__xh` đã có (chế độ dựng xong). Mọi chỗ chuyển trang từ bản đồ / cảnh / menu dùng `diTo`.
+- **`src/chuyen.js`**: `diTo(địa chỉ, tên, phụ, {thay})` tối dần 0,35 s → cất thẻ tên (sessionStorage `xk_the`) → chuyển trang; trang mới phủ đen ngay từ đầu (`<script>` đầu `<body>`), `moMan()` hiện thẻ tên rồi sáng dần khi `window.__xh` đã có (chế độ dựng xong). Mọi chỗ chuyển trang từ bản đồ / cảnh / menu dùng `diTo`.
 - **Bỏ bảng bấm**: từ bản đồ vào cảnh không còn bảng XEM; vào trận không còn bảng VÀO TRẬN (trừ khi vừa thua trận đó – để đọc mẹo Khoa); âm thanh bật ở lần bấm đầu. Xong cảnh tự mờ về bản đồ; xong trận / đường: nút "Về … ▶ (3)" đếm ngược rồi tự về (`nutVePho(panel, xong, { ngay, giay })`). Thua: chỉ hiện nút.
 - **Thoại nhanh trên bản đồ**: điểm có `noiNhanh: [[ai, câu]]` (+ `co: [cờ]`) nói luôn trên bản đồ, không chuyển trang (đang dùng: `cay-nuoc` ở văn phòng Khang, `tin-bo` ở phố đêm; file cảnh vẫn giữ cho `?canh=`). Khi đang nói chuyện (thoại, việc vặt, tiệm, bảng manh mối) máy quay xích lại gần (`zk`).
 - Bot trọn game chạy `auto=1` nên vẫn đi đường cũ (bảng VÀO TRẬN, không tự về); kiểm tra mở nhầm chế độ chỉ áp cho điểm `tran=` / `duong=`.

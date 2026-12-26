@@ -1,4 +1,4 @@
-# Bá Vương Thời Xưa – Tài liệu thiết kế game (GDD)
+# Bá Vương Xuyên Không – Tài liệu thiết kế game (GDD)
 
 ## 1. Tổng quan
 Phong xuyên không về thời xưa – đánh trận
@@ -22,7 +22,7 @@ Phong xuyên không về thời xưa – đánh trận
 ## 9. Nhiệm vụ
 ## 10. Cắt cảnh
 ## 11. Giao diện
-## 12. Lưu game (localStorage, tiền tố `tx_`, 3 ô lưu)
+## 12. Lưu game (localStorage, tiền tố `xk_`, 3 ô lưu)
 ## 13. Âm thanh (WebAudio tự tạo)
 ## 14. Đồ hoạ và hiệu năng (tối đa người / trận, gộp hình `gopDa`)
 ## 15. Kiến trúc (xem `game/BAN_GIAO.md`, `game/KHUNG.md`)

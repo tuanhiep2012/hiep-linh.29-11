@@ -19,7 +19,7 @@ async function runCanh({ id, out = null, chon = 0 } = {}) {
     if (out && st?.title && n < 9) { n = 9; await pg.waitForTimeout(300); await pg.screenshot({ path: path.join(out, `canh_${id}_ten.png`) }); }
   }
   const end = await pg.isVisible('#canhEnd');
-  const luu = await pg.evaluate(() => localStorage.getItem('tx_luu')).catch(() => null);
+  const luu = await pg.evaluate(() => localStorage.getItem('xk_luu')).catch(() => null);
   await b.close(); srv.close();
   return { id, luu, done: !!st?.done && end, steps: st ? `${st.i}/${st.n}` : '0/?', errs: [...new Set(errs)], secs: Math.round((Date.now() - t0) / 1000) };
 }

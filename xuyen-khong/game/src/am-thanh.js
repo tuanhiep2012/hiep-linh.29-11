@@ -1,15 +1,15 @@
-/* 🔊 Âm thanh chung: một AudioContext, nút tắt/bật (tx_am trong localStorage), nhạc nền tự tổng hợp theo vùng + tiếng bước chân, bấm nút.
+/* 🔊 Âm thanh chung: một AudioContext, nút tắt/bật (xk_am trong localStorage), nhạc nền tự tổng hợp theo vùng + tiếng bước chân, bấm nút.
    Nhạc do máy tự chơi (không dùng bản nhạc có bản quyền). Muốn thay bằng file nhạc tự do bản quyền (CC0 / CC-BY): đặt nhac/<kiểu>.mp3
    (kiểu: pho, lang, ban, bien, dem, tran, trum, ket) và ghi tên vào nhac/danh-sach.json – có thì phát file, không thì phát nhạc tổng hợp. Ghi tên tác giả ở nhac/NGUON.md. */
 let AC = null, OUT = null, nhacDang = null, DS = null;   // DS: các kiểu có file nhạc (nhac/danh-sach.json)
-const tat = () => localStorage.getItem('tx_am') === '0';
+const tat = () => localStorage.getItem('xk_am') === '0';
 export function getAC() {
   if (AC) return AC;
   try { AC = new (window.AudioContext || window.webkitAudioContext)(); OUT = AC.createGain(); OUT.gain.value = tat() ? 0 : 1; OUT.connect(AC.destination); } catch { AC = null; }
   return AC;
 }
 export const amOut = () => { getAC(); return OUT || AC?.destination; };
-export function datTat(v) { localStorage.setItem('tx_am', v ? '0' : '1'); if (OUT) OUT.gain.setTargetAtTime(v ? 0 : 1, AC.currentTime, .05); if (nhacDang?.audio) nhacDang.audio.muted = v; veNut(); }
+export function datTat(v) { localStorage.setItem('xk_am', v ? '0' : '1'); if (OUT) OUT.gain.setTargetAtTime(v ? 0 : 1, AC.currentTime, .05); if (nhacDang?.audio) nhacDang.audio.muted = v; veNut(); }
 let nut = null;
 function veNut() { if (nut) nut.textContent = tat() ? '🔇' : '🔊'; }
 export function nutAm(cha = document.body, css = 'position:fixed;left:10px;bottom:10px;z-index:45') {   // nút tắt/bật tiếng

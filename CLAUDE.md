@@ -4,7 +4,7 @@
 - `index.html`, `img/`, `media/`, các thư mục mã ngắn (`247pd`…): **thiệp cưới – không đụng**.
 - `game/`: game 1 **Bá Vương Học Đường** (xong, chỉ đọc khi cần đối chiếu canon).
 - `xuyen-he/`: game 2 **Bá Vương Xuyên Hè** – đang làm.
-- `thoi-xua/`: game 3 **Bá Vương Thời Xưa** (tên tạm) – Phong xuyên không về thời xưa, đánh trận. GĐ 0 – kịch bản nháp 2 ở `thoi-xua/KICH_BAN.md`, chờ duyệt. Làm bằng skill `/lam-game`; tài liệu `thoi-xua/KE_HOACH.md`, động cơ `thoi-xua/game/` (lưu `tx_`). Luật riêng đã chốt: nhà Trần 1285–1288, Phong **được cầm vũ khí**, **có tiền đồng**, chỉ huy toán quân (xem `KE_HOACH.md`). Nhánh làm việc: `claude/tender-euler-am33yk`.
+- `xuyen-khong/`: game 3 **Bá Vương Xuyên Không** – Phong xuyên không về thời Trần (1285–1288) từ bãi cọc Bạch Đằng, đánh trận có chỉ huy. GĐ 0 – kịch bản nháp 3 ở `xuyen-khong/KICH_BAN.md`; bước kế: thoại mở đầu + Chặng 1 rồi bản chơi thử. Làm bằng skill `/lam-game`; tài liệu `xuyen-khong/KE_HOACH.md`, động cơ `xuyen-khong/game/` (lưu `xk_`). Luật riêng đã chốt: Phong **được cầm vũ khí**, **có tiền đồng**, chỉ huy toán quân. Nhánh làm việc: `claude/tender-euler-am33yk`.
 - `khung/`: **khung làm game mới** của loạt (lệnh `node khung/tao.js <thư-mục> --ten "…" --ma xx`, khuôn tài liệu `khung/mau-tai-lieu/`); quy trình ở skill `/lam-game` (`.claude/skills/lam-game/SKILL.md`). Động cơ gốc vẫn là `xuyen-he/game/`.
 - Nhánh làm việc: `claude/truong-loan-game-design-3gof6k`. Không đụng `main`, không tạo PR.
 
@@ -13,7 +13,7 @@
 - **Luôn hỏi trắc nghiệm (AskUserQuestion) trước việc thiết kế**; sửa lỗi / rà soát thì không cần hỏi.
 - Hết mỗi đợt việc: thử (bot) → commit + push → đăng lại artifact liên quan → báo cáo ngắn tiếng Việt.
 
-## Luật game (game 1–2; `thoi-xua/` có luật riêng ở trên)
+## Luật game (game 1–2; `xuyen-khong/` có luật riêng ở trên)
 - Phong không bao giờ cầm vũ khí. Không có tiền: không mua/bán, dùng đổi đồ hoặc việc vặt. Không có tàu hoả. Thầy cô can thiệp tối thiểu.
 - Không dựng lại nhân vật / thương hiệu của game thật, không logo thật. Được giữ tên hãng xe Wave, Dream.
 - File GLB Sekiro người dùng gửi chỉ để tham khảo – **không bao giờ** đưa vào repo hay artifact.

@@ -1,7 +1,7 @@
 /* 🎞 Chuyển cảnh mượt giữa các chế độ (bản đồ ↔ cảnh ↔ trận ↔ lái xe – mỗi chế độ là một lần tải trang).
    diTo(địa chỉ, tên, phụ): màn tối dần 0,35 giây → cất thẻ tên vào sessionStorage → chuyển trang.
    Trang mới: index.html dựng sẵn màn đen + thẻ tên ngay khi mở (không loé trắng); moMan() sáng dần khi khung hình đầu tiên đã vẽ. */
-const K = 'tx_the';
+const K = 'xk_the';
 let dang = false;
 export function diTo(qs, ten = '', phu = '', { thay = false } = {}) {
   if (dang) return; dang = true;

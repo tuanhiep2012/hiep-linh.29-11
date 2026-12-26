@@ -1,6 +1,6 @@
 /* 📷 Điểm chụp ảnh tự do (GDD §9): mỗi vùng 6 điểm có biểu tượng máy ảnh + 1 góc ẩn (an: 1, không biểu tượng).
    Bản đồ (walk.js) đọc theo khoá bản đồ; Nhật ký đọc theo vùng. Chụp bằng điện thoại thì ảnh mờ; khi Mai đã nhập đoàn (cờ mai_nhap_doan)
-   thì máy ảnh của Mai: ảnh nét, Mai đặt tên – chụp lại đè ảnh mờ. Lưu: tx_luu.chup['vùng:id'] = { ten, hinh, net, t }.
+   thì máy ảnh của Mai: ảnh nét, Mai đặt tên – chụp lại đè ảnh mờ. Lưu: xk_luu.chup['vùng:id'] = { ten, hinh, net, t }.
    Vùng Phố gồm 2 bản đồ: khu trọ (ban ngày) + phố đêm. Toạ độ đã soát: trong vùng đi được, cách người / điểm khác ≥ 1,7 m. */
 export const VUNG_CHUP = {
   pho: { ten: 'Phố Bách Khoa', map: ['khu-tro', 'pho-dem'], mai: 'Phố mình nhìn qua ống kính cũng khác hẳn. Tớ in cho cô Hạnh một tấm nhé.' },

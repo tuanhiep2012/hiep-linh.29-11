@@ -12,7 +12,7 @@ const log = (...a) => process.env.LOG && console.error(...a);
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] }), pg = await b.newPage({ viewport: { width: 960, height: 540 } });
   let errs = []; pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 2).join(' | '))); pg.on('console', (m) => m.type() === 'error' && !/404|Failed to load resource/.test(m.text()) && errs.push(m.text()));
   const TRAN = (await import(path.join(ROOT, 'src/tran/index.js'))).TRAN, CANH = (await import(path.join(ROOT, 'src/canh/index.js'))).CANH;
-  const L = () => pg.evaluate(() => JSON.parse(localStorage.getItem('tx_luu') || '{}'));
+  const L = () => pg.evaluate(() => JSON.parse(localStorage.getItem('xk_luu') || '{}'));
   const setL = (f, a) => pg.evaluate(f, a);
   await pg.goto(B + '?pho=khu-tro&auto=1'); await pg.evaluate(() => localStorage.clear());
   let map = process.argv[2] || 'khu-tro'; const xong = [], ket = [], loi = [], daThay = new Set(); let buoc = 0;
@@ -36,7 +36,7 @@ const log = (...a) => process.env.LOG && console.error(...a);
     }
     if (errs.length) { loi.push([map, nx, errs[0]]); break; }
     if (!di) { ket.push([map, nx, JSON.stringify(await pg.evaluate(() => __xh.pho))]); break; }
-    const ghi = (id) => setL((id) => { const L = JSON.parse(localStorage.getItem('tx_luu') || '{}'); L.pho = [...new Set([...(L.pho || []), id])]; localStorage.setItem('tx_luu', JSON.stringify(L)); }, id);
+    const ghi = (id) => setL((id) => { const L = JSON.parse(localStorage.getItem('xk_luu') || '{}'); L.pho = [...new Set([...(L.pho || []), id])]; localStorage.setItem('xk_luu', JSON.stringify(L)); }, id);
     if (di !== 'viec') {
       if (di.startsWith('pho=')) { await ghi(d.id); xong.push(key); log(key, '→', di); map = di.slice(4); continue; }
       const url = `${B}?${di}&auto=1&ve=pho&diem=${d.id}&pho=${d.sang || map}`;
@@ -54,7 +54,7 @@ const log = (...a) => process.env.LOG && console.error(...a);
         const dung = await pg.evaluate((t) => t ? !!window.__xh?.G : !!window.__xh?.duong, di.startsWith('tran='));   // mở đúng chế độ (không lạc về bản đồ)
         if (!dung && /^(tran|duong)=/.test(di)) { loi.push([map, nx, 'mở nhầm chế độ: ' + di]); break; }
         if (di.startsWith('tran=')) { const T = (await TRAN[di.slice(5).split('&')[0]]()).default, it = (T.thoai?.sau?.thang || []).filter((x) => !Array.isArray(x));
-          await setL((it) => { const L = JSON.parse(localStorage.getItem('tx_luu') || '{}'); L.co ??= {}; for (const o of it) { for (const c of o.co || []) L.co[c] = 1; if (o.qm) L.qm = (L.qm || 0) + o.qm; } localStorage.setItem('tx_luu', JSON.stringify(L)); }, it); }
+          await setL((it) => { const L = JSON.parse(localStorage.getItem('xk_luu') || '{}'); L.co ??= {}; for (const o of it) { for (const c of o.co || []) L.co[c] = 1; if (o.qm) L.qm = (L.qm || 0) + o.qm; } localStorage.setItem('xk_luu', JSON.stringify(L)); }, it); }
         await ghi(d.id);
       }
       if (!(await L()).pho?.includes(d.id)) await ghi(d.id);

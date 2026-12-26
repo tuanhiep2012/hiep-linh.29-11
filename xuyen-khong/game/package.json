@@ -1,8 +1,8 @@
 {
-  "name": "thoi-xua",
+  "name": "xuyen-khong",
   "private": true,
   "type": "module",
-  "description": "Bá Vương Thời Xưa – mã game (Three.js, không cần build). Mở index.html qua máy chủ tĩnh.",
+  "description": "Bá Vương Xuyên Không – mã game (Three.js, không cần build). Mở index.html qua máy chủ tĩnh.",
   "scripts": {
     "check": "node test/check.cjs",
     "bot": "node test/bot.cjs",

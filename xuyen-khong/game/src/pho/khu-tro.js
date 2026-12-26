@@ -1,6 +1,6 @@
 /* 🚶 Phố khu trọ Bách Khoa – bản đồ đi bộ (phần 1). Thoại lấy từ THOAI.md (🗨 Lặp, câu trong cảnh).
    Toạ độ như bộ cảnh hem_pho: hẻm dọc z (đầu hẻm z ≈ −3, sân bóng z 33–42), đường lớn dọc x ở z = −7, chợ x 12–30 phía bắc đường.
-   diem: điểm vào trận/cảnh (mo) hoặc việc vặt ngay trên phố (viec: nhận → giữ E ở các chỗ → quay lại báo xong → nhận đồ), mở lần lượt theo thứ tự (lưu ở tx_luu.pho). nguoi: den = chỉ có trước khi xong điểm đó, khi = chỉ có sau khi xong. */
+   diem: điểm vào trận/cảnh (mo) hoặc việc vặt ngay trên phố (viec: nhận → giữ E ở các chỗ → quay lại báo xong → nhận đồ), mở lần lượt theo thứ tự (lưu ở xk_luu.pho). nguoi: den = chỉ có trước khi xong điểm đó, khi = chỉ có sau khi xong. */
 /* (bản mẫu do khung/tao.js lọc từ Xuyên Hè – thay bằng bản đồ của game mới) */
 export default {
  "ten": "Phố khu trọ Bách Khoa",

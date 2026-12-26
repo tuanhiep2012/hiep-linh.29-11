@@ -1,5 +1,5 @@
 /* 📔 Nhật ký ảnh: mở bằng menu Tab / nút 📔 trên bản đồ đi bộ, hoặc ?nhatky=1 từ menu.
-   Đọc tx_luu.anh[khoá] = { ten, nguoi, hinh (ảnh thu nhỏ jpeg) } do lệnh cảnh @anh ghi, và cờ trong tx_luu.co để nói ai còn thiếu + cách gọi họ về. */
+   Đọc xk_luu.anh[khoá] = { ten, nguoi, hinh (ảnh thu nhỏ jpeg) } do lệnh cảnh @anh ghi, và cờ trong xk_luu.co để nói ai còn thiếu + cách gọi họ về. */
 import { docLuu } from './luu.js';
 import { veChieu } from './chieu-ui.js';
 import { moBangManhMoi } from './manh-moi.js';

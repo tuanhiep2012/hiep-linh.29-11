@@ -10,7 +10,7 @@ const toast = (t) => { const e = $('toast'); e.textContent = t; e.style.opacity 
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } } };
 
 /* ---- dữ liệu ---- */
-const FILE = clone(VO), drafts = store.get('tx_vo_nhap', {});
+const FILE = clone(VO), drafts = store.get('xk_vo_nhap', {});
 const q = new URLSearchParams(location.search);
 let khoa = q.get('chieu') || Object.keys(FILE)[0], ch, t = 0, playing = false, sel = 'vaiP', dirty = true;
 const GAN = [['p1', 'Đấm 1'], ['p2', 'Đấm 2 (đổi tay)'], ['p3', 'Đấm 3'], ['k', 'Đá'], ['hk', 'Đá mạnh'], ['e', 'Lính đấm'], ['eh', 'Lính đá mạnh'], ['block', 'Đỡ (giữ nút)'], ['dodge', 'Né'], ['hit', 'Trúng đòn'], ['down', 'Ngã'], ['getup', 'Đứng dậy'], ['grab', 'Túm'], ['grabbed', 'Bị túm']];
@@ -24,7 +24,7 @@ function dsChieu() {
   const ks = [...new Set([...Object.keys(FILE), ...Object.keys(drafts)])];
   $('chieu').innerHTML = ks.map((k) => `<option value="${k}" ${k === khoa ? 'selected' : ''}>${(drafts[k] || FILE[k]).ten}${drafts[k] ? ' ✎' : ''} · ${k}</option>`).join('');
 }
-const luuNhap = () => { drafts[khoa] = ch; store.set('tx_vo_nhap', drafts); };
+const luuNhap = () => { drafts[khoa] = ch; store.set('xk_vo_nhap', drafts); };
 
 /* ---- cảnh ---- */
 const cv = $('c'), renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
@@ -172,18 +172,18 @@ function maFile() {
 $('luu').onclick = () => { luuNhap(); dsChieu(); toast('Đã lưu trên máy này (✎ = bản đang sửa)'); };
 $('chep').onclick = async () => { const bad = soat(ch); try { await navigator.clipboard.writeText(maFile()); toast(bad.length ? 'Đã chép · cảnh báo: ' + bad[0] : 'Đã chép mã · gửi cho Claude để đưa vào game'); } catch { prompt('Chép mã này:', maFile()); } };
 $('tai').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([maFile()], { type: 'text/javascript' })); a.download = khoa + '.js'; a.click(); };
-$('thu').onclick = () => { store.set('tx_vo', { [khoa]: ch }); store.set('tx_vo_gan', { [$('gan').value]: khoa }); location.href = 'index.html?vo=thu'; };
+$('thu').onclick = () => { store.set('xk_vo', { [khoa]: ch }); store.set('xk_vo_gan', { [$('gan').value]: khoa }); location.href = 'index.html?vo=thu'; };
 $('moi').onclick = () => {
   const ten = prompt('Tên chiêu mới (vd: Đá lái):'); if (!ten) return;
   const k = ten.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'chieu-moi';
-  drafts[k] = { ten, mon: 'Vovinam', moc: { vung: .15, trung: .25, het: .5 }, khung: [{ t: 0, p: {} }, { t: .5, p: {} }] }; store.set('tx_vo_nhap', drafts); moChieu(k);
+  drafts[k] = { ten, mon: 'Vovinam', moc: { vung: .15, trung: .25, het: .5 }, khung: [{ t: 0, p: {} }, { t: .5, p: {} }] }; store.set('xk_vo_nhap', drafts); moChieu(k);
 };
 $('chieu').onchange = () => moChieu($('chieu').value);
 // gắn vào đòn (cho nút Thử trong trận)
 $('thu').insertAdjacentHTML('beforebegin', `<select id="gan" title="Thử chiêu này cho đòn">${GAN.map(([m, n]) => `<option value="${m}">${n}</option>`).join('')}</select>`);
 // bỏ bản sửa, về bản trong file
 $('luu').insertAdjacentHTML('afterend', '<button id="bo" title="Bỏ bản đang sửa, về bản trong file">↶ Bỏ sửa</button>');
-$('bo').onclick = () => { if (!drafts[khoa] || !confirm('Bỏ các chỗ đã sửa của chiêu này?')) return; delete drafts[khoa]; store.set('tx_vo_nhap', drafts); moChieu(FILE[khoa] ? khoa : Object.keys(FILE)[0]); };
+$('bo').onclick = () => { if (!drafts[khoa] || !confirm('Bỏ các chỗ đã sửa của chiêu này?')) return; delete drafts[khoa]; store.set('xk_vo_nhap', drafts); moChieu(FILE[khoa] ? khoa : Object.keys(FILE)[0]); };
 
 $('nv').innerHTML = Object.entries(HEROES).map(([k, h]) => `<option value="${k}">${h.n}</option>`).join('');
 $('nv').onchange = () => dungNguoi($('nv').value);

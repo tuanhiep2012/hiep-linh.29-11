@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Bá Vương Thời Xưa — Bản thử đánh nhau</title>
+<title>Bá Vương Xuyên Không — Bản thử đánh nhau</title>
 <link rel="stylesheet" href="style.css">
 <script src="src/ngang.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
 <script>/* màn chuyển cảnh: vừa mở trang đã phủ đen nếu đến từ một lần chuyển (src/chuyen.js), tránh loé menu */
-try { const t = JSON.parse(sessionStorage.getItem('tx_the') || 'null'); if (t && Date.now() - t.t < 15000) document.write('<div id="chuyen" style="position:fixed;inset:0;z-index:200;background:#0d0b0a;opacity:1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f2ede0;font-family:system-ui,sans-serif;text-align:center;padding:20px"></div>'); } catch (e) {}
+try { const t = JSON.parse(sessionStorage.getItem('xk_the') || 'null'); if (t && Date.now() - t.t < 15000) document.write('<div id="chuyen" style="position:fixed;inset:0;z-index:200;background:#0d0b0a;opacity:1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f2ede0;font-family:system-ui,sans-serif;text-align:center;padding:20px"></div>'); } catch (e) {}
 </script>
 <script type="module">import('./src/chuyen.js').then((m) => m.moMan());</script>
 <canvas id="c"></canvas>
@@ -73,7 +73,7 @@ try { const t = JSON.parse(sessionStorage.getItem('tx_the') || 'null'); if (t &&
     <b>📱 Điện thoại</b>: xoay ngang màn hình, dùng nút chạm hiện trên màn.<br>
     <b>📌 Manh mối</b>: mỗi vùng ghép đúng các thẻ trên bảng mới ra kết luận – có kết luận mới rời vùng được. Nối sai không sao.
   </div>
-  <script>try { if (JSON.parse(localStorage.getItem('tx_luu') || '{}').co?.het_game) document.getElementById('toTuDo').classList.remove('hide'); } catch (e) {}</script>
+  <script>try { if (JSON.parse(localStorage.getItem('xk_luu') || '{}').co?.het_game) document.getElementById('toTuDo').classList.remove('hide'); } catch (e) {}</script>
   <details id="dev"><summary>🛠 Cho người làm game (bản thử từng phần)</summary>
   <button id="toPho" onclick="location.search='pho=khu-tro'">🚶 Phố khu trọ (đi bộ)</button>
   

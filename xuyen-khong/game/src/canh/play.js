@@ -139,7 +139,7 @@ export async function playScene(data, { auto = false } = {}) {
     chu: (a) => { const el = $('cTitle'), D = docLuu().dem || {}; el.textContent = a.join(' ').replace('{dem_phong}', D.phong || 0).replace('{dem_khai}', D.khai || 0); el.classList.add('on'); },   // @chu <chữ lớn giữa màn>
     toi: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = k; }),   // @toi [giây] – tối dần
     sang: ([d = '1']) => tween(num(d), (k) => { $('fade').style.opacity = 1 - k; }),   // @sang [giây] – sáng dần
-    anh: ([k, ...ten]) => {   // @anh <khoá vùng> <tên ảnh…> – đèn hẹn giờ 3·2·1, "tách" (loé trắng), khung ảnh viền + tên đứng 2,6 giây; lưu vào Nhật ký: tx_luu.anh[khoá] = { ten, nguoi }
+    anh: ([k, ...ten]) => {   // @anh <khoá vùng> <tên ảnh…> – đèn hẹn giờ 3·2·1, "tách" (loé trắng), khung ảnh viền + tên đứng 2,6 giây; lưu vào Nhật ký: xk_luu.anh[khoá] = { ten, nguoi }
       const t = ten.join(' '), L = docLuu(); L.anh ??= {}; L.anh[k] = { ten: t, nguoi: Object.values(actors).filter((a) => a.root.visible).length };
       let el = $('cAnh'); if (!el) { el = document.createElement('div'); el.id = 'cAnh'; el.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:40;display:flex;align-items:flex-end;justify-content:center;font:700 22px "Noto Serif","Times New Roman",Times,serif;color:#3a2a1a;transition:opacity .4s;opacity:0'; document.body.appendChild(el); }
       const dem = $('cTitle'); let lo = 0;
@@ -280,7 +280,7 @@ export function dieuKien(k, L = docLuu()) {
   if (/^dem_(phong|khai|hoa)$/.test(k)) { const p = L.dem?.phong || 0, kh = L.dem?.khai || 0; return k === 'dem_phong' ? p > kh : k === 'dem_khai' ? kh > p : p === kh; }
   return !!(L.tui?.[k] || L.co?.[k]);
 }
-/* ---------- lựa chọn: cờ cốt truyện + Quý mến vùng (QM) + thân thiết (TT) lưu ở localStorage 'tx_luu' ---------- */
+/* ---------- lựa chọn: cờ cốt truyện + Quý mến vùng (QM) + thân thiết (TT) lưu ở localStorage 'xk_luu' ---------- */
 export function hieuChon(s) {
   const co = [...s.matchAll(/⟨cờ:\s*([\w-]+)\s*⟩/g)].map((m) => m[1]), qm = +(s.match(/QM\s*([+-]\d+)/) || [0, 0])[1];
   const tt = Object.fromEntries([...s.matchAll(/TT\s+(\S+)\s*([+-]\d+)/g)].map((m) => [m[1], +m[2]]));

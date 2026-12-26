@@ -17,7 +17,7 @@ async function runPho({ id = 'khu-tro' } = {}) {
     if (D.diem[i].phu && !process.env.PHU) continue;
     if (D.diem[i].phu && D.diem[i].truoc && !D.diem.slice(0, i).some((d) => d.id === D.diem[i].truoc)) continue;
     if (D.diem[i].khongCo && D.diem.some((d) => d.neuCo === D.diem[i].khongCo)) continue;   // biến thể 'chưa có cờ' – bot gieo sẵn mọi cờ neuCo   // điểm phụ: ngoài mạch chính (PHU=1: thử cả điểm phụ)
-    await pg.goto(U); await pg.evaluate((xong) => localStorage.setItem('tx_luu', JSON.stringify({ pho: xong[0], co: xong[1], qm: 999 })), [D.diem.slice(0, i).map((d) => d.id), Object.fromEntries(D.diem.filter((d) => d.neuCo).map((d) => [d.neuCo, 1]))]);   // bật cờ của điểm tuỳ chọn để thử luôn
+    await pg.goto(U); await pg.evaluate((xong) => localStorage.setItem('xk_luu', JSON.stringify({ pho: xong[0], co: xong[1], qm: 999 })), [D.diem.slice(0, i).map((d) => d.id), Object.fromEntries(D.diem.filter((d) => d.neuCo).map((d) => [d.neuCo, 1]))]);   // bật cờ của điểm tuỳ chọn để thử luôn
     await pg.goto(U); await pg.waitForFunction(() => window.__xh?.pho, null, { timeout: 30000 });
     let ok = false, cu = null;
     if (D.diem[i].phu) { const d = D.diem[i]; for (const [ox, oz] of [[.8, 0], [-.8, 0], [0, .8], [0, -.8]]) if (D.dat.some(([a, b, c, e]) => d.x + ox > a && d.x + ox < c && d.z + oz > b && d.z + oz < e)) { await pg.evaluate(([x, z]) => __xh.tele(x, z), [d.x + ox, d.z + oz]); break; } }   // điểm phụ: mũi tên chỉ mạch chính nên dịch tới cạnh điểm

@@ -1,4 +1,4 @@
-/* Bá Vương Thời Xưa – hồ sơ nhân vật (thiết kế). Nguồn chung cho NHAN_VAT.md và trang mô hình voxel.
+/* Bá Vương Xuyên Không – hồ sơ nhân vật (thiết kế). Nguồn chung cho NHAN_VAT.md và trang mô hình voxel.
    tier: A đầy đủ · B vừa · C gọn.
    look (cùng khung người Bá Vương, cao 1 = ~1,75 m):
      h: hệ số cao · w: hệ số ngang (vai, bụng) · skin, hair: màu · hs: kiểu tóc
@@ -56,7 +56,7 @@ const CHARS = [
   lookTxt:'Cao vừa, dáng gọn. Tóc đen dựng. Khăn đỏ buộc trán (dấu hiệu từ Bá Vương). Áo phông trắng đã ngả màu, quần bò sẫm, giày vải trắng lấm bùn dần theo chặng. Băng cổ tay đỏ.',
   pers:'Ít nói, làm nhiều. Lì, không chịu bỏ bạn. Hài kiểu khô, đáp một câu ngắn là xong. Ghét bắt nạt, ghét người lớn ỷ thế. Không bao giờ cầm vũ khí.',
   speech:{ xh:'tao – mày với bạn cùng tuổi; cháu – chú/cô/bác/ông/bà; em – anh/chị; con – bố mẹ', catch:['"Đánh đúng người."','"Thế thì đi."','"Giờ thì có rồi."'], style:'Câu ngắn, ít cảm thán. Khi tức thì càng nói ít.' },
-  fight:{ st:[160,12,11,10], talent:'Toàn diện: combo 3 đòn, đá nặng, túm, đỡ/né; nộ Lốc Xoáy; tối thượng Bá Vương Thời Xưa (mở sau đại chiến).', combo:'Chiêu đôi với mọi đồng đội (xem từng người).', ai:'Người chơi điều khiển.', road:'Lái Wave của bố – xe chậm nhưng bền, sửa được dọc đường.' },
+  fight:{ st:[160,12,11,10], talent:'Toàn diện: combo 3 đòn, đá nặng, túm, đỡ/né; nộ Lốc Xoáy; tối thượng Bá Vương Xuyên Không (mở sau đại chiến).', combo:'Chiêu đôi với mọi đồng đội (xem từng người).', ai:'Người chơi điều khiển.', road:'Lái Wave của bố – xe chậm nhưng bền, sửa được dọc đường.' },
   rel:[['Tùng','bạn thân nhất từ lớp 11'],['Khải','đối thủ cũ thành bạn, cà khịa bảng đếm'],['Long','đàn anh cũ, từng đánh bại ở sân thượng'],['Mai','chị khoá trên, dần thân'],['Mẹ Phong','sợ con đánh nhau, Phong nói dối "đi chơi"']],
   arc:'Đi tìm bạn → học cách dựa vào người khác. Mở đầu định đi một mình; cuối game đứng giữa 13 người và cả bốn vùng. Câu chốt ở đoạn kết: "Hè này đánh đúng người."',
   lines:{ ra:'Đánh đúng người thôi.', cuu:'Tao đây.', guc:'…Chưa xong đâu.', ha:'Một.' },

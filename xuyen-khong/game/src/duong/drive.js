@@ -200,7 +200,7 @@ export async function playRoad(D, { auto = false } = {}) {
   });
   // rượt (D.dua.ruot): đối thủ đầu là xe tải – ôm cua chậm hơn (ruot.cham), xa quá ruot.xa thì chạy chậm lại chờ (để người chơi đuổi kịp), sát quá thì rú ga
   const dua = { on: !!D.dua, chay: false, vang: 0, ruot: D.dua?.ruot, thay: false };
-  // đồ dự phòng trong túi (tx_luu.tui): săm + bộ đồ nghề = tự thay khi thủng; can xăng = đổ khi cạn. L.xe.xang: tiệm sửa xe đổ thêm cho quãng kế tiếp
+  // đồ dự phòng trong túi (xk_luu.tui): săm + bộ đồ nghề = tự thay khi thủng; can xăng = đổ khi cạn. L.xe.xang: tiệm sửa xe đổ thêm cho quãng kế tiếp
   const tuiD = () => { const T = { ...(docLuu().tui || {}) }; for (const [k, v] of Object.entries(stats.tui || {})) T[k] = Math.max(0, (T[k] || 0) + v); return T; };
   const dungTui = (k) => { stats.tui = { ...(stats.tui || {}) }; stats.tui[k] = (stats.tui[k] || 0) - 1; };
   let xangThem = 0; if (!auto) { const Lx = docLuu(); xangThem = Lx.xe?.xang || 0; if (xangThem) { delete Lx.xe.xang; ghiLuu(Lx); } }

@@ -1,6 +1,6 @@
 /* 🚶 Bản đồ đi bộ (phố, làng…): Phong đi lại, E nói chuyện / vào điểm, điểm mở theo cốt truyện.
    Dữ liệu: src/pho/<khoá>.js (dat, chan, diem, vat, phu, nguoi, qua, xe). Máy quay giống trận đánh (trên cao chéo sau lưng).
-   Nhà che giữa máy và Phong tự ẩn. Tiến độ: tx_luu.pho (src/luu.js). */
+   Nhà che giữa máy và Phong tự ẩn. Tiến độ: xk_luu.pho (src/luu.js). */
 import * as THREE from 'three';
 import { taoRenderer, tuHa } from '../do-hoa.js';
 import { Actor, loadChars, dialogUI } from '../canh/play.js';
@@ -109,7 +109,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (dang) { const cot = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, 6, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false })); cot.position.y = 3; g.add(cot); }
     diemM.push({ d, g, ring, dang });
   }
-  // việc vặt (diem.viec): nhận ở điểm → giữ E ở từng chỗ (bóc giấy, lau kính…) → quay lại điểm báo xong → nhận đồ. Lưu ở tx_luu.viec
+  // việc vặt (diem.viec): nhận ở điểm → giữ E ở từng chỗ (bóc giấy, lau kính…) → quay lại điểm báo xong → nhận đồ. Lưu ở xk_luu.viec
   L.viec ??= {};
   // việc đang làm: việc ở điểm phụ đã nhận dở > việc của điểm chính kế tiếp > việc ở điểm phụ đang mở (mỗi lúc chỉ 1 việc)
   const phuViec = data.diem.filter((d) => d.viec && moPhu(d) && !xong.has(d.id));
