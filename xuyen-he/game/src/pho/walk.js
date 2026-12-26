@@ -15,6 +15,7 @@ import { MANH, theCo, coKet, ghepHet, moBangManhMoi } from '../manh-moi.js';
 import { DIEM_CHUP, VUNG_CHUP, chupCuaVung } from '../diem-chup.js';
 import { HEROES } from '../data.js';
 import { moNhatKy } from '../nhat-ky.js';
+import { coChoNgoi, datGhe } from '../render/ghe-ngoi.js';
 import { nhac, NHAC_BO, khiBam, nutAm, buoc, getAC, amOut } from '../am-thanh.js';
 
 const $ = (id) => document.getElementById(id);
@@ -67,6 +68,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     let noi = n.noi; for (const [k, v] of Object.entries(n.sau || {})) if (coDiem(k)) noi = v;
     npcs.push({ a, n, noi, k: 0, h0: a.root.rotation.y });
   }
+  for (const o of npcs) if (o.n.ngoi) { const { x, z } = o.a.root.position; if (!coChoNgoi(scene, x, z, npcs.map((q) => q.a.root))) datGhe(scene, x, z, o.a.root.rotation.y, Math.round(x * 7 + z * 3)); }   // người ngồi mà dưới không có gì → khúc gỗ / hòn đá
   // màn lén (data.len) + rượt (data.duoi): bảo vệ / camera có vùng nhìn hình quạt trên sàn; bị thấy → về chỗ an toàn gần nhất
   const LEN = data.len && (!data.len.khi || coDiem(data.len.khi)) && !(data.len.den && coDiem(data.len.den)) && (!auto || /[?&]len=1/.test(location.search)) ? data.len : null;
   const veAnToan = () => { const d = [...data.diem].reverse().find((o) => xong.has(o.id) && !o.tudong && o.x != null); return d ? [d.x + (d.anToan?.[0] || 0), d.z + (d.anToan?.[1] || 1.4)] : [data.phong[0], data.phong[1]]; };
@@ -117,7 +119,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     if (da && data.diem.some((o) => o !== d && o.x === d.x && o.z === d.z && (o === next || (xong.has(o.id) && data.diem.indexOf(o) > data.diem.indexOf(d))))) continue;   // chung chỗ → chỉ hiện cái mới nhất
     const g = new THREE.Group(); g.position.set(d.x, .03, d.z); scene.add(g);
     const ring = new THREE.Mesh(new THREE.RingGeometry(.75, .95, 32), new THREE.MeshBasicMaterial({ color: dang ? '#ffcf4a' : d.phu && !xong.has(d.id) ? '#5ad0ff' : '#f2ede0', transparent: true, opacity: dang ? .9 : d.phu && !xong.has(d.id) ? .75 : .35, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; g.add(ring);
-    if (dang) { const cot = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, 6, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false })); cot.position.y = 3; g.add(cot); }
+    ring.visible = false; if (false) { const cot = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, 6, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false })); cot.position.y = 3; g.add(cot); }
     diemM.push({ d, g, ring, dang });
   }
   // việc vặt (diem.viec): nhận ở điểm → giữ E ở từng chỗ (bóc giấy, lau kính…) → quay lại điểm báo xong → nhận đồ. Lưu ở xh_luu.viec
@@ -180,6 +182,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   // HUD
   const hud = el('div', 'phoHud', '');
+  const chams = []; let dauKhoa = '';
   const viec = el('div', 'phoViec', '', hud), goi = el('div', 'phoGoi', '', hud);
   const capNhat = () => {
     const T = dichD(), nhan = (d) => d.phu ? '<b style="color:#5ad0ff">Việc phụ</b>' : '<b>Việc tiếp</b>', doi = Object.keys(CHUOI).some((k) => buocPhu(k) && moPhu(buocPhu(k))) ? ' <span style="opacity:.6;font-size:12px">· 📋 đổi</span>' : '';
@@ -190,17 +193,27 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       : `${nhan(T)} ${T.ten}<br><i>${T.o}</i> · <span id="phoM"></span>${doi}`;
     const kt = theoK && buocPhu(theoK); if (kt && !moPhu(kt) && !vs?.nhan) viec.innerHTML += `<br><span style="color:#5ad0ff;font-size:12px">Việc phụ "${diemId[theoK].ten}" đang chờ: ${kt.qm ? 'cần Quý mến ' + kt.qm : 'làm tiếp mạch chính trước'}</span>`;
     viec.style.borderLeftColor = (vs?.nhan ? vd : T)?.phu ? '#5ad0ff' : '#ffcf4a'; mui.material.color.set(viec.style.borderLeftColor);
+    veTheo();
   };
   // 📋 cột sáng xanh ở bước phụ đang theo + dấu "!" xanh trên đầu người giao việc phụ chưa làm (không có người thì trên điểm)
-  const cotPhu = new THREE.Mesh(new THREE.CylinderGeometry(.7, .7, 6, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#5ad0ff', transparent: true, opacity: .18, side: THREE.DoubleSide, depthWrite: false })); cotPhu.visible = false; scene.add(cotPhu);
-  const texCham = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#5ad0ff'; x.beginPath(); x.arc(32, 32, 28, 0, 7); x.fill(); x.fillStyle = '#0a2a3a'; x.font = '900 46px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('!', 32, 35); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-  const chams = [];
+  // 📋 dấu nhiệm vụ trên đầu người giao việc (không có người thì nổi trên điểm): ! vàng = chính, ! xanh = phụ, ? = việc xong, quay lại báo. Không vẽ vòng / cột ở khu vực.
+  const texDau = {}, dauTex = (ch, mau) => texDau[ch + mau] ??= (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 96; const x = c.getContext('2d');
+    x.font = '900 84px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 12; x.strokeStyle = '#1a120a'; x.strokeText(ch, 32, 52); x.fillStyle = mau; x.fillText(ch, 32, 52);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   function veTheo() {
-    const T = vs?.nhan ? vd : dichD(); cotPhu.visible = !!T?.phu && !xong.has(T.id); if (cotPhu.visible) cotPhu.position.set(T.x, 3, T.z);
+    const ds = [];
+    for (const o of diemM) { const d = o.d; if (TRON && d.id === TRON.diem) continue;
+      const dangViec = vs?.nhan && vd === d; if (dangViec && conCho().length) continue;   // đang làm dở: dấu nằm ở chỗ sáng xanh, không trên người
+      if (!(o.dang || (d.phu && !xong.has(d.id) && moPhu(d))) && !dangViec) continue;
+      ds.push([d, dangViec ? '?' : '!', d.phu ? '#5ad0ff' : '#ffcf4a']); }
+    const k = ds.map(([d, c, m]) => d.id + c + m).join(); if (k === dauKhoa) return; dauKhoa = k;
     for (const c of chams) c.removeFromParent(); chams.length = 0;
-    for (const k of Object.keys(CHUOI)) { const b = buocPhu(k); if (!b || !moPhu(b) || (vs?.nhan && vd === b)) continue;
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texCham, depthTest: false })); sp.scale.setScalar(.45); sp.renderOrder = 9; const ng = npcs.find((o) => o.n.den === b.id);
-      if (ng) { sp.position.y = 2.25; ng.a.root.add(sp); } else { sp.position.set(b.x, 2, b.z); scene.add(sp); } chams.push(sp); }
+    for (const [d, ch, mau] of ds) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dauTex(ch, mau), depthTest: false })); sp.scale.set(.42, .63, 1); sp.renderOrder = 9; sp.userData.y0 = 0;
+      const ng = npcs.find((o) => o.n.den === d.id || (o.n.id === d.nguoi));
+      if (ng) { sp.userData.y0 = ng.a.pose === 'ngoi' ? 1.75 : 2.3; ng.a.root.add(sp); } else { sp.userData.y0 = 2.1; sp.position.set(d.x, 2.1, d.z); scene.add(sp); }
+      sp.position.y = sp.userData.y0; chams.push(sp);
+    }
   }
   function moNhiemVu() {
     if (document.getElementById('phoNV')) return; noiDang = true; held.clear();
@@ -495,7 +508,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       if (Math.abs(dxp) < 1.1 && Math.abs(dzp) < .7) { const nz = o.g.position.z + Math.sign(dzp || 1) * .72; if (thoang(p.x, nz)) p.z = nz; if (!o.coi || now - o.coi > 1500) { o.coi = now; bao('Bíp bíp!'); } }
     }
     // điểm sáng nhấp nháy
-    for (const o of diemM) if (o.dang) { o.ring.scale.setScalar(1 + Math.sin(now * .004) * .06); o.g.visible = !(o.d === vd && vs.nhan && conCho().length) && !(TRON && o.d.id === TRON.diem); }
+    for (const c of chams) c.position.y = c.userData.y0 + Math.sin(now * .004) * .07;   // dấu nhiệm vụ nhấp nhô
     // mũi tên chỉ đường
     if (dichD() || vs?.nhan) {
       const t = dich(), [hx, hz] = huong(p.x, p.z, t[0], t[1]), l = Math.hypot(t[0] - p.x, t[1] - p.z);

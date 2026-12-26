@@ -332,6 +332,17 @@ export const BO = {
       for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; box(.18, .14, .18, M('#7a7a76'), Math.sin(a) * .5, .07, Math.cos(a) * .5, g); }
       const ngon = []; for (const [r, h, c, y] of [[.28, .7, '#ff8a1c', .35], [.16, .5, '#ffd23a', .3]]) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .9 })); m.position.y = y; g.add(m); ngon.push(m); }
       const den = new THREE.PointLight('#ffb070', 3.5, 8, 1.8); den.position.y = 1.1; g.add(den);
+      // đồ quanh lửa: nồi ngô luộc trên ba hòn đá, mấy bắp ngô nướng gác viền, bao tải, can nước, săm xe đang vá (của Hùng), bịch tăm hương đuổi muỗi
+      { const nd = new THREE.Group(); nd.position.set(.95, 0, .75); g.add(nd);
+        for (let i = 0; i < 3; i++) { const a = i * 2.09; box(.14, .16, .14, M('#6a6a66'), Math.sin(a) * .16, .08, Math.cos(a) * .16, nd); }
+        const noi = new THREE.Mesh(new THREE.CylinderGeometry(.2, .17, .22, 12), M('#9aa0a4', .4)); noi.position.y = .27; nd.add(noi);
+        const nap = new THREE.Mesh(new THREE.CylinderGeometry(.21, .21, .02, 12), M('#b0b4b8', .4)); nap.position.y = .39; nap.rotation.z = .35; nap.position.x = .06; nd.add(nap);
+        for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.04, .03, .22, 6), M('#e8c040')); b.position.set(-.04 + i * .08, .44, -.05); b.rotation.z = 1.1 + i * .3; nd.add(b); } }
+      for (let i = 0; i < 3; i++) { const a = -.9 + i * .35, b = new THREE.Mesh(new THREE.CylinderGeometry(.04, .03, .22, 6), M(i === 1 ? '#c88a2a' : '#d8a030')); b.position.set(Math.sin(a) * .55, .16, Math.cos(a) * .55); b.rotation.set(Math.PI / 2, a, 0); g.add(b); }
+      { const bt = box(.5, .3, .35, M('#c8b080'), -1.7, .15, -.5, g); bt.rotation.y = .4; const can = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .34, 10), M('#2a6aa8', .5)); can.position.set(-1.75, .17, -.05); g.add(can); }
+      { const sam = new THREE.Mesh(new THREE.TorusGeometry(.3, .05, 6, 18), M('#1a1a1a', .7)); sam.rotation.x = -Math.PI / 2; sam.position.set(.55, .05, -1.45); g.add(sam);
+        box(.12, .05, .08, M('#c8382a'), .3, .03, -1.15, g); box(.1, .1, .1, M('#e8e0d0'), .9, .05, -1.2, g); }   // hộp keo, cục xà phòng thử săm
+      { const h = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .05, 10), M('#2a8a4a')); h.position.set(-1.0, .03, -.9); g.add(h); const q = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .25, 4), M('#7a3a1a')); q.position.set(-1.0, .17, -.9); q.rotation.z = .2; g.add(q); }   // hương muỗi
       lua = { g, ngon, den }; const t0 = performance.now();
       const nhay = () => { if (!lua || lua.g !== g) return; requestAnimationFrame(nhay); const t = (performance.now() - t0) / 1000; ngon.forEach((m, k) => { m.scale.set(1, .85 + Math.sin(t * (9 + k * 4)) * .15 + Math.sin(t * 23) * .05, 1); m.rotation.y = t * (2 + k); }); den.intensity = 3.3 + Math.sin(t * 13) * .6 + Math.sin(t * 31) * .3; };
       nhay();

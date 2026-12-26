@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { taoRenderer, tuHa } from '../do-hoa.js';
 import { buildPaint } from '../render/painted.js';
 import { buildProp } from '../render/props.js';
+import { coChoNgoi, datGhe } from '../render/ghe-ngoi.js';
 import { HEROES } from '../data.js';
 import { BO, TROI } from './bo-canh.js';
 import { docLuu, ghiLuu as luu } from '../luu.js';
@@ -106,7 +107,7 @@ export async function playScene(data, { auto = false } = {}) {
     vai: ([id, p, h = '0']) => { const C = byId[id]; if (!C) throw new Error('Không có nhân vật ' + id); const a = actors[id] = new Actor(id, C, scene); const [x, z] = xz(p); a.root.position.set(x, 0, z); a.root.rotation.y = num(h) * Math.PI / 180; },   // @vai <id> x,z [hướng°]
     xe: ([id, loai, p, h = '0']) => { const b = buildProp(loai); scene.add(b.g); const [x, z] = xz(p); b.g.position.set(x, 0, z); b.g.rotation.y = num(h) * Math.PI / 180; xe[id] = { g: b.g, riders: [] }; },   // @xe <tên> <wave|dream|…> x,z [hướng°]
     len: ([ai, x]) => { const a = actors[ai], v = xe[x]; v.g.add(a.root); a.root.position.set(0, .2 - v.riders.length * .02, -.26 - v.riders.length * .5); a.root.rotation.y = 0; a.pose = 'lai'; v.riders.push(a); },   // @len <ai> <xe>
-    lam: ([ai, p]) => { actors[ai].pose = p; },
+    lam: ([ai, p]) => { const a = actors[ai]; a.pose = p; if (p === 'ngoi') { const { x, z } = a.root.position; if (!coChoNgoi(scene, x, z, Object.values(actors).map((o) => o.root))) a.ghe = datGhe(scene, x, z, a.root.rotation.y, [...ai].reduce((s, c) => s + c.charCodeAt(0), 0)); } },   // ngồi mà dưới không có gì → tự đặt khúc gỗ / hòn đá (render/ghe-ngoi.js)
     co: (a) => { const qm = +((a.find((x) => /^qm=/.test(x)) || 'qm=0').slice(3)); ghiLuu({ co: a.filter((x) => !/^qm=/.test(x)), qm, tt: {} }); },   // @co <cờ…> [qm=10] – ghi cờ / quý mến ngoài lựa chọn
     bo: ([k, ...a]) => { set[k]?.(...a); },   // @bo <việc> [tham số] – việc riêng của bộ cảnh (vd. @bo tv quangcao, @bo giay hien)   // @lam <ai> dung|vay|khoanh|uong|ngoi|lai|cuoi|dap
     quay: ([ai, to]) => { const a = actors[ai], o = to.includes(',') ? new THREE.Vector3(xz(to)[0], 0, xz(to)[1]) : actors[to]?.root.getWorldPosition(new THREE.Vector3()) || xe[to]?.g.position || null;   // @quay <ai> <ai2|xe|x,z|hướng°>
@@ -236,7 +237,7 @@ export async function playScene(data, { auto = false } = {}) {
   // chạy từng bước
   const dem = (L) => L.reduce((n, s) => n + 1 + (s.chon ? (s.hoi ? s.chon.reduce((a, o) => a + 1 + dem(o.steps), 0) : Math.max(...s.chon.map((o) => dem(o.steps)))) : 0), 0);
   const st = { i: 0, n: dem(top), done: false, skipped: false, chon: [] };
-  window.__xh = { canh: st };
+  window.__xh = { canh: st, camera, scene, actors };   // móc cho bot / ảnh thử
   $('skip').onclick = () => { st.skipped = true; ui.cancel(); chonUI.cancel(); };
   const chonUI = choiceUI(auto);
   async function run(list) {

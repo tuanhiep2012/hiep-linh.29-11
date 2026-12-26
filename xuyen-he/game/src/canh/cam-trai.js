@@ -11,6 +11,7 @@ export default {
   kich: `
 @troi dem
 @bo lua 23,13
+@xe xe wave 21,10 100
 @vai phong 22,13.4 110
 @vai khai 23.4,14.4 190
 @vai khoa 24.2,13.2 260
