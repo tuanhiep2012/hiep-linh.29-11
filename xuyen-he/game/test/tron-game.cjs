@@ -51,6 +51,8 @@ const log = (...a) => process.env.LOG && console.error(...a);
         const ok = await pg.waitForFunction(() => !document.getElementById('end').classList.contains('hide'), null, { timeout: 900000 }).then(() => 1).catch(() => 0); if (!ok || errs.length) { loi.push([map, nx, errs[0] || 'trận không xong']); break; }
       } else {   // trận / lái xe: mở thử 6 giây, rồi ghi xong + cờ thắng
         await pg.goto(url); await pg.waitForTimeout(6000); if (errs.length) { loi.push([map, nx, errs[0]]); break; }
+        const dung = await pg.evaluate((t) => t ? !!window.__xh?.G : !!window.__xh?.duong, di.startsWith('tran='));   // mở đúng chế độ (không lạc về bản đồ)
+        if (!dung) { loi.push([map, nx, 'mở nhầm chế độ: ' + di]); break; }
         if (di.startsWith('tran=')) { const T = (await TRAN[di.slice(5).split('&')[0]]()).default, it = (T.thoai?.sau?.thang || []).filter((x) => !Array.isArray(x));
           await setL((it) => { const L = JSON.parse(localStorage.getItem('xh_luu') || '{}'); L.co ??= {}; for (const o of it) { for (const c of o.co || []) L.co[c] = 1; if (o.qm) L.qm = (L.qm || 0) + o.qm; } localStorage.setItem('xh_luu', JSON.stringify(L)); }, it); }
         await ghi(d.id);

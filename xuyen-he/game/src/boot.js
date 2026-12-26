@@ -1,4 +1,4 @@
-/* Điểm vào: ?canh=<khoá> chạy cắt cảnh, ?duong=<khoá> lái quãng đường, còn lại vào bản thử đánh nhau. ?auto=1: bot chạy nhanh, tự qua thoại. */
+/* Điểm vào: ?canh=<khoá> chạy cắt cảnh, ?duong=<khoá> lái quãng đường, ?tran=<khoá> vào trận (kể cả khi có pho= để quay về), ?pho=<khoá> bản đồ đi bộ, còn lại bản thử đánh nhau. ?auto=1: bot chạy nhanh, tự qua thoại. */
 const q = new URLSearchParams(location.search), canh = q.get('canh'), duong = q.get('duong'), auto = q.has('auto');
 const $ = (id) => document.getElementById(id);
 const { nutVePho } = await import('./luu.js');
@@ -24,7 +24,7 @@ if (canh) {
   const data = (await (DUONG[duong] || DUONG['duong-1'])()).default;
   $('canhUI').classList.remove('hide'); $('fade').style.opacity = 0; $('skip').classList.add('hide');
   await playRoad(data, { auto });
-} else if (q.get('pho')) {
+} else if (q.get('pho') && !q.get('tran')) {   // có tran= thì vào trận (pho= lúc đó chỉ là bản đồ để quay về)
   $('menu').classList.add('hide');
   const { PHO } = await import('./pho/index.js'), { playPho } = await import('./pho/walk.js');
   $('canhUI').classList.remove('hide'); $('fade').style.opacity = 0; $('skip').classList.add('hide');

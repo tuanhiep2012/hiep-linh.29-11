@@ -326,3 +326,4 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
 - **Bản phát hành**: `node tools/phat-hanh.js <thư mục>` chép `game/` bỏ test / xưởng võ / thử tải / mục dev, in danh sách file để đăng artifact "Bá Vương Xuyên Hè".
   - `main.js` phải chịu được khi thiếu nút của mục dev (`$('toTran')` có thể null).
 - Thử: `__xh.thang()` thắng ngay để xem thoại sau trận.
+- **Sửa lỗi nặng (26/12)**: từ bản đồ vào trận (địa chỉ `?tran=…&pho=<bản đồ về>`), `boot.js` lại mở bản đồ vì xét `pho=` trước, khiến người chơi kẹt ngay trận đầu (Tỉ thí). Lỗi có từ 23/12. Giờ có `tran=` thì luôn vào trận. Bot trọn game kiểm thêm việc trang mở đúng chế độ (trận có `__xh.G`, lái xe có `__xh.duong`).
