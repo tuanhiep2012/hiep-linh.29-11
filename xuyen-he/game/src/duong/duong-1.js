@@ -9,7 +9,7 @@ export default {
   // tim đường: điểm điều khiển [x, z] (m), nối mượt; đường nhựa rộng 7 m, đồng lúa hai bên
   tim: [[0, 0], [0, -180], [35, -380], [15, -560], [-35, -760], [-20, -950], [25, -1150], [20, -1400]],
   // đoàn xe theo thứ tự hàng dọc: [người lái, xe, người ngồi sau]
-  doan: [['phong', 'wave'], ['khai', 'dream'], ['khoa', 'cub'], ['hung', 'bagac', 'dai']],
+  doan: [['phong', 'wave'], ['khai', 'dream']],   // KICH_BAN: Đường 1 chỉ 2 người / 2 xe (Khoa, Hùng gặp ở làng)
   xang: 42, hao: .06,                          // xăng ban đầu (0–100), hao mỗi mét lúc chạy – hết sau ~700 m chạy (trước trạm)
   ten_noi: { 'Bà cụ': 'bacu' },                // tên trong thoại → id chars-data khi khác tên hồ sơ
   phu: {                                       // vai phụ chưa có trong chars-data

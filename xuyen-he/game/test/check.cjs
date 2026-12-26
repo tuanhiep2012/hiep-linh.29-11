@@ -85,6 +85,15 @@ const imp = (p) => import(require('url').pathToFileURL(path.join(ROOT, p)).href)
       if (!trong(D.phong[0], D.phong[1])) bad.push('chỗ Phong đứng ngoài vùng đi được');
       for (const d of D.diem) { if (d.viec) { for (const k of Object.keys(d.viec.do || {})) if (!DOs[k]) bad.push(`việc ${d.id}: đồ "${k}" chưa có trong DO (luu.js)`); if (!d.viec.cho?.length && !d.viec.vit) bad.push(`việc ${d.id}: chưa có chỗ làm`); for (const c of d.viec.cho || []) if (!trong(c.x, c.z)) bad.push(`việc ${d.id}: chỗ (${c.x}, ${c.z}) ngoài vùng đi được`); } else { const [k, v] = (d.mo || '').split('='); if (!co[k]?.[v]) bad.push(`điểm ${d.id}: không có ${d.mo}`); } if (!trong(d.x, d.z)) bad.push(`điểm ${d.id}: ngoài vùng đi được`); }
       for (const n of D.nguoi) { if (!ids4.has(n.id)) bad.push(`người "${n.id}" không có`); for (const k of [n.den, n.khi, ...Object.keys(n.sau || {})]) if (k && !D.diem.some((d) => d.id === k) && !TAT_DIEM.has(k)) bad.push(`người ${n.id}: điểm "${k}" không có`); if (!n.noi?.length) bad.push(`người ${n.id}: chưa có câu nói`); }
+      { // vùng đi phải liền một khối: hai ô nối nhau khi chồng lên nhau ít nhất 0,8 m (chạm góc / khe hẹp = tường ẩn); điểm, tiệm, trạm phải đứng tới được từ chỗ Phong
+        const R = D.dat, cum = R.map((_, i) => i), goc = (i) => (cum[i] === i ? i : (cum[i] = goc(cum[i])));
+        const noi = (i, j) => { const [a, b, c, d] = R[i], [e, f, g, h] = R[j], x0 = Math.max(a, e), x1 = Math.min(c, g), z0 = Math.max(b, f), z1 = Math.min(d, h); return x0 <= x1 && z0 <= z1 && Math.max(x1 - x0, z1 - z0) >= .8; };
+        for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) if (noi(i, j)) cum[goc(i)] = goc(j);
+        const o = (x, z) => { const i = R.findIndex(([a, b, c, d]) => x > a && x < c && z > b && z < d); return i < 0 ? -1 : goc(i); }, st = o(D.phong[0], D.phong[1]);
+        const toi = (x, z, r = 1.4) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].some(([dx, dz]) => o(x + dx, z + dz) === st);
+        for (const d of D.diem) if (!toi(d.x, d.z)) bad.push(`điểm ${d.id} không đi tới được (vùng đi hở khe / chỉ chạm góc)`);
+        for (const t of [...(D.tram || []), ...(D.tiem?.x !== undefined ? [D.tiem] : [])]) if (!toi(t.x, t.z)) bad.push(`${t.ten || 'tiệm'} không đi tới được`);
+      }
       if (bad.length) { console.log(`✗ phố ${id}:\n  - ` + bad.join('\n  - ')); fail++; continue; }
       if (noBot) { console.log(`✓ phố ${id}: dữ liệu ổn (${D.diem.length} điểm, ${D.nguoi.length} người)`); continue; }
       const r = await require('./pho.cjs').runPho({ id });

@@ -7,7 +7,7 @@ export default {
   canh: 'nui',                                 // đường đèo: vách đá trái, vực phải, thông, sương
   dai: 1600,
   tim: [[0, 0], [0, -160], [40, -330], [-10, -480], [-60, -640], [-20, -800], [45, -950], [10, -1110], [-40, -1260], [-15, -1420], [20, -1600]],
-  // Khoa ngồi sau Phong từ đầu (xe đạp điện buộc lên thùng ba gác); ở trạm bấm Q đổi Khoa / Đại / Hùng
+  // Khoa ngồi sau Phong từ đầu (xe Cub của Khoa buộc lên thùng ba gác); ở trạm bấm Q đổi Khoa / Đại / Hùng
   doan: [['phong', 'wave', 'khoa'], ['khai', 'dream'], ['hung', 'bagac', 'dai']],
   ngoi_sau: ['khoa', 'dai', 'hung'],
   ttTen: 'Thân thiết (cả đoàn)',

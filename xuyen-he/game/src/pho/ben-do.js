@@ -19,10 +19,11 @@ export default {
     [25, -0.8, 29.4, 0.8],       // cầu bến đò
     [-41, -6.6, -29.6, -1.5],    // sân nhà ông ngoại Khoa
     [-27, -5.0, -21, -1.5],      // trước tiệm ông Bảy
+    [-29.6, -6.2, -18, -1.5],    // nền đất trước dãy nhà: nối sân ông ngoại – tiệm ông Bảy – sân đình (trước đây hở khe thành tường ẩn)
     [-18, -5.9, -2.4, -1.5],     // sân đình + quán chè Bà Sáu
     [-36, 1.5, -29.6, 6],        // bãi cỏ gốc gạo
-    [9.8, 1.5, 12.6, 9.6],       // lối đất ra bãi bồi
-    [12, 9, 26, 34],             // bãi bồi
+    [9.8, 1.5, 12.6, 10.6],      // lối đất ra bãi bồi (chồng lên bãi bồi 1,6 m cho dễ đi)
+    [11, 9, 26, 34],             // bãi bồi
     [-7.2, 1.5, -5.6, 17.8],     // bờ ruộng xuống ruộng Hùng kéo cày
     [-11.4, 17.2, -1.4, 18.2],   // bờ ngang trước ruộng bùn
     [-21.6, 1.5, -20, 6.4],      // bờ ruộng xuống ruộng gặt

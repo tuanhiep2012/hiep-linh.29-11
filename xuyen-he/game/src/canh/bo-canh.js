@@ -230,7 +230,7 @@ function dungLang(scene, o) {
   }
   for (let x = 13; x <= 25; x += 4) { const b = buildProp('bientonDV'); b.g.position.set(x, 0, 4.2); b.g.rotation.y = Math.PI; scene.add(b.g); }
   // sông + bến đò + cột mốc
-  const song = new THREE.Mesh(new THREE.PlaneGeometry(60, 140), new THREE.MeshStandardMaterial({ color: '#5a8aa0', roughness: .25, metalness: .1 })); song.rotation.x = -Math.PI / 2; song.position.set(56, -.05, 0); scene.add(song);
+  const song = new THREE.Mesh(new THREE.PlaneGeometry(60, 140), new THREE.MeshStandardMaterial({ color: '#5a8aa0', roughness: .25, metalness: .1 })); song.rotation.x = -Math.PI / 2; song.position.set(56, -.008, 0); scene.add(song);   // phải cao hơn nền cỏ (−0,02) kẻo bị che
   san(1.6, 140, '#a89878', 26.2, 0, .01);
   box(4, .2, 1.6, M('#7a5a3a'), 27.6, .15, 0, scene); for (const x of [26, 29.4]) for (const z of [-.7, .7]) box(.14, .8, .14, M('#5a4a3a'), x, -.2, z, scene);
   P('thuyen', 31, 1.8, Math.PI / 2).position.y = -.3;
