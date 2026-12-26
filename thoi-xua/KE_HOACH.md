@@ -7,14 +7,14 @@
 - Phát hành: artifact web – một bản thử (công khai khi người dùng muốn) + một bản phát hành riêng tư.
 - Chia giai đoạn **theo chặng chơi được**. Hết mỗi giai đoạn: bot test → bản chơi thử → báo cáo ngắn → **người dùng duyệt** → sang giai đoạn sau.
 - Âm thanh tự tạo bằng WebAudio (không nhạc thương mại).
-- Luật chung của loạt Bá Vương *(giữ / đổi cho game này)*: Phong không cầm vũ khí · không tiền (đổi đồ, việc vặt) · không dựng lại nhân vật / thương hiệu game thật, không logo thật.
-- Luật riêng game này: …
+- Luật chung của loạt Bá Vương: **không** áp dụng luật cấm vũ khí và cấm tiền ở game này · không dựng lại nhân vật / thương hiệu game thật, không logo thật.
+- Luật riêng game này (người dùng chốt): nhà Trần 1285–1288 · Phong đi một mình, bạn đồng hành là người thời Trần · Phong cầm vũ khí đầy đủ · có tiền đồng · đánh trận có chỉ huy toán quân · 4 chặng · hào hùng xen hài, không máu me.
 
 ---
 
 ## GĐ 0 – Kịch bản
-- [ ] Ý tưởng một câu, bối cảnh, thời lượng, giọng văn.
-- [ ] Cốt truyện theo phần / chặng (`KICH_BAN.md`), danh sách nhân vật, trùm mỗi chặng.
+- [x] Ý tưởng một câu, bối cảnh, thời lượng, giọng văn.
+- [x] Cốt truyện theo phần / chặng (`KICH_BAN.md`), danh sách nhân vật, trùm mỗi chặng.
 - [ ] **Người dùng duyệt.**
 
 ## GĐ 1 – Thiết kế (tài liệu, chưa code)
