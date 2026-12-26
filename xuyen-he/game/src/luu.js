@@ -48,10 +48,18 @@ export function tomTat(i) {   // tóm tắt một ô cho menu
 export const CHIEU = { do_ngang: { ten: 'Đò Ngang', co: 'chieu_do_ngang', mo: 'Đòn nặng khi ≥ 2 địch quanh mình: quét ngang.' }, thac_do: { ten: 'Thác Đổ', co: 'chieu_thac_do', mo: 'Giữ K 0,8 giây rồi thả: đòn nặng phá đỡ.' } };
 export const coChieu = (k, L = docLuu()) => !!L.co?.[CHIEU[k].co] && !L.tat?.[k];
 // gắn nút "Về phố ▶" vào bảng cuối (trận, cảnh, đường) khi mở từ bản đồ phố
-export function nutVePho(panel, xong = true) {
+export const TEN_BAN = { 'khu-tro': 'Phố · khu trọ Bách Khoa', 'ben-do': 'Làng Bến Đò', 'ban-may': 'Bản Mây', 'bai-gio': 'Bãi Gió', 'pho-dem': 'Phố · đêm trước trận cuối', 'van-phong-khang': 'Văn phòng Đất Vàng' };
+// xong trận / cảnh / đường mở từ bản đồ: tự mờ dần về bản đồ (nút vẫn hiện để bấm về ngay). xong = false (thua): chỉ hiện nút, không tự về.
+// ngay: không chờ (cảnh); giây: chờ bao lâu trước khi tự về (bảng kết trận)
+export function nutVePho(panel, xong = true, { ngay = false, giay = 3 } = {}) {
   if (!tuPho || !panel) return; if (xong) xongDiem();
+  const ban = Q.get('pho') || 'khu-tro', ve = { 'khu-tro': 'Về phố', 'ben-do': 'Về làng', 'ban-may': 'Vào Bản Mây', 'bai-gio': 'Vào Bãi Gió', 'pho-dem': 'Về khu trọ' }[ban] || 'Về bản đồ';
+  const di = () => import('./chuyen.js').then((m) => m.diTo('pho=' + ban + '&tu=' + tuPho, TEN_BAN[ban] || '', ''));
+  const tuDong = xong && !Q.has('auto');
+  if (tuDong && ngay) { di(); return; }
   let b = panel.querySelector('.vePho'); if (!b) { b = document.createElement('button'); b.className = 'big vePho'; panel.appendChild(b); }
-  const ve = { 'khu-tro': 'Về phố', 'ben-do': 'Về làng', 'ban-may': 'Vào Bản Mây', 'bai-gio': 'Vào Bãi Gió', 'pho-dem': 'Về khu trọ' }[Q.get('pho') || 'khu-tro'] || 'Về bản đồ'; b.textContent = xong ? ve + ' ▶' : ve + ' (chưa xong)'; b.onclick = () => { location.search = 'pho=' + (Q.get('pho') || 'khu-tro') + '&tu=' + tuPho; };
+  b.textContent = xong ? ve + ' ▶' : ve + ' (chưa xong)'; b.onclick = di;
+  if (tuDong) { let n = giay; b.textContent = `${ve} ▶ (${n})`; const t = setInterval(() => { if (--n <= 0) { clearInterval(t); di(); } else b.textContent = `${ve} ▶ (${n})`; }, 1000); }
 }
 
 /* ---------- túi đồ: xh_luu.tui = { khoá: số } ; danh mục đồ ở DO ---------- */

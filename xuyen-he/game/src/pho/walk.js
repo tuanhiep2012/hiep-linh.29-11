@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { taoRenderer, tuHa } from '../do-hoa.js';
 import { Actor, loadChars, dialogUI } from '../canh/play.js';
+import { diTo } from '../chuyen.js';
 import { BO, TROI } from '../canh/bo-canh.js';
 import { buildProp } from '../render/props.js';
 import { danLook } from '../data.js';
@@ -311,13 +312,20 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       bao(`🩹 ${g.o.ai || 'Y sĩ'}: "${g.o.noi || 'Ngồi xuống, cô băng cho.'}" · +1 Băng gạc (H trong trận)`); return;
     }
     if (g.loai === 'diem' && !g.o.viec && g.o.mo.startsWith('pho=')) {   // điểm sang bản đồ đi bộ khác (vd. đột nhập văn phòng): ghi xong luôn rồi chuyển
-      st.di = g.o.mo; if (auto) return; L.pho = [...new Set([...(L.pho || []), g.o.id])]; if (g.o.buoi && L.co?.dong_ho_3_ngay) troiBuoi(L, g.o.buoi, g.o.id); ghiLuu(L); location.search = '?' + g.o.mo; return;
+      st.di = g.o.mo; if (auto) return; L.pho = [...new Set([...(L.pho || []), g.o.id])]; if (g.o.buoi && L.co?.dong_ho_3_ngay) troiBuoi(L, g.o.buoi, g.o.id); ghiLuu(L); diTo(g.o.mo, g.o.ten); return;
     }
     if (g.loai === 'chup') { chupAnh(g.o); return; }
     if (g.loai === 'tiem') { moTiem(); return; }
     if (g.chanMM) { st.chanMM = 1; bao(`📌 Khoa: "Chưa rõ Tùng bị đưa đi đâu. Ghép manh mối đã." – bấm B hoặc nút 📌`); return; }
     if (g.loai === 'diem' && DH && g.o.id === DH.xong) { const l = docLuu(); l.co ??= {}; if (dhCon !== null) l[DH.khoa] = dhCon; if ((l[DH.khoa] ?? DH.phut) > 0) l.co[DH.kip] = 1; else delete l.co[DH.kip]; ghiLuu(l); }
-    if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) location.search = `${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}${g.o.buoi ? '&buoi=' + g.o.buoi : ''}`; return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
+    if (g.loai === 'diem' && g.o.noiNhanh) {   // thoại nhanh ngay trên bản đồ (không dựng cảnh): noiNhanh [[ai, câu]], co [cờ]
+      st.di = 'noi:' + g.o.id; noiDang = true; held.clear(); keys.ax = keys.az = 0;
+      const mau = (n) => npcs.find((o) => o.a.name === n)?.a.color || (n === 'Phong' ? P.color : '#7a5232');
+      if (!auto) for (const [n, line] of g.o.noiNhanh) await ui.say({ name: n, line }, mau(n));
+      L.pho = [...new Set([...(L.pho || []), g.o.id])]; if (g.o.co) { L.co ??= {}; for (const c of g.o.co) L.co[c] = 1; } ghiLuu(L);
+      if (!auto) diTo(`pho=${khoa}&tu=${g.o.id}`, '', '', { thay: true }); else noiDang = false; return;
+    }
+    if (g.loai === 'diem' && !g.o.viec) { st.di = g.o.mo; if (!auto) diTo(`${g.o.mo}&ve=pho&diem=${g.o.id}&pho=${g.o.sang || khoa}${g.o.buoi ? '&buoi=' + g.o.buoi : ''}`, g.o.ten, g.o.o); return; }   // sang: xong thì về bản đồ khác (vd. Đường 1 → làng)
     noiDang = true; held.clear(); keys.ax = keys.az = 0;
     if (g.loai === 'diem' && g.o !== vd) {   // nhận việc khác (điểm phụ ↔ điểm chính) khi chưa nhận việc nào
       if (vs?.nhan || vitCho) { bao('Làm xong việc đang dở trước đã'); noiDang = false; return; }
@@ -328,7 +336,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
       const doc = async (ls) => { for (const [n, line, cu] of ls) await ui.say({ name: n, line, cu }, mau(n)); };
       if (!vs.nhan) { await doc(V.truoc); vs.nhan = 1; ghiLuu(L); capNhat(); bao('Việc mới: ' + V.ten); cho.forEach((o) => { if (o.vong) o.vong.visible = o.d === vd && !o.da; }); if (vitCho) batVit(); }
       else { await doc(V.vit && (vs.vit ?? 0) < V.vit.n ? [...(V.vit.thieu || []), ...V.sau.slice(V.vit.bo || 0)] : V.sau); themDo(L, V.do); if (V.qm) L.qm = (L.qm || 0) + V.qm; if (V.co) { L.co ??= {}; for (const c of V.co) L.co[c] = 1; } veTui(); L.pho = [...new Set([...(L.pho || []), g.o.id])]; ghiLuu(L); bao(V.goi || 'Xong!'); st.di = 'viec:' + g.o.id;
-        if (!auto) setTimeout(() => location.replace(`?pho=${khoa}&tu=${g.o.id}`), 1800); }
+        if (!auto) setTimeout(() => diTo(`pho=${khoa}&tu=${g.o.id}`, '', '', { thay: true }), 1400); }
       st.noi++; noiDang = false; return;
     }
     if (g.loai === 'nguoi') {
@@ -356,11 +364,11 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
 
   const st = { pos: [0, 0], next: next?.id || null, gan: null, noi: 0, di: null, an: 0, cho: 0 };
   // điểm tự mở (tudong): vừa vào bản đồ là chạy luôn (vd. cắt cảnh đến làng)
-  if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => location.replace(`?${next.mo}&ve=pho&diem=${next.id}&pho=${khoa}`), 400); }
+  if (next?.tudong && next.mo) { st.di = next.mo; if (!auto) setTimeout(() => diTo(`${next.mo}&ve=pho&diem=${next.id}&pho=${khoa}`, next.ten, '', { thay: true }), 400); }
   veTui();
   window.__xh = { nha: () => boxes, keys, toi: () => next || vs?.nhan ? huong(P.root.position.x, P.root.position.z, ...dich()) : null, pho: st, tiem: doiTiem, chup: () => { const o = CHUP[0]; if (o) chupAnh(o); }, ghepMM: () => { if (MM) { ghepHet(khoa); st.chanMM = 0; } }, tele: (x, z) => P.root.position.set(x, 0, z), press: (k) => { keys.down(k); keys.up(k); }, thoang, gan: () => gan()?.ten || '' };
 
-  const camT = P.root.position.clone();
+  const camT = P.root.position.clone(); let zk = 1;   // zk: máy xích lại gần khi đang nói chuyện
   let last = performance.now(), lech = 1;
   const tick = (now) => {
     requestAnimationFrame(tick);
@@ -460,7 +468,8 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     goi.innerHTML = giu ? `${giu.c.ten} <span class="vach"><i style="width:${Math.round(giu.k * 100)}%"></i></span>` : g ? (matchMedia('(pointer:coarse)').matches ? '◉ ' : 'E · ') + g.ten : '';
     // máy quay giống trận đánh
     camT.lerp(p, 1 - Math.exp(-dt * 6));
-    camera.position.set(camT.x, 7.2, camT.z + 7.8); camera.lookAt(camT.x, .9, camT.z - .4);
+    zk += ((noiDang ? .55 : 1) - zk) * (1 - Math.exp(-dt * 3));
+    camera.position.set(camT.x, .9 + 6.3 * zk, camT.z + 7.8 * zk); camera.lookAt(camT.x, .9, camT.z - .4 * zk);
     // nhà che giữa máy và Phong → ẩn
     const head = tmp.set(p.x, 1.2, p.z), dist = camera.position.distanceTo(head); ray.origin.copy(camera.position); ray.direction.copy(head).sub(camera.position).normalize();
     let an = 0; for (const o of boxes) { let hit = o.b.containsPoint(camera.position) || (o.mat && o.cz > p.z + 1 && o.b.min.x < p.x + 8 && o.b.max.x > p.x - 8); if (!hit) { const h = ray.intersectBox(o.b, hv); hit = !!h && h.distanceTo(camera.position) < dist; } o.g.visible = !hit; an += hit; }

@@ -327,3 +327,11 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - `main.js` phải chịu được khi thiếu nút của mục dev (`$('toTran')` có thể null).
 - Thử: `__xh.thang()` thắng ngay để xem thoại sau trận.
 - **Sửa lỗi nặng (26/12)**: từ bản đồ vào trận (địa chỉ `?tran=…&pho=<bản đồ về>`), `boot.js` lại mở bản đồ vì xét `pho=` trước, khiến người chơi kẹt ngay trận đầu (Tỉ thí). Lỗi có từ 23/12. Giờ có `tran=` thì luôn vào trận. Bot trọn game kiểm thêm việc trang mở đúng chế độ (trận có `__xh.G`, lái xe có `__xh.duong`).
+
+## Mở đầu game + chuyển cảnh mượt
+- **Mở đầu**: ô lưu mới tinh (menu "Chơi mới" hoặc ô trống) → `?canh=nha-phong` (1.1 nhà Phong: điện thoại, đồ trong phòng, mẹ – chọn `me_biet`/`me_khong_biet`, chú Bình đổi can xăng, ảnh đầu tiên `anh.wave`, đạp nổ Wave) → `tiep: 'cong-bk'` (1.2 cổng Bách Khoa, gặp Khải, hồi tưởng bãi sông) → `sau` vào thẳng trận `ti-thi-khai` (diem `ti-thi`) → thắng thì tự về bản đồ khu trọ. Bộ cảnh mới `nha_phong`, `cong_bk` trong `bo-canh.js` (thêm `texChu2`: chữ nhiều dòng, tự thu cỡ).
+- **Cảnh nối vào trận**: `sau: { mo: 'tran=…', diem, ten, o }` trong file cảnh (giữ `ve=pho&pho=…` của địa chỉ hiện tại).
+- **`src/chuyen.js`**: `diTo(địa chỉ, tên, phụ, {thay})` tối dần 0,35 s → cất thẻ tên (sessionStorage `xh_the`) → chuyển trang; trang mới phủ đen ngay từ đầu (`<script>` đầu `<body>`), `moMan()` hiện thẻ tên rồi sáng dần khi `window.__xh` đã có (chế độ dựng xong). Mọi chỗ chuyển trang từ bản đồ / cảnh / menu dùng `diTo`.
+- **Bỏ bảng bấm**: từ bản đồ vào cảnh không còn bảng XEM; vào trận không còn bảng VÀO TRẬN (trừ khi vừa thua trận đó – để đọc mẹo Khoa); âm thanh bật ở lần bấm đầu. Xong cảnh tự mờ về bản đồ; xong trận / đường: nút "Về … ▶ (3)" đếm ngược rồi tự về (`nutVePho(panel, xong, { ngay, giay })`). Thua: chỉ hiện nút.
+- **Thoại nhanh trên bản đồ**: điểm có `noiNhanh: [[ai, câu]]` (+ `co: [cờ]`) nói luôn trên bản đồ, không chuyển trang (đang dùng: `cay-nuoc` ở văn phòng Khang, `tin-bo` ở phố đêm; file cảnh vẫn giữ cho `?canh=`). Khi đang nói chuyện (thoại, việc vặt, tiệm, bảng manh mối) máy quay xích lại gần (`zk`).
+- Bot trọn game chạy `auto=1` nên vẫn đi đường cũ (bảng VÀO TRẬN, không tự về); kiểm tra mở nhầm chế độ chỉ áp cho điểm `tran=` / `duong=`.

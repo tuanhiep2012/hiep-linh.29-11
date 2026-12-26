@@ -36,7 +36,7 @@ export default {
   duoi: { id: 'botot', khi: 'phong-khang', den: 'chay', tu: [8.4, 4.4], toc: 4.3, bat: 'Bò Tót tóm được cổ áo!', ve: [3.6, -2.4] },
   diem: [
     { id: 'mai-ton', ten: 'Trên mái tôn', o: '', x: -12, z: 4, mo: 'canh=khang-mai', tudong: true },
-    { id: 'cay-nuoc', ten: 'Cây nước – đầu ghi camera', o: 'góc tây hành lang, cạnh cửa kho', x: -7.4, z: .3, mo: 'canh=cay-nuoc', anToan: [-1.4, -2.4] },
+    { id: 'cay-nuoc', ten: 'Cây nước – đầu ghi camera', o: 'góc tây hành lang, cạnh cửa kho', x: -7.4, z: .3, mo: 'canh=cay-nuoc', noiNhanh: [['Minh', 'Ba giây. …Xong.'], ['Quân', 'Bảo vệ vẫn đi tuần. Đi sau lưng họ, đừng để đèn pin rọi vào.']], co: ['tat_camera'], anToan: [-1.4, -2.4] },
     { id: 'luc-ho-so', ten: 'Lục tìm hồ sơ', o: 'trong phòng kho', x: -6.2, z: -3, anToan: [0, 0], viec: {
       ten: 'Lục 3 phòng tìm bản sao hồ sơ',
       truoc: [['Minh', 'Camera hành lang tắt rồi. Bảo vệ thì vẫn đi. Tránh vùng đèn vàng dưới sàn.'], ['Quân', 'Phòng họp, kế toán, phòng photo. Hồ sơ hay để mấy chỗ đấy.']],

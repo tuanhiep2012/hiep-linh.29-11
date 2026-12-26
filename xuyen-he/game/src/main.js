@@ -1,7 +1,7 @@
 /* Bá Vương Xuyên Hè – bản thử đánh nhau + chiêu đôi. Vòng lặp chính, điều khiển, đợt lính, camera. */
 import { mucQ, datQ, dprQ, tuHa } from './do-hoa.js';
-import { getAC, amOut, nhac, dungNhac, chuong, nutAm } from './am-thanh.js';
-import { nutVePho, tui, dungDo, docLuu, coChieu, ghiLuu as ghiLuu2 } from './luu.js';
+import { getAC, amOut, nhac, dungNhac, chuong, nutAm, khiBam } from './am-thanh.js';
+import { nutVePho, tui, dungDo, docLuu, coChieu, ghiLuu as ghiLuu2, tuPho } from './luu.js';
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
 import { HEROES, TIERS, MOVES, linhLook, danLook } from './data.js';
@@ -622,6 +622,8 @@ $('again').addEventListener('click', start);
 $('restart2').addEventListener('click', start);
 $('resume').addEventListener('click', togglePause);
 if (matchMedia('(pointer:coarse)').matches || /[?&]touch/.test(location.search)) makeTouch(keys, togglePause);
+// mở từ bản đồ: vào trận luôn, không qua bảng VÀO TRẬN (trừ khi vừa thua – để đọc mẹo của Khoa); âm thanh bật ở lần bấm đầu tiên
+if (tuPho && !/[?&]auto=1/.test(location.search) && !THUA) { $('menu').classList.add('hide'); start(); khiBam(() => {}); }
 requestAnimationFrame(loop);
 if (!/[?&](canh|pho|duong|nhatky)=/.test(location.search)) nutAm();
 

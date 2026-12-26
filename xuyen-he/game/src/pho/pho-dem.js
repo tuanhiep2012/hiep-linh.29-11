@@ -42,7 +42,7 @@ export default {
     { id: 'dai-chien', ten: 'Đại chiến khu trọ', o: 'sân khu trọ', x: 0, z: 37.4, mo: 'tran=dai-chien', buoi: 1 },
     { id: 'cung-dem', ten: 'Cùng đêm – Bãi Gió', o: 'sân khu trọ', x: 0, z: 36, mo: 'canh=cung-dem' },
     { id: 'giu-don', ten: 'Đội trưởng Thạch giữ cửa', o: 'sân khu trọ', x: 0, z: 36, mo: 'tran=giu-don' },
-    { id: 'tin-bo', ten: 'Tin nhắn của bố Long', o: 'sân khu trọ', x: 0, z: 36, mo: 'canh=tin-bo' },
+    { id: 'tin-bo', ten: 'Tin nhắn của bố Long', o: 'sân khu trọ', x: 0, z: 36, mo: 'canh=tin-bo', noiNhanh: [['Tin nhắn – Bố → Long', 'Bạn của con ở Bãi Gió an toàn. Người của Đất Vàng đến lúc 11 giờ, đội Thạch giữ được.'], ['Phong', '(đọc hai lần) …Bọn nó định đưa thằng Tùng đi thật.'], ['Long', 'Tao nhờ một câu, ông già tao cử cả một đội. Lên toà nhà thôi.']] },
     { id: 'toa-nha', ten: 'Lên toà nhà đang xây', o: 'đầu hẻm (đường lớn)', x: 0.4, z: -2.6, mo: 'pho=toa-nha' },
     { id: 'gap-lai-tung', ten: 'Gặp lại Tùng', o: 'đầu hẻm khu trọ', x: 0.4, z: -1.6, mo: 'canh=gap-lai-tung', buoi: 1 },
     { id: 'bat-xanh', ten: 'Bạt xanh', o: 'sân khu trọ', x: 0, z: 36, mo: 'canh=bat-xanh' },

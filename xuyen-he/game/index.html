@@ -9,6 +9,10 @@
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
+<script>/* màn chuyển cảnh: vừa mở trang đã phủ đen nếu đến từ một lần chuyển (src/chuyen.js), tránh loé menu */
+try { const t = JSON.parse(sessionStorage.getItem('xh_the') || 'null'); if (t && Date.now() - t.t < 15000) document.write('<div id="chuyen" style="position:fixed;inset:0;z-index:200;background:#0d0b0a;opacity:1;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f2ede0;font-family:system-ui,sans-serif;text-align:center;padding:20px"></div>'); } catch (e) {}
+</script>
+<script type="module">import('./src/chuyen.js').then((m) => m.moMan());</script>
 <canvas id="c"></canvas>
 <div id="hud" class="hide">
   <div id="me">
@@ -112,18 +116,23 @@
         <b>Ô ${i}</b>${d ? ' · <span style="color:#ffcf4a">đang chơi</span>' : ''}<br>
         ${t ? `${t.het ? '🏁 Đã xong game · ' : ''}${t.vung} · ${t.diem} điểm · Quý mến ${t.qm} · ${t.anh}/5 ảnh${t.tay ? `<br><span style="opacity:.7">Lưu tay: ${new Date(t.tay).toLocaleString('vi-VN')}${t.noi ? ' · ' + t.noi : ''}</span>` : ''}` : '<i style="opacity:.7">Trống</i>'}
         <div class="row" style="margin-top:6px"><button data-choi="${i}">${t ? '▶ Chơi tiếp' : '✚ Chơi mới'}</button>${t ? `<button data-xoa="${i}">🗑 Xoá</button>` : ''}</div></div>`; }).join('');
-    for (const b of box.querySelectorAll('[data-choi]')) b.onclick = () => { const L = chonO(+b.dataset.choi); location.search = 'pho=' + (L.ban || 'khu-tro'); };
+    for (const b of box.querySelectorAll('[data-choi]')) b.onclick = () => { const L = chonO(+b.dataset.choi); vao(L); };
     for (const b of box.querySelectorAll('[data-xoa]')) b.onclick = () => { if (confirm(`Xoá hẳn ô ${b.dataset.xoa}? Không lấy lại được.`)) { xoaO(+b.dataset.xoa); ve(); } };
   };
+  // vào game: ô mới tinh → cảnh mở đầu (1.1 nhà Phong → 1.2 cổng Bách Khoa → trận tỉ thí), còn lại → bản đồ đang dở
+  const vao = (L) => import('./src/chuyen.js').then(({ diTo }) => {
+    if (!(L.pho || []).length && !L.ban) diTo('canh=nha-phong&ve=pho&diem=mo-dau&pho=khu-tro', 'Hè năm ấy', 'Phong vừa đỗ Bách Khoa. Thằng bạn thân thì mất liên lạc đã chín ngày.');
+    else diTo('pho=' + (L.ban || 'khu-tro'), '', '');
+  });
   nut.onclick = () => { box.classList.toggle('hide'); ve(); }; ve();
   // màn chính bản phát hành: chơi tiếp (ô đang chơi có tiến độ) / chơi mới (ô trống đầu tiên, hoặc chọn ô nếu đầy)
   const tt = tomTat(oDang()), tiep = document.getElementById('phTiep');
-  if (tt) { tiep.classList.remove('hide'); tiep.innerHTML = `▶ CHƠI TIẾP<br><small style="font-size:13px;letter-spacing:0;opacity:.85">${tt.vung} · ${tt.diem} điểm · Quý mến ${tt.qm}</small>`; tiep.onclick = () => { location.search = 'pho=' + tt.ban; }; document.getElementById('phMoi').classList.remove('big'); }
+  if (tt) { tiep.classList.remove('hide'); tiep.innerHTML = `▶ CHƠI TIẾP<br><small style="font-size:13px;letter-spacing:0;opacity:.85">${tt.vung} · ${tt.diem} điểm · Quý mến ${tt.qm}</small>`; tiep.onclick = () => vao({ ban: tt.ban, pho: [1] }); document.getElementById('phMoi').classList.remove('big'); }
   document.getElementById('phMoi').onclick = () => { document.getElementById('phGioi').classList.toggle('hide'); };
   document.getElementById('phBatDau').onclick = () => {
     let o = tt ? Array.from({ length: O_SO }, (_, k) => k + 1).find((i) => !tomTat(i)) : oDang();
     if (!o) { box.classList.remove('hide'); ve(); alert('Ba ô lưu đã đầy – xoá một ô rồi chọn "Chơi mới".'); return; }
-    chonO(o); location.search = 'pho=khu-tro';
+    vao(chonO(o));
   };
 </script>
 </body>
