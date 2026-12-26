@@ -4,6 +4,7 @@
 - `index.html`, `img/`, `media/`, các thư mục mã ngắn (`247pd`…): **thiệp cưới – không đụng**.
 - `game/`: game 1 **Bá Vương Học Đường** (xong, chỉ đọc khi cần đối chiếu canon).
 - `xuyen-he/`: game 2 **Bá Vương Xuyên Hè** – đang làm.
+- `khung/`: **khung làm game mới** của loạt (lệnh `node khung/tao.js <thư-mục> --ten "…" --ma xx`, khuôn tài liệu `khung/mau-tai-lieu/`); quy trình ở skill `/lam-game` (`.claude/skills/lam-game/SKILL.md`). Động cơ gốc vẫn là `xuyen-he/game/`.
 - Nhánh làm việc: `claude/truong-loan-game-design-3gof6k`. Không đụng `main`, không tạo PR.
 
 ## Cách làm việc (người dùng yêu cầu)
