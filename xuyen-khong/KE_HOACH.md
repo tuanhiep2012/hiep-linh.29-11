@@ -40,3 +40,7 @@
 - [ ] Cân bằng độ khó, quy mô trận, hiệu năng điện thoại, cảm ứng.
 - [ ] Bot chơi trọn game, sửa lỗi kẹt.
 - [ ] Bản phát hành (`tools/phat-hanh.js` – chép từ xuyen-he/tools nếu cần).
+
+### Đồ hoạ – đã làm sớm
+- [x] Xưởng nhân vật (`game/nhan-vat.html`, artifact riêng): khung xương nâng cấp chỗ gắn vũ khí, tay trái bám cán, cưỡi ngựa; đồ ba phe; bảng màu thời Trần; cảnh bến sông có con nước.
+- [ ] Đưa trang phục + vũ khí vào trận (fighter dùng `macDo`, `bamCan`).

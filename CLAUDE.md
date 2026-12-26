@@ -59,4 +59,5 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 | Bản đồ | 476ff579-ff0f-4d1c-971f-ebaa85eda21e | `index.html`, `map-data.js` |
 | Hồ sơ nhân vật (**public**: cần `shared_live:"public"`, `artifact_title:"Bá Vương Xuyên Hè — Hồ sơ nhân vật"`) | 67e30a43-0998-4ff3-af47-1b1c6c1a3f6a | `thiet-ke/nhan-vat/` (chars-data, painted, lowpoly, extras-data, voxel, index) + `three.module.js`, `three.core.js` lấy từ `game/lib/` |
 | **Xuyên Không** – Kịch bản (riêng tư) | c6a42a99-7e67-4fe1-96f9-67350b281caa | `index.html` ← `xuyen-khong/kich-ban.html` (sinh lại: `NODE_PATH=<thư mục có marked@12>/node_modules node xuyen-khong/tools/kich-ban.cjs xuyen-khong/KICH_BAN.md xuyen-khong/kich-ban.html`) |
+| **Xuyên Không** – Xưởng nhân vật (riêng tư, khai báo `downloads`) | 08cab00d-ee44-4d6c-97cd-742ff1a2f9b3 | `index.html` ← `xuyen-khong/game/nhan-vat.html`; `src/xuong-nv.js`, `src/trang-phuc.js`, `src/data.js`, `src/render/{painted,lowpoly,chars-data}.js`, `src/vo/{rig,index}.js`, `src/vo/chieu/*.js`, `lib/three.{module,core}.js` |
 | Bộ vật dụng | 83fb5c05-0c35-42aa-adf0-af2a15706e9a | `thiet-ke/vat-dung/*` + `chars-data.js`, `painted.js`, `lowpoly.js` + `three.*.js` từ `game/lib/` |
