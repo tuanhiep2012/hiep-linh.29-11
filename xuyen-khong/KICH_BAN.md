@@ -1,6 +1,6 @@
 # BÁ VƯƠNG THỜI XƯA – Kịch bản chi tiết
 
-> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 5, chờ duyệt.** Mới thêm: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ, Phong đến từ cuối năm 1284. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
+> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 6, chờ duyệt.** Mới thêm: biên chế và chức của Phong (đầu ngũ → phó đô → chánh đô), sổ công của Mực (mục 8.5). Nháp 5: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
 
 ## 0. Tổng quan
 
@@ -38,8 +38,8 @@
 | **Phong** | 19 | Sắp lên năm hai Bách Khoa, ngành Cơ khí động lực. Ít nói, lì, hài khô | Người chơi điều khiển | – |
 | **Đá** | 19 | Thợ rèn Vạn Kiếp, to khoẻ, ồn ào, **giống hệt Khải**. Phong cứ gọi nhầm | Búa lớn · toán khiên | **Song Sơn**: cùng húc đổ cả hàng |
 | **Lụa** | 21 | Cô lái đò, bắn nỏ giỏi, nói thẳng, không sợ quan. Chị của Cò. **Giống hệt Mai**, cũng hơn Phong hai tuổi, cũng hay hỏi vặn, cũng nhớ dai: Mai giữ ảnh, Lụa giữ lịch con nước | Nỏ · toán nỏ | **Mưa Tên**: Phong ghim địch, Lụa gọi một loạt nỏ |
-| **Cò** | 10 → 13 | Em Lụa, đứa bé Phong kéo lên bờ năm 1285; **giống hệt đứa bé ở bãi cọc ngày nay** | Không đánh; đưa tin, thổi tù và | – |
-| **Mực** | 20 | Học trò thi hỏng, nhát gan, ham ăn, chép mọi thứ Phong nói. **Giống hệt Tùng**, cũng đọc kỹ từng chữ trước khi điểm chỉ | Không đánh giỏi; đọc thế trận, báo phục kích | **Kế Trong Sổ**: lộ điểm yếu, 3 đòn kế tiếp chí mạng |
+| **Cò** | 10 → 13 | Em Lụa, đứa bé Phong kéo lên bờ năm 1285; **giống hệt đứa bé ở bãi cọc ngày nay** | Không đánh; lính truyền tin của đô, thổi tù và | – |
+| **Mực** | 20 | Học trò thi hỏng, nhát gan, ham ăn, chép mọi thứ Phong nói, về sau là người **giữ sổ công** của đô. **Giống hệt Tùng**, cũng đọc kỹ từng chữ trước khi điểm chỉ | Không đánh giỏi; đọc thế trận, báo phục kích | **Kế Trong Sổ**: lộ điểm yếu, 3 đòn kế tiếp chí mạng |
 | **A Sáng** | 22 | Thợ săn người Tày, chạy từ Lạng Sơn về báo tin. **Giống hệt A Páo**, lớn hơn sáu tuổi, cũng leo như sóc | Dao, bẫy · toán mai phục | **Sập Bẫy**: Phong nhử, A Sáng giật lưới |
 | **Trần Quốc Toản** | 18 | Hoài Văn hầu, sinh năm 1267. Dẫn đội quân riêng gồm gia nô và thân thuộc, giương cờ sáu chữ "Phá cường địch, báo hoàng ân". Nóng, thẳng, cười to, ghét bị coi là trẻ con. Phong lúc đầu phải gọi "Hoài Văn hầu" hoặc "ngài"; thân rồi, cậu bắt Phong bỏ lễ, nhưng chỉ khi không có ai | Giáo ngựa · toán kỵ | **Phá Cường Địch**: hai ngựa xuyên trận |
 
@@ -217,14 +217,14 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 
 - **3.1 – Làng bến.** Đi bộ trong làng: lò rèn, chợ, đình, bãi tập. Phong xin về nhà bằng cách nhảy sông ba lần. Gặp **Đá**; Phong tưởng là Khải và ôm chầm lấy. Gặp **Mực**; Phong gọi "Tùng!", Mực giật mình đánh rơi bánh đúc. Lúc này Phong mới nhìn kỹ Lụa và đứng im: chị của Cò giống hệt Mai. Cò thả một con diều đỏ hình cá chép trên bãi. Ở bến, Phong suýt gọi bà bán xôi là "Bà Sáu": đó là **bà Hai Xôi**. Trai đò **Gáo** đang cãi nhau với Lụa về chỗ neo thuyền.
 - **3.2 – Tiền đồng đầu tiên.** Tờ 200 nghìn vô dụng. Phong kéo bễ, vác thóc, đưa đò để có tiền. Mua ngọn giáo đầu tiên ở lò của Đá; Đá không bớt một đồng.
-- **3.3 – Bãi tập.** Bị Yết Kiêu và Dã Tượng bắt vì tội khả nghi. Phạm Ngũ Lão thử sức Phong (tay đôi, thua vẫn đi tiếp). Phong được giao một toán mười hai dân binh, phần lớn là người chưa từng đánh ai. Trong đó có **Bừa** (Phong gọi "Hùng!", Bừa quay lại nhìn sau lưng mình) và **Nồi**, đang ngủ gật lúc điểm danh.
+- **3.3 – Bãi tập.** Bị Yết Kiêu và Dã Tượng bắt vì tội khả nghi. Phạm Ngũ Lão thử sức Phong (tay đôi, thua vẫn đi tiếp). Phạm Ngũ Lão cho Phong làm **đầu ngũ**, cầm một ngũ tám hương binh Vạn Kiếp, phần lớn là người chưa từng đánh ai. Mực giải thích: năm người đến tám người là một ngũ, mười ngũ là một đô, *"còn ngươi là cái đầu của tám người này, nên gọi là đầu ngũ."* Trong đó có **Bừa** (Phong gọi "Hùng!", Bừa quay lại nhìn sau lưng mình) và **Nồi**, đang ngủ gật lúc điểm danh.
 - 🎺 **3.3b – Hịch tướng sĩ** *(duyệt quân, cuối năm 1284)*. Toán của Phong theo dân binh Vạn Kiếp đi dự duyệt quân. Phong buột miệng hỏi "Đại tướng quân là ông nào?", Mực kéo áo: *"Gọi là Quốc công. Hoặc Đức ông."* Hưng Đạo Đại vương đọc hịch trước hàng nghìn người. Máy quay lướt qua những gương mặt: Đá nghiến răng, Lụa đứng thẳng lưng, Nồi lần đầu không ngủ gật. Phong nhận ra mình từng học thuộc bài này để thi, nhưng chưa từng nghe nó được đọc cho những người sắp ra trận. Trên đường về, Mực thì thầm từng câu để chép lại, sai một chữ, Phong sửa đúng. Mực nhìn Phong rất lâu.
 - **3.3c – Hai chữ trên tay.** Ở Vạn Kiếp, quân sĩ rủ nhau thích hai chữ "Sát Thát" lên cánh tay. Đá thích trước, nhăn mặt. Đến lượt Phong, Phong lưỡng lự: *"Tôi… còn phải đi phỏng vấn xin việc."* Không ai hiểu. ⟨Chọn: thích chữ / không thích chữ, ghi cờ. Không thích thì Đá vỗ vai: "Chữ ở trong bụng là được." Có thích thì đoạn kết, y tá thấy vết mực mờ trên tay Phong và hỏi ở đâu ra.⟩
 - **3.4 – A Sáng.** Người chạy từ Lạng Sơn về, bị nghi là gian tế. Phong đi cùng A Sáng kiểm tra lời khai: **trận đường rừng**, thử bẫy và mai phục.
 - **3.5 – Cảnh lắng: đêm trước trận.** Đức ông đi dọc bờ sông một mình, hỏi người lính lạ có sợ không. Phong nhớ được đúng hai chữ của thầy Lâm, "cọc" và "nước", bèn hiến kế. *"Kế của Ngô Vương. Ngươi có đọc sách."* Rồi: *"Nhưng nước này chưa phải lúc."* (gài cho chặng 4).
 - **3.6 – Trận lớn: Giữ bến Vạn Kiếp.** Quân ta chủ động rút. Nhiệm vụ của Phong là giữ bến đủ lâu cho dân xuống thuyền. **Lần đầu Bột Nhĩ xuất hiện**. Phong buột miệng *"Anh Long?"* và chùn tay. Hai người đấu ngang tay, dừng khi thấy trẻ con phía sau Phong.
 - **3.7 – Trùm: Thiết Lặc.** Phong nhìn mặt hắn: *"Lại là ông."* Thiết Lặc không hiểu gì.Đánh trên cầu phao đang cháy; Bừa kéo đứt dây cho cầu sập sau lưng giặc. Hạ được trùm nhưng làng mất. Lưu Quỳ đã chỉ đường tắt cho giặc.
-- **Rời vùng.** Đoàn thuyền xuôi trong đêm. Lụa ngoái nhìn bến cũ, không khóc. Phong lần đầu tự gọi mười hai người kia là "người của mình"; còn chín.
+- **Rời vùng.** Đoàn thuyền xuôi trong đêm. Lụa ngoái nhìn bến cũ, không khóc. Phong lần đầu tự gọi tám người kia là "người của mình"; còn sáu.
 
 ⏱️ **Cảnh chen 1 – 3 phút** *(bãi cọc ngày nay)*: Khải và Tùng lặn xuống gỡ được chân Phong, kéo lên bờ. Mai gào tên Phong. Phong ở thời Trần, đang nằm trên thuyền, nghe tiếng ai đó gọi tên mình rất xa, ngoảnh lại chỉ thấy sương.
 
@@ -235,7 +235,7 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 ## 4. CHẶNG 2 – THĂNG LONG & THIÊN MẠC (đầu 1285)
 *Bài học chỉ huy: hai toán, thêm lệnh Mai phục.*
 
-- **4.1 – Kinh thành sắp trống.** Chợ còn họp phiên cuối, giá lên từng giờ. Trùm chợ **Tráng** hét giá Phong gấp ba, rồi khi nghe Phong giữ bến Vạn Kiếp thì cho không con dao. Một đội quân đi qua chợ: gia nô và thân thuộc, áo không cùng màu, giáo không cùng cỡ, đi đầu là lá cờ thêu sáu chữ **"Phá cường địch, báo hoàng ân"**. Người dẫn đầu là một thiếu niên cưỡi ngựa: **Hoài Văn hầu Trần Quốc Toản**. Tráng kể cho Phong nghe chuyện quân đồn: hồi họp ở Bình Than, cậu ấy bị chê còn nhỏ, tức quá bóp nát quả cam trong tay lúc nào không biết. Phong nghe tên và khựng lại. Thấy dân binh lạ mặt cầm giáo kiểu kỳ quặc, Quốc Toản đòi tỉ thí ngay trên bãi chợ. Phong cúi chào cho đúng phép, gọi "Hoài Văn hầu", rồi vẫn đánh hết sức. Tỉ thí xong thì thành bạn.
+- **4.1 – Kinh thành sắp trống.** Chợ còn họp phiên cuối, giá lên từng giờ. Trùm chợ **Tráng** hét giá Phong gấp ba, rồi khi nghe Phong giữ bến Vạn Kiếp thì cho không con dao. Một đội quân đi qua chợ: gia nô và thân thuộc, áo không cùng màu, giáo không cùng cỡ, đi đầu là lá cờ thêu sáu chữ **"Phá cường địch, báo hoàng ân"**. Người dẫn đầu là một thiếu niên cưỡi ngựa: **Hoài Văn hầu Trần Quốc Toản**. Tráng kể cho Phong nghe chuyện quân đồn: hồi họp ở Bình Than, cậu ấy bị chê còn nhỏ, tức quá bóp nát quả cam trong tay lúc nào không biết. Phong nghe tên và khựng lại. Thấy dân binh lạ mặt cầm giáo kiểu kỳ quặc, Quốc Toản đòi tỉ thí ngay trên bãi chợ. Phong cúi chào cho đúng phép, gọi "Hoài Văn hầu", rồi vẫn đánh hết sức. Tỉ thí xong thì thành bạn. Hương binh Vạn Kiếp đã tan theo đường rút, Quốc Toản xin với Phạm Ngũ Lão cho ngũ của Phong theo đội quân mình, giao thêm một ngũ gia nô. Phong vẫn là đầu ngũ nhưng **tạm cầm hai ngũ**.
 - **4.2 – Vườn không nhà trống.** Bản đồ đi bộ có giờ, **Dung** con gái trưởng phường cầm sổ điểm danh từng nhà: đưa dân ra bến, giấu thóc, lấp giếng, thuyết phục bà cụ không chịu bỏ nhà. Làm được bao nhiêu việc thì cảnh sau đổi bấy nhiêu.
 - **4.3 – Kho thóc của Lưu Quỳ.** Thư lại **Văn** soi sổ kho, chỉ ra sổ thóc của Quỳ viết sai cả chữ "thóc". Đột nhập, đổi thóc giấu thành thóc cho dân. Quỳ thoát, mang theo sơ đồ đường rút.
 - **4.4 – Trận trong thành.** Giặc vào kinh thành rỗng. Toán của Phong đánh rồi biến qua các ngõ, dụ địch đi lạc; thằng chạy giấy **Cuốc** dẫn đường qua những lối không có trên bản đồ nào.
@@ -253,7 +253,7 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 ## 5. CHẶNG 3 – PHẢN CÔNG (hè 1285)
 *Bài học chỉ huy: ba toán, gọi quân tiếp ứng, đánh phối hợp trên sông.*
 
-- **5.1 – Mùa hè.** Giặc đói, ốm, nóng. Dân quay lại tìm nghĩa quân. Phong tuyển người: ai theo tuỳ Lòng dân ở chặng 1 và 2. Gặp **Én**, cô gái chạy tin nhanh nhất vùng, và **thầy Chân**, thầy võ làng dạy Phong đường gươm thứ hai.
+- **5.1 – Mùa hè.** Giặc đói, ốm, nóng. Dân quay lại tìm nghĩa quân. Quốc Toản cho Phong làm **phó đô**, cầm ba ngũ trong đội quân của mình; Mực bắt đầu giữ sổ công của đô. Phong tuyển người: ai theo tuỳ Lòng dân ở chặng 1 và 2. Gặp **Én**, cô gái chạy tin nhanh nhất vùng, và **thầy Chân**, thầy võ làng dạy Phong đường gươm thứ hai.
 - 🎺 **5.1b – Trước ngày phản công.** Quân các ngả tụ lại. Hưng Đạo Đại vương đứng trên mũi thuyền nói với toàn quân: giặc đói, giặc ốm, giặc nhớ nhà; ta đói cùng dân, ốm cùng dân, và đang đứng trên đất nhà mình. *(Lời nói hư cấu, viết theo tinh thần của Hịch.)* Lời nói ngắn, quân hô ba lần. Quốc Toản đứng hàng đầu, quay lại tìm Phong trong đám đông và giơ cờ lên.
 - **5.2 – Trận Hàm Tử.** Chiêu Văn vương Trần Nhật Duật và Hoài Văn hầu Trần Quốc Toản là tướng chính. Toán Phong theo cánh Quốc Toản, bên cạnh có toán quân người Tống. Đánh từ thuyền sang thuyền. Lính Nguyên gốc Tống thấy cờ cũ thì buông vũ khí.
 - **5.3 – Chuyện của Bột Nhĩ.** Gặp nhau ngoài chiến trận, cùng tìm nước cho người bị thương. Đình chiến một đêm.
@@ -275,9 +275,10 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 - 🎺 **6.1b – "Năm nay đánh giặc nhàn".** Tin giặc sang lần thứ ba. Ở bến, lính truyền tai nhau câu Đại vương tâu vua: năm nay đánh giặc nhàn. Đá cười ha hả: *"Ông ấy nói thế thì nhàn thật."* Phong, người vừa mất ba năm trong một hơi thở, thấy câu ấy vững hơn mọi lời hứa.
 - **6.2 – Quốc Toản.** Phong hỏi. Lụa đưa Phong mảnh cờ. Lụa kể: cậu ấy được kéo lên bờ, sống thêm đủ để hỏi *"Phong đâu?"*. Mực giở sổ: trong quân người ta kể khác nhau, có người bảo Hoài Văn hầu mất ở trận khác, có người bảo người mất ở Như Nguyệt là một vị vương khác. *"Ta chép cả hai. Ta không ở đó, nên ta không dám chép một."* Phong không đổi được lịch sử, và cũng không biết chắc lịch sử. Phong chỉ biết bạn mình đã không chết một mình dưới sông. *(Sử không thống nhất về nơi và cách ông mất; game giữ Như Nguyệt và nói rõ trong truyện là chưa chắc.)*
 - **6.3 – Phong đặt vũ khí xuống.** Phong không muốn đánh nữa, đi làm việc vặt ở bến cá. Cò tìm tới: em sắp ra trận. Phong cầm lại ngọn giáo, vì lý do khác.
+- **6.3b – Phục chức.** Đội quân của Quốc Toản đã về dưới cờ Hưng Đạo Đại vương. Phong theo Cò vào doanh. Đức ông đi qua, dừng lại, nhìn Phong rất lâu. Người này không già đi. Ông không hỏi, chỉ bảo Mực đưa sổ công, đọc một dòng rồi gấp lại: trả Phong chức cũ và cho làm **chánh đô**. Đô ba năm trước nay hao quân, gom lại chỉ còn bốn ngũ. Đá, Lụa, A Sáng mỗi người cầm một ngũ, ngũ thứ tư Phong cầm lấy.
 - **6.4 – Trận Vân Đồn.** Trần Khánh Dư đã thua một trận, đang chờ tội, đoán thuyền lương sẽ tới sau. Đánh đoàn thuyền của Trương Văn Hổ: thợ lặn **Rái** đục thuyền, toán Phong đốt và cướp lương. Trùm phụ: **Mụ Cả Lường**, kẻ chở lương lậu cho giặc.
 - **6.5 – Chuyến cọc.** Một bà hàng nước ven sông chỉ lịch con nước bằng vạch rêu trên chân cọc. Bà giống hệt bà Liên, và nói đúng câu ấy: *"Không thuộc thì sông nó dạy cho."* Đốn gỗ, kéo cọc, đóng trong đêm, làm theo giờ triều. Phong nhớ lời thầy Lâm về con nước, ngồi tính giờ nước rút cùng cậu bé giữ sổ **Toán**. Toán tính nhanh hơn, bà hàng nước còn tính nhẩm nhanh hơn nữa. Đóng xong cây cọc gần bờ nhất, cả đoàn khắc tên lên, khắc cả tên Quốc Toản; Mực khắc hộ Phong chữ **"ok"**.
-- **6.6 – Đêm trước Bạch Đằng.** Đức ông nhận ra Phong, thấy người này không già đi. Ông không hỏi. *"Bây giờ mới là lúc."*
+- **6.6 – Đêm trước Bạch Đằng.** Đức ông đi dọc bờ sông như đêm ở Vạn Kiếp ba năm trước, dừng ở chỗ Phong. Vẫn không hỏi Phong đi đâu ba năm. *"Bây giờ mới là lúc."*
 - 🎺 **6.6b – Lời thề trên sông.** Sáng hôm sau, khi qua sông, Hưng Đạo Đại vương chỉ xuống dòng nước mà thề: trận này không phá xong giặc thì không trở về sông này nữa. Cả quân im lặng. Rồi Cò thổi tù và, tiếng tù và đầu tiên của trận.
 - ⏱️ **Cảnh chen 4 – 27 phút**: Xe cấp cứu vào tới đầu đê. Mai cầm tay Phong: *"Tối nay Tùng bao ở quán cô Hạnh đấy. Cậu không dậy là mất phần."* Phong ở thời Trần, đêm trước trận, chợt bật cười một mình. Lụa hỏi cười gì, Phong đáp: *"Có người hẹn tôi ăn tối."*
 - **6.7 – Trận lớn nhất: Bạch Đằng, 9/4/1288.** Bốn pha:
@@ -364,6 +365,8 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 
 **Sau chữ HẾT:** bài thu hoạch của Phong, đề *"Nếu em sống ở năm 1288"*, dài mười hai trang (đề yêu cầu ba trang). Điểm chín. Lời phê của thầy Lâm: *"Rất sống động. Trừ một điểm vì bịa thêm nhân vật Đá."*
 
+**Cảnh cuối cùng, thời Trần** 🎬 *(Phong không còn ở đó)*: sau trận Bạch Đằng, Đại vương xem sổ công, định phong người chánh đô lạ mặt ấy làm tướng. Người ta tìm khắp bãi cọc, chỉ thấy ngọn giáo. Mực ghi thêm một dòng dưới tên Phong: *"Về nhà rồi. Nhà ở xa, nước đưa về."* Rồi gấp sổ.
+
 ---
 
 ## 8. Lối chơi
@@ -380,11 +383,34 @@ Dạy lần lượt: tay không → gậy → đỡ → cứu người.
 Mang theo hai món cùng lúc, đổi nhanh trong trận. Đánh sống dao hoặc cán giáo thì bắt tù binh.
 
 ### 8.2 Chỉ huy
-- **Toán quân:** 6–8 người, có một đồng đội dẫn đầu. Loại: khiên, giáo, nỏ, mai phục, kỵ. Khiên chặn nỏ · giáo chặn kỵ · kỵ phá nỏ · mai phục phá khiên từ phía sau.
+- **Toán quân** (= một ngũ, xem 8.2b): khoảng 8 người, có một đồng đội làm đầu ngũ. Loại: khiên, giáo, nỏ, mai phục, kỵ. Khiên chặn nỏ · giáo chặn kỵ · kỵ phá nỏ · mai phục phá khiên từ phía sau.
 - **Lệnh:** Theo ta · Xông lên · Giữ chỗ · Mai phục. Chọn toán rồi chọn lệnh; điện thoại có hai nút tương ứng.
 - **Sĩ khí** hai bên: sau mỗi cảnh 🎺 Đại vương hô hào, toán của Phong bước vào trận kế tiếp với sĩ khí cao hơn.
   Phong hạ đội trưởng, cứu người, cướp cờ thì tăng. Về không thì phe đó vỡ trận, nên không cần hạ hết từng tên.
 - Mở rộng từ lệnh đồng đội sẵn có (`dong-doi.js`).
+
+### 8.2b Biên chế và chức của Phong
+Quân thời Trần chia theo **quân → đô → ngũ**: đầu ngũ chỉ huy ngũ, chánh và phó chỉ huy đô, đại tướng quân cầm một quân. Ngoài quân chủ lực còn có hương binh của làng xã và quân riêng của các vương hầu. Game gọi các chức đúng tên thời Trần. Lần đầu gặp mỗi chức sẽ có người giải thích (Mực, hoặc lính), giống bà Liên giải thích "con nước". Ô chức vụ trên màn hình cũng ghi đúng tên.
+
+| Chặng | Phong thuộc | Chức | Quân trong tay |
+|---|---|---|---|
+| 1 | Hương binh Vạn Kiếp, dưới quyền Phạm Ngũ Lão | **Đầu ngũ** | 1 ngũ (~8 người) |
+| 2 | Đội quân riêng của Hoài Văn hầu Trần Quốc Toản | Đầu ngũ, **tạm cầm hai ngũ** | 2 ngũ |
+| 3 | Như trên | **Phó đô** | 3 ngũ |
+| 4 | Dưới cờ Hưng Đạo Đại vương (Đại vương phục chức ở 6.3b) | **Chánh đô** | 4 ngũ (đô hao quân) |
+| Sau Bạch Đằng | – | Định phong tướng, nhưng Phong đã chìm (cảnh cuối sau chữ HẾT) | – |
+
+- **Toán = ngũ**, khoảng 8 người, đầu ngũ dẫn đầu. Phong tự cầm ngũ đầu tiên; ngũ thứ hai, ba, tư lần lượt giao cho Đá (khiên), Lụa (nỏ), A Sáng (mai phục). Mực giữ sổ công. Cò là lính truyền tin. Tối đa khoảng 32 quân mình, hợp với trần 100 người trên sân.
+- **Lên chức theo mốc truyện:** mỗi chặng một lần chắc chắn, ai chơi cũng như nhau. Phong không lên tướng trong game, vì người lạ mặt lên tướng sau ba trận là khó tin.
+
+### 8.2c Sổ công
+- **Sổ công** do Mực ghi là thanh công trạng trong game. Phong được ghi công khi cứu người, cướp cờ, hạ đội trưởng giặc, giữ quân mình không ai chết, giữ dân.
+- **Đủ mốc công thì được thưởng** (không vượt chức của mốc truyện):
+  - **Thêm người:** bù đủ ngũ; người giỏi tự xin theo.
+  - **Tiền đồng, lụa:** để sắm vũ khí, giáp, thuốc ở chợ.
+  - **Cờ hiệu và thẻ bài:** ngũ, rồi đô của Phong có cờ hiệu riêng; Phong có thẻ bài ra vào doanh trại.
+  - **Quyền chọn đường đánh:** trước trận lớn được hỏi ý: chọn cánh, chọn giờ, chọn ngũ mang theo.
+- Sổ công đi theo Phong qua ba năm biến mất: nhờ sổ, Đại vương phục chức (6.3b). Về sau sổ thành sách của Mực.
 
 ### 8.3 Tiền đồng và Lòng dân
 - **Tiền đồng:** từ việc vặt, thưởng công, bán chiến lợi phẩm. Tiêu vào vũ khí, sửa đồ, tên, thuốc, món ăn. Giá đổi theo tình hình từng chặng.
@@ -415,6 +441,7 @@ Mang theo hai món cùng lúc, đổi nhanh trong trận. Đánh sống dao ho�
 - **Hư cấu:** thầy Lâm, bà Liên, bé Nam, mọi người giống bạn cũ (bảng ở mục 1), Phong, Đá, Lụa, Cò, Mực, A Sáng, Bột Nhĩ, Lưu Quỳ, Thiết Lặc và mọi việc họ làm.
 - **Truyền thuyết, kể như lời đồn trong quân:** Quốc Toản bóp nát quả cam ở hội nghị Bình Than (1282).
 - **Cần đối chiếu Toàn thư ở GĐ 1:** chữ "Sát Thát" thích trên tay; câu "Bệ hạ chém đầu thần trước rồi hãy hàng"; câu "năm nay đánh giặc nhàn"; lời thề trên sông trước Bạch Đằng (nơi thề, nguyên văn); số người trong đội quân của Quốc Toản; lá cờ sáu chữ có trong sử hay chỉ trong truyện.
+- **Biên chế:** quân → đô → ngũ, hương binh, quân riêng vương hầu là theo nguồn. Số người mỗi ngũ, mỗi đô các nguồn ghi khác nhau (ngũ 5–8 người; đô 80 người hoặc 10 ngũ); game chọn ngũ ~8, đô ~10 ngũ. Phong được Phạm Ngũ Lão, Quốc Toản, Đại vương giao chức là hư cấu.
 - **Còn tranh cãi:** nơi và cách Trần Quốc Toản mất (có ý kiến cho rằng người mất ở Như Nguyệt là Trần Quốc Kiện); Ô Mã Nhi bị bắt hay chết tại trận (game chọn bị bắt).
 - **Cần tra thêm ở GĐ 1:** trang phục, vũ khí, thuyền, tiền đồng thời Trần; cách xưng hô.
 - Màn hình đầu game có dòng: "Truyện hư cấu trên nền lịch sử".
