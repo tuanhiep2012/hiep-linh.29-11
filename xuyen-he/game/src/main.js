@@ -24,6 +24,10 @@ const tranId = new URLSearchParams(location.search).get('tran') || MAC_DINH;
 const T = G.tran = (await (TRAN[tranId] || TRAN[MAC_DINH])()).default;
 G.world = buildWorld(scene, T);
 if (T.moTa) $('moTa').innerHTML = T.moTa;
+/* thua đi thua lại (L.thua[trận], ghi khi thua, xoá khi thắng): từ lần 1 hiện mẹo trùm (TIERS.*.meo); từ lần 2 trùm hụt 10% máu mỗi lần thua thêm, tối đa 30% */
+const THUA = /[?&]auto=1/.test(location.search) ? 0 : docLuu().thua?.[tranId] || 0, GIAM_TRUM = THUA >= 2 ? Math.min(.3, .1 * (THUA - 1)) : 0;
+{ const meo = [...new Set(JSON.stringify(T.dot || T.dots || T).match(/"[a-z]+"/g) || [])].map((k) => TIERS[k.slice(1, -1)]?.meo).filter(Boolean)[0];
+  if (THUA && meo) $('moTa').innerHTML += `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#ffcf4a22;border:1px solid #ffcf4a88;text-align:left"><b>💡 Khoa (thua ${THUA} lần):</b> ${meo}${GIAM_TRUM ? `<br><b>Đoàn đã quen cách đánh:</b> trùm còn ${Math.round(100 - GIAM_TRUM * 100)}% máu.` : ''}</div>`; }
 combatAPI(G);
 const ui = makeUI(G);
 Object.assign(G, { pop: ui.pop, banner: ui.banner });
@@ -80,7 +84,7 @@ function hero(key, role, x, z) {
 let rngS = 1; const rnd = () => ((rngS = (rngS * 16807) % 2147483647) / 2147483647);
 function enemy(tier, x, z) {
   const T = TIERS[tier], P = HEROES.phong.st;
-  const f = new Fighter({ tier, name: T.n, trum: !!T.heavy, tt: T, side: 'dich', role: 'enemy', look: linhLook(tier, rnd), wind: T.wind, st: [Math.round(P[0] * T.hp), P[1] * T.luc, T.toc, T.li] });
+  const f = new Fighter({ tier, name: T.n, trum: !!T.heavy, tt: T, side: 'dich', role: 'enemy', look: linhLook(tier, rnd), wind: T.wind, st: [Math.round(P[0] * T.hp * (T.heavy ? 1 - GIAM_TRUM : 1)), P[1] * T.luc, T.toc, T.li] });
   f.blockP = T.block; f.pos.set(x, 0, z); f.face = -Math.PI / 2; scene.add(f.root); G.fighters.push(f); return f;
 }
 function crowd(i, x, z) {
@@ -150,9 +154,9 @@ let wave = -1, waveT = 0, endT = 0, ended = false;
 let gioCon = 0, dotT = 0, hang = [], hangT = 0, ben = 0, giuM = [], gioEl = null;
 function thangTran() {
   if (T.lua && G.ket > 50) ghiChon({ co: [T.lua.co || 'ket_chay_nhieu'], qm: 0, tt: {} });
-  ended = true; ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer');
+  ended = true; $('boss')?.classList.add('hide'); ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer');
   for (const f of G.fighters) if (f.side === 'dich' && f.hp > 0) { f.hp = 0; f.set('down'); }
-  setTimeout(async () => { await thoai([...(G.stats.hang === 'mat' ? T.thoai?.sau?.matHang || [] : []), ...(T.thoai?.sau?.thang || [])]); finish(true); }, 1800);
+  setTimeout(async () => { const ls = [...(G.stats.hang === 'mat' ? T.thoai?.sau?.matHang || [] : []), ...(T.thoai?.sau?.thang || [])]; await tuHop(ls); await thoai(ls); finish(true); }, 1800);
 }
 function datGiu() {
   for (const m of giuM) scene.remove(m); giuM = [];
@@ -257,7 +261,7 @@ function spawnWave(i) {
 G.themVien = (k, x, z) => { const m = hero(k, 'mate', x, z); m.vien = true; m.invul = 1; return m; };
 G.vong = (f, r) => { const m = new THREE.Mesh(new THREE.RingGeometry(r - .12, r, 40), new THREE.MeshBasicMaterial({ color: '#ffe08a', transparent: true, opacity: .4, side: THREE.DoubleSide, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .05; f.root.add(m); return m; };
 G.crowdAt = (e) => G.fighters.filter((o) => o.side === 'dich' && o.alive && o.dist(e) < 3).length;
-G.lose = () => { if (ended) return; ended = true; G.say(G.phong, 'guc', 0); setTimeout(async () => { await thoai(T.thoai?.sau?.thua); finish(false); }, 1600); };
+G.lose = () => { if (ended) return; ended = true; if (!/[?&]auto=1/.test(location.search)) { const L = docLuu(); L.thua ??= {}; L.thua[tranId] = (L.thua[tranId] || 0) + 1; ghiLuu2(L); } G.say(G.phong, 'guc', 0); setTimeout(async () => { await thoai(T.thoai?.sau?.thua); finish(false); }, 1600); };
 
 /* ---------- thoại trong trận: T.thoai = { truoc, sau: { thang, thua, matHang } }, mỗi dòng [ai, câu, cử chỉ?]
    ai = khoá HEROES (phong, khai, quan…), 'xem1'/'xem2' (người xem thứ 1/2), 'dich' (tên địch đầu / ôm hàng).
@@ -271,8 +275,10 @@ function aiNoi(ai) {
   return G.fighters.find((f) => f.key === ai) || G.fighters.find((f) => f.tier === ai);   // khoá bậc địch có tên (vd. cailuc)
 }
 async function noiDong([ai, line, cu]) {
-  const f = aiNoi(ai), P = G.phong; camFocus.f = f || P;
-  if (f && f !== P && f.up) f.face = f.angTo(P); if (f && f !== P && P.up && P.hp > 0) P.face = P.angTo(f);
+  const f = aiNoi(ai), P = G.phong, nghe = G.nguoiTruoc && G.nguoiTruoc !== f && G.nguoiTruoc.root.visible ? G.nguoiTruoc : f !== P ? P : null;
+  camFocus.f = f || P; camFocus.g = nghe && nghe !== camFocus.f && (f || P).dist(nghe) < 7 ? nghe : null;
+  if (f && nghe && f.up && f.state !== 'ngoi') f.face = f.angTo(nghe); if (f && nghe && nghe.up && nghe.hp > 0 && nghe.state !== 'ngoi') nghe.face = nghe.angTo(f);
+  if (f) { for (const h of G.hop || []) if (h !== f && h !== nghe && h.up && h.state !== 'ngoi') h.face = h.angTo(f); f.dangNoi = true; if (f !== G.nguoiTruoc && G.nguoiTruoc) G.nguoiTruoc.dangNoi = false; G.nguoiTruoc = f; }
   await dlgUI.say({ name: T.thoai?.ten?.[ai] || HEROES[ai]?.n || TIERS[ai]?.n || TEN_AI[ai] || ai, line, cu }, HEROES[ai]?.face || '#7a5232');
 }
 async function chayThoai(ls) {
@@ -288,6 +294,23 @@ async function chayThoai(ls) {
     }
   }
 }
+/* sau trận thắng: người có câu thoại + đồng đội còn đứng đi lại đứng thành vòng quanh người nói chính; địch thua có thoại thì ngồi bệt dậy nói (state 'ngoi') */
+function aiTrong(ls, out = new Set()) { for (const it of ls || []) { if (Array.isArray(it)) out.add(it[0]); else { aiTrong(it.ds, out); aiTrong(it.sau, out); for (const o of it.chon || []) { aiTrong(o.sau, out); out.add('phong'); } } } return out; }
+async function tuHop(ls) {
+  const P = G.phong; if (!ls?.length || !P) return;
+  const noi = [...aiTrong(ls)].map(aiNoi).filter(Boolean), hop = new Set([...noi, ...(P.hp > 0 ? [P] : []), ...G.mates.filter((m) => m.hp > 0)]);
+  for (const f of hop) if (f.side === 'dich' && !f.up || f.state === 'out') { f.root.visible = true; f.fade = 0; f.set('ngoi'); f.hp = Math.max(f.hp, 1); if (f !== P) f.face = f.angTo(P); }   // người thua: ngồi dậy
+  const tam = noi.find((f) => f.state === 'ngoi') || P, ds = [...hop].filter((f) => f !== tam && f.state !== 'ngoi');
+  // xếp vòng cung phía sau tâm (xa máy quay) để thấy mặt; tâm đứng yên
+  ds.sort((a, b) => (a === P ? -1 : b === P ? 1 : 0));
+  const sau = ds.filter((f) => !(tam !== P && f === P));   // tâm là người thua ngồi: Phong đứng ngang bên trái (máy quay thấy cả hai), còn lại vòng phía sau
+  if (tam !== P && ds.includes(P)) { P.hopX = tam.pos.x - 1.6; P.hopZ = tam.pos.z + .2; }
+  sau.forEach((f, i) => { const n = sau.length, a = n === 1 ? -Math.PI * .28 : -Math.PI * (.12 + .76 * i / (n - 1)), r = f === P ? 1.5 : 1.8 + (i % 2) * .35;
+    const W = (T.san?.w || 30) / 2 - 1, D = (T.san?.d || 20) / 2 - 1; f.hopX = Math.max(-W, Math.min(W, tam.pos.x + Math.cos(a) * r)); f.hopZ = Math.max(-D, Math.min(D, tam.pos.z + Math.sin(a) * r)); });
+  G.hop = [...hop];
+  const t0 = performance.now(); while (performance.now() - t0 < (G.tuThoai ? 300 : 2600) && ds.some((f) => Math.hypot(f.pos.x - f.hopX, f.pos.z - f.hopZ) > .35)) await new Promise((r) => setTimeout(r, 50));
+  G.hopTam = tam; if (tam.up && tam.state !== 'ngoi' && ds[0]) tam.face = tam.angTo(ds[0]);
+}
 async function thoai(ls) {
   if (!ls?.length) return;
   const auto = G.tuThoai || new URLSearchParams(location.search).has('auto');
@@ -295,12 +318,13 @@ async function thoai(ls) {
   const cu = G.state; G.state = 'thoai'; G.thoaiDang = true;
   const cui = $('canhUI'); cui.classList.remove('hide'); cui.classList.add('trongTran');
   await chayThoai(ls);
-  dlgUI.hide(); cui.classList.add('hide'); cui.classList.remove('trongTran'); camFocus.f = null; G.thoaiDang = false;
+  dlgUI.hide(); cui.classList.add('hide'); cui.classList.remove('trongTran'); camFocus.f = camFocus.g = null; G.thoaiDang = false;
+  if (G.nguoiTruoc) G.nguoiTruoc.dangNoi = false; G.nguoiTruoc = null;
   if (G.state === 'thoai') G.state = cu;
 }
 function finish(win) {
   G.state = 'end'; const S = G.stats, t = G.time - S.t0; G.ketThuc = { thang: !!win, giay: Math.round(t) }; dungNhac(.6); chuong(win);
-  if (win && !/[?&]auto=1/.test(location.search)) { const L = docLuu(); L.dem ??= { phong: 0, khai: 0 }; L.dem.phong += S.kos.phong || 0; L.dem.khai += S.kos.khai || 0; ghiLuu2(L); }   // bảng đếm Phong – Khải cả game (đoạn kết đọc)
+  if (win && !/[?&]auto=1/.test(location.search)) { const L = docLuu(); if (L.thua?.[tranId]) delete L.thua[tranId]; L.dem ??= { phong: 0, khai: 0 }; L.dem.phong += S.kos.phong || 0; L.dem.khai += S.kos.khai || 0; ghiLuu2(L); }   // bảng đếm Phong – Khải cả game (đoạn kết đọc)
   ui.end(win, [...[G.phong, ...G.mates].map((f) => [f.name + ' hạ', S.kos[f.key] || 0]), ...(T.dan?.length ? [['Dân phố hạ', S.kos.khac || 0]] : []), ['Combo dài nhất', S.maxCombo], ['Chiêu đôi đã dùng', S.combos], ...(G.mates.length > 1 || S.cuuDay ? [['Đồng đội được kéo dậy', S.cuuDay || 0]] : []), ...(T.cho ? [['Người đi chợ được đưa ra', S.danCuu || 0], ['Lỡ tay trúng dân', S.danVa || 0]] : []), ...(G.world.solids.some((o) => o.sap) ? [['Sạp đổ', S.sapDo || 0]] : []), ...(T.giatHang ? [['Hàng của Quân', S.hang === 'mat' ? 'Mất' : 'Giữ được']] : []), ['Thời gian', Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')]], '', T.ket, G.anh, mayBang());
   nutVePho($('end'), win || !!T.giaoHuu);
 }
@@ -434,11 +458,12 @@ function duo() {
 }
 
 /* ---------- camera ---------- */
-const camT = new THREE.Vector3(), camFocus = { f: null };
+const camT = new THREE.Vector3(), _ct = new THREE.Vector3(), camFocus = { f: null, g: null };
 function camTick(dt) {
-  const f = camFocus.f || G.phong; if (!f) return;
-  camT.lerp(f.pos, 1 - Math.exp(-dt * (camFocus.f ? 5 : 8)));
-  const z = G.zoom * (camFocus.f ? .55 : 1);
+  const f = camFocus.f || G.phong; if (!f) return; const g = camFocus.g;
+  const tx = g ? (f.pos.x + g.pos.x) / 2 : f.pos.x, tz = g ? (f.pos.z + g.pos.z) / 2 : f.pos.z, kc = g ? f.dist(g) : 0;
+  camT.lerp(_ct.set(tx, 0, tz), 1 - Math.exp(-dt * (camFocus.f ? 4 : 8)));
+  const z = G.zoom * (camFocus.f ? Math.min(.85, .52 + kc * .06) : 1);
   camera.position.set(camT.x + (camFocus.f ? 3 * z : 0), 8 * z, camT.z + 8.6 * z);
   if (shakeA > 0) { camera.position.x += (Math.random() - .5) * shakeA; camera.position.y += (Math.random() - .5) * shakeA; shakeA = Math.max(0, shakeA - dt * 1.2); }
   camera.lookAt(camT.x, .9, camT.z - .6);
@@ -518,8 +543,9 @@ function step(dt) {
         if (f.luiT > 0) { f.luiT -= fdt; if (Math.hypot(f.pos.x - T.lua.x, f.pos.z - T.lua.z) > 1.6 && f.free) { f.walk(dirTo(f, T.lua.x, T.lua.z), true, fdt); f.update(fdt, G); continue; } }
       }
       if (G.state === 'play' && f.alive) { if (f.role === 'enemy') (f.doiThu ? aiDoiThu : aiEnemy)(f, G, fdt); else if (f.role === 'xem') aiXem(f, G, fdt); else if (f.role === 'mate') aiMate(f, G, fdt); else if (f.role === 'crowd') aiCrowd(f, G, fdt); else if (f.role === 'cho') aiCho(f, G, fdt); }
+      if (f.hopX != null && (G.state !== 'play' || ended)) { const dx = f.hopX - f.pos.x, dz = f.hopZ - f.pos.z, l = Math.hypot(dx, dz); if (l > .3 && f.free) f.walk({ x: dx / l, z: dz / l }, l > 2.5, fdt); else if (l <= .3) { f.speed = 0; f.hopX = null; if (G.hopTam && f !== G.hopTam && !G.thoaiDang) f.face = f.angTo(G.hopTam); } }
       f.update(fdt, G);
-      if (f.state === 'out' && f.side === 'dich') { f.fade = (f.fade || 0) + dt; if (f.fade > 1.5) f.root.visible = false; }
+      if (f.state === 'out' && f.side === 'dich' && !G.hop?.includes(f)) { f.fade = (f.fade || 0) + dt; if (f.fade > 1.5) f.root.visible = false; }
     }
     for (let i = G.fighters.length - 1; i >= 0; i--) if (G.fighters[i].xong) { scene.remove(G.fighters[i].root); G.fighters.splice(i, 1); }
     G.tickProps(dt);
@@ -591,7 +617,7 @@ function togglePause() {
 }
 $('go').addEventListener('click', start);
 $('hdBo').addEventListener('click', () => G.hdBo());
-{ const ks = Object.keys(TRAN), i = Math.max(0, ks.indexOf(tranId)); $('toTran').textContent = `🔁 Đổi trận (đang: ${T.ten} · ${i + 1}/${ks.length})`; $('toTran').onclick = () => { location.search = 'tran=' + ks[(i + 1) % ks.length]; }; }
+if ($('toTran')) { const ks = Object.keys(TRAN), i = Math.max(0, ks.indexOf(tranId)); $('toTran').textContent = `🔁 Đổi trận (đang: ${T.ten} · ${i + 1}/${ks.length})`; $('toTran').onclick = () => { location.search = 'tran=' + ks[(i + 1) % ks.length]; }; }
 $('again').addEventListener('click', start);
 $('restart2').addEventListener('click', start);
 $('resume').addEventListener('click', togglePause);
@@ -601,7 +627,7 @@ if (!/[?&](canh|pho|duong|nhatky)=/.test(location.search)) nutAm();
 
 /* ---------- móc cho bot thử (GDD §17) ---------- */
 window.__xh = {
-  G, keys, start,
+  G, keys, start, thang: () => thangTran(),   // thử: thắng ngay (xem thoại sau trận)
   skipIntro() { ui.introSkip?.(); },
   snap() {
     const P = G.phong, en = G.fighters.filter((f) => f.side === 'dich');

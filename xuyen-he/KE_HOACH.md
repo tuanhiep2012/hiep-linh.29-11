@@ -90,11 +90,11 @@
 - **Duyệt:** chơi trọn game từ đầu tới cuối.
 
 ## GĐ 7 – Đánh bóng & phát hành
-- [ ] Cân bằng độ khó, quy mô trận theo độ đông (tối đa 100); thua là đánh lại.
+- [x] Cân bằng độ khó, quy mô trận theo độ đông (tối đa 100); thua là đánh lại (thua 1 lần: mẹo của Khoa; từ lần 2: trùm hụt 10%/lần, tối đa 30%; trùm sơ hở sau đòn nặng trượt).
 - [x] Hiệu năng điện thoại (mặc định đồ hoạ Thấp, tự hạ độ phân giải, lái xe chia ô), điều khiển cảm ứng.
 - [~] Nhật ký ảnh (phím J / nút 📔 / menu): 4 ảnh vùng + ảnh nhập học, ảnh thu nhỏ thật, ghi ai còn thiếu và cách gọi về *(xong)*; chơi tự do sau HẾT + "Chụp lại ảnh vùng" *(xong)*; nhiệm vụ phụ Cụ Đồ say nắng (cõng), Ai đốt rơm?, Thuốc cho bà Chín *(xong)*; bot chơi trọn game `test/tron-game.cjs` *(xong)*. Còn: nhạc, tiếng động, ảnh chiêu Khoảnh Khắc vào nhật ký.
 - [ ] Bot test chơi trọn game, sửa lỗi kẹt.
-- [~] Bản phát hành chính thức trên artifact. *(màn chính cho người chơi: Chơi tiếp / Chơi mới + lời dẫn / Cách chơi, nút thử gom vào "Cho người làm game"; còn: chơi thử toàn bộ rồi đăng link riêng)*
+- [x] Bản phát hành chính thức trên artifact riêng (dựng bằng `tools/phat-hanh.js`; chờ người dùng chơi thử rồi tự chia sẻ).
 - [x] Điểm chụp ảnh tự do (GDD §9): 6 điểm 📷 + 1 góc ẩn mỗi vùng, điện thoại mờ / máy Mai nét, mục "Ảnh dọc đường" trong Nhật ký.
 
 ---

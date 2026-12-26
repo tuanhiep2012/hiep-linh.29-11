@@ -58,7 +58,7 @@ export function makeUI(G) {
         el.querySelector('.bar b').style.transform = `scaleX(${Math.max(0, m.hp / m.maxhp)})`; el.classList.toggle('out', m.hp <= 0);
       }
       $('cP').textContent = G.stats.kos[G.phong.key] || 0; $('cK').textContent = G.stats.kos[G.tran.dem] || 0;
-      const boss = G.fighters.find((f) => (f.trum || f.doiThu) && f.alive);
+      const boss = G.fighters.find((f) => (f.trum || f.doiThu) && f.alive && f.state !== 'ngoi');
       $('boss').classList.toggle('hide', !boss); if (boss) $('boss').firstChild.textContent = boss.doiThu ? boss.name.toUpperCase() : 'ĐỘI TRƯỞNG'; if (boss) $('bossHp').style.transform = `scaleX(${Math.max(0, boss.hp / boss.maxhp)})`;
       ui.mini();
     },

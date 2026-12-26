@@ -20,7 +20,7 @@ export default {
     sau: {
       thang: [
         ['teo', 'Được. Cú quét không phải ở tay, ở hông. Xoay hông như đẩy mái chèo đò ngang.'],
-        { co: ['chieu_do_ngang'] },
+        { co: ['chieu_do_ngang', 'hoc_do_ngang'] },
         { bao: 'HỌC ĐƯỢC ĐÒ NGANG – đá nặng giữa đám đông' },
       ],
     },

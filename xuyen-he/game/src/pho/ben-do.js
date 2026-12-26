@@ -91,6 +91,7 @@ export default {
     { id: 'giu-quan', ten: 'Tiếng đổ vỡ ở quán chè', o: 'quán chè Bà Sáu (tối)', x: -5.6, z: -1.3, mo: 'tran=giu-quan' },
     { id: 'bai-boi', ten: 'Trai làng bên vây nhà anh Lợi', o: 'đầu bãi bồi', x: 11.2, z: 8.6, mo: 'tran=bai-boi' },
     { id: 'do-ngang', ten: 'Học chiêu Đò Ngang với Tèo', o: 'bãi bồi', x: 14.2, z: 12.4, mo: 'tran=do-ngang', neuCo: 'hoc_do_ngang' },
+    { id: 'nho-teo', ten: 'Nhờ Tèo dạy cú quét', o: 'Tèo ở bãi bồi', x: 14.2, z: 14.4, mo: 'tran=do-ngang', phu: 1, truoc: 'bai-boi', khongCo: 'hoc_do_ngang' },   // lỡ không xin học sau trận bãi bồi: vẫn học được
     // nhiệm vụ phụ (phu) – "Cụ Đồ say nắng": cõng cụ từ bờ ruộng về trạm y tế xã (đi chậm, chạy thì cụ lả)
     { id: 'cu-do', ten: 'Cụ Đồ say nắng', o: 'bờ ruộng phía nam đường', x: -6.4, z: 7.4, mo: 'canh=cu-do-nang', phu: 1, truoc: 'ba-sau' },
     { id: 'cu-do-tram', ten: 'Cõng Cụ Đồ về trạm y tế xã', o: 'trạm y tế xã (phía bắc đường)', x: 11.4, z: -5.2, mo: 'canh=cu-do-tram', phu: 1, truoc: 'cu-do', cong: { ai: 'cudo', dung: 'Cụ lả đi – dừng lại cho cụ uống nước từng ngụm…' } },

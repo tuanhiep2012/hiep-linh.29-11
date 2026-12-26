@@ -313,3 +313,16 @@ Danh mục ở `DO` trong `src/luu.js` (`{ten, icon, mo}`); `themDo(L, {khoá: s
   - Không có `?tran=` / `?dev=` thì `body.ph`: hiện Chơi tiếp (tóm tắt ô đang chơi) / Chơi mới (lời dẫn → BẮT ĐẦU vào ô trống đầu tiên), Ô lưu, Nhật ký, Cách chơi (phím cả 4 chế độ), Chơi tự do.
   - Nút thử từng phần gom vào `<details id="dev">` "Cho người làm game".
   - Có `?tran=` thì hiện bảng trận như cũ (VÀO TRẬN).
+
+## Thoại sau trận dàn cảnh, trùm sơ hở, mẹo khi thua, bản phát hành
+- **Thoại sau trận** (`tuHop` trong `main.js`): thắng xong, người có câu trong `thoai.sau.thang`, Phong và đồng đội còn đứng đi lại đứng thành vòng.
+  - Người thua có câu thoại thì ngồi bệt dậy (`state 'ngoi'`), quay về phía Phong. Phong đứng ngang bên trái, người khác đứng vòng phía sau.
+  - Camera lấy khung hai người (`camFocus.g` = người nghe). Ai đứng quanh cũng nhìn người đang nói; người nói khua tay (`f.dangNoi`). Thanh máu trùm ẩn khi thắng.
+- **Trùm sơ hở** (`TIERS.*.soHo` giây, đang có ở Bò Tót, Hắc Sa): đòn nặng `eh`/`hk` đánh trượt hoặc lao thân xong thì `state 'soho'`, chữ "SƠ HỞ!", ăn đòn ×1,5 (`dmgCalc`).
+- **Thua nhiều** (`L.thua[trận]`, cộng khi thua, xoá khi thắng):
+  - Từ lần 1: bảng trước trận hiện mẹo `TIERS.*.meo` (của trùm có trong trận).
+  - Từ lần 2: trùm (`heavy`) hụt 10% máu mỗi lần thua thêm, tối đa 30%.
+- **Đò Ngang**: lỡ không xin học sau trận bãi bồi thì có điểm phụ `nho-teo`; thắng trận học chiêu đặt cả `hoc_do_ngang`.
+- **Bản phát hành**: `node tools/phat-hanh.js <thư mục>` chép `game/` bỏ test / xưởng võ / thử tải / mục dev, in danh sách file để đăng artifact "Bá Vương Xuyên Hè".
+  - `main.js` phải chịu được khi thiếu nút của mục dev (`$('toTran')` có thể null).
+- Thử: `__xh.thang()` thắng ngay để xem thoại sau trận.

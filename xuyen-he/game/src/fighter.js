@@ -45,6 +45,7 @@ export class Fighter {
   angTo(o) { return Math.atan2(o.pos.x - this.pos.x, o.pos.z - this.pos.z); }
   faceTo(o) { this.face = this.angTo(o); }
   set(state, t = 0) { this.state = state; this.t = t; }
+  soHo(G, giay) { this.soHoT = giay; this.set('soho'); this.speed = 0; G.pop?.(this, 'SƠ HỞ!', 'big'); }   // trùm thở dốc sau đòn nặng trượt / cú lao (TIERS.*.soHo giây)
 
   attack(mk, G) {
     this.mk = mk; this.move = MOVES[mk]; this.hitSet.clear(); this.set('atk');
@@ -62,7 +63,7 @@ export class Fighter {
     else if (s === 'atk') {
       const m = this.move, ph = this.atkPhase;
       if (ph === 'act') { this.lunge(dt, m.kind === 'k' ? 1.2 : 2.2, G); G.resolveHits(this); }
-      if (this.t >= this.windT + m.act + m.rec) { this.set('idle'); this.move = null; }
+      if (this.t >= this.windT + m.act + m.rec) { const truot = this.tt?.soHo && (this.mk === 'hk' || this.mk === 'eh') && !this.hitSet.size; this.set('idle'); this.move = null; if (truot) this.soHo(G, this.tt.soHo); }
     } else if (s === 'hit') { if (this.t > (this.side === 'dich' ? .42 : .32)) this.set('idle'); }
     else if (s === 'down') { if (this.t > this.downDur) { if (this.hp <= 0) this.set('out'); else this.set('getup'); } }
     else if (s === 'getup') { if (this.t > .4) { this.set('idle'); this.invul = .5; } }
@@ -74,7 +75,8 @@ export class Fighter {
       G.thrownCollide(this);
       if (this.state === 'thrown' && this.y <= 0 && this.t > .15) G.land(this, 1);
     } else if (s === 'spin') { this.face += dt * 18; G.spinTick(this, dt); if (this.t > 1.2) { this.set('idle'); } }
-    else if (s === 'charge') { this.vel.copy(this.chargeDir).multiplyScalar(12); G.chargeTick(this); if (this.t > .55) { this.set('idle'); this.vel.set(0, 0, 0); } }
+    else if (s === 'charge') { this.vel.copy(this.chargeDir).multiplyScalar(12); G.chargeTick(this); if (this.t > .55) { this.set('idle'); this.vel.set(0, 0, 0); if (this.tt?.soHo) this.soHo(G, this.tt.soHo * (this.chargeHit?.size ? .6 : 1.2)); } }
+    else if (s === 'soho') { if (this.t > this.soHoT) this.set('idle'); }
     else if (s === 'bay') {   // Song Phi Dốc: bay theo đường cong từ bayTu tới bayToi trong 0,6 giây rồi đáp xuống
       const k = Math.min(1, this.t / .6); this.pos.lerpVectors(this.bayTu, this.bayToi, k); this.y = Math.sin(k * Math.PI) * 1.9; this.vel.set(0, 0, 0);
       if (k >= 1) { this.y = 0; this.set('idle'); G.bayDap?.(this); }
@@ -135,6 +137,9 @@ export class Fighter {
     if (s === 'bay') Object.assign(P, { bx: -.3, a0: [-1.2, 0, -.4], a1: [-1.2, 0, .4], a0l: -.6, a1l: -.6, l0: -1.5, l0k: .1, l1: .9, l1k: 1.6 });
     if (s === 'charge') Object.assign(P, { bx: .55, a0: [-.9, 0, -.2], a1: [-.4, 0, .5], a0l: -2.2, a1l: -1.8, l0: -1.0, l0k: .6, l1: .8, l1k: 1.0 });
     if (s === 'cheer') Object.assign(P, { a1: [-2.9, 0, .2], a1l: -.2, bx: -.05 });
+    if (s === 'soho') Object.assign(P, { bx: .65, py: -.18, a0: [-.75, 0, -.25], a0l: -.25, a1: [-.75, 0, .25], a1l: -.25, l0: -.35, l0k: .7, l1: .3, l1k: .6, by: Math.sin(this.t * 9) * .05 });   // chống gối thở dốc
+    if (s === 'ngoi') Object.assign(P, { py: -.62, bx: .28, prx: 0, l0: -1.45, l0k: .5, l1: -1.3, l1k: .9, a0: [-.5, 0, -.45], a0l: -.6, a1: [-.7, 0, .5], a1l: -.9 });   // thua, ngồi bệt nói chuyện sau trận
+    if (this.dangNoi && (s === 'idle' || s === 'ngoi') && !moving) { const g = Math.sin(this.phase * 1.7); P.a1 = [-1.15 + g * .22, 0, .4]; P.a1l = -1.0 + g * .3; P.by = (P.by || 0) + g * .06; }   // cử chỉ tay khi đang nói
     if (this.grabHold) Object.assign(P, { a0: [-1.4, 0, .2], a1: [-1.4, 0, -.2], a0l: -.5, a1l: -.5 });
 
     // chiêu võ (nếu đòn / tư thế có gắn): thay tư thế cũ
