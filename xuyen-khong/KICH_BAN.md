@@ -519,7 +519,13 @@ Bảng thời Trần gồm các họ màu: men trắng ngà, ngà sẫm · nâu 
 
 **Vũ khí và quân phục ba phe**
 - Khung xương thêm **điểm gắn vũ khí** ở hai bàn tay (và lưng để đeo món thứ hai); vũ khí là mô hình low-poly cùng bảng màu. Hoạt ảnh chiêu làm ở xưởng võ như Xuyên Hè.
-- **Quân Trần:** áo vải ngắn màu chàm, nâu; khăn quấn đầu; quần ống xắn, chân đất hoặc dép cói; chữ "Sát Thát" mực đen trên cánh tay (ai đã thích). Tướng: giáp vảy sơn son. Dân binh mỗi người một kiểu, ngũ của Phong dần có cờ hiệu riêng.
+- **Quân Trần, ba bậc:**
+  - *Dân binh, hương binh:* áo vải ngắn màu chàm, nâu, hoặc cởi trần đóng khố; khăn quấn đầu; quần ống xắn, chân đất hoặc dép cói; chữ "Sát Thát" mực đen trên cánh tay (ai đã thích). Mỗi người một kiểu; khiên mây, giáo, gậy, chuỳ.
+  - *Chính quân:* giáp vảy sơn son viền đồng, gương hộ tâm trước ngực và sau lưng, vai giáp hai tầng, vạt giáp che đùi, bọc cẳng tay; mũ trụ đồng chóp cao có tua đỏ, che tai, che gáy (theo các mũ đồng thời Lý–Trần); chiến bào ngắn dưới giáp; cờ hiệu nhỏ cắm lưng theo ngũ, đô. Vũ khí: mác có tua và cờ đuôi nheo, kích, đao dài.
+  - *Cấm quân (Thiên tử quân):* như chính quân, giáp sơn đen, chiến bào vàng, ba chữ "Thiên tử quân" thích trên trán.
+  - *Tướng:* giáp nhiều lớp theo tượng Kim Cương ở Bảo Tháp (Vân Đồn): hộ tâm lớn, vai ba tầng có đầu thú, vạt giáp dài; mũ Hổ Quan (mặt hổ trên trán) theo tượng võ quan đất nung thế kỷ 13–14 ở Bảo tàng Lịch sử Quốc gia; áo choàng; gươm đeo vỏ bên hông.
+  - Ngũ của Phong dần có cờ hiệu riêng; lên chánh đô thì cả đô mặc giáp chính quân.
+- **Ngựa:** ngựa Trần thon, cao, nâu đỏ; ngựa Nguyên thấp, chắc, lông xù, bờm rậm. Yên da có đầu và đuôi yên, bàn đạp, dây cương, khăn yên viền hoa văn gốm, tua đỏ trước ngực. Ngựa tướng và kỵ binh nặng có tấm đồng che mặt và giáp ngực.
 - **Quân Nguyên:** mũ viền lông, áo dày cài chéo, giáp da xếp vảy, ủng; kỵ binh đeo cung bên hông ngựa.
 - **Lính người Hán trong quân Nguyên:** mũ sắt tròn, khiên dài chữ nhật, giáo dài; đứng thành hàng.
 - **Không dùng:** nón dấu, áo dài, đồ của các thời sau. Chi tiết trang phục cần tra ở GĐ 1.
@@ -551,7 +557,8 @@ Bảng thời Trần gồm các họ màu: men trắng ngà, ngà sẫm · nâu 
 - **Cần đối chiếu Toàn thư ở GĐ 1:** chữ "Sát Thát" thích trên tay; câu "Bệ hạ chém đầu thần trước rồi hãy hàng"; câu "năm nay đánh giặc nhàn"; lời thề trên sông trước Bạch Đằng (nơi thề, nguyên văn); số người trong đội quân của Quốc Toản; lá cờ sáu chữ có trong sử hay chỉ trong truyện.
 - **Biên chế:** quân → đô → ngũ, hương binh, quân riêng vương hầu là theo nguồn. Số người mỗi ngũ, mỗi đô các nguồn ghi khác nhau (ngũ 5–8 người; đô 80 người hoặc 10 ngũ); game chọn ngũ ~8, đô ~10 ngũ. Phong được Phạm Ngũ Lão, Quốc Toản, Đại vương giao chức là hư cấu.
 - **Còn tranh cãi:** nơi và cách Trần Quốc Toản mất (có ý kiến cho rằng người mất ở Như Nguyệt là Trần Quốc Kiện); Ô Mã Nhi bị bắt hay chết tại trận (game chọn bị bắt).
-- **Cần tra thêm ở GĐ 1:** trang phục, vũ khí, thuyền, tiền đồng thời Trần; cách xưng hô.
+- **Giáp trụ:** sử thời Lý–Trần gần như không tả quân phục; hình giáp trong game dựng từ tượng Kim Cương (Bảo Tháp, Vân Đồn – có ý kiến cho đây là giáp lễ), tượng võ sĩ đội Hổ Quan, tượng đất nung trên ngói và các mũ đồng thời Lý–Trần, cộng với tranh phục dựng hiện nay. Đây là cách hình dung, không phải phục dựng chính xác. Chữ "Thiên tử quân" thích trên trán cấm quân cần đối chiếu Toàn thư.
+- **Cần tra thêm ở GĐ 1:** thuyền, tiền đồng thời Trần; cách xưng hô.
 - Màn hình đầu game có dòng: "Truyện hư cấu trên nền lịch sử".
 
 ## 10. Đã chốt thêm

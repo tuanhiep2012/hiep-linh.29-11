@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { buildPaint } from './render/painted.js';
 import { datTuThe, layTuThe, THE_THU } from './vo/rig.js';
 import { VO } from './vo/index.js';
-import { PALETTE_TRAN, PHE, DAU, GIAP, CHAN, VK, HAI_TAY, GIONG, MAU_LINH, NGUOI_MAU, boDo, mauTran, macDo, lamNgua, LUNG_NGUA, bamCan, tocTran } from './trang-phuc.js';
+import { PALETTE_TRAN, PHE, DAU, GIAP, CHAN, VK, HAI_TAY, GIONG, MAU_LINH, NGUOI_MAU, KIEU_NGUA, boDo, mauTran, macDo, lamNgua, bamCan, tocTran } from './trang-phuc.js';
 
 const $ = (id) => document.getElementById(id);
 const D2R = Math.PI / 180;
@@ -106,23 +106,27 @@ function dungLai() {
   const g = BY_ID[cur.goc];
   $('note').innerHTML = `<b>${cur.ten || (g ? g.n : 'Nhân vật mới')}</b>` + (g && cur.ten && cur.ten !== g.n ? ` · giống hệt <b>${g.n}</b> (Xuyên Hè)` : '') + (thoi === 'nay' ? ' · bản hiện đại' : '');
 }
+const cuoi = () => tuThe === 'ngua' || tuThe === 'phi';
 function datNgua() {
-  if (nv.ngua) { nv.root.remove(nv.ngua); nv.ngua = null; }
-  nv.off.position.y = 0;
-  if (tuThe === 'ngua') {
-    nv.ngua = lamNgua(); nv.ngua.position.y = -DOCK_Y; nv.root.add(nv.ngua);
-    nv.off.position.set(0, LUNG_NGUA - DOCK_Y - .92 * (1 + (nv.L.h - 1) * 1.8) + .08, -.05);
+  if (nv.ngua) { nv.root.remove(nv.ngua.g); nv.ngua = null; nv.root.add(nv.off); }
+  nv.off.position.set(0, 0, 0); nv.off.scale.setScalar(1);
+  if (cuoi()) {
+    orb.dist = Math.max(orb.dist, 6.2);
+    nv.ngua = lamNgua(cur.D.kieuNgua || 'tran', !!cur.D.giapNgua); nv.ngua.g.position.y = -DOCK_Y; nv.root.add(nv.ngua.g);
+    nv.ngua.cho.add(nv.off); const k = 1 / nv.ngua.S; nv.off.scale.setScalar(k); nv.off.position.set(0, (-.92 * (1 + (nv.L.h - 1) * 1.8) + .02) * k, -.04 * k);
   }
 }
 
 /* ---------- tư thế ---------- */
 const deg = (P) => Object.fromEntries(Object.entries(P).map(([k, v]) => [k, k === 'goc' ? [v[0], v[1], v[2] * D2R] : v.map((x) => x * D2R)]));
 const CAM_2TAY = { hong: [4, -12, 0], nguc: [0, -8, 0], vaiP: [-18, 0, -14], khuyuP: [-62, 0, 0], vaiT: [-62, 0, 18], khuyuT: [-38, 0, 0], duiP: [-10, 0, 0], goiP: [10, 0, 0], duiT: [10, 0, 0] };
+const NGUA_PHI = { hong: [28, 0, 0], nguc: [8, 0, 0], dau: [-20, 0, 0], vaiP: [-55, 0, -10], khuyuP: [-50, 0, 0], vaiT: [-50, 0, 12], khuyuT: [-55, 0, 0], duiP: [-70, 0, -32], goiP: [100, 0, 0], duiT: [-70, 0, 32], goiT: [100, 0, 0] };
 const NGUA = { hong: [12, 0, 0], vaiP: [-40, 0, -10], khuyuP: [-55, 0, 0], vaiT: [-45, 0, 12], khuyuT: [-60, 0, 0], duiP: [-82, 0, -30], goiP: [88, 0, 0], duiT: [-82, 0, 30], goiT: [88, 0, 0] };
 function tuTheLuc(t) {
   if (tuThe === 'chieu' && chieu) { const ch = VO[chieu]; return layTuThe(ch, t % ch.moc.het); }
   if (tuThe === 'the') return deg(THE_THU);
   if (tuThe === 'ngua') return deg(NGUA);
+  if (tuThe === 'phi') return deg(NGUA_PHI);
   if (tuThe === 'chay') {
     const s = Math.sin(t * 9), c = Math.abs(Math.cos(t * 9));
     return deg({ hong: [10, 0, 0], vaiP: [-s * 42 - 8, 0, -8], khuyuP: [-60, 0, 0], vaiT: [s * 42 - 8, 0, 8], khuyuT: [-60, 0, 0],
@@ -177,7 +181,7 @@ function napMau(ten, goc, D, kieu = {}) {
   const L0 = BY_ID[goc]?.look || NGUOI_MAU[goc];
   Object.assign(cur, { ten, goc, L0, D: { ...D }, hs: L0.hs, hair: L0.hair, skin: L0.skin, h: L0.h, w: L0.w }, kieu);
   $('ten').value = ten;
-  if (D.ngua) tuThe = 'ngua'; else if (tuThe === 'ngua') tuThe = 'dung';
+  if (D.ngua) tuThe = 'ngua'; else if (cuoi()) tuThe = 'dung';
   veBang(); dungLai(); veTuThe();
 }
 
@@ -187,22 +191,23 @@ function chips(el, list, get, set) {
   for (const [n, c] of list) { const b = document.createElement('div'); b.className = 'chip' + (get() === c ? ' on' : ''); b.style.background = c; b.title = n; b.onclick = () => { set(c); veBang(); dungLai(); }; el.append(b); }
 }
 const opt = (sel, obj) => { sel.innerHTML = Object.entries(obj).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); };
-document.querySelectorAll('[data-s]').forEach((s) => { const k = s.dataset.s; opt(s, k === 'dau' ? DAU : k === 'giap' ? GIAP : k === 'chan' ? CHAN : VK); s.onchange = () => { cur.D[k] = s.value; veBang(); dungLai(); }; });
+document.querySelectorAll('[data-s]').forEach((s) => { const k = s.dataset.s; opt(s, k === 'dau' ? DAU : k === 'giap' ? GIAP : k === 'chan' ? CHAN : k === 'kieuNgua' ? KIEU_NGUA : VK); s.onchange = () => { cur.D[k] = s.value; veBang(); dungLai(); }; });
 document.querySelectorAll('[data-b]').forEach((b) => { b.onchange = () => { cur.D[b.dataset.b] = b.checked; dungLai(); }; });
 opt($('hs'), { short: 'Ngắn', spiky: 'Dựng', long: 'Dài', pony: 'Đuôi ngựa', bun: 'Búi', side: 'Rẽ ngôi', curly: 'Xoăn', bald: 'Hói', buzz: 'Cua', slick: 'Vuốt ngược', undercut: 'Cạo hai bên' });
 $('hs').onchange = (e) => { cur.hs = e.target.value; dungLai(); };
 $('cao').oninput = (e) => { cur.h = +e.target.value; dungLai(); };
 $('ngang').oninput = (e) => { cur.w = +e.target.value; dungLai(); };
 const bat = (id, k, mac) => { $(id).onchange = (e) => { cur.D[k] = e.target.checked ? (cur.D[k] || mac) : undefined; veBang(); dungLai(); }; };
-bat('coAoNgoai', 'aoNgoai', '#b23a2c'); bat('coVay', 'vay', '#3a2417'); bat('coDai', 'dai', '#5b6b3a');
+bat('coAoNgoai', 'aoNgoai', '#b23a2c'); bat('coCoLung', 'coLung', '#b23a2c'); bat('coChoang', 'choang', '#7a2420'); bat('coVay', 'vay', '#3a2417'); bat('coDai', 'dai', '#5b6b3a');
 const phe = $('phe');
-for (const [k, p] of Object.entries(PHE)) { const b = document.createElement('button'); b.textContent = p.ten; b.onclick = () => { cur.D = { ...PHE[k] }; if (p.ngua) tuThe = 'ngua'; else if (tuThe === 'ngua') tuThe = 'dung'; veBang(); dungLai(); veTuThe(); }; phe.append(b); }
+for (const [k, p] of Object.entries(PHE)) { const b = document.createElement('button'); b.textContent = p.ten; b.onclick = () => { cur.D = { ...PHE[k] }; if (p.ngua) tuThe = 'ngua'; else if (cuoi()) tuThe = 'dung'; veBang(); dungLai(); veTuThe(); }; phe.append(b); }
 function veBang() {
   const D = cur.D;
   document.querySelectorAll('[data-k]').forEach((el) => { const k = el.dataset.k; chips(el, PALETTE_TRAN, () => D[k], (c) => { D[k] = c; }); });
   document.querySelectorAll('[data-s]').forEach((s) => { s.value = D[s.dataset.s] || (s.dataset.s === 'vkLung' || s.dataset.s === 'vk' ? 'khong' : s.dataset.s === 'giap' ? 'khong' : s.dataset.s === 'chan' ? 'dat' : 'tran'); });
+  $('kieuNgua').value = D.kieuNgua || 'tran';
   document.querySelectorAll('[data-b]').forEach((b) => { b.checked = !!D[b.dataset.b]; });
-  $('coAoNgoai').checked = !!D.aoNgoai; $('coVay').checked = !!D.vay; $('coDai').checked = !!D.dai;
+  $('coAoNgoai').checked = !!D.aoNgoai; $('coCoLung').checked = !!D.coLung; $('coChoang').checked = !!D.choang; $('coVay').checked = !!D.vay; $('coDai').checked = !!D.dai;
   $('hs').value = cur.hs; $('cao').value = cur.h; $('ngang').value = cur.w;
   const goc = cur.L0 || {};
   chips($('tocChips'), [['Đen', '#141218'], ['Nâu đen', '#2a2420'], ['Nâu', '#5a3420'], ['Muối tiêu', '#7d7f78'], ['Bạc', '#c8c4b8'], ['Tóc gốc', goc.hair]], () => cur.hair, (c) => { cur.hair = c; });
@@ -210,7 +215,7 @@ function veBang() {
 }
 
 /* ---------- thử: tư thế, chiêu ---------- */
-const TU = { dung: 'Đứng', the: 'Thế thủ', chay: 'Chạy', ngua: 'Cưỡi ngựa' };
+const TU = { dung: 'Đứng', the: 'Thế thủ', chay: 'Chạy', ngua: 'Cưỡi ngựa', phi: 'Phi ngựa' };
 function veTuThe() {
   const el = $('tuThe'); el.innerHTML = '';
   for (const [k, v] of Object.entries(TU)) { const b = document.createElement('button'); b.textContent = v; b.className = tuThe === k ? 'on' : ''; b.onclick = () => { tuThe = k; datNgua(); veTuThe(); }; el.append(b); }
@@ -297,7 +302,8 @@ function loop(now) {
   thuyen.position.y = Math.max(yN, day) + (mac ? 0 : Math.sin(t * 1.3) * .03); thuyen.rotation.z = mac ? .14 : Math.sin(t * .9) * .03;
   const co = scene.getObjectByName('co'); if (co) { const q = co.geometry.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i) + .45; q.setZ(i, Math.sin(x * 5 - t * 5) * .06 * x); } q.needsUpdate = true; }
   if (nv) { if (tuThe === 'chieu') tChieu += dt; datTuThe(nv.rig, tuTheLuc(tuThe === 'chieu' ? tChieu : t), nv.pivot); bamCan(nv.rig); }
-  orb.ty = tuThe === 'ngua' ? 1.7 : 1.15; datCam();
+  if (nv?.ngua) nv.ngua.anim(t, tuThe);
+  orb.ty = cuoi() ? 1.85 : 1.15; datCam();
   renderer.render(scene, cam); requestAnimationFrame(loop);
 }
 
@@ -305,4 +311,4 @@ resize(); veDs(); veTuThe();
 napMau(GIONG[0].ten, GIONG[0].goc, boDo(GIONG[0].phe, GIONG[0].do));
 apThoi();
 requestAnimationFrame(loop);
-window.__xnv = { cur, get nv() { return nv; }, setThoi: (k) => { thoi = k; apThoi(); }, MAU };
+window.__xnv = { orb, cur, get nv() { return nv; }, setThoi: (k) => { thoi = k; apThoi(); }, MAU };

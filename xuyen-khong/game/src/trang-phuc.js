@@ -22,22 +22,26 @@ export const PALETTE_TRAN = [
 ];
 const C = Object.fromEntries(PALETTE_TRAN.map(([n, c]) => [n, c]));
 
-export const DAU = { tran: 'Đầu trần', bui: 'Búi tóc', khan: 'Khăn quấn', mulong: 'Mũ viền lông (Nguyên)', musat: 'Mũ sắt tròn (Hán)' };
-export const GIAP = { khong: 'Không giáp', vay: 'Giáp vảy', da: 'Giáp da' };
+export const DAU = { tran: 'Đầu trần', bui: 'Búi tóc', khan: 'Khăn quấn', tru: 'Mũ trụ đồng chóp cao (chính quân)', hoQuan: 'Mũ Hổ Quan (tướng)', mulong: 'Mũ viền lông (Nguyên)', musat: 'Mũ sắt tròn (Hán)' };
+export const GIAP = { khong: 'Không giáp', vay: 'Giáp vảy đơn', da: 'Giáp da', chinhQuan: 'Giáp chính quân (vảy sơn, hộ tâm)', tuong: 'Giáp tướng (nhiều lớp, vai thú)' };
+export const KIEU_NGUA = { tran: 'Ngựa Trần (thon, nâu đỏ)', nguyen: 'Ngựa Nguyên (thấp, lông xù)' };
 export const CHAN = { dat: 'Chân đất', dep: 'Dép cói', ung: 'Ủng' };
 export const VK = {
-  khong: 'Tay không', gay: 'Gậy tre', giao: 'Giáo', khienDao: 'Khiên + đao ngắn', chuy: 'Chuỳ', riu: 'Rìu',
+  khong: 'Tay không', gay: 'Gậy tre', giao: 'Giáo', mac: 'Mác (tua, đuôi nheo)', kich: 'Kích', khienDao: 'Khiên + đao ngắn', chuy: 'Chuỳ', riu: 'Rìu',
   guom: 'Gươm', cauLiem: 'Câu liêm', cung: 'Cung', no: 'Nỏ', daoDai: 'Đao dài', khienDai: 'Khiên dài + giáo (Hán)',
 };
 // vũ khí cầm hai tay: tay trái đặt lên cán khi đứng thế cầm
-export const HAI_TAY = new Set(['giao', 'cauLiem', 'daoDai', 'no', 'gay']);
+export const HAI_TAY = new Set(['giao', 'mac', 'kich', 'cauLiem', 'daoDai', 'no', 'gay']);
 
 /* Bộ đồ mẫu theo phe */
 export const PHE = {
   danBinh: { ten: 'Dân binh Trần', ao: C['Chàm'], quan: C['Nâu đất'], dai: C['Rêu'], dau: 'khan', khan: C['Nâu sắt'], giap: 'khong', chan: 'dat', satThat: true, vk: 'giao' },
-  tuongTran: { ten: 'Tướng Trần', ao: C['Ngà'], aoNgoai: C['Đỏ son'], vat: true, quan: C['Chàm sẫm'], dai: C['Vàng thếp'], dau: 'bui', giap: 'vay', mauGiap: C['Son sẫm'], chan: 'ung', vk: 'guom', vkLung: 'cung' },
+  chinhQuan: { ten: 'Chính quân Trần', ao: C['Ngà'], aoNgoai: C['Đỏ son'], vat: true, quan: C['Chàm sẫm'], dai: C['Vàng đất'], dau: 'tru', giap: 'chinhQuan', mauGiap: C['Son sẫm'], chan: 'ung', vk: 'mac', coLung: C['Đỏ son'] },
+  camQuan: { ten: 'Cấm quân (Thiên tử quân)', ao: C['Ngà'], aoNgoai: C['Vàng đất'], vat: true, quan: C['Đen sơn mài'], dai: C['Đỏ son'], dau: 'tru', giap: 'chinhQuan', mauGiap: C['Đen sơn mài'], chan: 'ung', vk: 'kich', thienTu: true, coLung: C['Vàng thếp'] },
+  tuongTran: { ten: 'Tướng Trần', ao: C['Ngà'], aoNgoai: C['Đỏ son'], vat: true, quan: C['Chàm sẫm'], dai: C['Vàng thếp'], dau: 'hoQuan', giap: 'tuong', mauGiap: C['Son sẫm'], choang: C['Son sẫm'], chan: 'ung', vk: 'guom', vkLung: 'cung' },
+  kyTran: { ten: 'Kỵ tướng Trần', ao: C['Ngà'], aoNgoai: C['Đỏ son'], vat: true, quan: C['Chàm sẫm'], dai: C['Vàng thếp'], dau: 'hoQuan', giap: 'tuong', mauGiap: C['Son sẫm'], choang: C['Đỏ son'], chan: 'ung', vk: 'mac', ngua: true, kieuNgua: 'tran', giapNgua: true },
   nguyen: { ten: 'Lính Nguyên', ao: C['Xám đá'], aoNgoai: C['Lông thú'], vat: true, quan: C['Nâu đen'], dai: C['Nâu đất'], dau: 'mulong', giap: 'da', mauGiap: C['Nâu sắt'], chan: 'ung', vk: 'daoDai' },
-  kyNguyen: { ten: 'Kỵ binh Nguyên', ao: C['Nâu sắt nhạt'], aoNgoai: C['Lông thú'], vat: true, quan: C['Nâu đen'], dai: C['Nâu đất'], dau: 'mulong', giap: 'da', mauGiap: C['Nâu đất'], chan: 'ung', vk: 'cung', ngua: true },
+  kyNguyen: { ten: 'Kỵ binh Nguyên', ao: C['Nâu sắt nhạt'], aoNgoai: C['Lông thú'], vat: true, quan: C['Nâu đen'], dai: C['Nâu đất'], dau: 'mulong', giap: 'da', mauGiap: C['Nâu đất'], chan: 'ung', vk: 'cung', ngua: true, kieuNgua: 'nguyen' },
   han: { ten: 'Lính Hán', ao: C['Chàm nhạt'], quan: C['Chàm sẫm'], dai: C['Đen sơn mài'], dau: 'musat', giap: 'vay', mauGiap: C['Thép'], chan: 'ung', vk: 'khienDai' },
 };
 
@@ -49,7 +53,10 @@ export const NGUOI_MAU = {
 };
 export const MAU_LINH = [
   { ten: 'Dân binh Trần', nguoi: 'linh1', phe: 'danBinh' },
+  { ten: 'Chính quân Trần', nguoi: 'linh2', phe: 'chinhQuan' },
+  { ten: 'Cấm quân (Thiên tử quân)', nguoi: 'linh1', phe: 'camQuan' },
   { ten: 'Tướng Trần', nguoi: 'linh3', phe: 'tuongTran' },
+  { ten: 'Kỵ tướng Trần', nguoi: 'linh3', phe: 'kyTran' },
   { ten: 'Lính Nguyên', nguoi: 'linh2', phe: 'nguyen' },
   { ten: 'Kỵ binh Nguyên', nguoi: 'linh3', phe: 'kyNguyen' },
   { ten: 'Lính Hán', nguoi: 'linh1', phe: 'han' },
@@ -71,7 +78,7 @@ export const GIONG = [
   { ten: 'Dung', goc: 'trang', phe: 'danBinh', do: { ao: C['Men ngọc nhạt'], vay: C['Chàm sẫm'], dau: 'bui', satThat: false, chan: 'dep', vk: 'khong' } },
   { ten: 'Tráng', goc: 'tuan', phe: 'danBinh', do: { ao: C['Vàng đất'], dai: C['Đỏ son'], satThat: false, chan: 'dep', vk: 'guom' } },
   { ten: 'Én', goc: 'vy', phe: 'danBinh', do: { ao: C['Son tươi'], vay: C['Nâu đất'], dau: 'bui', satThat: false, vk: 'khong' } },
-  { ten: 'Chớp', goc: 'sam', phe: 'danBinh', do: { ao: C['Đỏ son'], giap: 'da', mauGiap: C['Nâu đất'], chan: 'ung', vk: 'giao', ngua: true } },
+  { ten: 'Chớp', goc: 'sam', phe: 'danBinh', do: { ao: C['Đỏ son'], giap: 'da', mauGiap: C['Nâu đất'], chan: 'ung', vk: 'giao', ngua: true, kieuNgua: 'tran' } },
   { ten: 'Thầy Chân', goc: 'bao', phe: 'danBinh', do: { ao: C['Ngà sẫm'], vat: true, dau: 'bui', satThat: false, vk: 'guom', vkLung: 'daoDai' } },
   { ten: 'Rái', goc: 'hai', phe: 'danBinh', do: { ao: C['Ngọc sẫm'], vk: 'khienDao' } },
   { ten: 'Sú', goc: 'na', phe: 'danBinh', do: { ao: C['Rêu nhạt'], vay: C['Chàm sẫm'], dau: 'khan', khan: C['Rêu'], satThat: false, vk: 'gay' } },
@@ -85,7 +92,7 @@ export const GIONG = [
 
 export const boDo = (phe, rieng = {}) => ({ ...PHE[phe], ...rieng });
 /* tóc dưới mũ: đội mũ thì cắt ngắn (khỏi xuyên mũ), búi thì vuốt ngược */
-export const tocTran = (D, hs) => (D.dau === 'mulong' || D.dau === 'musat' ? 'buzz' : D.dau === 'bui' ? 'slick' : hs);
+export const tocTran = (D, hs) => (D.dau === 'mulong' || D.dau === 'musat' || D.dau === 'tru' || D.dau === 'hoQuan' ? 'buzz' : D.dau === 'bui' ? 'slick' : hs);
 
 /* Lớp nền: quần áo hiện đại → áo cánh, quần vải; giữ da, tóc, dáng, râu, sẹo */
 export function mauTran(L, D) {
@@ -124,16 +131,40 @@ function dang(L) {
 
 /* ---------- vũ khí: nhóm có gốc ở chỗ nắm, mũi hướng +Z ---------- */
 const THEP = () => mat(C['Thép'], 'metal'), GO = () => mat(C['Gỗ'], 'wood'), DONG = () => mat(C['Vàng đất'], 'metal');
+function dongCan(g, z0, z1) {   // đốc đồng ở chuôi + đai quấn chỗ nắm
+  add(cyl(.03, .02, .1, 6), mat(C['Vàng đất'], 'metal'), g, 0, 0, z0 - .02).rotation.x = Math.PI / 2;
+  for (const z of [-.12, .02, .16, .34, .48]) add(cyl(.028, .028, .025, 6), mat(C['Nâu đen'], 'leather'), g, 0, 0, z).rotation.x = Math.PI / 2;
+  add(cyl(.03, .03, .04, 6), mat(C['Vàng đất'], 'metal'), g, 0, 0, z1 - .05).rotation.x = Math.PI / 2;
+}
 function luoi(len, rong, m) { const g = new THREE.Group(); add(box(.012, rong, len), m, g, 0, 0, len / 2); add(new THREE.ConeGeometry(rong * .6, rong * 1.6, 4).rotateX(Math.PI / 2).scale(.25, 1, 1), m, g, 0, 0, len + rong * .7); return g; }
 export const LAM_VK = {
   gay(g) { add(cyl(.026, .026, 2.0, 6), mat(C['Tre'], 'straw'), g, 0, 0, .5).rotation.x = Math.PI / 2; for (const z of [-.3, .2, .7, 1.2]) add(cyl(.03, .03, .025, 6), mat(C['Vàng đất'], 'straw'), g, 0, 0, z).rotation.x = Math.PI / 2; },
-  giao(g) { add(cyl(.022, .024, 2.3, 6), GO(), g, 0, 0, .6).rotation.x = Math.PI / 2; const b = luoi(.24, .07, THEP()); b.position.z = 1.74; g.add(b); add(cyl(.05, .02, .1, 6), mat(C['Đỏ son']), g, 0, 0, 1.72).rotation.x = -Math.PI / 2; },
+  giao(g) { add(cyl(.022, .024, 2.3, 6), GO(), g, 0, 0, .6).rotation.x = Math.PI / 2; const b = luoi(.26, .07, THEP()); b.position.z = 1.74; g.add(b); add(box(.024, .016, .26), mat(dk(C['Thép'], .7), 'metal'), g, 0, 0, 1.87); add(cyl(.05, .02, .1, 6), mat(C['Đỏ son'], 'hair'), g, 0, 0, 1.72).rotation.x = -Math.PI / 2; dongCan(g, -.5, 1.7); },
+  mac(g) {
+    add(cyl(.022, .024, 2.3, 6), mat(C['Son sẫm'], 'wood'), g, 0, 0, .6).rotation.x = Math.PI / 2;
+    const bl = add(new THREE.ConeGeometry(.09, .5, 4).rotateX(Math.PI / 2).scale(.22, 1, 1), THEP(), g, 0, 0, 2.02); bl.position.z = 2.02;
+    add(new THREE.ConeGeometry(.09, .12, 4).rotateX(-Math.PI / 2).scale(.22, 1, 1), THEP(), g, 0, 0, 1.73);
+    add(box(.03, .012, .5), mat(dk(C['Thép'], .7), 'metal'), g, 0, 0, 1.98);
+    add(new THREE.ConeGeometry(.09, .22, 7), mat(C['Đỏ son'], 'hair'), g, 0, 0, 1.6).rotation.x = -Math.PI / 2;   // tua đỏ
+    const co = new THREE.Group(); co.position.set(0, 0, 1.42); g.add(co);   // cờ đuôi nheo
+    for (const [y, r] of [[.0, .12], [-.08, -.08]]) add(box(.008, .07, .28).rotateX(r), mat(C['Vàng thếp']), co, 0, .04 + y, -.14);
+    dongCan(g, -.5, 1.68);
+  },
+  kich(g) {
+    add(cyl(.022, .024, 2.3, 6), GO(), g, 0, 0, .6).rotation.x = Math.PI / 2; const b = luoi(.28, .07, THEP()); b.position.z = 1.76; g.add(b);
+    const tr = add(new THREE.TorusGeometry(.12, .018, 3, 8, Math.PI * .9), THEP(), g, 0, .13, 1.84); tr.rotation.set(0, Math.PI / 2, -Math.PI * .45);   // lưỡi trăng khuyết
+    add(box(.014, .1, .04).rotateX(.5), THEP(), g, 0, -.07, 1.82);
+    add(cyl(.045, .03, .06, 6), mat(C['Vàng đất'], 'metal'), g, 0, 0, 1.73).rotation.x = Math.PI / 2;
+    add(new THREE.ConeGeometry(.06, .14, 6), mat(C['Đỏ son'], 'hair'), g, 0, 0, 1.64).rotation.x = -Math.PI / 2;
+    dongCan(g, -.5, 1.7);
+  },
   cauLiem(g) { add(cyl(.022, .024, 2.2, 6), GO(), g, 0, 0, .55).rotation.x = Math.PI / 2; const b = luoi(.2, .06, THEP()); b.position.z = 1.64; g.add(b); add(box(.014, .2, .05).rotateX(-.5), THEP(), g, 0, .1, 1.62); add(box(.014, .05, .1), THEP(), g, 0, .2, 1.56); },
-  daoDai(g) { add(cyl(.024, .026, 1.5, 6), GO(), g, 0, 0, .35).rotation.x = Math.PI / 2; add(box(.014, .14, .6), THEP(), g, 0, .03, 1.38); add(box(.014, .08, .14).rotateX(.6), THEP(), g, 0, .08, 1.66); add(cyl(.05, .05, .03, 6), DONG(), g, 0, 0, 1.08).rotation.x = Math.PI / 2; },
-  guom(g) { add(cyl(.02, .02, .18, 6), mat(C['Nâu đen'], 'leather'), g, 0, 0, -.02).rotation.x = Math.PI / 2; add(box(.12, .025, .03), DONG(), g, 0, 0, .09); const b = luoi(.66, .045, THEP()); b.position.z = .1; g.add(b); },
+  daoDai(g) { add(cyl(.024, .026, 1.5, 6), GO(), g, 0, 0, .35).rotation.x = Math.PI / 2; dongCan(g, -.38, 1.12); add(box(.02, .025, .6), mat(dk(C['Thép'], .7), 'metal'), g, 0, -.04, 1.38); add(new THREE.ConeGeometry(.05, .14, 6), mat(C['Đỏ son'], 'hair'), g, 0, 0, 1.0).rotation.x = -Math.PI / 2; add(box(.014, .14, .6), THEP(), g, 0, .03, 1.38); add(box(.014, .08, .14).rotateX(.6), THEP(), g, 0, .08, 1.66); add(cyl(.05, .05, .03, 6), DONG(), g, 0, 0, 1.08).rotation.x = Math.PI / 2; },
+  guom(g) { add(cyl(.02, .02, .18, 6), mat(C['Nâu đen'], 'leather'), g, 0, 0, -.02).rotation.x = Math.PI / 2; for (const z of [-.08, -.02, .04]) add(cyl(.024, .024, .015, 6), mat(C['Vàng đất'], 'metal'), g, 0, 0, z).rotation.x = Math.PI / 2; add(new THREE.IcosahedronGeometry(.032, 0), DONG(), g, 0, 0, -.13); add(box(.14, .03, .035), DONG(), g, 0, 0, .09); add(box(.04, .045, .04), DONG(), g, 0, 0, .1); const b = luoi(.68, .045, THEP()); b.position.z = .11; g.add(b); add(box(.016, .012, .66), mat(dk(C['Thép'], .7), 'metal'), g, 0, 0, .45); },
+  vo(g) { add(box(.04, .07, .7), mat(C['Đen sơn mài'], 'leather'), g, 0, 0, .35); for (const z of [.04, .3, .66]) add(box(.05, .08, .04), DONG(), g, 0, 0, z); },
   daoNgan(g) { add(cyl(.02, .02, .16, 6), mat(C['Nâu đen'], 'leather'), g, 0, 0, -.02).rotation.x = Math.PI / 2; add(box(.1, .025, .03), DONG(), g, 0, 0, .08); add(box(.014, .08, .45), THEP(), g, 0, .015, .32); },
-  chuy(g) { add(cyl(.024, .028, .75, 6), GO(), g, 0, 0, .2).rotation.x = Math.PI / 2; const m = THEP(); add(new THREE.IcosahedronGeometry(.1, 0), m, g, 0, 0, .62); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) add(new THREE.ConeGeometry(.025, .08, 4), m, g, x * .1, y * .1, .62).rotation.z = Math.atan2(-x, y); },
-  riu(g) { add(cyl(.024, .028, .8, 6), GO(), g, 0, 0, .22).rotation.x = Math.PI / 2; add(box(.016, .22, .16), THEP(), g, 0, .11, .56); },
+  chuy(g) { add(cyl(.024, .028, .75, 6), GO(), g, 0, 0, .2).rotation.x = Math.PI / 2; add(cyl(.032, .032, .05, 6), DONG(), g, 0, 0, .5).rotation.x = Math.PI / 2; add(cyl(.032, .028, .05, 6), DONG(), g, 0, 0, -.15).rotation.x = Math.PI / 2; const m = THEP(); add(new THREE.IcosahedronGeometry(.1, 0), m, g, 0, 0, .62); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) add(new THREE.ConeGeometry(.025, .08, 4), m, g, x * .1, y * .1, .62).rotation.z = Math.atan2(-x, y); },
+  riu(g) { add(cyl(.024, .028, .8, 6), GO(), g, 0, 0, .22).rotation.x = Math.PI / 2; add(box(.016, .2, .12), THEP(), g, 0, .09, .56); add(box(.014, .06, .22), THEP(), g, 0, .2, .56); add(cyl(.034, .034, .1, 6), DONG(), g, 0, 0, .56).rotation.x = Math.PI / 2; add(new THREE.ConeGeometry(.02, .08, 4), THEP(), g, 0, -.05, .56).rotation.x = Math.PI; },
   cung(g) { const m = mat(C['Nâu sắt'], 'wood'); const a = add(new THREE.TorusGeometry(.55, .016, 4, 10, Math.PI * .8), m, g, 0, 0, -.05); a.rotation.set(0, Math.PI / 2, Math.PI * .6); add(cyl(.004, .004, 1.04, 3), mat(C['Ngà']), g, 0, 0, -.33); },
   no(g) { add(box(.05, .06, .7), GO(), g, 0, .02, .22); add(box(.9, .03, .04), mat(C['Nâu sắt'], 'wood'), g, 0, .04, .5); add(cyl(.003, .003, .86, 3).rotateZ(Math.PI / 2), mat(C['Ngà']), g, 0, .05, .4); },
   khien(g, dai) { const w = dai ? .5 : .55, h = dai ? 1.15 : .6; const s = add(dai ? box(w, h, .04) : cyl(w / 2, w / 2, .04, 8).rotateX(Math.PI / 2), mat(dai ? C['Chàm sẫm'] : C['Đỏ son'], 'wood'), g, 0, dai ? .1 : 0, 0); s.rotation.x = 0; add(cyl(.06, .06, .05, 6).rotateX(Math.PI / 2), DONG(), g, 0, dai ? .1 : 0, .03); if (!dai) for (let i = 0; i < 6; i++) add(box(.03, .03, .02), mat(C['Vàng thếp'], 'metal'), g, Math.cos(i) * .2, Math.sin(i) * .2, .03); },
@@ -149,6 +180,7 @@ export function ganVK(rig, L, key, cho = 'tay') {
   const tay = (fn, side = 'P', ...a) => { const g = vkNhom(fn, ...a); g.position.set(0, -.085, .01); J['coTay' + side].add(g); out.push(g); return g; };
   if (cho === 'lung') {
     const fn = key === 'khienDao' ? 'khien' : key === 'khienDai' ? 'giao' : key;
+    if (fn === 'guom') { const v = vkNhom('vo'); v.position.set(.17 * d.w, .12, .12); v.rotation.set(2.1, .25, 0); J.hong.add(v); out.push(v); return out; }
     const g = fn === 'cung' ? vkNhom('bao') : vkNhom(fn);
     const ty = .14 + d.torH * .55, bz = -.27 * d.w * d.zs - .06;
     if (fn === 'cung') { g.position.set(.08, ty, bz); g.rotation.z = -.4; const b = vkNhom('cung'); b.position.set(-.05, ty, bz - .03); b.rotation.set(0, 0, .3); J.nguc.add(b); out.push(b); }
@@ -179,8 +211,8 @@ export function macDo(rig, L, D) {
     add(cyl(.218 * w, .218 * w, .075, 7).scale(1, 1, zs + .05), mat(D.dai), J.hong, 0, .12);
     add(box(.05, .2, .02), mat(D.dai), J.hong, -.09 * w, .0, .22 * w * zs + .01);
   }
-  // giáp: vòng thân + hai miếng vai
-  if (D.giap && D.giap !== 'khong') {
+  if (D.giap === 'chinhQuan' || D.giap === 'tuong') giapTru(J, d, D);
+  else if (D.giap && D.giap !== 'khong') {
     const mg = D.giap === 'vay' ? matVay(D.mauGiap || C['Thép']) : mat(D.mauGiap || C['Nâu sắt'], 'leather');
     doubleSide(add(cyl(.29 * w, .25 * w, torH * .62, 7, true).scale(1, 1, zs + .1), mg, J.nguc, 0, ty(.52)));
     add(cyl(.295 * w, .295 * w, .03, 7, true).scale(1, 1, zs + .11), mat(dk(D.mauGiap || C['Thép'], .6), 'metal'), J.nguc, 0, ty(.83)).material.side = THREE.DoubleSide;
@@ -188,6 +220,17 @@ export function macDo(rig, L, D) {
       const p = add(new THREE.SphereGeometry(.11, 6, 3, 0, Math.PI * 2, 0, 1.4).scale(1.15, .8, 1.05), mg, J[s], 0, .01);
       p.material = mg;
     }
+  }
+  if (D.choang) {   // áo choàng tướng
+    const c = doubleSide(add(box(.56 * w, torH + .78, .018), mat(D.choang), J.nguc, 0, ty(.95) - (torH + .78) / 2 + .04, -.27 * w * zs - .05));
+    c.rotation.x = .1; add(box(.6 * w, .06, .06), mat(C['Vàng thếp'], 'metal'), J.nguc, 0, ty(.95), -.26 * w * zs - .02);
+  }
+  if (D.coLung) {   // cờ hiệu cắm lưng
+    const bz = -.27 * w * zs - .09;
+    add(cyl(.012, .012, 1.15, 5), mat(C['Gỗ'], 'wood'), J.nguc, 0, ty(.5) + .55, bz);
+    add(box(.012, .36, .26), mat(D.coLung), J.nguc, 0, ty(.5) + .9, bz - .14).material.side = THREE.DoubleSide;
+    add(box(.014, .36, .03), mat(dk(D.coLung, .6)), J.nguc, 0, ty(.5) + .9, bz - .27);
+    add(new THREE.ConeGeometry(.04, .1, 6), mat(C['Đỏ son'], 'hair'), J.nguc, 0, ty(.5) + 1.15, bz).rotation.x = Math.PI;
   }
   // đầu
   const H = J.dau;
@@ -209,6 +252,8 @@ export function macDo(rig, L, D) {
     add(new THREE.ConeGeometry(.025, .12, 5), mat(C['Thép'], 'metal'), H, 0, .55, -.01);
     doubleSide(add(cyl(.2, .23, .14, 7, true, 1.2, Math.PI * 2 - 2.4), mat(C['Chàm sẫm']), H, 0, .25, -.02));
   }
+  if (D.dau === 'tru' || D.dau === 'hoQuan') muTru(H, D);
+  if (D.thienTu) for (const x of [-.045, 0, .045]) add(box(.03, .03, .01), mat(C['Đen sơn mài']), H, x, .31, .165).rotation.x = -.25;   // chữ Thiên tử quân trên trán
   // ủng
   if (D.chan === 'ung') for (const s of ['chanP', 'chanT']) add(cyl(.085, .08, .3, 6), mat(C['Nâu đen'], 'leather'), J[s], 0, .1, -.01);
   if (D.chan === 'dep') for (const s of ['chanP', 'chanT']) add(box(.12, .025, .25), mat(C['Tre'], 'straw'), J[s], 0, -.085, .03);
@@ -223,6 +268,74 @@ export function macDo(rig, L, D) {
   return [...tay, ...ganVK(rig, L, D.vkLung, 'lung')];
 }
 
+/* Giáp chính quân / tướng: thân vảy sơn viền đồng, gương hộ tâm, vai nhiều tầng (tướng: đầu thú), vạt giáp đùi, bọc cẳng tay */
+function giapTru(J, d, D) {
+  const { w, torH, zs } = d, ty = (k) => .14 + torH * k, tuong = D.giap === 'tuong';
+  const mau = D.mauGiap || C['Son sẫm'], mg = matVay(mau), vien = mat(tuong ? C['Vàng thếp'] : C['Vàng đất'], 'metal'), mv = mat(dk(mau, .55), 'leather');
+  doubleSide(add(cyl(.3 * w, .26 * w, torH * .66, 8, true).scale(1, 1, zs + .1), mg, J.nguc, 0, ty(.5)));
+  for (const [k, r] of [[.84, .305], [.17, .265]]) add(cyl(r * w, r * w, .04, 8, true).scale(1, 1, zs + .12), vien, J.nguc, 0, ty(k)).material.side = THREE.DoubleSide;
+  add(cyl(.17 * w, .2 * w, .08, 8, true).scale(1, 1, zs + .02), vien, J.nguc, 0, ty(.9)).material.side = THREE.DoubleSide;   // cổ giáp
+  // gương hộ tâm trước + sau
+  const fz = .3 * w * (zs + .1) * .95, R = tuong ? .11 : .09;
+  for (const s of [1, -1]) {
+    const gr = new THREE.Group(); gr.position.set(0, ty(.6), s * (fz + .015)); if (s < 0) gr.rotation.y = Math.PI; J.nguc.add(gr);
+    add(cyl(R, R, .02, 10).rotateX(Math.PI / 2), vien, gr);
+    add(new THREE.TorusGeometry(R * .78, .008, 3, 10), mat(dk(C['Vàng đất'], .6), 'metal'), gr, 0, 0, .012);
+    add(new THREE.IcosahedronGeometry(R * .32, 0).scale(1, 1, .5), mat(C['Vàng thếp'], 'metal'), gr, 0, 0, .015);
+  }
+  // dây đeo chéo vai
+  for (const s of [-1, 1]) add(box(.04, torH * .4, .015), vien, J.nguc, s * .13 * w, ty(.78), fz - .02).rotation.z = s * .3;
+  // vai nhiều tầng
+  const tang = tuong ? 3 : 2;
+  for (const [j, sx] of [['vaiP', -1], ['vaiT', 1]]) {
+    for (let i = 0; i < tang; i++) {
+      const p = add(new THREE.SphereGeometry(.11 + i * .015, 7, 3, 0, Math.PI * 2, 0, 1.35).scale(1.15, .75, 1.05), mg, J[j], sx * i * .015, .02 - i * .055);
+      p.material = mg;
+    }
+    if (tuong) {   // đầu thú trên vai
+      const t = new THREE.Group(); t.position.set(sx * .09, .02, 0); t.rotation.z = sx * -.2; J[j].add(t);
+      add(box(.06, .09, .1), vien, t, sx * .02, 0, 0);
+      for (const z of [-.025, .025]) add(box(.02, .02, .02), mat(C['Đen sơn mài']), t, sx * .055, .015, z);
+      add(box(.02, .03, .06), mat(C['Trắng ngà']), t, sx * .055, -.03, 0);
+      for (const z of [-.035, .035]) add(new THREE.ConeGeometry(.015, .04, 4), vien, t, sx * .01, .06, z);
+    }
+  }
+  // bọc cẳng tay
+  for (const j of ['khuyuP', 'khuyuT']) { add(cyl(.062, .055, .2, 6), mg, J[j], 0, -.13); add(cyl(.064, .064, .025, 6), vien, J[j], 0, -.04); }
+  // vạt giáp che đùi: trước, hai bên, sau
+  const len = tuong ? .4 : .3, hz = .23 * w * zs;
+  const vat = (x, z, ry, rong) => { const o = doubleSide(add(box(rong, len, .02), mg, J.hong, x, -.04 - len / 2, z)); o.rotation.y = ry; o.rotation.x = z > 0 ? -.08 : z < 0 ? .08 : 0; add(box(rong + .01, .03, .025), vien, J.hong, x, -.04 - len, z).rotation.y = ry; };
+  vat(0, hz + .03, 0, .2 * w); vat(0, -hz - .03, 0, .24 * w);
+  for (const s of [-1, 1]) { const o = add(box(.02, len * .9, .2), mg, J.hong, s * (.23 * w + .01), -.04 - len * .45, 0); o.rotation.z = s * .1; o.material = mg; }
+  add(cyl(.23 * w, .23 * w, .06, 8).scale(1, 1, zs + .06), mv, J.hong, 0, .1);   // đai giáp
+  add(new THREE.IcosahedronGeometry(.05, 0).scale(1, 1, .5), vien, J.hong, 0, .1, .23 * w * (zs + .06));   // khoá đai
+}
+
+/* Mũ trụ đồng chóp cao (chính quân) và Hổ Quan (tướng): chóp có tua đỏ, che tai, che gáy bằng vảy */
+function muTru(H, D) {
+  const ho = D.dau === 'hoQuan', md = mat(ho ? C['Vàng thếp'] : C['Vàng đất'], 'metal'), mdd = mat(dk(ho ? C['Vàng thếp'] : C['Vàng đất'], .65), 'metal');
+  add(new THREE.SphereGeometry(.205, 8, 4, 0, Math.PI * 2, 0, 1.45), md, H, 0, .31, -.01);
+  add(cyl(.21, .215, .05, 8), mdd, H, 0, .33, -.01);
+  const gc = add(new THREE.TorusGeometry(.205, .013, 3, 10, Math.PI), mdd, H, 0, .33, -.01); gc.rotation.y = Math.PI / 2;   // sống mũ
+  for (const s of [-1, 1]) { const e = add(box(.025, .17, .13), md, H, s * .2, .24, 0); e.rotation.z = s * .1; add(box(.03, .02, .14), mdd, H, s * .205, .16, 0); }   // che tai
+  doubleSide(add(cyl(.2, .24, .16, 8, true, 2.1, Math.PI * 2 - 4.2), matVay(D.mauGiap || C['Son sẫm']), H, 0, .22, -.02));   // che gáy
+  add(cyl(.018, .03, .14, 6), md, H, 0, .56, -.01);
+  add(new THREE.ConeGeometry(.08, .16, 8), mat(C['Đỏ son'], 'hair'), H, 0, .58, -.01).rotation.x = Math.PI;   // tua đỏ
+  add(new THREE.ConeGeometry(.018, .14, 5), md, H, 0, .69, -.01);
+  if (!ho) { add(box(.22, .04, .03), mdd, H, 0, .36, .19); return; }
+  // mặt hổ trên trán
+  const f = new THREE.Group(); f.position.set(0, .4, .17); f.rotation.x = -.25; H.add(f);
+  add(box(.24, .13, .07), md, f);
+  for (const s of [-1, 1]) {
+    add(box(.05, .03, .02), mat(C['Trắng ngà']), f, s * .055, .015, .04); add(box(.02, .025, .02), mat(C['Đen sơn mài']), f, s * .055, .015, .05);
+    add(box(.07, .018, .02).rotateZ(s * .35), mat(C['Đen sơn mài']), f, s * .06, .05, .04);
+    add(new THREE.ConeGeometry(.012, .05, 4), mat(C['Trắng ngà']), f, s * .03, -.08, .03).rotation.x = Math.PI;
+    add(new THREE.ConeGeometry(.04, .08, 4), md, f, s * .1, .1, -.02);
+  }
+  add(box(.04, .03, .03), mat(C['Son sẫm']), f, 0, -.02, .045);
+  for (const x of [-.06, 0, .06]) add(box(.02, .012, .14), mat(C['Đen sơn mài']), H, x, .5, .06).rotation.x = -.5;   // vằn
+}
+
 /* Tay trái bám cán: xoay vũ khí hai tay (gắn ở tay phải) cho cán đi qua nắm tay trái. Gọi sau mỗi lần đặt tư thế. */
 const _v = new THREE.Vector3();
 export function bamCan(rig) {
@@ -232,16 +345,4 @@ export function bamCan(rig) {
   g.lookAt(_v);
 }
 
-/* ---------- ngựa low-poly ---------- */
-export function lamNgua() {
-  const g = new THREE.Group(), m = mat(C['Nâu sắt'], 'hair'), md = mat(C['Nâu đen'], 'hair'), ms = mat(C['Đỏ son']);
-  add(box(.5, .5, 1.3), m, g, 0, 1.05, 0);
-  add(box(.3, .55, .32).rotateX(-.6), m, g, 0, 1.45, .62);
-  add(box(.26, .26, .48).rotateX(.25), m, g, 0, 1.7, .9);
-  add(box(.06, .5, .45).rotateX(-.6), md, g, 0, 1.6, .55);
-  add(box(.08, .55, .08).rotateX(.5), md, g, 0, .95, -.75);
-  for (const [x, z] of [[-.17, .5], [.17, .5], [-.17, -.5], [.17, -.5]]) add(box(.12, .85, .14), m, g, x, .42, z);
-  add(box(.54, .08, .5), ms, g, 0, 1.33, -.05);   // yên
-  return g;
-}
-export const LUNG_NGUA = 1.37;
+export { lamNgua } from './ngua.js';
