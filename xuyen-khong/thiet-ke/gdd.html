@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bá Vương Xuyên Không — Thiết kế lối chơi</title>
+<meta name="claude:search" content="Tài liệu thiết kế lối chơi game Bá Vương Xuyên Không: hành động và chỉ huy ngũ quân thời Trần theo thời gian thực. Bảng điều khiển, chỉ số, giáp, đánh có nhịp, sĩ khí, cờ hiệu, đội hình, khắc chế, con nước, sa bàn trước trận, đấu tướng và mô hình ba tầng chi tiết. Giống tài liệu GDD của game chiến thuật hành động.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4efe3,#10191c);--ink:light-dark(#1d2326,#ece5d4);--card:light-dark(#fffaf0,#18252a);--line:light-dark(#dcd2bd,#2c3d42);--mute:light-dark(#5f625a,#a9b0a6);--acc:light-dark(#b3261e,#ff6b5e);--river:#123c44}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--river);color:#ece5d4;padding:28px 16px 0;position:relative;overflow:hidden}
+.hw{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+header h1{font:800 clamp(34px,6vw,52px)/1.05 "Baloo 2",sans-serif;margin:0}
+header p{margin:8px 0 0;max-width:70ch}
+.tag{display:inline-block;background:#b3261e;color:#fff;font-weight:600;font-size:14px;padding:2px 10px;border-radius:12px;margin-top:12px}
+header svg{display:block;width:100%;height:120px;margin-top:10px}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:16px;border:1px solid var(--line)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--line)}
+@media(min-width:900px){.scroll{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+.dv{max-width:1240px;margin:20px auto 0;padding:0 16px}
+.dv div{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:12px 16px}
+.dv h2{font:800 22px "Baloo 2",sans-serif;margin:0 0 4px}.dv ul{margin:0;padding-left:20px}
+main{max-width:860px;margin:0 auto;padding:8px 16px 60px}
+h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.15}
+main h2{font-size:30px;border-bottom:3px solid var(--acc);padding-bottom:4px;margin-top:44px}main h3{font-size:20px;margin-top:28px}
+blockquote{margin:6px 0;padding:6px 12px;background:var(--card);border-left:4px solid var(--river);border-radius:0 8px 8px 0}
+:root[data-theme=dark] blockquote{border-left-color:#5fa3ad}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) blockquote{border-left-color:#5fa3ad}}
+blockquote p{margin:2px 0}blockquote strong{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--card)}
+ul{padding-left:22px}li{margin:4px 0}code{background:var(--line);padding:0 4px;border-radius:4px;font-size:.9em;overflow-wrap:anywhere}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}main h2{font-size:26px}}
+</style></head><body>
+<header><div class="hw"><h1>Bá Vương Xuyên Không</h1>
+<p>Phong cứu người ở bãi cọc Bạch Đằng, chìm xuống, rồi sống ba năm ở thời Trần. Tỉnh dậy, mới có 30 phút trôi qua.</p>
+<span class="tag">Thiết kế lối chơi (GDD) · chờ duyệt</span></div>
+<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 70 Q150 55 300 70 T600 70 T900 70 T1200 70 V120 H0Z" fill="#1d5560"/>
+<path d="M0 88 Q150 76 300 88 T600 88 T900 88 T1200 88 V120 H0Z" fill="#2a6f7a"/>
+<rect x="20" y="62" width="9" height="60" rx="2" fill="#2b1d14"/><path d="M20 62 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="66" y="37" width="9" height="85" rx="2" fill="#2b1d14"/><path d="M66 37 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="99" y="40" width="9" height="82" rx="2" fill="#2b1d14"/><path d="M99 40 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="132" y="43" width="9" height="79" rx="2" fill="#2b1d14"/><path d="M132 43 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="165" y="46" width="9" height="76" rx="2" fill="#2b1d14"/><path d="M165 46 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="198" y="49" width="9" height="73" rx="2" fill="#2b1d14"/><path d="M198 49 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="231" y="52" width="9" height="70" rx="2" fill="#2b1d14"/><path d="M231 52 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="277" y="55" width="9" height="67" rx="2" fill="#2b1d14"/><path d="M277 55 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="310" y="58" width="9" height="64" rx="2" fill="#2b1d14"/><path d="M310 58 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="343" y="61" width="9" height="61" rx="2" fill="#2b1d14"/><path d="M343 61 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="376" y="36" width="9" height="86" rx="2" fill="#2b1d14"/><path d="M376 36 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="409" y="39" width="9" height="83" rx="2" fill="#2b1d14"/><path d="M409 39 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="442" y="42" width="9" height="80" rx="2" fill="#2b1d14"/><path d="M442 42 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="475" y="45" width="9" height="77" rx="2" fill="#2b1d14"/><path d="M475 45 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="521" y="48" width="9" height="74" rx="2" fill="#2b1d14"/><path d="M521 48 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="554" y="51" width="9" height="71" rx="2" fill="#2b1d14"/><path d="M554 51 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="587" y="54" width="9" height="68" rx="2" fill="#2b1d14"/><path d="M587 54 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="620" y="57" width="9" height="65" rx="2" fill="#2b1d14"/><path d="M620 57 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="653" y="60" width="9" height="62" rx="2" fill="#2b1d14"/><path d="M653 60 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="686" y="35" width="9" height="87" rx="2" fill="#2b1d14"/><path d="M686 35 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="732" y="38" width="9" height="84" rx="2" fill="#2b1d14"/><path d="M732 38 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="765" y="41" width="9" height="81" rx="2" fill="#2b1d14"/><path d="M765 41 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="798" y="44" width="9" height="78" rx="2" fill="#2b1d14"/><path d="M798 44 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="831" y="47" width="9" height="75" rx="2" fill="#2b1d14"/><path d="M831 47 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="864" y="50" width="9" height="72" rx="2" fill="#2b1d14"/><path d="M864 50 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="897" y="53" width="9" height="69" rx="2" fill="#2b1d14"/><path d="M897 53 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="930" y="56" width="9" height="66" rx="2" fill="#2b1d14"/><path d="M930 56 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="976" y="59" width="9" height="63" rx="2" fill="#2b1d14"/><path d="M976 59 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="1009" y="62" width="9" height="60" rx="2" fill="#2b1d14"/><path d="M1009 62 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="1042" y="37" width="9" height="85" rx="2" fill="#2b1d14"/><path d="M1042 37 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="1075" y="40" width="9" height="82" rx="2" fill="#2b1d14"/><path d="M1075 40 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="1108" y="43" width="9" height="79" rx="2" fill="#2b1d14"/><path d="M1108 43 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="1141" y="46" width="9" height="76" rx="2" fill="#2b1d14"/><path d="M1141 46 l4.5 -7 l4.5 7z" fill="#2b1d14"/><rect x="1187" y="49" width="9" height="73" rx="2" fill="#2b1d14"/><path d="M1187 49 l4.5 -7 l4.5 7z" fill="#2b1d14"/>
+<path d="M0 98 Q150 90 300 98 T600 98 T900 98 T1200 98 V120 H0Z" fill="#123c44" opacity=".9"/>
+<g transform="translate(960 30)"><line x1="0" y1="0" x2="0" y2="58" stroke="#2b1d14" stroke-width="2"/><path d="M0 0 h38 l-8 9 l8 9 h-38z" fill="#b3261e"/></g>
+</svg></header>
+<nav class="scroll"><a href="#s1">1. Tổng quan</a><a href="#s2">2. Điều khiển</a><a href="#s3">3. Nhân vật và chỉ số</a><a href="#s4">4. Chiến đấu</a><a href="#s5">5. Phát triển sức mạnh</a><a href="#s6">6. Kinh tế</a><a href="#s7">7. Di chuyển giữa vùng (xe / đi bộ / …)</a><a href="#s8">8. Hệ thống riêng của game này</a><a href="#s14">9. Nhiệm vụ</a><a href="#s15">10. Cắt cảnh</a><a href="#s16">11. Giao diện</a><a href="#s17">12. Lưu game (localStorage, tiền tố xk_, 3 ô lưu)</a><a href="#s18">13. Âm thanh (WebAudio tự tạo)</a><a href="#s19">14. Đồ hoạ và hiệu năng</a><a href="#s20">15. Kiến trúc (xem game/BAN_GIAO.md, game/KHUNG.md)</a><a href="#s21">16. Còn để ngỏ</a></nav>
+
+<main><h2 id="s1">1. Tổng quan</h2>
+<p>Phong xuyên không về thời Trần (1284–1288). Game <strong>hành động + chỉ huy theo thời gian thực</strong>: người chơi điều khiển Phong đánh tay trong trận, đồng thời ra lệnh cho ngũ (rồi cả đô) của mình. Thắng trận nhờ ba thứ cùng lúc: <strong>tay đánh, lệnh đúng lúc, và đúng giờ con nước</strong>. Không thể một mình chém hết; một ngũ biết giữ đội hình thắng mười tên đánh lẻ.</p>
+<p><em>Đã chốt (người dùng chọn): mô hình ba tầng chi tiết · đánh có nhịp · lệnh + đội hình + khắc chế · sĩ khí và cờ hiệu · con nước và địa hình · sa bàn trước trận · đấu tướng giữa trận.</em></p>
+<h2 id="s2">2. Điều khiển</h2>
+<table>
+<thead>
+<tr>
+<th>Phím</th>
+<th>Điện thoại</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WASD / mũi tên</td>
+<td>Cần trái</td>
+<td>Đi; giữ Shift: chạy (tốn thể lực)</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Nút Đánh</td>
+<td>Đòn nhẹ; bấm liền thành chuỗi theo vũ khí</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Nút Mạnh</td>
+<td>Đòn nặng; giữ để tụ lực (phá đỡ, phá khiên)</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Nút Đỡ</td>
+<td>Giữ: đỡ (tốn Trụ). Bấm đúng lúc đòn tới: <strong>gạt</strong> – địch mất Trụ, mở đòn phản</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Vuốt cần</td>
+<td>Né / lăn (tốn thể lực, có khoảnh khắc không trúng đòn)</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Chạm ô vũ khí</td>
+<td>Đổi vũ khí thứ hai</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Nút Ném</td>
+<td>Ném đồ (đá, dao, lưới, đuốc); giữ để ngắm</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Nút Hô</td>
+<td>Hô &quot;Sát Thát!&quot;: tốn Khí, vực sĩ khí ngũ quanh mình</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Nút Chiêu (khi Khí đầy)</td>
+<td>Chiêu lớn của vũ khí; chặng 4: chiêu ghép</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Nút Dùng</td>
+<td>Nhặt đồ, cắm/nhổ cờ, châm lửa, kéo đồng đội dậy, lên ngựa, lên thuyền</td>
+</tr>
+<tr>
+<td>Giữ O</td>
+<td>Giữ nút Lệnh</td>
+<td><strong>Vòng lệnh</strong>: thời gian chậm còn 1/4; chọn ngũ (1–4) rồi chọn lệnh / đội hình</td>
+</tr>
+<tr>
+<td>Z / X / C / V</td>
+<td>Bốn nút nhỏ quanh nút Lệnh</td>
+<td>Lệnh nhanh cho ngũ đang chọn: Theo ta · Giữ chỗ · Xông (vào chỗ đang nhìn) · Rút</td>
+</tr>
+<tr>
+<td>Tab / Esc</td>
+<td>Nút ☰</td>
+<td>Menu: sổ công, túi đồ, nhật ký, sa bàn (xem lại kế hoạch)</td>
+</tr>
+<tr>
+<td>Space / Enter / chạm</td>
+<td>Chạm</td>
+<td>Tiếp thoại (chọn bằng 1–9)</td>
+</tr>
+</tbody></table>
+<h2 id="s3">3. Nhân vật và chỉ số</h2>
+<p><strong>Phong</strong></p>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Ý nghĩa</th>
+<th>Hồi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Máu</strong></td>
+<td>Hết máu: gục; đồng đội kéo dậy được một lần mỗi trận, lần hai thì thua trận</td>
+<td>Thuốc, băng bó ở chỗ an toàn</td>
+</tr>
+<tr>
+<td><strong>Thể lực</strong></td>
+<td>Vung vũ khí, chạy, né. Cạn: đòn chậm, không né được</td>
+<td>Tự hồi khi không vung</td>
+</tr>
+<tr>
+<td><strong>Trụ</strong> (độ vững)</td>
+<td>Đỡ đòn làm tụt Trụ; cạn thì loạng choạng, mở sơ hở</td>
+<td>Tự hồi khi không bị đánh; gạt đúng hồi nhanh</td>
+</tr>
+<tr>
+<td><strong>Khí</strong></td>
+<td>Đầy dần khi đánh trúng, gạt đúng, hạ đội trưởng. Dùng cho Hô và Chiêu lớn</td>
+<td>Chỉ hồi bằng đánh</td>
+</tr>
+<tr>
+<td><strong>Thương</strong></td>
+<td>Đòn nặng, tên trúng làm giảm Máu tối đa tới khi băng bó</td>
+<td>Băng bó sau trận hoặc ở trạm cứu thương</td>
+</tr>
+</tbody></table>
+<p><strong>Giáp</strong> chia ba bậc theo xưởng (<code>trang-phuc.js</code>): không giáp · giáp da / vảy đơn · giáp chính quân · giáp tướng. Giáp giảm sát thương theo <strong>kiểu đòn</strong>, nặng thì chậm và tốn thể lực hơn:</p>
+<table>
+<thead>
+<tr>
+<th>Giáp</th>
+<th>Chém</th>
+<th>Đâm</th>
+<th>Đập</th>
+<th>Tên</th>
+<th>Tốc độ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Không giáp</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Da, vảy đơn</td>
+<td>−25%</td>
+<td>−15%</td>
+<td>−10%</td>
+<td>−30%</td>
+<td>95%</td>
+</tr>
+<tr>
+<td>Chính quân</td>
+<td>−45%</td>
+<td>−30%</td>
+<td>−15%</td>
+<td>−55%</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>Tướng</td>
+<td>−55%</td>
+<td>−40%</td>
+<td>−20%</td>
+<td>−65%</td>
+<td>85%</td>
+</tr>
+</tbody></table>
+<p><strong>Vũ khí</strong> mỗi món có: tầm (đúng chiều dài mô hình), tốc vung, kiểu đòn (chém / đâm / đập), sát thương, sức phá Trụ, sức phá khiên. Chuỳ, rìu &quot;đập&quot; nên mạnh với giáp; nỏ xuyên giáp; giáo đâm, chặn kỵ.</p>
+<p><strong>Lính và đầu ngũ</strong> dùng cùng bộ chỉ số nhưng gọn: Máu, Trụ, loại (khiên / giáo / nỏ / cung / mai phục / kỵ), bậc giáp, <strong>sĩ khí của ngũ</strong> (chung cả ngũ, xem 8.1).</p>
+<h2 id="s4">4. Chiến đấu – đánh có nhịp</h2>
+<ul>
+<li><strong>Đòn có báo hiệu:</strong> trước mỗi đòn địch có tư thế lấy đà rõ ràng. Lóe <strong>vàng</strong> = gạt được; lóe <strong>đỏ</strong> = đòn không đỡ được (quét, húc khiên, đập chuỳ), phải né. Lính thường báo chậm, trùm báo nhanh và hay đánh nhử.</li>
+<li><strong>Gạt và phản:</strong> gạt đúng làm địch mất nhiều Trụ; Trụ địch cạn thì mở <strong>đòn kết</strong> (hạ nhanh) hoặc <strong>bắt sống</strong> (đánh sống dao, cán giáo – có công ghi sổ).</li>
+<li><strong>Bị vây không bị đánh dồn:</strong> địch xếp lượt, cùng lúc chỉ 2–3 tên ra đòn với Phong (người khác dàn vòng, chờ, hoặc bắn). Giữ nhịp đánh mà vẫn thấy trận đông.</li>
+<li><strong>Đánh trúng theo vũ khí:</strong> mỗi vũ khí có một đoạn thẳng từ chuôi tới mũi; giữa hai khung hình đoạn đó quét qua ai thì trúng người đó. Giáo đâm trúng người thứ hai nếu đủ dài; đao dài quét trúng cả vòng; vung trúng khiên thì bật lại.</li>
+<li><strong>Đánh sườn, đánh sau:</strong> gấp rưỡi sát thương và không bị gạt. Áp dụng cho cả lính hai bên, nên đội hình và hướng đứng rất quan trọng.</li>
+<li><strong>Một mình không thắng được trận:</strong> địch đông dần theo thời gian, chỉ ngừng khi sĩ khí phe địch về không (xem 8.1). Phong đánh giỏi đến đâu cũng phải dùng ngũ.</li>
+<li><strong>Đòn tay không Xuyên Hè</strong> giữ nguyên (đấm, đá, túm, quật) cho lúc rơi vũ khí và cho chiêu ghép <em>Bảy Trăm Năm</em>.</li>
+<li><strong>Ngựa</strong> (chặng 3, Chương Dương): khi cưỡi, J/K đâm và chém theo hướng phi; tốc độ ngựa cộng vào sát thương; giáo, câu liêm, dây vấp làm ngựa ngã.</li>
+<li><strong>Trên thuyền:</strong> mạn thuyền tròng trành làm tụt Trụ hai bên; xô địch rơi xuống sông là hạ ngay.</li>
+</ul>
+<h2 id="s5">5. Phát triển sức mạnh</h2>
+<ul>
+<li>Vũ khí và chiêu mở theo thầy và theo chặng (KICH_BAN 8.1); chức và số ngũ theo mốc truyện (8.2b); thưởng từ sổ công (8.2c). Giáp lên bậc theo chức: dân binh → chính quân (chánh đô cả đô mặc giáp).</li>
+</ul>
+<h2 id="s6">6. Kinh tế</h2>
+<ul>
+<li>Có <strong>tiền đồng</strong> và <strong>Lòng dân</strong> (KICH_BAN 8.3): tiền mua tên, thuốc, khiên, sửa đồ ở sa bàn trước trận; Lòng dân mở tin tình báo trên sa bàn.</li>
+</ul>
+<h2 id="s7">7. Di chuyển giữa vùng (xe / đi bộ / …)</h2>
+<h2 id="s8">8. Hệ thống riêng của game này</h2>
+<h3 id="s9">8.1 Sĩ khí và cờ hiệu</h3>
+<ul>
+<li><strong>Sĩ khí</strong> 0–100, mỗi ngũ một thanh (ta và địch). Phe nào tổng sĩ khí về 0 thì vỡ trận: lính bỏ chạy, quăng vũ khí, có thể bắt tù binh.</li>
+<li><strong>Tăng:</strong> Phong đứng gần (cộng ít), Phong <strong>hô</strong> (tốn Khí, cộng nhiều trong vòng 10 m), cờ ngũ còn đứng, hạ đội trưởng địch, thắng đấu tướng, cứu đồng đội, cảnh 🎺 trước trận (vào trận với sĩ khí cao).</li>
+<li><strong>Giảm:</strong> bị đánh sườn / sau, mất đầu ngũ, cờ ngũ đổ, kỵ binh xông vào, lửa cháy gần, thấy ngũ bên cạnh vỡ.</li>
+<li><strong>Mức:</strong> trên 70 hăng (đánh nhanh hơn, không lùi); 30–70 bình thường; dưới 30 dao động (đánh chậm, tự lùi, không giữ đội hình); 0 vỡ.</li>
+<li><strong>Cờ hiệu là vật trên sân:</strong> mỗi ngũ có một lính cầm cờ (cờ lưng hoặc cờ cán). Cờ đổ thì nhặt lên được (E). Bắn hạ cờ địch bằng cung, nỏ, đá ném. <strong>Cắm cờ</strong> ở một điểm (bến, đầu cầu, đồi) = chiếm điểm đó. Cướp cờ địch được ghi sổ công.</li>
+</ul>
+<h3 id="s10">8.2 Lệnh, đội hình, khắc chế</h3>
+<ul>
+<li><strong>Vòng lệnh</strong> (giữ O): thời gian chậm còn 1/4, không dừng hẳn, để nhịp hành động không đứt. Chọn ngũ, rồi chọn lệnh hoặc đội hình. Lệnh nhanh Z/X/C/V không cần mở vòng.</li>
+<li><strong>Lệnh:</strong> Theo ta · Giữ chỗ · Xông (vào điểm / người Phong đang nhìn) · Rút (về chỗ Phong hoặc điểm tập kết) · Bắn tự do / Bắn tập trung (cung, nỏ) · Mai phục (nằm im tới khi địch vào tầm).</li>
+<li><strong>Đội hình:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Đội hình</th>
+<th>Hợp với</th>
+<th>Mạnh</th>
+<th>Yếu</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hàng khiên</td>
+<td>Khiên, giáo</td>
+<td>Chặn tên phía trước, giữ cầu, giữ bến</td>
+<td>Chậm, sườn hở</td>
+</tr>
+<tr>
+<td>Mũi giáo</td>
+<td>Giáo</td>
+<td>Chặn kỵ, đâm xuyên hàng đầu</td>
+<td>Bị cung bắn, bị đánh sườn</td>
+</tr>
+<tr>
+<td>Tản ra</td>
+<td>Mọi loại</td>
+<td>Ít thương vong vì tên, lửa; chạy nhanh</td>
+<td>Dễ bị kỵ xông</td>
+</tr>
+<tr>
+<td>Vòng tròn</td>
+<td>Mọi loại</td>
+<td>Không có sườn, giữ người bị thương</td>
+<td>Không tiến được</td>
+</tr>
+<tr>
+<td>Hàng bắn</td>
+<td>Cung, nỏ</td>
+<td>Bắn loạt mạnh</td>
+<td>Bị áp sát là vỡ</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Khắc chế</strong> (sát thương ×1,5 khi đúng thế): giáo chặn kỵ · kỵ phá cung, nỏ · cung, nỏ bắn giáo, bộ chậm · khiên chặn tên · mai phục phá hàng khiên từ phía sau · chuỳ, rìu, đao dài phá khiên.</li>
+<li><strong>Mở dần theo chặng:</strong> chặng 1 một ngũ, lệnh nhanh; chặng 2 thêm đội hình và hai ngũ; chặng 3 ba ngũ, lệnh Mai phục, cưỡi ngựa; chặng 4 cả đô (bốn ngũ), lệnh theo cánh và gọi Cò truyền tin cho ngũ ở xa (lệnh tới chậm vài giây).</li>
+<li>AI ngũ mở rộng từ <code>dong-doi.js</code>: mỗi đầu ngũ có hồ sơ (Đá liều, Lụa cẩn thận, A Sáng thích vòng sau), nên cùng một lệnh mỗi ngũ làm hơi khác.</li>
+</ul>
+<h3 id="s11">8.3 Con nước và địa hình</h3>
+<ul>
+<li><strong>Mực nước là đồng hồ trận.</strong> HUD có một cây cọc nhỏ với vạch rêu; nước lên xuống theo lịch của từng trận. Nhiều trận thắng nhờ <strong>giữ được tới giờ nước</strong> chứ không nhờ hạ hết địch (Bạch Đằng: giữ chân thuyền giặc tới khi nước ròng, cọc lộ).</li>
+<li><strong>Nước:</strong> sâu thì chỉ bơi (không cầm vũ khí dài, giáp nặng chìm nhanh); nông ngang gối thì chậm 30%; thuyền mắc cạn khi nước rút, nghiêng, lính trên đó mất Trụ.</li>
+<li><strong>Bùn, bãi cọc:</strong> bùn chậm 40%, kỵ không vào được; cọc làm thuyền thủng, chặn đường.</li>
+<li><strong>Sương:</strong> tầm nhìn và tầm bắn giảm; khối quân xa mờ đi; hợp để mai phục.</li>
+<li><strong>Đêm:</strong> địch chỉ thấy Phong ở gần; đuốc làm lộ chỗ; hạ lính canh không gây tiếng (lối đánh của A Sáng).</li>
+<li><strong>Lửa:</strong> lan theo gió trên thuyền, cầu phao, kho lương; làm sĩ khí gần đó giảm; đẩy địch xuống nước.</li>
+<li><strong>Mưa</strong> (Như Nguyệt): dây cung, dây nỏ nhão, bắn yếu; đất trơn, né trượt xa hơn.</li>
+</ul>
+<h3 id="s12">8.4 Sa bàn trước trận</h3>
+<ul>
+<li>Mỗi trận lớn mở bằng <strong>sa bàn</strong>: bàn cát low-poly nhìn từ trên, có sông, cọc, quân hai bên bằng thẻ gỗ, và lịch con nước của trận.</li>
+<li><strong>Chọn:</strong> đường đánh (2–3 lối, có lối chỉ mở khi sổ công đủ – xem KICH_BAN 8.2c), chỗ xuất phát của từng ngũ, đồ mang theo (hai vũ khí + một ô ném), tên, thuốc, khiên dự phòng – mua bằng tiền đồng.</li>
+<li><strong>Tin tình báo:</strong> tù binh bắt được ban đêm, lời dân (Lòng dân cao) mở thêm thông tin trên sa bàn: chỗ địch giấu kỵ, giờ thuyền địch tới.</li>
+<li>Mực đứng bên sa bàn, ghi chú bằng chữ của cậu ta; Đại vương hoặc tướng giao nhiệm vụ chính, nhiệm vụ phụ (cứu dân, cướp cờ, giữ người).</li>
+<li><strong>Sau trận:</strong> bảng thương vong, sổ công, chọn thưởng (người, tiền đồng, cờ hiệu, quyền chọn đường). Người chết trong ngũ không quay lại; ngũ được bù bằng người mới.</li>
+</ul>
+<h3 id="s13">8.5 Đấu tướng giữa trận</h3>
+<ul>
+<li>Đến gần tướng hoặc trùm địch thì có thể <strong>thách đấu</strong> (E): quân hai bên lùi lại thành vòng tròn, đứng xem và hò reo theo từng đòn; người ngoài không chen vào.</li>
+<li>Thắng: phe địch mất nhiều sĩ khí, có khi vỡ luôn; Phong học được chiêu của trùm (bảng trùm ở KICH_BAN 8.1). Thua: Phong bị đẩy ra khỏi vòng, không chết, nhưng sĩ khí ta giảm. Chạy ra khỏi vòng giữa chừng cũng mất sĩ khí.</li>
+<li>Trùm có nhiều pha: hết một thanh Trụ thì đổi lối đánh (Thiết Lặc vứt khiên đập chuỳ hai tay; Bột Nhĩ quăng vũ khí, chuyển sang vật).</li>
+<li>Tướng địch cũng có thể thách đầu ngũ của Phong; người chơi chọn đỡ thay hay để đầu ngũ tự đấu.</li>
+</ul>
+<h2 id="s14">9. Nhiệm vụ</h2>
+<h2 id="s15">10. Cắt cảnh</h2>
+<h2 id="s16">11. Giao diện</h2>
+<h2 id="s17">12. Lưu game (localStorage, tiền tố <code>xk_</code>, 3 ô lưu)</h2>
+<h2 id="s18">13. Âm thanh (WebAudio tự tạo)</h2>
+<h2 id="s19">14. Đồ hoạ và hiệu năng – mô hình ba tầng chi tiết</h2>
+<table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Ai</th>
+<th>Cách vẽ</th>
+<th>Số người</th>
+<th>Lệnh vẽ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gần</strong></td>
+<td>Phong, đầu ngũ, tướng, trùm, ngựa, và lính đang giáp mặt Phong (trong ~8 m)</td>
+<td>Khung xương đầy đủ như Xưởng nhân vật (<code>painted.js</code> + <code>macDo</code>, vũ khí, chiêu ở <code>vo/</code>), đánh trúng theo vũ khí</td>
+<td>≤ 16</td>
+<td>~30/người</td>
+</tr>
+<tr>
+<td><strong>Vừa</strong></td>
+<td>Lính trong tầm đánh (8–30 m)</td>
+<td>Gộp thân + giáp + vũ khí thành vài khối theo khớp (mở rộng <code>gopDa</code> cho phần đắp của <code>macDo</code>); 15 khớp vẫn chuyển động; AI đơn giản hơn</td>
+<td>60–100</td>
+<td>2–3/người</td>
+</tr>
+<tr>
+<td><strong>Xa</strong></td>
+<td>Khối quân phía sau, quân trên đồi, thuyền xa</td>
+<td>Mỗi loại lính một hình gộp tĩnh, vẽ hàng loạt (InstancedMesh: một lệnh vẽ cho cả khối); bước đi, vung tay, nhấp nhô làm bằng shader, mỗi bản lệch pha; cờ bay</td>
+<td>200–400</td>
+<td>1/loại</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Chuyển tầng:</strong> lính đi lại gần thì đổi từ Xa → Vừa → Gần; đổi ở chỗ khuất hoặc trong sương để không thấy giật. Khối quân xa đánh nhau <strong>bằng con số</strong> (hai khối trừ quân của nhau theo loại, khắc chế, sĩ khí); chỉ khi tới gần mới tách ra thành lính thật.</li>
+<li><strong>Mục tiêu:</strong> 60 hình/giây máy tầm trung, 30 trên điện thoại; <code>hieu-nang.js</code> tự hạ: giảm tầng Vừa trước, rồi thưa khối Xa.</li>
+<li><strong>Quy mô mới</strong> (KICH_BAN 8.4): giữ trần 100 lính thật (Gần + Vừa) như Xuyên Hè, thêm tới vài trăm quân khối Xa cho các trận lớn.</li>
+<li>Hướng đã chốt: xem <code>KICH_BAN.md</code> mục 8.5. Giữ low-poly tranh vẽ của loạt; hai bảng màu (hiện đại: 32 màu Xuyên Hè · thời Trần: gốm hoa nâu + sơn son); chuyển thời bằng nước loang; mặt nước có con nước; điểm gắn vũ khí trên khung xương; quân phục ba bậc ba phe; ánh sáng theo trận; cảnh hô hào kiểu tranh cuộn; HUD hoa văn gốm.</li>
+</ul>
+<h2 id="s20">15. Kiến trúc (xem <code>game/BAN_GIAO.md</code>, <code>game/KHUNG.md</code>)</h2>
+<h2 id="s21">16. Còn để ngỏ</h2>
+<ul>
+<li>Thứ tự làm thử: sân tập một ngũ (đánh có nhịp + lệnh nhanh) → thêm đội hình, sĩ khí, cờ → khối quân Xa → con nước → sa bàn → đấu tướng.</li>
+<li>Cân số liệu (giáp, khắc chế, sĩ khí) sau khi chơi thử.</li>
+</ul>
+</main></body></html>

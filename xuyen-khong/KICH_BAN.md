@@ -449,6 +449,7 @@ Tay không giữ đòn cũ từ Xuyên Hè; người thời Trần thấy lạ, 
 ### 8.2 Chỉ huy
 - **Toán quân** (= một ngũ, xem 8.2b): khoảng 8 người, có một đồng đội làm đầu ngũ. Loại: khiên, giáo, nỏ, mai phục, kỵ. Khiên chặn nỏ · giáo chặn kỵ · kỵ phá nỏ · mai phục phá khiên từ phía sau.
 - **Lệnh:** Theo ta · Xông lên · Giữ chỗ · Mai phục. Chọn toán rồi chọn lệnh; điện thoại có hai nút tương ứng.
+- **Đội hình** (hàng khiên, mũi giáo, tản ra, vòng tròn, hàng bắn), **vòng lệnh** làm chậm thời gian, **cờ hiệu** là vật trên sân: xem GDD §8.1–8.2.
 - **Sĩ khí** hai bên: sau mỗi cảnh 🎺 Đại vương hô hào, toán của Phong bước vào trận kế tiếp với sĩ khí cao hơn.
   Phong hạ đội trưởng, cứu người, cướp cờ thì tăng. Về không thì phe đó vỡ trận, nên không cần hạ hết từng tên.
 - Mở rộng từ lệnh đồng đội sẵn có (`dong-doi.js`).
@@ -482,7 +483,7 @@ Quân thời Trần chia theo **quân → đô → ngũ**: đầu ngũ chỉ huy
 - Không lấy đồ trong nhà dân. Không có mua bán bằng tiền thật.
 
 ### 8.4 Quy mô trận
-| Trận | Chặng | Toán ta | Tối đa trên sân |
+| Trận | Chặng | Toán ta | Lính thật trên sân (Gần + Vừa) |
 |---|---|---|---|
 | Cứu bé Nam (bơi, không đánh) | Mở đầu | – | 6 |
 | Bến đò (hướng dẫn) | Mở đầu | 0 | 7 |
@@ -495,6 +496,9 @@ Quân thời Trần chia theo **quân → đô → ngũ**: đầu ngũ chỉ huy
 | Như Nguyệt · đội cận vệ | 3 | 3 | 70 |
 | Vân Đồn (thuyền) | 4 | 3 | 70 |
 | Bạch Đằng · trùm Bột Nhĩ | 4 | 4 | 100 |
+
+- **Thêm khối quân xa** (vẽ hàng loạt, xem GDD §14): Chương Dương, Như Nguyệt, Vân Đồn ~200; Bạch Đằng ~400 (thuyền giặc, quân hai bờ). Khối xa đánh nhau bằng con số, tới gần mới tách thành lính thật.
+- Cơ chế trận chi tiết (điều khiển, chỉ số, đánh có nhịp, sĩ khí, cờ hiệu, đội hình, khắc chế, con nước, sa bàn, đấu tướng): `thiet-ke/GDD.md` §2–4 và §8.
 
 ---
 
