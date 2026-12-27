@@ -1,5 +1,5 @@
 // Bot chơi thử sân tập: node test/san-tap-bot.cjs [bài 0|1|2|all] [thư mục ảnh]
-// Bài 3: Phong của bot bất tử (thử đường thắng: đủ 4 đợt, nước lên); cân bằng thì người thử.
+// Bài 3, 4: Phong của bot bất tử (thử đường thắng: đủ 4 đợt, nước lên); cân bằng thì người thử.
 // Cần server tĩnh ở cổng 8765 trong xuyen-khong/game (python3 -m http.server 8765)
 const { chromium } = require('playwright');
 const [, , chon = 'all', out = ''] = process.argv;
@@ -28,6 +28,14 @@ const BOT = () => {
       if (bu === 5) { if (T.lenh !== 'rut') B.add('v'); else B.add('h'); }
       return;
     }
+    if (bai === 3) {
+      const T = S.ta, tg = ds.find((u) => u.tuong), q = tg ? tg.root.position : null;
+      if (bu === 0) { if (T.lenh !== 'theo') B.add('z'); const v = ds.find((u) => d(u, p) < 2.2); if (v) danh(v); else di(5.5, 8, .8); }
+      if (bu === 1 && q) { if (T.doiHinh !== 'muiGiao') B.add('3'); nhin(q.x, q.z); if (T.lenh !== 'xong' || now - lenh0 > 2.5) { lenh0 = now; B.add('c'); } const v = ds.find((u) => d(u, p) < 1.6 && !u.tuong); if (v) danh(v); else di(q.x + 2, q.z, .5); }
+      if (bu === 2) { const v = ds.find((u) => !u.tuong && d(u, p) < 6) || tg; danh(v); }
+      if (bu === 3 && tg) { if (!S.VONG.on && !S.G.dem.dauTuong && d(tg, p) < 3) B.add('e'); danh(tg); }
+      return;
+    }
     if (bai === 2) {
       const T = S.ta, cung = ds.some((u) => u.vk === 'cung'), kyb = ds.some((u) => u.ky);
       const want = kyb ? 'muiGiao' : cung ? 'hangKhien' : 'tudo'; if (T.doiHinh !== want) B.add(want === 'muiGiao' ? '3' : want === 'hangKhien' ? '2' : '1');
@@ -45,9 +53,9 @@ const BOT = () => {
   const errs = []; pg.on('pageerror', (e) => errs.push(e.message + ' @ ' + (e.stack || '').split('\n')[1]));
   await pg.goto('http://localhost:8765/san-tap.html'); await pg.waitForTimeout(2500);
   await pg.evaluate(BOT);
-  const ds = chon === 'all' ? [0, 1, 2] : [+chon];
+  const ds = chon === 'all' ? [0, 1, 2, 3] : [+chon];
   for (const i of ds) {
-    await pg.evaluate(([i, BT]) => { window.__toc = 3; window.__st.batDau(i); window.__st.G.dem.__bai = i; if (i === 2 && BT) window.__st.phong.batTu = 2; }, [i, i === 2]);
+    await pg.evaluate(([i, BT]) => { window.__toc = 3; window.__st.batDau(i); window.__st.G.dem.__bai = i; if (BT) window.__st.phong.batTu = 2; }, [i, i >= 2]);
     const t0 = Date.now(); let r;
     while (Date.now() - t0 < 240000) {
       await pg.waitForTimeout(4000);

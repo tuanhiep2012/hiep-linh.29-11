@@ -1,6 +1,6 @@
 # BÁ VƯƠNG THỜI XƯA – Kịch bản chi tiết
 
-> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 11, chờ duyệt.** Mới thêm: trận lớn nhiều ngày, mũi xuyên, tướng hai phe có tính cách (mục 8.4b, tham khảo cách kể trận của manga Kingdom). Nháp 10: hướng đồ hoạ (mục 8.5). Nháp 9: Trần Quốc Toản ngầm đoán ra mình mất sớm, hi sinh có chủ đích (5.6, 5.7, 6.2). Nháp 8: Hưng Đạo Đại vương và Phạm Ngũ Lão biết Phong đến từ tương lai (mục 1). Nháp 7: vũ khí và võ công đa dạng hơn (mục 8.1). Nháp 6: biên chế và chức của Phong (đầu ngũ → phó đô → chánh đô), sổ công của Mực (mục 8.5). Nháp 5: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
+> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 12, chờ duyệt.** Mới thêm: bảo khí có truyện (mục 8.1c); cấp, thuần thục và đồ 5 bậc ở GDD §5. Nháp 11: trận lớn nhiều ngày, mũi xuyên, tướng hai phe có tính cách (mục 8.4b, tham khảo cách kể trận của manga Kingdom). Nháp 10: hướng đồ hoạ (mục 8.5). Nháp 9: Trần Quốc Toản ngầm đoán ra mình mất sớm, hi sinh có chủ đích (5.6, 5.7, 6.2). Nháp 8: Hưng Đạo Đại vương và Phạm Ngũ Lão biết Phong đến từ tương lai (mục 1). Nháp 7: vũ khí và võ công đa dạng hơn (mục 8.1). Nháp 6: biên chế và chức của Phong (đầu ngũ → phó đô → chánh đô), sổ công của Mực (mục 8.5). Nháp 5: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
 
 ## 0. Tổng quan
 
@@ -445,6 +445,28 @@ Tay không giữ đòn cũ từ Xuyên Hè; người thời Trần thấy lạ, 
 | Bột Nhĩ | 2 và 4 | Vật tay không | Thế gỡ vật, rồi quật ngược |
 | Mãnh Cát | 3 | Đao dài | Đao xoay vòng |
 | Mụ Cả Lường | 4 | Sào và lưới | Sào hất thuyền |
+
+### 8.1c Bảo khí – những món có truyện
+*Bậc cao nhất trong 5 bậc đồ (GDD §5.4). Mỗi món chỉ có một chiếc, có một **nét riêng** và một **hiệu ứng nhỏ gắn với truyện của nó**. Truyện hư cấu nhưng gắn với chuyện có thật; **không bịa đồ của nhân vật có thật**. Truyện mở dần trong **Sổ bảo khí** của Mực: dòng đầu khi có món, dòng hai khi thuần thục Tinh, dòng cuối khi Bậc thầy.*
+
+| Bảo khí | Nhóm | Có ở · bằng cách | Truyện (tóm tắt) | Nét riêng · hiệu ứng |
+|---|---|---|---|---|
+| **Đao Sát Thát** | tay ngắn | Chặng 1 · nhiệm vụ phụ sau 3.6: đưa thư về cho mẹ một hương binh tử trận | Người lính Vạn Kiếp thích hai chữ trước tiên cả làng (3.3c), ngã ở bến khi giữ thuyền dân. Mẹ anh không nhận tiền tuất, chỉ đưa thanh đao: *"Nó chưa chém đủ."* | Lưỡi mỏng · khi Hô "Sát Thát!", đòn kế tiếp chắc chắn phá Trụ |
+| **Chuỳ Phá Cầu** | nặng | Chặng 1 · Thiết Lặc rơi, Đá rèn lại cán | Chuỳ của trùm đầu tiên, rơi xuống bãi khi cầu phao sập (3.7). Đá thay cán lim, khắc vạch đếm những cây cầu nó đã đập | Đầu nặng · đập vỡ khiên chỉ bằng một đòn nặng |
+| **Câu liêm Đò Ngang** | cán dài | Chặng 2 · Lụa trao khi Phong cứu được đò cuối ở Thăng Long | Cây móc đò của cha Lụa, người chở khách qua sông ba mươi năm và chưa từng đánh ai. Lụa mài mũi móc thành lưỡi | Cán dẻo · móc kỵ ngã ngựa chắc chắn nếu trúng chân ngựa |
+| **Nỏ Như Nguyệt** | bắn | Chặng 2 · vườn không nhà trống (4.2): giấu đồ trong chùa, sau vách có hộp gỗ | Một cây nỏ thợ làng làm cho quân giữ sông Như Nguyệt năm 1077, đời đời gửi chùa thờ. Nhà sư bảo đồ thờ cũng phải ra trận khi nhà sắp mất. Dùng ở trận sông Như Nguyệt (5.7) thì mở dòng truyện cuối | Dây ba lớp · bắn xuyên hai người; ở bờ sông Như Nguyệt nạp nhanh gấp đôi |
+| **Khiên Mây Thiên Trường** | tay ngắn | Chặng 2 · Đường 2 rút về Thiên Trường, giúp một làng đan mây | Khiên mây đan dày của một bà lão ở phủ Thiên Trường, đan cho con trai nhưng con chưa về. Bà nhờ Phong mang nó ra trận "cho có người dùng" | Khiên dày · đỡ tên không mất Trụ |
+| **Giáp Thiên Mạc** | giáp (Quân khí trở lên) | Chặng 2 · cảnh lắng 4.7, người lính cuối cùng chạy thoát từ đoạn chặn hậu | Giáp chính quân của một lính trong đội chặn hậu ở bãi Thiên Mạc. Anh chạy về báo tin rồi gục; trước khi ngất đưa giáp cho Phong: *"Đội của ta không còn ai mặc nữa."* Chỉ mặc được khi đủ chức | Vảy chồng · không bao giờ choáng vì bị đánh sau lưng |
+| **Gươm Hàm Tử** | tay ngắn | Chặng 3 · trận Hàm Tử (5.2), cứu một lính người Tống trong toán quân Tống đánh cùng ta | Gươm của một người lính nhà Tống, nước mất năm 1279 thì chạy sang Đại Việt. Thấy lính Nguyên gốc Tống buông vũ khí trước cờ cũ, anh tặng Phong gươm: *"Ta không còn nước để giữ. Ngươi còn."* | Cân bằng · gạt đúng lúc thì phản đòn ngay không tốn thể lực |
+| **Mũ Đồng Đình Làng** | giáp đầu | Chặng 3 · Lòng dân Vạn Kiếp đủ cao khi làng dựng lại | Mũ đồng cũ thờ ở đình làng, của một hương binh vô danh đời trước. Dân làng mang ra trao lại cho người đã giữ bến cho họ xuống thuyền | Vành dày · tên trúng đầu không làm Thương |
+| **Áo Chàm Vá** | áo (mặc trong giáp) | Chặng 3 · bà cụ không chịu bỏ nhà ở 4.2 còn sống (5.5) | Bà cụ ở Thăng Long khâu lại áo dân binh rách của Phong, vá bằng mảnh áo cưới của bà. Không cản được đòn nào | Không tăng giáp · ở gần dân, cả ngũ +sĩ khí; Lòng dân các vùng tăng nhanh hơn |
+| **Đao Xoáy** | cán dài | Chặng 3 · Mãnh Cát rơi | Đao dài của trùm giữ cầu phao ở Như Nguyệt (5.7), cán buộc tua ngựa. Cầm lên nặng hơn người cầm nó trước | Xoay vòng · đòn nặng quét trọn một vòng |
+| **Giáo Cọc Lim** | cán dài | Chặng 4 · chuyến cọc (6.5): bà hàng nước giữ một khúc cọc lim cũ, Đá rèn mũi | Bà nói khúc lim ấy là cọc trận Bạch Đằng năm 938, nước trả lên sau một mùa lũ. Không ai biết thật hay không. Phong làm cán, Đá rèn mũi. Đây là ngọn giáo Phong bỏ lại ở 6.8 | Lõi lim · khi nước rút (con nước xuống), đâm xuyên thêm một người |
+| **Dây quấn tay của Rái** | tay không | Chặng 4 · sau Vân Đồn (6.4), Rái tặng | Dải da cá quấn tay của thợ lặn Rái, quấn để không trượt tay khi đục đáy thuyền | Bám chắc · túm và quật nhanh hơn, khó bị giật rơi vũ khí |
+
+- **Tín vật không phải bảo khí:** mảnh cờ "Phá cường địch, báo hoàng ân" Lụa đưa ở 6.2 chỉ nằm trong Sổ bảo khí, **không làm thành đồ tăng sức**: đây là di vật của người có thật, giữ trang trọng.
+- **Giáo Cọc Lim** là ngọn giáo Phong bỏ lại ở 6.8; cảnh 7.2 (cây cọc khắc chữ) giữ nguyên, không nói thêm.
+- Mỗi trùm phụ còn rơi một **Danh khí** (không có truyện riêng) và vật liệu hiếm để rèn.
 
 ### 8.2 Chỉ huy
 - **Toán quân** (= một ngũ, xem 8.2b): khoảng 8 người, có một đồng đội làm đầu ngũ. Loại: khiên, giáo, nỏ, mai phục, kỵ. Khiên chặn nỏ · giáo chặn kỵ · kỵ phá nỏ · mai phục phá khiên từ phía sau.

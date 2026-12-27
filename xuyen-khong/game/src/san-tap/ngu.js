@@ -4,6 +4,8 @@ import { QUAN, nghe, phat, songSot, kc, quayVe, danh, ne, doDon, huongToi, quatN
 import { scene, nen } from './the-gioi.js';
 
 export const NGU = [];
+/* vòng đấu tướng (GDD §8.5): khi on, mọi người trừ hai người đấu đứng thành vòng xem, không đánh */
+export const VONG = { on: false, a: null, b: null, c: new THREE.Vector3(), r: 5.5 };
 export const DOI_HINH = { tudo: 'Tự do', hangKhien: 'Hàng khiên', muiGiao: 'Mũi giáo', tan: 'Tản ra', vong: 'Vòng tròn', hangBan: 'Hàng bắn' };
 export const LENH = { theo: 'Theo ta', giu: 'Giữ chỗ', xong: 'Xông', rut: 'Rút' };
 
@@ -94,6 +96,13 @@ function diToi(u, x, z, nhanh = true, nhinX = null, nhinZ = null) {
 export function aiLinh(u, dt, phong) {
   if (u === phong || !songSot(u)) return;
   const n = u.ngu; u.vt.set(0, 0, 0);
+  if (VONG.on && u !== VONG.a && u !== VONG.b) {   // đứng xem đấu tướng
+    if (!['tudo', 'do'].includes(u.st)) return;
+    if (u.st === 'do') doDon(u, false);
+    const p = u.root.position, a = Math.atan2(p.x - VONG.c.x, p.z - VONG.c.z), d = Math.hypot(p.x - VONG.c.x, p.z - VONG.c.z), r = Math.max(VONG.r, Math.min(VONG.r + 2.5, d));
+    if (d > VONG.r + 2.5) { quayVe(u, VONG.c.x, VONG.c.z, .1); return; }
+    diToi(u, VONG.c.x + Math.sin(a) * r, VONG.c.z + Math.cos(a) * r, false, VONG.c.x, VONG.c.z); return;
+  }
   if (u.phanUng) { u.phanUng.t -= dt; if (u.phanUng.t <= 0) { const k = u.phanUng.kieu; u.phanUng = null; if (k === 'ne') ne(u, 0, 0); else { doDon(u, true); u.thaDo = .45; } } }
   if (u.thaDo !== undefined) { u.thaDo -= dt; if (u.thaDo <= 0) { doDon(u, false); u.thaDo = undefined; } }
   if (!['tudo', 'do'].includes(u.st)) return;
@@ -162,7 +171,7 @@ function aiKy(u, dt) {
   if (!k.dich || k.cho > 0) {
     k.cho = (k.cho || 0) - dt; u.vt.set(0, 0, 0);
     if (k.cho > 0) return;
-    const nm = NGU.find((n) => n.phe !== u.phe && songTv(n).length);
+    const nm = u.ngu?.kyMuc && songTv(u.ngu.kyMuc).length ? u.ngu.kyMuc : NGU.find((n) => n.phe !== u.phe && songTv(n).length);
     if (!nm) return;
     const c = tam(nm), dx = c.x - p.x, dz = c.z - p.z, l = Math.hypot(dx, dz) || 1;
     k.dich = new THREE.Vector3(c.x + dx / l * 8, 0, c.z + dz / l * 8); k.dich.x = Math.max(-14, Math.min(14, k.dich.x)); k.dich.z = Math.max(-4, Math.min(13, k.dich.z)); k.trung = new Set();

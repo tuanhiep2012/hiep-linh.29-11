@@ -3,7 +3,7 @@
 ## 1. Tổng quan
 Phong xuyên không về thời Trần (1284–1288). Game **hành động + chỉ huy theo thời gian thực**: người chơi điều khiển Phong đánh tay trong trận, đồng thời ra lệnh cho ngũ (rồi cả đô) của mình. Thắng trận nhờ ba thứ cùng lúc: **tay đánh, lệnh đúng lúc, và đúng giờ con nước**. Không thể một mình chém hết; một ngũ biết giữ đội hình thắng mười tên đánh lẻ.
 
-*Đã chốt (người dùng chọn): mô hình ba tầng chi tiết · đánh có nhịp · lệnh + đội hình + khắc chế · sĩ khí và cờ hiệu · con nước và địa hình · sa bàn trước trận · đấu tướng giữa trận. Thêm (tham khảo *Kingdom*): trận lớn nhiều ngày · mũi xuyên chém tướng · tướng có tính cách · cắt cảnh toàn cảnh khi trận đổi chiều · chỉ vài đồng đội cốt truyện có tên.*
+*Đã chốt (người dùng chọn): mô hình ba tầng chi tiết · đánh có nhịp · lệnh + đội hình + khắc chế · sĩ khí và cờ hiệu · con nước và địa hình · sa bàn trước trận · đấu tướng giữa trận. Thêm (tham khảo *Kingdom*): trận lớn nhiều ngày · mũi xuyên chém tướng · tướng có tính cách · cắt cảnh toàn cảnh khi trận đổi chiều · chỉ vài đồng đội cốt truyện có tên. Thêm: cấp Phong + cấp ngũ, thuần thục vũ khí, đồ 5 bậc, bảo khí có truyện (§5).*
 
 ## 2. Điều khiển
 | Phím | Điện thoại | Việc |
@@ -57,10 +57,75 @@ Phong xuyên không về thời Trần (1284–1288). Game **hành động + ch�
 - **Ngựa** (chặng 3, Chương Dương): khi cưỡi, J/K đâm và chém theo hướng phi; tốc độ ngựa cộng vào sát thương; giáo, câu liêm, dây vấp làm ngựa ngã.
 - **Trên thuyền:** mạn thuyền tròng trành làm tụt Trụ hai bên; xô địch rơi xuống sông là hạ ngay.
 
-## 5. Phát triển sức mạnh
-- Vũ khí và chiêu mở theo thầy và theo chặng (KICH_BAN 8.1); chức và số ngũ theo mốc truyện (8.2b); thưởng từ sổ công (8.2c). Giáp lên bậc theo chức: dân binh → chính quân (chánh đô cả đô mặc giáp).
+## 5. Phát triển sức mạnh – cấp, thuần thục, đồ
+*Đã chốt (người dùng chọn): cấp Phong và cả ngũ · vũ khí, giáp 5 bậc theo nguồn gốc · bảo khí có truyện hư cấu gắn sử · lấy đồ bằng mua và rèn, chiến lợi phẩm, thưởng công và nhiệm vụ.*
+
+Ba đường mạnh lên đi song song, mỗi đường trả lời một câu hỏi: **cấp** (Phong khoẻ tới đâu), **thuần thục** (Phong quen món nào), **đồ** (Phong cầm gì, mặc gì). Chức và số ngũ vẫn theo mốc truyện (KICH_BAN 8.2b); sổ công vẫn là thanh thưởng (8.2c).
+
+### 5.1 Cấp của Phong
+- **Cấp 1–30**, có **trần theo chặng**: chặng 1 tới cấp 8, chặng 2 tới 15, chặng 3 tới 22, chặng 4 tới 30. Đủ trần thì kinh nghiệm dồn sang sổ công, không phí.
+- **Kinh nghiệm** từ:
+  - Trận: hạ lính 5, đội trưởng 30, trùm 150; bắt sống ×1,5; thưởng hết trận theo sao (giữ người, giữ dân, giữ cờ).
+  - Việc vặt ở làng (kéo bễ, vác thóc, đưa đò): 10–40.
+  - Bài ở sân tập: lặp được, mỗi lần sau được ít hơn (100% → 50% → 20%).
+- **Mỗi cấp +3 điểm** chia vào: Máu (+6/điểm), Thể lực (+5), Trụ (+5), Khí (nạp nhanh +4%).
+- **Mỗi 5 cấp chọn một nết** (1 trong 2), ví dụ:
+
+| Cấp | Chọn một |
+|---|---|
+| 5 | **Mắt tinh** (cửa sổ gạt +0,05 giây) · **Da dày** (đòn thường −10%) |
+| 10 | **Chân vững** (kỵ quật khó ngã) · **Chạy dai** (chạy tốn thể lực −30%) |
+| 15 | **Hô vang** (Hô xa thêm 4 m, tốn Khí −10) · **Tay nhanh** (đổi vũ khí tức thì, đòn đầu sau khi đổi nhanh hơn) |
+| 20 | **Đọc trận** (thấy khe hở và tướng giặc trên bản đồ nhỏ sớm hơn) · **Lì đòn** (bị choáng ngắn hơn một nửa) |
+| 25 | **Một hơi** (đầy Khí thì chiêu ghép mạnh thêm) · **Che bạn** (đứng cạnh đồng đội thì đồng đội −20% sát thương) |
+
+### 5.2 Thuần thục vũ khí
+- Mỗi **nhóm vũ khí** (cán dài, tay ngắn, nặng, bắn, tay không – như bảng chiêu ghép ở KICH_BAN 8.1) có 5 bậc: **Vụng → Quen → Thạo → Tinh → Bậc thầy**. Tăng khi đánh trúng, gạt, hạ người bằng món đó.
+- **Mở:** Quen = đòn nặng tích lực · Thạo = đường võ thứ hai (**phải có thầy dạy** – qua bậc này là một màn tập với thầy) · Tinh = nhát cuối chiêu ghép mạnh hơn · Bậc thầy = mở dòng truyện cuối của bảo khí cùng nhóm.
+- Đổi món nhiều thì mạnh đều; dồn một món thì lên Bậc thầy sớm. Không phạt.
+
+### 5.3 Cấp của ngũ
+- **Lính không tên** lên cấp nếu sống qua trận: **Tân binh → Quen trận** (1 trận) **→ Lính cứng** (3) **→ Lính già** (6). Mỗi bậc thêm Máu, tay nghề (né, đỡ đúng lúc nhiều hơn), giữ hàng tốt hơn. Lính già có tên gọi tắt do Mực đặt (*"lão Mũi Đỏ"*) và có thể lên làm đầu ngũ khi Phong lên phó đô.
+- Lính gục trong trận địch không kéo về được thì mất cả cấp; vì thế giữ người có giá thật, nối với **mũi xuyên** (§8.7) và sổ công "giữ quân".
+- **Người có tên** (Đá, Lụa, A Sáng, Chớp…) lên cấp theo cốt truyện và sổ công, mỗi người một **thang tài 3 nấc** (vd Đá: húc khiên → đập cửa thành → giữ hàng không lùi; Lụa: nỏ xuyên → bắn cờ → bắn hai phát). Họ không chết ngoài kịch bản.
+
+### 5.4 Năm bậc đồ
+| Bậc | Màu viền | Nguồn | Sức (so Thường) | Độ bền | Đặc điểm |
+|---|---|---|---|---|---|
+| **Thường** | nâu đất | lò làng, đồ nhặt | ×1,00 | thấp | – |
+| **Tốt** | rêu | lò Đá, chợ lớn | ×1,12 | vừa | – |
+| **Quân khí** | chàm | kho triều: thưởng công, nhặt từ giặc mặc giáp | ×1,25 | cao | có dấu kho; **giáp quân khí phải có chức mới được mặc** (chính quân trở lên) |
+| **Danh khí** | son | thợ giỏi có tên rèn riêng, trùm phụ rơi | ×1,38 | cao | **một nét riêng** (vd *Lưỡi mỏng*: phá Trụ +20% · *Cán dẻo*: cửa sổ gạt rộng hơn · *Khiên dày*: đỡ tên không mất Trụ) |
+| **Bảo khí** | vàng thếp | nhiệm vụ, trùm chính, thưởng lớn – **mỗi món chỉ có một chiếc** | ×1,50 | không gãy (vẫn sửa) | một nét riêng + **truyện** (mở dần theo thuần thục) + một hiệu ứng nhỏ gắn truyện. Danh sách ở KICH_BAN 8.1c |
+
+- **Giáp** đi cùng bảng giáp ở §3: Thường = áo vải dày · Tốt = giáp da, vảy đơn · Quân khí = giáp chính quân · Danh khí = giáp chính quân rèn riêng · Bảo khí = giáp có truyện. Hình trong game lấy đúng từ Xưởng nhân vật (`trang-phuc.js`), viền màu theo bậc.
+- **Độ bền:** vũ khí mòn khi đỡ đòn và chém vào giáp, giáp mòn khi trúng đòn. Hết bền thì yếu đi một nửa (không mất). Sửa ở lò rèn bằng tiền đồng, hoặc ở đêm trại nếu có Đá.
+- **Rèn:** Thường → Tốt ở lò Đá (tiền + sắt). Tốt → Danh khí chỉ thợ có tên làm được (Đá từ chặng 2; một lò ở Thăng Long; thợ rèn trong quân chặng 4), cần **vật liệu hiếm**: gỗ lim già, sừng trâu, da cá đuối bọc chuôi, sắt luyện ba lần. Không rèn ra bảo khí.
+- **Không ngẫu nhiên:** mỗi loại giặc có bảng rơi cố định (đội trưởng luôn rơi một món Tốt, lính giáp đôi khi rơi Quân khí). Không rương may rủi, không mua bằng tiền thật.
+
+### 5.5 Vật phẩm
+| Món | Dùng | Có ở |
+|---|---|---|
+| Cao lá | hồi Máu chậm trong 10 giây | chợ, bà lang, nhặt |
+| Băng vải | gỡ Thương (lấy lại Máu tối đa) – chỉ ở chỗ an toàn | chợ, trạm cứu thương |
+| Cơm nắm, bánh chưng | hồi Thể lực tối đa trong trận | làng, thưởng của dân (Lòng dân) |
+| Tên, đá, dao ném | ô đồ ném | lò, chợ, nhặt |
+| Bùi nhùi, dầu trẩu | đốt thuyền, cầu phao, kho lương | từ chặng 1 (3.7) |
+| Rượu làng | đêm trại: cả ngũ +10 sĩ khí đầu ngày sau | chợ, dân biếu |
+| Vật liệu hiếm | rèn Danh khí | trùm, nhiệm vụ phụ, chợ phiên |
+| Sổ, thư, tín vật | mở nhiệm vụ phụ, dẫn tới bảo khí | người làng, tù binh |
+
+- **Trong trận** mang: hai vũ khí, một ô đồ ném, **bốn ô nhanh** (phím 1–4 khi không mở vòng lệnh). Túi đồ đầy đủ mở ở làng, đêm trại và sa bàn: thẻ *Vũ khí · Giáp · Vật phẩm · Sổ bảo khí*.
+- **Không lấy đồ trong nhà dân** (luật của game): đồ nhặt chỉ từ giặc và trên sân trận.
+
+### 5.6 Cày mà không phá nhịp truyện
+- Chỗ cày có chủ đích: **sân tập** (bài lặp, bài thử có sao), **việc vặt** ở làng, **trận lặp** đã đánh (chọn từ sổ của Mực, đổi giờ con nước để khác đi), **nhiệm vụ phụ** dẫn tới bảo khí.
+- Trần cấp theo chặng và kinh nghiệm việc lặp giảm dần: người cày nhiều mạnh hơn rõ, nhưng không đi xuyên game được bằng số. Người không cày vẫn qua được, vì trận chính chủ yếu thắng bằng tay đánh và lệnh.
+
 ## 6. Kinh tế
-- Có **tiền đồng** và **Lòng dân** (KICH_BAN 8.3): tiền mua tên, thuốc, khiên, sửa đồ ở sa bàn trước trận; Lòng dân mở tin tình báo trên sa bàn.
+- Có **tiền đồng** và **Lòng dân** (KICH_BAN 8.3). Tiền mua đồ Thường/Tốt, vật phẩm, vật liệu, trả tiền rèn và sửa; Lòng dân mở tin tình báo trên sa bàn và quà của dân (cơm nắm, rượu làng, đôi khi một món đồ cũ có truyện).
+- **Bán chiến lợi phẩm** đồ giặc ở chợ (giá thấp); đồ Quân khí có dấu kho thì nộp lại kho đổi lấy công, không bán được.
+- **Giá theo chặng:** kinh thành sắp trống (4.1) giá lên từng giờ; mùa phản công (chặng 3) đồ rẻ và nhiều.
 ## 7. Di chuyển giữa vùng (xe / đi bộ / …)
 ## 8. Hệ thống riêng của game này
 

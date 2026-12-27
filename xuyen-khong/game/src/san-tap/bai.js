@@ -2,9 +2,19 @@
    Mỗi bài: dung(G) dựng sân; buoc[] lần lượt { loi, vao(G), kiem(G, dt) → true khi xong }; capNhat(G, dt) chạy suốt bài.
    G (từ san-tap.js): phong, ta (ngũ ta), dem (đếm sự kiện), taoTa, taoDich, nguDich, moc, moc2, nuoc(y), noi(câu), thua(lý do), thang(), ... */
 import { NUOC, BEN } from './the-gioi.js';
-import { songSot, kc } from './quan.js';
-import { songTv, tam } from './ngu.js';
+import { songSot, kc, nghe } from './quan.js';
+import { songTv, tam, doiSk } from './ngu.js';
 
+/* bài 4: thanh khe hở tăng theo sự kiện của hàng giặc */
+let B4 = null;
+nghe('ra', ({ u, att }) => {
+  if (!B4 || u.ngu !== B4.hangGiac || B4.G.kheT > 0) return;
+  if (u.la === 2) { B4.G.khe += att === B4.G.phong ? 55 : 40; B4.G.noi('Đội trưởng giặc ngã! Hàng giặc lung lay, khe hở mở rộng.'); }
+  else B4.G.khe += 9;
+});
+nghe('quat', ({ v }) => { if (B4 && v.ngu === B4.hangGiac && B4.G.kheT <= 0) B4.G.khe += 9; });
+
+const QUAN_GAN = (G, r) => G.dich().some((u) => u.tuong && songSot(u) && kc(u, G.phong) < r);
 const conDich = (G) => G.dich().filter(songSot).length;
 const gan = (u, x, z, r) => Math.hypot(u.root.position.x - x, u.root.position.z - z) < r;
 
@@ -24,7 +34,7 @@ export const BAI = [
         kiem: (G) => conDich(G) === 0,
         xong: (G) => G.noi(G.dem.bat ? 'Bắt sống được là có công. Giặc thật khai ra tin cho ta.' : 'Hạ được rồi. Lần sau thử bắt sống: tù binh khai tin, Mực ghi công.') },
       { loi: 'Ba tên cùng lên. Đừng hoảng: mỗi lúc chỉ hai tên dám chém, tên kia đứng vòng ngoài chờ lượt. Lùi, gạt, đánh từng tên.',
-        vao(G) { for (const x of [-3, 0, 3]) { const g = G.taoDich(x ? 'giacDao' : 'giacGuom', x, 0, null); g.skill = .35; } },
+        vao(G) { G.phong.hp = G.phong.hpMax; G.phong.tru = G.phong.truMax; for (const x of [-3, 0, 3]) { const g = G.taoDich(x ? 'giacDao' : 'giacGuom', x, 0, null); g.skill = .35; } },
         kiem: (G) => conDich(G) === 0 },
     ],
     het: 'Tay đã quen đao. Mai tập với cả ngũ.',
@@ -85,5 +95,63 @@ export const BAI = [
       if (D.dot === 3 && t > 112) { D.dot = 4; lenThuyen(-3, ['doiTruong', 'giacDao', 'giacGuom', 'giacDao'], 'Đội trưởng'); G.noi('Đội trưởng cầm chuỳ lên bờ. Hạ được hắn, cả bọn sẽ run.'); }
     },
     het: 'Nước lên ngập bãi, thuyền giặc không vào được nữa. Bến còn trong tay ta.',
+  },
+  {
+    ten: 'Bài 4 · Mũi xuyên', mo: 'Hai hàng giáp nhau. Chờ khe hở, dẫn ngũ thành mũi dùi xuyên trận, phá cận vệ rồi đấu tướng hoặc chém đổ cờ tiết chế.',
+    khe: true, yaw: Math.PI / 2,
+    dung(G) {
+      G.nuoc(-1.1); G.taoPhong(9, 8); G.phong.huong = -Math.PI / 2; G.taoNguTa(10.6, 8); G.khe = 0; G.kheT = 0; G.thoiGian = 0;
+      const cq = (vk, n) => Array(n).fill('cq:' + vk);
+      const hangTa = G.nguTa({ ten: 'Hàng ta', x: 3, z: 8, huong: -Math.PI / 2, doiHinh: 'hangKhien', loai: [...cq('khienDao', 5), ...cq('mac', 3)] });
+      hangTa.dich.set(-.6, 0, 8); hangTa.tocTien = .45;
+      const hangGiac = G.nguDich({ ten: 'Hàng giặc', lenh: 'giu', x: -1.8, z: 8, huong: Math.PI / 2, doiHinh: 'hangKhien' });
+      ['hanKhien', 'hanKhien', 'giacDao', 'hanKhien', 'doiTruong', 'giacGuom', 'giacDao', 'giacGuom'].forEach((l, i) => G.taoDich(l, -2.2 - Math.floor(i / 4), 6.2 + (i % 4) * 1.2, hangGiac, i === 0));
+      const canVe = G.nguDich({ ten: 'Cận vệ', lenh: 'giu', x: -9, z: 8, huong: Math.PI / 2, doiHinh: 'vong', co: false });
+      for (let i = 0; i < 4; i++) G.taoDich('canVe', -9 + Math.sin(i * 1.57) * 2, 8 + Math.cos(i * 1.57) * 2, canVe);
+      const banDoanh = G.nguDich({ ten: 'Bản doanh', lenh: 'giu', x: -9, z: 8, huong: Math.PI / 2, doiHinh: 'hangBan', co: false });
+      G.taoDich('tuongGiac', -9, 8, banDoanh);
+      G.coChe(-11.4, 8);
+      B4 = { G, hangTa, hangGiac, canVe, kyRa: false };
+    },
+    buoc: [
+      { loi: 'Hai hàng đang giáp nhau. Ngũ của cậu là <b>mũi dùi</b>: đứng sau hàng ta, <b>chờ khe hở</b> (thanh trên đầu màn hình). Khe mở nhanh hơn khi hàng ta đè được giặc, khi kỵ ta đánh sườn, và nhất là khi cậu chen vào <b>hạ đội trưởng giặc</b> (cầm chuỳ, đứng hàng sau).',
+        vao(G) { G.kheT = 0; B4.hangGiac.doiHinh = 'hangKhien'; },
+        kiem: (G) => G.khe >= 100, tienDo: (G) => `khe ${Math.min(100, G.khe | 0)}%` },
+      { loi: 'KHE MỞ! Mở vòng lệnh chọn <b>Mũi giáo</b> (<kbd>3</kbd>), quay mặt về <b>cờ đen</b> của tướng giặc rồi <b>Xông</b> (<kbd>C</kbd>). Chạy cùng ngũ, ai rời mũi sẽ bị bỏ lại. Khe chỉ mở ít giây!',
+        vao(G) { G.kheT = 18; B4.hangGiac.doiHinh = 'tan'; doiSk(B4.hangGiac, -15); G.toanCanh(tam(B4.hangGiac), 'KHE MỞ!', 'Phạm Ngũ Lão: "Hàng giặc thưa rồi. Mũi giáo, xông thẳng vào cờ!"'); },
+        kiem: (G) => !!G.dem.tuongRa || G.coDo || QUAN_GAN(G, 5), xong(G) { G.kheT = 0; }, tienDo: (G) => G.kheT > 0 ? `còn ${Math.ceil(G.kheT)} s` : '' },
+      { loi: 'Cận vệ vây quanh tướng. Phá vòng cận vệ, hoặc vòng ra sau <b>chém cờ tiết chế</b> (cột cờ đen; ném đá <kbd>F</kbd> cũng trúng).',
+        kiem: (G) => songTv(B4.canVe).length === 0 || G.coDo || !!G.dem.tuongRa, tienDo: () => `cận vệ còn ${songTv(B4.canVe).length}` },
+      { loi: 'Đến lúc rồi. Đứng sát tướng bấm <kbd>E</kbd> để <b>thách đấu tay đôi</b> (hai quân lùi thành vòng, không ai chen vào), hoặc <b>chém đổ cờ tiết chế</b>.',
+        kiem: (G) => !!G.dem.tuongRa || G.coDo,
+        xong(G) {
+          const t = G.dich().find((u) => u.tuong);
+          if (G.dem.tuongRa) G.toanCanh(t ? t.root.position : tam(B4.hangGiac), 'TƯỚNG GIẶC BỊ HẠ!', G.dem.dauTuong ? 'Mực: "Đấu tướng giữa trận, thắng trước mặt hai quân. Cái này phải chép thật to."' : 'Phạm Ngũ Lão: "Tướng ngã thì cả cánh như rắn mất đầu."');
+          else G.toanCanh(G.phong.root.position, 'CỜ TIẾT CHẾ ĐỔ!', 'Phạm Ngũ Lão: "Không thấy cờ, quân giặc không biết nghe ai nữa."');
+          G.dem.t4 = 0;
+        } },
+      { loi: 'Giặc vỡ trận! Để chúng chạy, đừng đuổi xuống bãi bùn. Gom ngũ lại (<kbd>Z</kbd>).',
+        kiem: (G, dt) => (G.dem.t4 += dt) > 5 },
+    ],
+    capNhat(G, dt) {
+      G.thoiGian += dt;
+      const { hangTa, hangGiac } = B4;
+      if (G.thoiGian > 4 && hangTa.lenh === 'giu') hangTa.lenh = 'tien';
+      if (G.kheT <= 0 && G.buoc === 0) {
+        const giap = songTv(hangTa).some((u) => songTv(hangGiac).some((v) => kc(u, v) < 2.6));
+        G.khe += dt * ((giap ? 1.5 : 0) + (hangTa.sk > hangGiac.sk + 10 ? .8 : 0));
+        if (!B4.kyRa && G.thoiGian > 28) {
+          B4.kyRa = true; const k = G.nguTa({ ten: 'Kỵ ta', x: -3, z: 14.5, huong: Math.PI, loai: ['kyTa', 'kyTa'], co: false }); k.kyMuc = hangGiac;
+          G.noi('Kỵ ta phi ra đánh sườn hàng giặc! Hàng giặc phải xoay sang đỡ.');
+        }
+        if (G.phong.root.position.x < -3.8 && !G.dem.traiLenh) { G.dem.traiLenh = 1; G.noi('Phạm Ngũ Lão: "Chưa có khe mà xông là nộp mạng!" (sổ công ghi: trái lệnh)'); }
+      }
+      if (G.kheT > 0 && G.buoc === 1) {
+        G.kheT -= dt;
+        if (G.kheT <= 0) { G.khe = 35; G.noi('Khe khép lại! Mở <b>Vòng tròn</b> (<kbd>5</kbd>) rồi <b>Rút</b> (<kbd>V</kbd>) về sau hàng ta, chờ khe lần nữa.'); G.veBuoc(0); }
+      }
+      if (hangTa.chay) G.thua('Hàng ta vỡ trước khi mũi xuyên kịp đánh.');
+    },
+    het: 'Mũi xuyên thành. Nhớ ba điều: chờ khe, xé thẳng, đừng để ai rơi lại sau mũi.',
   },
 ];

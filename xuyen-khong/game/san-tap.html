@@ -21,6 +21,15 @@ button:hover{background:#7a4527}
 #vkNow{font-size:11.5px;color:#e2d3ad;margin-top:4px}
 #hudNgu{position:absolute;left:10px;top:122px;width:230px}
 #tvNgu{display:flex;gap:4px;margin:4px 0}#tvNgu i{width:14px;height:14px;border-radius:50%;background:#5ec4a0;border:2px solid #221c19}#tvNgu i.p{background:#f0d070}#tvNgu i.d{background:#b23a2c}#tvNgu i.nga{opacity:.25}
+#bKhe{background:#c9a13a}#bKhe.mo{background:#ffd060;box-shadow:0 0 8px #ffd060}
+#hudKhe{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:min(260px,52vw);font-size:11.5px;text-align:center}
+#hudKhe .dong span{width:86px}
+#vongDau{position:absolute;left:50%;top:118px;transform:translateX(-50%);color:#ffd060;font-weight:800;letter-spacing:.08em;text-shadow:0 2px 0 #221c19}
+#toanCanh{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity .25s;background:linear-gradient(#0000 55%,#221c19aa)}
+#toanCanh.hien{opacity:1;pointer-events:auto}
+body.tc #chuNoi,body.tc #noi,body.tc #loiBox{opacity:0;transition:opacity .2s}
+#tcChu{font:900 clamp(30px,7vw,64px) system-ui;color:#efe6cf;text-shadow:0 3px 0 #7a4527,0 0 18px #221c19;letter-spacing:.04em;border-top:3px solid #c9a13a;border-bottom:3px solid #c9a13a;padding:4px 24px;background:#3a241799}
+#tcCau{max-width:min(560px,90vw);text-align:center;font-size:15px;color:#e2d3ad;text-shadow:0 1px 0 #221c19}
 #bSk{background:#5ec4a0}#bSkD{background:#d0523a}#bBen{background:#d0523a}
 #lenhNow{font-size:12px;color:#bff0d8}
 #hudDich{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(320px,60vw);text-align:center;font-size:11.5px}
@@ -89,9 +98,12 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
   <div id="hudDich" class="khung" style="display:none"><div id="skDTen" style="color:#e0a090"></div><div class="dong"><span>Sĩ khí giặc</span><div class="thanh"><i id="bSkD"></i></div></div></div>
   <div id="hudBen" class="khung" style="display:none"><div class="dong"><span>Mất bến</span><div class="thanh"><i id="bBen"></i></div></div></div>
   <div id="hudNuoc" class="khung"><div>Nước</div><div id="cot"><div id="nuocMuc"></div><div id="reu" title="vạch rêu: nước lớn"></div></div></div>
+  <div id="hudKhe" class="khung" style="display:none"><div class="dong"><span id="kheTxt">Khe hở</span><div class="thanh"><i id="bKhe" style="width:0"></i></div></div></div>
+  <div id="vongDau" style="display:none">⚔ ĐẤU TƯỚNG ⚔</div>
   <div id="noi"></div>
   <div id="loiBox" class="khung"><div class="ai"><span>Phạm Ngũ Lão · <span id="buoc"></span></span><span id="tienDo"></span></div><div id="loi"></div></div>
 </div>
+<div id="toanCanh"><div id="tcChu"></div><div id="tcCau"></div></div>
 <div id="banh">
   <div class="vong">
     <div class="tam">Vòng lệnh<br><small style="color:#c8b183;font-weight:400">thời gian chậm lại</small></div>
@@ -124,7 +136,7 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
     <div><kbd>L</kbd> giữ đỡ · bấm đúng lúc: gạt</div>
     <div><kbd>Space</kbd> né · <kbd>Q</kbd> đổi vũ khí</div>
     <div><kbd>F</kbd> ném đá · <kbd>H</kbd> hô Sát Thát</div>
-    <div><kbd>E</kbd> nhặt cờ · giữ <kbd>O</kbd> vòng lệnh</div>
+    <div><kbd>E</kbd> nhặt cờ / thách đấu tướng · giữ <kbd>O</kbd> vòng lệnh</div>
     <div><kbd>Z</kbd> theo · <kbd>X</kbd> giữ · <kbd>C</kbd> xông · <kbd>V</kbd> rút</div>
     <div><kbd>1</kbd>–<kbd>6</kbd> đội hình</div>
   </div>
