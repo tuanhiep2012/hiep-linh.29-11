@@ -18,10 +18,7 @@ export default {
   ket: { thang: 'GIỮ ĐƯỢC QUÁN!', thua: 'QUÁN BỊ ĐẬP…' },
   thoai: {
     ten: { dich: 'Ba Sẹo', lanh: 'Anh Lành' },   // anh Lành nói ở trụ sở xã (giọng, không đứng trong trận)
-    truoc: [
-      ['dich', 'Bà già! Bảo bao lần rồi, đừng có nói linh tinh về công ty!', 'đạp đổ chõng tre'],
-      ['basau', 'Tao bán chè chứ tao nói gì!'],
-    ],
+    // thoại trước trận: ở cắt cảnh src/canh/truoc-*.js (điểm trên bản đồ mở cảnh, cảnh xong vào trận)
     sau: {
       thang: [
         { neu: { qm: 60 }, ds: [

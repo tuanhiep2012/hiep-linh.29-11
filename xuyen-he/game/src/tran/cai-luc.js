@@ -20,11 +20,7 @@ export default {
   ket: { thang: 'HẠ CAI LỰC!', thua: 'GỤC TRƯỚC LỀU…' },
   thoai: {
     ten: { dich: 'Ba Sẹo', cailuc: 'Cai Lực' },
-    truoc: [
-      ['dich', 'Lại là bọn mày!'],
-      { neu: { co: 'ba_seo_bi_goi' }, ds: [['dich', 'Bọn mày làm tao phải lên xã ngồi cả buổi! Hôm nay tao trả!']] },
-      ['khai', 'Đếm đi.'],
-    ],
+    // thoại trước trận: ở cắt cảnh src/canh/truoc-*.js (điểm trên bản đồ mở cảnh, cảnh xong vào trận)
     sau: {
       thang: [
         ['cailuc', 'Bỏ tao ra, thằng trâu!', 'bị Hùng ghì xuống đất'],

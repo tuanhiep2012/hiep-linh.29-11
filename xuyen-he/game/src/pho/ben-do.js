@@ -59,7 +59,7 @@ export default {
     } },
     { id: 'ba-sau', ten: 'Quán nước chè Bà Sáu', o: 'quán chè đầu đình', x: -5.6, z: -1.3, mo: 'canh=ba-sau' },
     { id: 'hung-cay', ten: 'Thằng kéo cày bằng vai', o: 'ruộng bùn phía nam đường', x: -6.4, z: 16.4, mo: 'canh=hung-cay' },
-    { id: 'chuong-trau', ten: 'Lấy trâu về cho Hùng', o: 'chuồng tạm sau bãi bồi', x: 19.6, z: 31.6, mo: 'tran=chuong-trau' },
+    { id: 'chuong-trau', ten: 'Lấy trâu về cho Hùng', o: 'chuồng tạm sau bãi bồi', x: 19.6, z: 31.6, mo: 'canh=truoc-chuong-trau' },
     { id: 'lua-vit', ten: 'Gã đội nón rách ở ruộng gặt', o: 'Đại ở bờ ruộng gặt', x: -13.4, z: 8.6, viec: {
       ten: 'Lùa vịt cho Đại',
       truoc: [
@@ -91,10 +91,10 @@ export default {
       ],
       goi: 'Đại "Lưu Ban" nhập đoàn',
     } },
-    { id: 'giu-quan', ten: 'Tiếng đổ vỡ ở quán chè', o: 'quán chè Bà Sáu (tối)', x: -5.6, z: -1.3, mo: 'tran=giu-quan' },
-    { id: 'bai-boi', ten: 'Trai làng bên vây nhà anh Lợi', o: 'đầu bãi bồi', x: 11.2, z: 8.6, mo: 'tran=bai-boi' },
-    { id: 'do-ngang', ten: 'Học chiêu Đò Ngang với Tèo', o: 'bãi bồi', x: 14.2, z: 12.4, mo: 'tran=do-ngang', neuCo: 'hoc_do_ngang' },
-    { id: 'nho-teo', ten: 'Nhờ Tèo dạy cú quét', o: 'Tèo ở bãi bồi', x: 14.2, z: 14.4, mo: 'tran=do-ngang', phu: 1, truoc: 'bai-boi', khongCo: 'hoc_do_ngang' },   // lỡ không xin học sau trận bãi bồi: vẫn học được
+    { id: 'giu-quan', ten: 'Tiếng đổ vỡ ở quán chè', o: 'quán chè Bà Sáu (tối)', x: -5.6, z: -1.3, mo: 'canh=truoc-giu-quan' },
+    { id: 'bai-boi', ten: 'Trai làng bên vây nhà anh Lợi', o: 'đầu bãi bồi', x: 11.2, z: 8.6, mo: 'canh=truoc-bai-boi' },
+    { id: 'do-ngang', ten: 'Học chiêu Đò Ngang với Tèo', o: 'bãi bồi', x: 14.2, z: 12.4, mo: 'canh=truoc-do-ngang', neuCo: 'hoc_do_ngang' },
+    { id: 'nho-teo', ten: 'Nhờ Tèo dạy cú quét', o: 'Tèo ở bãi bồi', x: 14.2, z: 14.4, mo: 'canh=truoc-do-ngang', phu: 1, truoc: 'bai-boi', khongCo: 'hoc_do_ngang' },   // lỡ không xin học sau trận bãi bồi: vẫn học được
     // nhiệm vụ phụ (phu) – "Cụ Đồ say nắng": cõng cụ từ bờ ruộng về trạm y tế xã (đi chậm, chạy thì cụ lả)
     { id: 'cu-do', ten: 'Cụ Đồ say nắng', o: 'bờ ruộng phía nam đường', x: -6.4, z: 7.4, mo: 'canh=cu-do-nang', phu: 1, truoc: 'ba-sau' },
     { id: 'cu-do-tram', ten: 'Cõng Cụ Đồ về trạm y tế xã', o: 'trạm y tế xã (phía bắc đường)', x: 11.4, z: -5.2, mo: 'canh=cu-do-tram', phu: 1, truoc: 'cu-do', cong: { ai: 'cudo', dung: 'Cụ lả đi – dừng lại cho cụ uống nước từng ngụm…' } },
@@ -116,7 +116,7 @@ export default {
     } },
     { id: 'ba-sau-chung', ten: 'Bà Sáu làm chứng', o: 'quán chè Bà Sáu', x: -4.4, z: -1.2, mo: 'canh=dot-rom-chung', phu: 1, truoc: 'hoi-nha', qm: 60 },
     { id: 'ong-bay', ten: 'Tiệm sửa xe ông Bảy', o: 'tiệm sửa xe cuối xóm', x: -23.6, z: -2.4, mo: 'canh=ong-bay' },
-    { id: 'cai-luc', ten: 'Lều công ty – Cai Lực', o: 'lều công ty giữa bãi bồi', x: 19.8, z: 21.2, mo: 'tran=cai-luc' },
+    { id: 'cai-luc', ten: 'Lều công ty – Cai Lực', o: 'lều công ty giữa bãi bồi', x: 19.8, z: 21.2, mo: 'canh=truoc-cai-luc' },
     { id: 'bo-song', ten: 'Cột mốc bờ sông', o: 'cột mốc BẾN ĐÒ', x: 23.4, z: 1.0, mo: 'canh=bo-song' },
     { id: 'cam-trai', ten: 'Đốt lửa trại bờ sông', o: 'bãi bồi sát sông', x: 22.4, z: 12.2, mo: 'canh=cam-trai' },
     { id: 'cuoc-goi', ten: 'Một cuộc gọi', o: '', x: 22.4, z: 12.2, mo: 'canh=cuoc-goi', tudong: true },

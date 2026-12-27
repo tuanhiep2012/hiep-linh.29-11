@@ -17,15 +17,7 @@ export default {
   ],
   ket: { thang: 'GIỮ ĐƯỢC BÃI BỒI!', thua: 'GỤC Ở BÃI BỒI…' },
   thoai: {
-    truoc: [
-      ['teo', 'Ký đi chú. Ký là xong. Công ty trả giá cao.'],
-      ['loi', 'Giá cao bằng một phần ba giá chợ mà cao à!'],
-      ['phong', 'Thôi đi. Chú ấy đã bảo không ký.'],
-      ['teo', 'Người ngoài làng thì biến. Việc này có công ty trả công.', 'quay lại'],
-      ['phong', 'Trả công để đi bắt nạt bà con chính làng bên cạnh à?'],
-      ['teo', 'Nói nhiều. Xuống bãi bồi!', 'hét'],
-      ['dai', 'Bãi bồi xa không? Tao lười đi bộ.', 'ngáp'],
-    ],
+    // thoại trước trận: ở cắt cảnh src/canh/truoc-*.js (điểm trên bản đồ mở cảnh, cảnh xong vào trận)
     sau: {
       thang: [
         ['teo', '…Công ty hứa trả lương. Ba tháng chưa thấy đồng nào. Tao cũng biết là bị lừa.', 'lau máu mũi'],

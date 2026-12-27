@@ -37,6 +37,7 @@ export const POSE = {
   dat: { a0: [-1.0, 0, .15], a1: [-1.0, 0, -.15], a0l: -.5, a1l: -.5, l0: 0, l1: 0, l0k: 0, l1k: 0, bx: .2, keepArms: 1 },
   chup: { a0: [-1.3, 0, .35], a1: [-1.3, 0, -.35], a0l: -1.6, a1l: -1.6, l0: 0, l1: 0, l0k: 0, l1k: 0, bx: 0 },   // giơ máy ảnh trước mặt
   cay: { a0: [-1.45, 0, -.15], a1: [-1.25, 0, .25], a0l: -.35, a1l: -.6, l0: -.4, l1: -.15, l0k: .7, l1k: .35, bx: .95, py: -.22 },   // cúi gặt / cấy lúa
+  thu: { a0: [-1.25, 0, -.3], a1: [-1.1, 0, .3], a0l: -1.95, a1l: -1.8, l0: -.25, l1: .2, l0k: .35, l1k: .25, bx: .1, py: -.06, keepArms: 1 },   // thủ thế trước khi đánh (cảnh trước trận)
   dap: { a0: [-1.15, 0, -.2], a1: [-1.15, 0, .2], a0l: -.35, a1l: -.35, l0: -1.35, l1: -.2, l0k: 1.6, l1k: .2, bx: .32, kick: 1 },
 };
 export class Actor {
@@ -91,6 +92,7 @@ export async function playScene(data, { auto = false } = {}) {
   const chars = await loadChars(), byId = Object.fromEntries(chars.map((c) => [c.id, c])), byName = Object.fromEntries(chars.map((c) => [c.n, c.id]));
   // nhân vật phụ chỉ có trong cảnh này (data.phu: { id: { n, look? } }) – người không có look chỉ là giọng (TV, người ngoài khung)
   for (const [id, p] of Object.entries(data.phu || {})) { byId[id] = { id, n: p.n, look: p.look }; byName[p.n] = id; }
+  if (data.bo === 'san_tran') data.o = { ...data.o, T: (await import(`../tran/${data.tran}.js`)).default };   // cảnh trước trận: sân = sân trận
   const set = BO[data.bo](scene, data.o || {});   // data.o: tuỳ chọn bộ cảnh (vd. { pho: true, giaiToa: true })
   scene.fog = new THREE.Fog('#ccc', 10, 60); scene.background = new THREE.Color('#ccc');
   const actors = {}, xe = {}, tw = [], smokes = [];
@@ -199,7 +201,8 @@ export async function playScene(data, { auto = false } = {}) {
     if (s.startsWith('- ')) { if (!chon) throw new Error(`dòng ${i + 1}: "- " ngoài ▸ Chọn`); const o = hieuChon(s.slice(2)); chon.chon.push(o); steps = o.steps; return; }
     if (s.startsWith('>')) {
       const m = s.match(/^>\s*\*\*(.+?)\*\*\s*(?:\*\((.*?)\)\*)?\s*:?\s*(.*)$/); if (!m) throw new Error(`dòng ${i + 1}: thoại sai dạng`);
-      const name = m[1].replace(/:$/, '').trim(), id = byName[name] || name; steps.push({ talk: { id, name, cu: m[2], line: m[3].trim() }, line: i + 1 }); return;
+      const name = m[1].replace(/:$/, '').trim(), id = byName[name] || name; const giua = [], line = m[3].replace(/\s*\*\(([^)]*)\)\*\s*/g, (_, x) => { giua.push(x); return ' '; }).trim();   // lời dựng cảnh giữa câu *(…)* → lên dòng chú thích cạnh tên
+      steps.push({ talk: { id, name, cu: [m[2], ...giua].filter(Boolean).join(' · ') || undefined, line }, line: i + 1 }); return;
     }
     if (s.startsWith('@')) { let p = s.slice(1).trim(), par = false; if (p.endsWith('&')) { par = true; p = p.slice(0, -1).trim(); } const [c, ...a] = p.match(/"[^"]*"|\S+/g).map((x) => x.replace(/^"|"$/g, '')); if (!LENH[c]) throw new Error(`dòng ${i + 1}: không có lệnh @${c}`); steps.push({ c, a, par, line: i + 1 }); return; }
     throw new Error(`dòng ${i + 1}: không hiểu "${s.slice(0, 30)}"`);

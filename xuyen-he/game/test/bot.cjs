@@ -12,6 +12,8 @@ async function runBot({ tran = '', out = null, verbose = false } = {}) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader'] });
   const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
   if (process.env.CO) await pg.addInitScript((co) => { if (!sessionStorage.__co) { sessionStorage.__co = 1; localStorage.setItem('xh_luu', JSON.stringify({ co: Object.fromEntries(co.split(',').map((c) => [c, 1])), qm: 0, tt: {} })); } }, process.env.CO);   // CO=cờ1,cờ2: chạy trận với các cờ đã có
+  if (process.env.SUB) await pg.addInitScript(() => { addEventListener('DOMContentLoaded', () => { const s = document.getElementById('sub'); if (s) new MutationObserver(() => console.log('SUB ' + s.textContent)).observe(s, { childList: true, subtree: true, characterData: true }); }); });   // SUB=1: in câu nói trong trận
+  if (process.env.SUB) pg.on('console', (m) => m.text().startsWith('SUB ') && console.error(m.text()));
   pg.on('pageerror', (e) => errs.push(e.stack.split('\n').slice(0, 3).join(' | '))); pg.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   await pg.goto(`http://localhost:${port}/index.html${tran ? '?tran=' + tran : ''}${process.env.GIO ? '&gio=' + process.env.GIO : ''}`); await pg.waitForTimeout(800);
   if (process.env.THAT) { await pg.evaluate(() => { const L = JSON.parse(localStorage.getItem('xh_luu') || '{}'); L.tui = { banh_mi: 1, bang_gac: 1 }; localStorage.setItem('xh_luu', JSON.stringify(L)); }); await pg.reload(); await pg.waitForTimeout(800); }   // túi đồ bình thường

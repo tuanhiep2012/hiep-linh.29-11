@@ -5,6 +5,7 @@ import { nutVePho, tui, dungDo, docLuu, coChieu, ghiLuu as ghiLuu2, tuPho } from
 import { dialogUI, choiceUI, ghiLuu as ghiChon } from './canh/play.js';
 import * as THREE from 'three';
 import { HEROES, TIERS, MOVES, linhLook, danLook } from './data.js';
+import { NOI, DICH, DUA } from './thoai-tran.js';
 import { TRAN, MAC_DINH } from './tran/index.js';
 import { Fighter, angDiff } from './fighter.js';
 import { combatAPI } from './combat.js';
@@ -58,10 +59,31 @@ G.sfx = sfx;
 
 /* ---------- lời thoại trong trận: tối đa 1 câu / 6 giây ---------- */
 let sayT = -99;
+// câu theo tình huống ở src/thoai-tran.js (đoàn: NOI[khoá], địch: DICH[bậc] / DICH[khoá]); bốc ngẫu nhiên, không lặp câu vừa nói; thiếu thì HEROES.lines
+const vuaNoi = {};
+const boc = (ds, id) => { if (!ds?.length) return null; let i = Math.floor(Math.random() * ds.length); if (ds.length > 1 && i === vuaNoi[id]) i = (i + 1) % ds.length; vuaNoi[id] = i; return ds[i]; };
 G.say = (f, key, cd = 6) => {
-  const line = HEROES[f.key]?.lines[key]; if (!line) return;
-  if (cd && G.time - sayT < Math.max(6, cd)) return; sayT = G.time; ui.sub(f.name, line);
+  if (!f || (G.time < duaKhoa && key !== 'thang')) return;   // đang đùa (DUA): không chen câu khác
+  const dich = f.side === 'dich' ? DICH[f.tier] || DICH[f.key] : null, nguon = dich || NOI[f.key];
+  const line = boc(nguon?.[key], (f.tier || f.key) + key) || (dich || f.tier ? null : HEROES[f.key]?.lines?.[key]); if (!line) return;
+  if (cd && G.time - sayT < Math.max(5, cd)) return; sayT = G.time; ui.sub(f.name, line);
 };
+const songTa = () => [G.phong, ...G.mates].filter((f) => f && f.hp > 0 && !f.guc);
+const motBan = (truPhong) => { const l = songTa().filter((f) => !truPhong || f !== G.phong); return l[Math.floor(Math.random() * l.length)]; };
+// đùa giữa hội bạn (DUA) lúc ngớt địch: ≤ 2 địch còn đứng, hoặc Đại vừa được kéo dậy; mỗi cặp 1 lần / trận
+let duaT = 0, duaKhoa = 0; const duaXong = new Set();
+function duaTick() {
+  if (ended || G.state !== 'play' || G.time - sayT < 4 || G.time - duaT < 16) return;
+  const ta = new Set(songTa().map((f) => f.key)), conDich = G.fighters.filter((o) => o.side === 'dich' && o.hp > 0 && o.alive).length;
+  const dai = G.mates.find((m) => m.key === 'dai'), vuaDay = dai && G.time - (dai.dayT || -99) < 6;
+  const d = DUA.find((o, i) => !duaXong.has(i) && ta.has(o[0]) && ta.has(o[2]) && (o[5] ? ta.has(o[5][0]) : 1)
+    && (o[4] === 'dayDai' ? vuaDay : o[4] === 'cuoi' ? wave === T.dot.length - 1 && conDich <= 3 : conDich <= 2 && wave >= 0));
+  if (!d) return;
+  duaXong.add(DUA.indexOf(d)); duaT = G.time; sayT = G.time + 6; duaKhoa = G.time + (d[5] ? 7.6 : 5);
+  const ten = (k) => HEROES[k]?.n || k;
+  ui.sub(ten(d[0]), d[1]); setTimeout(() => ui.sub(ten(d[2]), d[3]), 2600); if (d[5]) setTimeout(() => ui.sub(ten(d[5][0]), d[5][1]), 5200);
+}
+G.duaTick = duaTick;
 let shakeA = 0; G.shake = (a) => { shakeA = Math.max(shakeA, a); };
 // bao xi măng trùm quăng: bay vòng cung 1,2 giây tới chỗ Phong đứng; trúng ai trong 1,15 m thì ngã
 const baos = [];
@@ -154,7 +176,7 @@ let wave = -1, waveT = 0, endT = 0, ended = false;
 let gioCon = 0, dotT = 0, hang = [], hangT = 0, ben = 0, giuM = [], gioEl = null;
 function thangTran() {
   if (T.lua && G.ket > 50) ghiChon({ co: [T.lua.co || 'ket_chay_nhieu'], qm: 0, tt: {} });
-  ended = true; $('boss')?.classList.add('hide'); ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer');
+  ended = true; $('boss')?.classList.add('hide'); ui.banner(T.ket.thang, '#ffcf4a'); for (const f of G.fighters) if (f.side === 'ta' && f.hp > 0) f.set('cheer'); setTimeout(() => G.say(motBan(G.mates.some((m) => m.hp > 0)), 'thang', 0), 900);
   for (const f of G.fighters) if (f.side === 'dich' && f.hp > 0) { f.hp = 0; f.set('down'); }
   setTimeout(async () => { const ls = [...(G.stats.hang === 'mat' ? T.thoai?.sau?.matHang || [] : []), ...(T.thoai?.sau?.thang || [])]; await tuHop(ls); await thoai(ls); finish(true); }, 1800);
 }
@@ -257,6 +279,11 @@ function spawnWave(i) {
     if (T.giatHang && i === 0 && k === 0) omThung(f);
   });
   $('tWave').textContent = w.line; ui.banner(w.line.toUpperCase(), '#ffcf4a');
+  // câu nói khi đợt vào: trùm ra sân → trùm nói, rồi một bạn đáp; đợt sau → một bạn nói "đợt mới"; đợt đầu → một tên lính hô
+  const trum = G.fighters.find((f) => f.side === 'dich' && f.trum && f.hp > 0 && !f.daNoiRa);
+  if (trum) { trum.daNoiRa = 1; setTimeout(() => G.say(trum, 'ra', 0), 700); setTimeout(() => G.say(motBan(), 'trum', 0), 3200); }
+  else if (i > 0) setTimeout(() => G.say(motBan(), 'dot', 0), 900);
+  else setTimeout(() => G.say(G.fighters.find((f) => f.side === 'dich' && f.hp > 0 && !f.doiThu), 'ra', 4), 2600);
 }
 G.themVien = (k, x, z) => { const m = hero(k, 'mate', x, z); m.vien = true; m.invul = 1; return m; };
 G.vong = (f, r) => { const m = new THREE.Mesh(new THREE.RingGeometry(r - .12, r, 40), new THREE.MeshBasicMaterial({ color: '#ffe08a', transparent: true, opacity: .4, side: THREE.DoubleSide, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .05; f.root.add(m); return m; };
@@ -453,7 +480,7 @@ function duo() {
   if (!m) { ui.pop(P, 'Ăn ý chưa đầy', 'chip'); return; }
   m.anyi = 0; G.stats.combos++; P.set('idle'); P.move = null;
   if (!m.free) { m.set('idle'); m.move = null; }
-  ui.cut(P, m, m.combo.n, `Phong + ${m.name} · ${m.combo.d}`); sfx('cut'); P.invul = m.invul = 1.2;
+  ui.cut(P, m, m.combo.n, `Phong + ${m.name} · ${m.combo.d}`); sfx('cut'); setTimeout(() => G.say(m, 'combo', 0), 300); P.invul = m.invul = 1.2;
   slowT = .6; slowDo = () => COMBO[m.combo.id](P, m, G, { aim });
 }
 
@@ -514,7 +541,7 @@ function chup() {
 function step(dt) {
   if (G.state === 'play' || G.state === 'end' || G.state === 'intro' || G.state === 'thoai') {
     G.time += dt;
-    if (G.state === 'play') playerTick(G.phong, dt);
+    if (G.state === 'play') { playerTick(G.phong, dt); duaTick(); }
     if (G.slowDich > 0) G.slowDich -= dt;
     if (T.thung && !/[?&]auto=1/.test(location.search)) thungTick(dt);
     if (G.gioT > 0 && (G.gioT -= dt) <= 0) for (const f of G.fighters) f.tocMul = 1;

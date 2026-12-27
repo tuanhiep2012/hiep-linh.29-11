@@ -20,10 +20,7 @@ export default {
   ket: { thang: 'XONG! ĐI GIAO HÀNG ĐI.', thua: 'GỤC TRONG HẺM…' },
   // thoại trước / sau trận (THOAI "Hàng của Quân"); để mất hàng thì Quân thêm 1 câu trước khi cảm ơn
   thoai: {
-    truoc: [
-      ['quan', 'Ê ê, hàng của khách! Trả em! Em đền không nổi đâu!'], ['dich', 'Đền không nổi thì về quê đi!'],
-      ['phong', 'Trả hàng cho nó đi.'], ['dich', 'Mày là ai?'], ['khai', 'Mày không cần biết. Mày chỉ cần biết là nằm xuống.'],
-    ],
+    // thoại trước trận: ở cắt cảnh src/canh/truoc-*.js (điểm trên bản đồ mở cảnh, cảnh xong vào trận)
     sau: {
       matHang: [['quan', 'Mất một thùng rồi… Thôi, còn người là còn giao được.', 'nhìn ra cuối hẻm']],
       thang: [

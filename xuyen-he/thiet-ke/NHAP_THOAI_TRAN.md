@@ -1,5 +1,7 @@
 # Nháp thoại trận – đợt 1 (Phố + Làng Bến Đò) · chờ duyệt
 
+> ✅ **Đợt 1 đã duyệt** và đã đưa vào game + `THOAI.md` (mục "Thoại trận – câu theo tình huống"). Đợt sau sẽ viết tiếp ở file này.
+
 > Bản nháp để người dùng duyệt **trước khi đưa vào game**. Duyệt xong mới chép sang `THOAI.md` và các file trận / cảnh.
 > Gồm 3 phần: **A.** câu nói trong trận của đoàn (theo tình huống) · **B.** câu của địch · **C.** đùa giữa hội bạn · **D.** cắt cảnh trước 7 trận.
 > Cách chơi ra sao: trong trận mỗi tình huống bốc ngẫu nhiên 1 câu (không lặp câu vừa nói), tối đa 1 câu / 5–6 giây, ai đang có mặt mới nói. Cắt cảnh trước trận là cảnh 3D riêng như cảnh truyện, xong thì chuyển vào trận.

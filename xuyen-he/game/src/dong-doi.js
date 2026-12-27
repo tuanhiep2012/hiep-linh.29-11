@@ -28,7 +28,7 @@ const tam = (list) => list.reduce((c, o) => (c.x += o.pos.x / list.length, c.z +
 export function keoDay(G, m, by) {
   m.hp = Math.round(m.maxhp * .3); m.guc = false; m.koed = false; m.cuuT = 0; m.cuuBy = null;
   m.set('getup'); m.invul = 1.5;
-  G.pop(m, 'ĐỨNG DẬY!', 'ay'); G.stats.cuuDay = (G.stats.cuuDay || 0) + 1;
+  G.pop(m, 'ĐỨNG DẬY!', 'ay'); G.stats.cuuDay = (G.stats.cuuDay || 0) + 1; m.dayT = G.time; m.daMau = 0; setTimeout(() => G.say?.(m, 'day', 0), 900);
   if (by && by !== m) by.anyi = Math.min(100, (by.anyi || 0) + 20);
 }
 

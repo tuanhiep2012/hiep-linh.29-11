@@ -78,14 +78,17 @@ export function combatAPI(G) {
       if (a.role === 'mate' && t.target === G.phong && (t.state === 'atk' || t.dist(G.phong) < 2.2) && G.time - (a.rescueT || -9) > 2) {
         a.rescueT = G.time; a.anyi = Math.min(100, a.anyi + 15); G.pop(a, '+ĂN Ý', 'ay'); G.say(a, 'cuu');
       }
-      if (t.role === 'player' && t.hp > 0 && t.hp < t.maxhp * .3) G.say(t, 'guc', 12);
+      if (t.role === 'player' && t.hp > 0 && t.hp < t.maxhp * .3) G.say(t, 'mau', 12);
+      if (t.role === 'mate' && t.hp > 0 && t.hp < t.maxhp * .3 && !t.daMau) { t.daMau = 1; G.say(t, 'mau', 8); }
+      if (t.side === 'dich' && t.trum && t.hp > 0 && t.hp < t.maxhp * .35 && !t.daMau) { t.daMau = 1; G.say(t, 'mau', 0); }
     },
 
     ko(a, t) {
       if (t.koed) return; t.koed = true;
       if (t.omHang) G.giuHang?.(t);
       if (t.side === 'dich') {
-        a.kos++; if (a.key === 'phong' || a.key === 'khai') G.say(a, 'ha', 7);
+        a.kos++; if (a.role === 'player' || a.role === 'mate') G.say(a, 'ha', 7);
+        if (Math.random() < .3) { const o = G.fighters.find((x) => x.side === 'dich' && x.hp > 0 && x !== t && x.dist(t) < 6); if (o) G.say(o, o.trum ? 'ra' : 'thayGuc', 9); }
         G.stats.kos[a.key || 'khac'] = (G.stats.kos[a.key || 'khac'] || 0) + 1;
       } else if (t.role === 'mate') { G.say(t, 'guc', 0); }
       else if (t.role === 'player') G.lose();

@@ -5,7 +5,7 @@ export default {
   ten: 'Cổng Bách Khoa',
   bo: 'cong_bk',
   nhac: 'pho',
-  sau: { mo: 'tran=ti-thi-khai', diem: 'ti-thi', ten: 'Sân bóng cuối hẻm', o: 'Giao hữu · Phong – Khải' },
+  sau: { mo: 'canh=truoc-ti-thi', diem: 'ti-thi', ten: 'Sân bóng cuối hẻm', o: 'Giao hữu · Phong – Khải' },
   phu: {
     sv1: { n: 'Anh khoá trên', look: SV('#c8141d', '#141218', 'side', { acc: ['glasses'] }) },
     sv2: { n: 'Tân sinh viên', look: SV('#f2ede0', '#2a1c14', 'long', { pants: '#5a4a3a' }) },

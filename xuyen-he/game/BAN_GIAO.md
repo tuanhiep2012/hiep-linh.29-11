@@ -57,6 +57,10 @@ Nhân vật phụ chỉ có trong 1 cảnh (sinh viên, gã áo đen, giọng TV
 
 Thêm lệnh mới: thêm 1 dòng vào `LENH` trong `play.js`. Thêm bộ cảnh: thêm 1 hàm vào `BO` trong `bo-canh.js`.
 
+**Cảnh trước trận** (`src/canh/truoc-*.js`): `bo: 'san_tran', tran: '<khoá trận>'` → play.js nạp dữ liệu trận, bộ cảnh `san_tran` dựng đúng sân trận bằng `buildWorld` (toạ độ cảnh = toạ độ trận, đội đứng ở `doi`, địch ở `cong`). `sau: { mo: 'tran=<khoá>' }` → xong cảnh vào thẳng trận, giữ `ve/diem/pho` để thắng xong quay về bản đồ. Điểm trên bản đồ mở cảnh (`mo: 'canh=truoc-…'`), không mở trận thẳng; thoại trước trận trong `thoai.truoc` của trận bỏ đi. Người phụ có hình lính/dân: `linh(tên, hạt, bậc)`, `dan(tên, i)`, `hero(khoá)` trong `src/canh/dung-tran.js`. Tư thế `@lam <ai> thu` = thủ thế.
+
+**Câu nói trong trận** (`src/thoai-tran.js`): `NOI[khoá]` (đồng đội), `DICH[bậc|khoá]` (địch) – mỗi tình huống một mảng câu, `G.say(f, tình huống)` bốc ngẫu nhiên không lặp câu vừa nói (thiếu thì dùng `HEROES.lines`). Tình huống: đoàn `ra dot trum ha cuu day guc mau combo thang`; địch `ra thayGuc mau haPhong`. `DUA` = cặp đùa lúc ngớt địch (≤ 1 địch, mỗi cặp 1 lần/trận; điều kiện `cuoi`, `dayDai`). Thử: `SUB=1 node test/bot.cjs <trận>` in mọi câu hiện ra.
+
 ## Viết quãng đường (không sửa mã)
 Chép `src/duong/duong-1.js`. Mốc `{ at, loai }` theo phần quãng (0–1): `noi` (trò chuyện, id trong `noi`), `vat` (pano, xe chậm lại 6 giây), `cau` (sông + cầu + biển), `thung_sam` (`va`: chỗ vá), `tram` (quán, việc vặt, tiếp tế xăng), `co` (dây cờ). Lựa chọn: dòng `? câu Phong | Tên: câu đáp | TT +1`. Câu thêm cho bản thử đánh `[thử]` (không hiện trong game).
 

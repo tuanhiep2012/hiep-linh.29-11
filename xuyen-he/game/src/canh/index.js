@@ -2,6 +2,13 @@
 export const CANH = {
   'nha-phong': () => import('./nha-phong.js'),   // 1.1 mở đầu game → 1.2 → trận tỉ thí
   'cong-bk': () => import('./cong-bk.js'),
+  'truoc-ti-thi': () => import('./truoc-ti-thi.js'),   // cảnh trước trận (bộ cảnh san_tran)
+  'truoc-cuu-quan': () => import('./truoc-cuu-quan.js'),   // cảnh trước trận (bộ cảnh san_tran)
+  'truoc-giu-quan': () => import('./truoc-giu-quan.js'),   // cảnh trước trận (bộ cảnh san_tran)
+  'truoc-chuong-trau': () => import('./truoc-chuong-trau.js'),   // cảnh trước trận (bộ cảnh san_tran)
+  'truoc-bai-boi': () => import('./truoc-bai-boi.js'),   // cảnh trước trận (bộ cảnh san_tran)
+  'truoc-do-ngang': () => import('./truoc-do-ngang.js'),   // cảnh trước trận (bộ cảnh san_tran)
+  'truoc-cai-luc': () => import('./truoc-cai-luc.js'),   // cảnh trước trận (bộ cảnh san_tran)
   'roi-pho': () => import('./roi-pho.js'),
   'tra-da': () => import('./tra-da.js'),
   'den-lang': () => import('./den-lang.js'),

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { buildProp } from '../render/props.js';
 import { trangTriLang } from './lang-que.js';
+import { buildWorld } from '../world.js';
 
 const M = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 const box = (w, h, d, m, x, y, z, p, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; p.add(o); return o; };
@@ -277,6 +278,11 @@ function dungLang(scene, o) {
 }
 
 export const BO = {
+  // cảnh trước trận: dựng đúng sân của trận (data.tran) bằng buildWorld – play.js nạp sẵn dữ liệu trận vào o.T. Toạ độ = toạ độ trong trận.
+  san_tran(scene, o) {
+    const w = buildWorld(scene, o.T); let hemi = null; w.root.traverse((c) => { if (c.isHemisphereLight) hemi = c; });
+    return { hemi, sun: w.sun };
+  },
   hem_pho(scene, o = {}) {   // o.pho: thêm chợ (x 12–30, z −2…8), hẻm sau chợ (z 8.5–11.5), sân bóng cuối hẻm (z 33–42) cho bản đồ đi bộ
     seed = 3; const nha = [];
     const mats = { win: new THREE.MeshStandardMaterial({ map: texWin(), roughness: .5 }), shutter: new THREE.MeshStandardMaterial({ map: texShutter(), roughness: .6 }), rail: M('#3a3a40', .5) };

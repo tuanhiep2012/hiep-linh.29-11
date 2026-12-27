@@ -24,7 +24,7 @@ export default {
     ...[1.4, 5.6].flatMap((z) => [14.4, 17.7, 21, 24.3, 27.6].filter((x) => z < 3 || x !== 21).map((x) => [x, z, 1.05])), [17, 11, .4], [24.5, 11, .4], [20.5, 11, .8], [26.5, 8.9, .6]],
   chanHop: [[-0.35, 5.33, 1.95, 5.47]],   // vật chắn chữ nhật: bảng tin đứng
   diem: [
-    { id: 'ti-thi', ten: 'Tỉ thí với Khải', o: 'sân bóng cuối hẻm', x: 0, z: 37, mo: 'tran=ti-thi-khai' },
+    { id: 'ti-thi', ten: 'Tỉ thí với Khải', o: 'sân bóng cuối hẻm', x: 0, z: 37, mo: 'canh=truoc-ti-thi' },
     { id: 'tra-da', ten: 'Quán trà đá cô Hạnh', o: 'đầu hẻm', x: 0.6, z: 1.7, mo: 'canh=tra-da' },
     { id: 'bang-tin', ten: 'Giúp cô Hạnh: bảng tin khu trọ', o: 'cô Hạnh ở quán', x: 0.9, z: -0.8, viec: {
       ten: 'Bóc tờ giải toả, dán thông báo khu trọ',
@@ -44,7 +44,7 @@ export default {
     // nhiệm vụ phụ (phu) – "Thuốc cho bà Chín": trạm y tế phường (bắc đường lớn) → dãy trọ cũ trong hẻm (tầng 4) → về trạm
     { id: 'thuoc-ba-chin', ten: 'Chị Nga ở trạm y tế phường', o: 'trạm y tế phường (bắc đường lớn)', x: -13.2, z: -10, mo: 'canh=chi-nga', phu: 1, truoc: 'tra-da' },
     { id: 'ba-chin', ten: 'Mang thuốc lên tầng 4 cho bà Chín', o: 'dãy trọ cũ trong hẻm', x: -1.5, z: 22, mo: 'canh=ba-chin', phu: 1, truoc: 'thuoc-ba-chin' },
-    { id: 'cuu-quan', ten: 'Tiếng hét trong hẻm sau chợ', o: 'hẻm sau chợ', x: 29.5, z: 9.9, mo: 'tran=cuu-quan' },
+    { id: 'cuu-quan', ten: 'Tiếng hét trong hẻm sau chợ', o: 'hẻm sau chợ', x: 29.5, z: 9.9, mo: 'canh=truoc-cuu-quan' },
     { id: 'roi-pho', ten: 'Lên xe rời phố', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'canh=roi-pho' },
     { id: 'duong-1', ten: 'Đường 1: Phố → Làng Bến Đò', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'duong=duong-1', tudong: 1, sang: 'ben-do' },
   ],
