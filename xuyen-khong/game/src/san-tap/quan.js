@@ -158,7 +158,8 @@ export function datTT(u, st) { u.st = st; u.stT = 0; }
 export function danh(u, nang = false) {
   if (u.st !== 'tudo' && u.st !== 'do') return false;
   if (u.P.ho === 'ban') return ban(u);
-  const cost = nang ? 22 : 10; if (u.the < cost * .5) return false;
+  const cost = u.mienThe ? 0 : (nang ? 22 : 10) * (u.theK || 1); if (u.the < cost * .5) return false;
+  u.mienThe = false;
   u.the -= cost; const P = u.P;
   u.atk = { nang, pha: nang ? P.nang : P.nhe, hit: false, dich: u.mucTieu };
   datTT(u, 'vung'); phat('lay-da', u); return true;
@@ -195,8 +196,8 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
   const mat = att ? truocMat(def, att) : true, sau = att ? !truocMat(def, att, -.35) : false;
   // đỡ / gạt (chỉ đòn thường, trước mặt)
   if (def.st === 'do' && mat && !nang) {
-    if (!ten && att && DONG_HO.t - def.doT0 < .2) {   // gạt
-      att.tru -= 38; def.khi = Math.min(100, def.khi + 12); def.the = Math.min(100, def.the + 10);
+    if (!ten && att && DONG_HO.t - def.doT0 < (def.gatCua || .2)) {   // gạt
+      att.tru -= 38; def.khi = Math.min(100, def.khi + 12 * (def.khiK || 1)); def.the = Math.min(def.theMax || 100, def.the + 10);
       phat('gat', { att, def }); if (att.tru <= 0) choang(att); else { datTT(att, 'trung'); att.stT = -.25; }
       return 'gat';
     }
@@ -216,8 +217,10 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
   if (att?.P.chanKy && def.ky) k *= 1.5;
   if (att?.satK !== undefined) k *= att.satK;
   if (def.la === 1) k *= .6;   // nhân vật chính chịu đòn tốt hơn (GDD §3)
+  const o = { k: 1, truK: 1, kieu, nang, ten };   // móc cho cấp / đồ (tien.js)
+  att?.satFn?.(att, def, o); def.giapFn?.(def, att, o); k *= o.k;
   const dmg = sat * k;
-  def.hp -= dmg; def.tru -= tru * (sau ? 1.4 : 1); def.sauHit = 0;
+  def.hp -= dmg; def.tru -= tru * o.truK * (sau ? 1.4 : 1); def.sauHit = 0;
   if (def.batTu) { def.hp = Math.max(def.hp, 1); def.tru = Math.max(def.tru, def.batTu === 2 ? 1 : -1); }
   if (def.ky && (nang || att?.P.chanKy) && Math.random() < (nang ? .8 : .25)) { xuongNgua(def); choang(def); phat('nga-ngua', def); }
   phat('trung', { att, def, dmg, nang, sau, ten });
@@ -228,7 +231,7 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
   return 'trung';
 }
 export function choang(u) { u.tru = 0; u.atk = null; datTT(u, 'cho'); phat('choang', u); }
-export function quatNga(u, att) { if (!songSot(u)) return; u.hp -= 12; u.atk = null; if (u.hp <= 0) return raKhoi(u, att); datTT(u, 'nga'); }
+export function quatNga(u, att) { if (!songSot(u)) return; u.hp -= 12; u.atk = null; if (u.hp <= 0) return raKhoi(u, att); if (u.chanVung) { datTT(u, 'trung'); return; } datTT(u, 'nga'); }
 export function raKhoi(u, att, bat = false) {
   if (u.ky) xuongNgua(u);
   u.hp = 0; u.atk = null; datTT(u, 'ra'); u.vong.visible = false; u.bar.visible = false;
@@ -255,7 +258,7 @@ const _p = new THREE.Vector3();
 export function capNhat(u, dt, t, cam) {
   u.stT += dt; u.iframe -= dt; u.napT -= dt; u.sauHit += dt; u.chamT += dt;
   if (u.st !== 'ra') {
-    u.the = Math.min(100, u.the + (u.st === 'do' ? 6 : u.dangDi > 1.3 ? 2 : 22) * dt);
+    u.the = Math.min(u.theMax || 100, u.the + (u.st === 'do' ? 6 : u.dangDi > 1.3 ? 2 : 22) * dt);
     if (u.sauHit > 1.5 && u.st !== 'cho') u.tru = Math.min(u.truMax, u.tru + 14 * dt);
   }
   // trạng thái

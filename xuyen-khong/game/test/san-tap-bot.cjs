@@ -11,7 +11,7 @@ const BOT = () => {
   window.__botStep = (dt) => {
     now += dt;
     const p = S.phong; if (!p || !S.dang) return;
-    for (const k of 'wasdl') P[k] = false;
+    for (const k of 'wasdlo') P[k] = false;
     const ds = S.QUAN.filter((u) => u.phe === 'dich' && u.st !== 'ra').sort((a, b) => d(a, p) - d(b, p));
     const bai = S.G.dem.__bai, bu = S.buoc;
     const th = ds.find((u) => u.st === 'vung' && !u.atk.hit && !u.atk.ban && d(u, p) < u.P.tam + 1.2);
@@ -22,23 +22,23 @@ const BOT = () => {
       const T = S.ta, c = (() => { let x = 0, z = 0, n = 0; for (const u of T.tv) if (u.st !== 'ra' && u.la !== 1) { x += u.root.position.x; z += u.root.position.z; n++; } return [x / n, z / n]; })();
       if (bu === 0) { if (T.lenh !== 'theo') B.add('z'); di(9, 5); }
       if (bu === 1) { if (T.lenh !== 'giu') B.add('x'); else di(-4, 7); }
-      if (bu === 2) { if (T.lenh !== 'theo') B.add('z'); if (T.doiHinh !== 'hangKhien') B.add('2'); if (!di(c[0], c[1] - 1.5, 3) === false) {} if (ds[0]) { const q = ds[0].root.position; nhin(q.x, q.z); } }
+      if (bu === 2) { if (T.lenh !== 'theo') B.add('z'); if (T.doiHinh !== 'hangKhien') (P.o = true, B.add('2')); if (!di(c[0], c[1] - 1.5, 3) === false) {} if (ds[0]) { const q = ds[0].root.position; nhin(q.x, q.z); } }
       if (bu === 3) { if (ds[0]) { const q = ds[0].root.position; nhin(q.x, q.z); if (T.lenh !== 'xong' || now - lenh0 > 2.5) { lenh0 = now; B.add('c'); } danh(ds[0]); } }
-      if (bu === 4) { const k = ds.find((u) => u.ky); if (k) { if (T.lenh !== 'theo') B.add('z'); if (T.doiHinh !== 'muiGiao') B.add('3'); const q = k.root.position; S.phong.huong = Math.atan2(q.x - p.root.position.x, q.z - p.root.position.z); di(c[0], c[1], 2.5); } else { if (T.doiHinh !== 'tudo') B.add('1'); if (ds[0]) { const q = ds[0].root.position; nhin(q.x, q.z); if (T.lenh !== 'xong') B.add('c'); danh(ds[0]); } } }
+      if (bu === 4) { const k = ds.find((u) => u.ky); if (k) { if (T.lenh !== 'theo') B.add('z'); if (T.doiHinh !== 'muiGiao') (P.o = true, B.add('3')); const q = k.root.position; S.phong.huong = Math.atan2(q.x - p.root.position.x, q.z - p.root.position.z); di(c[0], c[1], 2.5); } else { if (T.doiHinh !== 'tudo') (P.o = true, B.add('1')); if (ds[0]) { const q = ds[0].root.position; nhin(q.x, q.z); if (T.lenh !== 'xong') B.add('c'); danh(ds[0]); } } }
       if (bu === 5) { if (T.lenh !== 'rut') B.add('v'); else B.add('h'); }
       return;
     }
     if (bai === 3) {
       const T = S.ta, tg = ds.find((u) => u.tuong), q = tg ? tg.root.position : null;
       if (bu === 0) { if (T.lenh !== 'theo') B.add('z'); const v = ds.find((u) => d(u, p) < 2.2); if (v) danh(v); else di(5.5, 8, .8); }
-      if (bu === 1 && q) { if (T.doiHinh !== 'muiGiao') B.add('3'); nhin(q.x, q.z); if (T.lenh !== 'xong' || now - lenh0 > 2.5) { lenh0 = now; B.add('c'); } const v = ds.find((u) => d(u, p) < 1.6 && !u.tuong); if (v) danh(v); else di(q.x + 2, q.z, .5); }
+      if (bu === 1 && q) { if (T.doiHinh !== 'muiGiao') (P.o = true, B.add('3')); nhin(q.x, q.z); if (T.lenh !== 'xong' || now - lenh0 > 2.5) { lenh0 = now; B.add('c'); } const v = ds.find((u) => d(u, p) < 1.6 && !u.tuong); if (v) danh(v); else di(q.x + 2, q.z, .5); }
       if (bu === 2) { const v = ds.find((u) => !u.tuong && d(u, p) < 6) || tg; danh(v); }
       if (bu === 3 && tg) { if (!S.VONG.on && !S.G.dem.dauTuong && d(tg, p) < 3) B.add('e'); danh(tg); }
       return;
     }
     if (bai === 2) {
       const T = S.ta, cung = ds.some((u) => u.vk === 'cung'), kyb = ds.some((u) => u.ky);
-      const want = kyb ? 'muiGiao' : cung ? 'hangKhien' : 'tudo'; if (T.doiHinh !== want) B.add(want === 'muiGiao' ? '3' : want === 'hangKhien' ? '2' : '1');
+      const want = kyb ? 'muiGiao' : cung ? 'hangKhien' : 'tudo'; if (T.doiHinh !== want) (P.o = true, B.add(want === 'muiGiao' ? '3' : want === 'hangKhien' ? '2' : '1'));
       if (T.lenh !== 'giu') B.add('x');
       if (p.khi >= 40 && T.sk < 55) B.add('h');
       const gan = ds.filter((u) => Math.hypot(u.root.position.x, u.root.position.z - 1.2) < 7);

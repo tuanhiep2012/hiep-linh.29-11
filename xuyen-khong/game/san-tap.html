@@ -73,6 +73,28 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
 #ketqua{display:none}#ketqua .khung{max-width:520px;text-align:center;padding:18px}
 #kqTieuDe{font-size:30px;margin:0 0 8px;color:#d0a540}
 #kqSo{color:#c8b183;margin:10px 0;font-size:13px}
+#oNhanh{position:absolute;left:10px;top:236px;display:flex;gap:4px;pointer-events:auto}
+#oNhanh button{min-height:0;padding:3px 6px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;background:#2b211bdd}
+#oNhanh button b{color:#ffd060}#oNhanh button.het{opacity:.45}#oNhanh kbd{font-size:10px;padding:0 3px}
+@media (pointer:coarse){#oNhanh{top:206px}#oNhanh kbd{display:none}}
+.kqTien{margin-top:8px;color:#e2d3ad;line-height:1.5}
+#moTui small{color:#c8b183;font-weight:400}
+#tuiNen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000a;padding:10px;z-index:8}
+#tui{width:min(760px,96vw);max-height:92vh;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.tuiDau{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#3a2417}.tuiDau b{font-size:16px;color:#d0a540;flex:1}.tuiDau span{color:#ffd060}.tuiDau button{min-height:32px;padding:2px 10px}
+.tuiTab{display:flex;gap:4px;padding:6px 10px;overflow-x:auto;border-bottom:2px solid #5a3420}.tuiTab button{min-height:34px;padding:4px 10px;white-space:nowrap;font-size:13px}.tuiTab button.on{background:#b23a2c}
+.tuiTB{padding:6px 12px;background:#5e7f6933;color:#bff0d8;font-size:13px}
+.tuiThan{overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.the2{background:#221c19aa;border:1px solid #5a3420;border-radius:8px;padding:8px 10px}
+.dong2{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}.dong2>span:first-child{width:76px;color:#c8b183}.dong2 button{min-height:30px;padding:3px 10px}.dong2 button small{display:block;font-size:10.5px;color:#c8b183}
+.nho{color:#a89a80;font-size:12px}.nguy{background:#6b2a20}
+.thanh2{height:8px;background:#221c19;border-radius:4px;overflow:hidden;margin:6px 0 3px}.thanh2 i{display:block;height:100%;background:#d0a540}.thanh2.nho2{width:90px;margin:0}
+.mon{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#221c19aa;border-radius:6px;padding:7px 10px;flex-wrap:wrap}.mon em{color:#5ec4a0;font-style:normal;font-size:12px}
+.nut2{display:flex;gap:4px;flex-wrap:wrap}.nut2 button{min-height:30px;padding:3px 9px;font-size:12px}
+.ben{display:inline-block;width:70px;height:5px;background:#221c19;border-radius:3px;overflow:hidden;vertical-align:middle}.ben i{display:block;height:100%}
+.truyen p{margin:4px 0;font-size:13px;line-height:1.45;color:#efe6cf}.truyen p.nho{color:#7d705c}
+button:disabled{opacity:.45;cursor:default}
+select{background:#5a3420;color:#efe6cf;border:1px solid #7a4527;border-radius:6px;padding:4px}
 @media (prefers-reduced-motion:reduce){#noi.hien{animation:none;opacity:1}}
 </style>
 </head>
@@ -82,7 +104,8 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
 <div id="chuNoi"></div>
 <div id="hud" style="display:none">
   <div id="hudP" class="khung">
-    <div style="font-weight:700;color:#d0a540;font-size:12px" id="tenBai"></div>
+    <div style="font-weight:700;color:#d0a540;font-size:12px;display:flex;justify-content:space-between"><span id="tenBai"></span><span id="capNow"></span></div>
+    <div class="thanh" style="height:4px;margin:2px 0 4px"><i id="bKn" style="background:#d0a540"></i></div>
     <div class="dong"><span>Máu</span><div class="thanh"><i id="bMau"></i></div></div>
     <div class="dong"><span>Thể lực</span><div class="thanh"><i id="bThe"></i></div></div>
     <div class="dong"><span>Trụ</span><div class="thanh"><i id="bTru"></i></div></div>
@@ -95,6 +118,7 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
     <div id="tvNgu"></div>
     <div id="lenhNow"></div>
   </div>
+  <div id="oNhanh"></div>
   <div id="hudDich" class="khung" style="display:none"><div id="skDTen" style="color:#e0a090"></div><div class="dong"><span>Sĩ khí giặc</span><div class="thanh"><i id="bSkD"></i></div></div></div>
   <div id="hudBen" class="khung" style="display:none"><div class="dong"><span>Mất bến</span><div class="thanh"><i id="bBen"></i></div></div></div>
   <div id="hudNuoc" class="khung"><div>Nước</div><div id="cot"><div id="nuocMuc"></div><div id="reu" title="vạch rêu: nước lớn"></div></div></div>
@@ -130,6 +154,7 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
   <h1>Sân tập một ngũ</h1>
   <p>Bãi tập Vạn Kiếp, cuối năm 1284. Phạm Ngũ Lão cho Phong tập với lính đóng giặc trước khi giao ngũ ra trận. Bản thử cơ chế trận của <b>Bá Vương Xuyên Không</b>.</p>
   <div id="dsBai"></div>
+  <button id="moTui" class="the" style="min-height:0;align-items:center;flex-direction:row;gap:10px"></button>
   <div id="phim">
     <div><kbd>WASD</kbd> đi · <kbd>Shift</kbd> chạy · kéo chuột xoay máy</div>
     <div><kbd>J</kbd> đánh · <kbd>K</kbd> đánh mạnh</div>
@@ -138,11 +163,12 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
     <div><kbd>F</kbd> ném đá · <kbd>H</kbd> hô Sát Thát</div>
     <div><kbd>E</kbd> nhặt cờ / thách đấu tướng · giữ <kbd>O</kbd> vòng lệnh</div>
     <div><kbd>Z</kbd> theo · <kbd>X</kbd> giữ · <kbd>C</kbd> xông · <kbd>V</kbd> rút</div>
-    <div><kbd>1</kbd>–<kbd>6</kbd> đội hình</div>
+    <div><kbd>1</kbd>–<kbd>4</kbd> ô nhanh · mở vòng lệnh: <kbd>1</kbd>–<kbd>6</kbd> đội hình</div>
   </div>
 </div>
 <div id="ketqua"><div class="khung"><h2 id="kqTieuDe"></h2><div id="kqLoi"></div><div id="kqSo"></div>
-  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="kqLai">Tập lại</button><button id="kqTiep">Bài tiếp</button><button id="kqMenu">Chọn bài</button></div></div></div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="kqTui">Túi đồ</button><button id="kqLai">Tập lại</button><button id="kqTiep">Bài tiếp</button><button id="kqMenu">Chọn bài</button></div></div></div>
+<div id="tuiNen"><div id="tui" class="khung"></div></div>
 <script type="module" src="./src/san-tap/san-tap.js"></script>
 </body>
 </html>
