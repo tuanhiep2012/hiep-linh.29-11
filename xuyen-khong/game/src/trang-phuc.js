@@ -28,7 +28,7 @@ export const KIEU_NGUA = { tran: 'Ngựa Trần (thon, nâu đỏ)', nguyen: 'Ng
 export const CHAN = { dat: 'Chân đất', dep: 'Dép cói', ung: 'Ủng' };
 export const VK = {
   khong: 'Tay không', gay: 'Gậy tre', giao: 'Giáo', mac: 'Mác (tua, đuôi nheo)', kich: 'Kích', khienDao: 'Khiên + đao ngắn', chuy: 'Chuỳ', riu: 'Rìu',
-  guom: 'Gươm', cauLiem: 'Câu liêm', cung: 'Cung', no: 'Nỏ', daoDai: 'Đao dài', khienDai: 'Khiên dài + giáo (Hán)',
+  guom: 'Gươm', daoTamKhi: 'Đao cẩn tam khí', cauLiem: 'Câu liêm', cung: 'Cung', no: 'Nỏ', daoDai: 'Đao dài', khienDai: 'Khiên dài + giáo (Hán)',
 };
 // vũ khí cầm hai tay: tay trái đặt lên cán khi đứng thế cầm
 export const HAI_TAY = new Set(['giao', 'mac', 'kich', 'cauLiem', 'daoDai', 'no', 'gay']);
@@ -137,6 +137,67 @@ function dongCan(g, z0, z1) {   // đốc đồng ở chuôi + đai quấn chỗ
   add(cyl(.03, .03, .04, 6), mat(C['Vàng đất'], 'metal'), g, 0, 0, z1 - .05).rotation.x = Math.PI / 2;
 }
 function luoi(len, rong, m) { const g = new THREE.Group(); add(box(.012, rong, len), m, g, 0, 0, len / 2); add(new THREE.ConeGeometry(rong * .6, rong * 1.6, 4).rotateX(Math.PI / 2).scale(.25, 1, 1), m, g, 0, 0, len + rong * .7); return g; }
+/* Đao cẩn tam khí (Bảo vật quốc gia, Hoàng thành Thăng Long, thời Trần thế kỷ XIV): thân 64 cm một lưỡi, chuôi lõi 18,5 cm,
+   khảm vàng – bạc thành văn mây hình khánh, cánh sen. Lá chắn tay, chuôi, đốc là phục dựng. Gốc ở chỗ nắm, mũi +Z, sống +Y. */
+const DAO_MAT = {};
+function daoMat() {
+  if (DAO_MAT.thep) return DAO_MAT;
+  const P = (c, sp, sh, e = 0) => new THREE.MeshPhongMaterial({ color: c, specular: sp, shininess: sh, emissive: e, side: THREE.DoubleSide });
+  Object.assign(DAO_MAT, { thep: P(0xc9d3dc, 0xffffff, 90, 0x1a2026), mai: P(0xf4f8fb, 0xffffff, 140, 0x2a3036), song: P(0x9aa6b0, 0xdde6ee, 70, 0x10151a),
+    vang: P(0xf0c050, 0xfff0b0, 110, 0x4a3000), bac: P(0xf2f4f6, 0xffffff, 120, 0x303438), dong: P(0xc8744a, 0xffd0b0, 80, 0x301008),
+    day: P(0x3a2418, 0x221810, 8), go: P(0x5a3420, 0x332010, 12) });
+  return DAO_MAT;
+}
+function luoiLien(st, cot, m) {   // lưới liền: st[i] = mảng điểm mặt cắt, nối dải cột a→b thành mặt nhẵn
+  const pos = [], uv = [];
+  for (let i = 0; i < st.length - 1; i++) for (let j = 0; j < cot.length - 1; j++) {
+    const A = st[i][cot[j]], B = st[i][cot[j + 1]], Cc = st[i + 1][cot[j + 1]], D = st[i + 1][cot[j]];
+    pos.push(...A, ...B, ...Cc, ...A, ...Cc, ...D); uv.push(0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1);
+  }
+  const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ge.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  ge.computeVertexNormals(); return new THREE.Mesh(ge, m);
+}
+function lamDaoTamKhi(g) {
+  const M = daoMat(), L = .64, z0 = .08, N = 40;
+  // sống cong nhẹ lên về mũi; bản rộng thu dần; gần mũi lưỡi vát lên gặp sống (mũi đao)
+  const song = (t) => .016 + .022 * t * t, rong = (t) => .05 - .012 * t, muiT = .86;
+  const canh = (t) => { const y = song(t) - rong(t); if (t < muiT) return y; const u = (t - muiT) / (1 - muiT); return y + (song(t) - .003 - y) * u ** 1.6; };
+  const day = (t) => .0075 * (1 - .55 * t);   // nửa bề dày sống
+  const st = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, z = z0 + L * t, ys = song(t), ye = canh(t), h = ys - ye, gd = ye + h * .38, d = day(t) * (t > .97 ? (1 - t) / .03 : 1);
+    // mặt cắt: 0 sống phải, 1 gờ phải, 2 lưỡi, 3 gờ trái, 4 sống trái, 5 sống phải (khép)
+    st.push([[d, ys, z], [d * .85, gd, z], [0, ye, z], [-d * .85, gd, z], [-d, ys, z], [d, ys, z]]);
+  }
+  g.add(luoiLien(st, [0, 1], M.thep)); g.add(luoiLien(st, [3, 4], M.thep)); g.add(luoiLien(st, [4, 5], M.song));
+  g.add(luoiLien(st, [1, 2, 3], M.mai));   // vạt mài sáng dọc lưỡi
+  // văn mây hình khánh: dải vàng uốn liền nét dọc thân, xoắn mây bạc xen kẽ, hai mặt
+  const mat3 = (t, f, sx) => { const ys = song(t), h = ys - canh(t); return new THREE.Vector3(sx * (day(t) * (1 - f * .15) + .0009), ys - h * f, z0 + L * t); };
+  for (const sx of [-1, 1]) {
+    const pv = []; for (let i = 0; i <= 60; i++) { const t = .05 + .7 * i / 60; pv.push(mat3(t, .3 + .09 * Math.sin(i / 60 * Math.PI * 9), sx)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pv), 120, .0016, 4), M.vang));
+    for (let k = 0; k < 5; k++) {   // xoắn mây
+      const t0 = .1 + k * .14, f0 = k % 2 ? .45 : .2, xp = [];
+      for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 3.2, r = .016 * (1 - i / 28); xp.push(mat3(t0 + Math.cos(a) * r / L * 1.4, f0 + Math.sin(a) * r / (song(t0) - canh(t0)), sx)); }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(xp), 48, .0012, 4), k % 2 ? M.bac : M.vang));
+    }
+    for (let k = 0; k < 4; k++) { const a = (k - 1.5) * .45, c = new THREE.Mesh(new THREE.CircleGeometry(.0075, 12, 0, Math.PI).scale(.55, 1, 1), M.bac);   // cánh sen bạc ở gốc
+      c.position.copy(mat3(.03, .6, sx)); c.position.x += sx * .0004; c.rotation.set(0, sx * Math.PI / 2, a); g.add(c); }
+  }
+  // khâu (habaki) đồng thếp vàng ôm gốc lưỡi
+  const kh = new THREE.Mesh(new THREE.BoxGeometry(.018, .05, .016), M.vang); kh.position.set(0, -.006, z0 - .002); g.add(kh);
+  // lá chắn tay bầu dục, có viền
+  const ch = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .012, 28).rotateX(Math.PI / 2), M.dong); ch.scale.set(.72, 1.05, 1); ch.position.set(0, -.006, z0 - .016); g.add(ch);
+  const vi = new THREE.Mesh(new THREE.TorusGeometry(.05, .004, 6, 28), M.vang); vi.scale.set(.72, 1.05, 1); vi.position.copy(ch.position); g.add(vi);
+  // chuôi thon, quấn dây chéo
+  const ch2 = new THREE.Mesh(new THREE.LatheGeometry([[.017, -.13], [.019, -.09], [.02, -.03], [.019, .02], [.018, z0 - .024]].map(([r, y]) => new THREE.Vector2(r, y)), 10).rotateX(Math.PI / 2), M.go); g.add(ch2);
+  for (const ph of [0, Math.PI]) { const q = []; for (let i = 0; i <= 80; i++) { const z = -.125 + (z0 - .03 + .125) * i / 80, a = ph + i / 80 * Math.PI * 14; q.push(new THREE.Vector3(Math.cos(a) * .0205, Math.sin(a) * .0205, z)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q), 240, .0032, 4), M.day)); }
+  // đốc đồng + núm vàng
+  const doc = new THREE.Mesh(new THREE.LatheGeometry([[0, -.165], [.012, -.162], [.022, -.15], [.022, -.135], [.018, -.128]].map(([r, y]) => new THREE.Vector2(r, y)), 14).rotateX(Math.PI / 2), M.dong); g.add(doc);
+  const num = new THREE.Mesh(new THREE.SphereGeometry(.01, 10, 8), M.vang); num.position.z = -.168; g.add(num);
+  for (const z of [-.126, z0 - .03]) { const v = new THREE.Mesh(new THREE.TorusGeometry(.021, .003, 6, 16), M.vang); v.position.z = z; g.add(v); }
+}
 export const LAM_VK = {
   gay(g) { add(cyl(.026, .026, 2.0, 6), mat(C['Tre'], 'straw'), g, 0, 0, .5).rotation.x = Math.PI / 2; for (const z of [-.3, .2, .7, 1.2]) add(cyl(.03, .03, .025, 6), mat(C['Vàng đất'], 'straw'), g, 0, 0, z).rotation.x = Math.PI / 2; },
   giao(g) { add(cyl(.022, .024, 2.3, 6), GO(), g, 0, 0, .6).rotation.x = Math.PI / 2; const b = luoi(.26, .07, THEP()); b.position.z = 1.74; g.add(b); add(box(.024, .016, .26), mat(dk(C['Thép'], .7), 'metal'), g, 0, 0, 1.87); add(cyl(.05, .02, .1, 6), mat(C['Đỏ son'], 'hair'), g, 0, 0, 1.72).rotation.x = -Math.PI / 2; dongCan(g, -.5, 1.7); },
@@ -161,6 +222,7 @@ export const LAM_VK = {
   cauLiem(g) { add(cyl(.022, .024, 2.2, 6), GO(), g, 0, 0, .55).rotation.x = Math.PI / 2; const b = luoi(.2, .06, THEP()); b.position.z = 1.64; g.add(b); add(box(.014, .2, .05).rotateX(-.5), THEP(), g, 0, .1, 1.62); add(box(.014, .05, .1), THEP(), g, 0, .2, 1.56); },
   daoDai(g) { add(cyl(.024, .026, 1.5, 6), GO(), g, 0, 0, .35).rotation.x = Math.PI / 2; dongCan(g, -.38, 1.12); add(box(.02, .025, .6), mat(dk(C['Thép'], .7), 'metal'), g, 0, -.04, 1.38); add(new THREE.ConeGeometry(.05, .14, 6), mat(C['Đỏ son'], 'hair'), g, 0, 0, 1.0).rotation.x = -Math.PI / 2; add(box(.014, .14, .6), THEP(), g, 0, .03, 1.38); add(box(.014, .08, .14).rotateX(.6), THEP(), g, 0, .08, 1.66); add(cyl(.05, .05, .03, 6), DONG(), g, 0, 0, 1.08).rotation.x = Math.PI / 2; },
   guom(g) { add(cyl(.02, .02, .18, 6), mat(C['Nâu đen'], 'leather'), g, 0, 0, -.02).rotation.x = Math.PI / 2; for (const z of [-.08, -.02, .04]) add(cyl(.024, .024, .015, 6), mat(C['Vàng đất'], 'metal'), g, 0, 0, z).rotation.x = Math.PI / 2; add(new THREE.IcosahedronGeometry(.032, 0), DONG(), g, 0, 0, -.13); add(box(.14, .03, .035), DONG(), g, 0, 0, .09); add(box(.04, .045, .04), DONG(), g, 0, 0, .1); const b = luoi(.68, .045, THEP()); b.position.z = .11; g.add(b); add(box(.016, .012, .66), mat(dk(C['Thép'], .7), 'metal'), g, 0, 0, .45); },
+  daoTamKhi(g) { lamDaoTamKhi(g); },
   vo(g) { add(box(.04, .07, .7), mat(C['Đen sơn mài'], 'leather'), g, 0, 0, .35); for (const z of [.04, .3, .66]) add(box(.05, .08, .04), DONG(), g, 0, 0, z); },
   daoNgan(g) { add(cyl(.02, .02, .16, 6), mat(C['Nâu đen'], 'leather'), g, 0, 0, -.02).rotation.x = Math.PI / 2; add(box(.1, .025, .03), DONG(), g, 0, 0, .08); add(box(.014, .08, .45), THEP(), g, 0, .015, .32); },
   chuy(g) { add(cyl(.024, .028, .75, 6), GO(), g, 0, 0, .2).rotation.x = Math.PI / 2; add(cyl(.032, .032, .05, 6), DONG(), g, 0, 0, .5).rotation.x = Math.PI / 2; add(cyl(.032, .028, .05, 6), DONG(), g, 0, 0, -.15).rotation.x = Math.PI / 2; const m = THEP(); add(new THREE.IcosahedronGeometry(.1, 0), m, g, 0, 0, .62); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) add(new THREE.ConeGeometry(.025, .08, 4), m, g, x * .1, y * .1, .62).rotation.z = Math.atan2(-x, y); },
@@ -180,7 +242,7 @@ export function ganVK(rig, L, key, cho = 'tay') {
   const tay = (fn, side = 'P', ...a) => { const g = vkNhom(fn, ...a); g.position.set(0, -.085, .01); J['coTay' + side].add(g); out.push(g); return g; };
   if (cho === 'lung') {
     const fn = key === 'khienDao' ? 'khien' : key === 'khienDai' ? 'giao' : key;
-    if (fn === 'guom') { const v = vkNhom('vo'); v.position.set(.17 * d.w, .12, .12); v.rotation.set(2.1, .25, 0); J.hong.add(v); out.push(v); return out; }
+    if (fn === 'guom' || fn === 'daoTamKhi') { const v = vkNhom('vo'); v.position.set(.17 * d.w, .12, .12); v.rotation.set(2.1, .25, 0); J.hong.add(v); out.push(v); return out; }
     const g = fn === 'cung' ? vkNhom('bao') : vkNhom(fn);
     const ty = .14 + d.torH * .55, bz = -.27 * d.w * d.zs - .06;
     if (fn === 'cung') { g.position.set(.08, ty, bz); g.rotation.z = -.4; const b = vkNhom('cung'); b.position.set(-.05, ty, bz - .03); b.rotation.set(0, 0, .3); J.nguc.add(b); out.push(b); }

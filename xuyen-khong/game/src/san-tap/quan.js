@@ -17,6 +17,7 @@ export const VKP = {
   daoDai: { ten: 'Đao dài', ho: 'dai', tam: 1.8, kieu: 'chem', sat: 15, tru: 20, nhe: [.34, .12, .36], nang: [.75, .16, .6], satN: 28, truN: 40, non: 60, nonN: 120 },
   gay: { ten: 'Gậy', ho: 'dai', tam: 1.9, kieu: 'dap', sat: 7, tru: 18, nhe: [.24, .1, .26], nang: [.55, .14, .45], satN: 14, truN: 34, non: 50, nonN: 110 },
   khienDai: { ten: 'Khiên dài + giáo', ho: 'dai', tam: 2.0, kieu: 'dam', sat: 11, tru: 14, nhe: [.32, .1, .34], nang: [.7, .14, .55], satN: 20, truN: 30, non: 25, nonN: 35, khien: 1 },
+  daoTamKhi: { ten: 'Đao cẩn tam khí', ho: 'ngan', tam: 1.15, kieu: 'chem', sat: 13, tru: 15, nhe: [.19, .1, .21], nang: [.48, .12, .38], satN: 24, truN: 32, non: 60, nonN: 80 },
   guom: { ten: 'Gươm', ho: 'ngan', tam: 1.1, kieu: 'chem', sat: 12, tru: 14, nhe: [.2, .1, .22], nang: [.5, .12, .4], satN: 22, truN: 30, non: 60, nonN: 80 },
   khienDao: { ten: 'Khiên + đao', ho: 'ngan', tam: 1.0, kieu: 'chem', sat: 10, tru: 12, nhe: [.22, .1, .26], nang: [.55, .12, .45], satN: 18, truN: 28, non: 55, nonN: 70, khien: 1 },
   chuy: { ten: 'Chuỳ', ho: 'nang', tam: 1.15, kieu: 'dap', sat: 17, tru: 30, nhe: [.36, .12, .4], nang: [.75, .16, .6], satN: 30, truN: 55, non: 55, nonN: 100, phaKhien: 1 },
@@ -219,7 +220,7 @@ const KET_DON = [
 export const CHIEU = {
   xong: { ten: 'Xông đâm', vk: ['giao', 'mac', 'khienDai'], mo: 'lao 5 m đâm xuyên cả hàng, quật ngã' },
   quet: { ten: 'Phong ba quét', vk: ['daoDai', 'gay'], mo: 'xoay hai vòng quét quanh mình' },
-  tram: { ten: 'Liên trảm', vk: ['guom', 'khienDao'], mo: 'năm nhát liền vào một tên, nhát cuối làm choáng' },
+  tram: { ten: 'Liên trảm', vk: ['guom', 'khienDao', 'daoTamKhi'], mo: 'năm nhát liền vào một tên, nhát cuối làm choáng' },
   nen: { ten: 'Nện đất', vk: ['chuy', 'riu'], mo: 'nhảy lên nện, mọi kẻ quanh 3 m ngã' },
   quat: { ten: 'Quật hổ', vk: ['khong'], mo: 'túm một tên quật xuống đất' },
   tenBa: { ten: 'Tên liên châu', vk: ['no', 'cung'], mo: 'bắn liền ba phát vào ba tên' },
@@ -301,7 +302,6 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
     return 'do';
   }
   let k = 1;
-  const G = GIAP[def.giap] || GIAP[0]; k *= 1 - G[KI[kieu]] * (xuyenGiap ? .4 : 1);
   if (sau) k *= 1.5;
   if (def.st === 'cho') k *= 1.6;
   const ngu = def.ngu;
@@ -313,6 +313,7 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
   if (def.la === 1) k *= .6;   // nhân vật chính chịu đòn tốt hơn (GDD §3)
   const o = { k: 1, truK: 1, kieu, nang, ten };   // móc cho cấp / đồ (tien.js)
   att?.satFn?.(att, def, o); def.giapFn?.(def, att, o); k *= o.k;
+  const G = GIAP[def.giap] || GIAP[0]; k *= 1 - G[KI[kieu]] * (xuyenGiap || o.xuyen ? .4 : 1);
   const dmg = sat * k;
   def.hp -= dmg; def.tru -= tru * o.truK * (sau ? 1.4 : 1); def.sauHit = 0;
   if (def.batTu) { def.hp = Math.max(def.hp, 1); def.tru = Math.max(def.tru, def.batTu === 2 ? 1 : -1); }

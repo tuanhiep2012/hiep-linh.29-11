@@ -1,5 +1,6 @@
 /* Sân tập – tiến độ của Phong: cấp, điểm cộng, nết, thuần thục, đồ 5 bậc (độ bền), bảng rơi cố định, vật phẩm, ô nhanh,
    lò rèn, chợ, sổ bảo khí. Thiết kế: thiet-ke/GDD.md §5–6, bảo khí: KICH_BAN.md 8.1c. Lưu localStorage `xk_sttien`. */
+import * as THREE from 'three';
 import { nghe, songSot, VKP } from './quan.js';
 import { anhVK, anhGiap, anhVat, Bup } from './anh-do.js';
 
@@ -11,7 +12,7 @@ export const BAC = [
   { ten: 'Danh khí', mau: '#d0523a', k: 1.38, ben: 100 },
   { ten: 'Bảo khí', mau: '#e0b84a', k: 1.5, ben: 100 },
 ];
-const NHOM_VK = { giao: 'canDai', mac: 'canDai', daoDai: 'canDai', gay: 'canDai', kich: 'canDai', guom: 'tayNgan', khienDao: 'tayNgan', chuy: 'nang', riu: 'nang', no: 'ban', cung: 'ban', khong: 'tayKhong' };
+const NHOM_VK = { giao: 'canDai', mac: 'canDai', daoDai: 'canDai', gay: 'canDai', kich: 'canDai', guom: 'tayNgan', daoTamKhi: 'tayNgan', khienDao: 'tayNgan', chuy: 'nang', riu: 'nang', no: 'ban', cung: 'ban', khong: 'tayKhong' };
 export const NHOM = { canDai: 'Cán dài', tayNgan: 'Tay ngắn', nang: 'Nặng', ban: 'Bắn', tayKhong: 'Tay không' };
 const THAY = { canDai: 'Phạm Ngũ Lão (đạt Bài 1)', tayNgan: 'Dã Tượng (đạt Bài 2)', ban: 'Lụa (đạt Bài 3)', nang: 'Đá (đạt Bài 4)', tayKhong: 'đòn Xuyên Hè – tự luyện' };
 const THUAN_MOC = [0, 30, 90, 200, 400], THUAN_TEN = ['Vụng', 'Quen', 'Thạo', 'Tinh', 'Bậc thầy'], THUAN_K = [1, 1.05, 1.1, 1.15, 1.2];
@@ -20,7 +21,7 @@ const NET = {
   10: [['chanVung', 'Chân vững', 'Kỵ phi qua không quật ngã được'], ['chayDai', 'Chạy dai', 'Chạy và vung tốn thể lực −25%']],
   15: [['hoVang', 'Hô vang', 'Hô xa thêm 4 m, chỉ tốn 30 Khí'], ['tayNhanh', 'Tay nhanh', 'Đổi vũ khí xong, đòn đầu không tốn thể lực']],
 };
-const NET_NHAN = { luoiMong: 'Lưỡi mỏng: phá Trụ +20%', satThat: 'Hô "Sát Thát!" xong, đòn kế tiếp chắc chắn phá Trụ' };
+const NET_NHAN = { luoiMong: 'Lưỡi mỏng: phá Trụ +20%', tamKhi: 'Tam khí – trúng 3 đòn liền mà không bị đánh lại thì vàng, bạc, đồng trên lưỡi sáng lên; đòn thứ 4 phá Trụ và xuyên giáp' };
 
 /* đồ: vũ khí theo `vk` của quan.js, giáp theo bậc giáp, vật phẩm, vật liệu */
 export const DO = {
@@ -28,7 +29,7 @@ export const DO = {
   guom: { ten: 'Gươm', loai: 'vk', vk: 'guom' }, khienDao: { ten: 'Khiên + đao', loai: 'vk', vk: 'khienDao' }, chuy: { ten: 'Chuỳ', loai: 'vk', vk: 'chuy' },
   aoVai: { ten: 'Áo vải dày', loai: 'giap', giap: 0 }, giapDa: { ten: 'Giáp da', loai: 'giap', giap: 1, mac: 'da' },
   giapVay: { ten: 'Giáp vảy kho triều', loai: 'giap', giap: 2, mac: 'chinhQuan', canChuc: true },
-  daoSatThat: { ten: 'Đao Sát Thát', loai: 'vk', vk: 'guom', bk: true },
+  daoSatThat: { ten: 'Đao Sát Thát', loai: 'vk', vk: 'daoTamKhi', bk: true },
 };
 export const VP = {
   caoLa: { ten: 'Cao lá', mo: 'Hồi 30 Máu trong 10 giây', gia: 5 },
@@ -40,6 +41,7 @@ export const VL = { sat: { ten: 'Sắt', gia: 6 }, da: { ten: 'Da cá đuối' }
 /* sổ bảo khí (KICH_BAN 8.1c) – ở sân tập chỉ có Đao Sát Thát (thưởng đạt Bài 4 lần đầu) */
 export const BAO_KHI = [
   { id: 'daoSatThat', ten: 'Đao Sát Thát', nhom: 'tayNgan', cach: 'Chặng 1: đưa thư cho mẹ một hương binh tử trận · Sân tập: thưởng đạt Bài 4',
+    hinh: 'Đao cẩn tam khí: thân 64 cm một lưỡi, sống dày, khảm vàng – bạc – đồng thành văn mây hình khánh và cánh sen. Phỏng theo Bảo vật quốc gia đào được ở Hoàng thành Thăng Long (thế kỷ XIV); lá chắn tay và chuôi trong game là phục dựng.',
     truyen: ['Người lính Vạn Kiếp thích hai chữ "Sát Thát" trước tiên cả làng.', 'Anh ngã ở bến khi giữ thuyền cho dân xuống.', 'Mẹ anh không nhận tiền tuất, chỉ đưa thanh đao: "Nó chưa chém đủ."'] },
   { id: 'chuyPhaCau', ten: 'Chuỳ Phá Cầu', nhom: 'nang', cach: 'Chặng 1 · trùm Thiết Lặc' },
   { id: 'cauLiem', ten: 'Câu liêm Đò Ngang', nhom: 'canDai', cach: 'Chặng 2 · Lụa trao' },
@@ -66,7 +68,7 @@ const MO_THAY = ['canDai', 'tayNgan', 'ban', 'nang'];
 
 /* ---------- trạng thái ---------- */
 let uid = 1;
-const moi = (ma, bac = 0, net = null) => ({ id: uid++, ma, bac, ben: BAC[bac].ben, net: net || (DO[ma].bk ? 'satThat' : null) });
+const moi = (ma, bac = 0, net = null) => ({ id: uid++, ma, bac, ben: BAC[bac].ben, net: net || (DO[ma].bk ? 'tamKhi' : null) });
 function macDinh() {
   const a = moi('giao'), b = moi('guom'), c = moi('aoVai');
   return { cap: 1, kn: 0, diem: 0, cs: { mau: 0, the: 0, tru: 0, khi: 0 }, net: {}, netCho: [], thuan: { canDai: 0, tayNgan: 0, nang: 0, ban: 0, tayKhong: 0 }, thay: {},
@@ -74,7 +76,7 @@ function macDinh() {
     nhanh: ['caoLa', 'comNam', 'ruou', null], baiDat: {}, demRoi: {}, noiTran: false, cong: 0, uid: 4 };
 }
 export let S = macDinh();
-export function tai() { try { const t = JSON.parse(localStorage.getItem(KHOA)); if (t && t.cap) { S = { ...macDinh(), ...t }; uid = S.uid || 100; } } catch { /* */ } }
+export function tai() { try { const t = JSON.parse(localStorage.getItem(KHOA)); if (t && t.cap) { S = { ...macDinh(), ...t }; uid = S.uid || 100; S.do.forEach((d) => { if (d.net === 'satThat') d.net = 'tamKhi'; }); } } catch { /* */ } }
 export function luu() { S.uid = uid; try { localStorage.setItem(KHOA, JSON.stringify(S)); } catch { /* */ } }
 export function xoa() { S = macDinh(); uid = 4; luu(); }
 tai();
@@ -123,13 +125,32 @@ export function apDung(u) {   // sau taoQuan
     const it = vkCam(att); if (!it) return;
     const b = BAC[it.bac]; o.k *= b.k * (it.ben <= 0 ? .5 : 1) * THUAN_K[bacThuan(NHOM_VK[DO[it.ma].vk])];
     if (it.net === 'luoiMong') o.truK *= 1.2;
-    if (it.net === 'satThat' && att.sauHo) { o.truK *= 20; att.sauHo = false; ctx?.chu(def.root.position, 'Sát Thát!', '#ffd060', 20); }
+    if (it.net === 'tamKhi') tamKhi(att, def, o);
     if (def.giap > 0) mon(it, 1);
   };
   u.giapFn = (def, att, o) => {
+    if (def.tamKhi) { def.tamKhi = 0; def.tamPha = null; sangTam(def); }
     const g = timDo(S.deo.giap); if (S.net[5] === 'daDay' && !o.nang && !o.ten) o.k *= .9;
     if (!g) return; if (g.bac >= 3) o.k *= .9; if (g.ben <= 0 && DO[g.ma].giap > 0) o.k *= 1.2; mon(g, 1);
   };
+}
+/* nết Tam khí: đếm đòn (mỗi lần ra đòn tính một, dù trúng mấy tên) trúng liền mà Phong không bị trúng lại */
+function tamKhi(att, def, o) {
+  const a = att.atk, bung = () => { o.truK *= 20; o.k *= 1.25; o.xuyen = true; };
+  if (a && att.tamPha === a) return bung();
+  if (!a || a === att.tamAtk) return;
+  att.tamAtk = a;
+  if ((att.tamKhi || 0) >= 3) { att.tamPha = a; att.tamKhi = 0; bung(); ctx?.chu(def.root.position, 'TAM KHÍ!', '#ffe08a', 24); ctx?.am?.('lien'); }
+  else att.tamKhi = (att.tamKhi || 0) + 1;
+  sangTam(att);
+}
+function sangTam(u) {   // vệt sáng vàng–bạc dọc lưỡi, đậm dần theo số đòn
+  if (!u.tamSang) {
+    const g = u.vkTay?.daoTamKhi?.[0]; if (!g) return;
+    u.tamSang = new THREE.Mesh(new THREE.BoxGeometry(.026, .07, .68), new THREE.MeshBasicMaterial({ color: 0xffe6a0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    u.tamSang.position.set(0, -.006, .44); u.tamSang.renderOrder = 6; g.add(u.tamSang);
+  }
+  const n = u.tamKhi || 0; u.tamSang.material.opacity = [0, .12, .25, .6][n]; u.tamSang.material.color.set(n >= 3 ? 0xfff0b0 : 0xd8d0c0);
 }
 const vkCam = (u) => timDo(u.tay === 2 ? S.deo.vk2 : S.deo.vk1);
 function mon(it, n) { const sau = Math.max(it.bac === 4 ? 1 : 0, it.ben - n); if (it.ben > 0 && sau === 0 && ctx) ctx.chu(ctx.phong.root.position, `${tenDo(it)} hỏng – về lò rèn sửa`, '#ff8060', 16); it.ben = sau; }
@@ -201,7 +222,7 @@ export function moTaChiSo(k, u = null) {
       ['<b>Mất khi:</b> đỡ đòn (có khiên chỉ mất 55%), trúng đòn (sau lưng ×1,4), bị đẩy khiên, bị kết đòn "Hất".', '<b>Về 0 → choáng</b> (Phong 1 giây, lính 1,7 giây): đứng im, trúng đòn đau ×1,6, bị đánh thêm thì ngã.', '<b>Hồi</b> 14/giây khi 1,5 giây không trúng đòn.', '<b>Dùng để thắng:</b> phá Trụ giặc bằng gạt (−38), đòn nặng, nhịp 3, kết đòn. Giặc choáng (vòng trắng) → bấm <kbd>J</kbd> sát người để <b>bắt sống</b>, có thêm công.'],
       'Mẹo: đỡ mãi cũng hết Trụ, giặc khôn thấy cậu đỡ lâu sẽ đánh mạnh phá đỡ – gạt đúng lúc lưỡi tới.'],
     khi: [`Năng lượng cho hô và chiêu, từ 0 đến 100, vào trận có sẵn 30.${u ? ` Hiện <b>${Math.round(u.khi)}</b>.` : ''} Nạp <b>×${nap.toFixed(2)}</b> (+4% mỗi điểm cộng: ${c.khi}).`,
-      ['<b>Được Khí</b> (trước khi nhân): gạt +12 · mỗi đòn trúng +3 · liên hoàn từ đòn thứ 3 +2 · hạ lính +8 · hạ đội trưởng +30 · bắt sống +15.', `<b><kbd>H</kbd> hô "Sát Thát!"</b> tốn ${S.net[15] === 'hoVang' ? 30 : 40}: ngũ ta quanh ${S.net[15] === 'hoVang' ? 14 : 10} m +25 sĩ khí, giặc quanh ${S.net[15] === 'hoVang' ? 12 : 8} m −10. Cầm Đao Sát Thát thì đòn kế tiếp chắc chắn phá Trụ.`, '<b><kbd>R</kbd> chiêu theo vũ khí</b> tốn 50 (giáo: Xông đâm · đao dài: Phong ba quét · gươm: Liên trảm · chuỳ: Nện đất …).', 'Thanh Khí sáng cam khi đủ 40 (hô được), sáng vàng khi đủ 50 (ra chiêu được).'],
+      ['<b>Được Khí</b> (trước khi nhân): gạt +12 · mỗi đòn trúng +3 · liên hoàn từ đòn thứ 3 +2 · hạ lính +8 · hạ đội trưởng +30 · bắt sống +15.', `<b><kbd>H</kbd> hô "Sát Thát!"</b> tốn ${S.net[15] === 'hoVang' ? 30 : 40}: ngũ ta quanh ${S.net[15] === 'hoVang' ? 14 : 10} m +25 sĩ khí, giặc quanh ${S.net[15] === 'hoVang' ? 12 : 8} m −10. `, '<b><kbd>R</kbd> chiêu theo vũ khí</b> tốn 50 (giáo: Xông đâm · đao dài: Phong ba quét · gươm: Liên trảm · chuỳ: Nện đất …).', 'Thanh Khí sáng cam khi đủ 40 (hô được), sáng vàng khi đủ 50 (ra chiêu được).'],
       'Mẹo: Khí là phần thưởng cho đánh khéo – gạt và đánh liên hoàn nạp nhanh nhất.'],
   }[k];
   return `<h3><i style="background:${mau}"></i>${ten}</h3><div>${B[0]}</div><ul>${B[1].map((x) => `<li>${x}</li>`).join('')}</ul><div class="meo">${B[2]}</div>`;
@@ -227,7 +248,7 @@ function chiTiet(d) {
   else if (!dg && d.bac < 2) nut += `<button data-a="ban" data-id="${d.id}">Bán (${d.bac ? 6 : 2} đ)</button>`;
   return `<div class="chiTiet" style="--m:${b.mau}"><img src="${anhMon(d)}"><div class="ctThan"><b class="ctTen">${tenDo(d)}</b> <span style="color:${b.mau}">${b.ten}</span> ${dg ? `<em>${dg}</em>` : ''}
     ${so}${net ? `<div style="color:#ffd060">Nết: ${net}</div>` : ''}<div>Độ bền ${benBar(d)} <span class="nho">${d.ben}/${b.ben}${d.ben <= 0 ? ' – hỏng, về lò rèn' : ''}</span></div>
-    ${bk?.truyen ? `<div class="truyen"><p>${bk.truyen[0]}</p></div>` : ''}<div class="nut2">${nut}</div></div></div>`;
+    ${bk?.hinh ? `<div class="nho">${bk.hinh}</div>` : ''}${bk?.truyen ? `<div class="truyen"><p>${bk.truyen[0]}</p></div>` : ''}<div class="nut2">${nut}</div></div></div>`;
 }
 const bacBox = (d) => `border-left:4px solid ${BAC[d.bac].mau}`;
 const benBar = (d) => `<span class="ben"><i style="width:${Math.round(d.ben / BAC[d.bac].ben * 100)}%;background:${d.ben ? BAC[d.bac].mau : '#c0392b'}"></i></span>`;
@@ -280,7 +301,7 @@ export function veTui(el, tab = 'nv', thongBao = '') {
     for (const b of BAO_KHI) {
       const co = S.do.some((d) => d.ma === b.id), bt = b.nhom in NHOM ? bacThuan(b.nhom) : 0;
       const dk = DO[b.id];
-      h += `<div class="mon" style="border-left:4px solid ${co ? BAC[4].mau : '#4a3a2c'}">${co && dk ? `<img class="anhNho vang" src="${anhVK(dk.vk)}">` : '<span class="anhNho bi">?</span>'}<div style="flex:1"><b>${co ? b.ten : '???'}</b> <span class="nho">${b.cach}</span>${co && b.truyen ? `<div class="truyen">${b.truyen.map((l, i) => (i === 0 || (i === 1 && bt >= 3) || (i === 2 && bt >= 4) ? `<p>${l}</p>` : `<p class="nho">… (mở khi ${NHOM[b.nhom]} đạt ${THUAN_TEN[i + 2]})</p>`)).join('')}</div>` : ''}</div></div>`;
+      h += `<div class="mon" style="border-left:4px solid ${co ? BAC[4].mau : '#4a3a2c'}">${co && dk ? `<img class="anhNho vang" src="${anhVK(dk.vk)}">` : '<span class="anhNho bi">?</span>'}<div style="flex:1"><b>${co ? b.ten : '???'}</b> <span class="nho">${b.cach}</span>${co && b.hinh ? `<div class="nho" style="color:#c8b183">${b.hinh}</div>` : ''}${co && b.truyen ? `<div class="truyen">${b.truyen.map((l, i) => (i === 0 || (i === 1 && bt >= 3) || (i === 2 && bt >= 4) ? `<p>${l}</p>` : `<p class="nho">… (mở khi ${NHOM[b.nhom]} đạt ${THUAN_TEN[i + 2]})</p>`)).join('')}</div>` : ''}</div></div>`;
     }
   }
   el.innerHTML = h + '</div>';
