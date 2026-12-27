@@ -13,7 +13,7 @@ export default {
   },
   kich: `
 @troi sang
-@vai phong -2,-1.8 180
+@vai phong -1.5,-1.95 180
 @vai mephong 2.3,-2 180
 @vai binh 8.8,5.8 300
 @xe wave wave 0,5.4 90
@@ -32,16 +32,20 @@ export default {
 @cam ban 1
 > **Phong:** Bách Khoa. Mẹ dán tờ photo lên tủ lạnh rồi.
 > **Phong** *(cầm tờ rơi vàng)*: Tùng cầm một tờ y hệt. Bảo "làm hè kiếm tiền mua ống kính mới".
-@di phong -3.5,-2.1 .8
+@di phong -1.7,-1.35 .35
+@di phong -3.2,-1.4 .6
+@di phong -3.5,-2.1 .35
 @quay phong 180
 @cam anh 1
 > **Phong:** Thằng béo đứng cạnh tao vẫn là nó. Ảnh nào cũng đang ăn.
-@di phong -4.8,.6 .9
+@di phong -3.4,-.75 .5
+@di phong -4.8,.6 .7
 @quay phong 270
 @cam ngan 1
 > **Phong** *(mở ngăn kéo: đôi găng tay cũ)*: Hết đánh nhau rồi. *(đóng ngăn kéo)* Chắc thế.
 @di phong -.6,.9 1.1
-@di phong 1.2,-2.1 .9
+@di phong .55,.2 .5
+@di phong 1.2,-2.1 .7
 @quay phong mephong
 @cam bep 1
 > **Mẹ Phong** *(đang rửa rau, không quay lại)*: Đỗ rồi thì hè này nghỉ cho đàng hoàng, đừng có đánh nhau nữa đấy!
@@ -60,7 +64,7 @@ export default {
 @di phong 2.7,-.4 .7
 @di phong 2.3,1.3 .6
 @di phong 1.9,2.8 .6
-@di phong 1.2,5.2 .8
+@di phong 1.6,4.9 .8
 @cam toan 1.6
 @cho 1.2
 @cam san 1.2

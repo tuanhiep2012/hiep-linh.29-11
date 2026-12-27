@@ -115,6 +115,38 @@ function texChu(chu, w = 128, h = 48, nen = '#e8e4d8', mau = '#c8141d') {
   x.fillStyle = nen; x.fillRect(0, 0, w, h); x.fillStyle = mau; x.font = `bold ${Math.round(h * .5)}px sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(chu, w / 2, h / 2 + 1);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+// giấy báo trúng tuyển (dọc): tiêu đề, các dòng chữ, dấu đỏ chung chung – không logo thật
+function texGiayBao() {
+  const w = 256, h = 336, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = '#f6f2e6'; x.fillRect(0, 0, w, h); x.strokeStyle = '#2a4a8a'; x.lineWidth = 3; x.strokeRect(8, 8, w - 16, h - 16);
+  x.textAlign = 'center'; x.fillStyle = '#2a4a8a'; x.font = 'bold 13px sans-serif'; x.fillText('TRƯỜNG ĐẠI HỌC BÁCH KHOA', w / 2, 34);
+  x.fillStyle = '#c8141d'; x.font = '900 24px sans-serif'; x.fillText('GIẤY BÁO', w / 2, 74); x.fillText('TRÚNG TUYỂN', w / 2, 102);
+  x.fillStyle = '#1a1a1e'; x.font = '14px sans-serif'; x.textAlign = 'left';
+  [['Thí sinh:', 'PHONG'], ['Ngành:', 'Kỹ thuật cơ khí'], ['Điểm xét:', '27,15'], ['Nhập học:', 'tháng 9']].forEach(([a, b], i) => { x.fillStyle = '#5a5a60'; x.fillText(a, 22, 140 + i * 26); x.fillStyle = '#1a1a1e'; x.font = 'bold 14px sans-serif'; x.fillText(b, 100, 140 + i * 26); x.font = '14px sans-serif'; });
+  x.fillStyle = '#b8b4a8'; for (let i = 0; i < 4; i++) x.fillRect(22, 252 + i * 12, w - 44 - (i === 3 ? 70 : 0), 3);
+  x.strokeStyle = 'rgba(200,20,29,.75)'; x.lineWidth = 4; x.beginPath(); x.arc(190, 290, 26, 0, 7); x.stroke(); x.lineWidth = 2; x.beginPath(); x.arc(190, 290, 19, 0, 7); x.stroke(); x.fillStyle = 'rgba(200,20,29,.75)'; x.font = 'bold 9px sans-serif'; x.textAlign = 'center'; x.fillText('ĐÃ DUYỆT', 190, 293);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+// ảnh tập thể lớp 11D: hai hàng bạn học trước sân trường, cạnh Phong là thằng béo đang ăn (Tùng), dòng chữ kỷ niệm
+function texAnhLop() {
+  const w = 512, h = 308, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#a8d0e8'); g.addColorStop(.45, '#e8e0c8'); g.addColorStop(1, '#c8b890'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#e8c87a'; x.fillRect(0, 60, w, 80); x.fillStyle = '#c8a050'; for (let i = 0; i < 9; i++) x.fillRect(20 + i * 58, 74, 34, 44);   // dãy lớp học + cửa sổ
+  x.fillStyle = '#4a7a30'; x.beginPath(); x.arc(30, 62, 40, 0, 7); x.arc(486, 58, 46, 0, 7); x.fill();
+  let sd = 7; const r = () => (sd = (sd * 9301 + 49297) % 233280) / 233280, da = ['#f0c8a0', '#e8b890', '#d8a878'], toc = ['#1a1a1e', '#2a2018', '#3a2a1a'];
+  const nguoi = (cx, y, s, ao, beo, an) => {   // y: chân
+    x.fillStyle = '#2a3a5a'; x.fillRect(cx - 9 * s, y - 26 * s, 18 * s, 26 * s);   // quần
+    x.fillStyle = ao; x.fillRect(cx - (beo ? 17 : 12) * s, y - 58 * s, (beo ? 34 : 24) * s, 34 * s);   // áo
+    x.fillStyle = da[Math.floor(r() * 3)]; x.beginPath(); x.arc(cx, y - 68 * s, (beo ? 12 : 10) * s, 0, 7); x.fill();
+    x.fillStyle = toc[Math.floor(r() * 3)]; x.beginPath(); x.arc(cx, y - 71 * s, (beo ? 12 : 10) * s, Math.PI, 0); x.fill();
+    x.fillStyle = '#1a1a1e'; x.fillRect(cx - 4 * s, y - 69 * s, 2 * s, 2 * s); x.fillRect(cx + 2 * s, y - 69 * s, 2 * s, 2 * s);
+    if (an) { x.fillStyle = '#e8b030'; x.beginPath(); x.ellipse(cx + 8 * s, y - 62 * s, 7 * s, 4 * s, -.4, 0, 7); x.fill(); x.fillStyle = '#a86a2a'; x.fillRect(cx + 3 * s, y - 60 * s, 9 * s, 3 * s); }   // ổ bánh mì
+  };
+  for (let i = 0; i < 11; i++) nguoi(36 + i * 44, 200, .95, '#f4f4f0');   // hàng sau
+  for (let i = 0; i < 10; i++) { const cx = 58 + i * 44; if (i === 4) { nguoi(cx, 262, 1.05, '#f4f4f0'); continue; } if (i === 5) { nguoi(cx + 4, 262, 1.05, '#f4f4f0', 1, 1); continue; } nguoi(cx, 262, 1.05, i % 3 ? '#f4f4f0' : '#f8f0f4'); }   // hàng trước: Phong (4) + thằng béo đang ăn (5)
+  x.fillStyle = '#c8141d'; x.fillRect(0, h - 40, w, 40); x.fillStyle = '#fff4d8'; x.textAlign = 'center'; x.font = '900 24px sans-serif'; x.fillText('LỚP 11D · KỶ NIỆM NĂM HỌC', w / 2, h - 13);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
 // chữ nhiều dòng, tự thu cỡ chữ cho vừa khung
 function texChu2(dong, w, h, nen, mau) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = nen; x.fillRect(0, 0, w, h); x.fillStyle = mau; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -618,7 +650,7 @@ export const BO = {
     box(10, .5, .13, M('#b8a888'), -1, .25, -2.93, scene);   // chân tường ốp
     box(.12, 2.6, 2.6, tg2, 0, 1.3, -1.7, scene);
     box(7.2, 2.6, .12, tg, -2.4, 1.3, 2, scene); box(1.4, 2.6, .12, tg, 3.3, 1.3, 2, scene); box(1.4, .5, .12, tg, 1.9, 2.35, 2, scene);
-    box(10, .3, .14, M('#c8b898'), -1, .15, 2.07, scene);   // chân tường ngoài
+    box(7.2, .3, .14, M('#c8b898'), -2.4, .15, 2.07, scene); box(1.4, .3, .14, M('#c8b898'), 3.3, .15, 2.07, scene);   // chân tường ngoài (chừa lối cửa x 1.2–2.6)
     for (const x of [1.2, 2.6]) box(.08, 2.12, .18, M('#5a3a22'), x, 1.06, 2, scene); box(1.48, .08, .18, M('#5a3a22'), 1.9, 2.1, 2, scene);   // khung cửa
     for (const [x, r] of [[1.24, 1.9], [2.56, -1.9]]) { const c = new THREE.Group(); c.position.set(x, 0, 1.94); c.rotation.y = r; scene.add(c); box(.7, 2.02, .05, M('#7a4a2a'), (r > 0 ? .35 : -.35), 1.03, 0, c); for (const y of [.6, 1.5]) box(.5, .5, .06, M('#6a3a1e'), (r > 0 ? .35 : -.35), y, 0, c); }   // hai cánh cửa gỗ mở vào trong
     // cửa sổ: khung + kính sáng + rèm đung đưa + vệt nắng rọi vào
@@ -639,13 +671,13 @@ export const BO = {
     box(.55, .12, .35, M('#f2ede0'), -5.5, .55, -1.6, scene); box(.6, .14, .9, M('#5a7aa0'), -4.1, .53, -1.6, scene);   // gối, chăn gấp
     box(1.4, .06, .7, go, -2, .76, -2.5, scene); for (const [a, b] of [[-2.6, -2.8], [-1.4, -2.8], [-2.6, -2.2], [-1.4, -2.2]]) box(.05, .76, .05, goT, a, .38, b, scene);
     box(.45, .42, .45, M('#c8141d', .6), -2, .21, -1.9, scene); box(.45, .5, .05, M('#c8141d', .6), -2, .6, -1.68, scene);   // ghế nhựa đỏ
-    const giay = new THREE.Mesh(new THREE.PlaneGeometry(.32, .42), new THREE.MeshStandardMaterial({ map: texChu('ĐỖ', 64, 84, '#f4f0e4', '#2a4a8a') })); giay.rotation.x = -Math.PI / 2; giay.position.set(-2.3, .8, -2.5); scene.add(giay);
+    const giay = new THREE.Mesh(new THREE.PlaneGeometry(.36, .47), new THREE.MeshStandardMaterial({ map: texGiayBao() })); giay.rotation.x = -Math.PI / 2; giay.rotation.z = .12; giay.position.set(-2.3, .795, -2.5); scene.add(giay);
     const toRoi = new THREE.Mesh(new THREE.PlaneGeometry(.3, .4), new THREE.MeshStandardMaterial({ map: texChu2(['ĐẤT VÀNG', 'TUYỂN', 'THỜI VỤ HÈ'], 96, 128, '#ffcf3a', '#7a2a10') })); toRoi.rotation.x = -Math.PI / 2; toRoi.rotation.z = .3; toRoi.position.set(-1.8, .8, -2.4); scene.add(toRoi);
     box(.08, .02, .16, M('#141218'), -1.5, .8, -2.6, scene);
     cyl(.05, .12, '#2f6e9e', -2.6, .85, -2.7); for (let k = 0; k < 3; k++) box(.01, .16, .01, M(pick(['#c8141d', '#141218', '#2f6e9e'])), -2.62 + k * .02, .95, -2.7, scene);   // cốc bút
     cyl(.09, .04, '#2a2a2e', -1.4, .8, -2.75); const den = cyl(.015, .35, '#2a2a2e', -1.4, .97, -2.75); den.rotation.z = .3; const chao = cyl(.04, .12, '#e8901c', -1.32, 1.14, -2.72, scene, .1); chao.rotation.z = -.9;   // đèn bàn
     for (const [x, n] of [[-1.25, 6], [-.95, 5]]) for (let k = 0; k < n; k++) box(.2, .03, .28, M(pick(['#c8141d', '#2f6e9e', '#f2ede0', '#6f8f5a', '#ffcf4a'])), x, .8 + k * .03, -2.45, scene);   // chồng sách
-    const anh = new THREE.Mesh(new THREE.PlaneGeometry(1, .6), new THREE.MeshStandardMaterial({ map: texChu('11D', 128, 80, '#d8e0e8', '#3a4a5a') })); anh.position.set(-3.6, 1.7, -2.93); scene.add(anh); box(1.06, .66, .02, M('#5a3a22'), -3.6, 1.7, -2.95, scene);
+    const anh = new THREE.Mesh(new THREE.PlaneGeometry(1, .6), new THREE.MeshStandardMaterial({ map: texAnhLop() })); anh.position.set(-3.6, 1.7, -2.93); scene.add(anh); box(1.06, .66, .02, M('#5a3a22'), -3.6, 1.7, -2.95, scene);
     const po = new THREE.Mesh(new THREE.PlaneGeometry(.7, 1), new THREE.MeshStandardMaterial({ map: texChu2(['GIẢI BÓNG', 'ĐÁ HÈ', '★ 11D ★'], 140, 200, '#1a2a4a', '#ffcf4a') })); po.position.set(-5.93, 1.6, -1.6); po.rotation.y = Math.PI / 2; scene.add(po);   // poster
     for (let k = 0; k < 3; k++) { box(.3, .03, 1.2, go, -5.82, 1.1 + k * .42, .2, scene); for (let b = 0; b < 7; b++) { const h = .22 + rnd() * .12; box(.2, h, .07, M(pick(['#c8141d', '#2f6e9e', '#f2ede0', '#6f8f5a', '#ffcf4a', '#7a5232'])), -5.8, 1.12 + k * .42 + h / 2, -.28 + b * .15, scene); } }   // kệ sách
     box(.9, 1.1, .5, M('#8a6a48'), -5.5, .55, .8, scene); box(.8, .02, .02, M('#c9a23a'), -5.5, .8, 1.06, scene); box(.8, .02, .02, M('#c9a23a'), -5.5, .4, 1.06, scene);   // tủ ngăn kéo
@@ -666,7 +698,7 @@ export const BO = {
     dong.push((dt, t) => khoi.forEach((m, k) => { const p = (t * .35 + k / 5) % 1; m.position.set(3.1 + Math.sin(t + k) * .04 * p, 1.18 + p * 1.1, -2.6 + p * .12); m.scale.setScalar(.6 + p * 2.2); m.material.opacity = .28 * (1 - p); }));
     box(1.6, .7, .3, M('#a87a4a'), 2.6, 2, -2.82, scene); for (let k = 0; k < 4; k++) cyl(.1, .02, '#f2ede0', 2.1 + k * .32, 2.08, -2.7).rotation.x = Math.PI / 2;   // chạn bát treo
     const chaoTreo = cyl(.18, .04, '#2a2a2e', 3.92, 1.6, -1.9); chaoTreo.rotation.z = Math.PI / 2;   // chảo treo
-    box(.7, 1.7, .6, M('#e8ece8', .4), 3.5, .85, -1, scene); const pho = new THREE.Mesh(new THREE.PlaneGeometry(.22, .3), new THREE.MeshStandardMaterial({ map: texChu('ĐỖ', 44, 60, '#f4f0e4', '#2a4a8a') })); pho.position.set(3.14, 1.2, -1); pho.rotation.y = -Math.PI / 2; scene.add(pho);
+    box(.7, 1.7, .6, M('#e8ece8', .4), 3.5, .85, -1, scene); const pho = new THREE.Mesh(new THREE.PlaneGeometry(.22, .3), new THREE.MeshStandardMaterial({ map: texGiayBao() })); pho.position.set(3.14, 1.2, -1); pho.rotation.y = -Math.PI / 2; scene.add(pho);
     box(1, .05, .7, go, 1.6, .7, .6, scene); for (const [a, b] of [[1.15, .3], [2.05, .3], [1.15, .9], [2.05, .9]]) box(.05, .7, .05, goT, a, .35, b, scene);   // bàn ăn
     cyl(.07, .35, '#c8141d', 1.3, .9, .5); cyl(.03, .05, '#c9a23a', 1.3, 1.1, .5); cyl(.2, .02, '#c9a23a', 1.8, .74, .65); for (const [a, b] of [[1.75, .6], [1.88, .7]]) cyl(.05, .04, '#f2ede0', a, .77, b);   // phích, mâm, bát
     for (const [x, z] of [[1.2, 1.25], [2.1, -.1]]) { box(.36, .3, .36, M('#2f6e9e', .6), x, .15, z, scene); }   // ghế đẩu nhựa xanh
