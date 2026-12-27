@@ -56,6 +56,7 @@ Sinh lại tài liệu (`xuyen-he/tools/`):
 | **Bản phát hành** (chỉ cho người chơi; riêng tư tới khi người dùng tự chia sẻ) | 6457a74f-7995-4243-9ebd-8d3ce341e33d | dựng bằng `node xuyen-he/tools/phat-hanh.js <thư mục>` (bỏ test, xưởng võ, thử tải, mục "Cho người làm game"), đăng mọi file nó in ra |
 | Tiến độ | 78d0dfb4-713e-493c-a9e6-1fb83814d184 | `index.html` ← `xuyen-he/tien-do/index.html` |
 | Thoại | eee06963-a390-417b-8178-679b920316eb | `index.html` ← `thiet-ke/thoai.html` |
+| Nháp thoại trận (chờ duyệt) | 465cbf48-023a-488c-af6c-ef0ac3ad46a1 | `index.html` ← `md2html.js thiet-ke/NHAP_THOAI_TRAN.md` (sửa tiêu đề trang) |
 | Bản đồ | 476ff579-ff0f-4d1c-971f-ebaa85eda21e | `index.html`, `map-data.js` |
 | Hồ sơ nhân vật (**public**: cần `shared_live:"public"`, `artifact_title:"Bá Vương Xuyên Hè — Hồ sơ nhân vật"`) | 67e30a43-0998-4ff3-af47-1b1c6c1a3f6a | `thiet-ke/nhan-vat/` (chars-data, painted, lowpoly, extras-data, voxel, index) + `three.module.js`, `three.core.js` lấy từ `game/lib/` |
 | Bộ vật dụng | 83fb5c05-0c35-42aa-adf0-af2a15706e9a | `thiet-ke/vat-dung/*` + `chars-data.js`, `painted.js`, `lowpoly.js` + `three.*.js` từ `game/lib/` |
