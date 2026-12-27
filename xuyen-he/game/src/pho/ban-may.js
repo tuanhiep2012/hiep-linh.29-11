@@ -110,7 +110,7 @@ export default {
     { id: 'do-oan', ten: '🎬 Trong lúc đó, ở Bãi Gió…', o: 'đầu cầu treo', x: 40.8, z: -1.2, mo: 'canh=do-oan' },
     { id: 'dem-doi-che', ten: 'Đêm trên đồi', o: 'lửa trại trên đồi cỏ', x: 30, z: -3.6, mo: 'canh=dem-doi-che' },
     { id: 'roi-ban-may', ten: 'Rời Bản Mây', o: 'chân cầu treo', x: 42, z: -.6, mo: 'canh=roi-ban-may' },
-    { id: 'duong-3', ten: 'Đường 3: Bản Mây → Bãi Gió', o: 'xe đỗ ở chân đèo (phía tây)', x: -42.6, z: 1.6, mo: 'duong=duong-3', sang: 'bai-gio' },
+    { id: 'duong-3', ten: 'Đường 3: Bản Mây → Bãi Gió', o: 'xe đỗ ở chân đèo (phía tây)', x: -42.6, z: 1.6, mo: 'duong=duong-3', tudong: 1, sang: 'bai-gio' },
   ],
   dung: [
     ...[[-39, -3.2], [-37.6, -3.4], [-36.2, -3.2], [-34.8, -3.4]].map(([x, z]) => ({ loai: 'moto', x, z, h: 200 })),

@@ -103,7 +103,7 @@ export default {
     { id: 'gap-tung', ten: 'Gặp Tùng – mười phút', o: 'trụ sở công an xã', x: 46, z: -11.2, mo: 'canh=gap-tung' },
     { id: 'dem-bai-bien', ten: 'Đêm lửa trại', o: 'lửa trại trên bãi (giữa bãi, phía tây)', x: -23.6, z: 6.2, mo: 'canh=dem-bai-bien' },
     { id: 'roi-bai-gio', ten: 'Rời Bãi Gió', o: 'xe dựng ở bến cá', x: -8.6, z: -3.6, mo: 'canh=roi-bai-gio' },
-    { id: 'duong-4', ten: 'Đường 4: Bãi Gió → Phố', o: 'xe dựng ở bến cá', x: -8.6, z: -3.6, mo: 'duong=duong-4', sang: 'pho-dem', buoi: 2 },
+    { id: 'duong-4', ten: 'Đường 4: Bãi Gió → Phố', o: 'xe dựng ở bến cá', x: -8.6, z: -3.6, mo: 'duong=duong-4', tudong: 1, sang: 'pho-dem', buoi: 2 },
     // việc phụ: ra khơi buổi sáng với ông Năm → cá khô (sau khi Hải nhập đoàn)
     { id: 'ra-khoi-sang', ten: 'Ra khơi buổi sáng', o: 'thuyền ông Năm (mép nước)', x: 4.6, z: 10.4, phu: 1, neuCo: 'sau_lo_lo_mat', viec: {
       ten: 'Kéo lưới sáng với ông Năm',

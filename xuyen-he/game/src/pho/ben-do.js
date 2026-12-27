@@ -121,7 +121,7 @@ export default {
     { id: 'cam-trai', ten: 'Đốt lửa trại bờ sông', o: 'bãi bồi sát sông', x: 22.4, z: 12.2, mo: 'canh=cam-trai' },
     { id: 'cuoc-goi', ten: 'Một cuộc gọi', o: '', x: 22.4, z: 12.2, mo: 'canh=cuoc-goi', tudong: true },
     { id: 'roi-lang', ten: 'Lên xe rời làng', o: 'bến đò', x: 17.4, z: 1.2, mo: 'canh=roi-lang' },
-    { id: 'duong-2', ten: 'Đường 2: Làng → Bản Mây', o: 'xe đã nổ máy ở bến đò', x: 15.6, z: 1.0, mo: 'duong=duong-2', sang: 'ban-may' },
+    { id: 'duong-2', ten: 'Đường 2: Làng → Bản Mây', o: 'xe đã nổ máy ở bến đò', x: 15.6, z: 1.0, mo: 'duong=duong-2', tudong: 1, sang: 'ban-may' },
   ],
   // xe của Phong và Khải: ở bến khi vừa tới, ở gốc gạo sau khi chết máy
   dung: [

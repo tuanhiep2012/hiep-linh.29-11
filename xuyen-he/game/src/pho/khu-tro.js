@@ -46,7 +46,7 @@ export default {
     { id: 'ba-chin', ten: 'Mang thuốc lên tầng 4 cho bà Chín', o: 'dãy trọ cũ trong hẻm', x: -1.5, z: 22, mo: 'canh=ba-chin', phu: 1, truoc: 'thuoc-ba-chin' },
     { id: 'cuu-quan', ten: 'Tiếng hét trong hẻm sau chợ', o: 'hẻm sau chợ', x: 29.5, z: 9.9, mo: 'tran=cuu-quan' },
     { id: 'roi-pho', ten: 'Lên xe rời phố', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'canh=roi-pho' },
-    { id: 'duong-1', ten: 'Đường 1: Phố → Làng Bến Đò', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'duong=duong-1', sang: 'ben-do' },
+    { id: 'duong-1', ten: 'Đường 1: Phố → Làng Bến Đò', o: 'chỗ để xe trong hẻm', x: 0, z: 8.9, mo: 'duong=duong-1', tudong: 1, sang: 'ben-do' },
   ],
   phu: {
     sv1: { n: 'Sinh viên 1', look: { h: .97, w: .92, skin: '#e0b08a', hair: '#141218', hs: 'side', top: '#e0dcd4', topT: 'tee', pat: 'print:#2f74a8', pants: '#2a3a5a', shoes: '#f2ede0', acc: ['glasses'], layer: [] } },
