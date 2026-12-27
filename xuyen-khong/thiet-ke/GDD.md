@@ -57,6 +57,16 @@ Phong xuyên không về thời Trần (1284–1288). Game **hành động + ch�
 - **Ngựa** (chặng 3, Chương Dương): khi cưỡi, J/K đâm và chém theo hướng phi; tốc độ ngựa cộng vào sát thương; giáo, câu liêm, dây vấp làm ngựa ngã.
 - **Trên thuyền:** mạn thuyền tròng trành làm tụt Trụ hai bên; xô địch rơi xuống sông là hạ ngay.
 
+### 4.1 Chuỗi đòn, kết đòn, chiêu, phản đòn (bản thử ở sân tập)
+| | Cách bấm | Hiệu quả |
+|---|---|---|
+| Chuỗi 3 nhịp | Đánh ×3 (bấm sớm được nhớ, nối ngay) | Nhịp 1 chém xuôi · nhịp 2 chém ngược, nhanh hơn · nhịp 3 dồn sức, lướt tới (sát ×1,35, phá Trụ ×1,7) |
+| Kết đòn | Đánh mạnh ngay sau nhịp 1 / 2 / 3 | Sau 1: xoay một vòng quét quanh mình, quật ngã lính giáp nhẹ · Sau 2: hất, phá Trụ ×2,4 · Sau 3: nện vùng 1,9 m, quật ngã. Tên theo họ vũ khí (cán dài: Quét ngang / Hất cán / Đâm xuyên; tay ngắn: Xoay chém / Hất khiên / Bổ dọc; nặng: Quật vòng / Thúc cán / Nện; tay không: Quét chân / Húc vai / Quật ngã) |
+| Chiêu (R, 50 Khí) | Mỗi nhóm vũ khí một chiêu | Giáo/mác: **Xông đâm** (lao 5 m xuyên hàng) · Đao dài/gậy: **Phong ba quét** (xoay hai vòng) · Gươm/khiên đao: **Liên trảm** (5 nhát một tên, nhát cuối choáng) · Chuỳ/rìu: **Nện đất** (cả vòng 3 m ngã) · Tay không: **Quật hổ** · Nỏ/cung: **Tên liên châu** (3 phát 3 tên) |
+| Phản đòn | Gạt thành công rồi bấm Đánh trong 0,55 giây | Đòn chắc trúng kẻ vừa bị gạt, không đỡ được, phá Trụ ×3 |
+- Kết đòn, chiêu, phản đòn tính là đòn nặng: không đỡ hay gạt được, chỉ né. Khí: +3 mỗi đòn trúng, +2 thêm từ đòn liên hoàn thứ 3.
+- Lính thường không có kết đòn; đội trưởng và tướng có.
+
 ## 5. Phát triển sức mạnh – cấp, thuần thục, đồ
 *Đã chốt (người dùng chọn): cấp Phong và cả ngũ · vũ khí, giáp 5 bậc theo nguồn gốc · bảo khí có truyện hư cấu gắn sử · lấy đồ bằng mua và rèn, chiến lợi phẩm, thưởng công và nhiệm vụ.*
 

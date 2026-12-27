@@ -40,7 +40,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <path d="M0 98 Q150 90 300 98 T600 98 T900 98 T1200 98 V120 H0Z" fill="#123c44" opacity=".9"/>
 <g transform="translate(960 30)"><line x1="0" y1="0" x2="0" y2="58" stroke="#2b1d14" stroke-width="2"/><path d="M0 0 h38 l-8 9 l8 9 h-38z" fill="#b3261e"/></g>
 </svg></header>
-<nav class="scroll"><a href="#s1">1. Tổng quan</a><a href="#s2">2. Điều khiển</a><a href="#s3">3. Nhân vật và chỉ số</a><a href="#s4">4. Chiến đấu</a><a href="#s5">5. Phát triển sức mạnh</a><a href="#s12">6. Kinh tế</a><a href="#s13">7. Di chuyển giữa vùng (xe / đi bộ / …)</a><a href="#s14">8. Hệ thống riêng của game này</a><a href="#s24">9. Nhiệm vụ</a><a href="#s25">10. Cắt cảnh</a><a href="#s26">11. Giao diện</a><a href="#s27">12. Lưu game (localStorage, tiền tố xk_, 3 ô lưu)</a><a href="#s28">13. Âm thanh (WebAudio tự tạo)</a><a href="#s29">14. Đồ hoạ và hiệu năng</a><a href="#s30">15. Kiến trúc (xem game/BAN_GIAO.md, game/KHUNG.md)</a><a href="#s31">16. Còn để ngỏ</a></nav>
+<nav class="scroll"><a href="#s1">1. Tổng quan</a><a href="#s2">2. Điều khiển</a><a href="#s3">3. Nhân vật và chỉ số</a><a href="#s4">4. Chiến đấu</a><a href="#s6">5. Phát triển sức mạnh</a><a href="#s13">6. Kinh tế</a><a href="#s14">7. Di chuyển giữa vùng (xe / đi bộ / …)</a><a href="#s15">8. Hệ thống riêng của game này</a><a href="#s25">9. Nhiệm vụ</a><a href="#s26">10. Cắt cảnh</a><a href="#s27">11. Giao diện</a><a href="#s28">12. Lưu game (localStorage, tiền tố xk_, 3 ô lưu)</a><a href="#s29">13. Âm thanh (WebAudio tự tạo)</a><a href="#s30">14. Đồ hoạ và hiệu năng</a><a href="#s31">15. Kiến trúc (xem game/BAN_GIAO.md, game/KHUNG.md)</a><a href="#s32">16. Còn để ngỏ</a></nav>
 
 <main><h2 id="s1">1. Tổng quan</h2>
 <p>Phong xuyên không về thời Trần (1284–1288). Game <strong>hành động + chỉ huy theo thời gian thực</strong>: người chơi điều khiển Phong đánh tay trong trận, đồng thời ra lệnh cho ngũ (rồi cả đô) của mình. Thắng trận nhờ ba thứ cùng lúc: <strong>tay đánh, lệnh đúng lúc, và đúng giờ con nước</strong>. Không thể một mình chém hết; một ngũ biết giữ đội hình thắng mười tên đánh lẻ.</p>
@@ -220,10 +220,44 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Ngựa</strong> (chặng 3, Chương Dương): khi cưỡi, J/K đâm và chém theo hướng phi; tốc độ ngựa cộng vào sát thương; giáo, câu liêm, dây vấp làm ngựa ngã.</li>
 <li><strong>Trên thuyền:</strong> mạn thuyền tròng trành làm tụt Trụ hai bên; xô địch rơi xuống sông là hạ ngay.</li>
 </ul>
-<h2 id="s5">5. Phát triển sức mạnh – cấp, thuần thục, đồ</h2>
+<h3 id="s5">4.1 Chuỗi đòn, kết đòn, chiêu, phản đòn (bản thử ở sân tập)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Cách bấm</th>
+<th>Hiệu quả</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chuỗi 3 nhịp</td>
+<td>Đánh ×3 (bấm sớm được nhớ, nối ngay)</td>
+<td>Nhịp 1 chém xuôi · nhịp 2 chém ngược, nhanh hơn · nhịp 3 dồn sức, lướt tới (sát ×1,35, phá Trụ ×1,7)</td>
+</tr>
+<tr>
+<td>Kết đòn</td>
+<td>Đánh mạnh ngay sau nhịp 1 / 2 / 3</td>
+<td>Sau 1: xoay một vòng quét quanh mình, quật ngã lính giáp nhẹ · Sau 2: hất, phá Trụ ×2,4 · Sau 3: nện vùng 1,9 m, quật ngã. Tên theo họ vũ khí (cán dài: Quét ngang / Hất cán / Đâm xuyên; tay ngắn: Xoay chém / Hất khiên / Bổ dọc; nặng: Quật vòng / Thúc cán / Nện; tay không: Quét chân / Húc vai / Quật ngã)</td>
+</tr>
+<tr>
+<td>Chiêu (R, 50 Khí)</td>
+<td>Mỗi nhóm vũ khí một chiêu</td>
+<td>Giáo/mác: <strong>Xông đâm</strong> (lao 5 m xuyên hàng) · Đao dài/gậy: <strong>Phong ba quét</strong> (xoay hai vòng) · Gươm/khiên đao: <strong>Liên trảm</strong> (5 nhát một tên, nhát cuối choáng) · Chuỳ/rìu: <strong>Nện đất</strong> (cả vòng 3 m ngã) · Tay không: <strong>Quật hổ</strong> · Nỏ/cung: <strong>Tên liên châu</strong> (3 phát 3 tên)</td>
+</tr>
+<tr>
+<td>Phản đòn</td>
+<td>Gạt thành công rồi bấm Đánh trong 0,55 giây</td>
+<td>Đòn chắc trúng kẻ vừa bị gạt, không đỡ được, phá Trụ ×3</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Kết đòn, chiêu, phản đòn tính là đòn nặng: không đỡ hay gạt được, chỉ né. Khí: +3 mỗi đòn trúng, +2 thêm từ đòn liên hoàn thứ 3.</li>
+<li>Lính thường không có kết đòn; đội trưởng và tướng có.</li>
+</ul>
+<h2 id="s6">5. Phát triển sức mạnh – cấp, thuần thục, đồ</h2>
 <p><em>Đã chốt (người dùng chọn): cấp Phong và cả ngũ · vũ khí, giáp 5 bậc theo nguồn gốc · bảo khí có truyện hư cấu gắn sử · lấy đồ bằng mua và rèn, chiến lợi phẩm, thưởng công và nhiệm vụ.</em></p>
 <p>Ba đường mạnh lên đi song song, mỗi đường trả lời một câu hỏi: <strong>cấp</strong> (Phong khoẻ tới đâu), <strong>thuần thục</strong> (Phong quen món nào), <strong>đồ</strong> (Phong cầm gì, mặc gì). Chức và số ngũ vẫn theo mốc truyện (KICH_BAN 8.2b); sổ công vẫn là thanh thưởng (8.2c).</p>
-<h3 id="s6">5.1 Cấp của Phong</h3>
+<h3 id="s7">5.1 Cấp của Phong</h3>
 <ul>
 <li><strong>Cấp 1–30</strong>, có <strong>trần theo chặng</strong>: chặng 1 tới cấp 8, chặng 2 tới 15, chặng 3 tới 22, chặng 4 tới 30. Đủ trần thì kinh nghiệm dồn sang sổ công, không phí.</li>
 <li><strong>Kinh nghiệm</strong> từ:<ul>
@@ -263,19 +297,19 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <td><strong>Một hơi</strong> (đầy Khí thì chiêu ghép mạnh thêm) · <strong>Che bạn</strong> (đứng cạnh đồng đội thì đồng đội −20% sát thương)</td>
 </tr>
 </tbody></table>
-<h3 id="s7">5.2 Thuần thục vũ khí</h3>
+<h3 id="s8">5.2 Thuần thục vũ khí</h3>
 <ul>
 <li>Mỗi <strong>nhóm vũ khí</strong> (cán dài, tay ngắn, nặng, bắn, tay không – như bảng chiêu ghép ở KICH_BAN 8.1) có 5 bậc: <strong>Vụng → Quen → Thạo → Tinh → Bậc thầy</strong>. Tăng khi đánh trúng, gạt, hạ người bằng món đó.</li>
 <li><strong>Mở:</strong> Quen = đòn nặng tích lực · Thạo = đường võ thứ hai (<strong>phải có thầy dạy</strong> – qua bậc này là một màn tập với thầy) · Tinh = nhát cuối chiêu ghép mạnh hơn · Bậc thầy = mở dòng truyện cuối của bảo khí cùng nhóm.</li>
 <li>Đổi món nhiều thì mạnh đều; dồn một món thì lên Bậc thầy sớm. Không phạt.</li>
 </ul>
-<h3 id="s8">5.3 Cấp của ngũ</h3>
+<h3 id="s9">5.3 Cấp của ngũ</h3>
 <ul>
 <li><strong>Lính không tên</strong> lên cấp nếu sống qua trận: <strong>Tân binh → Quen trận</strong> (1 trận) <strong>→ Lính cứng</strong> (3) <strong>→ Lính già</strong> (6). Mỗi bậc thêm Máu, tay nghề (né, đỡ đúng lúc nhiều hơn), giữ hàng tốt hơn. Lính già có tên gọi tắt do Mực đặt (<em>&quot;lão Mũi Đỏ&quot;</em>) và có thể lên làm đầu ngũ khi Phong lên phó đô.</li>
 <li>Lính gục trong trận địch không kéo về được thì mất cả cấp; vì thế giữ người có giá thật, nối với <strong>mũi xuyên</strong> (§8.7) và sổ công &quot;giữ quân&quot;.</li>
 <li><strong>Người có tên</strong> (Đá, Lụa, A Sáng, Chớp…) lên cấp theo cốt truyện và sổ công, mỗi người một <strong>thang tài 3 nấc</strong> (vd Đá: húc khiên → đập cửa thành → giữ hàng không lùi; Lụa: nỏ xuyên → bắn cờ → bắn hai phát). Họ không chết ngoài kịch bản.</li>
 </ul>
-<h3 id="s9">5.4 Năm bậc đồ</h3>
+<h3 id="s10">5.4 Năm bậc đồ</h3>
 <table>
 <thead>
 <tr>
@@ -334,7 +368,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Rèn:</strong> Thường → Tốt ở lò Đá (tiền + sắt). Tốt → Danh khí chỉ thợ có tên làm được (Đá từ chặng 2; một lò ở Thăng Long; thợ rèn trong quân chặng 4), cần <strong>vật liệu hiếm</strong>: gỗ lim già, sừng trâu, da cá đuối bọc chuôi, sắt luyện ba lần. Không rèn ra bảo khí.</li>
 <li><strong>Không ngẫu nhiên:</strong> mỗi loại giặc có bảng rơi cố định (đội trưởng luôn rơi một món Tốt, lính giáp đôi khi rơi Quân khí). Không rương may rủi, không mua bằng tiền thật.</li>
 </ul>
-<h3 id="s10">5.5 Vật phẩm</h3>
+<h3 id="s11">5.5 Vật phẩm</h3>
 <table>
 <thead>
 <tr>
@@ -388,20 +422,20 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Trong trận</strong> mang: hai vũ khí, một ô đồ ném, <strong>bốn ô nhanh</strong> (phím 1–4 khi không mở vòng lệnh). Túi đồ đầy đủ mở ở làng, đêm trại và sa bàn: thẻ <em>Vũ khí · Giáp · Vật phẩm · Sổ bảo khí</em>.</li>
 <li><strong>Không lấy đồ trong nhà dân</strong> (luật của game): đồ nhặt chỉ từ giặc và trên sân trận.</li>
 </ul>
-<h3 id="s11">5.6 Cày mà không phá nhịp truyện</h3>
+<h3 id="s12">5.6 Cày mà không phá nhịp truyện</h3>
 <ul>
 <li>Chỗ cày có chủ đích: <strong>sân tập</strong> (bài lặp, bài thử có sao), <strong>việc vặt</strong> ở làng, <strong>trận lặp</strong> đã đánh (chọn từ sổ của Mực, đổi giờ con nước để khác đi), <strong>nhiệm vụ phụ</strong> dẫn tới bảo khí.</li>
 <li>Trần cấp theo chặng và kinh nghiệm việc lặp giảm dần: người cày nhiều mạnh hơn rõ, nhưng không đi xuyên game được bằng số. Người không cày vẫn qua được, vì trận chính chủ yếu thắng bằng tay đánh và lệnh.</li>
 </ul>
-<h2 id="s12">6. Kinh tế</h2>
+<h2 id="s13">6. Kinh tế</h2>
 <ul>
 <li>Có <strong>tiền đồng</strong> và <strong>Lòng dân</strong> (KICH_BAN 8.3). Tiền mua đồ Thường/Tốt, vật phẩm, vật liệu, trả tiền rèn và sửa; Lòng dân mở tin tình báo trên sa bàn và quà của dân (cơm nắm, rượu làng, đôi khi một món đồ cũ có truyện).</li>
 <li><strong>Bán chiến lợi phẩm</strong> đồ giặc ở chợ (giá thấp); đồ Quân khí có dấu kho thì nộp lại kho đổi lấy công, không bán được.</li>
 <li><strong>Giá theo chặng:</strong> kinh thành sắp trống (4.1) giá lên từng giờ; mùa phản công (chặng 3) đồ rẻ và nhiều.</li>
 </ul>
-<h2 id="s13">7. Di chuyển giữa vùng (xe / đi bộ / …)</h2>
-<h2 id="s14">8. Hệ thống riêng của game này</h2>
-<h3 id="s15">8.1 Sĩ khí và cờ hiệu</h3>
+<h2 id="s14">7. Di chuyển giữa vùng (xe / đi bộ / …)</h2>
+<h2 id="s15">8. Hệ thống riêng của game này</h2>
+<h3 id="s16">8.1 Sĩ khí và cờ hiệu</h3>
 <ul>
 <li><strong>Sĩ khí</strong> 0–100, mỗi ngũ một thanh (ta và địch). Phe nào tổng sĩ khí về 0 thì vỡ trận: lính bỏ chạy, quăng vũ khí, có thể bắt tù binh.</li>
 <li><strong>Tăng:</strong> Phong đứng gần (cộng ít), Phong <strong>hô</strong> (tốn Khí, cộng nhiều trong vòng 10 m), cờ ngũ còn đứng, hạ đội trưởng địch, thắng đấu tướng, cứu đồng đội, cảnh 🎺 trước trận (vào trận với sĩ khí cao).</li>
@@ -409,7 +443,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Mức:</strong> trên 70 hăng (đánh nhanh hơn, không lùi); 30–70 bình thường; dưới 30 dao động (đánh chậm, tự lùi, không giữ đội hình); 0 vỡ.</li>
 <li><strong>Cờ hiệu là vật trên sân:</strong> mỗi ngũ có một lính cầm cờ (cờ lưng hoặc cờ cán). Cờ đổ thì nhặt lên được (E). Bắn hạ cờ địch bằng cung, nỏ, đá ném. <strong>Cắm cờ</strong> ở một điểm (bến, đầu cầu, đồi) = chiếm điểm đó. Cướp cờ địch được ghi sổ công.</li>
 </ul>
-<h3 id="s16">8.2 Lệnh, đội hình, khắc chế</h3>
+<h3 id="s17">8.2 Lệnh, đội hình, khắc chế</h3>
 <ul>
 <li><strong>Vòng lệnh</strong> (giữ O): thời gian chậm còn 1/4, không dừng hẳn, để nhịp hành động không đứt. Chọn ngũ, rồi chọn lệnh hoặc đội hình. Lệnh nhanh Z/X/C/V không cần mở vòng.</li>
 <li><strong>Lệnh:</strong> Theo ta · Giữ chỗ · Xông (vào điểm / người Phong đang nhìn) · Rút (về chỗ Phong hoặc điểm tập kết) · Bắn tự do / Bắn tập trung (cung, nỏ) · Mai phục (nằm im tới khi địch vào tầm).</li>
@@ -460,7 +494,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Mở dần theo chặng:</strong> chặng 1 một ngũ, lệnh nhanh; chặng 2 thêm đội hình và hai ngũ; chặng 3 ba ngũ, lệnh Mai phục, cưỡi ngựa; chặng 4 cả đô (bốn ngũ), lệnh theo cánh và gọi Cò truyền tin cho ngũ ở xa (lệnh tới chậm vài giây).</li>
 <li>AI ngũ mở rộng từ <code>dong-doi.js</code>: mỗi đầu ngũ có hồ sơ (Đá liều, Lụa cẩn thận, A Sáng thích vòng sau), nên cùng một lệnh mỗi ngũ làm hơi khác.</li>
 </ul>
-<h3 id="s17">8.3 Con nước và địa hình</h3>
+<h3 id="s18">8.3 Con nước và địa hình</h3>
 <ul>
 <li><strong>Mực nước là đồng hồ trận.</strong> HUD có một cây cọc nhỏ với vạch rêu; nước lên xuống theo lịch của từng trận. Nhiều trận thắng nhờ <strong>giữ được tới giờ nước</strong> chứ không nhờ hạ hết địch (Bạch Đằng: giữ chân thuyền giặc tới khi nước ròng, cọc lộ).</li>
 <li><strong>Nước:</strong> sâu thì chỉ bơi (không cầm vũ khí dài, giáp nặng chìm nhanh); nông ngang gối thì chậm 30%; thuyền mắc cạn khi nước rút, nghiêng, lính trên đó mất Trụ.</li>
@@ -470,7 +504,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Lửa:</strong> lan theo gió trên thuyền, cầu phao, kho lương; làm sĩ khí gần đó giảm; đẩy địch xuống nước.</li>
 <li><strong>Mưa</strong> (Như Nguyệt): dây cung, dây nỏ nhão, bắn yếu; đất trơn, né trượt xa hơn.</li>
 </ul>
-<h3 id="s18">8.4 Sa bàn trước trận</h3>
+<h3 id="s19">8.4 Sa bàn trước trận</h3>
 <ul>
 <li>Mỗi trận lớn mở bằng <strong>sa bàn</strong>: bàn cát low-poly nhìn từ trên, có sông, cọc, quân hai bên bằng thẻ gỗ, và lịch con nước của trận.</li>
 <li><strong>Chọn:</strong> đường đánh (2–3 lối, có lối chỉ mở khi sổ công đủ – xem KICH_BAN 8.2c), chỗ xuất phát của từng ngũ, đồ mang theo (hai vũ khí + một ô ném), tên, thuốc, khiên dự phòng – mua bằng tiền đồng.</li>
@@ -478,7 +512,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li>Mực đứng bên sa bàn, ghi chú bằng chữ của cậu ta; Đại vương hoặc tướng giao nhiệm vụ chính, nhiệm vụ phụ (cứu dân, cướp cờ, giữ người).</li>
 <li><strong>Sau trận:</strong> bảng thương vong, sổ công, chọn thưởng (người, tiền đồng, cờ hiệu, quyền chọn đường). Người chết trong ngũ không quay lại; ngũ được bù bằng người mới.</li>
 </ul>
-<h3 id="s19">8.5 Đấu tướng giữa trận</h3>
+<h3 id="s20">8.5 Đấu tướng giữa trận</h3>
 <ul>
 <li>Đến gần tướng hoặc trùm địch thì có thể <strong>thách đấu</strong> (E): quân hai bên lùi lại thành vòng tròn, đứng xem và hò reo theo từng đòn; người ngoài không chen vào.</li>
 <li>Thắng: phe địch mất nhiều sĩ khí, có khi vỡ luôn; Phong học được chiêu của trùm (bảng trùm ở KICH_BAN 8.1). Thua: Phong bị đẩy ra khỏi vòng, không chết, nhưng sĩ khí ta giảm. Chạy ra khỏi vòng giữa chừng cũng mất sĩ khí.</li>
@@ -488,7 +522,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 </blockquote>
 </li>
 </ul>
-<h3 id="s20">8.6 Trận lớn nhiều ngày</h3>
+<h3 id="s21">8.6 Trận lớn nhiều ngày</h3>
 <ul>
 <li>Ba trận lớn kéo dài <strong>hai đến ba ngày</strong> (bảng ở KICH_BAN 8.4b); các trận khác vẫn một ngày.</li>
 <li><strong>Chiến trường chia ba cánh</strong> (trái · giữa · phải), mỗi cánh có một tướng ta và một tướng giặc. Phong chỉ đứng ở một cánh; hai cánh kia đánh <strong>bằng con số</strong> (khối xa, §14) và đổi theo quyết định của người chơi lẫn tính cách hai tướng (§8.8).</li>
@@ -504,7 +538,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Tích luỹ giữa các ngày:</strong> máu Phong hồi đầy; thương của lính, sĩ khí ngũ (giữ một nửa phần lệch so với 50), vạch chiến tuyến ba cánh, số quân khối xa được <strong>giữ sang ngày sau</strong>. Thua một ngày không thua cả trận: vạch lùi, ngày sau khó hơn.</li>
 <li><strong>Lưu:</strong> tự lưu đầu mỗi ngày và mỗi đêm (<code>xk_</code>).</li>
 </ul>
-<h3 id="s21">8.7 Mũi xuyên chém tướng</h3>
+<h3 id="s22">8.7 Mũi xuyên chém tướng</h3>
 <ul>
 <li>Nhiệm vụ đặc biệt của ngũ Phong (từ chặng 2 trở đi): làm <strong>mũi dùi</strong> đâm xuyên trận giặc nhắm vào <strong>tướng</strong> hoặc <strong>cờ tiết chế</strong> của một cánh.</li>
 <li><strong>Cách chơi:</strong><ol>
@@ -516,7 +550,7 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Thành:</strong> chém tướng hoặc bắt sống (công lớn nhất sổ công) → cánh giặc ấy mất phần lớn sĩ khí, thường vỡ ngay; cờ giặc đổ thì khối xa của cánh ấy lùi. <strong>Hỏng:</strong> khe khép lại, ngũ bị kẹp giữa hai hàng – phải ra lệnh Vòng tròn rồi Rút; người gục ở trong trận địch không kéo về được.</li>
 <li><strong>Giá:</strong> đây là chỗ ngũ dễ mất người nhất. Tướng ta (§8.8) có khi cấm xuyên khi khe chưa đủ; xuyên trái lệnh mà thành vẫn được công, nhưng sổ công ghi thêm một lần &quot;trái lệnh&quot;.</li>
 </ul>
-<h3 id="s22">8.8 Tướng có tính cách</h3>
+<h3 id="s23">8.8 Tướng có tính cách</h3>
 <p>Mỗi tướng (cả hai phe) có <strong>một kiểu</strong> và hai đến ba <strong>thói quen</strong> – quyết định cánh của họ đánh ra sao khi người chơi không đứng đó, và là thứ sa bàn bắt người chơi đoán.</p>
 <table>
 <thead>
@@ -557,18 +591,18 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Trên sa bàn</strong> (§8.4): người chơi đặt &quot;dự đoán&quot; cho tướng giặc mỗi cánh (họ sẽ phục binh ở đâu, lúc nào xuất trận). Đoán đúng: cánh ta bắt đầu với vạch nhích lên, mở thêm lựa chọn ban đêm. Biết kiểu tướng nhờ tù binh, lời dân, hoặc đã gặp ở chặng trước.</li>
 <li><strong>Tướng ta ra lệnh cho Phong</strong> theo kiểu của mình (tướng mưu lược giao nhiệm vụ cụ thể; tướng bản năng chỉ nói &quot;đi theo ta&quot;). Lời tướng nói qua Cò chạy tin hoặc tiếng trống.</li>
 </ul>
-<h3 id="s23">8.9 Cắt cảnh toàn cảnh khi trận đổi chiều</h3>
+<h3 id="s24">8.9 Cắt cảnh toàn cảnh khi trận đổi chiều</h3>
 <ul>
 <li>Khi <strong>một cánh vỡ, tướng xuất trận, mũi xuyên thành, con nước đổi, hoặc cờ chủ đổ</strong>: máy kéo lên cao <strong>2–3 giây</strong> nhìn cả chiến trường (khối xa chạy, cờ đổ), thời gian chậm, chữ to kiểu tranh cuộn (vd <em>&quot;Cánh trái vỡ!&quot;</em>, <em>&quot;Nước rút!&quot;</em>), kèm <strong>một câu bình</strong> của một tướng hoặc Mực (&quot;Hắn bỏ cờ lại sau lưng rồi.&quot;). Rồi máy hạ về sau lưng Phong.</li>
 <li>Tối đa một lần mỗi 60 giây để không phá nhịp; có thể bấm bỏ qua. Ngoài cắt cảnh, góc màn hình có <strong>bản đồ nhỏ ba cánh</strong> (vạch chiến tuyến + cờ) và dòng tin ngắn.</li>
 <li>Làm bằng lệnh cảnh có sẵn: thêm <code>@toan_canh &lt;chữ&gt; &lt;người nói&gt; &lt;câu&gt;</code> (máy bay lên theo đường cung, gọi khi động cơ trận phát sự kiện <code>doi_chieu</code>).</li>
 </ul>
-<h2 id="s24">9. Nhiệm vụ</h2>
-<h2 id="s25">10. Cắt cảnh</h2>
-<h2 id="s26">11. Giao diện</h2>
-<h2 id="s27">12. Lưu game (localStorage, tiền tố <code>xk_</code>, 3 ô lưu)</h2>
-<h2 id="s28">13. Âm thanh (WebAudio tự tạo)</h2>
-<h2 id="s29">14. Đồ hoạ và hiệu năng – mô hình ba tầng chi tiết</h2>
+<h2 id="s25">9. Nhiệm vụ</h2>
+<h2 id="s26">10. Cắt cảnh</h2>
+<h2 id="s27">11. Giao diện</h2>
+<h2 id="s28">12. Lưu game (localStorage, tiền tố <code>xk_</code>, 3 ô lưu)</h2>
+<h2 id="s29">13. Âm thanh (WebAudio tự tạo)</h2>
+<h2 id="s30">14. Đồ hoạ và hiệu năng – mô hình ba tầng chi tiết</h2>
 <table>
 <thead>
 <tr>
@@ -607,8 +641,8 @@ hr{border:0;border-top:1px dashed var(--line);margin:32px 0}em{color:var(--mute)
 <li><strong>Quy mô mới</strong> (KICH_BAN 8.4): giữ trần 100 lính thật (Gần + Vừa) như Xuyên Hè, thêm tới vài trăm quân khối Xa cho các trận lớn.</li>
 <li>Hướng đã chốt: xem <code>KICH_BAN.md</code> mục 8.5. Giữ low-poly tranh vẽ của loạt; hai bảng màu (hiện đại: 32 màu Xuyên Hè · thời Trần: gốm hoa nâu + sơn son); chuyển thời bằng nước loang; mặt nước có con nước; điểm gắn vũ khí trên khung xương; quân phục ba bậc ba phe; ánh sáng theo trận; cảnh hô hào kiểu tranh cuộn; HUD hoa văn gốm.</li>
 </ul>
-<h2 id="s30">15. Kiến trúc (xem <code>game/BAN_GIAO.md</code>, <code>game/KHUNG.md</code>)</h2>
-<h2 id="s31">16. Còn để ngỏ</h2>
+<h2 id="s31">15. Kiến trúc (xem <code>game/BAN_GIAO.md</code>, <code>game/KHUNG.md</code>)</h2>
+<h2 id="s32">16. Còn để ngỏ</h2>
 <ul>
 <li>Thứ tự làm thử: <del>sân tập một ngũ (đánh có nhịp, lệnh, đội hình, sĩ khí, cờ, con nước)</del> (đã có <code>game/san-tap.html</code>) → khối quân Xa + ba cánh đánh bằng con số → mũi xuyên → sa bàn + tính cách tướng → một trận hai ngày có đêm ở trại → đấu tướng → cắt cảnh toàn cảnh.</li>
 <li>Sân tập đã có bản thử §5 (<code>game/src/san-tap/tien.js</code>): cấp, nết, thuần thục, đồ 5 bậc, rơi đồ cố định, ô nhanh, lò rèn, sổ bảo khí. Trong sân tập phím 1–4 là ô nhanh, đội hình đổi khi mở vòng lệnh.</li>
