@@ -125,6 +125,8 @@ export function taoQuan({ look, D, phe, ten = '', vk2 = null, giap = 0, skill = 
   rig.vkTay = HAI_TAY.has(u.vk) ? vkTay[u.vk]?.[0] : null;
   if (ky) lenNgua(u, ky);
   QUAN.push(u);
+  u.day = [0, 0]; u.sang = 0; u.daMat = [];   // văng lùi, nháy sáng khi trúng (san-tap.js)
+  rig.g.traverse((o) => { if (o.isSkinnedMesh && o.material.customProgramCacheKey?.().startsWith?.('gopDa')) u.daMat.push(o.material); });
   return u;
 }
 export function doiVK(u) {
@@ -198,11 +200,11 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
   if (def.st === 'do' && mat && !nang) {
     if (!ten && att && DONG_HO.t - def.doT0 < (def.gatCua || .2)) {   // gạt
       att.tru -= 38; def.khi = Math.min(100, def.khi + 12 * (def.khiK || 1)); def.the = Math.min(def.theMax || 100, def.the + 10);
-      phat('gat', { att, def }); if (att.tru <= 0) choang(att); else { datTT(att, 'trung'); att.stT = -.25; }
+      day(att, def, 3.5); phat('gat', { att, def }); if (att.tru <= 0) choang(att); else { datTT(att, 'trung'); att.stT = -.25; }
       return 'gat';
     }
     const kh = def.P.khien ? .55 : 1;
-    def.tru -= tru * kh * (ten ? .4 : 1); def.the -= 8; phat('do', { att, def });
+    def.tru -= tru * kh * (ten ? .4 : 1); def.the -= 8; if (att && !ten) { day(def, att, 1.2); day(att, def, .6); } phat('do', { att, def });
     if (def.tru <= 0) choang(def);
     return 'do';
   }
@@ -223,12 +225,19 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
   def.hp -= dmg; def.tru -= tru * o.truK * (sau ? 1.4 : 1); def.sauHit = 0;
   if (def.batTu) { def.hp = Math.max(def.hp, 1); def.tru = Math.max(def.tru, def.batTu === 2 ? 1 : -1); }
   if (def.ky && (nang || att?.P.chanKy) && Math.random() < (nang ? .8 : .25)) { xuongNgua(def); choang(def); phat('nga-ngua', def); }
+  if (att && !ten) day(def, att, nang ? 5.5 : sau ? 3 : 1.8);
+  def.sang = nang ? 1 : .7;
   phat('trung', { att, def, dmg, nang, sau, ten });
-  if (def.hp <= 0) { raKhoi(def, att); return 'ha'; }
+  if (def.hp <= 0) { if (att && !ten) day(def, att, nang ? 4 : 2.5); raKhoi(def, att); return 'ha'; }
   if (dangCho) { datTT(def, 'nga'); def.iframe = 1.7; def.tru = def.truMax * .5; phat('quat', { v: def }); }   // bị đánh lúc choáng: ngã, không khoá đòn liên tiếp
   else if (def.tru <= 0) choang(def);
   else if (def.st !== 'vung' || nang || sau || def.P.ho === 'ban') { datTT(def, 'trung'); def.atk = null; }
   return 'trung';
+}
+/* văng lùi theo hướng kẻ đánh → người bị đánh */
+export function day(u, att, luc) {
+  if (!att || !u) return; const dx = u.root.position.x - att.root.position.x, dz = u.root.position.z - att.root.position.z, l = Math.hypot(dx, dz) || 1;
+  const k = u.ky ? .35 : u.tuong ? .5 : u.la === 1 ? .6 : 1; u.day[0] += dx / l * luc * k; u.day[1] += dz / l * luc * k;
 }
 export function choang(u) { u.tru = 0; u.atk = null; datTT(u, 'cho'); phat('choang', u); }
 export function quatNga(u, att) { if (!songSot(u)) return; u.hp -= 12; u.atk = null; if (u.hp <= 0) return raKhoi(u, att); if (u.chanVung) { datTT(u, 'trung'); return; } datTT(u, 'nga'); }
@@ -281,8 +290,11 @@ export function capNhat(u, dt, t, cam) {
   const toc = (u.ky ? 1 : (GIAP[u.giap]?.[4] || 1)) * dh.toc * (u.st === 'do' ? .45 : 1);
   if (coDi) { u.root.position.x += u.vt.x * toc * dt; u.root.position.z += u.vt.z * toc * dt; }
   u.dangDi = coDi ? Math.hypot(u.vt.x, u.vt.z) * toc : 0;
-  // giữ trong sân, không lội sâu
+  // văng lùi (tắt dần), nháy sáng
   const p = u.root.position;
+  if (u.day[0] || u.day[1]) { p.x += u.day[0] * dt; p.z += u.day[1] * dt; const g = Math.exp(-9 * dt); u.day[0] *= g; u.day[1] *= g; if (Math.abs(u.day[0]) + Math.abs(u.day[1]) < .05) u.day[0] = u.day[1] = 0; }
+  if (u.sang > 0) { u.sang = Math.max(0, u.sang - dt * 7); for (const m of u.daMat) m.emissive.setScalar(u.sang * .8); }
+  // giữ trong sân, không lội sâu
   p.x = Math.max(BIEN.x0, Math.min(BIEN.x1, p.x)); p.z = Math.max(BIEN.z0, Math.min(BIEN.z1, p.z));
   for (let i = 0; i < 6 && diaHinh(p.x, p.z).chan; i++) p.z += .08;
   // đẩy nhau ra (không chồng lên)

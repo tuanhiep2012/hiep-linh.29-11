@@ -14,13 +14,38 @@ const CHARS = await (async () => { const t = await (await fetch('./src/render/ch
 const LOOK = Object.fromEntries(CHARS.map((c) => [c.id, c.look]));
 
 /* ---------- âm thanh tự tạo ---------- */
-function am(kieu) {
-  const AC = getAC(); if (!AC) return; const o = amOut(), t = AC.currentTime;
+function am(kieu, k = 1) {
+  const AC = getAC(); if (!AC || k < .05) return; const o = AC.createGain(), t = AC.currentTime; o.gain.value = Math.min(1.2, k); o.connect(amOut());
   const tone = (f, d, type = 'square', v = .12, f2) => { const os = AC.createOscillator(), g = AC.createGain(); os.type = type; os.frequency.setValueAtTime(f, t); if (f2) os.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); os.connect(g).connect(o); os.start(t); os.stop(t + d); };
   const noise = (d, f, v = .2, q = 1) => { const b = AC.createBuffer(1, AC.sampleRate * d, AC.sampleRate), a = b.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / a.length); const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; g.gain.value = v; s.buffer = b; s.connect(fl).connect(g).connect(o); s.start(t); };
   ({ do: () => { tone(820, .12, 'square', .06); noise(.08, 2400, .15); }, gat: () => { tone(1500, .35, 'sine', .14); tone(2250, .3, 'sine', .08); noise(.06, 4000, .2); },
-    trung: () => noise(.12, 500, .35, .8), vung: () => noise(.16, 1200, .1, .6), ne: () => noise(.2, 700, .08, .5), ho: () => { tone(180, .5, 'sawtooth', .1, 140); tone(270, .5, 'sawtooth', .06, 210); },
+    trung: () => { noise(.12, 500, .35, .8); tone(150, .1, 'sine', .22, 70); },
+    trungN: () => { noise(.2, 320, .5, .7); tone(110, .22, 'sine', .4, 45); noise(.05, 2600, .15); },
+    ha: () => { tone(80, .4, 'sine', .45, 38); noise(.3, 240, .35, .6); },
+    lien: () => tone(660, .08, 'triangle', .07, 990), vung: () => noise(.16, 1200, .1, .6), ne: () => noise(.2, 700, .08, .5), ho: () => { tone(180, .5, 'sawtooth', .1, 140); tone(270, .5, 'sawtooth', .06, 210); },
     trong: () => { tone(90, .35, 'sine', .3, 50); noise(.1, 200, .2); }, ten: () => noise(.08, 3000, .06, 2), co: () => tone(520, .25, 'triangle', .1, 260), thang: () => [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, .3, 'triangle', .1), i * 140)) })[kieu]?.();
+}
+
+/* ---------- cảm giác đòn: khựng hình, rung máy, chậm hình, vệt chém, liên hoàn ---------- */
+const DON = { khung: 0, rung: 0, cham: 0, lien: 0, lienT: 0 };
+const khung = (t) => { DON.khung = Math.max(DON.khung, t); };
+const rung = (a) => { DON.rung = Math.max(DON.rung, a); };
+const cham = (t) => { DON.cham = Math.max(DON.cham, t); };
+const rungMay = (ms) => { try { navigator.vibrate?.(ms); } catch { /* */ } };
+const gan = (u) => (phong ? Math.max(0, 1 - Math.hypot(u.root.position.x - phong.root.position.x, u.root.position.z - phong.root.position.z) / 22) : 1);
+const VET = [], VET_G = new THREE.RingGeometry(.75, 1.2, 24, 1, -1.2, 2.4);
+function vet(u, nang) {
+  const m = new THREE.Mesh(VET_G, new THREE.MeshBasicMaterial({ color: nang ? '#ffcf7a' : '#fff4dc', transparent: true, opacity: .75, side: THREE.DoubleSide, depthWrite: false, depthTest: false }));
+  m.renderOrder = 5;
+  const s = (u.P.tam || 1.2) * (nang ? 1.15 : .9);
+  m.position.copy(u.root.position); m.position.y += nang ? 1.1 : 1.35; m.rotation.set(-Math.PI / 2 + (nang ? .25 : -.35), 0, u.huong - Math.PI / 2, 'YXZ');
+  m.scale.setScalar(s * .7); scene.add(m); VET.push({ m, t: 0, s });
+}
+function lienHoan(tang) {
+  if (!tang) { DON.lien = 0; $('lienHoan').classList.remove('hien'); return; }
+  DON.lien++; DON.lienT = 1.8;
+  if (DON.lien >= 2) { const e = $('lienHoan'); e.innerHTML = `<b>${DON.lien}</b> liên hoàn`; e.classList.remove('nay'); void e.offsetWidth; e.classList.add('hien', 'nay'); }
+  if (DON.lien >= 3 && phong) { phong.khi = Math.min(100, phong.khi + 2); if (DON.lien % 5 === 0) am('lien'); }
 }
 
 /* ---------- hiệu ứng: tia lửa, chữ nổi ---------- */
@@ -156,16 +181,24 @@ const G = {
 };
 
 /* ---------- sự kiện → hiệu ứng, đếm ---------- */
-nghe('do', ({ def }) => { am('do'); tia(ngucU(def), '#ffe0a0', 6); if (def === phong) G.dem.do = (G.dem.do || 0) + 1; });
-nghe('gat', ({ att, def }) => { am('gat'); tia(ngucU(def), '#fff6c0', 18); chu(def.root.position, 'GẠT!', '#ffe07a', 22); if (def === phong) G.dem.gat = (G.dem.gat || 0) + 1; });
+nghe('do', ({ att, def }) => { am('do', gan(def)); if (def === phong || att === phong) { khung(.04); rung(.04); } tia(ngucU(def), '#ffe0a0', 6); if (def === phong) G.dem.do = (G.dem.do || 0) + 1; });
+nghe('gat', ({ att, def }) => { am('gat', gan(def)); if (def === phong) { khung(.13); rung(.1); cham(.35); rungMay(40); } tia(ngucU(def), '#fff6c0', 18); chu(def.root.position, 'GẠT!', '#ffe07a', 22); if (def === phong) G.dem.gat = (G.dem.gat || 0) + 1; });
 nghe('ne-trung', (u) => { if (u === phong) { G.dem.neDo = (G.dem.neDo || 0) + 1; chu(u.root.position, 'Né!', '#bfe8ff'); } });
 nghe('ne', () => am('ne'));
-nghe('trung', ({ def, dmg, sau }) => { am('trung'); tia(ngucU(def), '#c0392b', 5); if (sau) chu(def.root.position, 'Sau lưng!', '#ffb070', 14); if (def === phong) $('dau').style.opacity = .55; });
-nghe('vung-gio', ({ u }) => am('vung'));
+nghe('trung', ({ att, def, dmg, sau, nang, ten }) => {
+  am(nang ? 'trungN' : 'trung', gan(def)); tia(ngucU(def), nang ? '#ffb070' : '#c0392b', nang ? 12 : 5);
+  if (att === phong) { khung(nang ? .1 : .05); rung(nang ? .14 : .05); rungMay(nang ? 35 : 15); lienHoan(true); }
+  if (def === phong) { khung(.07); rung(nang ? .22 : .12); rungMay(60); lienHoan(false); }
+  if (sau) chu(def.root.position, 'Sau lưng!', '#ffb070', 14); if (def === phong) $('dau').style.opacity = .55; });
+nghe('vung-gio', ({ u }) => { am('vung', gan(u)); if (u.atk && !u.atk.ban && (u === phong || gan(u) > .55)) vet(u, u.atk.nang); });
 nghe('choang', (u) => chu(u.root.position, 'Choáng!', '#ffffff', 16));
 nghe('ra', ({ u, att, bat }) => {
   if (bat) { G.dem.bat = (G.dem.bat || 0) + 1; chu(u.root.position, 'Bắt sống · +công', '#ffd060', 18); }
-  if (att === phong) phong.khi = Math.min(100, phong.khi + (u.la === 2 ? 30 : 8));
+  if (att === phong) {
+    phong.khi = Math.min(100, phong.khi + (u.la === 2 ? 30 : 8)); am('ha'); khung(.12); rung(.18); rungMay(50);
+    const conLai = QUAN.filter((v) => v.phe === 'dich' && songSot(v)).length;
+    if (u.la === 2 || u.tuong || conLai === 0) { cham(.9); rung(.3); }
+  }
   if (u === phong) phongGuc();
 });
 nghe('chan-ky', ({ u }) => { G.dem.chanKy = (G.dem.chanKy || 0) + 1; chu(u.root.position, 'Chặn kỵ!', '#ffd060', 22); am('gat'); });
@@ -403,7 +436,10 @@ function buocGame(dt) {
 function loop(now) {
   const thuc = Math.min(.05, (now - t0) / 1000); t0 = now;
   if (TOAN.t > 0) { TOAN.t -= thuc; if (TOAN.t <= 0) { $('toanCanh').classList.remove('hien'); document.body.classList.remove('tc'); } }
-  const dt = dang ? (banhMo ? thuc * .25 : TOAN.t > 0 ? thuc * .3 : thuc) : 0; tt += thuc;
+  DON.khung -= thuc; DON.cham -= thuc; DON.rung *= Math.exp(-9 * thuc); DON.lienT -= thuc; if (DON.lien && DON.lienT <= 0) lienHoan(false);
+  const kDon = DON.khung > 0 ? .03 : DON.cham > 0 ? .3 : 1;
+  const dt = dang ? (banhMo ? thuc * .25 : TOAN.t > 0 ? thuc * .3 : thuc * kDon) : 0; tt += thuc;
+  for (let i = VET.length - 1; i >= 0; i--) { const v = VET[i]; v.t += thuc; const k = v.t / .22; v.m.scale.setScalar(v.s * (.7 + k * .45)); v.m.material.opacity = .75 * (1 - k); if (k >= 1) { scene.remove(v.m); v.m.material.dispose(); VET.splice(i, 1); } }
   for (let k = 0; k < (window.__toc || 1); k++) buocGame(dt);
   for (let i = TIA.length - 1; i >= 0; i--) { const s = TIA[i]; s.t += thuc; s.v.y -= 12 * thuc; s.m.position.addScaledVector(s.v, thuc); s.m.scale.setScalar(Math.max(.01, 1 - s.t * 2)); if (s.t > .5) { scene.remove(s.m); TIA.splice(i, 1); } }
   for (let i = CHU.length - 1; i >= 0; i--) {
@@ -423,6 +459,7 @@ function loop(now) {
     const hi = new THREE.Vector3(q.x + Math.sin(ORB.yaw + .5) * 13, q.y + 17, q.z + Math.cos(ORB.yaw + .5) * 13);
     cam.position.lerp(hi, k); tgt.lerp(new THREE.Vector3(q.x, q.y + .5, q.z), k);
   }
+  if (DON.rung > .005) { const a = DON.rung; cam.position.x += (Math.random() - .5) * a; cam.position.y += (Math.random() - .5) * a; tgt.x += (Math.random() - .5) * a * .5; }
   cam.lookAt(tgt); theoMat(p);
   veHud();
   renderer.render(scene, cam); requestAnimationFrame(loop);
@@ -430,4 +467,4 @@ function loop(now) {
 $('oNhanh').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-q]'); if (b && dang) { e.preventDefault(); TIEN.dungNhanh(+b.dataset.q); } });
 veMenu(); requestAnimationFrame(loop);
 khiBam(() => {});
-window.__st = { TIEN, VONG, G, batDau, get buoc() { return buocI; }, get mucBen() { return mucBen; }, QUAN, NGU, PHIM, BAM, ORB, get phong() { return phong; }, get ta() { return ta; }, raLenh, doiHinh, get dang() { return dang; } };
+window.__st = { DON, VET, TIEN, VONG, G, batDau, get buoc() { return buocI; }, get mucBen() { return mucBen; }, QUAN, NGU, PHIM, BAM, ORB, get phong() { return phong; }, get ta() { return ta; }, raLenh, doiHinh, get dang() { return dang; } };
