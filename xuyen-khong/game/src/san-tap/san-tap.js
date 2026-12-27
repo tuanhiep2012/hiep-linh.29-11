@@ -2,7 +2,7 @@
    Xem thiet-ke/GDD.md §2–4, §8. Dữ liệu bài ở bai.js; lính ở quan.js; ngũ + AI ở ngu.js; cảnh ở the-gioi.js. */
 import * as THREE from 'three';
 import { renderer, scene, cam, nen, NUOC, BEN, songNuoc, coBay, theoMat, lamThuyen, lamMoc, diaHinh, tm } from './the-gioi.js';
-import { QUAN, taoQuan, capNhat, capNhatNgua, nghe, phat, danh, ne, doDon, ho, doiVK, raKhoi, nhanDon, songSot, kc, quayVe, huongToi, DONG_HO, coBayRieng, VKP, chieu, chieuCua, CHIEU, GIA_CHIEU } from './quan.js';
+import { QUAN, taoQuan, capNhat, capNhatNgua, nghe, phat, danh, ne, doDon, ho, doiVK, raKhoi, nhanDon, songSot, kc, quayVe, huongToi, DONG_HO, coBayRieng, VKP, chieu, chieuCua, CHIEU, GIA_CHIEU, themKhi } from './quan.js';
 import { NGU, VONG, taoNgu, themVao, capNhatNgu, aiLinh, doiSk, songTv, tam, haCo, nhatCo, DOI_HINH, LENH } from './ngu.js';
 import { BAI } from './bai.js';
 import * as TIEN from './tien.js';
@@ -54,7 +54,7 @@ function lienHoan(tang) {
   if (!tang) { DON.lien = 0; $('lienHoan').classList.remove('hien'); return; }
   DON.lien++; DON.lienT = 1.8;
   if (DON.lien >= 2) { const e = $('lienHoan'); e.innerHTML = `<b>${DON.lien}</b> liên hoàn`; e.classList.remove('nay'); void e.offsetWidth; e.classList.add('hien', 'nay'); }
-  if (DON.lien >= 3 && phong) { phong.khi = Math.min(100, phong.khi + 2); if (DON.lien % 5 === 0) am('lien'); }
+  if (DON.lien >= 3 && phong) { themKhi(phong, 2); if (DON.lien % 5 === 0) am('lien'); }
 }
 
 /* ---------- hiệu ứng: tia lửa, chữ nổi ---------- */
@@ -198,7 +198,7 @@ nghe('ne-trung', (u) => { if (u === phong) { G.dem.neDo = (G.dem.neDo || 0) + 1;
 nghe('ne', () => am('ne'));
 nghe('trung', ({ att, def, dmg, sau, nang, ten }) => {
   am(nang ? 'trungN' : 'trung', gan(def)); tia(ngucU(def), nang ? '#ffb070' : '#c0392b', nang ? 12 : 5);
-  if (att === phong) { phong.khi = Math.min(100, phong.khi + 3); khung(nang ? .1 : .05); rung(nang ? .14 : .05); rungMay(nang ? 35 : 15); lienHoan(true); }
+  if (att === phong) { themKhi(phong, 3); khung(nang ? .1 : .05); rung(nang ? .14 : .05); rungMay(nang ? 35 : 15); lienHoan(true); }
   if (def === phong) { khung(.07); rung(nang ? .22 : .12); rungMay(60); lienHoan(false); }
   if (sau) chu(def.root.position, 'Sau lưng!', '#ffb070', 14); if (def === phong) $('dau').style.opacity = .55; });
 nghe('vung-gio', ({ u, m, cx, cz }) => {
@@ -215,7 +215,7 @@ nghe('choang', (u) => chu(u.root.position, 'Choáng!', '#ffffff', 16));
 nghe('ra', ({ u, att, bat }) => {
   if (bat) { G.dem.bat = (G.dem.bat || 0) + 1; chu(u.root.position, 'Bắt sống · +công', '#ffd060', 18); }
   if (att === phong) {
-    phong.khi = Math.min(100, phong.khi + (u.la === 2 ? 30 : 8)); am('ha'); khung(.12); rung(.18); rungMay(50);
+    themKhi(phong, u.la === 2 ? 30 : 8); am('ha'); khung(.12); rung(.18); rungMay(50);
     const conLai = QUAN.filter((v) => v.phe === 'dich' && songSot(v)).length;
     if (u.la === 2 || u.tuong || conLai === 0) { cham(.9); rung(.3); }
   }
@@ -301,7 +301,7 @@ function dieuKhien(dt) {
   const l = Math.hypot(ix, iz); if (l > 1) { ix /= l; iz /= l; }
   const s = Math.sin(ORB.yaw), c = Math.cos(ORB.yaw), dx = ix * c + iz * s, dz = -ix * s + iz * c;
   const chay = PHIM.shift && u.the > 5 && u.st === 'tudo', v = chay ? 6.2 : 4.2;
-  u.vt.set(dx * v, 0, dz * v); if (chay && l > .2) u.the -= 9 * dt;
+  u.vt.set(dx * v, 0, dz * v); if (chay && l > .2) u.the -= 9 * dt * (u.theK || 1);
   // đối thủ gần nhất phía trước
   const gan = QUAN.filter((v) => v.phe !== u.phe && songSot(v)).map((v) => ({ v, d: kc(u, v) })).sort((a, b) => a.d - b.d);
   const khoa = gan.find(({ v, d }) => d < 4.5 && (d < 2.2 || (() => { const f = huongToi(u), x = v.root.position.x - u.root.position.x, z = v.root.position.z - u.root.position.z; return (f.x * x + f.z * z) / d > .2; })()))?.v;
@@ -311,7 +311,7 @@ function dieuKhien(dt) {
   // đánh / bắt sống
   if (BAM.has('j')) {
     const cho = gan.find(({ v, d }) => v.st === 'cho' && d < 1.9)?.v;
-    if (cho && u.st === 'tudo') { quayVe(u, cho.root.position.x, cho.root.position.z); raKhoi(cho, u, true); u.khi = Math.min(100, u.khi + 15); }
+    if (cho && u.st === 'tudo') { quayVe(u, cho.root.position.x, cho.root.position.z); raKhoi(cho, u, true); themKhi(u, 15); }
     else { if (khoa) quayVe(u, khoa.root.position.x, khoa.root.position.z); danh(u, false); }
   }
   if (BAM.has('k')) { if (khoa) quayVe(u, khoa.root.position.x, khoa.root.position.z); danh(u, true); }
@@ -391,6 +391,10 @@ function ketThuc(thang, ly = '') {
 const moTui = (tab) => { $('tuiNen').style.display = 'flex'; TIEN.veTui($('tui'), tab); };
 $('tui').addEventListener('dong', () => { if ($('menu').style.display !== 'none') veMenu(); });
 $('kqTui').onclick = () => moTui('nv'); $('moTui').onclick = () => moTui('nv');
+let xemCS = false;   // đang đọc thuyết minh chỉ số: dừng trận
+function moCS(k) { xemCS = true; $('csPop').innerHTML = TIEN.moTaChiSo(k, phong) + '<button id="csDong">Đã hiểu · chơi tiếp</button>'; $('csPop').style.display = 'block'; $('csDong').onclick = dongCS; }
+function dongCS() { xemCS = false; $('csPop').style.display = 'none'; }
+document.querySelectorAll('[data-cs]').forEach((e) => e.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); ev.preventDefault(); moCS(e.dataset.cs); }));
 $('kqLai').onclick = () => batDau(baiI); $('kqTiep').onclick = () => batDau(baiI + 1); $('kqMenu').onclick = () => { donSan(); veMenu(); };
 function veMenu() {
   $('moTui').innerHTML = `Túi đồ · Lò rèn <small>Cấp ${TIEN.S.cap} · ${TIEN.S.dong} đồng${TIEN.S.diem || TIEN.S.netCho.length ? ' · có điểm chờ cộng' : ''}</small>`;
@@ -465,7 +469,7 @@ function loop(now) {
   if (TOAN.t > 0) { TOAN.t -= thuc; if (TOAN.t <= 0) { $('toanCanh').classList.remove('hien'); document.body.classList.remove('tc'); } }
   DON.khung -= thuc; DON.cham -= thuc; DON.rung *= Math.exp(-9 * thuc); DON.lienT -= thuc; if (DON.lien && DON.lienT <= 0) lienHoan(false);
   const kDon = DON.khung > 0 ? .03 : DON.cham > 0 ? .3 : 1;
-  const dt = dang ? (banhMo ? thuc * .25 : TOAN.t > 0 ? thuc * .3 : thuc * kDon) : 0; tt += thuc;
+  const dt = dang && !xemCS ? (banhMo ? thuc * .25 : TOAN.t > 0 ? thuc * .3 : thuc * kDon) : 0; tt += thuc;
   for (let i = VET.length - 1; i >= 0; i--) { const v = VET[i]; v.t += thuc; const k = v.t / (v.dat ? .45 : .22); v.m.scale.setScalar(v.dat ? v.s * (.3 + k * .8) : v.s * (.7 + k * .45)); v.m.material.opacity = .75 * (1 - k); if (k >= 1) { scene.remove(v.m); v.m.material.dispose(); VET.splice(i, 1); } }
   for (let k = 0; k < (window.__toc || 1); k++) buocGame(dt);
   for (let i = TIA.length - 1; i >= 0; i--) { const s = TIA[i]; s.t += thuc; s.v.y -= 12 * thuc; s.m.position.addScaledVector(s.v, thuc); s.m.scale.setScalar(Math.max(.01, 1 - s.t * 2)); if (s.t > .5) { scene.remove(s.m); TIA.splice(i, 1); } }

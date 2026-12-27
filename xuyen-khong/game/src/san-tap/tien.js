@@ -185,6 +185,28 @@ export function ketBai(i, thang) {
   return `+${p.kn} kinh nghiệm${p.len ? ` · <b style="color:#ffd060">lên ${p.len} cấp</b>` : ''} · +${p.dong} đồng` + (anh ? `<div class="kqAnh">${anh}</div>` : '') + (p.nhan.length ? `<br>${p.nhan.join(' · ')}` : '') + (S.diem || S.netCho.length ? '<br><b style="color:#ffd060">Có điểm cộng / nết chờ chọn – mở Túi đồ.</b>' : '');
 }
 
+/* ---------- thuyết minh bốn chỉ số (HUD bấm vào tên, trang Nhân vật) ---------- */
+export const CHI_SO_TEN = { mau: ['Máu', '#c0392b'], the: ['Thể lực', '#d0a540'], tru: ['Trụ', '#8fae95'], khi: ['Khí', '#ff8a3a'] };
+export function moTaChiSo(k, u = null) {
+  const c = S.cs, nap = 1 + c.khi * .04, [ten, mau] = CHI_SO_TEN[k];
+  const ht = (x, max) => (u ? `<b>${Math.round(x)}</b> / ${Math.round(max)}` : `tối đa <b>${Math.round(max)}</b>`);
+  const B = {
+    mau: [`Sức sống của Phong. Về 0 là gục. Hiện ${ht(u?.hp, 100 + c.mau * 6)} (gốc 100, +6 mỗi điểm cộng: ${c.mau}).`,
+      ['<b>Mất khi trúng đòn.</b> Phong chịu 60% so với lính thường; giáp giảm thêm tuỳ kiểu đòn (chém, đâm, đập, tên).', 'Trúng <b>sau lưng ×1,5</b>, trúng <b>lúc đang choáng ×1,6</b>.', '<b>Hồi:</b> cao lá (+30 trong 10 giây, ô nhanh 1–4), nghỉ giữa các đợt.'],
+      'Mẹo: lùi cho cả bọn giặc ở trước mặt; dấu đỏ "!" trên đầu là đứa sắp đâm lén sau lưng.'],
+    the: [`Sức để ra đòn, né, chạy. Hiện ${ht(u?.the, 100 + c.the * 5)} (gốc 100, +5 mỗi điểm cộng: ${c.the}).`,
+      [`<b>Tốn:</b> đòn nhẹ 10 · đòn nặng 22 (phải còn ít nhất nửa số đó) · né 20 (cần còn 12) · chạy 9/giây · đỡ một đòn 8.${S.net[10] === 'chayDai' ? ' <b>Chạy dai:</b> vung và chạy tốn ít hơn 25%.' : ''}`, '<b>Hồi:</b> 22/giây khi đứng hoặc đi thường · 6/giây khi giữ đỡ · 2/giây khi chạy.', 'Gạt thành công <b>+10</b> ngay; cơm nắm làm đầy ngay.'],
+      'Mẹo: hết thể lực thì không đánh, không né được – đừng bấm đánh liên tục, đánh xong lùi một nhịp.'],
+    tru: [`Thế đứng vững – chỉ số quyết định ai bị choáng trước. Hiện ${ht(u?.tru, 70 + c.tru * 5)} (gốc 70, +5 mỗi điểm cộng: ${c.tru}).`,
+      ['<b>Mất khi:</b> đỡ đòn (có khiên chỉ mất 55%), trúng đòn (sau lưng ×1,4), bị đẩy khiên, bị kết đòn "Hất".', '<b>Về 0 → choáng</b> (Phong 1 giây, lính 1,7 giây): đứng im, trúng đòn đau ×1,6, bị đánh thêm thì ngã.', '<b>Hồi</b> 14/giây khi 1,5 giây không trúng đòn.', '<b>Dùng để thắng:</b> phá Trụ giặc bằng gạt (−38), đòn nặng, nhịp 3, kết đòn. Giặc choáng (vòng trắng) → bấm <kbd>J</kbd> sát người để <b>bắt sống</b>, có thêm công.'],
+      'Mẹo: đỡ mãi cũng hết Trụ, giặc khôn thấy cậu đỡ lâu sẽ đánh mạnh phá đỡ – gạt đúng lúc lưỡi tới.'],
+    khi: [`Năng lượng cho hô và chiêu, từ 0 đến 100, vào trận có sẵn 30.${u ? ` Hiện <b>${Math.round(u.khi)}</b>.` : ''} Nạp <b>×${nap.toFixed(2)}</b> (+4% mỗi điểm cộng: ${c.khi}).`,
+      ['<b>Được Khí</b> (trước khi nhân): gạt +12 · mỗi đòn trúng +3 · liên hoàn từ đòn thứ 3 +2 · hạ lính +8 · hạ đội trưởng +30 · bắt sống +15.', `<b><kbd>H</kbd> hô "Sát Thát!"</b> tốn ${S.net[15] === 'hoVang' ? 30 : 40}: ngũ ta quanh ${S.net[15] === 'hoVang' ? 14 : 10} m +25 sĩ khí, giặc quanh ${S.net[15] === 'hoVang' ? 12 : 8} m −10. Cầm Đao Sát Thát thì đòn kế tiếp chắc chắn phá Trụ.`, '<b><kbd>R</kbd> chiêu theo vũ khí</b> tốn 50 (giáo: Xông đâm · đao dài: Phong ba quét · gươm: Liên trảm · chuỳ: Nện đất …).', 'Thanh Khí sáng cam khi đủ 40 (hô được), sáng vàng khi đủ 50 (ra chiêu được).'],
+      'Mẹo: Khí là phần thưởng cho đánh khéo – gạt và đánh liên hoàn nạp nhanh nhất.'],
+  }[k];
+  return `<h3><i style="background:${mau}"></i>${ten}</h3><div>${B[0]}</div><ul>${B[1].map((x) => `<li>${x}</li>`).join('')}</ul><div class="meo">${B[2]}</div>`;
+}
+
 /* ---------- túi đồ (giao diện) ---------- */
 const anhMon = (d) => { const D = DO[d.ma]; return D.loai === 'vk' ? anhVK(D.vk) : anhGiap(D.mac || null); };
 let bup = null, chon = null, chonVP = 'caoLa';
@@ -218,6 +240,7 @@ export function veTui(el, tab = 'nv', thongBao = '') {
     const can = knCan(S.cap), full = S.cap >= tran();
     h += `<div class="the2"><b>Cấp ${S.cap}</b> / trần ${tran()} <label class="nho"><input type="checkbox" data-a="noi" ${S.noiTran ? 'checked' : ''}> nới trần lên 15 (thử nết)</label>
       <div class="thanh2"><i style="width:${full ? 100 : S.kn / can * 100}%"></i></div><span class="nho">${full ? `Đủ trần – kinh nghiệm dồn vào sổ công (${S.cong})` : `${S.kn} / ${can} kinh nghiệm`}</span></div>`;
+    h += `<div class="the2 csKhoi"><b>Bốn chỉ số – tác dụng</b> <span class="nho">bấm để mở; trong trận bấm tên chỉ số trên bảng góc trái</span>${Object.entries(CHI_SO_TEN).map(([k, [t, m]]) => `<details><summary><span style="color:${m}">■</span> ${t} <small>${{ mau: 'sống chết', the: 'ra được bao nhiêu đòn', tru: 'ai choáng trước', khi: 'hô và chiêu' }[k]}</small></summary>${moTaChiSo(k)}</details>`).join('')}</div>`;
     h += `<div class="the2"><b>Điểm cộng: ${S.diem}</b>${[['mau', 'Máu', '+6'], ['the', 'Thể lực', '+5'], ['tru', 'Trụ', '+5'], ['khi', 'Khí', 'nạp +4%']].map(([k, t, m]) => `<div class="dong2"><span>${t}</span><b>${S.cs[k]}</b><span class="nho">${m} mỗi điểm</span><button data-a="cong" data-k="${k}" ${S.diem ? '' : 'disabled'}>+</button></div>`).join('')}</div>`;
     h += `<div class="the2"><b>Nết</b> <span class="nho">mỗi 5 cấp chọn một</span>${Object.entries(NET).map(([c, ds]) => `<div class="dong2"><span>Cấp ${c}</span>${S.net[c] ? `<b>${ds.find((d) => d[0] === S.net[c])[1]}</b><span class="nho">${ds.find((d) => d[0] === S.net[c])[2]}</span>` : S.netCho.includes(+c) ? ds.map(([k, t, m]) => `<button data-a="net" data-c="${c}" data-k="${k}" title="${m}">${t}<small>${m}</small></button>`).join('') : `<span class="nho">${S.cap >= c ? '' : 'chưa tới'}</span>`}</div>`).join('')}</div>`;
     h += `<div class="the2"><b>Thuần thục vũ khí</b>${Object.entries(NHOM).map(([k, t]) => { const b = bacThuan(k), lo = THUAN_MOC[b], hi = THUAN_MOC[b + 1]; return `<div class="dong2"><span>${t}</span><b>${THUAN_TEN[b]}</b><div class="thanh2 nho2"><i style="width:${hi ? (S.thuan[k] - lo) / (hi - lo) * 100 : 100}%"></i></div><span class="nho">${b === 1 && S.thuan[k] >= THUAN_MOC[2] - 1 && !S.thay[k] ? `cần thầy: ${THAY[k]}` : `sát thương ×${THUAN_K[b]}`}</span></div>`; }).join('')}</div>`;

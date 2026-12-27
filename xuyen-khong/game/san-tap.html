@@ -44,6 +44,11 @@ body.tc #chuNoi,body.tc #noi,body.tc #loiBox{opacity:0;transition:opacity .2s}
 #noi{position:absolute;left:50%;top:118px;transform:translateX(-50%);max-width:min(560px,90vw);background:#3a2417ee;border:2px solid #d0a540;border-radius:10px;padding:7px 12px;font-size:13.5px;opacity:0}
 #noi.hien{animation:noi 5.5s ease}
 @keyframes noi{0%{opacity:0;transform:translate(-50%,-8px)}6%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}
+#hudP{pointer-events:auto}.csNhan{cursor:pointer}.csNhan sup{font-size:8px;color:#d0a540;margin-left:1px}
+#csPop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:86vh;overflow:auto;display:none;z-index:9;padding:14px 16px;font-size:13.5px;line-height:1.55}
+#csPop h3,.csKhoi h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}#csPop h3 i,.csKhoi h3 i{width:34px;height:8px;border-radius:4px;display:inline-block}
+#csPop ul,.csKhoi ul{margin:4px 0 6px;padding-left:18px}#csPop li,.csKhoi li{margin:2px 0}#csPop .meo,.csKhoi .meo{color:#bff0d8}#csPop button{margin-top:8px;width:100%}
+.csKhoi details{background:#1c1512;border-radius:6px;padding:6px 10px;margin-top:6px}.csKhoi summary{cursor:pointer;font-weight:700}.csKhoi summary small{font-weight:400;color:#a89a80}
 #dotBan{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;color:#ffd060;text-shadow:0 3px 0 #221c19,0 0 18px #000a}
 #dotBan b{display:block;font:800 44px/1.1 system-ui,sans-serif;letter-spacing:.06em}#dotBan span{font-size:16px;color:#efe6cf}
 #dotBan.hien{animation:dotHien 2.6s ease-out forwards}@keyframes dotHien{0%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
@@ -130,15 +135,16 @@ select{background:#5a3420;color:#efe6cf;border:1px solid #7a4527;border-radius:6
 <div id="dau"></div>
 <div id="lienHoan"></div>
 <div id="dotBan"></div>
+<div id="csPop" class="khung"></div>
 <div id="chuNoi"></div>
 <div id="hud" style="display:none">
   <div id="hudP" class="khung">
     <div style="font-weight:700;color:#d0a540;font-size:12px;display:flex;justify-content:space-between"><span id="tenBai"></span><span id="capNow"></span></div>
     <div class="thanh" style="height:4px;margin:2px 0 4px"><i id="bKn" style="background:#d0a540"></i></div>
-    <div class="dong"><span>Máu</span><div class="thanh"><i id="bMau"></i></div></div>
-    <div class="dong"><span>Thể lực</span><div class="thanh"><i id="bThe"></i></div></div>
-    <div class="dong"><span>Trụ</span><div class="thanh"><i id="bTru"></i></div></div>
-    <div class="dong"><span>Khí</span><div class="thanh"><i id="bKhi"></i></div></div>
+    <div class="dong"><span data-cs="mau" class="csNhan" title="Bấm xem tác dụng">Máu<sup>?</sup></span><div class="thanh"><i id="bMau"></i></div></div>
+    <div class="dong"><span data-cs="the" class="csNhan" title="Bấm xem tác dụng">Thể lực<sup>?</sup></span><div class="thanh"><i id="bThe"></i></div></div>
+    <div class="dong"><span data-cs="tru" class="csNhan" title="Bấm xem tác dụng">Trụ<sup>?</sup></span><div class="thanh"><i id="bTru"></i></div></div>
+    <div class="dong"><span data-cs="khi" class="csNhan" title="Bấm xem tác dụng">Khí<sup>?</sup></span><div class="thanh"><i id="bKhi"></i></div></div>
     <div id="vkNow"></div>
   </div>
   <div id="hudNgu" class="khung">

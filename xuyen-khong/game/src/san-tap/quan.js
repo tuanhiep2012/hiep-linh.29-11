@@ -170,6 +170,8 @@ export function quayVe(u, x, z, max = 99) {
   let d = want - u.huong; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
   u.huong += Math.max(-max, Math.min(max, d));
 }
+/* cộng Khí: mọi nguồn đều nhân hệ số nạp (điểm cộng Khí +4%/điểm) */
+export function themKhi(u, n) { u.khi = Math.min(100, u.khi + n * (u.khiK || 1)); }
 export function datTT(u, st) { u.st = st; u.stT = 0; }
 
 /* ---------- hành động ---------- */
@@ -289,7 +291,7 @@ export function nhanDon(att, def, { nang = false, ten = false, sat, tru, kieu, x
   // đỡ / gạt (chỉ đòn thường, trước mặt)
   if (def.st === 'do' && mat && !nang) {
     if (!ten && att && DONG_HO.t - def.doT0 < (def.gatCua || .2)) {   // gạt
-      att.tru -= 38; def.khi = Math.min(100, def.khi + 12 * (def.khiK || 1)); def.the = Math.min(def.theMax || 100, def.the + 10);
+      att.tru -= 38; themKhi(def, 12); def.the = Math.min(def.theMax || 100, def.the + 10);
       day(att, def, 3.5); def.phanT = .55; def.phanDich = att; phat('gat', { att, def }); if (att.tru <= 0) choang(att); else { datTT(att, 'trung'); att.stT = -.25; }
       return 'gat';
     }
