@@ -42,7 +42,8 @@ export default {
     [41.5, -13.2, 50.5, -7.5],   // sân trụ sở công an xã
   ],
   chan: [
-    [-12, 6, 1.7], [-7.5, 8.5, 1.7], [7, 9, 1.7], [-14, 10, 1.7], [2, 7, 1.6],   // thuyền trên bãi
+    [-12.52, 4.33, .85], [-12.00, 6.00, .85], [-11.48, 7.67, .85], [-7.15, 6.78, .85], [-7.50, 8.50, .85], [-7.85, 10.22, .85], [6.65, 7.28, .85], [7.00, 9.00, .85], [7.35, 10.72, .85], [-15.72, 9.70, .85], [-14.00, 10.00, .85], [-12.28, 10.30, .85], [1.74, 5.27, .85], [2.00, 7.00, .85], [2.26, 8.73, .85],   // thuyền trên bãi: 3 vòng dọc thân (trước đây 1 vòng giữa → đi lọt mũi/đuôi thuyền)
+    [-9, 11.5, .75], [-5, 12.4, .75], [9.5, 11.8, .75], [-36, 14.5, .7], [-34.6, 14.4, .7], [-33.2, 14.5, .7],   // thuyền thúng trên bãi
     [-4, 1.2, 1], [-10, 1.5, 1],                                                 // giàn phơi lưới
     [-40, 2, .5], [-22, 1, .5], [-17, 3.5, .5], [12, 1.5, .5], [17, 3, .5], [44, 2, .5],   // dừa
     [-30, -4.2, .7], [-16, 4.5, .8],                                             // bia V, chòi canh
@@ -132,6 +133,12 @@ export default {
     trebien: { n: 'Đứa trẻ trên bãi', look: BIEN({ h: .6, w: .8, top: '#e0b020', topT: 'tee' }) },
   },
   nguoi: [
+    // dân chài đang làm việc
+    { id: 'valuoi', ten: 'Chú Hai Lưới', dan: 2, viec: 'sua', x: -4, z: 2.5, h: 180, noi: ['Lưới rách một lỗ, mất nửa mẻ cá. Vá lưới thì phải kiên nhẫn.'] },
+    { id: 'phoica', ten: 'Cô Bảy Khô', dan: 4, viec: 'xep', x: 19.6, z: .4, h: 180, noi: ['Nắng gió thế này, cá phơi hai buổi là được.', 'Mực một nắng thì chiều mới lật.'] },
+    { id: 'quet-rs', ten: 'Anh lao công resort', dan: 1, viec: 'quet', x: 26, z: -3.6, h: 90, di: [[26, -3.6], [34, -3.6]], toc: .4, nghi: 5, noi: ['Resort chưa mở mà sếp bắt quét cát ngày ba lần.'] },
+    { id: 'tre-bai', ten: 'Thằng Cò', look: { h: .58, w: .85, skin: '#a8703f', hair: '#141218', hs: 'buzz', top: '#e8b030', topT: 'tank', pants: '#2f6eae', shoes: '#a8703f', acc: [], layer: [], kid: 1 }, viec: 'nhay', x: -22, z: 9, h: 90, di: [[-22, 9], [-18, 13], [-26, 13]], toc: 1.8, nghi: 2, noi: ['Anh có biết bơi không? Em bơi ra tới phao kia đấy!'] },
+
     { id: 'giavaluoi', x: -28, z: -2.6, h: 250, ngoi: 1, sau: { 'ba-tu': ['Cái kè đó V làm đó. Bão năm nay làng hông ướt cái chân.', 'Bên kia đào cát, bên này đắp kè. Ai làm ai phá, dân biết hết.'] }, noi: ['Đừng đứng sát mép, sóng chiều hay đánh lên.', 'Lưới rách thì vá. Bến rách thì khó vá lắm.'] },
     { id: 'minh', x: 30, z: -8.6, h: 0, den: 'minh-resort', noi: ['Resort chưa mở cửa đâu ạ. Đặt phòng thì lên mạng…'] },
     { id: 'na', x: -6.4, z: 5.4, h: 20, sau: { 'tay-doi-na': ['Giúp ông Năm đi. Tao nói rồi.', 'Cát ướt chặt hơn. Giờ mày biết rồi đó.'], 'cau-cang': ['Anh em của Long ở lại giữ bến với tao. Tụi bây đi đi.'] }, noi: ['Biến.', 'Tao chọn đứa đầu đinh kia.'] },
@@ -154,7 +161,7 @@ export default {
     { id: 'vy', x: -34, z: 9, h: 180, khi: 'den-bien', den: 'minh-resort', noi: ['Nước mặn thật. Tớ tưởng người ta nói đùa.'] },
     { id: 'khoa', x: -36.4, z: -1.8, h: 180, khi: 'den-bien', den: 'minh-resort', noi: ['Tớ không xuống. Biển cũng là một loại độ cao, nhưng nằm ngang.'] },
     { id: 'mai', x: -31, z: 10.6, h: 200, khi: 'den-bien', den: 'minh-resort', noi: ['Đứng yên! Lần này không ai ngố. …Thôi, Đại ngố.'] },
-    { id: 'apao', x: -35, z: 14, h: 180, khi: 'den-bien', den: 'ra-khoi', noi: ['…To thế này à.', 'Anh Hải dạy em chèo thúng nhé?'] },
+    { id: 'apao', x: -35, z: 13.1, h: 180, khi: 'den-bien', den: 'ra-khoi', noi: ['…To thế này à.', 'Anh Hải dạy em chèo thúng nhé?'] },
   ],
   qua: [[[-26, -2.6], [10, -2.6]], [[-20, -10], [6, -10]], [[12, 12.6], [40, 12.6]]],
   xe: [['xemay', -6.8, 1], ['xemay', -5.2, -1]],

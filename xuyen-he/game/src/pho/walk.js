@@ -62,10 +62,20 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     const choTrong = (x, z) => data.dat.some(([a, b, c, d]) => x > a + .3 && x < c - .3 && z > b + .3 && z < d - .3) && !data.chan.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r + .45) && !(data.chanHop || []).some(([a, b, c, d]) => x > a - .45 && x < c + .45 && z > b - .45 && z < d + .45);
     if (tu) for (const r of [1.6, 2.4, 1, 3.2]) { const o = [[0, -r], [0, r], [r, 0], [-r, 0], [r * .7, -r * .7], [-r * .7, -r * .7], [r * .7, r * .7], [-r * .7, r * .7]].find(([ox, oz]) => choTrong(tu.x + ox, tu.z + oz)); if (o) { P.root.position.set(tu.x + o[0], 0, tu.z + o[1]); break; } } }
   const npcs = [], treA = [];
+  // người đi lại (nguoi.di = [[x, z]…]): đi vòng qua các điểm, mỗi điểm dừng `nghi` giây (làm `viec` nếu có); Phong đứng chắn / đang nói chuyện thì đứng lại
+  const diLai = (o, dt) => {
+    const a = o.a, r = a.root.position; o.i ??= 0; o.cho ??= 0;
+    if (a.noi > 0 || a.nhin || Math.hypot(P.root.position.x - r.x, P.root.position.z - r.z) < 1.1) { a.walk = 0; return; }
+    if (o.cho > 0) { o.cho -= dt; a.walk = 0; return; }
+    const [tx, tz] = o.n.di[o.i], dx = tx - r.x, dz = tz - r.z, d = Math.hypot(dx, dz), v = (o.n.toc || .9) * dt;
+    if (d < v) { r.x = tx; r.z = tz; o.i = (o.i + 1) % o.n.di.length; o.cho = o.n.nghi ?? 2.5; a.walk = 0; return; }
+    r.x += dx / d * v; r.z += dz / d * v; a.walk = 1; const h = Math.atan2(dx, dz); a.root.rotation.y += Math.atan2(Math.sin(h - a.root.rotation.y), Math.cos(h - a.root.rotation.y)) * Math.min(1, dt * 8); o.h0 = a.root.rotation.y;
+  };
   for (const n of data.nguoi) {
     if (n.den && coDiem(n.den)) continue; if (n.khi && !coDiem(n.khi)) continue;
     const a = new Actor(n.id, byId[n.id] || { id: n.id, n: n.ten || 'Dân làng', look: n.look || danLook(n.dan || 0) }, scene); a.root.position.set(n.x, 0, n.z); a.root.rotation.y = (n.h || 0) * Math.PI / 180; if (n.ngoi) a.pose = 'ngoi'; if (n.pose) a.pose = n.pose;   // dân làng: id riêng + ten + look (không cần có trong chars-data)
     let noi = n.noi; for (const [k, v] of Object.entries(n.sau || {})) if (coDiem(k)) noi = v;
+    if (n.viec) a.lamViec(n.viec);   // việc tay chân: quét sân, cuốc, quạt, phơi đồ… (VIEC trong canh/play.js)
     npcs.push({ a, n, noi, k: 0, h0: a.root.rotation.y });
   }
   for (const o of npcs) if (o.n.ngoi && o.n.ghe !== 0) { const { x, z } = o.a.root.position; if (!coChoNgoi(scene, x, z, npcs.map((q) => q.a.root))) datGhe(scene, x, z, o.a.root.rotation.y, Math.round(x * 7 + z * 3)); }   // người ngồi mà dưới không có gì → khúc gỗ / hòn đá
@@ -495,6 +505,7 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
         if (duoiCho <= 0 && Math.hypot(q.x - p.x, q.z - p.z) < .8) { st.bat = (st.bat || 0) + 1; bao((DUOI.bat || 'Bị tóm!') + ' Chạy lại!'); duoiCho = 2; const [x, z] = DUOI.ve || veAnToan(); P.root.position.set(x, 0, z); q.set(DUOI.tu[0], 0, DUOI.tu[1]); }
       }
     }
+    for (const o of npcs) if (o.n.di) diLai(o, dt);
     P.update(dt); for (const o of npcs) o.a.update(dt); for (const a of treA) a.update(dt);
     // người qua lại
     for (const o of qua) {
@@ -537,7 +548,9 @@ export async function playPho(data, { auto = false, khoa = 'khu-tro' } = {}) {
     camera.position.set(camT.x, .9 + 6.3 * zk, camT.z + 7.8 * zk); camera.lookAt(camT.x, .9, camT.z - .4 * zk);
     // nhà che giữa máy và Phong → ẩn
     const head = tmp.set(p.x, 1.2, p.z), dist = camera.position.distanceTo(head); ray.origin.copy(camera.position); ray.direction.copy(head).sub(camera.position).normalize();
-    let an = 0; for (const o of boxes) { let hit = o.b.containsPoint(camera.position) || (o.mat && o.cz > p.z + 1 && o.b.min.x < p.x + 8 && o.b.max.x > p.x - 8); if (!hit) { const h = ray.intersectBox(o.b, hv); hit = !!h && h.distanceTo(camera.position) < dist; } o.g.visible = !hit; an += hit; }
+    let an = 0; for (const o of boxes) { let hit = o.b.containsPoint(camera.position) || (o.mat && o.cz > p.z + 1 && o.b.min.x < p.x + 8 && o.b.max.x > p.x - 8); if (!hit) { const h = ray.intersectBox(o.b, hv); hit = !!h && h.distanceTo(camera.position) < dist; }
+      if (!hit && o.g.userData.tan) { const cx = Math.max(o.b.min.x, Math.min(o.b.max.x, p.x)), cz = Math.max(o.b.min.z, Math.min(o.b.max.z, p.z)); hit = Math.abs(cx - p.x) < 3.5 && cz > p.z - 1.5 && cz < camera.position.z + 1; }   // tán cây to (userData.tan) ở chéo trước máy cũng che màn → ẩn
+      o.g.visible = !hit; an += hit; }
     st.an = an; st.pos = [+p.x.toFixed(2), +p.z.toFixed(2)];
     renderer.render(scene, camera);
   };

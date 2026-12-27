@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { buildProp } from '../render/props.js';
 import { trangTriLang } from './lang-que.js';
 import { buildWorld } from '../world.js';
+import { themKhuTro, themLang, themBanMay, themBaiGio } from './them-ban-do.js';
 
 const M = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
 const box = (w, h, d, m, x, y, z, p, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; p.add(o); return o; };
@@ -231,7 +232,7 @@ function dungLang(scene, o) {
   box(2.4, 2, 2.2, M('#b8a078'), 0, 1, 0, kho); mai(kho, 2.8, 2.8, .8, M('#9a4a2a'), 0, 2, 0); box(.9, 1.5, .05, M('#4a3a2a'), 1.21, .75, 0, kho).rotation.y = Math.PI / 2;
   P('rom', -31.6, -6, 0, .9);
   // gốc gạo: thân to, tán hoa đỏ
-  const gao = new THREE.Group(); gao.position.set(-32.8, 0, 3.6); scene.add(gao); nha.push(gao);   // tán che máy quay bản đồ đi bộ thì tự ẩn
+  const gao = new THREE.Group(); gao.position.set(-32.8, 0, 3.6); gao.userData.tan = 1; scene.add(gao); nha.push(gao);   // tán che máy quay bản đồ đi bộ thì tự ẩn
   const than = new THREE.Mesh(new THREE.CylinderGeometry(.45, .75, 6, 8), M('#6a5a48')); than.position.y = 3; gao.add(than);
   for (const [x, y, z, r] of [[0, 6.6, 0, 2.4], [1.6, 5.8, .6, 1.6], [-1.5, 6, -.4, 1.7], [.3, 7.6, -.8, 1.4]]) { const t = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), M(rnd() < .5 ? '#c8301e' : '#a82a1e', .9)); t.position.set(x, y, z); gao.add(t); }
   for (const sx of [-1, 1]) { const ca = box(.25, .25, 1.6, M('#6a5a48'), sx * .9, 4.4, 0, gao); ca.rotation.z = sx * .7; }
@@ -299,7 +300,7 @@ export const BO = {
       for (let x = 10.2; x < 70; x += 4.4) { const n = 2 + Math.floor(rnd() * 3); if (o.pho && s > 0 && x > 12 && x < 30) { nha.push(nhaOng(scene, x, 16.4, 4.2, 8, n, [0, -1], mats)); continue; } nha.push(nhaOng(scene, s * x, 1.8, 4.2, 8, n, [0, -1], mats)); }
     }
     for (let x = -66; x < 70; x += 4.4) nha.push(nhaOng(scene, x, -16, 4.2, 8, 2 + Math.floor(rnd() * 4), [0, 1], mats));
-    if (o.pho) dungPho(scene, mats, nha);
+    let song = null; if (o.pho) { dungPho(scene, mats, nha); song = themKhuTro(scene, o); }
     if (o.giaiToa) {   // Chặng 4: máy xúc đậu đầu hẻm, gầu hạ sát đất; giấy GIẢI TOẢ dán kín tường hẻm
       const mx = new THREE.Group(); mx.position.set(5.2, 0, -5.4); mx.rotation.y = -.5; scene.add(mx); const v = M('#e0a020', .6), dk = M('#2a2a2e');
       box(3.2, .7, 2, dk, 0, .35, 0, mx); box(2.6, 1.2, 1.8, v, -.2, 1.3, 0, mx); box(1.2, 1.1, 1.4, M('#3a5a6a', .2), .6, 2.4, -.1, mx);
@@ -357,7 +358,7 @@ export const BO = {
     // sương sớm + đèn
     const hemi = new THREE.HemisphereLight('#dfe6ee', '#6a6458', 1.2); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#ffe2b8', 1.2); sun.position.set(30, 14, -20); scene.add(sun);
-    return { hemi, sun, nha, tv: veTV, giay: (m) => { giay.visible = m !== 'an'; } };
+    return { hemi, sun, nha, tv: veTV, giay: (m) => { giay.visible = m !== 'an'; }, tick: song ? (dt, t) => song(dt, t) : undefined };
   },
   lang_ben_do(scene, o = {}) {   // làng Bến Đò: chiều nắng vàng, lúa chín (o.pho: dùng cho bản đồ đi bộ – như nhau)
     seed = 11; const nha = dungLang(scene, o);
@@ -387,7 +388,8 @@ export const BO = {
       const nhay = () => { if (!lua || lua.g !== g) return; requestAnimationFrame(nhay); const t = (performance.now() - t0) / 1000; ngon.forEach((m, k) => { m.scale.set(1, .85 + Math.sin(t * (9 + k * 4)) * .15 + Math.sin(t * 23) * .05, 1); m.rotation.y = t * (2 + k); }); den.intensity = 3.3 + Math.sin(t * 13) * .6 + Math.sin(t * 31) * .3; };
       nhay();
     };
-    return { hemi, sun, nha, lua: datLua, tick: (dt, t) => nha.tick(dt, t) };
+    const song = o.pho ? themLang(scene, o) : null;
+    return { hemi, sun, nha, lua: datLua, tick: (dt, t) => { nha.tick(dt, t); song?.(dt, t); } };
   },
   // Bản Mây (chặng 2): đường bê tông dọc x ở z = 0 (chân đèo x ≈ −44, cuối x ≈ 34); ruộng bậc thang phía nam (bờ ruộng x −24…−8, z ≈ 9.3);
   // nhà sàn phía bắc (x −14…10); điểm trường (16, −9); lối lên thác (x ≈ −26) tới hồ thác (−26, −22.5); đồi cỏ phía đông (x 24–44, z −16…14) có suối x ≈ 41, chuồng dê (31, 11); cầu treo x ≈ 47.
@@ -450,7 +452,8 @@ export const BO = {
       for (const [x, z] of [[-1.6, .4], [1.6, -.2], [.2, 1.7], [-.4, -1.7]]) { const d = new THREE.Mesh(new THREE.DodecahedronGeometry(.35, 0), M('#8a8278')); d.position.set(x, .2, z); d.scale.y = .6; g.add(d); } }
     const hemi = new THREE.HemisphereLight('#f4f8ff', '#5a6a48', 1.3); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#fff4e0', 2.2); sun.position.set(20, 30, 15); scene.add(sun);
-    return { hemi, sun, nha };
+    const song = o.pho ? themBanMay(scene, o) : null;
+    return { hemi, sun, nha, tick: song || undefined };
   },
   // Bãi Gió (chặng 3): biển ở phía nam (+z). Đường nhựa dọc x ở z = −6, đê kè bê tông z −4.5…−1.5 (bia V ở (−30, −4.2)),
   // bãi cát z −1…12, cát ướt z 12…16, mép nước z ≈ 16. Bến cá x −14…8 (thuyền ông Năm trên con lăn ở (2, 7)), xóm chài bắc đường,
@@ -529,7 +532,8 @@ export const BO = {
     for (let i = 0; i < 14; i++) { const r = 70 + rnd() * 40, x = -140 + i * 22, h = 18 + rnd() * 20, c = new THREE.Mesh(new THREE.ConeGeometry(h * 1.2, h, 6), M(i % 2 ? '#6a8a78' : '#7a9a88')); c.position.set(x, h / 2 - 2, -r); scene.add(c); }
     const hemi = new THREE.HemisphereLight('#f4f8ff', '#a89870', 1.35); scene.add(hemi);
     const sun = new THREE.DirectionalLight('#fff0d8', 2.3); sun.position.set(-20, 30, 25); scene.add(sun);
-    return { hemi, sun, nha, lo: (a) => { if (o.loThung) o.loThung.visible = a !== 'va'; }, lua: (a) => { const b = a !== 'tat'; ngon.visible = b; den.intensity = b ? 30 : 0; } };   // @bo lua bat|tat   // @bo lo va: vá xong lỗ thủng thuyền ông Năm
+    const song = o.pho ? themBaiGio(scene, o) : null;
+    return { hemi, sun, nha, tick: song || undefined, lo: (a) => { if (o.loThung) o.loThung.visible = a !== 'va'; }, lua: (a) => { const b = a !== 'tat'; ngon.visible = b; den.intensity = b ? 30 : 0; } };   // @bo lua bat|tat   // @bo lo va: vá xong lỗ thủng thuyền ông Năm
   },
   // văn phòng tầng cao trên phố, đêm: cửa kính lớn nhìn ra đèn thành phố, bàn gỗ, ghế da, đèn bàn. Cửa kính ở z = −3, bàn ở (0, −0.6)
   // Đoạn kết – cổng trường đại học ngày nhập học (sáng): đường trước cổng z 4…14, cổng (cột 2 bên x ±5, z 0) + chữ trên xà; sân trường z < 0;

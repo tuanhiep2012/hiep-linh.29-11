@@ -1,35 +1,35 @@
-/* 🎬 Trước trận chuồng tạm sau bãi bồi (THOAI 2.3 + nháp D4). Sân = sân trận chuong-trau (chuồng + trâu ở (10.5,−4.5)).
-   Đoàn đến từ phía tây; sáu tên canh ngồi quanh thùng gỗ trước chuồng. */
+/* 🎬 Trước trận chuồng tạm sau bãi bồi (THOAI 2.3 + nháp D4). Bối cảnh = chuồng tạm cuối bãi bồi trên bản đồ làng (dich): chuồng ở (4.5…7, −3.3…−.7), bàn bài (3.8, .8) + 2 ghế.
+   Đoàn đi từ phía lều công ty tới; bọn canh ngồi quanh bàn bài trước chuồng. */
 import { linh } from './dung-tran.js';
 export default {
   ten: 'Chuồng tạm sau bãi bồi',
-  bo: 'san_tran', tran: 'chuong-trau',
+  bo: 'lang_ben_do', o: { pho: true }, dich: { x: 20.6, z: 27, xoay: -90 },   // trục x cảnh = hướng ra cuối bãi (z bản đồ)
   nhac: 'lang',
   sau: { mo: 'tran=chuong-trau', ten: 'Chuồng tạm sau bãi bồi', o: 'Lấy trâu về cho Hùng' },
   phu: { c1: linh('Tên canh', 3), c2: linh('Lính', 13), c3: linh('Lính', 27, 'kha'), c4: linh('Lính', 39), c5: linh('Lính', 51), c6: linh('Lính', 63, 'kha') },
-  goc: { rong: '-14,3.6,7 nhin 4,1,-1', chuong: '4,2.2,2.5 nhin 10.5,1,-4.5' },
+  goc: { rong: '-9,3.4,-3.5 nhin 3,1,0', chuong: '1.2,2,1.8 nhin 5.8,1,-2' },
   kich: `
 @troi chieu
-@vai c1 8,.5 270
-@vai c2 9.6,1.6 250
+@vai c1 2.4,-.6 270
+@vai c2 4.3,1.6 270
 @lam c2 ngoi
-@vai c3 12.5,1.5 270
+@vai c3 4.3,0 270
 @lam c3 ngoi
-@vai c4 7,-1.5 300
-@lam c4 ngoi
-@vai c5 11,3.5 220
-@lam c5 ngoi
-@vai c6 13,-.5 270
-@vai hung -13,-.8 90
-@vai phong -13.4,1 90
-@vai khai -14.6,2.6 90
-@vai khoa -15.6,1 90
+@vai c4 3,-1.9 300
+@lam c4 khoanh
+@vai c5 5.6,2.6 230
+@lam c5 khoanh
+@vai c6 6.2,1.2 270
+@vai hung -6,.2 90
+@vai phong -6.4,1.4 90
+@vai khai -7.2,.4 90
+@vai khoa -8,-.4 90
 @cam rong
 @sang .8
-@di hung -10.2,-.8 1 &
-@di phong -9,1 1 &
-@di khai -10.5,2.6 1 &
-@di khoa -12.5,1 1
+@di hung -1.6,.6 1.2 &
+@di phong -1,1.9 1.2 &
+@di khai -2.4,2.9 1.2 &
+@di khoa -3,1.4 1.2
 @cam chuong 1
 @cho .4
 @can hung .6
@@ -60,7 +60,7 @@ export default {
 @lam hung thu
 @can hung .5
 > **Hùng:** Để tao.
-@di khoa -14,1.2 .6
+@di khoa -4.4,1.6 .6
 @can khoa .6
 > **Khoa** *(lùi ra sau)*: Tớ đứng sau. Có đứa nào đánh lén thì tớ hét.
 @lam phong thu

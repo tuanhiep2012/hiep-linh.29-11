@@ -40,6 +40,37 @@ export const POSE = {
   thu: { a0: [-1.25, 0, -.3], a1: [-1.1, 0, .3], a0l: -1.95, a1l: -1.8, l0: -.25, l1: .2, l0k: .35, l1k: .25, bx: .1, py: -.06, keepArms: 1 },   // thủ thế trước khi đánh (cảnh trước trận)
   dap: { a0: [-1.15, 0, -.2], a1: [-1.15, 0, .2], a0l: -.35, a1l: -.35, l0: -1.35, l1: -.2, l0k: 1.6, l1k: .2, bx: .32, kick: 1 },
 };
+// việc tay chân (bản đồ đi bộ: nguoi.viec; cảnh: @viec <ai> <việc>) – chồng lên tư thế đang có, đứng yên và không nói mới làm
+const sn = Math.sin, s01 = (x) => (sn(x) + 1) / 2;
+export const VIEC = {
+  quet: (P, t) => Object.assign(P, { a0: [-.75, 0, .3 + sn(t * 2.6) * .35], a1: [-.6, 0, -.15 + sn(t * 2.6) * .35], a0l: -.5, a1l: -.3, bx: .32 }),   // quét sân
+  cuoc: (P, t) => { const k = Math.max(0, sn(t * 2.2)); Object.assign(P, { a0: [-.5 - k * 1.9, 0, .2], a1: [-.4 - k * 1.9, 0, -.2], a0l: -.5, a1l: -.3, bx: .4 - k * .3, l0: -.3, l0k: .3 }); },   // cuốc đất
+  quat: (P, t) => Object.assign(P, { a1: [-.95, 0, .35 + sn(t * 7) * .25], a1l: -1.5 + sn(t * 7) * .3 }),   // phẩy quạt nan
+  phoi: (P, t) => { const k = s01(t * 1.4); Object.assign(P, { a1: [-.3 - k * 2.3, 0, .1], a1l: -.3, a0: [-.3 - (1 - k) * 1.6, 0, -.1], a0l: -.6 }); },   // phơi đồ lên dây
+  sua: (P, t) => Object.assign(P, { py: -.42, l0: -1.7, l1: -1.5, l0k: 2.4, l1k: 2.2, bx: .35, a1: [-1.1, 0, .2], a1l: -.5 + sn(t * 6) * .4, a0: [-.9, 0, -.2], a0l: -.6 }),   // ngồi xổm sửa xe / vá lưới
+  rai: (P, t) => { const k = Math.max(0, sn(t * 2)); Object.assign(P, { a0: [-.9, 0, -.25], a0l: -1.4, a1: [-.5 - k * .8, 0, .3 + k * .4], a1l: -.3 }); },   // rải thóc cho gà
+  nhay: (P, t) => Object.assign(P, { py: Math.abs(sn(t * 6)) * .14, a0: [-.3, 0, -.4 - Math.abs(sn(t * 6)) * .6], a1: [-.3, 0, .4 + Math.abs(sn(t * 6)) * .6], l0: -.2, l1: -.2, l0k: .4, l1k: .4 }),   // trẻ con nhảy dây / chơi
+  go: (P, t) => Object.assign(P, { a1: [-1.2 + sn(t * 6) * .45, 0, .2], a1l: -1.1, a0: [-.9, 0, -.2], a0l: -.8, bx: .25 }),   // gõ, đóng đinh
+  tuoi: (P, t) => Object.assign(P, { a1: [-.85, 0, .25], a1l: -.3 + sn(t * 1.2) * .15, bx: .12 }),   // tưới rau
+  xep: (P, t) => Object.assign(P, { a0: [-.9, 0, .2 + sn(t * 1.7) * .2], a1: [-.9, 0, -.2 - sn(t * 1.7 + 1) * .2], a0l: -.6, a1l: -.6, bx: .5 }),   // cúi xếp đồ, nhặt rau
+  doc: (P) => Object.assign(P, { a0: [-1.05, 0, -.35], a1: [-1.05, 0, .35], a0l: -1.1, a1l: -1.1 }),   // cầm báo đọc
+  cau: (P, t) => Object.assign(P, { a0: [-1.1, 0, -.15], a1: [-1.15 + sn(t * .9) * .05, 0, .15], a0l: -.3, a1l: -.3 }),   // cầm cần câu
+};
+// đồ cầm tay phải cho việc (gắn vào cẳng tay, ngay bàn tay)
+const DO_VIEC = { quet: 'choi', cuoc: 'cuoc', quat: 'quat', phoi: 'ao', sua: 'cole', go: 'bua', tuoi: 'binh', doc: 'bao', cau: 'can' };
+function doCam(loai) {
+  const g = new THREE.Group(), M = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: .85 }), b = (w, h, d, c, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(c)); m.position.set(x, y, z); g.add(m); return m; };
+  if (loai === 'choi') { b(.03, 1.1, .03, '#a8844a', 0, -.25, 0); b(.22, .3, .06, '#c8a858', 0, -.9, 0).rotation.x = .2; g.rotation.x = -.9; }
+  else if (loai === 'cuoc') { b(.035, .95, .035, '#8a6a3a', 0, .1, 0); b(.05, .08, .22, '#5a5a60', 0, .58, .09); g.rotation.x = -1.3; }
+  else if (loai === 'quat') { b(.02, .12, .02, '#8a6a3a', 0, -.05, 0); const q = new THREE.Mesh(new THREE.CircleGeometry(.13, 10, 0, Math.PI), M('#d8c08a')); q.position.y = -.12; q.rotation.z = Math.PI; g.add(q); g.rotation.x = -1.4; }
+  else if (loai === 'ao') { b(.32, .36, .02, ['#c84a3a', '#3a6aa8', '#e8e0c8'][Math.floor(Math.random() * 3)], 0, -.2, .05); }
+  else if (loai === 'cole') { b(.025, .2, .025, '#8a8a90', 0, -.06, 0); g.rotation.x = -1.4; }
+  else if (loai === 'bua') { b(.03, .3, .03, '#8a6a3a', 0, -.05, 0); b(.1, .05, .05, '#4a4a50', 0, -.2, 0); g.rotation.x = -1.4; }
+  else if (loai === 'binh') { b(.16, .18, .12, '#3a8a5a', 0, -.12, 0); b(.03, .03, .2, '#3a8a5a', 0, -.1, .14); }
+  else if (loai === 'bao') { b(.4, .28, .01, '#e8e4d8', -.16, -.02, .02).rotation.y = .2; g.rotation.x = -1.2; }
+  else if (loai === 'can') { b(.02, 2.2, .02, '#a8844a', 0, -.1, 0); g.rotation.x = -.6; }
+  return g;
+}
 export class Actor {
   constructor(id, C, scene) {
     this.id = id; this.c = C; this.name = C.n; this.root = new THREE.Group(); scene.add(this.root);
@@ -48,9 +79,14 @@ export class Actor {
     this.nhin = null; this.noi = 0; this.hy = 0; this.hx0 = this.rig.head?.rotation.x || 0;   // nhìn: Actor|Vector3 – quay đầu về đó; noi: giây cử chỉ khi nói
   }
   headPos() { return (this.rig.head || this.root).getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, .12, 0)); }
+  lamViec(v) {   // giao việc: đổi đồ cầm tay theo việc
+    this.viec = v; this.lech ??= Math.random() * 6; if (this.doTay) { this.doTay.parent?.remove(this.doTay); this.doTay = null; }
+    const l = DO_VIEC[v], lo = this.rig.A?.[1]?.lo; if (l && lo) { this.doTay = doCam(l); this.doTay.position.y = -.27; lo.add(this.doTay); }
+  }
   update(dt) {
     this.t += dt; const P = { ...POSE[this.pose] }, r = this.rig;
     if (this.walk > .05) { const w = Math.sin(this.t * 9); if (!P.keepArms) Object.assign(P, { a0: [w * .7, 0, -.12], a1: [-w * .7, 0, .12], a0l: -.5, a1l: -.5 }); Object.assign(P, { l0: -w * .8, l1: w * .8, l0k: Math.max(0, w) * 1, l1k: Math.max(0, -w) * 1, bx: P.keepArms ? .2 : .08 }); }
+    if (this.viec && VIEC[this.viec] && this.walk <= .05 && !(this.noi > 0)) VIEC[this.viec](P, this.t + this.lech);
     if (P.wave) P.a1 = [-.4, 0, 2.5 + Math.sin(this.t * 10) * .35];
     if (P.laugh) P.bx = -.12 + Math.abs(Math.sin(this.t * 12)) * .08;
     if (P.kick) P.l1 = -.2 + Math.max(0, Math.sin(this.t * 14)) * -.9;
@@ -93,7 +129,13 @@ export async function playScene(data, { auto = false } = {}) {
   // nhân vật phụ chỉ có trong cảnh này (data.phu: { id: { n, look? } }) – người không có look chỉ là giọng (TV, người ngoài khung)
   for (const [id, p] of Object.entries(data.phu || {})) { byId[id] = { id, n: p.n, look: p.look }; byName[p.n] = id; }
   if (data.bo === 'san_tran') data.o = { ...data.o, T: (await import(`../tran/${data.tran}.js`)).default };   // cảnh trước trận: sân = sân trận
+  const n0 = scene.children.length;
   const set = BO[data.bo](scene, data.o || {});   // data.o: tuỳ chọn bộ cảnh (vd. { pho: true, giaiToa: true })
+  if (data.dich) {   // cảnh diễn tại một chỗ trên bản đồ đi bộ: dich = { x, z, xoay } – gốc toạ độ cảnh đặt ở (x, z) của bộ cảnh, trục cảnh xoay thêm `xoay` độ; dời cả bộ cảnh (trừ đèn) để toạ độ trong kịch giữ nguyên
+    const { x = 0, z = 0, xoay = 0 } = data.dich, g = new THREE.Group(), th = -xoay * Math.PI / 180;
+    g.rotation.y = th; g.position.set(-(x * Math.cos(th) + z * Math.sin(th)), 0, -(-x * Math.sin(th) + z * Math.cos(th)));
+    scene.children.slice(n0).filter((c) => !c.isLight).forEach((c) => g.add(c)); scene.add(g); g.updateMatrixWorld(true);
+  }
   scene.fog = new THREE.Fog('#ccc', 10, 60); scene.background = new THREE.Color('#ccc');
   const actors = {}, xe = {}, tw = [], smokes = [];
   const sky = { ...TROI.suong }; let skyFrom = null, skyTo = null, skyT = 0, skyD = 0;
@@ -110,6 +152,7 @@ export async function playScene(data, { auto = false } = {}) {
     vai: ([id, p, h = '0']) => { const C = byId[id]; if (!C) throw new Error('Không có nhân vật ' + id); const a = actors[id] = new Actor(id, C, scene); const [x, z] = xz(p); a.root.position.set(x, 0, z); a.root.rotation.y = num(h) * Math.PI / 180; },   // @vai <id> x,z [hướng°]
     xe: ([id, loai, p, h = '0']) => { const b = buildProp(loai); scene.add(b.g); const [x, z] = xz(p); b.g.position.set(x, 0, z); b.g.rotation.y = num(h) * Math.PI / 180; xe[id] = { g: b.g, riders: [] }; },   // @xe <tên> <wave|dream|…> x,z [hướng°]
     len: ([ai, x]) => { const a = actors[ai], v = xe[x]; v.g.add(a.root); a.root.position.set(0, .2 - v.riders.length * .02, -.26 - v.riders.length * .5); a.root.rotation.y = 0; a.pose = 'lai'; v.riders.push(a); },   // @len <ai> <xe>
+    viec: ([ai, v]) => { actors[ai].lamViec(v === 'thoi' ? null : v); },   // @viec <ai> quet|cuoc|quat|phoi|sua|rai|nhay|go|tuoi|xep|doc|cau|thoi
     lam: ([ai, p]) => { const a = actors[ai]; a.pose = p; if (p === 'ngoi') { const { x, z } = a.root.position; if (!coChoNgoi(scene, x, z, Object.values(actors).map((o) => o.root))) a.ghe = datGhe(scene, x, z, a.root.rotation.y, [...ai].reduce((s, c) => s + c.charCodeAt(0), 0)); } },   // ngồi mà dưới không có gì → tự đặt khúc gỗ / hòn đá (render/ghe-ngoi.js)
     co: (a) => { const qm = +((a.find((x) => /^qm=/.test(x)) || 'qm=0').slice(3)); ghiLuu({ co: a.filter((x) => !/^qm=/.test(x)), qm, tt: {} }); },   // @co <cờ…> [qm=10] – ghi cờ / quý mến ngoài lựa chọn
     bo: ([k, ...a]) => { set[k]?.(...a); },   // @bo <việc> [tham số] – việc riêng của bộ cảnh (vd. @bo tv quangcao, @bo giay hien)   // @lam <ai> dung|vay|khoanh|uong|ngoi|lai|cuoi|dap

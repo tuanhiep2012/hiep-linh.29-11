@@ -125,6 +125,22 @@ export function trangTriLang(scene, { box, M, san, rnd }) {
     scene.add(a, b); }
 
   // ---------- con vật: gà bới sân, chó nằm / đi lững thững, mèo nằm hiên ----------
+  // —— bãi bồi: chỗ diễn cảnh trước trận (truoc-*.js dùng thẳng bản đồ làng) ——
+  // chuồng tạm công ty nhốt trâu nhà Hùng (21.4…23.8, 31.6…34): cọc tre + nan ngang, trâu buộc dây thép; bàn bài (thùng gỗ) của bọn canh
+  { const ch = M('#8a7a4a'); for (const [x, z] of [[21.4, 31.6], [23.8, 31.6], [21.4, 34], [23.8, 34], [22.6, 34], [21.4, 32.8], [23.8, 32.8]]) cyl(.06, .07, 1.5, ch, x, .75, z);
+    for (const y of [.5, 1.05]) { box(2.4, .06, .06, ch, 22.6, y, 34, scene); box(.06, .06, 2.4, ch, 21.4, y, 32.8, scene); box(.06, .06, 2.4, ch, 23.8, y, 32.8, scene); box(.9, .06, .06, ch, 23.35, y, 31.6, scene); }
+    P('trau', 22.7, 33, 1.2, .95); box(.02, .02, .9, M('#8a8a90'), 22.2, .9, 32.4, scene);
+    box(.7, .5, .5, M('#9a7a4a'), 19.8, .25, 30.8, scene); for (let i = 0; i < 6; i++) box(.06, .005, .09, M(i % 2 ? '#f2ede0' : '#c8141d'), 19.6 + i * .08, .505, 30.75 + (i % 3) * .05, scene);   // bàn bài
+    box(.4, .32, .4, M('#7a5a3a'), 19, .16, 31.3, scene); box(.4, .32, .4, M('#7a5a3a'), 20.6, .16, 31.3, scene); }
+  // nhà anh Lợi đầu bãi (mái rạ thấp, cửa quay ra lối đất)
+  { const g = new THREE.Group(); g.position.set(7.6, 0, 7.4); scene.add(g); box(2.8, 1.8, 2.4, M('#c8b890'), 0, .9, 0, g); const m = box(3.3, .14, 2.9, M('#b89a58'), 0, 2.05, 0, g); m.rotation.z = .08;
+    box(.8, 1.4, .05, M('#5a3a22'), 1.41, .7, .2, g).rotation.y = Math.PI / 2; box(.6, .5, .05, M('#8ab0c8'), 1.41, 1.15, -.7, g).rotation.y = Math.PI / 2; P('baoche', 9.3, 8.6, .4, .9); }
+  // con đò úp trên bãi (Khải ngồi xem học chiêu Đò Ngang)
+  { const d = P('thuyen', 11.6, 13.6, Math.PI / 2, .85); d.rotation.z = Math.PI; d.position.y = .42; }
+  // lều công ty: máy phát điện, đèn pin treo, bao xi măng chất đống
+  box(.9, .6, .6, M('#c8a028'), 20.6, .3, 18.2, scene); box(.3, .3, .3, M('#2a2a2e'), 20.2, .75, 18.2, scene); cyl(.03, .03, 1.6, '#2a2a2e', 20.9, .8, 17.8);
+  for (const [x, z, n] of [[23.8, 18.6, 9], [16.2, 23, 6]]) for (let i = 0; i < n; i++) box(.6, .16, .4, M(i % 2 ? '#d8d0c0' : '#c8c0b0'), x + (i % 3) * .62 - .62, .08 + Math.floor(i / 3) * .16, z, scene);
+  { const den = new THREE.PointLight('#fff0c0', 1.4, 7, 1.6); den.position.set(19.8, 2.2, 21); scene.add(den); box(.12, .2, .12, new THREE.MeshBasicMaterial({ color: '#fff4d0' }), 19.8, 2.2, 21, scene); cyl(.04, .04, 2.3, '#5a4a3a', 19.8, 1.1, 21.15); }
   const thu = [];
   const ga = (x, z, mau) => { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
     const than = new THREE.Mesh(new THREE.SphereGeometry(.12, 7, 6), M(mau)); than.scale.set(.8, .85, 1.15); than.position.y = .2; g.add(than);

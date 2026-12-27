@@ -124,6 +124,14 @@ export default {
     tnbc: { n: 'Thanh niên Bản Cao', look: BAN({ acc: ['towel:#4f6b8a'] }) },
   },
   nguoi: [
+    // dân bản đang làm việc
+    { id: 'cay1', ten: 'Chị Dua', dan: 4, pose: 'cay', viec: 'xep', x: -29, z: 6.4, h: 180, noi: ['Cấy xong ruộng này là kịp mùa. Ruộng mà san đi thì lấy gì mà cấy.'] },
+    { id: 'cay2', ten: 'Cô Pằng', dan: 6, pose: 'cay', viec: 'xep', x: -8, z: 7.2, h: 160, noi: ['Nước ruộng mát lắm, xuống cấy với cô không?'] },
+    { id: 'cay3', ten: 'Anh Chư', dan: 2, pose: 'cay', viec: 'xep', x: 12, z: 6.8, h: 200, noi: ['Trâu nhà tôi khoẻ nhất bản. Cày một buổi hết ba thửa.'] },
+    { id: 'det', ten: 'Bà Lử', dan: 3, ngoi: 1, viec: 'go', x: -11, z: -10.5, h: 180, noi: ['Tấm vải này dệt nửa tháng mới xong. Đổi được hai bao gạo.'] },
+    { id: 'gia-gao', ten: 'Chị Mỷ', dan: 6, viec: 'cuoc', x: -3.8, z: -9.6, h: 180, noi: ['Giã gạo bằng chày tay mới thơm. Máy xay nhanh nhưng mất mùi.'] },
+    { id: 'ganh-cui', ten: 'Ông Lù', dan: 2, x: -40, z: -1, h: 90, di: [[-40, -1], [30, -1], [30, 1], [-40, 1]], toc: .7, nghi: 4, noi: ['Củi trên núi đầy, xuống bản đổi muối.'] },
+
     { id: 'sam', x: -38.2, z: -2.4, h: 70, noi: ['Đua không? Không thì tránh đường.'], sau: { 'tay-doi-sam': ['Xe mày lại kêu kìa. Thay bugi đi.', 'Đèo hôm nay trơn, chạy chậm thôi.'] } },
     { id: 'khai', x: -40.6, z: 1.6, h: 120, noi: ['Đua thì đua. Thua thì vẫn vào bản được mà.'], den: 'gap-mai' },
     { id: 'mai', x: -18.4, z: 9.2, h: 180, khi: 'gap-mai', den: 'vy-lop', noi: ['Đứng yên! … Thôi, mất khoảnh khắc rồi.', 'Tấm này đặt tên gì nhỉ? "Năm đứa và một con vịt"? À không, không có vịt.'] },

@@ -21,8 +21,10 @@ export default {
   ],
   // vật chắn tròn [x, z, bán kính]
   chan: [[-0.6, 0.5, .75], [-0.6, 3.0, .75], [-1.85, -0.45, .45], [-4.2, -1.95, .45], [-4.2, -1.45, .45], [1.15, 8.9, .9],
-    ...[1.4, 5.6].flatMap((z) => [14.4, 17.7, 21, 24.3, 27.6].filter((x) => z < 3 || x !== 21).map((x) => [x, z, 1.05])), [17, 11, .4], [24.5, 11, .4], [20.5, 11, .8], [26.5, 8.9, .6]],
-  chanHop: [[-0.35, 5.33, 1.95, 5.47]],   // vật chắn chữ nhật: bảng tin đứng
+    ...[1.4, 5.6].flatMap((z) => [14.4, 17.7, 21, 24.3, 27.6].filter((x) => z < 3 || x !== 21).map((x) => [x, z, 1.05])), [17, 11, .4], [24.5, 11, .4], [20.5, 11, .8], [26.5, 8.9, .6],
+    [-1.5, 8.8, .4], [1.55, 16, .3], [-1.55, 23.5, .3], [1.55, 30.5, .3], [-1.5, 13.2, .3], [-6.4, 33.6, .25], [6.4, 33.6, .25]],   // chum, chậu cây, bao tải góc sân
+  chanHop: [[-0.35, 5.33, 1.95, 5.47],
+    [1.1, 11.6, 1.85, 13.4], [-1.85, 18.1, -1.1, 19.9], [1.15, 25.7, 1.85, 27.3], [1.2, 21.3, 1.85, 22.5], [20.2, 6.1, 21.8, 7.1]],   // xe dựng trong hẻm, ghế nhựa, xe đẩy ở chợ   // vật chắn chữ nhật: bảng tin đứng
   diem: [
     { id: 'ti-thi', ten: 'Tỉ thí với Khải', o: 'sân bóng cuối hẻm', x: 0, z: 37, mo: 'canh=truoc-ti-thi' },
     { id: 'tra-da', ten: 'Quán trà đá cô Hạnh', o: 'đầu hẻm', x: 0.6, z: 1.7, mo: 'canh=tra-da' },
@@ -66,10 +68,17 @@ export default {
     { id: 'sv1', x: -5.6, z: 36, h: 90, den: 'ti-thi', noi: ['Ê ê, có đánh nhau kìa!'] },
     { id: 'sv2', x: -5.6, z: 38.5, h: 90, den: 'ti-thi', noi: ['Giao hữu, giao hữu! Đứa nào thắng tao mời… à tao hết tiền rồi.'] },
     { id: 'sv1', x: -1.3, z: 6.8, h: 90, khi: 'ti-thi', noi: ['Khu trọ cô Hạnh rẻ nhất phường đấy, phá thì bọn em ra gầm cầu ở.', 'Đất Vàng ấy ạ? Phòng cháu có hai đứa đăng ký rồi.'] },
-    { id: 'xoi', x: 15.2, z: 2.6, h: 0, noi: ['Áo đen dán giấy suốt. Hỏi ai ký thì không ai biết.'] },
+    { id: 'xoi', viec: 'xep', x: 15.2, z: 2.6, h: 0, noi: ['Áo đen dán giấy suốt. Hỏi ai ký thì không ai biết.'] },
     { id: 'xeom', x: -2.8, z: -2.9, h: 160, noi: ['Bến Đò à? Cứ quốc lộ đi thẳng, thấy đồng lúa thì rẽ theo sông.'] },
-    { id: 'be', x: 3.4, z: 34.5, h: 200, noi: ['Anh là Bá Vương thật à? Anh trai em bảo hồi đó anh đánh cả trường Hắc Long.'] },
-    { id: 'tiem', x: -5.0, z: -1.6, h: 90, noi: ['Bugi đen sì rồi. Cháu lau giúp chú cái tủ kính, chú thay cho cái bugi mới.'], sau: { bugi: ['Bugi mới rồi đấy. Lần này đạp một phát là nổ.'] } },
+    { id: 'be', viec: 'nhay', x: 3.4, z: 34.5, h: 200, noi: ['Anh là Bá Vương thật à? Anh trai em bảo hồi đó anh đánh cả trường Hắc Long.'] },
+    { id: 'tiem', viec: 'sua', x: -5.0, z: -1.6, h: 90, noi: ['Bugi đen sì rồi. Cháu lau giúp chú cái tủ kính, chú thay cho cái bugi mới.'], sau: { bugi: ['Bugi mới rồi đấy. Lần này đạp một phát là nổ.'] } },
+    // dân đang làm việc (viec: VIEC trong canh/play.js; di: đi vòng qua các điểm)
+    { id: 'baquet', ten: 'Bà quét hẻm', dan: 3, viec: 'quet', x: .7, z: 15, h: 0, di: [[.7, 15], [.7, 21], [-.6, 24], [-.6, 17]], toc: .35, nghi: 5, noi: ['Lá ở đâu ra mà lắm thế, cả hẻm có cái cây nào đâu.', 'Đi đứng cẩn thận, bà vừa quét xong.'] },
+    { id: 'phoido', ten: 'Chị phòng 12', dan: 6, viec: 'phoi', x: -1.0, z: 28, h: 180, noi: ['Nắng thế này phơi hai tiếng là khô.', 'Đừng chạy qua dây phơi nhé em, áo trắng đấy.'] },
+    { id: 'tuoicay', ten: 'Chú phòng 3', dan: 1, viec: 'tuoi', x: .9, z: 16.1, h: 90, noi: ['Cây trong hẻm mà không tưới là chết héo trong ba ngày.'] },
+    { id: 'banrau', ten: 'Cô bán rau', dan: 4, viec: 'xep', x: 17.7, z: -.4, h: 0, noi: ['Rau sáng nay mới hái ở ngoại thành lên đấy.'] },
+    { id: 'banca', ten: 'Bác hàng cá', dan: 2, viec: 'quat', ngoi: 1, x: 27.6, z: -.4, h: 0, noi: ['Nóng quá, quạt không kịp.', 'Cá này sáng nay còn bơi.'] },
+    { id: 'chobe', ten: 'Bé đá cầu', look: { h: .58, w: .9, skin: '#d8a070', hair: '#2a1c14', hs: 'pony', top: '#e85a8a', topT: 'tee', pants: '#3a3a40', shoes: '#f2ede0', acc: [], layer: [], kid: 1 }, viec: 'nhay', x: -3.6, z: 39.6, h: 120, noi: ['Anh đá cầu với em không?'] },
   ],
   // người qua lại: đi theo các đường vòng; xe máy chạy 2 làn đường lớn
   qua: [

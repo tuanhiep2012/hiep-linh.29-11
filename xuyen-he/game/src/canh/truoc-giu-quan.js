@@ -1,40 +1,40 @@
-/* 🎬 Trước trận "Giữ quán qua đêm" – quán chè Bà Sáu (THOAI 2.2 + nháp D3). Sân = sân trận giu-quan (đêm, chõng tre ở (−10,−1.5)).
-   Đoàn ngồi quanh chõng; Ba Sẹo + đám lính vào từ phía đông (x ≈ 9…13). */
+/* 🎬 Trước trận "Giữ quán qua đêm" – quán chè Bà Sáu (THOAI 2.2 + nháp D3). Bối cảnh = quán chè Bà Sáu trên bản đồ làng, toạ độ bản đồ (chõng (−5.8, −3.1), ghế băng (−5.8, −2.15)).
+   Đoàn ngồi quanh chõng; Ba Sẹo + đám lính theo đường làng vào từ phía đông. */
 import { linh } from './dung-tran.js';
 export default {
   ten: 'Quán chè lúc nửa đêm',
-  bo: 'san_tran', tran: 'giu-quan',
+  bo: 'lang_ben_do', o: { pho: true }, dich: {},
   nhac: 'lang',
   sau: { mo: 'tran=giu-quan', ten: 'Quán chè Bà Sáu (tối)', o: 'Giữ quán qua đêm · 3 đợt' },
   phu: { l1: linh('Lính', 5), l2: linh('Lính', 17), l3: linh('Lính', 29, 'kha'), l4: linh('Lính', 41) },
-  goc: { rong: '-14,3.4,6 nhin -2,1,0', cong: '-4,2,4 nhin 8,1,0' },
+  goc: { rong: '-11,3.2,3.4 nhin -4,1,-2', cong: '-6.5,2,1.2 nhin 3,1,0' },
   kich: `
 @troi dem
-@vai dai -10,-1.5 90
+@vai dai -6.2,-3.25 0
 @lam dai ngoi
-@vai phong -8.6,.6 90
+@vai phong -5.4,-2.15 180
 @lam phong ngoi
-@vai khai -8.6,2.4 120
+@vai khai -6.3,-2.15 180
 @lam khai ngoi
-@vai hung -7.4,-1.4 270
+@vai hung -5.1,-3.25 0
 @lam hung ngoi
-@vai khoa -11.6,2.6 120
+@vai khoa -8,-3 90
 @lam khoa ngoi
-@vai basau -12.4,-1 90
-@vai baseo 9,0 270
-@vai l1 11,-2 270
-@vai l2 11,2 270
-@vai l3 13,0 270
-@vai l4 12.4,3.4 270
+@vai basau -7,-3.9 90
+@vai baseo 6,0 270
+@vai l1 7.6,-1 270
+@vai l2 7.4,1.2 270
+@vai l3 9,0 270
+@vai l4 8.8,1.4 270
 @cam rong
 @sang .8
 @can dai .6
 > **Đại** *(nằm trên chõng)*: Ăn no rồi. Tối nay tao ngủ ở đây luôn.
-@di baseo -4.5,-.6 1.4 &
-@di l1 -2.6,-2.4 1.4 &
-@di l2 -2.4,1.6 1.4 &
-@di l3 -1,0 1.4 &
-@di l4 -1.2,3 1.4
+@di baseo -3.2,-1.2 1.4 &
+@di l1 -3,-3 1.4 &
+@di l2 -2.6,.6 1.4 &
+@di l3 -1.4,-.6 1.4 &
+@di l4 -1.6,1.4 1.4
 @cam cong .8
 > **Ba Sẹo** *(đạp đổ chõng tre)*: Bà già! Bảo bao lần rồi, đừng có nói linh tinh về công ty!
 @can basau .6
@@ -60,7 +60,7 @@ export default {
 @lam khai dung
 @can khai .6
 > **Khải:** Đếm đi, hôm nay tao hạ nhiều hơn.
-@di basau -13.6,-3 .8
+@di basau -8.2,-4.8 .8
 @can basau .6
 > **Bà Sáu** *(ôm nồi chè lùi vào bếp)*: Đánh thì đánh, đừng có đổ nồi chè của bà!
 @lam phong thu

@@ -1,20 +1,22 @@
-/* 🎬 Trước tay đôi học chiêu Đò Ngang với Tèo (THOAI 2.4 + nháp D6). Sân = sân trận do-ngang (bãi bồi sáng sớm). Phong (−2.5,0) – Tèo (2.5,0). */
+/* 🎬 Trước tay đôi học chiêu Đò Ngang với Tèo (THOAI 2.4 + nháp D6). Bối cảnh = bãi bồi trên bản đồ làng, toạ độ bản đồ (con đò úp ở (11.6, 13.6) – Khải ngồi trên). Phong (−2.5,0) – Tèo (2.5,0). */
 export default {
   ten: 'Bãi bồi sáng sớm',
-  bo: 'san_tran', tran: 'do-ngang',
+  bo: 'lang_ben_do', o: { pho: true }, dich: {},
   nhac: 'lang',
   sau: { mo: 'tran=do-ngang', ten: 'Bãi bồi sáng sớm', o: 'Đỡ được ba cú quét của Tèo' },
-  goc: { rong: '0,3,9 nhin 0,1,0', hai: '0,1.5,4.6 nhin 0,1.1,0' },
+  goc: { rong: '16.2,3,6.6 nhin 15.6,1,13.4', hai: '16.2,1.5,9.4 nhin 16.2,1.1,13.4' },
   kich: `
 @troi suong
-@vai teo 2.5,0 270
-@vai phong -7,1.6 90
-@vai khai -8,2.6 90
+@vai teo 18.6,13.4 270
+@vai phong 11.6,9.4 30
+@vai khai 10.8,9.8 10
 @cam rong
 @sang 1
-@di phong -2.5,0 1.2 &
-@di khai -4.6,4.4 1.3
+@di phong 13.8,13.4 1.4 &
+@di khai 11.6,13.55 1.4
+@quay khai 90
 @lam khai ngoi
+@quay phong teo
 @can teo .6
 > **Tèo:** Đến thật à? Tao tưởng mày nói cho sang.
 @can phong .6
