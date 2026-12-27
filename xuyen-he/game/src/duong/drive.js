@@ -1,5 +1,6 @@
 /* Máy chạy quãng đường (GDD §7): lái Wave, đoàn xe bám hàng dọc, xăng / độ bền, thủng săm + vá, hết xăng + dắt bộ,
    trò chuyện trên xe, trạm dừng đổi người ngồi sau. Dữ liệu quãng: src/duong/<khoá>.js. */
+import { coChoNgoi, datGhe } from '../render/ghe-ngoi.js';
 import { nutVePho, docLuu, ghiLuu, themDo, hienDongHo } from '../luu.js';
 import * as THREE from 'three';
 import { taoRenderer, tuHa } from '../do-hoa.js';
@@ -447,6 +448,7 @@ export async function playRoad(D, { auto = false } = {}) {
     if (tramO?.ghe.length) {   // cả đoàn xuống xe vào quán ngồi (lái trước, người sau sau); lên đường thì về lại xe
       const ai = [me, ...crew.filter((c) => c !== me)].flatMap((c) => [c.ride, c.back]).filter(Boolean);
       ai.forEach((a, i) => { const gh = tramO.ghe[i]; if (!gh) return; a.root.removeFromParent(); scene.add(a.root); a.root.position.set(gh.p.x, gh.y, gh.p.z); a.root.rotation.set(0, gh.yaw, 0); a.pose = gh.pose; a.walk = 0; a.root.visible = true; });
+      ai.forEach((a) => { if (a.pose !== 'ngoi' || !a.root.visible) return; const { x, z } = a.root.position; if (!coChoNgoi(scene, x, z, ai.map((o) => o.root))) { a.root.position.y = 0; datGhe(scene, x, z, a.root.rotation.y, Math.round(x * 5 + z * 3)); } });   // ngồi mà dưới không có ghế → khúc gỗ / đá (render/ghe-ngoi.js)
     }
     await say(m.vao);
     if (m.mam) {   // mâm cơm góp: mỗi món còn trong túi → một câu của người mang món đó (không mất đồ)

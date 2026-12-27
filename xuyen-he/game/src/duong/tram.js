@@ -38,7 +38,7 @@ export function dungTram(m, { scene, place, s, Actor, byId, actors, buildProp })
   const ngoiXe = (loai, id, x, z, yaw) => { let b; try { b = buildProp(loai); } catch { b = buildProp('wave'); } const xg = b.g; xg.position.set(x, 0, z); xg.rotation.y = yaw; g.add(xg);
     if (id) { const a = new Actor(id, byId[id], scene); xg.add(a.root); a.root.position.set(0, .2, -.26); a.pose = 'lai'; actors.push(a); } return xg; };
   const ngoi = (x, z, yaw, cao = .42) => ghe.push({ x, z, yaw, cao });
-  const gheDau = (x, z, mau = '#2f6e9e') => { box(.34, .03, .34, mau, x, .4, z, g); for (const [a, b] of [[-.13, -.13], [.13, -.13], [-.13, .13], [.13, .13]]) box(.04, .4, .04, mau, x + a, .2, z + b, g); };
+  const gheDau = (x, z, mau = '#2f6e9e', h = .4) => { box(.34, .03, .34, mau, x, h, z, g); for (const [a, b] of [[-.13, -.13], [.13, -.13], [-.13, .13], [.13, .13]]) box(.04, h, .04, mau, x + a, h / 2, z + b, g); };   // h: cao mặt ghế
   const choVang = (x, z, yaw) => { const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = yaw; g.add(c); const lm = M('#c8902a');
     box(.55, .2, .24, lm, 0, .26, 0, c); box(.2, .2, .2, lm, .34, .36, 0, c); box(.1, .08, .1, lm, .48, .32, 0, c); for (const [a, b] of [[-.2, -.08], [-.2, .08], [.2, -.08], [.2, .08]]) box(.06, .18, .06, lm, a, .08, b, c); for (const zz of [-.07, .07]) box(.04, .08, .03, M('#8a5a1a'), .32, .49, zz, c);
     const d = new THREE.Group(); d.position.set(-.28, .32, 0); c.add(d); box(.24, .05, .05, lm, -.12, 0, 0, d); dong.push((dt, t) => { d.rotation.y = Math.sin(t * 6) * .7; d.rotation.z = .4; }); };
@@ -99,7 +99,7 @@ export function dungTram(m, { scene, place, s, Actor, byId, actors, buildProp })
     box(1.6, .08, .7, '#5a4a3a', .4, .8, -1.45, g); for (const x of [-.3, 1.1]) box(.06, .8, .6, '#4a3a2a', x, .4, -1.45, g);   // bàn đồ nghề
     for (let k = 0; k < 6; k++) box(.18, .03, .05, pick(['#c8141d', '#8a8a90', '#ffcf3a']), -.2 + k * .22, .86, -1.4, g);
     for (let k = 0; k < 3; k++) cyl(.18, .5, pick(['#2f6e9e', '#c8141d', '#2a6a3a']), 2.6 - k * .45, .25, 1.4, g);   // thùng dầu nhớt
-    ngoiXe('cub', null, .4, .8, .3); const tp = nguoi('thophu', 1.1, .6, -1.6, 'ngoi'); tp.root.position.y = -.2;   // xe đang sửa + thợ phụ ngồi xổm
+    ngoiXe('cub', null, .4, .8, .3); const tp = nguoi('thophu', 1.1, .6, -1.6, 'ngoi'); tp.root.position.y = -.14; gheDau(1.18, .62, '#2f6e9e', .26);   // xe đang sửa + thợ phụ ngồi xổm
     for (let k = 0; k < 14; k++) { const c = cyl(.08, 1, pick(['#8a6a3a', '#7a5a2a', '#9a7a4a']), -3.6 + (k % 5) * .17, .1 + Math.floor(k / 5) * .17, 1.4, g); c.rotation.x = Math.PI / 2; }   // củi chất
     box(.4, .02, .4, '#2a2a2e', -3.2, .45, -.3, g); cyl(.2, .45, '#5a4a3a', -3.2, .22, -.3, g); cyl(.12, .18, '#c8c8c8', -3.3, .55, -.3, g); for (let k = 0; k < 3; k++) cyl(.035, .06, '#f2ede0', -3.05 + k * .1, .49, -.15, g, .03);   // ấm chè trên ghế
     for (const [x, z] of [[-2.6, .5], [-2.4, -.9], [-3.6, -.9]]) gheDau(x, z, pick(['#c8141d', '#2f6e9e']));
