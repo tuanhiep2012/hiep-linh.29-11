@@ -99,6 +99,22 @@ const BAR_G = new THREE.PlaneGeometry(.6, .06);
 
 /* ---------- tạo lính ---------- */
 let soId = 0;
+/* dựng hình một người (dùng cho trận và cho túi đồ: ảnh giáp, Phong 3D ở trang Trang bị) */
+export function dungHinh({ look, D, vk2 = null, lung = null }) {
+  const L = { ...mauTran(look, D), hs: tocTran(D, look.hs), ...(D.chan === 'dat' ? { shoes: look.skin } : {}) };
+  const rig = buildPaint(L), J = nangCap(rig);
+  macDo(rig, L, { ...D, vk: 'khong', coLung: undefined });
+  const vkTay = {};
+  for (const k of [D.vk, vk2].filter(Boolean)) { const gs = ganVK(rig, L, k, 'tay'); gs.forEach((g) => g.traverse((o) => { if (o.isMesh) o.renderOrder = 1; })); vkTay[k] = gs; }
+  const vkLung = lung ? ganVK(rig, L, lung, 'lung') : [];
+  vkLung.forEach((g) => g.traverse((o) => { if (o.isMesh) o.renderOrder = 1; }));
+  gopDa(rig.g, THREE);
+  for (const g of [...Object.values(vkTay).flat(), ...vkLung]) { g.traverse((o) => { if (o.isMesh) o.renderOrder = 0; }); gopLuoi(g, THREE); }
+  rig.vkTay = HAI_TAY.has(D.vk) ? vkTay[D.vk]?.[0] : null;
+  return { L, rig, J, vkTay };
+}
+/* tư thế đứng thủ theo vũ khí (radian), cho hình ngoài trận */
+export const tuTheDung = (vk) => rad(tron((T[VKP[vk]?.ho] || T.ngan).the, (T[VKP[vk]?.ho] || T.ngan).the, 0));
 export function taoQuan({ look, D, phe, ten = '', vk2 = null, giap = 0, skill = .4, hp = 60, tru = 50, ky = null, la = 0 }) {
   const L = { ...mauTran(look, D), hs: tocTran(D, look.hs), ...(D.chan === 'dat' ? { shoes: look.skin } : {}) };
   const rig = buildPaint(L), J = nangCap(rig);

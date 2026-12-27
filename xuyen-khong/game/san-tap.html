@@ -83,7 +83,8 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
 #kqTieuDe{font-size:30px;margin:0 0 8px;color:#d0a540}
 #kqSo{color:#c8b183;margin:10px 0;font-size:13px}
 #oNhanh{position:absolute;left:10px;top:236px;display:flex;gap:4px;pointer-events:auto}
-#oNhanh button{min-height:0;padding:3px 6px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;width:58px;background:#2b211bdd}
+#oNhanh button{min-height:0;padding:2px 4px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:0;width:58px;background:#2b211bdd;position:relative}
+#oNhanh img{width:34px;height:34px}#oNhanh button b{position:absolute;right:4px;top:2px}#oNhanh small{font-size:9.5px;color:#c8b183;white-space:nowrap}#oNhanh kbd{position:absolute;left:3px;top:2px}
 #oNhanh button b{color:#ffd060}#oNhanh button.het{opacity:.45}#oNhanh kbd{font-size:10px;padding:0 3px}
 @media (pointer:coarse){#oNhanh{top:206px}#oNhanh kbd{display:none}}
 .kqTien{margin-top:8px;color:#e2d3ad;line-height:1.5}
@@ -103,6 +104,23 @@ body.banhMo #nut,body.banhMo #can,body.banhMo #nutLenh button:not(#btnLenh){visi
 .ben{display:inline-block;width:70px;height:5px;background:#221c19;border-radius:3px;overflow:hidden;vertical-align:middle}.ben i{display:block;height:100%}
 .truyen p{margin:4px 0;font-size:13px;line-height:1.45;color:#efe6cf}.truyen p.nho{color:#7d705c}
 button:disabled{opacity:.45;cursor:default}
+.tbBo{display:grid;grid-template-columns:240px 1fr;gap:12px}@media (max-width:640px){.tbBo{grid-template-columns:1fr}}
+.bupCot{display:flex;flex-direction:column;gap:6px}.bup{width:100%;height:280px;display:block;background:radial-gradient(circle at 50% 60%,#3a2a20,#1c1512);border-radius:10px;touch-action:none;cursor:grab}
+.oDeos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.oDeo{min-height:0;padding:4px;display:flex;flex-direction:column;align-items:center;gap:1px;background:#221c19;border:2px solid var(--m);border-radius:8px}.oDeo.on{box-shadow:0 0 0 2px #ffd060}
+.oDeo img,.oDeo i{width:54px;height:54px;display:block}.oDeo span{font-size:10.5px;color:#a89a80}.oDeo b{font-size:11px;line-height:1.15;text-align:center}
+.khoCot{display:flex;flex-direction:column;gap:10px;min-width:0}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.luoi .o{position:relative;min-height:0;aspect-ratio:1;padding:0;border-radius:8px;border:2px solid var(--m);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--m) 45%,#2a201a),#1c1512 75%);overflow:hidden}
+.luoi .o.on{box-shadow:0 0 0 2px #ffd060;transform:translateY(-2px)}.luoi .o.het img{opacity:.35}
+.luoi .o img{width:100%;height:100%;display:block}.luoi .o em{position:absolute;left:3px;top:2px;font-size:10px;font-style:normal;color:#5ec4a0;text-shadow:0 1px 2px #000}
+.luoi .o i{position:absolute;left:0;bottom:0;height:3px;background:var(--m)}
+.chiTiet{display:flex;gap:12px;background:#221c19cc;border:1px solid var(--m);border-left:5px solid var(--m);border-radius:8px;padding:10px;font-size:13px;line-height:1.5}
+.chiTiet>img{width:112px;height:112px;flex:none;border-radius:8px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--m) 50%,#2a201a),#1c1512 75%)}
+.ctThan{flex:1;min-width:0}.ctTen{font-size:16px;color:#f2e6c8}.chiTiet em{color:#5ec4a0;font-style:normal;font-size:12px}
+.nhanhHang{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.oNh{display:flex;align-items:center;gap:4px;background:#1c1512;border-radius:6px;padding:3px 8px 3px 4px;font-size:12px}.oNh img{width:30px;height:30px}
+.anhNho{width:44px;height:44px;flex:none;border-radius:6px;background:#1c1512}.anhNho.vang{background:radial-gradient(circle,#e0b84a66,#1c1512 75%)}.anhNho.bi{display:grid;place-items:center;color:#6b5a48;font-size:22px;font-weight:800}
+.kqAnh{display:flex;gap:6px;justify-content:center;margin:6px 0}.anhKq{width:56px;height:56px;border:2px solid var(--m);border-radius:8px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--m) 45%,#2a201a),#1c1512 75%)}
 select{background:#5a3420;color:#efe6cf;border:1px solid #7a4527;border-radius:6px;padding:4px}
 @media (prefers-reduced-motion:reduce){#noi.hien{animation:none;opacity:1}}
 </style>

@@ -1,6 +1,7 @@
 /* Sân tập – tiến độ của Phong: cấp, điểm cộng, nết, thuần thục, đồ 5 bậc (độ bền), bảng rơi cố định, vật phẩm, ô nhanh,
    lò rèn, chợ, sổ bảo khí. Thiết kế: thiet-ke/GDD.md §5–6, bảo khí: KICH_BAN.md 8.1c. Lưu localStorage `xk_sttien`. */
 import { nghe, songSot, VKP } from './quan.js';
+import { anhVK, anhGiap, anhVat, Bup } from './anh-do.js';
 
 const KHOA = 'xk_sttien';
 export const BAC = [
@@ -86,7 +87,7 @@ export const bacThuan = (nhom) => { let b = 0; for (let i = 0; i < 5; i++) if (S
 
 /* ---------- phiên (một lần chơi bài) ---------- */
 let ctx = null, phien = null;
-export function batDau(c) { ctx = c; phien = { kn: 0, dong: 0, nhan: [], len: 0 }; }
+export function batDau(c) { ctx = c; phien = { kn: 0, dong: 0, nhan: [], len: 0, moi: [] }; }
 const ghi = (txt) => { if (phien) phien.nhan.push(txt); };
 
 export function themKn(n, noi = true) {
@@ -145,7 +146,7 @@ nghe('ra', ({ u, att, bat }) => {
   const dem = S.demRoi[u.loai] = (S.demRoi[u.loai] || 0) + 1;
   if (dem % b.moi) return;
   const p = u.root.position;
-  if (b.do) { const d = moi(b.do[0], b.do[1], b.do[2]); S.do.push(d); ghi(`<b style="color:${BAC[d.bac].mau}">${tenDo(d)} (${BAC[d.bac].ten})</b>`); ctx.chu(p, `+ ${tenDo(d)}`, BAC[d.bac].mau, 16); }
+  if (b.do) { const d = moi(b.do[0], b.do[1], b.do[2]); S.do.push(d); phien?.moi.push(d.id); ghi(`<b style="color:${BAC[d.bac].mau}">${tenDo(d)} (${BAC[d.bac].ten})</b>`); ctx.chu(p, `+ ${tenDo(d)}`, BAC[d.bac].mau, 16); }
   if (b.vl) { S.vl[b.vl[0]] = (S.vl[b.vl[0]] || 0) + b.vl[1]; ghi(`${VL[b.vl[0]].ten} ×${b.vl[1]}`); }
   if (b.vp) { S.vp[b.vp[0]] = (S.vp[b.vp[0]] || 0) + b.vp[1]; ghi(`${VP[b.vp[0]].ten} ×${b.vp[1]}`); }
 });
@@ -174,20 +175,42 @@ export function ketBai(i, thang) {
     const lan = S.baiDat[i] || 0; S.baiDat[i] = lan + 1;
     themKn([100, 50, 20][Math.min(lan, 2)], false);
     if (!lan) {
-      const [ma, bac, ten] = THUONG_BAI[i] || THUONG_BAI[0]; const d = moi(ma, bac); S.do.push(d); ghi(`Thưởng của Phạm Ngũ Lão: <b style="color:${BAC[bac].mau}">${ten}</b>`);
+      const [ma, bac, ten] = THUONG_BAI[i] || THUONG_BAI[0]; const d = moi(ma, bac); S.do.push(d); phien?.moi.push(d.id); ghi(`Thưởng của Phạm Ngũ Lão: <b style="color:${BAC[bac].mau}">${ten}</b>`);
       if (MO_THAY[i] && !S.thay[MO_THAY[i]]) { S.thay[MO_THAY[i]] = true; ghi(`Có thầy dạy nhóm <b>${NHOM[MO_THAY[i]]}</b>: qua được bậc Thạo`); }
     }
   }
   luu();
-  const p = phien || { kn: 0, dong: 0, nhan: [], len: 0 };
-  return `+${p.kn} kinh nghiệm${p.len ? ` · <b style="color:#ffd060">lên ${p.len} cấp</b>` : ''} · +${p.dong} đồng` + (p.nhan.length ? `<br>${p.nhan.join(' · ')}` : '') + (S.diem || S.netCho.length ? '<br><b style="color:#ffd060">Có điểm cộng / nết chờ chọn – mở Túi đồ.</b>' : '');
+  const p = phien || { kn: 0, dong: 0, nhan: [], len: 0, moi: [] };
+  let anh = ''; try { anh = p.moi.map(timDo).filter(Boolean).map((d) => `<img class="anhKq" src="${anhMon(d)}" style="--m:${BAC[d.bac].mau}" title="${tenDo(d)}">`).join(''); } catch { /* */ }
+  return `+${p.kn} kinh nghiệm${p.len ? ` · <b style="color:#ffd060">lên ${p.len} cấp</b>` : ''} · +${p.dong} đồng` + (anh ? `<div class="kqAnh">${anh}</div>` : '') + (p.nhan.length ? `<br>${p.nhan.join(' · ')}` : '') + (S.diem || S.netCho.length ? '<br><b style="color:#ffd060">Có điểm cộng / nết chờ chọn – mở Túi đồ.</b>' : '');
 }
 
 /* ---------- túi đồ (giao diện) ---------- */
+const anhMon = (d) => { const D = DO[d.ma]; return D.loai === 'vk' ? anhVK(D.vk) : anhGiap(D.mac || null); };
+let bup = null, chon = null, chonVP = 'caoLa';
+const tagDeo = (d) => (d.id === S.deo.vk1 ? 'tay 1' : d.id === S.deo.vk2 ? 'tay 2' : d.id === S.deo.giap ? 'mặc' : '');
+const sucVK = (d) => BAC[d.bac].k * (d.ben <= 0 ? .5 : 1) * THUAN_K[bacThuan(NHOM_VK[DO[d.ma].vk] || 'tayKhong')];
+function chiTiet(d) {
+  const D = DO[d.ma], b = BAC[d.bac], dg = tagDeo(d), net = d.net && NET_NHAN[d.net], bk = BAO_KHI.find((x) => x.id === d.ma);
+  let so = '';
+  if (D.loai === 'vk') {
+    const cu = timDo(S.deo.vk1); const p = cu && cu !== d ? Math.round((sucVK(d) / sucVK(cu) - 1) * 100) : null;
+    so = `<div>Sức đòn <b>×${sucVK(d).toFixed(2)}</b> <span class="nho">(bậc ×${b.k}, thuần thục ${NHOM[NHOM_VK[D.vk]] || ''} ×${THUAN_K[bacThuan(NHOM_VK[D.vk] || 'tayKhong')]})</span></div>`
+      + (p !== null ? `<div>So với tay 1 (${tenDo(cu)}): <b style="color:${p > 0 ? '#7fd49a' : p < 0 ? '#ff8a70' : '#c8b183'}">${p > 0 ? '+' : ''}${p}%</b></div>` : '')
+      + `<div class="nho">${VKP[D.vk]?.ten || ''} · tầm ${VKP[D.vk]?.tam ?? '-'} m · đòn ${({ chem: 'chém', dam: 'đâm', dap: 'đập' })[VKP[D.vk]?.kieu] || ''}</div>`;
+  } else so = `<div>Giáp bậc <b>${D.giap}</b> <span class="nho">${['không đỡ đòn', 'giảm chém 25%, đâm 15%, tên 30%', 'giảm chém 45%, đâm 30%, tên 55% · chậm chân'][D.giap] || ''}</span></div>${D.canChuc ? '<div class="nho" style="color:#ff8a70">Cần chức chính quân mới được mặc</div>' : ''}`;
+  let nut = D.loai === 'vk' ? `<button data-a="deo" data-o="vk1" data-id="${d.id}" ${dg === 'tay 1' ? 'disabled' : ''}>Cầm tay 1</button><button data-a="deo" data-o="vk2" data-id="${d.id}" ${dg === 'tay 2' ? 'disabled' : ''}>Cầm tay 2</button>`
+    : `<button data-a="deo" data-o="giap" data-id="${d.id}" ${dg ? 'disabled' : ''}>Mặc</button>`;
+  if (!dg && d.bac === 2) nut += `<button data-a="nop" data-id="${d.id}">Nộp kho (+40 công)</button>`;
+  else if (!dg && d.bac < 2) nut += `<button data-a="ban" data-id="${d.id}">Bán (${d.bac ? 6 : 2} đ)</button>`;
+  return `<div class="chiTiet" style="--m:${b.mau}"><img src="${anhMon(d)}"><div class="ctThan"><b class="ctTen">${tenDo(d)}</b> <span style="color:${b.mau}">${b.ten}</span> ${dg ? `<em>${dg}</em>` : ''}
+    ${so}${net ? `<div style="color:#ffd060">Nết: ${net}</div>` : ''}<div>Độ bền ${benBar(d)} <span class="nho">${d.ben}/${b.ben}${d.ben <= 0 ? ' – hỏng, về lò rèn' : ''}</span></div>
+    ${bk?.truyen ? `<div class="truyen"><p>${bk.truyen[0]}</p></div>` : ''}<div class="nut2">${nut}</div></div></div>`;
+}
 const bacBox = (d) => `border-left:4px solid ${BAC[d.bac].mau}`;
 const benBar = (d) => `<span class="ben"><i style="width:${Math.round(d.ben / BAC[d.bac].ben * 100)}%;background:${d.ben ? BAC[d.bac].mau : '#c0392b'}"></i></span>`;
 export function veTui(el, tab = 'nv', thongBao = '') {
-  const T = { nv: 'Nhân vật', do: 'Vũ khí & giáp', vp: 'Vật phẩm & chợ', ren: 'Lò rèn của Đá', bk: 'Sổ bảo khí' };
+  const T = { nv: 'Nhân vật', do: 'Trang bị & kho', vp: 'Vật phẩm & chợ', ren: 'Lò rèn của Đá', bk: 'Sổ bảo khí' };
   let h = `<div class="tuiDau"><b>Túi đồ của Phong</b><span>${S.dong} đồng</span><button data-a="dong">✕</button></div><div class="tuiTab">${Object.entries(T).map(([k, t]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('')}</div>`;
   if (thongBao) h += `<div class="tuiTB">${thongBao}</div>`;
   h += '<div class="tuiThan">';
@@ -201,28 +224,30 @@ export function veTui(el, tab = 'nv', thongBao = '') {
     h += `<div class="the2"><button data-a="xoa" class="nguy">Xoá tiến độ, chơi lại từ đầu</button></div>`;
   }
   if (tab === 'do') {
-    const deo = (d) => (d.id === S.deo.vk1 ? 'tay 1' : d.id === S.deo.vk2 ? 'tay 2' : d.id === S.deo.giap ? 'đang mặc' : '');
-    h += `<p class="nho">Đổi đồ có hiệu lực từ bài sau. Viền màu là bậc. Đồ Quân khí có dấu kho: giáp phải có chức chính quân mới được mặc; nộp kho đổi lấy công.</p>`;
-    for (const d of [...S.do].sort((a, b) => b.bac - a.bac)) {
-      const D = DO[d.ma], dg = deo(d), net = d.net && NET_NHAN[d.net];
-      h += `<div class="mon" style="${bacBox(d)}"><div><b>${tenDo(d)}</b> <span style="color:${BAC[d.bac].mau}">${BAC[d.bac].ten}</span> ${dg ? `<em>${dg}</em>` : ''}<br><span class="nho">${D.loai === 'vk' ? `${VKP[D.vk]?.ten || ''} · sức ×${BAC[d.bac].k}` : `giáp bậc ${D.giap}${D.canChuc ? ' · cần chức' : ''}`}${net ? ` · ${net}` : ''}</span> ${benBar(d)}</div><div class="nut2">`;
-      if (D.loai === 'vk') h += `<button data-a="deo" data-o="vk1" data-id="${d.id}" ${dg ? 'disabled' : ''}>Tay 1</button><button data-a="deo" data-o="vk2" data-id="${d.id}" ${dg ? 'disabled' : ''}>Tay 2</button>`;
-      else h += `<button data-a="deo" data-o="giap" data-id="${d.id}" ${dg ? 'disabled' : ''}>Mặc</button>`;
-      if (!dg && d.bac === 2) h += `<button data-a="nop" data-id="${d.id}">Nộp kho (+40 công)</button>`;
-      else if (!dg && d.bac < 2) h += `<button data-a="ban" data-id="${d.id}">Bán (${d.bac ? 6 : 2} đ)</button>`;
-      h += '</div></div>';
-    }
+    const v1 = timDo(S.deo.vk1), v2 = timDo(S.deo.vk2), gp = timDo(S.deo.giap);
+    if (!timDo(chon)) chon = S.deo.vk1;
+    const c = timDo(chon);
+    const oDeo = (d, nhan) => `<button class="oDeo ${d && d.id === chon ? 'on' : ''}" data-chon="${d?.id || ''}" style="--m:${d ? BAC[d.bac].mau : '#4a3a2c'}">${d ? `<img src="${anhMon(d)}">` : '<i></i>'}<span>${nhan}</span><b>${d ? tenDo(d) : '–'}</b></button>`;
+    const ds = [...S.do].sort((a, b) => (DO[a.ma].loai === DO[b.ma].loai ? b.bac - a.bac : DO[a.ma].loai === 'vk' ? -1 : 1));
+    h += `<div class="tbBo"><div class="bupCot"><div id="bupCho"></div><div class="oDeos">${oDeo(v1, 'Tay 1')}${oDeo(v2, 'Tay 2')}${oDeo(gp, 'Giáp')}</div><p class="nho">Kéo hình để xoay · bấm một món để mặc thử. Đổi đồ có hiệu lực từ bài sau.</p></div>
+      <div class="khoCot"><div class="luoi">${ds.map((d) => { const dg = tagDeo(d); return `<button class="o ${d.id === chon ? 'on' : ''}" data-chon="${d.id}" style="--m:${BAC[d.bac].mau}" title="${tenDo(d)} · ${BAC[d.bac].ten}"><img src="${anhMon(d)}">${dg ? `<em>${dg}</em>` : ''}<i style="width:${Math.round(d.ben / BAC[d.bac].ben * 100)}%;${d.ben ? '' : 'background:#c0392b'}"></i></button>`; }).join('')}</div>
+      ${c ? chiTiet(c) : ''}</div></div>`;
   }
   if (tab === 'vp') {
-    h += `<div class="the2"><b>Ô nhanh trong trận</b> <span class="nho">phím 1–4 (khi không mở vòng lệnh) hoặc bấm ô dưới bảng ngũ</span>${S.nhanh.map((ma, i) => `<div class="dong2"><span>Ô ${i + 1}</span><select data-a="nhanh" data-i="${i}"><option value="">– trống –</option>${Object.entries(VP).map(([k, v]) => `<option value="${k}" ${k === ma ? 'selected' : ''}>${v.ten}</option>`).join('')}</select></div>`).join('')}</div>`;
-    h += `<div class="the2"><b>Vật phẩm</b>${Object.entries(VP).map(([k, v]) => `<div class="dong2"><span>${v.ten}</span><b>×${S.vp[k] || 0}</b><span class="nho">${v.mo}</span><button data-a="mua" data-k="${k}" ${S.dong >= v.gia ? '' : 'disabled'}>Mua (${v.gia} đ)</button></div>`).join('')}</div>`;
-    h += `<div class="the2"><b>Vật liệu</b>${Object.entries(VL).map(([k, v]) => `<div class="dong2"><span>${v.ten}</span><b>×${S.vl[k] || 0}</b>${v.gia ? `<button data-a="muaVL" data-k="${k}" ${S.dong >= v.gia ? '' : 'disabled'}>Mua (${v.gia} đ)</button>` : '<span class="nho">chỉ nhặt từ giặc, trùm</span>'}</div>`).join('')}</div>`;
+    const MON = [...Object.keys(VP).map((k) => ['vp', k]), ...Object.keys(VL).map((k) => ['vl', k])];
+    if (!MON.some(([, k]) => k === chonVP)) chonVP = 'caoLa';
+    const laVP = chonVP in VP, M = laVP ? VP[chonVP] : VL[chonVP], so = laVP ? S.vp[chonVP] || 0 : S.vl[chonVP] || 0;
+    h += `<div class="the2"><b>Ô nhanh trong trận</b> <span class="nho">phím 1–4 (khi không mở vòng lệnh) hoặc bấm ô dưới bảng ngũ</span><div class="nhanhHang">${S.nhanh.map((ma, i) => `<div class="oNh"><kbd>${i + 1}</kbd>${ma ? `<img src="${anhVat(ma)}"><b>${VP[ma].ten}</b>` : '<b class="nho">trống</b>'}</div>`).join('')}</div></div>`;
+    h += `<div class="khoCot"><div class="luoi">${MON.map(([l, k]) => { const n = l === 'vp' ? S.vp[k] || 0 : S.vl[k] || 0; return `<button class="o ${k === chonVP ? 'on' : ''} ${n ? '' : 'het'}" data-chonvp="${k}" style="--m:${l === 'vp' ? '#6f9a7c' : '#9a7a55'}" title="${(l === 'vp' ? VP : VL)[k].ten}"><img src="${anhVat(k)}"><em>×${n}</em></button>`; }).join('')}</div>
+      <div class="chiTiet" style="--m:${laVP ? '#6f9a7c' : '#9a7a55'}"><img src="${anhVat(chonVP)}"><div class="ctThan"><b class="ctTen">${M.ten}</b> <span class="nho">${laVP ? 'vật phẩm' : 'vật liệu rèn'}</span><div>Đang có: <b>×${so}</b></div>
+      <div class="nho">${laVP ? M.mo : chonVP === 'sat' ? 'Đá dùng để rèn đồ Thường lên Tốt (2 sắt một lần).' : 'Vật liệu hiếm – để dành rèn Danh khí ở chặng sau. Chỉ nhặt từ giặc, trùm.'}</div>
+      <div class="nut2">${M.gia ? `<button data-a="${laVP ? 'mua' : 'muaVL'}" data-k="${chonVP}" ${S.dong >= M.gia ? '' : 'disabled'}>Mua (${M.gia} đ)</button>` : ''}${laVP ? [0, 1, 2, 3].map((i) => `<button data-a="ganNhanh" data-k="${chonVP}" data-i="${i}" ${S.nhanh[i] === chonVP ? 'disabled' : ''}>Ô ${i + 1}</button>`).join('') : ''}</div></div></div></div>`;
   }
   if (tab === 'ren') {
     h += `<p class="nho">Đá: <i>"Sửa thì rẻ. Rèn lên Tốt cần sắt. Danh khí thì phải thợ giỏi, mà tôi chưa đủ tay – đợi qua mùa giặc này."</i> (Danh khí rèn từ chặng 2)</p>`;
     for (const d of S.do.filter((x) => x.bac < 4 || x.ben < BAC[x.bac].ben)) {
       const thieu = BAC[d.bac].ben - d.ben, giaSua = Math.ceil(thieu / 2);
-      h += `<div class="mon" style="${bacBox(d)}"><div><b>${tenDo(d)}</b> <span style="color:${BAC[d.bac].mau}">${BAC[d.bac].ten}</span><br>${benBar(d)} <span class="nho">${d.ben}/${BAC[d.bac].ben}</span></div><div class="nut2">
+      h += `<div class="mon" style="${bacBox(d)}"><img class="anhNho" src="${anhMon(d)}"><div style="flex:1"><b>${tenDo(d)}</b> <span style="color:${BAC[d.bac].mau}">${BAC[d.bac].ten}</span><br>${benBar(d)} <span class="nho">${d.ben}/${BAC[d.bac].ben}</span></div><div class="nut2">
         <button data-a="sua" data-id="${d.id}" ${thieu && S.dong >= giaSua ? '' : 'disabled'}>Sửa (${giaSua} đ)</button>
         ${d.bac === 0 ? `<button data-a="nang" data-id="${d.id}" ${S.dong >= 20 && S.vl.sat >= 2 ? '' : 'disabled'}>Rèn lên Tốt (20 đ + 2 sắt)</button>` : d.bac === 1 ? '<button disabled>Rèn Danh khí: cần thợ có tên</button>' : ''}</div></div>`;
     }
@@ -231,13 +256,26 @@ export function veTui(el, tab = 'nv', thongBao = '') {
     h += `<p class="nho">Mỗi bảo khí chỉ có một chiếc. Truyện mở dần: dòng đầu khi có món, dòng hai khi nhóm vũ khí đạt Tinh, dòng cuối khi Bậc thầy.</p>`;
     for (const b of BAO_KHI) {
       const co = S.do.some((d) => d.ma === b.id), bt = b.nhom in NHOM ? bacThuan(b.nhom) : 0;
-      h += `<div class="mon" style="border-left:4px solid ${co ? BAC[4].mau : '#4a3a2c'}"><div><b>${co ? b.ten : '???'}</b> <span class="nho">${b.cach}</span>${co && b.truyen ? `<div class="truyen">${b.truyen.map((l, i) => (i === 0 || (i === 1 && bt >= 3) || (i === 2 && bt >= 4) ? `<p>${l}</p>` : `<p class="nho">… (mở khi ${NHOM[b.nhom]} đạt ${THUAN_TEN[i + 2]})</p>`)).join('')}</div>` : ''}</div></div>`;
+      const dk = DO[b.id];
+      h += `<div class="mon" style="border-left:4px solid ${co ? BAC[4].mau : '#4a3a2c'}">${co && dk ? `<img class="anhNho vang" src="${anhVK(dk.vk)}">` : '<span class="anhNho bi">?</span>'}<div style="flex:1"><b>${co ? b.ten : '???'}</b> <span class="nho">${b.cach}</span>${co && b.truyen ? `<div class="truyen">${b.truyen.map((l, i) => (i === 0 || (i === 1 && bt >= 3) || (i === 2 && bt >= 4) ? `<p>${l}</p>` : `<p class="nho">… (mở khi ${NHOM[b.nhom]} đạt ${THUAN_TEN[i + 2]})</p>`)).join('')}</div>` : ''}</div></div>`;
     }
   }
   el.innerHTML = h + '</div>';
+  if (tab === 'do') {
+    try {
+      bup ??= new Bup(); el.querySelector('#bupCho').append(bup.cv);
+      const c = timDo(chon), v1 = timDo(S.deo.vk1), v2 = timDo(S.deo.vk2), gp = timDo(S.deo.giap), D = c && DO[c.ma];
+      let tay = v1, lung = v2, ao = gp;
+      if (D?.loai === 'vk' && c !== v2) { tay = c; lung = v2 === c ? v1 : v2; } else if (D?.loai === 'vk' && c === v2) { tay = v2; lung = v1; }
+      if (D?.loai === 'giap') ao = c;
+      bup.mac({ vk: tay ? DO[tay.ma].vk : 'khong', lung: lung && lung !== tay ? DO[lung.ma].vk : null, giapMac: ao ? DO[ao.ma].mac || null : null }); bup.batDau();
+    } catch (er) { console.warn('bup', er); }
+  }
   el.onclick = (e) => {
     const b = e.target.closest('button,input'); if (!b) return;
     if (b.dataset.tab) return veTui(el, b.dataset.tab);
+    if (b.dataset.chon !== undefined) { if (+b.dataset.chon) chon = +b.dataset.chon; return veTui(el, 'do'); }
+    if (b.dataset.chonvp) { chonVP = b.dataset.chonvp; return veTui(el, 'vp'); }
     const a = b.dataset.a, id = +b.dataset.id, d = timDo(id); let tb = '';
     if (a === 'dong') { el.parentElement.style.display = 'none'; el.dispatchEvent(new Event('dong')); return; }
     if (a === 'noi') { S.noiTran = b.checked; while (S.cap < tran() && S.cong > 0) { const n = Math.min(S.cong, knCan(S.cap)); S.cong -= n; themKn(n, false); if (phien) phien.kn -= n; } }
@@ -247,6 +285,7 @@ export function veTui(el, tab = 'nv', thongBao = '') {
     if (a === 'deo' && d) { if (DO[d.ma].canChuc) tb = 'Giáp kho triều chỉ chính quân trở lên mới được mặc. Nộp kho để lấy công.'; else { S.deo[b.dataset.o] = id; tb = `${tenDo(d)} → ${b.dataset.o === 'giap' ? 'mặc' : b.dataset.o === 'vk1' ? 'tay 1' : 'tay 2'}.`; } }
     if (a === 'nop' && d) { S.do = S.do.filter((x) => x !== d); themKn(40, false); tb = 'Nộp kho: +40 công (kinh nghiệm).'; }
     if (a === 'ban' && d) { S.do = S.do.filter((x) => x !== d); S.dong += d.bac ? 6 : 2; }
+    if (a === 'ganNhanh') { S.nhanh[+b.dataset.i] = b.dataset.k; tb = `${VP[b.dataset.k].ten} → ô ${+b.dataset.i + 1}.`; }
     if (a === 'mua') { const v = VP[b.dataset.k]; if (S.dong >= v.gia) { S.dong -= v.gia; S.vp[b.dataset.k] = (S.vp[b.dataset.k] || 0) + 1; } }
     if (a === 'muaVL') { const v = VL[b.dataset.k]; if (S.dong >= v.gia) { S.dong -= v.gia; S.vl[b.dataset.k]++; } }
     if (a === 'sua' && d) { const g = Math.ceil((BAC[d.bac].ben - d.ben) / 2); if (S.dong >= g) { S.dong -= g; d.ben = BAC[d.bac].ben; tb = `Đá sửa xong ${tenDo(d)}.`; } }

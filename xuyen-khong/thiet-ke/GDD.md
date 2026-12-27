@@ -257,5 +257,6 @@ Mỗi tướng (cả hai phe) có **một kiểu** và hai đến ba **thói que
 ## 15. Kiến trúc (xem `game/BAN_GIAO.md`, `game/KHUNG.md`)
 ## 16. Còn để ngỏ
 - Thứ tự làm thử: ~~sân tập một ngũ (đánh có nhịp, lệnh, đội hình, sĩ khí, cờ, con nước)~~ (đã có `game/san-tap.html`) → khối quân Xa + ba cánh đánh bằng con số → mũi xuyên → sa bàn + tính cách tướng → một trận hai ngày có đêm ở trại → đấu tướng → cắt cảnh toàn cảnh.
+- Túi đồ: trang **Trang bị & kho** có Phong 3D xoay được (bấm món để mặc thử), 3 ô tay 1 / tay 2 / giáp, lưới ô có ảnh chụp từ mô hình 3D (viền + nền màu bậc, vạch độ bền) và bảng chi tiết (so sức đòn với tay 1, độ bền, nết, dòng truyện bảo khí). Vật phẩm, vật liệu, lò rèn, sổ bảo khí, ô nhanh trong trận và màn kết quả đều có ảnh.
 - Sân tập đã có bản thử §5 (`game/src/san-tap/tien.js`): cấp, nết, thuần thục, đồ 5 bậc, rơi đồ cố định, ô nhanh, lò rèn, sổ bảo khí. Trong sân tập phím 1–4 là ô nhanh, đội hình đổi khi mở vòng lệnh.
 - Cân số liệu (giáp, khắc chế, sĩ khí) sau khi chơi thử.

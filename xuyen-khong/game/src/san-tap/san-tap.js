@@ -6,6 +6,7 @@ import { QUAN, taoQuan, capNhat, capNhatNgua, nghe, phat, danh, ne, doDon, ho, d
 import { NGU, VONG, taoNgu, themVao, capNhatNgu, aiLinh, doiSk, songTv, tam, haCo, nhatCo, DOI_HINH, LENH } from './ngu.js';
 import { BAI } from './bai.js';
 import * as TIEN from './tien.js';
+import { datLookPhong, anhVat } from './anh-do.js';
 import { DK, DO_KHO, datDoKho, apDoKho, khonCapNhat } from './khon.js';
 import { boDo, GIONG, NGUOI_MAU, PHE } from '../trang-phuc.js';
 import { getAC, amOut, khiBam } from '../am-thanh.js';
@@ -13,6 +14,7 @@ import { getAC, amOut, khiBam } from '../am-thanh.js';
 const $ = (id) => document.getElementById(id);
 const CHARS = await (async () => { const t = await (await fetch('./src/render/chars-data.js')).text(); return new Function(t + ';return CHARS;')(); })();
 const LOOK = Object.fromEntries(CHARS.map((c) => [c.id, c.look]));
+datLookPhong(LOOK.phong);
 
 /* ---------- âm thanh tự tạo ---------- */
 function am(kieu, k = 1) {
@@ -408,8 +410,8 @@ function veHud() {
   if (!phong) return;
   bar('bMau', phong.hp / phong.hpMax * 100); bar('bThe', phong.the / (phong.theMax || 100) * 100);
   const S = TIEN.S, full = S.cap >= TIEN.tran(); $('capNow').textContent = `Cấp ${S.cap}`; bar('bKn', full ? 100 : S.kn / TIEN.knCan(S.cap) * 100);
-  const oh = S.nhanh.map((ma, i) => `<button data-q="${i}" ${ma && S.vp[ma] ? '' : 'class="het"'}><kbd>${i + 1}</kbd>${ma ? TIEN.VP[ma].ten : '–'}<b>${ma ? S.vp[ma] || 0 : ''}</b></button>`).join('');
-  if (oh !== veHud.oh) { veHud.oh = oh; $('oNhanh').innerHTML = oh; } bar('bTru', phong.tru / phong.truMax * 100); bar('bKhi', phong.khi);
+  const kh = S.nhanh.map((ma) => ma + ':' + (S.vp[ma] || 0)).join();
+  if (kh !== veHud.oh) { veHud.oh = kh; $('oNhanh').innerHTML = S.nhanh.map((ma, i) => `<button data-q="${i}" ${ma && S.vp[ma] ? '' : 'class="het"'}><kbd>${i + 1}</kbd>${ma ? `<img src="${anhVat(ma)}" alt="">` : '–'}<b>${ma ? S.vp[ma] || 0 : ''}</b><small>${ma ? TIEN.VP[ma].ten : ''}</small></button>`).join(''); } bar('bTru', phong.tru / phong.truMax * 100); bar('bKhi', phong.khi);
   $('bKhi').classList.toggle('day', phong.khi >= 40); $('bKhi').classList.toggle('chieu', phong.khi >= GIA_CHIEU);
   if (ta) { bar('bSk', ta.sk); $('skSo').textContent = ta.sk | 0; $('tvNgu').innerHTML = ta.tv.map((u) => `<i class="${songSot(u) ? '' : 'nga'} ${u.la === 1 ? 'p' : u.la === 2 ? 'd' : ''}" title="${u.ten || VK_TEN(u.vk)}"></i>`).join(''); }
   const nd = NGU.filter((n) => n.phe === 'dich' && songTv(n).length);
