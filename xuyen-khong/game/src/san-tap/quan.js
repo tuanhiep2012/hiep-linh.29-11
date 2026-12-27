@@ -222,6 +222,19 @@ export function chieu(u) {
   u.khi -= GIA_CHIEU; u.atk = { nang: true, hit: false, dich: u.mucTieu, mi: 0, daTrung: new Set(), chieu: k, ten: CHIEU[k].ten, ...a };
   u.chuoiT = 0; u.iframe = Math.max(u.iframe, .25); datTT(u, 'vung'); phat('chieu', { u, k, ten: CHIEU[k].ten }); return true;
 }
+/* giặc: vung giả (lấy đà rồi thu, không trúng) – nhử đối thủ gạt hụt */
+export function giaDon(u) {
+  if (u.st !== 'tudo' && u.st !== 'do') return false;
+  const H = T[u.P.ho] || T.ngan; u.atk = { gia: true, nang: false, pha: [.3, 0, .22], moc: [], da: H.da, ra: H.da, hit: false, mi: 0, daTrung: new Set() };
+  datTT(u, 'vung'); phat('lay-da', u); return true;
+}
+/* lính khiên: thúc khiên đẩy lùi, phá Trụ mạnh (khắc người đỡ mãi) */
+export function dayKhien(u, v) {
+  if ((u.st !== 'tudo' && u.st !== 'do') || !v) return false;
+  const H = T[u.P.ho] || T.ngan; u.the -= 12;
+  u.atk = { nang: false, pha: [.3, .08, .38], da: H.do || H.da, ra: H.ra, ten: 'Đẩy khiên', hit: false, mi: 0, daTrung: new Set(), dich: v, m: { mot1: v, satK: .25, truK: 2.6, dayK: 1.8 } };
+  datTT(u, 'vung'); phat('lay-da', u); phat('ket', { u, ten: 'Đẩy khiên' }); return true;
+}
 function hetDon(u) {
   const a = u.atk; u.atk = null; u.off.rotation.y = 0;
   if (a && a.nhip !== undefined) { u.chuoi = a.nhip; u.chuoiT = .6; } else u.chuoiT = 0;

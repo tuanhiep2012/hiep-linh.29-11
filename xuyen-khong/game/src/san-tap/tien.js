@@ -60,7 +60,7 @@ const BANG_ROI = {
   ky: { dong: 6, moi: 1, vl: ['da', 1] }, doiTruong: { dong: 10, moi: 1, do: ['chuy', 1], vl: ['sat', 2], vp: ['caoLa', 1] },
   canVe: { dong: 6, moi: 2, do: ['giapVay', 2] }, tuongGiac: { dong: 30, moi: 1, do: ['daoDai', 3, 'luoiMong'], vl: ['lim', 1] },
 };
-const THUONG_BAI = [['guom', 1, 'Gươm (Tốt)'], ['khienDao', 1, 'Khiên + đao (Tốt)'], ['giapDa', 1, 'Giáp da (Tốt)'], ['daoSatThat', 4, 'Đao Sát Thát (Bảo khí)']];
+const THUONG_BAI = [['guom', 1, 'Gươm (Tốt)'], ['khienDao', 1, 'Khiên + đao (Tốt)'], ['giapDa', 1, 'Giáp da (Tốt)'], ['daoSatThat', 4, 'Đao Sát Thát (Bảo khí)'], ['daoDai', 2, 'Đao dài (Quân khí)']];
 const MO_THAY = ['canDai', 'tayNgan', 'ban', 'nang'];
 
 /* ---------- trạng thái ---------- */
@@ -174,8 +174,8 @@ export function ketBai(i, thang) {
     const lan = S.baiDat[i] || 0; S.baiDat[i] = lan + 1;
     themKn([100, 50, 20][Math.min(lan, 2)], false);
     if (!lan) {
-      const [ma, bac, ten] = THUONG_BAI[i]; const d = moi(ma, bac); S.do.push(d); ghi(`Thưởng của Phạm Ngũ Lão: <b style="color:${BAC[bac].mau}">${ten}</b>`);
-      if (!S.thay[MO_THAY[i]]) { S.thay[MO_THAY[i]] = true; ghi(`Có thầy dạy nhóm <b>${NHOM[MO_THAY[i]]}</b>: qua được bậc Thạo`); }
+      const [ma, bac, ten] = THUONG_BAI[i] || THUONG_BAI[0]; const d = moi(ma, bac); S.do.push(d); ghi(`Thưởng của Phạm Ngũ Lão: <b style="color:${BAC[bac].mau}">${ten}</b>`);
+      if (MO_THAY[i] && !S.thay[MO_THAY[i]]) { S.thay[MO_THAY[i]] = true; ghi(`Có thầy dạy nhóm <b>${NHOM[MO_THAY[i]]}</b>: qua được bậc Thạo`); }
     }
   }
   luu();

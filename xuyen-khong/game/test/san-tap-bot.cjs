@@ -1,4 +1,4 @@
-// Bot chơi thử sân tập: node test/san-tap-bot.cjs [bài 0|1|2|all] [thư mục ảnh]
+// Bot chơi thử sân tập: node test/san-tap-bot.cjs [bài 0|1|2|3|4|all] [thư mục ảnh]
 // Bài 3, 4: Phong của bot bất tử (thử đường thắng: đủ 4 đợt, nước lên); cân bằng thì người thử.
 // Cần server tĩnh ở cổng 8765 trong xuyen-khong/game (python3 -m http.server 8765)
 const { chromium } = require('playwright');
@@ -17,6 +17,7 @@ const BOT = () => {
     const th = ds.find((u) => u.st === 'vung' && !u.atk.hit && !u.atk.ban && d(u, p) < u.P.tam + 1.2);
     if (th) { if (th.atk.nang) { if (th.stT > th.atk.pha[0] - .22) B.add(' '); } else if (th.stT > (bai === 0 && bu === 0 ? 0 : th.atk.pha[0] - .17)) P.l = true; if (bai === 0 && bu < 3) return; }
     const danh = (v) => { if (!v) return; if (d(v, p) > (v.ky ? 2.4 : 1.8)) di(v.root.position.x, v.root.position.z, .5); else if (now - tJ > .45 && !th) { tJ = now; B.add(v.st === 'cho' ? 'j' : Math.random() < .25 ? 'k' : 'j'); } };
+    if (bai === 4) { if (ds[0]) danh(ds[0]); return; }
     if (bai === 0) { if (bu < 3) { const v = ds[0]; if (v && d(v, p) > 2.2) di(v.root.position.x, v.root.position.z, 2); } else danh(ds[0]); return; }
     if (bai === 1) {
       const T = S.ta, c = (() => { let x = 0, z = 0, n = 0; for (const u of T.tv) if (u.st !== 'ra' && u.la !== 1) { x += u.root.position.x; z += u.root.position.z; n++; } return [x / n, z / n]; })();
@@ -53,7 +54,7 @@ const BOT = () => {
   const errs = []; pg.on('pageerror', (e) => errs.push(e.message + ' @ ' + (e.stack || '').split('\n')[1]));
   await pg.goto('http://localhost:8765/san-tap.html'); await pg.waitForTimeout(2500);
   await pg.evaluate(BOT);
-  const ds = chon === 'all' ? [0, 1, 2, 3] : [+chon];
+  const ds = chon === 'all' ? [0, 1, 2, 3, 4] : [+chon];
   for (const i of ds) {
     await pg.evaluate(([i, BT]) => { window.__toc = 3; window.__st.batDau(i); window.__st.G.dem.__bai = i; if (BT) window.__st.phong.batTu = 2; }, [i, i >= 2]);
     const t0 = Date.now(); let r;

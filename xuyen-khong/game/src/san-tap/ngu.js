@@ -1,4 +1,5 @@
 /* Sân tập – ngũ: thành viên, lệnh, đội hình (chỗ đứng), sĩ khí, cờ hiệu; AI lính hai bên và kỵ binh xông. */
+import { khonCan, khonBan, daBan } from './khon.js';
 import * as THREE from 'three';
 import { QUAN, nghe, phat, songSot, kc, quayVe, danh, ne, doDon, huongToi, quatNga, xuongNgua, choang, lamCo } from './quan.js';
 import { scene, nen } from './the-gioi.js';
@@ -129,14 +130,17 @@ export function aiLinh(u, dt, phong) {
     const d = kc(u, v);
     if (u.P.ho === 'ban') {   // bắn: đứng chỗ, quay về đích, nạp xong thì bắn
       if (n && n.lenh !== 'xong') diToi(u, cho.x, cho.z, true, v.root.position.x, v.root.position.z); else quayVe(u, v.root.position.x, v.root.position.z, .2);
-      if (d < 3) { const a = Math.atan2(p.x - v.root.position.x, p.z - v.root.position.z); u.vt.set(Math.sin(a) * 2.6, 0, Math.cos(a) * 2.6); }
+      const kb = khonBan(u, v, d, dt, n && giuHang(n));
+      if (kb.chay) u.vt.set(kb.chay[0], 0, kb.chay[1]);
+      else if (d < 3) { const a = Math.atan2(p.x - v.root.position.x, p.z - v.root.position.z); u.vt.set(Math.sin(a) * 2.6, 0, Math.cos(a) * 2.6); }
       quayVe(u, v.root.position.x, v.root.position.z, .3);
-      if (u.napT <= 0 && d > 2.5 && d < u.P.tam) danh(u);
+      if (u.napT <= 0 && d > 2.5 && d < u.P.tam && kb.ban && danh(u)) daBan(u);
       return;
     }
     const tam = u.P.tam + .15, cho2 = v.la === 1 ? 2 : 2;
     const coLuot = dangDanh(v) < cho2 || (u.mucTieu === v && d < tam + .4);
     const giu = n && giuHang(n);
+    if (khonCan(u, v, d, dt, { tam, giu })) return;
     if (giu && Math.hypot(v.root.position.x - cho.x, v.root.position.z - cho.z) > tam + 1.4) { diToi(u, cho.x, cho.z, true, v.root.position.x, v.root.position.z); return; }
     if (d > tam * .9 && coLuot && !giu) diToi(u, v.root.position.x, v.root.position.z);
     else if (!coLuot && !giu) {   // vòng quanh chờ lượt

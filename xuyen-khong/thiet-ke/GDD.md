@@ -67,6 +67,19 @@ Phong xuyên không về thời Trần (1284–1288). Game **hành động + ch�
 - Kết đòn, chiêu, phản đòn tính là đòn nặng: không đỡ hay gạt được, chỉ né. Khí: +3 mỗi đòn trúng, +2 thêm từ đòn liên hoàn thứ 3.
 - Lính thường không có kết đòn; đội trưởng và tướng có.
 
+### 4.2 Giặc khôn, độ khó, nhịp dồn (bản thử ở sân tập, `game/src/san-tap/khon.js`)
+| Độ khó | Giặc | Lượt chém cùng lúc vào Phong | Đòn đau | Khác |
+|---|---|---|---|---|
+| Dễ | ít lừa, đứng rải quanh chờ lượt | 1 | ×0,75 | đội trưởng không hô, không dùng chiêu |
+| Vừa | vây sau lưng, giả đòn, phối hợp | 2 | ×1 | |
+| Khó | vây gắt, đánh lén nhiều | 3 | ×1,25 | mỗi đợt thêm 1 tên |
+- **Vây:** tên chưa tới lượt chia nhau đứng hai bên và sau lưng. Khi Phong đang bận (vung, đỡ, trúng đòn), tên đứng sau lưng có thể **đánh lén** – trên đầu hiện dấu đỏ "!" để người chơi kịp quay.
+- **Nhử, đổi nhịp:** vung giả rồi thu (dụ gạt hụt), đánh thật ngay sau đó; khoảng nghỉ giữa các đòn lúc dồn lúc thưa. Thấy Phong đỡ quá 0,7 giây thì đánh mạnh hoặc đẩy khiên để phá đỡ.
+- **Phối hợp:** lính khiên không chiếm lượt – khiên giữ chân trước mặt cho đao chém. Cung chờ lúc Phong bận mới bắn, bị áp sát thì chạy giãn ra. Đội trưởng hô **"Vây lấy nó!"** (ngũ +15 sĩ khí, thêm một lượt chém, đánh lén gấp đôi trong 6 giây); đội trưởng ngã thì ngũ −30 sĩ khí.
+- **Kiểu riêng theo loại:** khiên tiến sau khiên, đẩy khiên phá Trụ · đao dồn ép, chuỗi 2 nhịp · gươm nhanh, chuỗi 3 nhịp rồi né lùi · cung giữ cự li · đội trưởng, tướng nạp Khí khi giáp chiến và dùng chiêu theo vũ khí.
+- **Nhịp dồn:** giặc tới theo đợt có băng rôn "ĐỢT n", giữa các đợt "NGHỈ LẤY SỨC" (hồi máu, thể lực), đợt cuối có đội trưởng. Bài 5 "Đấu loạn" ở sân tập dạy riêng cách đánh đông.
+- Lính đóng giặc ở các bước đầu Bài 1 giữ kiểu đánh dễ đoán để tập đỡ, gạt, né.
+
 ## 5. Phát triển sức mạnh – cấp, thuần thục, đồ
 *Đã chốt (người dùng chọn): cấp Phong và cả ngũ · vũ khí, giáp 5 bậc theo nguồn gốc · bảo khí có truyện hư cấu gắn sử · lấy đồ bằng mua và rèn, chiến lợi phẩm, thưởng công và nhiệm vụ.*
 

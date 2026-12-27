@@ -24,7 +24,7 @@ export const BAI = [
     dung(G) { G.nuoc(-1.1); G.taoPhong(0, 6); },
     buoc: [
       { loi: 'Lính đóng giặc sẽ chém thường: vòng dưới chân hắn lóe <b>vàng</b>. Giữ <kbd>L</kbd> để đỡ. Đỡ đủ 3 đòn.', dem: ['do', 3],
-        vao(G) { const g = G.taoDich('giacDao', 0, 2, null); g.batTu = 2; g.epNang = 0; g.skill = .2; g.satK = .3; G.dem.do = 0; } },
+        vao(G) { const g = G.taoDich('giacDao', 0, 2, null); g.batTu = 2; g.epNang = 0; g.skill = .2; g.satK = .3; g.ngoan = true; G.dem.do = 0; } },
       { loi: 'Đỡ mãi thì hết Trụ. Bấm <kbd>L</kbd> <b>đúng lúc</b> lưỡi đao tới (vòng vàng vừa tắt) để <b>gạt</b>: giặc mất Trụ, cậu được Khí. Gạt xong bấm <kbd>J</kbd> ngay là <b>phản đòn</b>. Gạt 2 lần.', dem: ['gat', 2],
         vao(G) { G.dem.gat = 0; } },
       { loi: 'Vòng <b style="color:#ff5a3a">đỏ</b> là đòn nặng, đỡ không nổi. Bấm <kbd>Space</kbd> để né (hướng tuỳ <kbd>WASD</kbd>). Né 2 đòn đỏ.', dem: ['neDo', 2],
@@ -33,7 +33,7 @@ export const BAI = [
         vao(G) { G.dich().forEach((g) => { g.batTu = 0; g.epNang = .25; g.skill = .35; g.hp = g.hpMax; g.satK = .7; }); G.dem.bat = 0; },
         kiem: (G) => conDich(G) === 0,
         xong: (G) => G.noi(G.dem.bat ? 'Bắt sống được là có công. Giặc thật khai ra tin cho ta.' : 'Hạ được rồi. Lần sau thử bắt sống: tù binh khai tin, Mực ghi công.') },
-      { loi: 'Ba tên cùng lên. Đừng hoảng: mỗi lúc chỉ hai tên dám chém, tên kia đứng vòng ngoài chờ lượt. Lùi, gạt, đánh từng tên. Khí đủ 50 thì bấm <kbd>R</kbd> ra <b>chiêu</b>.',
+      { loi: 'Ba tên cùng lên – giặc thật thì vây: tên chém trước mặt, tên kia vòng ra sau lưng (dấu <b style="color:#ff4a3a">!</b> là sắp đâm lén). Lùi cho cả ba ở trước mặt, gạt, đánh từng tên. Khí đủ 50 thì bấm <kbd>R</kbd> ra <b>chiêu</b>.',
         vao(G) { G.phong.hp = G.phong.hpMax; G.phong.tru = G.phong.truMax; for (const x of [-3, 0, 3]) { const g = G.taoDich(x ? 'giacDao' : 'giacGuom', x, 0, null); g.skill = .35; } },
         kiem: (G) => conDich(G) === 0 },
     ],
@@ -81,18 +81,19 @@ export const BAI = [
       const t = G.thoiGian, D = G.dem;
       const lenThuyen = (x, loai, ten, opt = {}) => {
         const n = G.nguDich({ ten, lenh: opt.lenh || 'xong', dich: [BEN.x, BEN.z], doiHinh: opt.doiHinh, x, z: G.bo() - 1.5, huong: 0 });
+        loai = loai.concat(Array(G.doKho.them).fill('giacDao'));
         G.thuyen(x, () => loai.forEach((l, i) => G.taoDich(l, x + (i % 3 - 1) * 1.1, G.bo() - 1 - Math.floor(i / 3) * .9, n, i === 0)));
         return n;
       };
-      if (D.dot === 0 && t > 3) { D.dot = 1; lenThuyen(-6, ['giacDao', 'giacGuom', 'giacDao', 'giacGuom'], 'Đợt 1'); G.noi('Thuyền giặc cập bãi trái! Giữ hàng, đừng đuổi xa.'); }
-      if (D.dot === 1 && t > 40) { D.dot = 2; lenThuyen(6, ['hanKhien', 'hanKhien', 'hanKhien', 'hanKhien'], 'Hàng khiên', { lenh: 'tien', doiHinh: 'hangKhien' }); G.noi('Lính Hán xếp hàng khiên tiến lên. Đánh chính diện khó: cho Đá cầm chuỳ đập, hoặc vòng ra sau lưng chúng.'); }
+      if (D.dot === 0 && t > 3) { G.banner('ĐỢT 1', 'Lính đao cập bãi trái'); D.dot = 1; lenThuyen(-6, ['giacDao', 'giacGuom', 'giacDao', 'giacGuom'], 'Đợt 1'); G.noi('Thuyền giặc cập bãi trái! Giữ hàng, đừng đuổi xa.'); }
+      if (D.dot === 1 && t > 40) { G.banner('ĐỢT 2', 'Hàng khiên tiến lên'); D.dot = 2; lenThuyen(6, ['hanKhien', 'hanKhien', 'hanKhien', 'hanKhien'], 'Hàng khiên', { lenh: 'tien', doiHinh: 'hangKhien' }); G.noi('Lính Hán xếp hàng khiên tiến lên. Đánh chính diện khó: cho Đá cầm chuỳ đập, hoặc vòng ra sau lưng chúng.'); }
       if (D.dot === 2 && t > 78) {
-        D.dot = 3;
+        D.dot = 3; G.banner('ĐỢT 3', 'Cung thủ và kỵ binh');
         const n = G.nguDich({ ten: 'Cung thủ', lenh: 'giu', x: 0, z: G.bo() - .5, huong: 0 }); G.thuyen(0, () => { for (let i = 0; i < 3; i++) G.taoDich('giacCung', -2 + i * 2, G.bo() - .6, n, i === 1); });
         const k = G.nguDich({ ten: 'Kỵ binh', lenh: 'xung', x: -15, z: 10, co: false }); G.taoDich('ky', -15, 9, k); G.taoDich('ky', -15, 11, k);
         G.noi('Cung thủ bắn từ mép nước, kỵ binh vòng bên trái! Hàng khiên chặn tên, mũi giáo chặn ngựa.');
       }
-      if (D.dot === 3 && t > 112) { D.dot = 4; lenThuyen(-3, ['doiTruong', 'giacDao', 'giacGuom', 'giacDao'], 'Đội trưởng'); G.noi('Đội trưởng cầm chuỳ lên bờ. Hạ được hắn, cả bọn sẽ run.'); }
+      if (D.dot === 3 && t > 112) { G.banner('ĐỢT 4', 'Đội trưởng lên bờ'); D.dot = 4; lenThuyen(-3, ['doiTruong', 'giacDao', 'giacGuom', 'giacDao'], 'Đội trưởng'); G.noi('Đội trưởng cầm chuỳ lên bờ. Hạ được hắn, cả bọn sẽ run.'); }
     },
     het: 'Nước lên ngập bãi, thuyền giặc không vào được nữa. Bến còn trong tay ta.',
   },
@@ -153,5 +154,40 @@ export const BAI = [
       if (hangTa.chay) G.thua('Hàng ta vỡ trước khi mũi xuyên kịp đánh.');
     },
     het: 'Mũi xuyên thành. Nhớ ba điều: chờ khe, xé thẳng, đừng để ai rơi lại sau mũi.',
+  },
+  {
+    ten: 'Bài 5 · Đấu loạn', mo: 'Một mình giữa bốn đợt giặc khôn: vây sau lưng, khiên che cho đao, cung rình lúc cậu bận, đội trưởng hô vây. Nghỉ lấy sức giữa các đợt.',
+    dung(G) { G.nuoc(-1.0); G.taoPhong(0, 6); G.dem.dot = 0; G.dem.nghi = 2.5; G.phong.khi = 30; },
+    buoc: [
+      { loi: 'Phạm Ngũ Lão: "Ra trận không ai đánh lần lượt với cậu. Đứng giữa là bị bọc. Lùi cho cả bọn ở trước mặt, nhìn dấu <b style=\"color:#ff4a3a\">!</b> là có đứa sắp đâm lén."',
+        kiem: (G) => G.dem.dot >= 4 && G.dem.nghi < 0 && conDich(G) === 0,
+        tienDo: (G) => (G.dem.nghi > 0 && G.dem.dot < 4 ? `nghỉ ${Math.ceil(G.dem.nghi)}s` : `đợt ${G.dem.dot}/4 · còn ${conDich(G)}`) },
+    ],
+    capNhat(G, dt) {
+      const D = G.dem, p = G.phong, them = G.doKho.them;
+      if (D.nghi > 0) {   // nghỉ lấy sức giữa hai đợt
+        D.nghi -= dt;
+        if (songSot(p)) { p.hp = Math.min(p.hpMax, p.hp + p.hpMax * .04 * dt); p.the = Math.min(p.theMax || 100, p.the + 30 * dt); }
+        if (D.nghi <= 0 && D.dot < 4) {
+          D.dot++; D.nghi = -1;
+          const DOT = [
+            ['giacDao', 'giacGuom', 'giacDao', 'giacGuom'],
+            ['hanKhien', 'hanKhien', 'giacDao', 'giacDao'],
+            ['giacCung', 'giacCung', 'giacGuom', 'giacGuom'],
+            ['doiTruong', 'giacDao', 'hanKhien', 'giacGuom'],
+          ][D.dot - 1].concat(Array(them).fill(D.dot === 3 ? 'giacGuom' : 'giacDao'));
+          const CAU = ['Đao, gươm – chúng sẽ chia nhau vòng ra sau lưng.', 'Khiên giữ chân, đao chém sườn. Hạ đao trước, hoặc đánh mạnh phá khiên.', 'Cung chờ lúc cậu bận đỡ mới bắn. Áp sát cung thủ!', 'Đội trưởng hô vây và có chiêu. Hạ hắn, cả bọn hoảng.'];
+          const n = G.nguDich({ ten: 'Đợt ' + D.dot, lenh: 'san', x: 0, z: -1, co: D.dot === 4 });
+          DOT.forEach((l, i) => { const a = -1.1 + i * (2.2 / Math.max(1, DOT.length - 1)), r = l === 'giacCung' ? 9 : 7; G.taoDich(l, p.root.position.x + Math.sin(a) * r, Math.max(-4, p.root.position.z - Math.cos(a) * r), n, i === 0 && D.dot === 4); });
+          G.banner(`ĐỢT ${D.dot}`, CAU[D.dot - 1]);
+        }
+        return;
+      }
+      if (conDich(G) === 0 && D.dot > 0) {
+        if (D.dot < 4) { D.nghi = 8; G.banner('NGHỈ LẤY SỨC', 'Hồi máu, thể lực. Đợt sau đông hơn.'); }
+        else D.nghi = -2;
+      }
+    },
+    het: 'Đánh đông không phải đánh từng đứa. Lưng luôn có đất, mắt luôn đếm người.',
   },
 ];

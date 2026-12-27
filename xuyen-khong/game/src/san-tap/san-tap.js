@@ -6,6 +6,7 @@ import { QUAN, taoQuan, capNhat, capNhatNgua, nghe, phat, danh, ne, doDon, ho, d
 import { NGU, VONG, taoNgu, themVao, capNhatNgu, aiLinh, doiSk, songTv, tam, haCo, nhatCo, DOI_HINH, LENH } from './ngu.js';
 import { BAI } from './bai.js';
 import * as TIEN from './tien.js';
+import { DK, DO_KHO, datDoKho, apDoKho, khonCapNhat } from './khon.js';
 import { boDo, GIONG, NGUOI_MAU, PHE } from '../trang-phuc.js';
 import { getAC, amOut, khiBam } from '../am-thanh.js';
 
@@ -158,7 +159,7 @@ const G = {
     ta.lenh = 'theo';
   },
   taoDich(loai, x, z, n, cam = false) {
-    const o = LOAI[loai](), u = taoQuan({ ...o, phe: 'dich' }); u.root.position.set(x, 0, z); u.huong = 0; if (o.tuong) u.tuong = true; u.loai = loai;
+    const o = LOAI[loai](), u = taoQuan({ ...o, phe: 'dich' }); u.root.position.set(x, 0, z); u.huong = 0; if (o.tuong) u.tuong = true; u.loai = loai; apDoKho(u);
     if (n) themVao(n, u, cam && !!n.co); return u;
   },
   nguDich({ ten, lenh = 'xong', x = 0, z = 0, huong = 0, doiHinh = 'tudo', dich, co = true }) {
@@ -182,6 +183,8 @@ const G = {
   get dauTuong() { return VONG.on; },
   veBuoc(i) { buocI = i - 1; sangBuoc(); }, get buoc() { return buocI; }, kheT: 0,
   khe: 0,
+  get doKho() { return DK.p; },
+  banner(to, nho = '') { const b = $('dotBan'); b.innerHTML = `<b>${to}</b>${nho ? `<span>${nho}</span>` : ''}`; b.classList.remove('hien'); void b.offsetWidth; b.classList.add('hien'); am('trong'); },
   noi(s) { $('noi').innerHTML = s; $('noi').classList.remove('hien'); void $('noi').offsetWidth; $('noi').classList.add('hien'); },
   thua(ly) { ketThuc(false, ly); }, thang() { ketThuc(true); },
 };
@@ -216,6 +219,9 @@ nghe('ra', ({ u, att, bat }) => {
   }
   if (u === phong) phongGuc();
 });
+nghe('len', (u) => chu(u.root.position, '!', '#ff4a3a', 30));
+nghe('ho-lenh', (u) => { am('ho', gan(u)); chu(u.root.position, 'VÂY LẤY NÓ!', '#ff7a5a', 22); });
+nghe('mat-dau', (u) => chu(u.root.position, 'Đội trưởng ngã! Bọn chúng hoảng.', '#ffd060', 18));
 nghe('chan-ky', ({ u }) => { G.dem.chanKy = (G.dem.chanKy || 0) + 1; chu(u.root.position, 'Chặn kỵ!', '#ffd060', 22); am('gat'); });
 nghe('quat', ({ v }) => chu(v.root.position, 'Bị quật!', '#ff8060', 14));
 nghe('co-do', (n) => { am('co'); if (n.phe === 'ta') G.noi('Cờ ngũ đổ rồi! Nhặt lên (<kbd>E</kbd>) kẻo anh em hoảng.'); });
@@ -386,6 +392,8 @@ $('kqTui').onclick = () => moTui('nv'); $('moTui').onclick = () => moTui('nv');
 $('kqLai').onclick = () => batDau(baiI); $('kqTiep').onclick = () => batDau(baiI + 1); $('kqMenu').onclick = () => { donSan(); veMenu(); };
 function veMenu() {
   $('moTui').innerHTML = `Túi đồ · Lò rèn <small>Cấp ${TIEN.S.cap} · ${TIEN.S.dong} đồng${TIEN.S.diem || TIEN.S.netCho.length ? ' · có điểm chờ cộng' : ''}</small>`;
+  $('doKho').innerHTML = 'Độ khó: ' + Object.entries(DO_KHO).map(([k, d]) => `<button data-dk="${k}" class="${k === DK.k ? 'on' : ''}" title="${d.mo}">${d.ten}</button>`).join('') + `<small>${DK.p.mo}</small>`;
+  $('doKho').onclick = (e) => { const b = e.target.closest('[data-dk]'); if (b) { datDoKho(b.dataset.dk); veMenu(); } };
   $('menu').style.display = 'flex'; $('hud').style.display = 'none'; $('ketqua').style.display = 'none'; dang = false;
   let mo = 0; try { mo = +localStorage.getItem('xk_santap') || 0; } catch { /* */ }
   $('dsBai').innerHTML = BAI.map((b, i) => `<button class="the" data-i="${i}"><b>${b.ten}</b><span>${b.mo}</span>${i < mo ? '<em>✓ đã đạt</em>' : ''}</button>`).join('');
@@ -424,6 +432,7 @@ function buocGame(dt) {
   DONG_HO.t += dt;
     window.__botStep?.(dt); TIEN.capNhat(dt);   // bot thử (test/san-tap-bot.cjs)
     dieuKhien(dt);
+    khonCapNhat(dt, phong, NGU);
     for (const n of NGU) capNhatNgu(n, dt, phong);
     for (const u of QUAN) aiLinh(u, dt, phong);
     for (const u of QUAN) capNhat(u, dt, tt, cam);
@@ -483,4 +492,4 @@ function loop(now) {
 $('oNhanh').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-q]'); if (b && dang) { e.preventDefault(); TIEN.dungNhanh(+b.dataset.q); } });
 veMenu(); requestAnimationFrame(loop);
 khiBam(() => {});
-window.__st = { DON, VET, TIEN, VONG, G, batDau, get buoc() { return buocI; }, get mucBen() { return mucBen; }, QUAN, NGU, PHIM, BAM, ORB, get phong() { return phong; }, get ta() { return ta; }, raLenh, doiHinh, get dang() { return dang; } };
+window.__st = { DK, DON, VET, TIEN, VONG, G, batDau, get buoc() { return buocI; }, get mucBen() { return mucBen; }, QUAN, NGU, PHIM, BAM, ORB, get phong() { return phong; }, get ta() { return ta; }, raLenh, doiHinh, get dang() { return dang; } };
