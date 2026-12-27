@@ -1,6 +1,6 @@
 # BÁ VƯƠNG THỜI XƯA – Kịch bản chi tiết
 
-> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 10, chờ duyệt.** Mới thêm: hướng đồ hoạ (mục 8.5). Nháp 9: Trần Quốc Toản ngầm đoán ra mình mất sớm, hi sinh có chủ đích (5.6, 5.7, 6.2). Nháp 8: Hưng Đạo Đại vương và Phạm Ngũ Lão biết Phong đến từ tương lai (mục 1). Nháp 7: vũ khí và võ công đa dạng hơn (mục 8.1). Nháp 6: biên chế và chức của Phong (đầu ngũ → phó đô → chánh đô), sổ công của Mực (mục 8.5). Nháp 5: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
+> Phần thứ ba, sau *Bá Vương Học Đường* và *Bá Vương Xuyên Hè*. Trạng thái: **bản nháp 11, chờ duyệt.** Mới thêm: trận lớn nhiều ngày, mũi xuyên, tướng hai phe có tính cách (mục 8.4b, tham khảo cách kể trận của manga Kingdom). Nháp 10: hướng đồ hoạ (mục 8.5). Nháp 9: Trần Quốc Toản ngầm đoán ra mình mất sớm, hi sinh có chủ đích (5.6, 5.7, 6.2). Nháp 8: Hưng Đạo Đại vương và Phạm Ngũ Lão biết Phong đến từ tương lai (mục 1). Nháp 7: vũ khí và võ công đa dạng hơn (mục 8.1). Nháp 6: biên chế và chức của Phong (đầu ngũ → phó đô → chánh đô), sổ công của Mực (mục 8.5). Nháp 5: Trần Quốc Toản sát sử hơn, bốn cảnh Hưng Đạo Đại vương hô hào quân sĩ. Mới thêm: bà hàng nước giảng "con nước", bốn cảnh chen ở bãi cọc, Mực giống Tùng và Lụa giống Mai, bốn chi tiết gài trước.
 
 ## 0. Tổng quan
 
@@ -498,9 +498,23 @@ Quân thời Trần chia theo **quân → đô → ngũ**: đầu ngũ chỉ huy
 | Bạch Đằng · trùm Bột Nhĩ | 4 | 4 | 100 |
 
 - **Thêm khối quân xa** (vẽ hàng loạt, xem GDD §14): Chương Dương, Như Nguyệt, Vân Đồn ~200; Bạch Đằng ~400 (thuyền giặc, quân hai bờ). Khối xa đánh nhau bằng con số, tới gần mới tách thành lính thật.
-- Cơ chế trận chi tiết (điều khiển, chỉ số, đánh có nhịp, sĩ khí, cờ hiệu, đội hình, khắc chế, con nước, sa bàn, đấu tướng): `thiet-ke/GDD.md` §2–4 và §8.
+- Cơ chế trận chi tiết (điều khiển, chỉ số, đánh có nhịp, sĩ khí, cờ hiệu, đội hình, khắc chế, con nước, sa bàn, đấu tướng, trận nhiều ngày, mũi xuyên, tính cách tướng, cắt cảnh toàn cảnh): `thiet-ke/GDD.md` §2–4 và §8.
 
 ---
+
+### 8.4b Trận lớn nhiều ngày, mũi xuyên, tướng hai phe
+*(Tham khảo cách kể trận của manga Kingdom; cơ chế ở GDD §8.6–8.9.)*
+
+| Trận | Ngày | Ba cánh (Phong đứng ở ★) | Tướng ta · kiểu | Tướng giặc · kiểu | Mũi xuyên |
+|---|---|---|---|---|---|
+| Giữ bến Vạn Kiếp (3.6–3.7) | 2 ngày, 1 đêm | bãi trên · ★bến · cầu phao | Phạm Ngũ Lão · giữ vững | Thiết Lặc · hung bạo | Chưa (chặng 1 chỉ giữ). Ngày 1 giữ bờ khi nước ròng; đêm: Lụa đưa thuyền dân, tù binh khai Thiết Lặc sẽ qua cầu phao; ngày 2 giữ bến cho dân xuống thuyền, trùm trên cầu |
+| Thiên Mạc (4.5–4.6) | 2 ngày, 1 đêm | ★đường rút · bãi cát · đoạn chặn hậu | Trần Bình Trọng · giữ vững | Bột Nhĩ · bản năng | Ngày 2: xuyên mở đường rút qua khe giữa hai khối giặc. Cánh chặn hậu đánh bằng con số; tiếng trận ấy nhỏ dần là cắt cảnh toàn cảnh cuối |
+| Chương Dương (5.4) | 3 ngày, 2 đêm | bến thuyền · ★giữa (kỵ của Quốc Toản) · thành | Trần Quang Khải · mưu lược; Quốc Toản · bản năng | một vạn hộ Nguyên (hư cấu) · hung bạo; viên tướng giữ thành (hư cấu) · giữ vững | Ngày 3: chém cờ tiết chế cánh giữa. Đêm 1 chọn: tập kích kho lương hay đón quân người Tống quy hàng |
+| Bạch Đằng (6.5–6.7) | đêm đóng cọc + 1 ngày bốn pha | bờ trái · ★lòng sông · bờ phải | Hưng Đạo Đại vương (không ra sân) · mưu lược | Ô Mã Nhi · bản năng, kiêu – bị nhử; Bột Nhĩ | Pha 3: xuyên lên thuyền chỉ huy đang mắc cọc |
+
+- Các trận khác (đường rừng, trong thành, Hàm Tử, Như Nguyệt, Vân Đồn) vẫn một ngày; Hàm Tử và Như Nguyệt có một lần mũi xuyên ngắn.
+- **Đồng đội:** chỉ những người cốt truyện có tên (Đá, Lụa, Mực, Cò, A Sáng, Chớp, Én, Rái, Sú…); còn lại trong ngũ là lính bổ sung không tên, được bù sau mỗi đêm hoặc mỗi chặng. Người có tên không chết ngoài kịch bản – gục thì nghỉ, hồi ở đêm/chặng sau; lính không tên gục trong trận địch thì mất.
+- **Cắt cảnh toàn cảnh** (GDD §8.9) dùng cho các khoảnh khắc đã có trong truyện: cầu phao sập (3.7), trận chặn hậu nhỏ dần (4.5), cờ "Phá cường địch, báo hoàng ân" xông lên (5.4), nước rút và cọc nhô lên (6.7).
 
 ### 8.5 Đồ hoạ
 Giữ kiểu của loạt: **low-poly tranh vẽ**, tô bóng 3 bậc, nhân vật khoảng 5 đầu, texture pixel 16×16. Nhờ vậy dùng lại được động cơ, khung xương, hoạt ảnh của Xuyên Hè; chỉ đổi màu, vải, cảnh vật cho đúng thời Trần.
@@ -564,6 +578,8 @@ Bảng thời Trần gồm các họ màu: men trắng ngà, ngà sẫm · nâu 
 - **Giáp trụ:** sử thời Lý–Trần gần như không tả quân phục; hình giáp trong game dựng từ tượng Kim Cương (Bảo Tháp, Vân Đồn – có ý kiến cho đây là giáp lễ), tượng võ sĩ đội Hổ Quan, tượng đất nung trên ngói và các mũ đồng thời Lý–Trần, cộng với tranh phục dựng hiện nay. Đây là cách hình dung, không phải phục dựng chính xác. Chữ "Thiên tử quân" thích trên trán cấm quân cần đối chiếu Toàn thư.
 - **Cần tra thêm ở GĐ 1:** thuyền, tiền đồng thời Trần; cách xưng hô.
 - Màn hình đầu game có dòng: "Truyện hư cấu trên nền lịch sử".
+
+- **Số ngày của các trận lớn** (mục 8.4b) và thói quen của tướng là hư cấu cho lối chơi; diễn biến chính và kết cục mỗi trận giữ theo sử.
 
 ## 10. Đã chốt thêm
 - Tên game: **Bá Vương Xuyên Không**. Quốc Toản mất như bản nháp.
